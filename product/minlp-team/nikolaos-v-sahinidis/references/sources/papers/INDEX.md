@@ -18,7 +18,7 @@
 | 6 | S006 | 2004 | Global optimization of mixed-integer nonlinear programs: A theoretical and computational study | Mathematical programming | 836 | journal | manual | txt | 29 | core | carded |
 | 7 | S007 | 2016 | Simulation optimization: a review of algorithms and applications | Annals of Operations Research | 820 | journal | arXiv | txt | 28 | core | carded |
 | 8 | S008 | 1995 | Global optimization of nonconvex NLPs and MINLPs with applications in process design | Computers & Chemical Engineering | 785 | journal | — | no-oa |  | core | abstract |
-| 9 | S009 | 2014 | Learning surrogate models for simulation‐based optimization | AIChE Journal | 645 | journal | manual | txt | 38 | core | abstract |
+| 9 | S009 | 2014 | Learning surrogate models for simulation‐based optimization | AIChE Journal | 645 | journal | manual | txt | 38 | core | carded |
 | 10 | S010 | 2002 | A critical review and annotated bibliography for heat exchanger network synthesis in the 20th century | Industrial & Engineering Chemistry Research | 614 | journal | manual | txt | 82 | core | carded |
 | 11 | S011 | 2012 | OPTI: lowering the barrier between open source optimizers and the industrial MATLAB user | Foundations of computer-aided process operations | 526 | other | — | no-oa |  | skip | metadata |
 | 12 | S012 | 2005 | BARON 7.2. 5: Global optimization of mixed-integer nonlinear programs | User's manual | 520 | report | manual | txt | 13 | core | carded |
@@ -68,7 +68,7 @@
 | 56 | S056 | 2017 | A COSMO-based approach to computer-aided mixture design | Chemical Engineering Science | 83 | journal | — | no-oa |  | supplement | abstract |
 | 57 | S057 | 2002 | Global optimization and constraint satisfaction: The branch-and-reduce approach | International Workshop on Global Optimization and Constraint Satisfaction | 81 | conference | — | no-oa |  | supplement | metadata |
 | 58 | S058 | 2000 | Applications of global optimization to process and molecular design | Computers & Chemical Engineering | 74 | journal | manual | txt | 30 | supplement | carded |
-| 59 | S059 | 2015 | Global optimization of nonconvex problems with multilinear intermediates | Mathematical Programming Computation | 73 | journal | manual | txt | 35 | core | abstract |
+| 59 | S059 | 2015 | Global optimization of nonconvex problems with multilinear intermediates | Mathematical Programming Computation | 73 | journal | manual | txt | 35 | core | carded |
 | 60 | S060 | 2013 | Convex envelopes generated from finitely many compact convex sets | Mathematical Programming | 72 | journal | — | no-oa |  | supplement | abstract |
 | 61 | S061 | 1995 | Heuristic bounds and test problem generation for the time-dependent traveling salesman problem | Transportation Science | 70 | journal | — | no-oa |  | supplement | abstract |
 | 62 | S062 | 1991 | Multiperiod investment model for processing networks with dedicated and flexible plants | Industrial & Engineering Chemistry Research | 69 | journal | manual | txt | 34 | supplement | abstract |
@@ -117,7 +117,7 @@
 | 105 | S105 | 2016 | Mixture design using derivative‐free optimization in the space of individual component properties | AIChE Journal | 30 | journal | — | no-oa |  | supplement | abstract |
 | 106 | S106 | 2014 | Global optimization of general non-convex problems with intermediate bilinear substructures | Optimization Methods and Software | 30 | journal | — | no-oa |  | supplement | abstract |
 | 107 | S108 | 2022 | Deterministic symbolic regression with derivative information: General methodology and application to equations of state | AIChE Journal | 28 | journal | unpaywall | txt | 50 | core | carded |
-| 108 | S109 | 2014 | Relaxations of factorable functions with convex-transformable intermediates | Mathematical Programming | 28 | journal | manual | txt | 34 | core | skimmed |
+| 108 | S109 | 2014 | Relaxations of factorable functions with convex-transformable intermediates | Mathematical Programming | 28 | journal | manual | txt | 34 | core | carded |
 | 109 | S110 | 2007 | Global optimization in stabilizing controller design | Journal of Global Optimization | 28 | journal | — | no-oa |  | supplement | abstract |
 | 110 | S111 | 2020 | Derivative-free optimization for chemical product design | Current Opinion in Chemical Engineering | 27 | journal | — | no-oa |  | supplement | abstract |
 | 111 | S112 | 2018 | BARON user manual | The Optimization Firm LLC | 26 | report | manual | txt | 31 | supplement | carded |
@@ -193,7 +193,7 @@
 | 181 | S191 | 2021 | BARON user manual v. 2021.1. 13 | The Optimization Firm (BARON user manual) | 5 | report | manual | txt | 30 | supplement | carded |
 | 182 | S192 | 2018 | Institute for the design of advanced energy systems process systems engineering framework (IDAES PSE framework) | Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States) | 5 | report | — | no-oa |  | supplement | abstract |
 | 183 | S193 | 2018 | BARON 18.5. 9: Global Optimation of Mixed-integer Nonlinear Programs | Users manual | 5 | report | — | no-oa |  | supplement | metadata |
-| 184 | S194 | 2003 | Global optimization with GAMS/BARON | — | 5 | talk | manual | txt | 24 | core | — |
+| 184 | S194 | 2003 | Global optimization with GAMS/BARON | — | 5 | talk | manual | txt | 24 | core | carded |
 | 185 | S195 | 2013 | Developing Surrogate Models for CO2 Sequestration Using Polynomial Chaos Expansion | National Energy Technology Laboratory-Energy Data eXchange; NETL | 5 | report | manual | txt | 24 | supplement | carded |
 | 186 | S196 | 2012 | A review of LU factorisation in the simplex algorithm | International Journal of Mathematics in Operational Research | 5 | journal | — | no-oa |  | supplement | abstract |
 | 187 | S197 | 2009 | Optimization techniques in molecular structure and function elucidation | Computers & chemical engineering | 5 | journal | — | no-oa |  | core | abstract |
@@ -391,13 +391,13 @@
 | 379 | H011 | 2018 | Announcement: Howard Rosenbrock Prize 2017 | Optimization and Engineering | — | journal | manual | txt | 2 | supplement | carded |
 | 380 | H012 | 2021 | Announcement: Howard Rosenbrock Prize 2020 | Optimization and Engineering | — | journal | manual | txt | 2 | supplement | carded |
 | 381 | H013 | 2014 | Cooling Crystallization Solvent Design | Test problems for SO and DFO algorithms (group website) | — | report | url | txt | 3 | supplement | carded |
-| 382 | H014 | 2003 | Global Optimization with Baron | GAMS Global Optimization Workshop, Washington, DC (talk slides, GAMS presentation archive) | — | talk | manual | txt | 42 | core | — |
-| 383 | H015 | 2002 | Global Optimization and Constraint Satisfaction: The Branch-and-Reduce Approach (talk slides) | COCOS'02 (Global Constrained Optimization and Constraint Satisfaction), France (talk slides, GAMS presentation archive) | — | talk | manual | txt | 54 | core | — |
-| 384 | H017 | 2002 | Global optimization course notes, lecture 1: global versus local optimality, application problems, convex sets and functions | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 20 | core | — |
-| 385 | H018 | 2002 | Global optimization course notes, lecture 2: stochastic versus deterministic methods, convex outer-approximation, branch and bound, finiteness, branch-and-reduce | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 22 | core | — |
-| 386 | H019 | 2002 | Global optimization course notes, lecture 3: acceleration techniques, BARON core and user modules, algorithmic options, available software | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 26 | core | — |
-| 387 | H020 | 2002 | Global Optimization: Theory, Algorithms, Software, Applications (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 52 | core | — |
-| 388 | H021 | 2002 | Range reduction and probing (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 4 | core | — |
+| 382 | H014 | 2003 | Global Optimization with Baron | GAMS Global Optimization Workshop, Washington, DC (talk slides, GAMS presentation archive) | — | talk | manual | txt | 42 | core | carded |
+| 383 | H015 | 2002 | Global Optimization and Constraint Satisfaction: The Branch-and-Reduce Approach (talk slides) | COCOS'02 (Global Constrained Optimization and Constraint Satisfaction), France (talk slides, GAMS presentation archive) | — | talk | manual | txt | 54 | core | carded |
+| 384 | H017 | 2002 | Global optimization course notes, lecture 1: global versus local optimality, application problems, convex sets and functions | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 20 | core | carded |
+| 385 | H018 | 2002 | Global optimization course notes, lecture 2: stochastic versus deterministic methods, convex outer-approximation, branch and bound, finiteness, branch-and-reduce | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 22 | core | carded |
+| 386 | H019 | 2002 | Global optimization course notes, lecture 3: acceleration techniques, BARON core and user modules, algorithmic options, available software | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 26 | core | carded |
+| 387 | H020 | 2002 | Global Optimization: Theory, Algorithms, Software, Applications (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 52 | core | carded |
+| 388 | H021 | 2002 | Range reduction and probing (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 4 | core | carded |
 | 389 | H022 | 2002 | Applications of global optimization (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 10 | supplement | — |
 | 390 | H023 | 2017 | The ALAMO approach to machine learning: Best subset selection, adaptive sampling, and constrained regression (talk slides) | UConn Institute for Advanced Systems Engineering distinguished lecture (talk slides) | — | talk | manual | txt | 52 | supplement | — |
 | 391 | H024 | 2021 | Spectral relaxations for global optimization of mixed-integer quadratic programs (talk slides) | talk slides posted by the TRR 154 research centre (FAU Erlangen-Nürnberg) | — | talk | manual | txt | 36 | supplement | — |

@@ -1,0 +1,236 @@
+[
+  {
+    "id": "H019",
+    "year": "2002",
+    "title": "Global optimization course notes, lecture 3: acceleration techniques, BARON core and user modules, algorithmic options, available software",
+    "read_level": "full",
+    "contribution": "Lecture notes (no author line; his UIUC course page) that teach four acceleration devices for spatial branch and bound (branching at the incumbent, a stronger factorable relaxation, optimality-based range reduction, convex extensions) on one two-variable instance, then BARON's expandable core with user modules, a commented input file, a v. 4.0 log with per-component times, the web interface that stores every submitted problem, the option table (LP relaxation and marginals-based reduction on, probing off by default) and other global codes.",
+    "problem_entry": "Branch and bound 'depends heavily on' relaxation, upper bounding and branching, and global B&B sequences can be infinite; the lecture enters through acceleration techniques for these components and three routes to a better relaxation (literature, new theory with 'No sure-shot strategy here!', better variable bounds and cuts) (pp. 1-3, 6).",
+    "key_idea": "One instance (min -x1 - x2 on [0,6]x[0,4], weak relaxation (x1+x2)^2 - 6x1 - 4x2 <= 8) shows each device with its stopping point: branching at the incumbent x2 = 2/3 ends after one branching, the McCormick cut 4x1 + 6x2 <= 28 solves at the root, bound problems with the cutoff x1 + x2 >= 6.67 shrink the box to x1 >= 4.9, 2/3 <= x2 <= 1.77 and end without branching; convex extensions give the envelope of y log(x) in closed form; tangents (LP) for convex terms; BARON = application-independent core + user modules, a loop that re-reduces before branching (pp. 4-17).",
+    "assumptions": "Factorable programs of exp, log and monomial terms with finite bounds on real and integer variables, separable concave QPs and linear multiplicative programs as module classes; finite bounds required at submission; the tank model carries physical bounds (x3 >= -459.67 with x3 + 460 in the exponent, x2 >= 14.7; my reading); the worked relaxation keeps a convex quadratic, not an LP; the y log(x) formulas need y >= 1 though the slide prints 0 <= y <= 4 (pp. 8-9, 12-14, 18-21, 23).",
+    "proof_devices": [
+      "Exactness at candidates by branching at the incumbent; largest underestimation gap for efficiency, longest edge and bisection for exhaustiveness (pp. 4-5)",
+      "Linear cut from the product of two bound factors with the constraint, (6 - x1)(4 - x2) >= 0 and x1x2 <= 4 give 4x1 + 6x2 <= 28 (p. 7)",
+      "Optimality-based range reduction by bound problems over the relaxation plus the objective cutoff, then secants recomputed on the reduced box (pp. 8-9)",
+      "Tangent outer approximation of a convex function, x^2 >= max{0, 4x - 4, 8x - 16} (p. 11)",
+      "Closed-form convex envelope of y log(x) by convex extensions, envelope-ness claimed without proof shown (p. 14)",
+      "Finiteness shown only as a tree of finite and potentially infinite sequences (p. 3, page image)"
+    ],
+    "experiments": "No study. The toy instance under three devices (pp. 5, 7-9); the insulated-tank model (Stoecker 1971) as a BARON input file with probing switched on (p. 21) and its BARON v. 4.0 log: preprocessing finds 5339.25, the incumbent 5194.87 at node 1, closed in 7 iterations with at most 2 nodes in memory in 2.00 s, split into preprocessing 0.89, navigating 0.01, relaxed 0.21, local 0.55, tightening 0.01, marginals 0.00 and probing 0.33 s, which sum to the total (p. 22); no run with probing off.",
+    "positioning": "Each route to a better relaxation pairs his group's papers with others' (convex extensions: Tawarmalani, Ahmed and Sahinidis 1998, Tawarmalani and Sahinidis 2000; lifting: Sherali 1997, Kojima and Tuncel 1999; factorable: McCormick 1976, Al-Khayyal and Falk 1983; bounds: Ryoo and Sahinidis 1996, Tawarmalani and Sahinidis 1999; cuts: Tuy 1988; tangents: Rote 1992); other codes (alpha-BB, GLOBSOL, Epperly's code, a nonlinear 0-1 code) listed by class without evaluation; manual chapters assigned (pp. 6, 11, 25-26).",
+    "writing": "One running instance per device with a verdict line ('Termination after first branching', 'Solved at the root node!', 'Termination without Branching'), the WM11 tutorial move in a lecture; imperatives ('Modular Approach to B&B is imperative', finite bounds on the web form); open questions to the class; software taught through a commented input file, a real log and the option table with defaults (pp. 2, 5-7, 9, 11-12, 15, 21-25).",
+    "limits_future": "No device is priced (one log, no ablation) and the probing default is not explained (pp. 22, 24). Slips by this card's checks: 0 <= y <= 4 printed while the plot and both formulas assume y >= 1 (the closed form exceeds y log x by log 8 at (8,0) if y = 0 is allowed) (pp. 12-14); the children of p. 5 print the root box; brstra: 5 is missing from the option table (pp. 21, 24); an unqualified claim that convex programming lacks polynomial complexity (p. 10). Future directions only as questions to the class (pp. 11, 15).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Range reduction is an acceleration technique of its own and closes the instance at the root; the node loop returns to preprocessing on 'Significant range reduction?' and branches only when reduction stalls (step 3); 'Better Variable Bounds' is the named route to a better relaxation; marginals-based reduction on by default (mdo 1).",
+        "pages": "pp. 1, 6, 8-9, 17, 24"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Step 4 by edition: probing off by default in 2002 ('0: No probing (default)') and switched on by hand in the example input file, as SKILL.md records for 2000-02 [S077 p. 49].",
+        "pages": "pp. 21, 24"
+      },
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Convex terms outer-approximated by tangents because 'Practically, linear programming is much faster'; LP relaxation the default (nlpdolin 1), NLP relaxation an option (0): the 2005 stance taught in 2002, here on speed (H020 p. 36 adds robustness); no time reported for competing relaxations.",
+        "pages": "pp. 10, 24"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "'Modular Approach to B&B is imperative'; an expandable, application-independent core with user modules (DM6) called from the input file; per-component timing in the v. 4.0 log (DM7); the web form stores every submitted problem for development.",
+        "pages": "pp. 2, 16, 21-23"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Finite branching by exhaustiveness and incumbent branching",
+        "evidence": "Branching variable by largest underestimation gap (efficiency) or longest edge (exhaustiveness); point by bisection (exhaustiveness) or the incumbent 'to ensure exactness at candidates'; the instance ends after one branching at the incumbent; finite versus potentially infinite sequences drawn as a tree.",
+        "pages": "pp. 3-5"
+      },
+      {
+        "pattern": "Per-component time accounting",
+        "evidence": "BARON v. 4.0 log splits the 2.00 s run into preprocessing, navigating, relaxed, local, tightening, marginals and probing times that add up to the total.",
+        "pages": "p. 22"
+      }
+    ],
+    "transferable": [
+      "Walk every acceleration device through one small instance that starts from a deliberately weak relaxation, and state for each device where the search stops: after one branching, at the root, without branching (pp. 5, 7-9).",
+      "Branch at the incumbent's coordinate when it lies inside the node, so that the child's relaxation is exact at the candidate; select variables by largest underestimation gap and fall back on longest edge and bisection for exhaustiveness (pp. 4-5).",
+      "For a bounded product, multiply the bound factors, (x1^U - x1)(x2^U - x2) >= 0, and combine with the constraint to get a linear cut (4x1 + 6x2 <= 28 from x1x2 <= 4 on [0,6]x[0,4]) (p. 7).",
+      "Run optimality-based range reduction as 2n bound problems over the relaxation with the cutoff f <= U added, recompute the secants of concave terms on the shrunk box, and test the node again before branching (pp. 8-9).",
+      "Print a per-component time breakdown that sums to the total in every solver log (p. 22).",
+      "Ship an example input file that switches a non-default device on, with a comment on each option, next to an option table that states every default (pp. 21, 24).",
+      "Put the finite-bounds requirement and the notice that submitted problems are kept for development on the submission form of a solver service (p. 23)."
+    ],
+    "coauthors": "None named; the file has no title or author line (p. 1 is the lecture outline). Attributed to Sahinidis by the work-list note (his UIUC course 'cee498' page) and by slides shared with his signed deck H020 (H019 p. 16 = the core/user-module slide of H020 p. 38).",
+    "quotes": [
+      {
+        "text": "Modular Approach to B&B is imperative",
+        "page": 2
+      },
+      {
+        "text": "All problems are stored for further development purposes.",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "H020",
+    "year": "2002",
+    "title": "Global Optimization: Theory, Algorithms, Software, Applications (course slides)",
+    "read_level": "full",
+    "contribution": "A signed 2002 deck of the branch-and-reduce program: why standard global branch and bound converges slowly (6 of 25 examples unsolved), range reduction and probing, finite branching for separable concave minimization, convex extensions and generating sets for envelopes (x/y), LP outer approximation chosen for solver robustness and speed, BARON's architecture and usage, and results on concave minimization, bilinear classification (WDBC), pooling and refrigerant design.",
+    "problem_entry": "From history, challenges and five application classes that yield nonconvex MINLPs to an NP-hard problem (P); the entry for his approach is the failure of standard branch and bound on 6 of 25 examples within 1200 s and 1000 nodes, hence the agenda of tight relaxations, domain reduction, finite algorithms and robust implementation (pp. 2-18).",
+    "key_idea": "Branch and bound plus convexification plus range reduction (constraint propagation and duality) (p. 13): reduction and probing by the relaxed value function (pp. 19-21), finite branching at the incumbent for separable concave minimization (pp. 22-25), envelopes by convex extensions and generating sets, with the factorable relaxation of x/y shown weak (pp. 26-35), LP outer approximation with a sandwich bound because convex solvers are not robust (pp. 36-37), all inside BARON's core library and special-class modules (pp. 38-39).",
+    "assumptions": "(P) with integer and continuous variables; factorable functions (McCormick 1976) decomposed into one new variable per operation, with finite bounds; separable concave minimization over a polytope; convex extensions of l.s.c. functions and generating sets over compact convex sets; sandwich theorem for a univariate convex function and a projective error target; ratio example on [2,4]^2 (pp. 11, 16, 22, 27, 30, 34, 37, 39).",
+    "proof_devices": [
+      "Relaxed value function pictures for range reduction and probing (pp. 19-20)",
+      "Finiteness for separable concave minimization: ascent directions of f are ascent directions of the relaxation g, and once the optimum is found all open nodes are finitely deleted (p. 25)",
+      "Convex extension definition and constructibility theorem (g at most every finite convex combination representing x; a faces condition) (pp. 27, 29); x^2 on {0,1,2} has the piecewise-linear interpolant, which lies above x^2, as an extension (p. 28)",
+      "Generating set as the points of extreme points of the envelope's epigraph, examples -x^2 on [0,6] and xy on [1,4]^2; characterization by restriction to subsets and by the conjugate; multilinear extensions polyhedral (pp. 30-32)",
+      "Same generating set implies the same envelope: concave envelope of x/y from the bilinear interpolant of its corner values (p. 35)",
+      "Sandwich algorithm: at most 0 iterations for k <= 4 and ceil(sqrt(k) - 2) for k > 4, k = (x^u - x^l)(x^u* - x^l*)/eps_p, the starred terms undefined on the slide (p. 37, page image)"
+    ],
+    "experiments": "25 unnamed examples on a SPARC 2 (1200 s, 1000 nodes): branch and bound fails on 6, branch-and-reduce solves all; probing cuts total nodes 221 to 93 but raises total CPU 73.0 to 102.3 s, slower on 14, faster on 4 (my tallies, p. 41). Phillips-Rosen concave problems against GOP and P&R numbers from faster machines and looser tolerances, with speed notes (p. 42). WDBC bilinear separation, 'testing' set = all 353 points (p. 43). Pooling: BARON '00 one node on 10 of 13 problems, Examples 1-4 from 182-19314 s (BARON '99) to 5.12-18.30 s on the same RS6000/43P (p. 45). Refrigerant design: 44 groups, 39,895,566,894,524 candidates, all 44 feasible molecules in under half an hour (pp. 46-51).",
+    "positioning": "Global methods classified as branch and bound, convexification and decomposition (Falk-Soland, Gupta-Ravindran, Tuy, Sherali-Adams, Duran-Grossmann, Visweswaran-Floudas), with 'Our approach' combining the first two plus range reduction; Horst and Tuy quoted on infinite processes; his 1996 rule placed among others' results under 'IMPLIED RESULTS'; generating sets set beside Rikun 1997; rivals through published numbers on other machines (pp. 13, 15, 21, 30, 42, 45).",
+    "writing": "Full-arc talk from basics to applications with a picture per device; categorical, unhedged claims ('Factorable Relaxation is Weak', 'Existing NLP solves are often unreliable') and red verdict lines; machine and tolerance footnotes on literature tables; usage counts as evidence of reach (pp. 2-52, esp. 18, 34, 40, 42-43, 45, 51).",
+    "limits_future": "Cross-machine and cross-tolerance comparisons (pp. 42, 45); unnamed examples (p. 41); a WDBC 'testing' set that contains the training points (p. 43); envelopes argued by strength alone (pp. 26-35); probing's CPU cost uncommented (p. 41); Ex. 8's B&B time 1 s on p. 17 and 10 s on p. 41. Stated challenges: stochastic and global optimization, complexity, approximation schemes with near-optimality proofs, general-purpose, robust, easy-to-use software (p. 4).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Range reduction is one of three pillars, by constraint propagation and duality; domain reduction 'by automatically identifying sub-optimal regions' on the agenda; reduction and probing pictures; branch-and-reduce solves all 25 examples where standard B&B fails on 6. Step 1's rationing shows in the probing column (nodes 221 to 93, CPU 73.0 to 102.3 s, slower on 14 of 25; my tallies), shown without comment; H019 p. 24 has probing off by default.",
+        "pages": "pp. 13, 18-21, 41, 52"
+      },
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "LP outer approximation because 'Convex Programming Solvers are not robust' and LPs 'can be solved efficiently', with NLP solvers 'often unreliable' and nonlinear terms numerically unstable; the sandwich bound caps the cuts needed: both grounds of the 2005 abstract [S003 p. 1] stated in 2002 in his sole voice.",
+        "pages": "pp. 18, 36-37"
+      },
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "The convexification slides rank relaxations by strength alone ('Factorable Relaxation is Weak'), and the relaxation solvers listed include NLP codes and the SDP code SDPA: the 2002 point of Inner Tension 2's dated sequence.",
+        "pages": "pp. 26-35, 38"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "A core 'Global Optimization Library' with special-class modules; the web service's usage counts (135 research groups, over 6000 problems); BARON '99 against BARON '00 on the same pooling problems and machine, an early longitudinal comparison (step 6, EP9).",
+        "pages": "pp. 38, 40, 45"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Early form: evidence is literature numbers from other machines and tolerances with speed notes, unnamed test examples and a classification 'testing' set containing the training set; no certified-optimum protocol, no portfolio, no hold-out.",
+        "pages": "pp. 41-43, 45"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Stated agenda only: 'Computational Complexity' and approximation schemes with 'Near-Optimality Proofs' among the challenges of the day, and the NP-hardness of (P) cited; no heuristic shown.",
+        "pages": "pp. 4, 12"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Finite branching by exhaustiveness and incumbent branching",
+        "evidence": "'Develop finite instead of merely convergent algorithms' after Horst and Tuy's remark on infinite processes; for separable concave minimization, largest underestimating gap (occasionally largest edge), midpoint for exhaustiveness, the best known solution to make underestimators exact at candidates; finiteness by ascent directions.",
+        "pages": "pp. 15, 18, 24-25"
+      },
+      {
+        "pattern": "Generating-set recipe for envelopes",
+        "evidence": "Envelopes 'often finitely generated'; convex extensions (definition, constructibility, x^2 on integer points); generating sets characterized by restriction and by the conjugate; x/y envelope by convex extensions against the weak factorable relaxation; concave envelope from a bilinear function with the same generating set.",
+        "pages": "pp. 26-35"
+      },
+      {
+        "pattern": "One framework re-derives the rules",
+        "evidence": "'IMPLIED RESULTS' lists Mangasarian-McLinden 1985, Andersen-Andersen 1995, Ryoo-Sahinidis 1996 and Zamora-Grossmann 1999 after the range-reduction and probing slides; the sense of 'implied' is not stated (this card's reading: consequences of the range-reduction theory, as the 2004 paper argues in print).",
+        "pages": "p. 21"
+      },
+      {
+        "pattern": "Ranked near-global list; enumerate alternatives",
+        "evidence": "Refrigerant design with group-contribution property models: all 44 feasible molecules identified in under half an hour, 28 listed by the objective against about 0.57 for CCl2F2; no reason given for returning them all.",
+        "pages": "pp. 46-51"
+      }
+    ],
+    "transferable": [
+      "Show a reduction ladder in one table (plain branch and bound, without probing, with probing) with total nodes, the node of the optimum, peak nodes in memory and CPU per instance under fixed limits, failures starred (p. 41).",
+      "Motivate a method by the baseline's failure count on a fixed set under stated limits, before the method appears (pp. 17-18).",
+      "Next to times taken from the literature, print each machine with its Linpack rating or speed ratio, and each method's tolerance (pp. 42, 45).",
+      "Rerun your solver's previous version on the same problems and machine and print both columns (BARON '99 and '00 on an RS6000/43P) (p. 45).",
+      "Get the concave envelope of a hard function from an easy one with the same generating set: for x/y on a box, interpolate the four corner values bilinearly and take that function's envelope (p. 35).",
+      "For a function of an integer variable, relax it by the convex extension of its values at the integer points (for x^2 on {0,1,2}, the piecewise-linear interpolant), which can lie above the function itself (p. 28).",
+      "Place tangents by the largest projective error (sandwich rule) and budget the cuts per convex term by N(k) = ceil(sqrt(k) - 2) for k > 4 (p. 37).",
+      "Return all feasible designs from the global search ranked by the objective, with the current standard's value (CCl2F2, about 0.57) as the reference line (p. 51)."
+    ],
+    "coauthors": "None; the title slide names Nick Sahinidis, University of Illinois at Urbana-Champaign, Department of Chemical Engineering, alone (p. 1). At least 22 of its 52 slides recur verbatim in H015 (COCOS'02 talk deck).",
+    "quotes": [
+      {
+        "text": "Convex Programming Solvers are not robust",
+        "page": 36
+      },
+      {
+        "text": "Develop finite instead of merely convergent algorithms",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "H021",
+    "year": "2002",
+    "title": "Range reduction and probing (course slides)",
+    "read_level": "full",
+    "contribution": "A four-slide handout (no author line; his UIUC course page) that states marginals-based range reduction and probing as value-function arguments, works them on min -x1 - x2 s.t. x1x2 <= 4 to prove global optimality at the root without branching, and places feasibility-based reduction before lower bounding and optimality-based reduction after upper bounding in the branch-and-reduce loop.",
+    "problem_entry": "How to shrink a variable's range with what a solved relaxation already gives, then 'What if a variable does not go to a bound?'; the example asks whether reductions alone can prove globality (pp. 1-3).",
+    "key_idea": "A variable at its upper bound in the relaxed solution gets x^L <- x^U - (U - L)/lambda; a variable off its bounds is probed by temporarily fixing it at a bound; on the example (reformulated with x3 = x1 + x2, concave squares replaced by secants) range reduction gives x1 >= 4.86 and probing x2 >= 0.67, after which L = U = -6.67 at the root; the loop runs feasibility-based reduction in preprocessing and optimality-based reduction in postprocessing and repeats while significant (pp. 1-4).",
+    "assumptions": "A convex relaxation R (secants of -x1^2 and -x2^2 on the current box, the convex x3^2 kept: a convex program with one quadratic constraint, not an LP; my reading of the coefficients); a positive multiplier on an active bound; an incumbent U from a local NLP solve (MINOS) (pp. 1, 3).",
+    "proof_devices": [
+      "Value-function argument: a multiplier is a slope of the relaxed value function, and the supporting line cut at the incumbent level U bounds the variable (pp. 1, 3, picture p. 1)",
+      "Probing: the same argument at a temporarily fixed bound, useful when the probe's value exceeds U (pp. 2-3)",
+      "This card's check: the KKT multiplier of x1 <= 6 is 0.204 and gives 4.862 as printed, while the exact bound problem gives 4.889, so the multiplier bound is valid but weaker (p. 3)"
+    ],
+    "experiments": "none (one worked instance, p. 3)",
+    "positioning": "No references on the four slides (pp. 1-4); the rules are the marginals-based range reduction that H020 p. 21 cites as Ryoo and Sahinidis 1996.",
+    "writing": "Each rule as a picture plus one sentence; a question-and-answer slide; red highlighting of the nonconvex parts in the reformulation; a chain of numbers ending in 'Proof of globality with NO Branching!!'; the lecture's loop diagram labelled with where each reduction family runs (pp. 1-4).",
+    "limits_future": "Does not say when probing pays (each probe is a relaxation solve; H020 p. 41 shows probing raising CPU on 14 of 25 problems), how U is obtained beyond one local solve, or how multipliers are made numerically safe; numbers rounded (lambda1 printed 0.2 where 4.86 needs 0.204) (p. 3).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "The incumbent-scaled rule x1^L <- x1^U - (U - L)/lambda1 (Method 1 step 2's formula) and probing for a variable off its bounds; reductions in cost order inside the loop, feasibility-based before lower bounding and optimality-based after the incumbent update, repeated while significant, then branching (steps 1 and 3); the instance closes at the root.",
+        "pages": "pp. 1-4"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Separable reformulation so node relaxations need only univariate secants",
+        "evidence": "x1x2 <= 4 rewritten with x3 = x1 + x2 as x3^2 - x1^2 - x2^2 <= 8; the relaxation replaces the concave squares by the secants -6x1 and -4x2 and keeps the convex x3^2.",
+        "pages": "p. 3"
+      }
+    ],
+    "transferable": [
+      "With relaxation value L, incumbent U and a positive multiplier lambda_j on an active upper bound, set x_j^L <- x_j^U - (U - L)/lambda_j (p. 3).",
+      "For a variable strictly inside its range, probe: add x_j <= x_j^L, re-solve, and if the probe's value Lp exceeds U raise x_j^L by (Lp - U)/lambda_p, lambda_p the probe constraint's multiplier (L = -6, lambda2 = 1 gives x2 >= 0.67; the general form is this card's rendering of the slide's numbers) (p. 3).",
+      "Run feasibility-based reduction before lower bounding and optimality-based reduction after upper bounding, and loop while the reduction is significant before branching (p. 4).",
+      "Rewrite a bilinear constraint through x3 = x1 + x2, so that x1x2 = (x3^2 - x1^2 - x2^2)/2, and relax only the univariate concave squares by secants (p. 3)."
+    ],
+    "coauthors": "None named; no title or author line (the PDF author field reads Administrator). Attributed to Sahinidis by the work-list note (his UIUC course page) and because p. 1 is word for word H020 p. 19 of his signed deck; the example recurs in the 2003 decks H014 and S194.",
+    "quotes": [
+      {
+        "text": "If a variable goes to its upper bound at the relaxed problem solution, this variable’s lower bound can be improved",
+        "page": 1
+      },
+      {
+        "text": "Proof of globality with NO Branching!!",
+        "page": 3
+      }
+    ]
+  }
+]

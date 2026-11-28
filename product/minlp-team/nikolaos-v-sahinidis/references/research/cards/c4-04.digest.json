@@ -1,0 +1,193 @@
+[
+ {
+  "id": "H015",
+  "year": "2002",
+  "title": "Global Optimization and Constraint Satisfaction: The Branch-and-Reduce Approach (talk slides)",
+  "read_level": "full",
+  "contribution": "A sole-speaker 54-slide overview of branch and reduce as of 2002: an agenda derived from standard branch and bound's failures (6 of 25 examples), with its theory in outline (value-function range reduction and probing, finite branching for concave and two-stage stochastic integer programs, convex extensions, generating sets and the x/y envelope, the quadratically convergent sandwich rule), BARON's architecture and access record, and result slides that show reduction solving all 25 examples (probing cutting nodes at a time cost), a 106- to 6112-fold BARON '99 to '01 gain on four pooling problems, better values than the literature on 4 of 24 Gupta problems, and all-solutions enumeration in one tree.",
+  "problem_entry": "MINLP with a multimodal objective, a nonconvex feasible space and integrality (p. 3), NP-hard (p. 4); entered through a failure table: standard B&B misses the 1200 s / 1000-node limits on 6 of 25 examples (p. 7), turned into an agenda of domain reduction, finite algorithms and tight relaxations plus implementation issues (unreliable NLP solvers, numerical instability, ease of use, industrial scale) (p. 8).",
+  "key_idea": "Branch and bound + convexification + constraint propagation and duality-based reduction (p. 5): marginals and probing from the perturbation function, p*(y) = -inf_x l(x, y) (pp. 10-16); finiteness by branching at the incumbent for concave minimization and by axis-aligning discontinuities (chi = Tx) for two-stage SIPs (pp. 18-23); envelopes via convex extensions and generating sets (pp. 24-32); LP outer approximation by the projective-error sandwich rule because convex solvers are not robust (pp. 33-34); a core library with user and special-class modules (p. 35).",
+  "assumptions": "Finite variable bounds in every device and in the example model (pp. 10-11, 15, 18-19, 29, 36); value function for min f(x) s.t. g_i(x) <= b_i, x in X (p. 12); finiteness for separable concave objectives over polytopes (p. 18) and two-stage programs with binary recourse (p. 22, garbled); l.s.c. functions and compact convex sets for convex extensions and generating sets (pp. 25, 27); x >= 0, y > 0 for x/y (p. 29, my reading; p. 32); limits 1200 s and 1000 nodes in memory (pp. 7, 38); three machines across the slides (SPARCstation 2, RS6000/43P, SP/2) and none named on pp. 41, 48-49, 52.",
+  "proof_devices": [
+   "Perturbation function and Lagrangian conjugacy, p*(y) = -inf_x l(x, y), the Lagrangian subproblem solution supporting p** with slope y: the basis of marginals-based reduction (pp. 12-14)",
+   "Probing as a forced bound: fix a variable temporarily at a bound (pp. 11, 15)",
+   "Subsumption: four published tightening results presented as implied by the framework (p. 17)",
+   "Finiteness by exactness at the incumbent: branch at the best known solution so underestimators are exact there; shared ascent directions of f and g delete the open nodes finitely (pp. 20-21)",
+   "Variable transformation chi = Tx aligning discontinuities with the axes, plus integer cuts (p. 23)",
+   "Convex extensions: definition, univariate counterexample, constructibility iff g(x) <= min{sum lambda_i g(x_i) | sum lambda_i x_i = x, sum lambda_i = 1, lambda_i in (0, 1), x_i in X}, and a face condition (pp. 25-26)",
+   "Generating set of the epigraph with examples (-x^2 on [0, 6]; xy on [1, 4]^2; x/y by x in {x^L, x^U}; x^2y^2 by the edges), credited as similar in vein to Rikun (1997) (pp. 27-28)",
+   "Textbook relaxation of x/y in three steps (cross-multiply, relax, simplify), the envelope's SOC representation and a closed-form maximum gap at x = x^U; proof by convex extensions (pp. 29-30); on the plotted box the formula gives 14.13 at (4, 0.180) (my computation)",
+   "Sandwich iteration bound N(k) = 0 for k <= 4 and sqrt(k) - 2 for k > 4, k = (x^u - x^l)(x^u* - x^l*)/eps_p, as in S006 Theorem 3 (p. 34)"
+  ],
+  "experiments": "Eight unsourced result slides: 25 examples on a SPARCstation 2, B&B fails on 6, branch and reduce solves all (11 at the root without probing, 15 with), probing never adds nodes (fewer on 10) but raises CPU on 14 of 25 (73.0 to 102.3 s in total, Ex. 3 20 to 48 s; my tallies), B&B finds the optimum at node 1 on 19 of 25 (p. 38; Ex. 8's time differs from p. 7); 13 pooling problems against Foulds '92, Ben-Tal '94, GOP '96 with machines, Linpack ratings and tolerances, BARON '01 against '99 on Adhya 1-4: 182-19314 s to 0.97-4.48 s (by column position, p. 39); local vs global chart (p. 40); 24 Gupta problems, 4 better than reported, 20 under 10 s, the largest 4404 s and 124,282 nodes (p. 41); molecular design with about 4.0e13 candidates in 30 CPU minutes (pp. 44, 47); all solutions in one tree, 511 nodes and 0.56 s, against repeated CPLEX solves with cuts (p. 48), Boon 8 and Robot 16 solutions (p. 49); a location problem, 5.5 h, relaxations 95% of the time (p. 51); LMP objective and CPU-time ratios against CONOPT2/MINOS, values not extracted (p. 52); 99% vs 95% diagnosis accuracy, unattributed (p. 53). No BARON failure shown.",
+  "positioning": "Three families with two classics each (Falk-Soland, Gupta-Ravindran; Tuy, Sherali-Adams; Duran-Grossmann, Visweswaran-Floudas) and his approach as B&B + convexification + reduction, decomposition listed and not adopted without comment (p. 5); Mangasarian-McLinden, Andersen-Andersen, Ryoo-Sahinidis and Zamora-Grossmann as implied results (p. 17); one direct criticism, earlier SIP algorithms infinite or explicitly enumerative (p. 23); Sherali 1997 and Rikun 1997 credited (pp. 27, 31); literature runs set beside his (pp. 39, 41); no constraint-programming work cited at a constraint-satisfaction workshop (pp. 5, 16, as extracted).",
+  "writing": "Slide voice with questions answered on the slide (pp. 9, 11, 13); tables with footnoted limits, machines and tolerances (pp. 7, 38, 39, 41); the baseline's 25-problem table shown first alone and later with the new columns (pp. 7, 38); no hedging, no limitations slide, no future work; bare claims (p. 20); a closing diagram of three components around branch and reduce (p. 54); slips (p. 8; Ex. 8, pp. 7, 38).",
+  "limits_future": "Limits only as the implementation challenges of p. 8 (NLP reliability, numerical instability, ease of use, industrial scale); supply chain and informatics named as applications without slides (p. 54); no future work stated.",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Agenda item to reduce the domain by identifying suboptimal regions automatically (p. 8); marginals, probing, value-function theorem, poor man's LPs, implied results in his voice (pp. 9-17); ablation in one code: reduction off, on, on with probing (p. 38); probing buys nodes (fewer on 10 of 25) at a time cost (higher on 14 of 25; 73.0 vs 102.3 s, my tallies), the case for probing only where it pays and for the 2000-02 off default; the talk draws no such conclusion and its example sets pdo, pxdo and mdo to 1 (p. 36).",
+    "pages": "pp. 8-17, 36, 38"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Core library with user and application modules (p. 35), modeling language with grouped options (p. 36), public access and usage counts (p. 37), BARON '99 against '01 on the same problems and machine class (p. 39): step 6 in 2002 form.",
+    "pages": "pp. 35-37, 39"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "No fixed protocol across the result slides: three machines, no version named for the 25-problem and Gupta tables, no machine for the Gupta, K-best and LMP slides; consistent with the skill's 2010s-habit note.",
+    "pages": "pp. 38-52"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Early form: BARON's values beside the literature's published or local results on small classic sets (better than reported on 4 of 24 Gupta problems, local vs global on 14 pooling problems, LMP ratios against local solvers); no portfolio.",
+    "pages": "pp. 39-41, 52"
+   },
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "Reliability grounds stated in a 2002 sole-speaker talk: unreliable NLP solvers and numerical instability (p. 8); LP outer approximation because convex programming solvers are not robust and LPs efficient (p. 33); sandwich rule (p. 34); relaxations take 95% of the time on a location problem (p. 51).",
+    "pages": "pp. 8, 33-34, 51"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "The x/y envelope is ranked against the factorable relaxation by gap alone, with no cost (p. 30); MINOS, SNOPT and SDPA still listed for convex relaxations (p. 35), as in the 2001 and 2004 variants and Inner Tension 2.",
+    "pages": "pp. 30, 35"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "published-results comparison with machine rating and tolerance per column",
+    "evidence": "Literature columns (Foulds '92, Ben-Tal '94, GOP '96) with computers, Linpack ratings and tolerances, blanks for unreported cells, beside two BARON versions on one machine class; the BARON '99-only table is Table 14 of the 1999 pooling paper (c3-01 card on S025, p. 15).",
+    "pages": "p. 39"
+   }
+  ],
+  "transferable": [
+   "Duality-based reduction from the value function: the Lagrangian subproblem's solution supports the convexified perturbation function with slope y; cut at the incumbent's level it bounds a variable or slack; probe a variable not at a bound by fixing it there (pp. 11-14)",
+   "Finite branching for concave minimization: largest underestimating gap, branch at the incumbent when inside the node, else the midpoint (pp. 20-21)",
+   "Change variables so a value function's discontinuities are axis-parallel, then partition rectangularly with integer cuts (p. 23)",
+   "Find envelopes by the constructibility condition for convex extensions and the generating set of the epigraph (pp. 25-28)",
+   "Show what an envelope buys with the closed-form worst gap against the textbook relaxation and the point where it occurs, plotted on one box (pp. 29-30)",
+   "Ablate inside one code on a fixed set with stated limits (off, on, on with the costly option), reporting Ntot, Nopt, Nmem and T (pp. 7, 38)",
+   "Against published times print machine, Linpack rating and tolerance per column; against your old version rerun the same problems on the same machine class (p. 39)",
+   "Return all or the K best solutions from one tree and plot the per-solution cost of repeated solves with cuts (pp. 48-49)",
+   "Open a talk with the baseline's failure table and bring the same table back with the new method's columns (pp. 7, 38)"
+  ],
+  "coauthors": "none (sole speaker, p. 1); acknowledges Ahmed, Ryoo, Shectman, Tawarmalani, seven sponsors and GAMS Development Corporation (p. 2)",
+  "quotes": [
+   {
+    "text": "Develop finite instead of merely convergent algorithms",
+    "page": 8
+   },
+   {
+    "text": "Convex Programming Solvers are not robust",
+    "page": 33
+   }
+  ]
+ },
+ {
+  "id": "H017",
+  "year": "2002",
+  "title": "Global optimization course notes, lecture 1: global versus local optimality, application problems, convex sets and functions",
+  "read_level": "full",
+  "contribution": "The opening lecture of his 2002 global-optimization course: why a local optimum is not enough (no local guarantee, NP-hard local verification, better safe than sorry), the conditions under which local is global (no discreteness, a convex region, a convex objective), and how to recognize convex sets and functions, with a rule for deciding when global techniques are warranted (each nonlinear function's convexity and the side of its inequality); the outline's application problems are not in the file.",
+  "problem_entry": "Multimodal against unimodal pictures, local = global if convex (p. 2); classical conditions necessary but not sufficient, algorithms stuck in valleys (p. 4); local = global needs a non-discrete, convex region and a convex objective (pp. 5-7); local is not good enough and gives no guarantee, local verification is NP-hard (p. 8).",
+  "key_idea": "Convexity is the dividing line, so teach its recognition: preserved operations for sets and functions, epigraph and indicator, lower level sets (pp. 9-15); a two-step convexity argument for a program (p. 16); use global techniques when complexity theory and the formulation's nonconvexity, read from each function's convexity and inequality side, say so (p. 17); intuition fails (x log x convex, p. 20).",
+  "assumptions": "Minimization; differentiability for the 30-second view and the tangent and Hessian tests (pp. 3, 13); constraints g(x) <= 0 (pp. 15-16); domains of the gallery functions not stated (pp. 18-19).",
+  "proof_devices": [
+   "Convexity-preserving operations: intersection, linear transformation, projection; positive combinations and maxima (pp. 11, 13)",
+   "Epigraph and indicator characterizations; convex lower level sets, possibly nonconvex upper level sets (pp. 14-15)",
+   "Two-step template for proving a program convex, with an example constraint set and an open question on -sqrt(x1x2) + x1^2 - 3x2 (p. 16)",
+   "Complexity as the argument for global methods, uncited (pp. 8, 17)"
+  ],
+  "experiments": "none",
+  "positioning": "No references in the file; the contrast is with classical optimality conditions and algorithms (p. 4) and with local optimization in general (p. 8).",
+  "writing": "Picture-led teaching voice with questions to the class (pp. 8, 10, 16) and exclamations (pp. 7-8); informal titles (p. 3); complexity claims unhedged and uncited, with no P != NP proviso (p. 8, my reading).",
+  "limits_future": "The outline's application problems (engineering optimization, pooling/blending, multistage programming, molecular design) are not in the file; set recognition is only the definition plus three operations (pp. 1, 9-11); no exercises or answers.",
+  "method_links": [
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Complexity theory as the gate that picks the method class, read the other way: hardness of local optimization and of verifying local optimality is the certificate for global techniques, where Method 6 reads hardness as a brief for bounded heuristics; both refuse an answer without a guarantee.",
+    "pages": "pp. 8, 17"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "convexity audit before choosing a global method",
+    "evidence": "Decide local against global by classifying every nonlinear function's convexity and the side of the inequality it occurs on; a convexity proof template; a warning that intuition fails (x log x is convex). Teaching voice only.",
+    "pages": "pp. 15-17, 20"
+   }
+  ],
+  "transferable": [
+   "Teach the three sources of nonconvexity in MINLP with one picture each: multimodal objective, discrete region, nonconvex region under a convex objective (pp. 2, 5-7)",
+   "A two-step convexity proof for a program: feasible set as an intersection of lower level sets of convex functions, then the objective by preserving operations (pp. 15-16)",
+   "A formulation audit deciding whether global techniques are needed: each nonlinear function's convexity and the side of its inequality; check unfamiliar functions instead of trusting intuition (pp. 17, 20)"
+  ],
+  "coauthors": "none named; no author line in the file (p. 1 is the outline); attributed by the work list's provenance (his UIUC group site, course cee498)",
+  "quotes": [
+   {
+    "text": "Given a local solution, there is no way to ascertain how much better the global solution might be",
+    "page": 8
+   },
+   {
+    "text": "Certificate for usage of GO techniques comes from complexity theory",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "id": "H018",
+  "year": "2002",
+  "title": "Global optimization course notes, lecture 2: stochastic versus deterministic methods, convex outer-approximation, branch and bound, finiteness, branch-and-reduce",
+  "read_level": "full",
+  "contribution": "The method lecture of his 2002 course: stochastic methods (convergence in probability as time goes to infinity) against deterministic ones (finite termination at an epsilon-global optimum), convex hulls and envelopes, branch and bound as a prototype whose relaxation, branching and node-selection choices implementations must specify, its three convergence conditions, factorable decomposition and bilinear relaxations, and a five-node trace of min -x1 - x2 s.t. x1x2 <= 4 on the separable relaxation (the BARON manuals' Example 1), which my replay reproduces; the outline's node selection, finiteness and branch-and-reduce items are not in the file.",
+  "problem_entry": "Stochastic methods converge only in probability as running time goes to infinity on a compact domain; deterministic ones terminate finitely at an epsilon-global optimum (p. 2); his approach is branch and bound + convexification among three deterministic families (p. 3).",
+  "key_idea": "Branch and bound on convex outer approximations and underestimators, hull and envelope as the tightest ones (pp. 4-8); B&B is a prototype until relaxation, branching and node selection are specified (p. 9); convergence by consistent bounding, bound-improving selection and (not necessary) exhaustive partitioning (p. 10); factorable decomposition with auxiliary variables and separable or McCormick bilinear relaxations (pp. 11-14); a worked tree (pp. 15-22).",
+  "assumptions": "Compact domain for the stochastic statement (p. 2); finite bounds for McCormick and the example (pp. 13, 15-22); factorable functions only (p. 12); convergence conditions stated without a problem class (p. 10); node relaxations are convex QPs, how they are solved not discussed (pp. 17, 20-21).",
+  "proof_devices": [
+   "Convergence checklist: consistent bounding, bound-improving selection, exhaustive partitioning flagged as not necessary (p. 10)",
+   "Extremal definitions: hull as the smallest convex outer approximation, envelope as the highest convex underestimator (pp. 5, 7)",
+   "Separable reformulation x1x2 <= 4 iff (x1 + x2)^2 - x1^2 - x2^2 <= 8 and node-wise secants of each concave -x_i^2, giving the printed child constraints (pp. 16-17, 20-21; coefficients my reading)",
+   "Branching-variable argument: branching on x1 leaves (6, 0.89) feasible, on x2 it does not, because the x1 secant is exact at its bound x1 = 6 (p. 18; reason my reading)"
+  ],
+  "experiments": "One worked example (pp. 15-22): root L = -6.89 at (6, 0.89), U = -6.67; branch x2 at 2 and the left child at 1; [2, 4] (L = -6.0) and [1, 2] (L = -6.46) fathomed, [0, 1] left open at L = -6.68 (p. 22). My replay reproduces every value (-6.899, -6.7446, -6, -6.6847, -6.4641; the last only under x2 >= 1); exact open gap 0.018, no tolerance stated; the 2000 manual prints the same tree and claims proof within absolute tolerance 0.01 after 5 iterations (S077 p. 27), true only for the rounded values shown (-6.68 vs -6.67); McCormick's envelope would be exact at the root (4x1 + 6x2 <= 28, optimum (6, 2/3); my computation).",
+  "positioning": "No references in the file; his approach among three deterministic families (p. 3); his convex extensions listed beside six classical relaxation families (p. 11); stochastic methods described by their guarantee, without criticism (p. 2).",
+  "writing": "Questions with one-word answers (pp. 9, 18); definitions in parallel pairs closed by one-line glosses (pp. 5, 7); slips: Protoype (p. 9), the the and comverges (p. 10), child problems printed with the root's bound 0 <= x2 <= 4 (pp. 20-21), the left child's value printed 6.74556 without its sign against -(1 + sqrt 33) = -6.74456 (p. 20, my computation).",
+  "limits_future": "The outline's node selection strategies, finiteness issues and branch and reduce (p. 1) are not in the file, which ends with the example's tree (p. 22); INDEX lists a third lecture (H019) not read here; the example's last node is left open.",
+  "method_links": [],
+  "new_pattern_candidates": [
+   {
+    "pattern": "B&B as a prototype whose three choices make the algorithm",
+    "evidence": "Branch and bound is not a formal algorithmic specification: the relaxation technique, branching strategy and node selection rule are unspecified, and implementations must spell them out.",
+    "pages": "p. 9"
+   }
+  ],
+  "transferable": [
+   "Classify global methods by the guarantee they give at finite time, not by their mechanics (p. 2)",
+   "When specifying a B&B, state its three free choices explicitly: relaxation, branching rule, node selection (p. 9)",
+   "Branch-and-bound convergence as a three-item checklist, exhaustiveness flagged as not necessary (p. 10)",
+   "Relax a factorable function by one auxiliary variable per operation, then relax each univariate or bilinear piece (pp. 12-13)",
+   "At each node replace each concave square by its secant over the node's interval; the child relaxations follow mechanically (pp. 16-17, 20-21)",
+   "Branch on the variable whose relaxation error at the relaxed point is nonzero; branching where the underestimator is already exact leaves the point feasible (p. 18)",
+   "Trace one tiny problem through every node with each child's relaxation written out, so students can recompute every bound (pp. 17-22)"
+  ],
+  "coauthors": "none named; no author line in the file (p. 1 is the outline); attributed by the work list's provenance (his UIUC group site, course cee498)",
+  "quotes": [
+   {
+    "text": "Implementations must spell these out clearly",
+    "page": 9
+   },
+   {
+    "text": "As running time approaches infinity the probability of convergence approaches one",
+    "page": 2
+   }
+  ]
+ }
+]
