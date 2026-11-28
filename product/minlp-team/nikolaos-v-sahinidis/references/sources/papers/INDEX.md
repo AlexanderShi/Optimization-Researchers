@@ -32,7 +32,7 @@
 | 20 | S020 | 2020 | A deep reinforcement learning approach for chemical production scheduling | Computers & Chemical Engineering | 267 | journal | — | no-oa |  | core | abstract |
 | 21 | S021 | 1989 | Optimization model for long range planning in the chemical industry | Computers & Chemical Engineering | 264 | journal | — | no-oa |  | core | metadata |
 | 22 | S022 | 2016 | Computer-aided molecular design: An introduction and review of tools, applications, and solution techniques | Chemical Engineering Research and Design | 259 | journal | arXiv | txt | 38 | core | carded |
-| 23 | S023 | 1991 | Convergence properties of generalized Benders decomposition | Computers & Chemical Engineering | 228 | journal | — | no-oa |  | core | abstract |
+| 23 | S023 | 1991 | Convergence properties of generalized Benders decomposition | Computers & Chemical Engineering | 228 | journal | manual | txt | 41 | core | abstract |
 | 24 | S024 | 2001 | Computational complexity of heat exchanger network synthesis | Computers & Chemical Engineering | 218 | journal | manual | txt | 38 | core | carded |
 | 25 | S025 | 1999 | A Lagrangian approach to the pooling problem | Industrial & Engineering Chemistry Research | 213 | journal | manual | txt | 17 | core | carded |
 | 26 | S026 | 1991 | MINLP model for cyclic multiproduct scheduling on continuous parallel lines | Computers & chemical engineering | 209 | journal | — | no-oa |  | core | metadata |
@@ -45,7 +45,7 @@
 | 33 | S033 | 2009 | Paclitaxel delivery from PLGA foams for controlled release in post-surgical chemotherapy against glioblastoma multiforme | Biomaterials | 168 | journal | — | no-oa |  | supplement | abstract |
 | 34 | S034 | 2020 | Or-gym: A reinforcement learning library for operations research problems | arXiv preprint arXiv:2008.06319 | 157 | preprint | arXiv | txt | 29 | supplement | carded |
 | 35 | S035 | 2003 | Design of alternative refrigerants via global optimization | AIChE Journal | 157 | journal | manual | txt | 15 | supplement | carded |
-| 36 | S036 | 1991 | Reformulation of multiperiod MILP models for planning and scheduling of chemical processes | Computers & Chemical Engineering | 156 | journal | — | no-oa |  | supplement | abstract |
+| 36 | S036 | 1991 | Reformulation of multiperiod MILP models for planning and scheduling of chemical processes | Computers & Chemical Engineering | 156 | journal | manual | txt | 60 | supplement | abstract |
 | 37 | S037 | 2003 | Global optimization of multiplicative programs | Journal of Global Optimization | 147 | journal | — | no-oa |  | supplement | abstract |
 | 38 | S038 | 2019 | Mixed-integer nonlinear programming 2018 | Optimization and Engineering | 144 | journal | manual | txt | 6 | supplement | carded |
 | 39 | S039 | 2015 | A combined first-principles and data-driven approach to model building | Computers & Chemical Engineering | 142 | journal | manual | txt | 40 | supplement | carded |
@@ -63,7 +63,7 @@
 | 51 | S051 | 1995 | Global optimization algorithms for chip layout and compaction | Engineering Optimization+ A35 | 99 | journal | — | no-oa |  | supplement | abstract |
 | 52 | S052 | 2013 | Uncertainty Quantification in CO2 Sequestration Using Surrogate Models from Polynomial Chaos Expansion | Industrial & Engineering Chemistry Research | 95 | journal | unpaywall | txt | 35 | supplement | carded |
 | 53 | S053 | 2002 | Global optimization of 0-1 hyperbolic programs | Journal of Global Optimization | 95 | journal | manual | txt | 32 | supplement | carded |
-| 54 | S054 | 1992 | Reformulation of the multiperiod MILP model for capacity expansion of chemical processes | Operations Research | 93 | journal | — | no-oa |  | supplement | abstract |
+| 54 | S054 | 1992 | Reformulation of the multiperiod MILP model for capacity expansion of chemical processes | Operations Research | 93 | journal | manual | txt | 61 | supplement | abstract |
 | 55 | S055 | 2018 | A global MINLP approach to symbolic regression | Mathematical Programming | 87 | journal | — | no-oa |  | core | abstract |
 | 56 | S056 | 2017 | A COSMO-based approach to computer-aided mixture design | Chemical Engineering Science | 83 | journal | — | no-oa |  | supplement | abstract |
 | 57 | S057 | 2002 | Global optimization and constraint satisfaction: The branch-and-reduce approach | International Workshop on Global Optimization and Constraint Satisfaction | 81 | conference | — | no-oa |  | supplement | metadata |
@@ -71,7 +71,7 @@
 | 59 | S059 | 2015 | Global optimization of nonconvex problems with multilinear intermediates | Mathematical Programming Computation | 73 | journal | — | no-oa |  | core | abstract |
 | 60 | S060 | 2013 | Convex envelopes generated from finitely many compact convex sets | Mathematical Programming | 72 | journal | — | no-oa |  | supplement | abstract |
 | 61 | S061 | 1995 | Heuristic bounds and test problem generation for the time-dependent traveling salesman problem | Transportation Science | 70 | journal | — | no-oa |  | supplement | abstract |
-| 62 | S062 | 1991 | Multiperiod investment model for processing networks with dedicated and flexible plants | Industrial & Engineering Chemistry Research | 69 | journal | — | no-oa |  | supplement | abstract |
+| 62 | S062 | 1991 | Multiperiod investment model for processing networks with dedicated and flexible plants | Industrial & Engineering Chemistry Research | 69 | journal | manual | txt | 34 | supplement | abstract |
 | 63 | S063 | 2022 | Review and comparison of algorithms and software for mixed-integer derivative-free optimization | Journal of Global Optimization | 68 | journal | manual | txt | 30 | core | carded |
 | 64 | S064 | 1996 | An exact solution approach for the time‐dependent traveling‐salesman problem | Naval Research Logistics (NRL) | 66 | journal | — | no-oa |  | supplement | abstract |
 | 65 | S065 | 2018 | COSMO‐based computer‐aided molecular/mixture design: A focus on reaction solvents | AIChE Journal | 65 | journal | — | no-oa |  | supplement | abstract |
@@ -193,7 +193,7 @@
 | 181 | S191 | 2021 | BARON user manual v. 2021.1. 13 | The Optimization Firm (BARON user manual) | 5 | report | manual | txt | 30 | supplement | carded |
 | 182 | S192 | 2018 | Institute for the design of advanced energy systems process systems engineering framework (IDAES PSE framework) | Lawrence Berkeley National Laboratory (LBNL), Berkeley, CA (United States) | 5 | report | — | no-oa |  | supplement | abstract |
 | 183 | S193 | 2018 | BARON 18.5. 9: Global Optimation of Mixed-integer Nonlinear Programs | Users manual | 5 | report | — | no-oa |  | supplement | metadata |
-| 184 | S194 | 2014 | Global optimization with GAMS/BARON | — | 5 | talk | — | no-oa |  | skip | — |
+| 184 | S194 | 2003 | Global optimization with GAMS/BARON | — | 5 | talk | manual | txt | 24 | supplement | — |
 | 185 | S195 | 2013 | Developing Surrogate Models for CO2 Sequestration Using Polynomial Chaos Expansion | National Energy Technology Laboratory-Energy Data eXchange; NETL | 5 | report | manual | txt | 24 | supplement | carded |
 | 186 | S196 | 2012 | A review of LU factorisation in the simplex algorithm | International Journal of Mathematics in Operational Research | 5 | journal | — | no-oa |  | supplement | abstract |
 | 187 | S197 | 2009 | Optimization techniques in molecular structure and function elucidation | Computers & chemical engineering | 5 | journal | — | no-oa |  | core | abstract |
@@ -250,7 +250,7 @@
 | 238 | S257 | 2003 | CENTER FOR ADVANCED PROCESS DECISION-MAKING | — | 1 | other | — | no-oa |  | skip | metadata |
 | 239 | S258 | 2003 | Global Optimization with GAMS Applications and Performance | — | 1 | talk | — | no-oa |  | skip | — |
 | 240 | S261 | 2001 | Chemical process planning | Encyclopedia of Optimization | 1 | chapter | — | no-oa |  | supplement | metadata |
-| 241 | S263 | 1989 | MINLP model for multiproduct scheduling on continuous parallel lines | Carnegie Mellon University | 1 | report | — | no-oa |  | supplement | abstract |
+| 241 | S263 | 1989 | MINLP model for multiproduct scheduling on continuous parallel lines | Carnegie Mellon University | 1 | report | manual | txt | 48 | supplement | abstract |
 | 242 | S264 | 2026 | Multiparametric optimization based decision making approach in energy systems planning under uncertainty | Applied Energy | — | journal | — | no-oa |  | core | abstract |
 | 243 | S265 | 2026 | Novel MINLP Formulation and Global Optimization Algorithm for Symbolic Regression | 2026 AIChE Annual Meeting | — | talk | — | no-oa |  | skip | — |
 | 244 | S266 | 2026 | A Large-Scale Benchmarking of Derivative-Free Optimization and Its Applications In Self-Driving Laboratories | 2026 AIChE Annual Meeting | — | talk | — | no-oa |  | skip | — |
@@ -391,5 +391,18 @@
 | 379 | H011 | 2018 | Announcement: Howard Rosenbrock Prize 2017 | Optimization and Engineering | — | journal | manual | txt | 2 | supplement | carded |
 | 380 | H012 | 2021 | Announcement: Howard Rosenbrock Prize 2020 | Optimization and Engineering | — | journal | manual | txt | 2 | supplement | carded |
 | 381 | H013 | 2014 | Cooling Crystallization Solvent Design | Test problems for SO and DFO algorithms (group website) | — | report | url | txt | 3 | supplement | carded |
+| 382 | H014 | 2003 | Global Optimization with Baron | GAMS Global Optimization Workshop, Washington, DC (talk slides, GAMS presentation archive) | — | talk | manual | txt | 42 | supplement | — |
+| 383 | H015 | 2002 | Global Optimization and Constraint Satisfaction: The Branch-and-Reduce Approach (talk slides) | COCOS'02 (Global Constrained Optimization and Constraint Satisfaction), France (talk slides, GAMS presentation archive) | — | talk | manual | txt | 54 | supplement | — |
+| 384 | H017 | 2002 | Global optimization course notes, lecture 1: global versus local optimality, application problems, convex sets and functions | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 20 | supplement | — |
+| 385 | H018 | 2002 | Global optimization course notes, lecture 2: stochastic versus deterministic methods, convex outer-approximation, branch and bound, finiteness, branch-and-reduce | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 22 | supplement | — |
+| 386 | H019 | 2002 | Global optimization course notes, lecture 3: acceleration techniques, BARON core and user modules, algorithmic options, available software | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 26 | supplement | — |
+| 387 | H020 | 2002 | Global Optimization: Theory, Algorithms, Software, Applications (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 52 | supplement | — |
+| 388 | H021 | 2002 | Range reduction and probing (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 4 | supplement | — |
+| 389 | H022 | 2002 | Applications of global optimization (course slides) | course 'cee498' on his UIUC group site archimedes.scs.uiuc.edu (Internet Archive copy) | — | other | manual | txt | 10 | supplement | — |
+| 390 | H023 | 2017 | The ALAMO approach to machine learning: Best subset selection, adaptive sampling, and constrained regression (talk slides) | UConn Institute for Advanced Systems Engineering distinguished lecture (talk slides) | — | talk | manual | txt | 52 | supplement | — |
+| 391 | H024 | 2021 | Spectral relaxations for global optimization of mixed-integer quadratic programs (talk slides) | talk slides posted by the TRR 154 research centre (FAU Erlangen-Nürnberg) | — | talk | manual | txt | 36 | supplement | — |
+| 392 | H025 | 2013 | ALAMO user manual and installation guide v. 2013.10.0 | ALAMO documentation on his CMU group site archimedes.cheme.cmu.edu (Internet Archive copy) | — | report | manual | txt | 12 | supplement | — |
+| 393 | H026 | 2015 | ALAMO user manual and installation guide v. 2015.9.18 | ALAMO documentation on his CMU group site archimedes.cheme.cmu.edu (Internet Archive copy) | — | report | manual | txt | 17 | supplement | — |
+| 394 | X001 | 2020 | Novel Relaxation Techniques for Global Optimization of NLPs and MINLPs | PhD thesis, Carnegie Mellon University (advisor N. V. Sahinidis) | — | thesis | manual | txt | 160 | supplement | — |
 
-381 works · txt 115 · pdf 0 · no-oa 266
+394 works · txt 134 · pdf 0 · no-oa 260
