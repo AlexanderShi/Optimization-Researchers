@@ -13,16 +13,16 @@
 | 1 | S001 | 2013 | Derivative-free optimization: a review of algorithms and comparison of software implementations | Journal of Global Optimization | 1942 | journal | manual | txt | 47 | core | carded |
 | 2 | S002 | 2004 | Optimization under uncertainty: state-of-the-art and opportunities | Computers & chemical engineering | 1788 | journal | manual | txt | 36 | core | carded |
 | 3 | S003 | 2005 | A polyhedral branch-and-cut approach to global optimization | Mathematical programming | 1755 | journal | manual | txt | 25 | core | carded |
-| 4 | S004 | 1996 | BARON: A general purpose global optimization software package | Journal of global optimization | 1137 | journal | — | no-oa |  | core | abstract |
+| 4 | S004 | 1996 | BARON: A general purpose global optimization software package | Journal of global optimization | 1137 | journal | manual | txt | 5 | core | abstract |
 | 5 | S005 | 2013 | Convexification and global optimization in continuous and mixed-integer nonlinear programming: theory, algorithms, software, and applications | Springer Science & Business Media | 1124 | book | — | no-oa |  | core | abstract |
 | 6 | S006 | 2004 | Global optimization of mixed-integer nonlinear programs: A theoretical and computational study | Mathematical programming | 836 | journal | manual | txt | 29 | core | carded |
 | 7 | S007 | 2016 | Simulation optimization: a review of algorithms and applications | Annals of Operations Research | 820 | journal | arXiv | txt | 28 | core | carded |
 | 8 | S008 | 1995 | Global optimization of nonconvex NLPs and MINLPs with applications in process design | Computers & Chemical Engineering | 785 | journal | — | no-oa |  | core | abstract |
-| 9 | S009 | 2014 | Learning surrogate models for simulation‐based optimization | AIChE Journal | 645 | journal | — | no-oa |  | core | abstract |
+| 9 | S009 | 2014 | Learning surrogate models for simulation‐based optimization | AIChE Journal | 645 | journal | manual | txt | 38 | core | abstract |
 | 10 | S010 | 2002 | A critical review and annotated bibliography for heat exchanger network synthesis in the 20th century | Industrial & Engineering Chemistry Research | 614 | journal | manual | txt | 82 | core | carded |
 | 11 | S011 | 2012 | OPTI: lowering the barrier between open source optimizers and the industrial MATLAB user | Foundations of computer-aided process operations | 526 | other | — | no-oa |  | skip | metadata |
 | 12 | S012 | 2005 | BARON 7.2. 5: Global optimization of mixed-integer nonlinear programs | User's manual | 520 | report | manual | txt | 13 | core | carded |
-| 13 | S013 | 1996 | A branch-and-reduce approach to global optimization | Journal of global optimization | 516 | journal | — | no-oa |  | core | abstract |
+| 13 | S013 | 1996 | A branch-and-reduce approach to global optimization | Journal of global optimization | 516 | journal | manual | txt | 34 | core | abstract |
 | 14 | S014 | 2004 | A finite branch-and-bound algorithm for two-stage stochastic integer programs | Mathematical Programming | 371 | journal | manual | txt | 23 | core | carded |
 | 15 | S015 | 2011 | GPU-BLAST: using graphics processors to accelerate protein sequence alignment | Bioinformatics | 343 | journal | manual | txt | 7 | core | carded |
 | 16 | S016 | 1996 | Optimization in process planning under uncertainty | Industrial & Engineering Chemistry Research | 293 | journal | — | no-oa |  | core | abstract |
@@ -30,7 +30,7 @@
 | 18 | S018 | 2011 | Semidefinite relaxations for quadratically constrained quadratic programming: A review and comparisons | Mathematical programming | 286 | journal | manual | txt | 29 | core | carded |
 | 19 | S019 | 1998 | Robust process planning under uncertainty | Industrial & Engineering Chemistry Research | 286 | journal | — | no-oa |  | core | abstract |
 | 20 | S020 | 2020 | A deep reinforcement learning approach for chemical production scheduling | Computers & Chemical Engineering | 267 | journal | — | no-oa |  | core | abstract |
-| 21 | S021 | 1989 | Optimization model for long range planning in the chemical industry | Computers & Chemical Engineering | 264 | journal | — | no-oa |  | core | metadata |
+| 21 | S021 | 1989 | Optimization model for long range planning in the chemical industry | Computers & Chemical Engineering | 264 | journal | manual | txt | 47 | core | metadata |
 | 22 | S022 | 2016 | Computer-aided molecular design: An introduction and review of tools, applications, and solution techniques | Chemical Engineering Research and Design | 259 | journal | arXiv | txt | 38 | core | carded |
 | 23 | S023 | 1991 | Convergence properties of generalized Benders decomposition | Computers & Chemical Engineering | 228 | journal | manual | txt | 41 | core | abstract |
 | 24 | S024 | 2001 | Computational complexity of heat exchanger network synthesis | Computers & Chemical Engineering | 218 | journal | manual | txt | 38 | core | carded |
@@ -102,7 +102,7 @@
 | 90 | S090 | 2020 | On the impact of running intersection inequalities for globally solving polynomial optimization problems | Mathematical programming computation | 39 | journal | manual | txt | 30 | supplement | carded |
 | 91 | S091 | 2018 | An efficient strategy for the activation of MIP relaxations in a multicore global MINLP solver | Journal of Global Optimization | 39 | journal | — | no-oa |  | supplement | abstract |
 | 92 | S092 | 2013 | Design of heat-transfer media components for retail food refrigeration | Industrial & Engineering Chemistry Research | 39 | journal | — | no-oa |  | supplement | abstract |
-| 93 | S093 | 1996 | Planning of chemical process networks via global concave minimization | Global optimization in engineering design | 39 | chapter | — | no-oa |  | supplement | abstract |
+| 93 | S093 | 1996 | Planning of chemical process networks via global concave minimization | Global optimization in engineering design | 39 | chapter | manual | txt | 32 | supplement | abstract |
 | 94 | S094 | 1995 | Computational trends and effects of approximations in an MILP model for process planning | Industrial & engineering chemistry research | 39 | journal | — | no-oa |  | supplement | abstract |
 | 95 | S095 | 2004 | BARON: The GAMS solver manual | GAMS Development Corporation, Washington, DC | 38 | report | manual | txt | 12 | supplement | carded |
 | 96 | S096 | 2000 | An improved decomposition algorithm for optimization under uncertainty | Computers & Chemical Engineering | 38 | journal | — | no-oa |  | supplement | metadata |
@@ -162,7 +162,7 @@
 | 150 | S155 | 2019 | Forty years of Computers and Chemical Engineering: Analysis of the field via text mining techniques | Computers & Chemical Engineering | 10 | journal | — | no-oa |  | supplement | abstract |
 | 151 | S156 | 2011 | Optimization of imc-pid tuning parameters for adaptive control: part 1 | Computer Aided Chemical Engineering | 10 | conference | — | no-oa |  | supplement | metadata |
 | 152 | S157 | 2005 | Establishing a master's degree programme in bioinformatics: challenges and opportunities | IEE Proceedings-Systems Biology | 10 | journal | — | no-oa |  | supplement | abstract |
-| 153 | S158 | 2021 | A triangulation and fill-reducing initialization procedure for the simplex algorithm | Mathematical Programming Computation | 9 | journal | — | no-oa |  | supplement | abstract |
+| 153 | S158 | 2021 | A triangulation and fill-reducing initialization procedure for the simplex algorithm | Mathematical Programming Computation | 9 | journal | manual | txt | 18 | supplement | abstract |
 | 154 | S159 | 2015 | BARON user manual v. 15.6. 5 | The Optimization Firm | 9 | report | manual | txt | 30 | supplement | carded |
 | 155 | S160 | 2012 | SAS-Pro: Simultaneous residue assignment and structure superposition for protein structure alignment | PloS one | 9 | journal | unpaywall | txt | 10 | supplement | carded |
 | 156 | S161 | 2008 | SnB version 2.3: triplet sieve phasing for centrosymmetric structures | Applied Crystallography | 9 | journal | manual | txt | 10 | supplement | carded |
@@ -178,7 +178,7 @@
 | 166 | S174 | 2011 | An integer programming approach to DNA sequence assembly | Computational Biology and Chemistry | 7 | journal | — | no-oa |  | supplement | abstract |
 | 167 | S175 | 2005 | BARON: A global optimization software | Հայաստանի ԱՀ ՀՀ ԻԵՄ ՀՀ Կ Ա Տ ՀՀ Ա Ե Ա | 7 | report | — | no-oa |  | supplement | metadata |
 | 168 | S176 | 1997 | Globally optimal robust control of large scale sheet and film processes | Proceedings of the 1997 American Control Conference (Cat. No. 97CH36041) 3... | 7 | conference | — | no-oa |  | supplement | abstract |
-| 169 | S178 | 1995 | BARON: An all-purpose global optimization software package | Report number UILU {ENG {95 {4002, Department of Mechanical and Industrial... | 7 | report | — | no-oa |  | supplement | metadata |
+| 169 | S178 | 1995 | BARON: An all-purpose global optimization software package | Report number UILU {ENG {95 {4002, Department of Mechanical and Industrial... | 7 | report | manual | txt | 9 | supplement | metadata |
 | 170 | S179 | 2022 | Transfer learning in information criteria-based feature selection | Journal of Machine Learning Research | 6 | journal | arXiv | txt | 106 | supplement | skimmed |
 | 171 | S180 | 2021 | Decomposition in derivative-free optimization | Journal of Global Optimization | 6 | journal | — | no-oa |  | supplement | abstract |
 | 172 | S181 | 2020 | An industrial application of deep reinforcement learning for chemical production scheduling | Machine Learning for Engineering Modeling, Simulation, and Design Workshop... | 6 | conference | manual | txt | 6 | supplement | carded |
@@ -405,4 +405,4 @@
 | 393 | H026 | 2015 | ALAMO user manual and installation guide v. 2015.9.18 | ALAMO documentation on his CMU group site archimedes.cheme.cmu.edu (Internet Archive copy) | — | report | manual | txt | 17 | supplement | — |
 | 394 | X001 | 2020 | Novel Relaxation Techniques for Global Optimization of NLPs and MINLPs | PhD thesis, Carnegie Mellon University (advisor N. V. Sahinidis) | — | thesis | manual | txt | 160 | supplement | — |
 
-394 works · txt 134 · pdf 0 · no-oa 260
+394 works · txt 141 · pdf 0 · no-oa 253
