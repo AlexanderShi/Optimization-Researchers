@@ -381,14 +381,17 @@
    "cites": 286,
    "doi": "10.1021/ie970694t",
    "arxiv": null,
-   "urls": [],
+   "urls": [
+    "http://web.archive.org/web/19970723021236id_/http://archimedes.me.uiuc.edu:80/s-ahmed1/ro.ps"
+   ],
    "kind": "journal",
    "dup_of": null,
    "sources": [
     "scholar",
     "crossref",
     "homepage"
-   ]
+   ],
+   "note": "full text read is the authors' submitted manuscript of 19 June 1997 (26 pp.), PostScript ro.ps from Ahmed's directory on the group's UIUC server, Internet Archive capture of 1997-07-23, converted with Ghostscript; cite pages as [S019 preprint p. N]"
   },
   {
    "id": "S020",
@@ -602,7 +605,8 @@
    "doi": "10.1007/s12532-018-0138-5",
    "arxiv": null,
    "urls": [
-    "https://doi.org/10.1007/S12532-018-0138-5"
+    "https://doi.org/10.1007/S12532-018-0138-5",
+    "http://web.archive.org/web/20210429220145id_/https://dominoweb.draco.res.ibm.com/reports/rc25385.pdf"
    ],
    "kind": "journal",
    "dup_of": null,
@@ -610,7 +614,8 @@
     "scholar",
     "dblp",
     "homepage"
-   ]
+   ],
+   "note": "full text read is IBM Research Report RC25385 (WAT1305-077), 28 May 2013, 38 pp., from IBM's report server via the Internet Archive capture of 2021-04-29; the 2018 journal version may differ in detail; cite pages as [S030 TR p. N]"
   },
   {
    "id": "S031",
@@ -1020,14 +1025,17 @@
    "cites": 99,
    "doi": "10.1080/03052159508941259",
    "arxiv": null,
-   "urls": [],
+   "urls": [
+    "http://web.archive.org/web/19970722212859/http://archimedes.me.uiuc.edu:80/sigma/papers/ds.ps"
+   ],
    "kind": "journal",
    "dup_of": null,
    "sources": [
     "scholar",
     "crossref",
     "homepage"
-   ]
+   ],
+   "note": "full text is PARTIAL: the authors' manuscript ds.ps (printed from Microsoft Word on 27 Feb 1996, 37 pp.) from his UIUC group site, but both Internet Archive captures are zero-filled after byte 81,408, so only pages 1-7 survive (title, abstract, introduction, problem statement, start of the model); cite pages as [S051 manuscript p. N]; the complete article is on the manual-download list (tandfonline)"
   },
   {
    "id": "S052",
@@ -1178,7 +1186,8 @@
    "doi": "10.1007/s12532-014-0073-z",
    "arxiv": null,
    "urls": [
-    "https://doi.org/10.1007/S12532-014-0073-Z"
+    "https://doi.org/10.1007/S12532-014-0073-Z",
+    "http://web.archive.org/web/20240416183357id_/https://dominoweb.draco.res.ibm.com/reports/rc25318.pdf"
    ],
    "kind": "journal",
    "dup_of": null,
@@ -1186,7 +1195,8 @@
     "scholar",
     "dblp",
     "homepage"
-   ]
+   ],
+   "note": "full text read is IBM Research Report RC25318 (WAT1210-050), 12 Oct. 2012, 35 pp. (page 1 is the IBM cover), from IBM's report server via the Internet Archive capture of 2024-04-16; cite pages as [S059 TR p. N]"
   },
   {
    "id": "S060",
@@ -2709,14 +2719,17 @@
    "cites": 17,
    "doi": "10.1002/aic.690430914",
    "arxiv": null,
-   "urls": [],
+   "urls": [
+    "http://web.archive.org/web/19970722212604id_/http://archimedes.me.uiuc.edu:80/sigma/papers/lsgap.ps"
+   ],
    "kind": "journal",
    "dup_of": null,
    "sources": [
     "scholar",
     "crossref",
     "homepage"
-   ]
+   ],
+   "note": "full text read is the authors' revised manuscript of 9 May 1997 (24 pp.), PostScript lsgap.ps from his UIUC group site, Internet Archive capture of 1997-07-22, converted with Ghostscript; cite pages as [S138 manuscript p. N]"
   },
   {
    "id": "S139",
@@ -3414,7 +3427,7 @@
    "sources": [
     "scholar"
    ],
-   "note": "BARON documentation record; venue string garbled on Scholar"
+   "note": "BARON documentation record; venue string garbled on Scholar; the T3.3 chase of 2026-11-28 matched this row, probably but not certainly, to the GAMS/BARON manual of 31 March 2005 (BARON 7.2.5), whose file is byte-identical to S012's and S185's; not attached (one text per work)"
   },
   {
    "id": "S176",
@@ -8018,6 +8031,63 @@
     "kilthub"
    ],
    "note": "external document: a thesis he advised (the student's voice; evidence of the group's work and of what went into BARON, not his own words); 160 pp., April 2020; fetched through the figshare API 2026-11-28; its acknowledgments were read in T1 (04-mentorship)"
+  },
+  {
+   "id": "H027",
+   "title": "Recourse properties of process planning under uncertainty",
+   "authors": "S. Ahmed, N. V. Sahinidis",
+   "venue": "preprint on his UIUC group site archimedes.me.uiuc.edu (Internet Archive copy)",
+   "year": 1996,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://web.archive.org/web/19970112033659id_/http://archimedes.me.uiuc.edu:80/sigma/papers/as.ps"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "note dated 21 Oct. 1996, 13 pp. (dvips; PostScript as.ps, Internet Archive capture of 1997-01-12, converted with ps2pdf -dSAFER on 2026-11-28); it analyses the decomposition algorithm that S096 improves on: a precursor of S096, not S096 itself (found by the T3.3 chase of 2026-11-28); not on Scholar"
+  },
+  {
+   "id": "H028",
+   "title": "Computational complexity of the process planning problem",
+   "authors": "S. Ahmed, N. V. Sahinidis",
+   "venue": "preprint on the group's UIUC server archimedes.me.uiuc.edu (Internet Archive copy)",
+   "year": 1997,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://web.archive.org/web/19970723021051id_/http://archimedes.me.uiuc.edu:80/s-ahmed1/complexity.ps"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "note dated Feb. 1997, 8 pp.: the process planning problem is NP-hard (capacitated lot sizing and knapsack special cases); PostScript complexity.ps from Ahmed's directory, Internet Archive capture of 1997-07-23, converted with ps2pdf -dSAFER on 2026-11-28; a precursor of part of S088 (found by the T3.3 chase of 2026-11-28); not on Scholar"
+  },
+  {
+   "id": "X002",
+   "title": "Convexification Techniques for Global Optimization of Nonconvex Nonlinear Optimization Problems",
+   "authors": "A. Khajavirad",
+   "venue": "PhD thesis, Carnegie Mellon University, Department of Mechanical Engineering (advisors J. J. Michalek and N. V. Sahinidis)",
+   "year": 2011,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.cmu.edu/me/ddl/publications/2011-Dissertation-Khajavirad.pdf"
+   ],
+   "kind": "thesis",
+   "dup_of": null,
+   "sources": [
+    "web"
+   ],
+   "note": "external document: a thesis he co-advised with J. Michalek (the student's voice; evidence of the group's work, not his own words); 139 pp., PDF of Aug. 2011 posted on the CMU Design Decisions Lab page; its chapters carry the titles of S060 and S067, which have no open text (found by the T3.3 chase of 2026-11-28)"
   }
  ]
 }

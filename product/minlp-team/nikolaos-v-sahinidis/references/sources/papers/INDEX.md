@@ -28,7 +28,7 @@
 | 16 | S016 | 1996 | Optimization in process planning under uncertainty | Industrial & Engineering Chemistry Research | 293 | journal | — | no-oa |  | core | abstract |
 | 17 | S017 | 2017 | The ALAMO approach to machine learning | Computers & Chemical Engineering | 290 | journal | arXiv | txt | 19 | core | carded |
 | 18 | S018 | 2011 | Semidefinite relaxations for quadratically constrained quadratic programming: A review and comparisons | Mathematical programming | 286 | journal | manual | txt | 29 | core | carded |
-| 19 | S019 | 1998 | Robust process planning under uncertainty | Industrial & Engineering Chemistry Research | 286 | journal | — | no-oa |  | core | abstract |
+| 19 | S019 | 1998 | Robust process planning under uncertainty | Industrial & Engineering Chemistry Research | 286 | journal | manual | txt | 26 | core | abstract |
 | 20 | S020 | 2020 | A deep reinforcement learning approach for chemical production scheduling | Computers & Chemical Engineering | 267 | journal | — | no-oa |  | core | abstract |
 | 21 | S021 | 1989 | Optimization model for long range planning in the chemical industry | Computers & Chemical Engineering | 264 | journal | manual | txt | 47 | core | metadata |
 | 22 | S022 | 2016 | Computer-aided molecular design: An introduction and review of tools, applications, and solution techniques | Chemical Engineering Research and Design | 259 | journal | arXiv | txt | 38 | core | carded |
@@ -39,7 +39,7 @@
 | 27 | S027 | 2018 | Exploiting integrality in the global optimization of mixed-integer nonlinear programming problems with BARON | Optimization Methods and Software | 207 | journal | — | no-oa |  | supplement | abstract |
 | 28 | S028 | 2002 | Convex extensions and envelopes of lower semi-continuous functions | Mathematical programming | 197 | journal | manual | txt | 17 | supplement | carded |
 | 29 | S029 | 2003 | An approximation scheme for stochastic integer programs arising in capacity expansion | Operations Research | 195 | journal | manual | txt | 40 | supplement | carded |
-| 30 | S030 | 2018 | A hybrid LP/NLP paradigm for global optimization relaxations | Mathematical Programming Computation | 180 | journal | — | no-oa |  | core | abstract |
+| 30 | S030 | 2018 | A hybrid LP/NLP paradigm for global optimization relaxations | Mathematical Programming Computation | 180 | journal | manual | txt | 38 | core | abstract |
 | 31 | S031 | 2019 | QPLIB: a library of quadratic programming instances | Mathematical Programming Computation | 172 | journal | unpaywall | txt | 42 | core | carded |
 | 32 | S032 | 2001 | Semidefinite relaxations of fractional programs via novel convexification techniques | Journal of Global Optimization | 170 | journal | manual | txt | 22 | supplement | carded |
 | 33 | S033 | 2009 | Paclitaxel delivery from PLGA foams for controlled release in post-surgical chemotherapy against glioblastoma multiforme | Biomaterials | 168 | journal | — | no-oa |  | supplement | abstract |
@@ -60,7 +60,7 @@
 | 48 | S048 | 2013 | Optimization‐based framework for computer‐aided molecular design | AIChE Journal | 123 | journal | — | no-oa |  | supplement | abstract |
 | 49 | S049 | 2010 | GPU computing with Kaczmarz's and other iterative algorithms for linear systems | Parallel computing | 112 | journal | — | no-oa |  | supplement | abstract |
 | 50 | S050 | 2014 | Carbon capture simulation initiative: a case study in multiscale modeling and new challenges | Annual review of chemical and biomolecular engineering | 109 | journal | — | no-oa |  | supplement | abstract |
-| 51 | S051 | 1995 | Global optimization algorithms for chip layout and compaction | Engineering Optimization+ A35 | 99 | journal | — | no-oa |  | supplement | abstract |
+| 51 | S051 | 1995 | Global optimization algorithms for chip layout and compaction | Engineering Optimization+ A35 | 99 | journal | manual | txt | 7 | supplement | abstract |
 | 52 | S052 | 2013 | Uncertainty Quantification in CO2 Sequestration Using Surrogate Models from Polynomial Chaos Expansion | Industrial & Engineering Chemistry Research | 95 | journal | unpaywall | txt | 35 | supplement | carded |
 | 53 | S053 | 2002 | Global optimization of 0-1 hyperbolic programs | Journal of Global Optimization | 95 | journal | manual | txt | 32 | supplement | carded |
 | 54 | S054 | 1992 | Reformulation of the multiperiod MILP model for capacity expansion of chemical processes | Operations Research | 93 | journal | manual | txt | 61 | supplement | abstract |
@@ -68,7 +68,7 @@
 | 56 | S056 | 2017 | A COSMO-based approach to computer-aided mixture design | Chemical Engineering Science | 83 | journal | — | no-oa |  | supplement | abstract |
 | 57 | S057 | 2002 | Global optimization and constraint satisfaction: The branch-and-reduce approach | International Workshop on Global Optimization and Constraint Satisfaction | 81 | conference | — | no-oa |  | supplement | metadata |
 | 58 | S058 | 2000 | Applications of global optimization to process and molecular design | Computers & Chemical Engineering | 74 | journal | manual | txt | 30 | supplement | carded |
-| 59 | S059 | 2015 | Global optimization of nonconvex problems with multilinear intermediates | Mathematical Programming Computation | 73 | journal | — | no-oa |  | core | abstract |
+| 59 | S059 | 2015 | Global optimization of nonconvex problems with multilinear intermediates | Mathematical Programming Computation | 73 | journal | manual | txt | 35 | core | abstract |
 | 60 | S060 | 2013 | Convex envelopes generated from finitely many compact convex sets | Mathematical Programming | 72 | journal | — | no-oa |  | supplement | abstract |
 | 61 | S061 | 1995 | Heuristic bounds and test problem generation for the time-dependent traveling salesman problem | Transportation Science | 70 | journal | — | no-oa |  | supplement | abstract |
 | 62 | S062 | 1991 | Multiperiod investment model for processing networks with dedicated and flexible plants | Industrial & Engineering Chemistry Research | 69 | journal | manual | txt | 34 | supplement | abstract |
@@ -143,7 +143,7 @@
 | 131 | S134 | 2020 | GPU parameter tuning for tall and skinny dense linear least squares problems | Optimization Methods and Software | 17 | journal | manual | txt | 23 | supplement | carded |
 | 132 | S135 | 2020 | Industrial text analytics for reliability with derivative-free optimization | Computers & Chemical Engineering | 17 | journal | — | no-oa |  | supplement | abstract |
 | 133 | S137 | 2002 | Exact algorithms for global optimization of mixed-integer nonlinear programs | Handbook of Global Optimization: Volume 2 | 17 | chapter | — | no-oa |  | supplement | metadata |
-| 134 | S138 | 1997 | Bridging the gap between heuristics and optimization: Capacity expansion case | AIChE journal | 17 | journal | — | no-oa |  | supplement | abstract |
+| 134 | S138 | 1997 | Bridging the gap between heuristics and optimization: Capacity expansion case | AIChE journal | 17 | journal | manual | txt | 24 | supplement | abstract |
 | 135 | S139 | 2014 | Evaluation of rapid performance reservoir models for quantitative risk assessment | Energy Procedia | 16 | journal | — | no-oa |  | supplement | abstract |
 | 136 | S140 | 2012 | Global optimization of nonlinear least-squares problems by branch-and-bound and optimality constraints | Top | 15 | journal | — | no-oa |  | supplement | abstract |
 | 137 | S141 | 1996 | A finite algorithm for global minimization of separable concave programs | State of the Art in Global Optimization: Computational Methods and… | 15 | conference | — | no-oa |  | supplement | abstract |
@@ -404,5 +404,8 @@
 | 392 | H025 | 2013 | ALAMO user manual and installation guide v. 2013.10.0 | ALAMO documentation on his CMU group site archimedes.cheme.cmu.edu (Internet Archive copy) | — | report | manual | txt | 12 | supplement | — |
 | 393 | H026 | 2015 | ALAMO user manual and installation guide v. 2015.9.18 | ALAMO documentation on his CMU group site archimedes.cheme.cmu.edu (Internet Archive copy) | — | report | manual | txt | 17 | supplement | — |
 | 394 | X001 | 2020 | Novel Relaxation Techniques for Global Optimization of NLPs and MINLPs | PhD thesis, Carnegie Mellon University (advisor N. V. Sahinidis) | — | thesis | manual | txt | 160 | supplement | — |
+| 395 | H027 | 1996 | Recourse properties of process planning under uncertainty | preprint on his UIUC group site archimedes.me.uiuc.edu (Internet Archive copy) | — | preprint | manual | txt | 13 | supplement | — |
+| 396 | H028 | 1997 | Computational complexity of the process planning problem | preprint on the group's UIUC server archimedes.me.uiuc.edu (Internet Archive copy) | — | preprint | manual | txt | 8 | supplement | — |
+| 397 | X002 | 2011 | Convexification Techniques for Global Optimization of Nonconvex Nonlinear Optimization Problems | PhD thesis, Carnegie Mellon University, Department of Mechanical Engineering (advisors J. J. Michalek and N. V. Sahinidis) | — | thesis | manual | txt | 139 | supplement | — |
 
-394 works · txt 141 · pdf 0 · no-oa 253
+397 works · txt 149 · pdf 0 · no-oa 248
