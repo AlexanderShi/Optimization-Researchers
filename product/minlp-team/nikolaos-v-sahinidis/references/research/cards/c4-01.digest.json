@@ -1,0 +1,152 @@
+[
+ {
+  "id": "S021",
+  "year": "1989",
+  "title": "Optimization model for long range planning in the chemical industry",
+  "read_level": "full",
+  "contribution": "Presents a compact multiperiod MILP for process selection, capacity expansion and shut-down in chemical process networks, implemented in the GAMS-based program MULPLAN, and compares branch and bound, flow-cover cutting planes, two Benders partitions and a heuristic certified by LP and restricted-model bounds on three examples, concluding that cuts plus branch and bound is the most promising and Benders has little promise (read in the 1988 report version EDRC-06-41-88).",
+  "problem_entry": "Long-range planning of chemical process networks under changing prices and demands; stochastic models judged too expensive, so a deterministic multiperiod MILP run over scenarios; large networks (200 binaries, most alternatives feasible) need faster methods so that many scenarios can be studied (pp. 5-6, 9-10).",
+  "key_idea": "Total capacity as a variable of its own gives a smaller model than Grossmann and Santibanez (1980); around branch and bound: LP-rounding lower bounds as an objective cut and MILP-derived caps on the number of expansions, Van Roy-Wolsey flow cover cuts by greedy knapsack separation, Benders with the capacities moved into the master (less relaxed, subproblem separable by period), and a heuristic certified by the LP bound and a one-expansion restricted upper bound (pp. 7-18).",
+  "assumptions": "Linear mass balances in the main product; fixed-charge linear investment costs; known discounted data per period; uncertainty only as separate deterministic scenarios; the expansion-count MILP and the UB2 bound rely on the absence of per-period capital limits, and UB2's validity is argued in one paragraph, not proved (pp. 5-7, 9-11, 17, 21).",
+  "proof_devices": [
+   "Feasibility by construction: LB1 (all nonzero LP binaries set to one) and LB2 (one expansion at the first active period at the maximum required capacity) are feasible plans, used as the objective cut NPV >= max{LB1, LB2} (eq. 11, p. 10)",
+   "Counting bound from a small auxiliary MILP per process: the largest number of expansions whose total cost stays below one maximum-capacity expansion at the worst cost coefficients (eq. 12, pp. 10-11)",
+   "Upper bound from an optimistic restriction: one expansion in period 1 at the cheapest cost coefficients (eq. 22, p. 17), turned into the a posteriori gap (UB - NPV^H)/UB (eq. 25, pp. 17-18)",
+   "Valid inequalities imported, not proved: Van Roy-Wolsey generalized flow covers with exact separation as knapsack problems (pp. 12-13); the greedy separation heuristic is checked only empirically (p. 26)"
+  ],
+  "experiments": "Three examples, data held in an MS thesis and a progress report (pp. 19, 21). Examples 1-2 (9 and 40 binaries): on an IBM-3083 with MPSX branch and bound is fastest (2.6-3.0 s against 32-77 s for the Benders variants on Example 1) and the cuts slow all four timed runs (+36-71%, my computation) while closing 12-24% of the root gap (computed) and cutting branches from 183 to 140 on the largest case (Tables 9-10; branch counts from LINDO); Benders II needs 25-37% fewer iterations than Benders I, whose master bound stays at the LP value 1246.5 for 15 of 19 iterations (Tables 11-12). Example 3 (148 binaries): heuristic 2530.6 against LINDO's best 2381.5 after 2 h on a VAX 11/780, gap 8.4% to the LP bound and 2.9% to UB2; MPSX on an IBM-3090 later optimal in 35, 9.5 and 8 minutes, optimum not reported (pp. 18-22, 36-39).",
+  "positioning": "Earlier planning approaches size-limited, dynamic programming ineffective at scale; smaller than Grossmann and Santibanez (1980); cuts placed in the Crowder-Johnson-Padberg and Van Roy-Wolsey strong-formulation line, Benders after Benders (1962) and Geoffrion (1972); compares only its own strategies, no rival code; 3 of 19 references from Grossmann's group (pp. 5, 7, 11, 14, 20-21, 27-28).",
+  "writing": "Hedged and scoped verdicts ('somewhat limited', 'seem to indicate', 'it would seem'); the cutting planes' limits stated specifically; two wordings softer or rounder than their tables ('slightly higher' CPU for 11.99 to 16.34 s; 'almost 40%' fewer iterations for 25-37% per scenario); abstract framed by scenario use rather than speed (pp. 4, 14, 20-23, 36, 38).",
+  "limits_future": "Stated: the cuts cannot close the gap; results somewhat limited; Benders of little promise. Not stated: Example 3's optimum, times for the bounds and the heuristic, the example data, and which constraints cut the MPSX time (Example 3 has no investment limits). Later threads (my linking): the fixed-charge planning class returns in BARON's FCP and PES modules and planning under uncertainty in two-stage stochastic form (pp. 14, 21-23; S004 preprint p. 4; H027 p. 3).",
+  "method_links": [
+   {"method": "Method 6", "relation": "variant", "note": "1988, Grossmann corresponding, before the 1995-2004 line: the aim is stated ('heuristic methods for which the quality of the solution can be asserted') and step 5 practised (the heuristic value reported with LP and restricted-model bounds, gap 8.4% then 2.9%), but there is no complexity classification and no analytical guarantee, and the true gap stays unreported although the optimum was computed.", "pages": "pp. 16-18, 21-22"},
+   {"method": "Method 1", "relation": "variant", "note": "Root-only MILP form of cheap inference before enumeration (step 6): the incumbent turned into an objective cut (eq. 11) and expansion counts capped by auxiliary MILPs (eq. 12) to cut the gap and the branch-and-bound effort; applied once, not at nodes, not dual-based, and not enough for LINDO to finish Example 3 in 2 h.", "pages": "pp. 10-11, 21-22"},
+   {"method": "Method 5", "relation": "variant", "note": "Time is measured and the losses printed (the cuts slowed all four timed runs by 36-71%, my computation), yet the stronger formulation is recommended on gap closed, branch and pivot counts and one large run (35, 9.5, 8 minutes): strength, not bound per second, settles the trade-off.", "pages": "pp. 20-23, 36-37"},
+   {"method": "Method 2", "relation": "variant", "note": "MULPLAN writes the model in GAMS, runs branch and bound by default and switches the alternative strategies on by option, which yields the on/off comparisons of Tables 9-12; but it is a Grossmann-group program serving this paper, not the long-lived production solver.", "pages": "pp. 18, 36-39"}
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "From one LP relaxation solution build two rounding lower bounds (keep every expansion the LP opens; keep one expansion at the first active period at full required capacity) and add the better as an objective cut (pp. 10, 21)",
+   "Cap how often a fixed-charge activity can occur with a small MILP per activity (total cost of k expansions at most one maximum expansion at the worst coefficients) and add the cap to the model (pp. 10-11, 21)",
+   "Get an upper bound from an optimistic restriction (all capacity at once, in period 1, at the cheapest cost coefficients) and report the a posteriori gap (UB - NPV^H)/UB with the heuristic (pp. 17-18, 22)",
+   "When a Benders master is too relaxed, move the continuous linking variables into it; compare partitions by iterations and by per-iteration bound traces (pp. 15-16, 20-21, 38-39)",
+   "Print the upper and lower bound of every decomposition variant per iteration; a master bound that sits at the LP relaxation value for most iterations diagnoses a too-relaxed master (Table 12, p. 39)",
+   "On an instance the exact method cannot finish, report the cheap heuristic beside the exact method's best value at the time limit and the bound gap (pp. 21-22)",
+   "Separate generalized flow covers by a knapsack heuristic: fix items at their 0/1 LP values, test whether one more item suffices, then add greedily (Appendix B, p. 26)"
+  ],
+  "coauthors": "I. E. Grossmann (first and corresponding author of the 1988 report), R. E. Fornari, M. Chathrathi; the 1989 journal version lists Sahinidis first",
+  "quotes": [
+   {"text": "It is useful, however, to also consider heuristic methods for which the quality of the solution can be asserted as shown in this section.", "page": 16},
+   {"text": "Benders decomposition in its various forms would seem to have little promise.", "page": 23}
+  ]
+ },
+ {
+  "id": "S023",
+  "year": "1991",
+  "title": "Convergence properties of generalized Benders decomposition",
+  "read_level": "full",
+  "contribution": "Proves that GBD needs only the cut at the optimum when an MINLP's convex NLP relaxation has zero gap (generalizing Magnanti and Wong's convex-hull result), and shows, through a value-function interpretation, a two-variable example and a theorem that local minima carry over to the projected problem, that GBD on nonconvex problems may miss the global optimum and stop at a point that is not even a local minimum (read in the 1990 report version EDRC 06-89-90).",
+  "problem_entry": "Benders and GBD not uniformly successful, including on the authors' own planning MILP (S021) and planning MINLP; Geoffrion's finite-convergence theorems are silent on the number of iterations and the point of convergence, and each silence gets a section (pp. 7, 13).",
+  "key_idea": "A saddle-point argument makes the optimal point's cut sufficient for a zero-gap convex relaxation (Theorem 6); GBD is outer approximation of the projected value function, whose Lagrangian supports underestimate it only if it is convex; nonconvexity is inherited by the projected problem (Theorems 8-9), so cuts can be invalid and the limit point wrong (pp. 14, 19-24, 28-33).",
+  "assumptions": "Theorem 6: relaxation jointly convex with an integral alternative optimum; the proof takes the subproblem multiplier equal to the relaxation's, a choice where multipliers are not unique (my reading); Theorem 9: compact convex X, continuity, convexity in x, a Slater point, a unique inner optimum; the master's recast assumes a convex v(y) (pp. 10, 14, 23, 28).",
+  "proof_devices": [
+   "Saddle-point chain LBD >= L(x*, y, p*) >= L(x*, y*, p*) = f(x*, y*) = UBD over y in [0, 1], hence over {0, 1} (Appendix A, pp. 28-29)",
+   "Value-function geometry: cuts are Lagrangian local supports of the perturbation function, globally valid exactly when it is convex (p. 20); the same support applied to a convex relaxation underlies PD1 range reduction (lineage my inference)",
+   "Closed-form projected function of a two-variable instance, v(y) = -6 - y then -4/y - y, nonconvex, with the start-to-limit-point map (PD8 smallest decisive counterexample) (pp. 18-21)",
+   "Parametric LP in the objective row: the projected bilinear program is piecewise-linear concave (Theorem 8, p. 30)",
+   "Hogan's continuity of the feasible map plus Berge's maximum theorem give an upper semicontinuous solution map, so local minimizers carry over to the projected problem (Theorem 9, pp. 31-33)",
+   "Formulations with equal integer solutions compared by big-M choice: LP bound 5.6 against 7 (zero gap), four GBD iterations against one (pp. 16-17)"
+  ],
+  "experiments": "No computational study; three worked examples: a zero-gap MINLP (2 iterations from a non-optimal start, 1 from the optimum, Table 1), an MILP with loose and tight big-M (4 against 1 iterations, Table 2), a nonconvex NLP from three starts (y = 4 stays at -5; y = 1.25 ends at the non-local y = 0.1563; Table 3); my replay of the cuts reproduces Table 3 and shows the y = 0 run stopping with the master bound (-5) above the incumbent (-6, at the non-local y = 0), while the text names y = 4 as its outcome (pp. 15-21, 34-36).",
+  "positioning": "Builds on Geoffrion 1970-72 throughout; generalizes Theorem 4 of Magnanti and Wong (1981); sides with Geoffrion and Graves (1974) on reformulation; critiques Floudas, Aggarwal and Ciric (1989): no mathematical guarantee, and their successes explained by test problems with a single local minimizer; the own failure is cited to a 1989 paper that the reference list gives as an MILP reformulation; 5 of 34 references are his (pp. 7, 13-17, 22, 25-27).",
+  "writing": "A rigorous derivation first, so the hidden convexity assumption can be pointed at later; results in the abstract and the roadmap; 'obvious corollaries'; an exclamation mark at the punchline; numbered remarks for the negative results; one lead-in ('the same number of local minima') states more than Theorem 9's direction; the conclusions are numbered 6 with no Section 5 (pp. 4, 7-10, 14, 21-24).",
+  "limits_future": "Stated: Theorem 6 needs zero gap, otherwise several iterations even from the optimum; no global guarantee in the nonconvex case. Not offered: a remedy for nonconvex problems, tests on real models, a measure of tightness short of zero gap. No future work stated; the negative result precedes his global-optimization line (pp. 16, 24).",
+  "method_links": [],
+  "new_pattern_candidates": [
+   {"pattern": "Failure case of the standard decomposition, explained before the fix", "evidence": "existing candidate, now at full-text level: GBD fails on a two-variable nonconvex NLP (Table 3); mechanism: Lagrangian cuts are valid only for a convex projected function, and local minima carry over to it (Theorem 9); scope: convex case (Theorem 7), bilinear programs (Theorem 8); the fix is not in this paper.", "pages": "pp. 18-24, 36"}
+  ],
+  "transferable": [
+   "Read the classical convergence theorem for what it does not say (iteration count, limit point) and make each silence a section (p. 13)",
+   "Show that a decomposition can fail with a two-variable instance whose subproblem is an LP with a closed-form value function; plot v(y) and map each start to its limit point (pp. 18-21)",
+   "Prove one-cut termination by the chain master constraint, Lagrangian, saddle-point inequality, strong duality (Appendix A, pp. 28-29)",
+   "When a rival's method reaches the global optimum from every start, check whether its test problems have a single local minimizer (p. 22)",
+   "Compare formulations for a decomposition by relaxation gap at equal integer solutions, e.g. big-M from the problem data against a loose M (pp. 16-17)",
+   "Replay a small published run in a few lines of code; a lower bound that ends above the incumbent is the visible symptom of invalid cuts (Table 3, p. 36; p. 20)"
+  ],
+  "coauthors": "I. E. Grossmann (corresponding author)",
+  "quotes": [
+   {"text": "This property indicates the importance of developing tight formulations for integer programs.", "page": 4},
+   {"text": "Although finite convergence of generalized Benders decomposition is guaranteed by Theorem 5, the algorithm in the nonconvex case: (i) may fail to identify the global optimum, (ii) may converge to a point which is not even a local optimum.", "page": 24}
+  ]
+ },
+ {
+  "id": "H027",
+  "year": "1996",
+  "title": "Recourse properties of process planning under uncertainty",
+  "read_level": "full",
+  "contribution": "Shows that the BD/GQ decomposition algorithm of Ierapetritou and Pistikopoulos (1994) for two-stage stochastic process planning solves a relaxation when it restricts the probability space, so its answer can be infeasible unless (relatively) complete recourse holds, and enforces that property instead through feasibility cuts over the whole support or a priori worst-case constraints.",
+  "problem_entry": "A planning design must stay feasible in every scenario (otherwise uncontrollable plants, unmet demand, violated hard constraints); a recently proposed algorithm, also used for design and scheduling, is checked for that guarantee (pp. 1-2, 5).",
+  "key_idea": "Restricting the probability space to the realizations for which the current plan is feasible relaxes the induced constraint set (Proposition 2), exactly only under recourse (Proposition 3); repair at the first-stage set: feasibility cuts over the whole support with its extreme points among the evaluation points, or a priori worst-case copies of the recourse constraints (pp. 9-12).",
+  "assumptions": "Two-stage stochastic LP with fixed recourse and a known distribution; in the planning model uncertainty only in bounds, linear in omega, with independent components; the extreme-point argument is cited (by my reading it needs a convex set of feasible realizations); example omega ~ U(0, 30) (pp. 1-3, 5, 7, 11).",
+  "proof_devices": [
+   "Set-inclusion propositions with one-line proofs: recourse makes the solution set X1 (Proposition 1); a restricted support yields a relaxation (Proposition 2); equality under recourse (Proposition 3) (pp. 5, 9)",
+   "Step-by-step run of the algorithm on a two-variable instance to a false termination UB = LB = 20 at a plan infeasible for omega > 20 (PD8) (pp. 7-8)",
+   "Worst-case aggregation of random bounds on copies of the recourse variables: largest lower bound, smallest upper bound over the support (p. 11)",
+   "Reduction argument against the method's novelty: where the algorithm is correct, its distinctive step is unnecessary (p. 12)"
+  ],
+  "experiments": "n/a: the hand-run example (restricted support [0, 20], five Gauss points, UB = LB = 20) is the only computation; the feasible optimum x = (0, 30) at cost 30 is my reconstruction from the inequality directions implied on pp. 7-8 (pp. 7-8).",
+  "positioning": "Targets Ierapetritou and Pistikopoulos (1994, and its 1995-96 uses; 3 of 14 references); places BD/GQ inside the L-shaped method with exactly two differences; notes Monte Carlo (Liu and Sahinidis 1996) as the cheaper expectation, then sets quadrature aside; sorts two-stage methods by whether they need relatively complete recourse; feasibility tools from Straub and Grossmann and from Swaney and Grossmann (pp. 5-7, 10-13).",
+  "writing": "Short note with a roadmap paragraph; an 'only if' claim in the abstract; measured critique ('may fail ... in certain cases'), categorical close ('the only meaningful way'); demonstration, explanation, repair, rather than subsumption (pp. 1-2, 7-12).",
+  "limits_future": "Stated: the a priori construction depends on problem structure ('There is no standard rule'). Not stated: computations with the repaired algorithm; the 2^k extreme points to check for k independent components (my inference). No future work stated; continued in S096 (2000), whose metadata lists Pistikopoulos as a co-author (pp. 11-12).",
+  "method_links": [],
+  "new_pattern_candidates": [
+   {"pattern": "Failure case of the standard decomposition, explained before the fix", "evidence": "existing candidate, all three parts in one full text: failure on a two-variable example (section 6), mechanism by Propositions 2-3 (the restricted support gives a relaxation), fix by first-stage feasibility cuts or a priori recourse constraints (section 8).", "pages": "pp. 7-12"}
+  ],
+  "transferable": [
+   "When an algorithm restricts the uncertainty set to where the current decision is feasible, prove whether the restricted problem is a relaxation; if it is, its termination certifies nothing without (relatively) complete recourse (Propositions 2-3, p. 9)",
+   "In any feasibility check for linear recourse over a box support, include the extreme points of the support among the evaluation points (p. 11)",
+   "Enforce relatively complete recourse a priori by adding copies of the recourse variables with worst-case bounds (largest lower, smallest upper over the support) to the first stage, when uncertainty enters only bounds, linearly and independently (p. 11)",
+   "Refute an algorithm with the smallest instance that breaks it, writing out every step of the run (pp. 7-8)",
+   "Sort the literature by the assumption your result concerns, so the reader sees which methods it affects (p. 10)"
+  ],
+  "coauthors": "Shabbir Ahmed (first author); Sahinidis corresponding",
+  "quotes": [
+   {"text": "This paper points out that a recently proposed algorithm by Ierapetritou and Pistikopoulos (1994) for the solution of 2S-SLP arising from chemical process planning problems, may fail to satisfy the feasibility requirements of the problem in certain cases.", "page": 2},
+   {"text": "This is the only meaningful way to approach the problem as otherwise solutions might be obtained that are not feasible for certain realizations of the random parameters.", "page": 12}
+  ]
+ },
+ {
+  "id": "S004",
+  "year": "1996",
+  "title": "BARON: A general purpose global optimization software package",
+  "read_level": "full",
+  "contribution": "Announces BARON in 1995: branch and bound integrated with range-reduction tests, many duality-based, applied to every subproblem before and after its relaxation, a core that accepts user bounding subroutines and five no-coding modules for special nonconvex classes, released free by ftp, with one large solved instance per module and seven months of access statistics (read in the author's preprint).",
+  "problem_entry": "Engineering analysis and design need global solutions of nonconvex models; entered as a tool: an expandable general-purpose code to support research on global optimization algorithms and their applications (p. 1).",
+  "key_idea": "Branch and bound with a wide variety of range-reduction tests at every subproblem in pre- and post-processing, duality-based tests on convex relaxations with duals, heuristic approximate solution of the bound problems, compound branching; a core with user subroutines plus specialized modules (pp. 2-3).",
+  "assumptions": "A relaxation that underestimates the objective and encloses the feasible set, solved by a conventional algorithm; duality tests need it convex and solved with its dual; variable bounds in four of the five modules (the linear multiplicative one has linear constraints with sign-constrained factors instead); OSL and MINOS 5.4 as subsolvers (pp. 1-4).",
+  "proof_devices": [
+   "n/a (software note, no proofs of its own): finite termination within epsilon cited to ref. [6] (S013) and exact finite termination for linearly constrained concave minimization cited to ref. [8] (p. 2)"
+  ],
+  "experiments": "Table I: one instance per module at epsilon = 10^-6 on an IBM RS/6000 66 MHz PowerPC (linear multiplicative 200 x 200 in 4 min; separable concave QP 50 x 500 in 6; fixed charge 417/745 in 7; power economies of scale 331/505 in 5); no baselines, names or failures, details deferred to refs. [6]-[8]; Table II: 997 ftp accesses March-September 1995 (EDU 662, COM 90, others 245; USA 382, Europe 386, others 229) (pp. 4-5).",
+  "positioning": "No rival named; implicit contrast with problems thought to need parallel or distributed computers, now run on a workstation; 6 of 8 references from his group, the others the OSL and MINOS manuals (pp. 4-5).",
+  "writing": "Software-note genre: abstract with the download address, problem classes as displayed programs, one results table and one usage table, a confident capability sentence, an invitation for comments (pp. 1-5).",
+  "limits_future": "Stated: the general core needs user coding. Free use and distribution if not sold or built into commercial products; platform builds, source availability not stated; no failures or comparisons; future only more platforms on request (pp. 2, 4-5).",
+  "method_links": [
+   {"method": "Method 1", "relation": "evidence", "note": "Stated, sole, 1995: reduction tests applied to every subproblem in pre- and post-processing, the sentence SKILL.md quotes from the 2000 manual (S077 p. 20) word for word, so the stated rule dates from this preprint; duality-based tests on a convex relaxation with duals (step 2) and heuristic solution of the bound problems (rationing, steps 1 and 4).", "pages": "p. 2"},
+   {"method": "Method 2", "relation": "evidence", "note": "Stated aim of 1995: software to support research in the development of global optimization algorithms and their applications, the early form of the 2019 platform for experimentation; four group application papers run on it; a public dated release with test problems; a core with user exits (DM6).", "pages": "pp. 1-2, 4-5"},
+   {"method": "Method 4", "relation": "variant", "note": "1995 form: capability claimed from one instance per module with sizes and minutes only, no baseline, comparisons deferred to the cited papers; certified-optimum benchmarks and portfolio verdicts come much later.", "pages": "p. 4"}
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "State the solver's contract as one assumption (a relaxation that underestimates and encloses, plus a conventional algorithm for it), so a new problem class plugs in by supplying its relaxation (pp. 1-2)",
+   "Run the reduction tests both before and after each node's relaxation solve, not only at the root (p. 2)",
+   "Ship ready modules that need no coding beside a general core with user subroutines, taking the modules' classes from the group's application papers (pp. 2-4)",
+   "Write a software note as: download address in the abstract, problem classes as displayed programs, one table of large solved instances with tolerance and machine, release date, licence terms and a dated access log by domain and region (pp. 1-5)"
+  ],
+  "coauthors": "none (sole author)",
+  "quotes": [
+   {"text": "These tests are applied to every subproblem of the search tree in pre- and post-processing steps to contract the search space and reduce the relaxation gap.", "page": 2},
+   {"text": "Any global optimization problem can therefore be solved with BARON so long as lower and upper bounding subroutines are provided by the user.", "page": 2}
+  ]
+ }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "S030",
+    "year": "2018",
+    "title": "A hybrid LP/NLP paradigm for global optimization relaxations",
+    "read_level": "full",
+    "contribution": "In the May 2013 IBM report version (TR), extends BARON's polyhedral relaxations with cuts and bounds for convex and quasi-convex intermediates that composition rules miss and with safe cuts and verified LP answers, and adds a per-node convexity detector that hands nodes proven convex to KKT-checked local NLP solvers chosen online, raising the problems BARON 12.0 solves within 500 s from 864 to 1100 of 1599 (pp. 2-34).",
+    "problem_entry": "Audits the group's own polyhedral doctrine once it is 'the dominant approach in global optimization practice': factorable relaxation misses convexity outside composition rules (x log x, sqrt(1 + x^2)), LP branch-and-cut runs even on convex problems at orders of magnitude the cost of gradient methods, and LP solvers make false claims on ill-conditioned relaxations; grounds as in 2004-05, local NLP solvers slower and more failure-prone (pp. 2-6, 12, 14).",
+    "key_idea": "Use cheaply recognized convexity twice: inside the LP relaxation (six new primitive classes, recognition in the lifted space, gradient cuts only when violated, convexity-based bounds, quasi-convex level-set cuts, safe cuts and verified LP answers) and around it (a per-node convexity detector; at nodes proven convex a local NLP solver, picked by an online win/loss rank and started from a crude LP solution, gives the bound if its answer passes a KKT test, else polyhedral fallback); the LP relaxation stays at every node not proven convex (pp. 6-22).",
+    "assumptions": "Factorable models with functions BARON parses (trigonometric and error functions removed) and finite bounds; differentiability for gradient cuts; six convexity classes stated without proofs; convex node = convex objective and inequalities, affine equalities; the detector is sufficient, not complete (symbolic, numerical PSD test for quadratics); KKT acceptance within tolerances, directed rounding not mentioned; constants (safe-cut window, fixing threshold, rank cap, streak length, prior ranks) not given; the cone rewrite needs x0 >= 0, not stated (my reading) (pp. 5-22).",
+    "proof_devices": [
+      "Chain-rule projection: under Lemma 1's monotonicity, tangent cuts of the decomposed z = g(y), y = f(x) project onto the supporting hyperplane of g(f(x)), so recursive relaxation already exploits composition-rule convexity and new cuts target only the rest (Lemma 1, p. 5)",
+      "Recognition in the lifted space: a relation that is univariate convex in auxiliary variables (y4 = sqrt(1 + y1^2)) is outer-approximated by its hull though the original-space function fits no class (Remark 2, p. 7)",
+      "Completing the square on the eigenbasis: system (3) gives c, and +/- sqrt((alpha + sum_j lambda_j c_j^2)/lambda_i) - c_i bounds v_i^T x, the minimum-volume bounding box of a convex quadratic sublevel set (pp. 9-10)",
+      "Convex rewrite of a quasi-concave signomial level set: prod x_i^a_i >= alpha becomes x_j >= (prod_{i != j} x_i^a_i / alpha)^(-1/a_j), convex by Class 1(ii), whose tangent cuts off the LP point (Lemmas 2-3, proof of part (i) only, pp. 10-11)",
+      "Weak duality as a rescue: the dual objective of a dual-feasible but slightly infeasible LP is a valid bound; prune only on a Farkas certificate; LB = max(L(x, nu), LP bound) for a dual-feasible NLP pair (pp. 12-13, 22)",
+      "Subspace-dimension count: a quadratic with p negative eigenvalues has at most n - p free variables in any convex restriction, since an (n - p + 1)-dimensional coordinate subspace meets the negative eigenspace (Lemma 4, p. 19)",
+      "Usefulness counts: bilinear programs are convex only once they reduce to LPs; n_r = n_c + n_o switches the detector off; QCQP convexity is bound-independent, so stored fixed-variable patterns prove convexity for supersets (pp. 19-20)",
+      "n/a: no convergence, finiteness or complexity analysis; the detector's overhead is measured, not bounded (Table 5, p. 27)"
+    ],
+    "experiments": "1599 problems (980 PrincetonLib and 369 GlobalLib NLPs, 250 MINLPLib MINLPs), GAMS 24.0.2, one Xeon X5650 thread, 500 s, 1e-6 tolerances, GAMS defaults (pp. 22-23). BARON 12.0 vs BARON X (techniques off, MINOS only): on 621 models 346 faster, 195 same, 80 slower (Table 2, p. 24); solved 1100 vs 864 (+37/+15/+8% per library, +27% overall by my computation; pp. 24-25); on 328 unsolved models better incumbent on 215 and lower bound on 210, but on the 58 MINLPLib ones BARON X better on 19 and 21 (Table 4, p. 25); 40% less CPU on 288 (pp. 25-26); component cost under 2% of time (Table 5, p. 27); convex models found at preprocessing solved 237/30/47 vs 137/17/43 (Table 6, p. 27); CPLEX and CLP equally effective; dynamic local search best on the 'optimal' row, but CONOPT alone better on three GlobalLib rows (Table 7, p. 30); 63% and 67% of models without any false LP or NLP claim (Fig. 6, pp. 29-31); against Couenne, Lindo, SCIP, four local and three convex MINLP solvers with EXAMINER re-checks: BARON leads the global solvers on NLPs with no EXAMINER failure, CONOPT and IPOPT faster on large PrincetonLib problems, SCIP leads on MINLPLib, and the lead vanishes when integrality is relaxed (pp. 30-36).",
+    "positioning": "Next step of his own line, credited as the field's standard (polyhedral relaxations of [43, 44] adopted by Couenne, GlobSol and SCIP; [44] as the starting point; his 1996 paper filed under nonlinear relaxations); convexity-detection literature classified as symbolic or numerical, with the context of use as the claimed difference; rivals named by what they lack (QP/QCQP-only detection before the tree, no duals, infeasible answers); 7 of 46 references his, plus Bao's 2007 UIUC MS thesis; no Quesada-Grossmann LP/NLP branch and bound, Bonmin or alphaBB in the references (my check) (pp. 2-3, 14-15, 31-38).",
+    "writing": "Abstract's 'increases by 30%' is +27% (1100 vs 864), mostly PrincetonLib; profile margins of 25% and 20% measure speed to the best value found, not certification (16 and 7 points in Table 8); superlatives paired with same-paragraph losses and a per-class verdict; every device introduced by a small computed example; causal attributions asserted except the SCIP hypothesis, which is tested; a four-sentence conclusion with no limitation; draft traces (template placeholders, typos, an inconsistent example) (pp. 2, 4, 6, 9-11, 14, 16, 23-36).",
+    "limits_future": "Stated, scattered in the body: incomplete convex list; quasi-convex cuts only for signomials; numerical tests too costly in the tree; NLP bounds only at convex nodes, nonlinear relaxations of nonconvex problems deferred; NLP infeasibility claims discarded; detection up to 5 s; degradations on about 12%; small gains on convex MINLPs; no MIP features; weak on large-scale problems (pp. 6, 12, 20, 22, 24, 26-27, 29, 32). Not stated (my reading): unpublished constants, a bundled ablation, no per-instance-best ceiling for the learned rule, no hold-out, x0 >= 0 in the cone rewrite. Future: interval-Hessian eigenvalue bounds, hybrid nonlinear factorable relaxations, infeasibility verification for convex NLPs, MIP techniques in MINLP solvers (pp. 20, 22, 29, 32). The 2018 version adds 142 IBMLib problems (abstract), not read.",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Stated grounds kept (local NLP solvers slower and more failure-prone than LP); NLP bounds admitted only behind checks: convexity proof, KKT test, polyhedral fallback, max(Lagrangian, LP bound), interval extension (DM9); NLP-bound frequency adjusted from observed success (DM10, 2013 form); every LP answer verified (feasibility, dual feasibility, zero gap, Farkas certificates); subsolver false claims counted; the new components' own time priced",
+        "pages": "pp. 3, 12-13, 21-22, 26-30"
+      },
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "Step 7's revision is narrower and earlier than SKILL.md says: written by May 2013 and shipped in BARON 12.0, not 2018; NLP bounds only at nodes whose continuous relaxation is proven convex, LP everywhere else; nonlinear relaxations of nonconvex problems deferred as 'more prone to solver failures'; the 2005 grounds applied to a new class, not reversed",
+        "pages": "pp. 1, 3, 13, 22, 24"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Components implemented in BARON 12.0 and judged against the same version with them off (BARON X); subsolvers swapped inside the code (CPLEX/CLP, five local-search builds); the group's later default protocol (GAMS, one thread, 500 s, 1e-6, Xeon X5650) already in place in May 2013",
+        "pages": "pp. 22, 24, 27-30"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The off-build also restricts local search to MINOS, so the ablation bundles two changes, split only via Table 7's single-solver builds; safe-cut window, fixing threshold, ranks and streak lengths not given, so the module is described but not rebuildable",
+        "pages": "pp. 12, 19, 21, 24, 30"
+      },
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Convexity as a cheap inference that tightens intermediate bounds (x log x; univariate quadratics in feasibility-based reduction; ellipsoid boxes); reduction in turn reveals node convexity ('highly important for our convexity detection scheme'); expensive classification at preprocessing and root, cheap list checks at nodes (DM1)",
+        "pages": "pp. 9-10, 14, 16-20"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Whole public libraries, identical GAMS defaults and limits, independent EXAMINER checks of every solver; but the yardstick is the best value any solver found, not a certified optimum; no developer rounds or hold-out; verdict a winner per problem class, not a covering portfolio",
+        "pages": "pp. 22-23, 30-31, 33-34"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Structure-removal control",
+        "evidence": "SCIP's lead on MINLPLib is attributed to MIP technology and the attribution is tested by relaxing integrality (RMINLPLib, 250 NLPs), where BARON leads the global solvers again",
+        "pages": "p. 32"
+      },
+      {
+        "pattern": "In-tree subsolver portfolio",
+        "evidence": "Local solvers ranked online inside the branch-and-bound tree by win/loss streaks (rank halved after eta wins, doubled after eta losses, most total wins when all ranks are at the cap), a win being a KKT-verified answer for lower bounding and an improved feasible incumbent for upper bounding; judged against each fixed solver, not a per-instance best",
+        "pages": "pp. 21, 28-30"
+      },
+      {
+        "pattern": "Subsolver false-claim census",
+        "evidence": "Per-model distribution of false LP optimality or infeasibility claims and of local-solver claims failing the KKT test over 1599 models (63% and 67% of models with none), beside an independent EXAMINER check of every solver's final answer",
+        "pages": "pp. 29-31, 36"
+      }
+    ],
+    "transferable": [
+      "Certificate-gated fast path: NLP node bound only where the continuous relaxation is proven convex, warm-started from a crude LP solution, accepted only after a KKT test; fallbacks: polyhedral scheme, max(Lagrangian at a dual-feasible pair, LP bound), interval extension; at a convex root try every local solver before branching (pp. 13, 21-22)",
+      "Verify LP answers: primal feasibility, dual feasibility, zero gap; use the dual objective when the primal is slightly infeasible; prune as infeasible only on a Farkas certificate (pp. 12-13)",
+      "Safe cuts: accept a cut only if coefficient magnitudes and ratios lie in [l, u] and |b| <= b-bar; pick tangent-point intervals so that outer-approximation cuts pass; scale cuts to the LP feasibility tolerance (p. 12)",
+      "Before writing cut generators, prove by the chain rule which convexity recursive relaxation already exploits, survey the libraries for the remaining forms, and recognize them in the lifted space (pp. 5-7)",
+      "Tighten intermediate bounds by convexity rather than interval arithmetic (x log x: [-0.368, 1.386] vs [-4.605, 1.386]) and box a convex quadratic's sublevel set along its eigenvectors (pp. 9-10)",
+      "Cut a quasi-concave signomial level set by rewriting it as x_j >= (prod_{i != j} x_i^a_i / alpha)^(-1/a_j), a convex function, and linearizing at the LP point (Lemma 3, p. 11)",
+      "Cheap, self-limiting in-tree analysis: classify at preprocessing, recheck a quadratic only after p_j of its variables are fixed (Lemma 4), cache fixed-variable patterns that proved convexity, switch the detector off when n_r = n_c + n_o, report its time share (pp. 17-20, 27)",
+      "Online subsolver selection by rank halving after eta wins and doubling after eta losses, with role-specific win definitions, compared with each fixed solver per library (pp. 21, 30)",
+      "Split a bundled ablation by adding the one-component build (all techniques with MINOS only) between the off-build and the full build (Tables 3 and 7, pp. 25, 30)",
+      "Test an attribution by removing the structure it relies on: relax integrality to see whether a rival's MINLP lead comes from MIP technology (p. 32)",
+      "Census of subsolver false claims: per-model counts of LP and NLP claims that fail verification, plotted over models beside the number of calls (Fig. 6, pp. 29-31)",
+      "Re-check every competitor's answer with one independent examiner at a looser tolerance than the solvers' own, and disclose when a rival's configuration is stronger than your embedded copy (pp. 30-31)"
+    ],
+    "coauthors": "Aida Khajavirad (first author; IBM T. J. Watson Research Center, Business Analytics and Mathematical Sciences); Sahinidis corresponding author (Carnegie Mellon, Chemical Engineering) (p. 2)",
+    "quotes": [
+      {
+        "text": "Therefore, a practical approach to solve convex problems could first utilize local NLP solvers and, if these solvers fail due to numerical issues, then the algorithm could utilize the more stable but slower polyhedral-based techniques.",
+        "page": 13
+      },
+      {
+        "text": "However, these relaxations often have many more variables and constraints compared to the original problem and are more prone to solver failures.",
+        "page": 22
+      }
+    ]
+  }
+]
