@@ -1,0 +1,514 @@
+[
+ {
+  "id": "S093",
+  "year": "1996",
+  "title": "Planning of chemical process networks via global concave minimization",
+  "read_level": "full",
+  "contribution": "Replaces the binaries of the multiperiod process-planning MILP by concave cost functions (fixed-charge form FCP, power-law form CCP) and solves them in BARON by a finite LP-based branch-and-bound with specialized branching (pseudo-costs scaled by the term's gap, the E = 0 / E > 0 split for fixed charges, maximum-gap points for power laws, incumbent branching and periodic bisection), plus a random process-network generator and a least-squares conversion between the two cost forms. Read in the authors' 1995 preprint.",
+  "problem_entry": "Planning has traditionally been an MILP whose binaries exist mainly to model economies of scale as fixed charges; modelling economies of scale directly by univariate concave costs removes the binaries and admits more realistic cost functions (abstract p. 1; pp. 2, 7).",
+  "key_idea": "Concave programs over the MILP's linear constraints with LP relaxations from secants of separable univariate concave terms (eq. 15, p. 12), branching specialized per cost form (pp. 12-15) and a modifying rule that branches at the incumbent and bisects every N iterations (pp. 15-17).",
+  "assumptions": "Linear mass balances (p. 5); linear sales revenue for simplicity (Remark 2, p. 9); concave univariate costs with a > 0, 0 < b < 1 (p. 8); finite bounds from root preprocessing LPs (p. 11); budget and expansion-count limits excluded from Formulations 3-4 and from all computations (Remark 3, p. 9; pp. 24-31).",
+  "proof_devices": [
+   "FCP finiteness by counting: the E = 0 / E > 0 tree has at most 2^(NP*NT) LP nodes, finite without the modifying rule (p. 17)",
+   "CCP finiteness by contradiction, summarized from Shectman and Sahinidis [9]: best-bound selection keeps the global solution in the current box, maximum-gap branching shrinks it, and the modifying rule branches at the global solution (p. 17)",
+   "convex envelope of a separable sum of univariate concave terms as the sum of their secants (eq. 15, p. 12)",
+   "closed-form maximum-gap point of a*E^b on [l, u] (eq. 17, p. 15) and least-squares conversion formulas between fixed-charge and power costs for l = 0 (p. 24)"
+  ],
+  "experiments": "FORTRAN BARON with OSL Release 2 LPs against OSL on the MILP after tuning OSL's options (pp. 24-26): on 16 literature problems FCP is more than three times faster as a mean of per-problem ratios (mean times 56.2 s against 41.1 s; largest problem 770 s against 638 s) with 4.6 times fewer nodes (Table II, pp. 25-26); FCP beats CCP on the largest problem (638 s against 2153 s) at a 0.3% average value shift (Tables III-IV, pp. 27-28); on 4 x 27 random problems run times tie (21.6 s against 23.1 s, BARON slower on two of four sets) with half the nodes, FCP about four times faster than CCP, denser networks much easier (Tables VI-VIII, pp. 29-31).",
+  "positioning": "Written against the authors' own MILP planning formulations and against OSL, 'a popular integer programming package'; pseudo-costs imported from Benichou et al.; seven of nine references are Sahinidis papers (pp. 1, 6, 12, 32).",
+  "writing": "Abstract and conclusions ('outperforms OSL', 'about one-third of the time taken by OSL') claim more than the tables, which show a per-problem ratio mean and a tie on random problems; a branching rule is said to be proven superior with no numbers (pp. 1, 13, 26, 29-30).",
+  "limits_future": "Random problems behave markedly differently from literature problems, which the authors say begs further investigation; sparse networks are harder, perhaps only among random problems; careful tuning is expected to make the approach still more competitive (p. 30).",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "1995: the specialized planning algorithm is implemented in the general-purpose BARON (FORTRAN version) and the paper describes what the code does; the c4-01 card reads S004's module list as citing this paper for BARON's FCP and PES modules.",
+    "pages": "pp. 2, 9-17, 24"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Called branch-and-reduce, whose domain reduction yields increasingly tighter reformulations, but the stated algorithm has only root preprocessing by bounding LPs and no node reduction step; the acceleration comes from branching.",
+    "pages": "pp. 9-11"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "The own algorithm enters on 16 literature instances plus a generator, against one tuned MILP code, reported per set with the losses; no portfolio, and the authors warn that random instances behave unlike real ones.",
+    "pages": "pp. 25-30"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Transfer integer-programming devices into global optimization",
+    "evidence": "existing candidate: pseudo-cost branching from integer programming specialized for fixed-charge concave programs, scaled by the term's gap at the LP point and by 1/t.",
+    "pages": "pp. 2, 12-13"
+   },
+   {
+    "pattern": "finite branching by exhaustiveness plus incumbent branching",
+    "evidence": "existing candidate, now in full text: the modifying branching rule branches at the incumbent's coordinate when the box contains it and bisects every N iterations; the a2-01 abstract card had only the claim.",
+    "pages": "pp. 15-17"
+   },
+   {
+    "pattern": "structural-knob instance generator",
+    "evidence": "existing candidate: random feasible process networks built from a minimal feasible bipartite graph plus density-controlled arcs; density 0.1, 0.5, 0.9 varied as a knob.",
+    "pages": "pp. 18-21, 29-31"
+   },
+   {
+    "pattern": "price the model's approximations before trusting it",
+    "evidence": "existing candidate: the least-squares conversion between fixed-charge and power-law costs is priced by its shift in optimal values (0.3% average, 3.6% on the largest problem, 0.17% on random sets) before the faster form is recommended.",
+    "pages": "pp. 21-24, 27-30"
+   },
+   {
+    "pattern": "branch at the discontinuity so the term is exact in both children",
+    "evidence": "new: the E = 0 / E > 0 split makes a fixed-charge term exact in both children, so it never re-enters the gap; it makes FCP finite and is the authors' explanation for FCP beating CCP on the largest problem.",
+    "pages": "pp. 14-15, 17, 27"
+   }
+  ],
+  "transferable": [
+   "For a fixed-charge cost written as a concave function with a jump at zero, branch on E = 0 against E > 0 and impose the fixed charge in the right child: the term is linear in both children and never re-enters the gap (pp. 14-15, 17).",
+   "For a univariate concave term on [l, u], branch at the maximum secant-gap point, which minimizes the children's total gap area; for a*E^b it is ((u^b - l^b)/(b(u - l)))^(1/(b - 1)) (eq. 17, p. 15).",
+   "Score branching candidates by average pseudo-costs times the term's current gap at the relaxation point, with a 1/t weight in multiperiod models (eq. 16, p. 13).",
+   "Tune the MILP code's options before comparing a global code against it, and print the tuned strategy (pp. 25-26).",
+   "Convert fixed-charge and power-law costs into each other by least squares over the capacity range and report the per-instance shift in optimal value before adopting the faster form (pp. 21-24, 28).",
+   "Generate random process networks from a minimal feasible bipartite network plus density-controlled extra arcs, and vary density as a knob (Algorithm 2, pp. 18-21; Table VIII, p. 30)."
+  ],
+  "coauthors": "Ming-Long Liu (on leave from National Chengchi University); J. Parker Shectman. Sahinidis corresponding.",
+  "quotes": [
+   {
+    "text": "We refer to the algorithm as a branch-and-reduce algorithm, meaning one which combines standard branch-and-bound with specialized acceleration devices known as domain reduction techniques [6, 5].",
+    "page": 9
+   },
+   {
+    "text": "In addition to eliminating binary variables, the CP approach permits us to solve planning problems with more realistic cost functions.",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "S138",
+  "year": "1997",
+  "title": "Bridging the gap between heuristics and optimization: Capacity expansion case",
+  "read_level": "full",
+  "contribution": "Proposes worst-case and probabilistic analysis as the bridge between heuristics and optimization in process systems engineering and demonstrates it on multiperiod capacity expansion: the MILP's LP gap does not worsen as periods are added and vanishes per period over an infinite horizon w.p. 1, and an LP-based capacity-shifting heuristic is asymptotically optimal, confirmed on 23 literature and 96 random problems. Read in the authors' revised manuscript of 9 May 1997.",
+  "problem_entry": "The heuristics-versus-optimization controversy in process systems engineering, where practice is entirely empirical; asks whether rigor can enter the use of heuristics and whether combinatorial problems can be solved approximately without much loss of optimality (abstract p. 1; pp. 2, 4).",
+  "key_idea": "Analyse the LP relaxation of a time-discretized MILP as the number of periods grows (period splitting for a fixed horizon, appended periods for a growing one), then build a heuristic that keeps the LP's operating profile and consolidates each process's expansions into the earliest LP-indicated period within the size limit (pp. 3, 7-10).",
+  "assumptions": "Linear mass balances, linear operating costs, fixed-charge investment, investment constraints omitted (pp. 5, 12); costs and prices independent with finite expectations, demands and availabilities independent and bounded, fixed charges bounded (Assumptions 1-3, p. 7); two sampling schemes (p. 8).",
+  "proof_devices": [
+   "worst-case gap bound by rounding every fractional binary up, plus an a posteriori bound over the fractional binaries only (Theorem 1, pp. 6-7, 14)",
+   "constructive period splitting keeping K fractional binaries in an optimal refined LP solution; the argument compares expected objective values while the theorem is stated w.p. 1 (Theorem 2, pp. 8, 14-16)",
+   "feasibility of the heuristic because capacity only moves earlier (Theorem 6, p. 17)",
+   "counting inequality (18), at most one expansion per process beyond the LP's fractional total, giving E(zL - zH) <= N times the expected fixed charge; called easy to verify; by my reading it holds when Step 3.2 merges all of a process's LP expansions into one and can fail when the size limit forces a second expansion (my example: three LP expansions of 0.6 X^U give an excess of 1.2) (Theorem 7, pp. 10, 17-18)"
+  ],
+  "experiments": "GAMS and CPLEX on a SPARCstation 2: 23 literature problems (3-8 periods) with heuristic error 0.5% and time 0.7 s on average against CPLEX times up to more than 4767 s, exact values for unsolved ones from the authors' specialized algorithm (p. 11; Table I, p. 22); 12 x 8 random problems from the S093 generator with error 0.5% and 418 s against 8 s on average (Table III, p. 24); LP gap and heuristic error fall with the horizon (pp. 12, 22, 24).",
+  "positioning": "Placed in the analysis-of-algorithms literature (Karp, Fisher, Karp et al.), called very fragmented with no recipes, and set against Stephanopoulos's 1980 heuristics-versus-programming debate and Grossmann's MILP reviews (pp. 1-2, 4).",
+  "writing": "Two framing questions, the main results bulleted before any model, an interpretation in plain words after each theorem, proofs in an Appendix; two summaries are rounder than the tables: 17 of 23 'solved optimally' includes nine sub-0.05% misses (exact in 8), and 'several orders of magnitude' for a factor of about 50 (pp. 2-3, 6-12, 22, 24).",
+  "limits_future": "Investment constraints omitted and results asymptotic (pp. 4, 12); future: Lagrangian embedding for investment constraints, per-process capacity allocation after fixing flows, asymptotics in the number of processes, whether finer discretizations improve LP bounds in planning and scheduling, and complexity analysis first for synthesis problems, with the conjecture that most are not polynomially solvable (pp. 12-13).",
+  "method_links": [
+   {
+    "method": "Method 6",
+    "relation": "evidence",
+    "note": "Steps 2-6 in a 1997 full text: an LP-based heuristic around one counting property, asymptotic optimality w.p. 1 under stated probability models, naive rounding shown worse, per-instance relaxation gap and heuristic error against exact values, the tables read through the theory; also page evidence for the method's line that process-systems practice justified heuristics by testing alone.",
+    "pages": "pp. 1, 4, 7, 9-12, 18, 22, 24"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Step 1 missing for this problem: no hardness proof for capacity expansion; complexity analysis is recommended as the first step for other synthesis and operations problems, with a conjecture that most are not polynomially solvable.",
+    "pages": "pp. 12-13"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Heuristics with proven guarantees, paired with relaxation bounds (science of heuristics)",
+    "evidence": "existing candidate, first full text of the 1997 paper: empirical, probabilistic and worst-case analysis presented as complementary, and the relaxation gap printed beside the heuristic error per instance.",
+    "pages": "pp. 4, 22"
+   },
+   {
+    "pattern": "complexity before algorithms, then bounded heuristics",
+    "evidence": "existing candidate, here only as an agenda for other synthesis and operations problems, with a conjecture of non-polynomial solvability.",
+    "pages": "pp. 12-13"
+   },
+   {
+    "pattern": "asymptotics along the time-period axis",
+    "evidence": "new: the MILP's LP gap and the heuristic's error are analysed as periods are refined (split) or appended, and the paper asks whether finer discretizations improve LP bounds in planning and scheduling; S029's guarantee is also asymptotic in the number of periods (S029 card, p. 22).",
+    "pages": "pp. 3, 7-9, 12"
+   }
+  ],
+  "transferable": [
+   "Analyse a rounding heuristic three ways: a worst-case bound from rounding every fractional binary up, an a posteriori bound over the fractional binaries only, and probabilistic asymptotics (pp. 6-11).",
+   "To study an MILP's LP gap under time discretization, grow instances both by splitting a period (demands halved, new costs drawn) and by appending random periods, and state each result for both (pp. 7-9).",
+   "Round expansion binaries feasibly by keeping the LP's operating profile and consolidating each process's expansions into the earliest LP-indicated period within the size limit (pp. 9-10, 17).",
+   "In the proof, show the exact counting step that naive rounding fails (inequality 18, p. 18).",
+   "Group instances by horizon length and report the relaxation gap and the heuristic error per group, so an asymptotic result is checked at realistic sizes (Tables I and III, pp. 22, 24; p. 12)."
+  ],
+  "coauthors": "Ming Long Liu (National Chengchi University). Sahinidis corresponding.",
+  "quotes": [
+   {
+    "text": "The approach contrasts and complements the current practice in process systems engineering which is entirely empirical in nature.",
+    "page": 1
+   },
+   {
+    "text": "Our conjecture is that most process synthesis and operations problems cannot be solved in polynomial time.",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "id": "H022",
+  "year": "2002",
+  "title": "Applications of global optimization (course slides)",
+  "read_level": "full",
+  "contribution": "A ten-slide teaching inventory of nonconvex applications (pooling, alkylation, heat exchanger networks, reactor networks, a three-bar truss with discrete sizes, molecular structure prediction), each introduced by the physical source of its nonconvexity and followed by a bounded formulation. No title or author is printed; attribution rests on the course-page provenance.",
+  "problem_entry": "Teaching: each application is introduced by the balance or law that makes its model nonconvex (pp. 1, 3, 5, 7, 10).",
+  "key_idea": "Name the source of nonconvexity (property balances, a regressed process model, energy balances, kinetics, molecular mechanics), then write the bounded formulation; discrete truss sizes are encoded as a polynomial equality (pp. 1-10).",
+  "assumptions": "Every written formulation carries finite lower and upper bounds on all variables (pp. 2, 4, 6, 8).",
+  "proof_devices": [
+   "n/a (teaching slides, no analysis)"
+  ],
+  "experiments": "none",
+  "positioning": "n/a: the slides cite no sources (pp. 1-10).",
+  "writing": "One slide per application: a heading, one bullet naming the source of nonconvexity, then the formulation (pp. 1-10).",
+  "limits_future": "No solution method, results or sources on the slides (pp. 1-10).",
+  "method_links": [],
+  "new_pattern_candidates": [
+   {
+    "pattern": "name the physical source of each nonconvexity",
+    "evidence": "new, single source in his teaching voice: every application is introduced by the balance or law that makes it nonconvex (property balances, a regressed process model, energy balances, kinetics, molecular mechanics); needs recurrence before it counts.",
+    "pages": "pp. 1, 3, 5, 7, 10"
+   }
+  ],
+  "transferable": [
+   "To hand a global NLP code a discrete sizing decision without integer variables, write the allowed values as a product of linear factors set equal to zero (three-bar truss, p. 9); whether this pays against integer variables is not on the slides.",
+   "When scoping or teaching a nonconvex application, state which balance or law creates the nonconvexity before writing the model (pp. 1, 3, 5, 7, 10)."
+  ],
+  "coauthors": "none printed; his teaching material by provenance (work-list note)",
+  "quotes": [
+   {
+    "text": "Regression produces nonconvex process models",
+    "page": 3
+   },
+   {
+    "text": "Flow * Property must be preserved: nonconvex property balances",
+    "page": 1
+   }
+  ]
+ },
+ {
+  "id": "H025",
+  "year": "2013",
+  "title": "ALAMO user manual and installation guide v. 2013.10.0",
+  "read_level": "full",
+  "contribution": "The earliest ALAMO manual found (26 October 2013): the three-step loop of initial design, best-subset selection by integer optimization through GAMS/BARON and DFO-based adaptive sampling, its input format, options, 52 termination codes and a worked z = x^2 example; it documents no selection criterion and no sampling control.",
+  "problem_entry": "Algebraic surrogate models of black-box systems with a simulator or experiment; the named challenges are where to sample, what to fit, and whether the model is accurate and as simple as possible (pp. 1-2).",
+  "key_idea": "Best-subset selection by integer programming over a basis library (monomials, products, ratios, exp, log, sin, cos), solved with BARON, inside a loop with derivative-free adaptive sampling (pp. 2-3, 6).",
+  "assumptions": "Requires GAMS and an MIQP solver, preferably BARON; inputs bounded by XMIN and XMAX; a simulator interface that may return other points and a PRESET sentinel for failed outputs; MAXTIME 1000 s (pp. 2, 5-7).",
+  "proof_devices": [
+   "n/a (software manual)"
+  ],
+  "experiments": "One worked example: z = x^2 from 11 points without sampling; the log basis is dropped because x can be negative and the first MIQP returns z = x^2; as printed, the MIQP time (0.95 s) exceeds the total execution time (0.11 s) (pp. 3-4, 11-12).",
+  "positioning": "Contrasted with forward and backward regression, which examine one basis function at a time; points to the submitted Cozad, Sahinidis and Miller manuscript for comparisons with classical regression and the lasso (pp. 2-3, 12).",
+  "writing": "First person on the method ('we have devised') and the simplest accurate model presented as the distinguishing feature (pp. 2-3).",
+  "limits_future": "No model-selection criterion and no SAMPLER option are documented; only the example sets sampler 0, so the adaptive-sampling step has no documented user control (pp. 2, 4-8).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "2013 documentation voice: the simplest accurate model as the distinguishing feature, best subset by integer programming through BARON, adaptive sampling by derivative-free optimization as step three.",
+    "pages": "pp. 2-3"
+   },
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "The shipped 2013 tool documents no information criterion (step 3), no first-principles constraints (step 4) and no sampling control (step 5); consistent with Inner Tension 6.",
+    "pages": "pp. 4-8"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "ALAMO is powered by BARON, and special facilities were implemented in both ALAMO and BARON: the production solver adapted to the new tool.",
+    "pages": "pp. 7, 11"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "version, build and the paper to cite in every run log",
+    "evidence": "existing candidate: the 2013 banner prints version, build date and the paper to cite (then submitted); S249 and S112 are the 2016-17 instances.",
+    "pages": "p. 11"
+   }
+  ],
+  "transferable": [
+   "Let a simulator interface accept partial results: the simulator returns the points it actually ran, marks uncomputable outputs with a sentinel, and convergence is assessed only if at least MINPOINTS points came back (pp. 5-7).",
+   "Print version, build date and the paper to cite at the top of every run log (p. 11)."
+  ],
+  "coauthors": "none named; contact Nick Sahinidis (documentation voice)",
+  "quotes": [
+   {
+    "text": "The distinguishing feature of the software is that it provides models that are as simple as possible and still accurate.",
+    "page": 2
+   },
+   {
+    "text": "Special facilities have been implemented in ALAMO and BARON that make BARON the preferred selection for this option.",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "H026",
+  "year": "2015",
+  "title": "ALAMO user manual and installation guide v. 2015.9.18",
+  "read_level": "full",
+  "contribution": "The September 2015 ALAMO manual: adds constrained regression (response bounds, safe extrapolation, custom constraints enforced through semi-infinite problems solved by BARON), selectable fitness metrics with BIC as default, an optional lasso pre-screen, RBF bases and validation data, while adaptive sampling stays off by default (SAMPLER 0; SNOBFIT needs MATLAB); licensing moves to minlp.com.",
+  "problem_entry": "As in 2013, plus theory-driven insights alongside data and enforcement of response bounds, physical limits and boundary conditions (pp. 1-2).",
+  "key_idea": "The 2013 loop plus constrained regression enforced over the input domain by semi-infinite nonconvex problems solved with BARON, using an iterative bounding-point scheme (CRMAXITER 10, CRNVIOL 100, CRNTRIALS 100), and model building by a chosen criterion (BIC default) (pp. 2-3, 7, 10-11).",
+  "assumptions": "GAMS optional but recommended, enumeration otherwise; constrained regression needs GAMS/BARON and MATLAB; tolerances TOLMEANERROR 1e-3, TOLRELMETRIC 1e-4, MIP tolerances 0.05 and 1e-4 (pp. 2, 8-9).",
+  "proof_devices": [
+   "n/a (software manual)"
+  ],
+  "experiments": "The z = x^2 example with BIC: quality metrics printed, 17 ordinary linear regressions and no MIP, because enumeration is faster for so small a problem (pp. 15-17).",
+  "positioning": "Same contrast with forward and backward regression as 2013; the bibliography now lists the 2014 AIChE J. paper and the 2015 C&ChE first-principles paper (pp. 3, 17).",
+  "writing": "Explanatory text carried over from 2013 contradicts the 2015 log (built in stages, 'after the first mixed-integer quadratic program is solved', against one model and 0 MIPs); the banner keeps a working title for the cited paper; the 2013 first person becomes a passive (pp. 3, 15-17; H025 pp. 3, 12).",
+  "limits_future": "Adaptive sampling off by default and dependent on MATLAB for SNOBFIT; constrained regression runs a finite scheme (at most 10 rounds by default) and the manual does not say what is reported if violations remain (pp. 7, 10-11).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Step 3's information criterion is the shipped default (BIC); step 4's first-principles constraints ship in 2015 with BARON solving the semi-infinite problems, matching the skill's 'from 2015'.",
+    "pages": "pp. 2-3, 7, 10-11"
+   },
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "Step 5's adaptive sampling is off by default (SAMPLER 0), primary evidence for Inner Tension 6 in 2015; next to step 3's 'not by shrinkage', the lasso is offered as a pre-screen, off by default.",
+    "pages": "p. 7"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "The tool runs on BARON for its MIQPs and semi-infinite problems, with special facilities in both codes.",
+    "pages": "pp. 2-3, 9, 16"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "version, build and the paper to cite in every run log",
+    "evidence": "existing candidate: the 2015 banner prints version, build date, the paper to cite with volume and pages, and the licensee.",
+    "pages": "pp. 15-16"
+   }
+  ],
+  "transferable": [
+   "For best-subset selection, enumerate ordinary least-squares fits when the candidate set is small and call the MIQP solver only beyond that; keep enumeration as the fallback when no optimizer is licensed (pp. 2, 16-17).",
+   "Ship several selection criteria behind one option with a stated default (BIC) and print every criterion's value for the chosen model (pp. 7, 16).",
+   "Enforce physical bounds on a surrogate over a safe-extrapolation box wider than the data box (pp. 10-11)."
+  ],
+  "coauthors": "none named; contact Nick Sahinidis (documentation voice); licensee The Optimization Firm",
+  "quotes": [
+   {
+    "text": "Setting this option to 0 turns off the adaptive sampling step, thus forcing ALAMO to resort to model building using the INITIALPOINTS provided by the user.",
+    "page": 7
+   },
+   {
+    "text": "Moreover, ALAMO is capable of utilizing theory-driven insights alongside data.",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "H023",
+  "year": "2017",
+  "title": "The ALAMO approach to machine learning: Best subset selection, adaptive sampling, and constrained regression (talk slides)",
+  "read_level": "full",
+  "contribution": "His 2017 lecture deck on ALAMO: why simulation-based design with discrete alternatives needs simple algebraic surrogates per block, best-subset selection by an information criterion solved as MINLP by BARON (BIC chosen as fastest and most accurate), SNOBFIT error-maximization sampling chosen from the group's DFO benchmark, constrained regression through implied parameter restrictions, group constraints, and a CO2-capture superstructure case.",
+  "problem_entry": "Simulation optimization with no algebraic model, discrete process alternatives, costly and not fully robust simulations; gradient-based and derivative-free methods both listed with an X (p. 4).",
+  "key_idea": "Disaggregate the process into blocks, fit the simplest accurate surrogate per block by information-criterion best subset, sample where the model errs most, impose physics by constrained regression, then optimize the superstructure MINLP with BARON (pp. 5-25, 51).",
+  "assumptions": "Blocks of moderate size (16 inputs, 14 outputs for the bubbling fluidized bed) (p. 49); desired attributes: accurate, simple, minimal data, obeying physics and user insights (p. 6).",
+  "proof_devices": [
+   "n/a (talk slides)"
+  ],
+  "experiments": "Criteria compared on 8 UCI/CMU benchmarks and 70 generated noisy data sets (BIC more than two orders of magnitude faster, smaller and more accurate models) (pp. 15-16); 45 known functions treated as black boxes, with marks of 80% of problems within 0.5% error and 70% solved exactly whose curve attribution is not in the text layer (pp. 31, 46); a CO2-capture adsorber case from 66 basis functions to a Pareto curve checked against simulation and a BARON-solved MINLP (pp. 33-51).",
+  "positioning": "Places ALAMO against kriging, neural nets and RBFs on a complexity-accuracy chart and against stepwise, regularized and enumerative subset selection (pp. 8, 11); BARON presented as the first deterministic global solver for NLP and MINLP (p. 13).",
+  "writing": "Section slides and one claim per slide; conclusions list capabilities and a forthcoming one (gradient constraints) although an earlier slide lists derivative restrictions among the types (pp. 22, 52).",
+  "limits_future": "Constraints on gradients of responses are forthcoming (p. 52); block sizes stay moderate (p. 49).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "His own voice, 2017: discrete alternatives rule out going straight to DFO; basis library with user terms; information-criterion selection; constrained regression; adversarial sampling; the surrogate embedded in a BARON-solved MINLP and checked against simulation.",
+    "pages": "pp. 4, 9-12, 17-22, 44-45, 51"
+   },
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "Step 7: the 2013 DFO benchmark (Rios and Sahinidis) picks ALAMO's error-maximization sampler, SNOBFIT.",
+    "pages": "p. 18"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "Pricing by speed applied to model selection rather than relaxations: BIC chosen as more than two orders of magnitude faster as well as giving smaller, more accurate models.",
+    "pages": "pp. 15-16"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "The branch-and-reduce slide lists his papers as BARON's components; ALAMO is built on top of the group's solvers.",
+    "pages": "pp. 13, 52"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "benchmark-informed division of labour",
+    "evidence": "existing candidate (S009): derivative-free search only for the error-maximization subtask, its solver taken from the group's benchmark; the MINLP for the design.",
+    "pages": "pp. 18, 51"
+   },
+   {
+    "pattern": "optimizability as a selection criterion",
+    "evidence": "existing candidate: simplicity defined as usable for algebraic optimization, and a 66-basis-function model rejected as not tractable in a superstructure formulation.",
+    "pages": "pp. 6, 35"
+   },
+   {
+    "pattern": "per-unit surrogates",
+    "evidence": "existing candidate: the process is disaggregated into blocks, each with its own surrogate.",
+    "pages": "p. 5"
+   },
+   {
+    "pattern": "surrogate picks the configuration, rigorous simulation verifies it",
+    "evidence": "existing candidate: the surrogate-optimal Pareto curve is shown beside the simulation results.",
+    "pages": "pp. 44-45"
+   }
+  ],
+  "transferable": [
+   "Choose a model-selection criterion by its solve time and by model quality on generated data with a known true model (spurious terms, deviation from the true model) (pp. 15-16).",
+   "Pick each subsolver of a new tool from your own benchmark of that solver class, and say so (p. 18).",
+   "Express domain rules on basis selection as group constraints: no more than, at least, requires, excludes (p. 25).",
+   "Turn a constraint on the response over the input domain into a sufficient set of constraints on the regression parameters and solve the resulting problems globally (p. 21)."
+  ],
+  "coauthors": "sole speaker; acknowledgments Alison Cozad, David Miller, Zach Wilson",
+  "quotes": [
+   {
+    "text": "BIC solves more than two orders of magnitude faster than AIC, MSE and HQC",
+    "page": 15
+   },
+   {
+    "text": "SNOBFIT outperforms most derivative‐free solvers (Rios and Sahinidis, 2013)",
+    "page": 18
+   }
+  ]
+ },
+ {
+  "id": "H024",
+  "year": "2021",
+  "title": "Spectral relaxations for global optimization of mixed-integer quadratic programs (talk slides)",
+  "read_level": "partial",
+  "contribution": "His 2021 talk of S116: eigenvalue, generalized-eigenvalue and nullspace eigenvalue relaxations of MIQPs, built in the original variables, added to BARON's relaxation portfolio at nonconvex nodes with dynamic switching by relative strength and a spectral branching rule, tested on 315 EIQPs and 960 CBQPs; propositions and all results are images not in the text layer.",
+  "problem_entry": "BARON's relaxation history and the costs of McCormick, SDP and RLT relaxations (loss of sparsity, quadratic growth in variables) and of earlier eigenvalue and QCR approaches (very weak bounds; SDPs for parameters) (pp. 2, 4-5).",
+  "key_idea": "Cheap convex quadratic relaxations from eigen-information, equivalent to some SDPs, invoked at nonconvex nodes and switched per node against polyhedral relaxations, with branching that raises the smallest eigenvalue (pp. 9, 23-25, 36).",
+  "assumptions": "Equality-constrained MIQPs; inequalities handled but not exploited; useful for dense problems (pp. 3, 36).",
+  "proof_devices": [
+   "Propositions 1-8 not read: images without text in the extraction (pp. 10, 14-19, 21)"
+  ],
+  "experiments": "315 EIQPs and 960 CBQPs up to 400 variables, posted by FTP; EIG, GEIG, EIGNS, RLT and two SDPs with CPLEX 12.9 and SDPT3 4.0; comparisons with other solvers, CPLEX and Gurobi not read (images); QCR tighter at the root but much slower to converge (pp. 26-27, 32-35).",
+  "positioning": "Against McCormick, Shor, Sherali-Adams, Rosen et al., Bomze-Locatelli and Billionnet et al. (QCR), with Hammer and Rubin as an early eigenvalue convexification (pp. 4-5, 9, 35).",
+  "writing": "History slide first, then reformulation slides, propositions, implementation, tests and a five-bullet conclusion (pp. 2-36).",
+  "limits_future": "Scope stated as dense problems with equality structure; inequalities not exploited; no other limits on the slides (pp. 3, 36).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "His own voice, 2021: step 3, a cheap relaxation in the original space equivalent to some SDPs; step 1, QCR judged by convergence rather than root bound; step 4, per-node switching by relative strength; SDP cost named against strength.",
+    "pages": "pp. 4, 23, 35-36"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Implemented in BARON by extending its default portfolio of relaxations; the history slide lists his papers as BARON's relaxations.",
+    "pages": "pp. 2, 23"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Generated libraries posted publicly; the solver comparisons are images and could not be read.",
+    "pages": "pp. 26, 32-34"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Rank branching candidates by how much branching would raise the smallest eigenvalue of the quadratic form, approximated by Gershgorin bounds or by the largest-magnitude entry of the eigenvector of the smallest eigenvalue (pp. 24-25).",
+   "Add a cheap relaxation to a solver's portfolio only at the nodes that need it and switch per node by relative strength (p. 23).",
+   "Judge a root-stronger rival relaxation by convergence of the whole search, not by its root bound (p. 35)."
+  ],
+  "coauthors": "joint work with Carlos Nohra and Arvind Raghunathan (sole speaker)",
+  "quotes": [
+   {
+    "text": "Constructed in the space of original problem variables, they are very inexpensive to solve",
+    "page": 36
+   },
+   {
+    "text": "Switches between polyhedral and quadratic relaxations throughout the tree based on their relative strength (similar to Khajavirad and Sahinidis, 2018)",
+    "page": 23
+   }
+  ]
+ },
+ {
+  "id": "S158",
+  "year": "2021",
+  "title": "A triangulation and fill-reducing initialization procedure for the simplex algorithm",
+  "read_level": "full",
+  "contribution": "Three crash procedures that take column singletons and complete the basis by a fill-reducing ordering (COLAMD, AMD, METIS) of the rest, ignoring objective and bounds; fed to CPLEX 12.6.1 as BAS files on 95 public LPs, the METIS variant cuts primal simplex time by 5% overall and 37% on hard instances but loses 5% on dual simplex overall, and a speculative parallel portfolio of variants gives speed-ups of 1.2 and 1.3 on two and four cores.",
+  "problem_entry": "Crash procedures aim at closeness to optimality, not at sparse bases that limit LU fill-in; the effect of fill-reducing orderings as crash procedures in modern simplex codes is unknown (abstract p. 1; pp. 3, 6).",
+  "key_idea": "Singletons above a pivot threshold form the triangular part; a fill-reducing column ordering of the remaining submatrix supplies the other basic columns (pp. 6-8).",
+  "assumptions": "LP in computational form with A of full row rank implicitly containing an identity; no nonsingularity guarantee, though no benchmark produced a singular basis (pp. 3, 9).",
+  "proof_devices": [
+   "n/a (no theorems); cited facts: minimum fill-in is NP-complete, singleton detection in O(n + |A11| + |A12|) (pp. 3, 6)"
+  ],
+  "experiments": "CPLEX-presolved MPS files, bases as BAS files, CPLEX defaults, 15,000 s limit, one Xeon machine; 95 of 150 public LPs after a stated triviality filter; shifted geometric means: primal 55 against 58 s and 2885 against 4606 s on 13 hard problems, faster on 64 of 95; dual default 5% faster overall, Algorithm 3 10% faster on 8 hard problems; parallel portfolio 1.2 and 1.3 speed-ups in wall-clock time (pp. 10-16).",
+  "positioning": "Reviews twelve general and six special-structure initialization techniques (Bixby, Carstens, Gould-Reid, Maros-Mitra, MINOS and others) and argues that the state of the art aims at near-optimal rather than sparse bases (pp. 2-6).",
+  "writing": "The abstract's more-than-10-times speed-up has no number in the body (per-instance tables in the unread supplement); Table 3's 73% density reduction does not follow from its printed 0.11 and 0.50 (78%, my computation), and its averages are on another scale than Tables 1-2 (pp. 1, 11, 13, 15).",
+  "limits_future": "No nonsingularity guarantee; dual simplex loses on average; the default crash is still useful for easier problems; speculative parallelization offered as the way to combine them (pp. 9, 13, 15-16).",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "Evidence for the lone version (EP10): the component is judged inside the closed CPLEX through its own channels (presolved MPS out, BAS files in, defaults otherwise); the paper does not say where the code lives; confirms the a2-05 abstract card's reading with pages.",
+    "pages": "p. 10"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "By analogy outside relaxations: the start is priced by time, not closeness to optimality; Algorithm 3 needs more iterations than the best default but much less time per iteration.",
+    "pages": "p. 15"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Whole public LP libraries with a stated triviality filter and the losses reported; the conclusion is a portfolio of variants run in parallel, Method 4 step 6's portfolio turned into an algorithm.",
+    "pages": "pp. 10, 13-16"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "speculative parallel portfolio",
+    "evidence": "new: variants that each win on different instances run on separate cores and the best is taken; speed-ups reported in wall-clock time against the single-core default.",
+    "pages": "pp. 15-16"
+   }
+  ],
+  "transferable": [
+   "To test a component for a closed solver, export the presolved model, compute the component outside, and feed it back through the solver's file interface (BAS files) with every other option at default (p. 10).",
+   "Filter trivial instances by one stated rule applied to all compared methods (under 1 s for every method, presolve off) (p. 10).",
+   "Report shifted geometric means with stated shifts (10 s, 1000 iterations), split by the hardness of the default (over 1000 s) (pp. 11, 13).",
+   "When a start that is further from optimal wins, report time per iteration beside the iteration count to show why (p. 15).",
+   "Run complementary variants as a speculative parallel portfolio and report the wall-clock speed-up against the single-core default (pp. 15-16)."
+  ],
+  "coauthors": "Nikolaos Ploskas (University of Western Macedonia); Nikolaos Samaras (University of Macedonia). Sahinidis corresponding.",
+  "quotes": [
+   {
+    "text": "Even though it is counter-intuitive that it would be advantageous to use a crash procedure that ignores the objective function, a sparse and near triangular initial basis is more likely to minimize the subsequent fill-ins during the LU factorization of the simplex bases.",
+    "page": 6
+   },
+   {
+    "text": "Even though CPLEX with Algorithm 3 performs more iterations than the default CPLEX algorithm, Algorithm 3 spends significantly less time per iteration than CPLEX with the default crash procedure, for both primal and dual simplex.",
+    "page": 15
+   }
+  ]
+ }
+]
