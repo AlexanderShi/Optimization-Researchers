@@ -3,7 +3,7 @@
 #
 #   bash scripts/workflows/selftest.sh [product/<finished team>]      e.g. product/dfo-team, the worked example
 #
-# Without a team only parts 1 (no --forbid), 3 (without team_check.py) and 4 run; give a finished team for the full test.
+# Without a team, skip part 2 and the finished-team gates in part 3. Parts 1 and 4 run without a team-specific --forbid.
 # 1. The nine example previews (examples/*.args.json + *.answers.json) with dry_run.mjs --strict, plus the variants that
 #    take other branches (base-tier team-layer; team-synthesize / team-increment resumed with from: "review" / "fix").
 #    team-base-skills also (the steps ported from nuwa v2): sealed questions reach the validate step's two arms and judge
@@ -54,8 +54,12 @@
 #    is pending). Its previews take the finished team's --forbid too, unless the temporary folder's own path matches it
 #    (a TMPDIR naming one of its words, which every fixture prompt would carry): then they run without it, and a note
 #    line says so.
-# Read-only against the repo: dry runs write nothing, scratch output (part 4's fixture too) goes to a temporary folder
-# that is removed.
+# 5. Fixed first-activation allowance fixtures, the Chinese template and every product research-craft disclaimer.
+#    Mocked T2 reader/verifier decisions and the T3.6 fixer's ledger command on fresh and resumed runs.
+# 6. Old-ledger evidence and the file boundary between SKILL.md and the ledger.
+# 7. Claim audit, disputes, adjudication and --since.
+# 8. Reading status and resume inventory, HTTP 429 handling, page markers and Answer Standard paths.
+# Dry runs leave the repo unchanged; the temporary fixture directory is removed on exit.
 # Exit code: the number of failed checks (0 = all passed).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -81,7 +85,7 @@ PY
 )
   echo "kit self-test · finished team $TEAM · forbid $FORBID"
 else
-  echo "kit self-test · no finished team given (parts 2 and team_check.py skipped; e.g. bash $0 product/dfo-team)"
+  echo "kit self-test · no finished team given (part 2 and the finished-team gates in part 3 skipped; e.g. bash $0 product/dfo-team)"
 fi
 
 echo "1. example previews (strict)"
@@ -1022,9 +1026,8 @@ PY
   else bad "check_links.py on the host README, home folder without notes (exit $rc)"; tail -3 <<<"$out"; fi
 fi
 
-echo "5. check_ledger.py first-activation disclaimer allowances (Burer copy)"
+echo "5. first-activation allowances and workflow gates"
 LEDGER_CASE="$TMP/activation"
-BURER=product/minlp-team/samuel-burer
 ledger_case() {  # label, allow, sed edit of the before copy, expected exit code
   local out rc marker="~ allowed ${2#*,}:"
   [ "$4" -eq 1 ] && marker="✗ verbatim: section 'Activation Rules' differs"
@@ -1034,28 +1037,125 @@ ledger_case() {  # label, allow, sed edit of the before copy, expected exit code
   fi
   out=$(python3 -X utf8 scripts/check_ledger.py "$LEDGER_CASE" --before "$LEDGER_CASE/before.md" --allow "$2" 2>&1)
   rc=$?
-  if [ "$rc" -eq "$4" ] && grep -qF "$marker" <<<"$out"; then
+  if [ "$rc" -eq "$4" ] && grep -F "$marker" <<<"$out" | grep -qF "${5:-}"; then
     ok "$1 (exit $rc)"
   else
     bad "$1 (expected exit $4 and the Activation Rules result, got $rc)"
     head -3 <<<"$out"
   fi
 }
-if mkdir -p "$LEDGER_CASE/references/research" && cp "$BURER/SKILL.md" "$LEDGER_CASE/before.md" &&
-   cp "$BURER/references/research/09-evidence-ledger.md" "$LEDGER_CASE/references/research/"; then
-  disclaimer=frontmatter,activation-disclaimer
-  numbers=frontmatter-date,activation-numbers
-  ledger_case "T3.6 rejects a changed roundtable question limit" "$disclaimer" '/no disclaimer;/s/at most ONE question/ask up to FOUR questions/' 1
-  ledger_case "T4 rejects a changed question limit outside the quote" "$numbers" '/Missing information/s/ask at most 1–2 questions/ask at most 1–9 questions/' 1
-  ledger_case "T4 allows updated coverage digits inside the quote" "$numbers" '/on first activation:/s/[0-9]+ of [0-9]+ listed works/7&/' 0
-  ledger_case "T3.6 allows a rewritten quoted disclaimer" "$disclaimer" '/on first activation:/s/"[^"]+"/"This lens draws on the public work of Burer."/' 0
-  ledger_case "T3.6 rejects changed text after the closing quote" "$disclaimer" '/on first activation:/s/Do not repeat it/Repeat it twice/' 1
-  ledger_case "T4 rejects changed wording inside the quote" "$numbers" '/on first activation:/s/listed works/selected works/' 1
-else
-  bad "could not copy Burer's SKILL.md and evidence ledger for the allowance tests"
-fi
+mkdir -p "$LEDGER_CASE"
+cat > "$LEDGER_CASE/before.md" <<'EOF'
+## Activation Rules
+- Say once, on first activation: "This skill draws on public work. The coverage statement distinguishes the published record from material read in full and describes the limits of this review: 10 of 999 listed works." Do not repeat it. Keep this sentence in the Basis footer.
+- In the roundtable: no disclaimer; ask at most ONE question.
+- Missing information: ask at most 1–2 questions.
+EOF
+disclaimer=frontmatter,activation-disclaimer
+numbers=frontmatter-date,activation-numbers
+ledger_case "T3.6 rejects a changed roundtable question limit" "$disclaimer" '/no disclaimer;/s/at most ONE question/ask up to FOUR questions/' 1
+ledger_case "T4 rejects a changed question limit outside the quote" "$numbers" '/Missing information/s/ask at most 1–2 questions/ask at most 1–9 questions/' 1
+ledger_case "T4 allows updated coverage digits inside the quote" "$numbers" '/on first activation:/s/[0-9]+ of [0-9]+ listed works/7&/' 0
+ledger_case "T3.6 allows a rewritten quoted disclaimer" "$disclaimer" '/on first activation:/s/"[^"]+"/"This lens draws on public work."/' 0
+ledger_case "T3.6 rejects changed text after the closing quote" "$disclaimer" '/on first activation:/s/Do not repeat it/Repeat it twice/' 1
+ledger_case "T4 rejects changed wording inside the quote" "$numbers" '/on first activation:/s/listed works/selected works/' 1
+ledger_case "T3.6 rejects a different quote style" "$disclaimer" '/on first activation:/s/"([^"]+)"/“\1”/' 1
+ledger_case "T3.6 rejects a second first-activation line" "$disclaimer" '/on first activation:/p' 1
+ledger_case "T3.6 rejects text inserted after the closing quote" "$disclaimer" 's/" Do not repeat/" Added outside. Do not repeat/' 1
+ledger_case "T4 allows 999 to become 1,000" "$numbers" 's/999/1,000/' 0
+ledger_case "T3.6 shows the added text in the allowed line" "$disclaimer" 's/works\."/works. New coverage detail."/' 0 'New coverage detail.'
+sed -i 's/"//g' "$LEDGER_CASE/before.md"
+ledger_case "T4 rejects changed coverage in an unquoted disclaimer" "$numbers" 's/999/1000/' 1
+python3 -X utf8 scripts/check_ledger.py "$LEDGER_CASE" --report-activation > "$TMP/no-quote.txt"; rc=$?
+if [ "$rc" -eq 1 ] && grep -qF 'digits outside quote: yes' "$TMP/no-quote.txt"; then ok "unquoted report fails and identifies outside digits"
+else bad "unquoted report did not explain the failure"; fi
+
+printf '## 激活规则\n' > "$LEDGER_CASE/SKILL.md"
+grep '^- 首次激活' references/research-skill-template.md >> "$LEDGER_CASE/SKILL.md"
+if python3 -X utf8 scripts/check_ledger.py "$LEDGER_CASE" --report-activation > "$TMP/zh-quote.txt" &&
+   grep -q '^quote: 「.*」$' "$TMP/zh-quote.txt"; then ok "the Chinese template's disclaimer is recognized"
+else bad "the Chinese template has no recognizable quoted disclaimer"; fi
+
+count=0
+total=0
+for skill in product/*/*/SKILL.md; do
+  sed -n '1,/^---$/p' "$skill" | grep -qE '^type:[[:space:]]+research-craft[[:space:]]*$' || continue
+  total=$((total + 1))
+  if python3 -X utf8 scripts/check_ledger.py "$skill" --report-activation > "$TMP/member-quote.txt"; then
+    count=$((count + 1))
+  else bad "$skill: $(cat "$TMP/member-quote.txt")"; fi
+done
+if [ "$total" -gt 0 ] && [ "$count" -eq "$total" ]; then ok "$count/$total product research-craft disclaimers recognized"
+else bad "only $count/$total product research-craft disclaimers recognized"; fi
+
+layer=scripts/workflows/examples/team-layer
+layer_args=$(python3 -X utf8 -c 'import json, sys
+d = json.load(open(sys.argv[1]))
+d["members"].append({"name": "Cy Example", "slug": "cy-example"})
+print(json.dumps(d))' "$layer.args.json")
+cat > "$TMP/activation.answers.json" <<'EOF'
+{"^card:bo-sample$": {"has_roundtable_activation_line": true, "roundtable_activation_line": "- In example-roundtable, answer from the Roundtable Card."},
+ "^card:": {"has_roundtable_activation_line": false, "roundtable_activation_line": ""},
+ "^verify:structure$": {"members_missing_activation_line": ["bo-sample", "cy-example"]}}
+EOF
+if node scripts/workflows/dry_run.mjs scripts/workflows/team-layer.js "$layer_args" --answers "$TMP/activation.answers.json" \
+     --quiet --strict --check-answers --out "$TMP/layer-activation" > /dev/null &&
+   python3 -X utf8 - "$TMP/layer-activation/return.json" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1], encoding="utf-8"))
+assert set(r["members_missing_activation_line"]) == {"ada-example", "bo-sample", "cy-example"}
+def todo(slug):
+    return next(line for line in r["next"] if slug in line)
+assert "Manually check" in todo("ada-example") and 'Card reader\'s line: ""' in todo("ada-example")
+assert "Manually check" in todo("bo-sample") and "- In example-roundtable, answer from the Roundtable Card." in todo("bo-sample")
+assert "manually add" in todo("cy-example") and '"roundtable" value in team.json' in todo("cy-example")
+assert all("manually add" not in line for line in r["next"] if "ada-example" in line or "bo-sample" in line)
+assert any("teams/DISTILLATION_LOG.md" in line for line in r["next"])
+PY
+then ok "T2 merges reader and verifier reports, quotes disagreements for manual review and assigns confirmed gaps"
+else bad "T2 activation-line operator tasks"; fi
+
+synth=scripts/workflows/examples/team-synthesize
+for stage in mine fix; do
+  args=$(python3 -X utf8 -c 'import json, sys; d=json.load(open(sys.argv[1])); d["from"]=sys.argv[2]; print(json.dumps(d))' "$synth.args.json" "$stage")
+  if node scripts/workflows/dry_run.mjs scripts/workflows/team-synthesize.js "$args" --answers "$synth.answers.json" \
+       --quiet --strict --out "$TMP/synth-$stage" > /dev/null &&
+     python3 -X utf8 - "$TMP/synth-$stage" "$stage" <<'PY'
+import re, sys
+from pathlib import Path
+folder = Path(sys.argv[1])
+def command(path, prefix):
+    line = next(l for l in path.read_text(encoding="utf-8").splitlines() if l.startswith(prefix))
+    return line[len(prefix):].split(" → ")[0]
+fixers = list(folder.glob("*-fix*_*.md"))
+assert fixers
+for p in fixers:
+    cmd = command(p, "- ledger: ")
+    assert re.search(r'check_ledger\.py"? .+ --before "[^"]+" --before-ledger "[^"]+" --allow frontmatter,activation-disclaimer$', cmd), cmd
+    if sys.argv[2] == "mine":
+        slug = p.stem.split("_")[-1]
+        reviewer = next(folder.glob(f"*-verify_rules_{slug}.md"))
+        assert cmd == command(reviewer, "6b. Deletion detector: ")
+PY
+  then ok "T3.6 from $stage: every fixer has the full deletion check"
+  else bad "T3.6 from $stage: incomplete or different ledger command"; fi
+done
 
 echo "6. check_ledger.py --before-ledger: evidence that lives only in the old ledger (Sahinidis copy)"
+boundary="$TMP/file-boundary"
+mkdir -p "$boundary/references/research"
+printf 'Before “a long span starting in the skill\n' > "$boundary/before.md"
+printf 'and ending in another file”\n' > "$boundary/09.before.md"
+printf 'After\n' > "$boundary/SKILL.md"
+if python3 -X utf8 scripts/check_ledger.py "$boundary" --before "$boundary/before.md" --before-ledger "$boundary/09.before.md" > /dev/null; then
+  ok "unmatched quotes in two baseline files do not create a quotation"
+else bad "a quotation was formed across the two baseline files"; fi
+printf '“a long span starting in the skill and ending in another file”\n' > "$boundary/before.md"
+printf 'a long span starting in the skill\n' > "$boundary/SKILL.md"
+printf 'and ending in another file\n' > "$boundary/references/research/09-evidence-ledger.md"
+out=$(python3 -X utf8 scripts/check_ledger.py "$boundary" --before "$boundary/before.md"); rc=$?
+if [ "$rc" -eq 1 ] && grep -qF '✗ quote:' <<<"$out"; then ok "a quotation must survive within one output file"
+else bad "a quotation spanning two output files was accepted"; fi
 LB="$TMP/ledger-baseline"
 SAH=product/minlp-team/nikolaos-v-sahinidis
 if mkdir -p "$LB/references/research" && cp "$SAH/SKILL.md" "$LB/SKILL.md" && cp "$SAH/SKILL.md" "$LB/before.md" &&
