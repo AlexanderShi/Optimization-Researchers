@@ -527,3 +527,60 @@ Full-text reads by period (full or partial cards, digest years; 08 §1): 1985–
 ### Signature-work anatomies
 
 SKILL.md now rests its five anatomies of §2 on the full texts where they exist and adds two works read in full: the 2004 *Math. Program.* study (doi:10.1007/s10107-003-0467-6) [S006] and the 2004 approximation algorithms for heat-exchanger network synthesis (doi:10.1021/ie049978l) [S119]. Their rows and the earlier web-research versions are in `09-evidence-ledger.md` (`#anatomy-…` sections). §2 above is kept as the web-research record.
+
+---
+
+## Update 2026-11-28 (second full-text pass, T4): new works and leads settled
+
+Source: the 36 cards of batches c4-01–c4-09, b4-01, s4-01 and s4-02 (`07-paper-cards.md`; synthesis `08-deep-reading-synthesis.md` §12). Citations as in the 2026-11-20 update; the version word `TR` names a technical report read instead of the journal text (CMU Engineering Design Research Center reports, IBM Research Reports). The sections above stay as written.
+
+### Coverage
+
+| Item | Count | Note |
+|---|---|---|
+| Google Scholar rows | 409 | unchanged |
+| `works.json` entries | 439 | 409 Scholar (S), 27 homepage, CV or archive only (H; +14: H014, H015, H017–H028), 1 DBLP only (D), 2 external documents (X001, X002, theses he advised); 42 marked `dup_of` |
+| Distinct works indexed | 397 | INDEX.md roles: core 78, supplement 209, skip 110 (S194 left the skip rows when its slides were found) |
+| Open full texts | 149 | `txt` in INDEX.md (Source column: 124 `manual`, 14 arXiv, 9 Unpaywall, 2 author or repository URLs); 248 `no-oa` |
+| **Read in full / in part** | **144 / 5** | INDEX Read column: carded 144, skimmed 5 |
+| Abstract only / metadata only (incl. unreadable) | 96 / 42 | non-skip rows |
+| Card entries / works with a card | 330 / 305 | |
+| Card quotes verified | 506 | 506 exact (`verify_card_quotes.py`, 2026-11-28) |
+
+The 287 works outside the skip rows, by kind (read: carded / skimmed / abstract / metadata): journal 185 (87 / 2 / 80 / 16); report 38 (27 / 2 / 4 / 5); conference 19 (9 / 0 / 5 / 5); chapter 17 (2 / 0 / 4 / 11); other 12 (8 / 0 / 2 / 2); preprint 7 (5 / 0 / 0 / 2); talk 5 (4 / 1 / 0 / 0); thesis 3 (2 / 0 / 0 / 1); the 2002 book 1 (abstract).
+
+### Works added to the record in this pass (not on Scholar)
+
+| ID | Year | Work | Card | Voice |
+|---|---|---|---|---|
+| H027 | 1996 | Recourse properties of process planning under uncertainty (note, with Ahmed) | c4-01 | student first, he corresponding |
+| H028 | 1997 | Computational complexity of the process planning problem (note, with Ahmed) | c4-02 | student first, he corresponding |
+| H015 | 2002 | Global Optimization and Constraint Satisfaction: The Branch-and-Reduce Approach (COCOS'02 slides) | c4-04 | his own (sole speaker) |
+| H017, H018, H019 | 2002 | Global optimization course notes, lectures 1–3 (course cee498, UIUC) | c4-04, c4-05 | no author line; attributed by the course page |
+| H020 | 2002 | Global Optimization: Theory, Algorithms, Software, Applications (course slides) | c4-05 | his own (signed) |
+| H021, H022 | 2002 | Range reduction and probing; Applications of global optimization (course slides) | c4-05, s4-02 | no author line |
+| H014 | 2003 | Global Optimization with Baron (GAMS workshop slides) | c4-06 | his own (sole) |
+| H025, H026 | 2013, 2015 | ALAMO user manuals v. 2013.10.0 and v. 2015.9.18 | s4-02 | documentation voice |
+| H023 | 2017 | The ALAMO approach to machine learning (UConn lecture slides) | s4-02 | his own |
+| H024 | 2021 | Spectral relaxations for global optimization of MIQPs (TRR 154 slides; partial) | s4-02 | his own |
+| X002 | 2011 | Khajavirad, *Convexification Techniques for Global Optimization of Nonconvex Nonlinear Optimization Problems* (CMU PhD, co-advised with Michalek) | c4-07 | the student's |
+| X001 | 2020 | Nohra, *Novel Relaxation Techniques for Global Optimization of NLPs and MINLPs* (CMU PhD) | b4-01 | the student's |
+
+S194, a Scholar row dated 2014, is the INFORMS 2003 deck *Global optimization with GAMS/BARON* (with Tawarmalani); its year is corrected to 2003 in works.json (c4-06).
+
+### Works read in full for the first time, and the version read
+
+The 1988–90 CMU reports [S021 TR; S054 TR; S263; S023 TR; S036 TR; S062 TR]; the 1995 BARON report [S178] and the preprints of the 1996 BARON note [S004 preprint], the branch-and-reduce paper [S013 preprint] and the concave-minimization chapter [S093 preprint]; the chip-layout manuscript, pages 1–7 only [S051 manuscript]; the 1997 manuscripts [S019 preprint; S138 manuscript]; the 2000 manual, earlier read in part [S077]; the 2013 ALAMO manuscript [S009 manuscript]; the 2012 and 2013 IBM reports [S059 TR; S030 TR]; the convex-transformability paper, earlier read in part [S109]; the 2021 simplex paper [S158].
+
+### Leads of §1–§4 settled or changed by this pass
+
+| Lead (section) | Resolution | Cards |
+|---|---|---|
+| SW1: the 1995 and 1996 full texts not read | Read in the authors' 1995 files: the rule set and the node loop [S013 preprint pp. 5–13], convergence inherited [pp. 4, 13–15], BB failing on 9 of 27 problems and branch and reduce on none [pp. 22–24]; the stated rule word for word in the 1995 note [S004 preprint p. 2]; the 1995 report and first manual [S178 pp. 2–5]. The 1995 Comput. Chem. Eng. paper [S008] stays abstract-level | S013, S004, S178 |
+| SW1: Ryoo's M.S. thesis year | The preprint's reference [53] dates it 1994 [S013 preprint p. 33]; the CV says 1995 (RESOURCES row 330); both kept | S013 |
+| SW1 / §1.1: why global optimization, and where range reduction came from | The 1995 preprint derives the rules from convex perturbation duality and cites no integer-programming source for them: integer programs appear only as the origin of branch and bound and in the name *reduced costs*, and the mixed-integer papers it draws on are test-problem sources [S013 preprint pp. 2, 5–8, 23, 29, 31–34]; the integer-programming credit appears in 2002, for domain reduction in general, and in 2004, for marginals-based and feasibility-based reduction [02 I1; S006 pp. 15–16]. The PhD reports, both with Grossmann as corresponding author, analyse decomposition failing on nonconvex models [S023 TR pp. 3, 18–24; S054 TR pp. 3, 41–42]; that this led to the turn is an inference, no text states it | S013, S023, S054 |
+| SW4: the 2014 paper | Read as the October 2013 manuscript: best subset as an MILP sized by AICc and error-maximization sampling, no first-principles constraints [S009 manuscript pp. 8–14]; those come in 2015 [S039 manuscript pp. 4–5; H026 pp. 10–11]; the 2015 manual ships adaptive sampling off by default [H026 p. 7] | S009, H025, H026 |
+| SW5: the 2018 hybrid paper | Read as the May 2013 IBM report: BARON 12.0, NLP bounds only at nodes proven convex, KKT-checked, LP elsewhere; nonconvex nonlinear relaxations deferred [S030 TR pp. 1, 13, 21–24] | S030 |
+| §1.2–§1.3: the PhD period (1986–1991) known only from abstracts | Six reports read: multiperiod planning MILPs and their reformulations judged by nodes and time, a cyclic-scheduling MINLP, GBD convergence theory [S021 TR; S054 TR; S263; S023 TR; S036 TR; S062 TR] | the six reports |
+| §1.9: software, manuals and benchmarks as publication | The 1995 report states the code's purpose, "The software's main purpose is to serve as a flexible platform for research." [S178 p. 3]; the 2002 course teaches BARON through its input file, log and option table [H019 pp. 21–24]; the 2003 release slide credits outside testers by name [S194 p. 22] | S178, H019, S194 |
+| §3: the science of heuristics | Its earliest full texts are of 1997: hardness by restriction [H028 pp. 2–6] and the capacity-expansion paradigm paper [S138 manuscript pp. 1, 4, 22]; its asymptotic theorem rests on a counting step its own rounding rule does not ensure (08 §12.4 item 9) | H028, S138 |
