@@ -1319,7 +1319,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 ### Second pass (2026-11-28)
 
-- SKILL.md + [X001 p. 93]: the Nohra quote is now read in the thesis itself (also p. 136). Further cases: OSL's options tuned to its best MILP strategy before BARON was compared with it [S093 preprint pp. 25–26]; the original model given the same improved bounds, so that the reformulation's own gain shows [S054 TR p. 43]; a rival reformulation (QCR) rebuilt inside BARON with BARON's other relaxations off [X001 pp. 105–106]; baselines built with envelopes "not implemented in current global solvers" [X002 pp. 77, 93, 111, 115] (student's voice); a rival's stronger configuration disclosed [S030 TR p. 30].
+- SKILL.md + [X001 p. 93]: the Nohra quote is now read in the thesis itself (also p. 136; claim audit of 2026-11-28, k = 19: the card records the protocol on both pages but not the wording, which was checked in the thesis text, file pp. 93 and 136, printed pp. 79 and 122). Further cases: OSL's options tuned to its best MILP strategy before BARON was compared with it [S093 preprint pp. 25–26]; the original model given the same improved bounds, so that the reformulation's own gain shows [S054 TR p. 43]; a rival reformulation (QCR) rebuilt inside BARON with BARON's other relaxations off [X001 pp. 105–106]; baselines built with envelopes "not implemented in current global solvers" [X002 pp. 77, 93, 111, 115] (student's voice); a rival's stronger configuration disclosed [S030 TR p. 30].
 
 ### Before the second pass (moved verbatim)
 
@@ -2330,6 +2330,16 @@ Turns follow institutional moves and funding with a 1-3 year lag; the engine sta
 **Corrections, Method 2 (outside the sample: the same S190 counterexample)**
 
 - Method 2: TOF staff first-author the BARON-internal papers [S212 p. 1; S239 p. 1], code authorship undocumented; the fixed protocol dates from the 2010s [S006 pp. 22–26].
+
+## Claim audit, second pass (2026-11-28)
+
+Two independent auditors judged 20 clauses that the second pass wrote (12 in SKILL.md, 8 in this ledger; seed 2, drawn from the 469 page-cited clauses on lines the pass added or changed) against their cards ([10-claim-audit.md](10-claim-audit.md)): 18 supported, 2 partial, 0 unsupported. k = 8 was narrowed in SKILL.md; k = 19 is a line of this ledger (Heuristic 4, second pass), kept, with the wording checked in the thesis text and the check noted on the line. The SKILL.md line as it stood before the audit:
+
+### Before the second claim audit (moved verbatim)
+
+**Signature Work Anatomy, branch and reduce, Key insight (k = 8: the S077 card has the reduction at every node and its validity against the incumbent, pp. 12, 15–16, 19–21, but records that the manual gives no convergence statement, p. 24)**
+
+- **Key insight** (updated: read in the May 1995 preprint): range contraction from duals and the incumbent at every node, valid against the incumbent, so convergence is inherited [S013 preprint pp. 5–15]; restated in the 2000 manual [S077 pp. 12, 15, 20–21] and in 2004, where the 1996 cut is the same or weaker [S006 p. 15]; the 1995 paper is abstract-level [S008]. **Minimum evidence**: Ryoo's MS thesis on range reduction [01 SW1] (year disputed: 1994 in the preprint [S013 preprint p. 33], 1995 in the CV).
 
 <a id="sources"></a>
 
