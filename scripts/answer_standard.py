@@ -11,7 +11,8 @@
     python3 scripts/answer_standard.py --lint                # 只查标准块本身
     python3 scripts/answer_standard.py --words [路径 …]      # 字数预算的词数：不算这一节
 
-路径可以是目录（递归找 SKILL.md）或某个 SKILL.md。退出码：有 ✗ 为 1，否则为 0。
+路径可以是目录（递归找 SKILL.md）或某个 SKILL.md。目录里认不出类型的文件照旧跳过；直接点名的文件认不出类型时算 ✗。
+退出码：给的路径有不存在的为 2（各模式都是）；否则有 ✗ 为 1；都没有为 0。
 
 字数预算不算这一节（2026-11-20 用户决定）：它由本脚本统一生成、各 skill 都一样，不是成员自己的内容。
 T3.6（team-synthesize.js 的 word_budget / max_words）、T3.7（team-tighten.js）和 team_status.py 的 --max-words
@@ -154,19 +155,24 @@ def skill_kind(path: Path, text: str) -> str | None:
     return None
 
 
-def find_targets(paths: list[str]) -> list[Path]:
+def find_targets(paths: list[str]) -> tuple[list[Path], list[str], set[Path]]:
+    """(要处理的文件, 不存在的路径, 直接点名的文件)。目录递归找 SKILL.md；直接给的文件原样收下（类型认不出时算 ✗）。"""
     found: list[Path] = []
+    missing: list[str] = []
+    named: set[Path] = set()
     for raw in paths:
         p = Path(raw)
         if not p.is_absolute():
             p = REPO / p
         if p.is_file():
             found.append(p)
+            named.add(p)
         elif p.is_dir():
             found.extend(sorted(q for q in p.rglob("SKILL.md") if ".claude" not in q.parts))
         else:
             out(f"  ✗ 路径不存在：{raw}")
-    return found
+            missing.append(raw)
+    return found, missing, named
 
 
 def rendered(body: str) -> str:
@@ -294,12 +300,17 @@ def rel(path: Path) -> str:
         return str(path)
 
 
-def process(path: Path, blocks: dict[str, str], write: bool, kind: str | None = None) -> tuple[str, str]:
-    """返回 (标记, 说明)；标记 ∈ ✓ ✗ —。kind 给定时不再从路径判定（已安装的副本用仓库源文件的类型）。"""
+def process(path: Path, blocks: dict[str, str], write: bool, kind: str | None = None,
+            named: bool = False) -> tuple[str, str]:
+    """返回 (标记, 说明)；标记 ∈ ✓ ✗ —。kind 给定时不再从路径判定（已安装的副本用仓库源文件的类型）。
+    named：文件是直接点名的（不是扫目录扫到的），认不出类型时算 ✗，不跳过。"""
     raw = path.read_bytes().decode("utf-8")
     crlf = "\r\n" in raw
     text = raw.replace("\r\n", "\n")
     kind = kind or skill_kind(path, text)
+    if kind is None and named:
+        return "✗", ("认不出类型：frontmatter 里没有 type: " + " / ".join(k for k in ANCHORS if k != "corpus-team")
+                     + "，也不在 teams/<team>/ 下（直接点名的文件不跳过）")
     if kind is None:
         return "—", "跳过（没有可识别的 type，也不在 teams/ 下）"
     body = blocks[kind]
@@ -358,11 +369,11 @@ def main() -> int:
     args = ap.parse_args()
 
     if args.words:
-        missing = [raw for raw in args.paths if not (Path(raw) if Path(raw).is_absolute() else REPO / raw).exists()]
-        for path in find_targets(args.paths or DEFAULT_ROOTS):
+        found, missing, _ = find_targets(args.paths or DEFAULT_ROOTS)
+        for path in found:
             total, block = word_counts(path.read_text(encoding="utf-8"))
             out(f"{total - block}  {rel(path)}  （总 {total} 词，其中 Answer Standard 一节 {block} 词）")
-        return 1 if missing else 0
+        return 2 if missing else 0
 
     blocks = load_blocks()
     out(f"Answer Standard · {STANDARD.relative_to(REPO).as_posix()}")
@@ -373,10 +384,10 @@ def main() -> int:
         out("  标准块没过 lint，未写入任何文件")
         return 1
 
-    targets = find_targets(args.paths or DEFAULT_ROOTS)
+    targets, missing, named = find_targets(args.paths or DEFAULT_ROOTS)
     counts = {"✓": 0, "✗": 0, "—": 0}
     for path in targets:
-        mark, note = process(path, blocks, write=args.apply)
+        mark, note = process(path, blocks, write=args.apply, named=path in named)
         counts[mark] += 1
         out(f"  {mark} {rel(path)}  {note}")
     if args.check and args.installed:
@@ -385,7 +396,10 @@ def main() -> int:
             mark, note = process(inst, blocks, write=False, kind=kind)
             counts[mark] += 1
             out(f"  {mark} {inst.parent.name}  {note}")
-    out(f"合计：✓ {counts['✓']} · ✗ {counts['✗'] + bad} · 跳过 {counts['—']}")
+    out(f"合计：✓ {counts['✓']} · ✗ {counts['✗'] + bad + len(missing)} · 跳过 {counts['—']}"
+        + (f"（其中路径不存在 {len(missing)}）" if missing else ""))
+    if missing:  # 点名的路径不存在：不能当作「核对通过」
+        return 2
     return 1 if (counts["✗"] or bad) else 0
 
 

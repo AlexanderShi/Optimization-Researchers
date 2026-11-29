@@ -35,14 +35,13 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-from acquire_fulltexts import arxiv_author_papers, arxiv_search, best_arxiv_match
+from acquire_fulltexts import arxiv_author_papers, arxiv_search, best_arxiv_match, pages_text, pdftotext_pages
 
 ARXIV_ID_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/([a-z\-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?", re.I)
 ARXIV_DOI_RE = re.compile(r"10\.48550/arxiv\.([0-9]{4}\.[0-9]{4,5})", re.I)
@@ -106,21 +105,19 @@ def slug(work: dict) -> str:
 
 
 def extract_text(pdf: Path, txt: Path) -> bool:
+    """抽取文本，每页以 [[page N]] 开头（与 acquire_fulltexts.py 同一种格式，同一个函数写）；没装 pypdfium2 时用 pdftotext。"""
     try:
         import pypdfium2 as pdfium
         doc = pdfium.PdfDocument(str(pdf))
         pages = [doc[i].get_textpage().get_text_range() for i in range(len(doc))]
-        txt.write_text("\n\f\n".join(pages), encoding="utf-8")
-        return True
     except ImportError:
-        pass
+        pages = pdftotext_pages(pdf)  # 按换页符切页，去掉末尾那段空的
+        if pages is None:
+            return False
     except Exception:
         return False
-    try:
-        subprocess.run(["pdftotext", "-layout", str(pdf), str(txt)], check=True, capture_output=True)
-        return True
-    except (FileNotFoundError, subprocess.CalledProcessError):
-        return False
+    txt.write_text(pages_text(pages), encoding="utf-8")
+    return True
 
 
 # ---------- INDEX ----------

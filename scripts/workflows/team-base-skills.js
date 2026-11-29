@@ -89,10 +89,10 @@ if (ARGS.request !== undefined && ARGS.request !== null && typeof ARGS.request !
 const WHY = REQUEST ? `Why this agent runs: in the session that launched this workflow the user asked: "${REQUEST}". This agent is one step of that work (research-team kit, team-base-skills.js, stage T1). Do the step below.\n\n` : ''
 const on = s => { const i = STEPS.indexOf(s); return i >= FROM && i <= TO }
 
-const REPO = ARGS.repo.replace(/\/+$/, '')
+const REPO = ARGS.repo.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const TEAM_REL = ARGS.team.replace(/^\.\//, '').replace(/\/+$/, '')
 const TEAM = `${REPO}/${TEAM_REL}`
-const SCRATCH = ARGS.scratch.replace(/\/+$/, '')
+const SCRATCH = ARGS.scratch.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const DATE = ARGS.date
 const MEMBERS = ARGS.members
 const WORDS = Number.isInteger(ARGS.word_budget) && ARGS.word_budget > 1000 ? ARGS.word_budget : 8000
@@ -605,7 +605,7 @@ Write ${FID} in team.json "language":
 - "## Task test": per arm, the researcher-specific grounds (supported / unverified / fabricated, the fabricated ones listed), whether a blind spot of the lens was named, and the judge's sentence on the difference.
 - "## Reading": one paragraph, by these rules. With-skill total more than 2 above: the skill adds what the model lacked. A tie with both totals high: the model already knows this researcher well, so the skill's value has to show in the task test. With-skill total more than 2 below: a warning; either the sealed items are slogans, or the skill's wording makes the model disown what it knew ("never discussed" where the notes are merely silent). No visible difference in the task test: the methods and cases are not reaching the answers. Any fabricated ground in the with-skill arm: that arm fails.
 - "## Known weak points": what the fix rounds left open, and what this test adds.
-Then add ONE line to the Honest Boundary of ${SKILL}, replacing an earlier validation line if there is one: "Validation ${DATE}: sealed-item test N with the skill / M without (K items; 2 points or less is a tie); task test S supported and F fabricated grounds with the skill; see [FIDELITY.md](FIDELITY.md)." (in team.json "language"; "not run" for a part that was not run). Then run python3 ${REPO}/scripts/quality_check.py ${SKILL} and python3 ${REPO}/scripts/check_links.py ${MD} and report their output as it is.
+Then add ONE line to the Honest Boundary of ${SKILL}, replacing an earlier validation line if there is one: "Validation ${DATE}: sealed-item test N with the skill / M without (K items; 2 points or less is a tie); task test S supported and F fabricated grounds with the skill; recorded in \`FIDELITY.md\`, which restates the sealed items: do not open it while this skill is used." (in team.json "language"; "not run" for a part that was not run). Write the file name as code, never as a Markdown link: the validation record holds the sealed items, so SKILL.md must not send its user there. Then run python3 ${REPO}/scripts/quality_check.py ${SKILL} and python3 ${REPO}/scripts/check_links.py ${MD} and report their output as it is.
 Change nothing else in SKILL.md, even if a gate is not clean: a fix driven by the sealed items would copy test material into the skill, and what to do about a poor result is the user's decision. Edit only ${FID} and that one line. Return the structured summary.`
 }
 function lensPrompt(m, which) {

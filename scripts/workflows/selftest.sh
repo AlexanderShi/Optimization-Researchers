@@ -193,8 +193,20 @@ for seg in 'prior prior' 'research review' 'holdout synthesis' 'synthesis synthe
 done
 
 # The sealed-material rule (holdout.md) also reaches every agent of the later workflows that write skill or roundtable
-# files: T3.6 synthesize, T3.7 tighten, T4 increment, T3.8 integrate (the increment's planning agent writes none).
-for w in synthesize tighten increment integrate; do
+# files: T2 layer, T3.6 synthesize, T3.7 tighten, T4 increment, T3.8 integrate (the increment's planning agent writes none).
+# No generator or template writes a Markdown link to a sealed file (holdout.md, FIDELITY.md): T1's validate step used to
+# add "see [FIDELITY.md](FIDELITY.md)" to the Honest Boundary, which sends the skill's user to the sealed items.
+sealed_link=$(grep -n -E '\]\((\.\./)*([A-Za-z0-9_./-]*/)?(FIDELITY|holdout)\.md' scripts/workflows/*.js references/*.md references/team-templates/*.md 2>/dev/null)
+if [ -z "$sealed_link" ]; then ok "no workflow or template writes a Markdown link to holdout.md or FIDELITY.md"
+else bad "a workflow or template writes a Markdown link to a sealed file: $sealed_link"; fi
+
+# No trigger phrase is claimed by two skills (the review of 2026-11-29 found "DFO team", "nonlinear team", "ask the team" and
+# "convene the roundtable" each claimed by two to five skills; which one Claude Code picks is then a guess).
+trig=$(python3 -X utf8 scripts/check_triggers.py 2>&1); rc=$?
+if [ $rc -eq 0 ]; then ok "check_triggers.py: $(tail -1 <<<"$trig" | sed 's/^✅ //')"
+else bad "check_triggers.py: trigger phrases claimed by two skills"; grep '✗' <<<"$trig" | head -8; fi
+
+for w in layer synthesize tighten increment integrate; do
   if node scripts/workflows/dry_run.mjs "scripts/workflows/team-$w.js" "scripts/workflows/examples/team-$w.args.json" \
        --answers "scripts/workflows/examples/team-$w.answers.json" --quiet --strict --out "$TMP/sealed-$w" > /dev/null 2>&1; then
     n=$(ls "$TMP/sealed-$w"/*.md 2>/dev/null | grep -vc -- '-plan_')
@@ -1009,6 +1021,365 @@ PY
     ok "check_links.py: a guest link to a scaffolded home folder without notes is pending ($(tail -1 <<<"$out" | sed 's/ (member.*//'))"
   else bad "check_links.py on the host README, home folder without notes (exit $rc)"; tail -3 <<<"$out"; fi
 fi
+
+echo "5. check_ledger.py first-activation disclaimer allowances (Burer copy)"
+LEDGER_CASE="$TMP/activation"
+BURER=product/minlp-team/samuel-burer
+ledger_case() {  # label, allow, sed edit of the before copy, expected exit code
+  local out rc marker="~ allowed ${2#*,}:"
+  [ "$4" -eq 1 ] && marker="✗ verbatim: section 'Activation Rules' differs"
+  if ! sed -E "$3" "$LEDGER_CASE/before.md" > "$LEDGER_CASE/SKILL.md" || cmp -s "$LEDGER_CASE/before.md" "$LEDGER_CASE/SKILL.md"; then
+    bad "$1 (fixture edit failed)"
+    return
+  fi
+  out=$(python3 -X utf8 scripts/check_ledger.py "$LEDGER_CASE" --before "$LEDGER_CASE/before.md" --allow "$2" 2>&1)
+  rc=$?
+  if [ "$rc" -eq "$4" ] && grep -qF "$marker" <<<"$out"; then
+    ok "$1 (exit $rc)"
+  else
+    bad "$1 (expected exit $4 and the Activation Rules result, got $rc)"
+    head -3 <<<"$out"
+  fi
+}
+if mkdir -p "$LEDGER_CASE/references/research" && cp "$BURER/SKILL.md" "$LEDGER_CASE/before.md" &&
+   cp "$BURER/references/research/09-evidence-ledger.md" "$LEDGER_CASE/references/research/"; then
+  disclaimer=frontmatter,activation-disclaimer
+  numbers=frontmatter-date,activation-numbers
+  ledger_case "T3.6 rejects a changed roundtable question limit" "$disclaimer" '/no disclaimer;/s/at most ONE question/ask up to FOUR questions/' 1
+  ledger_case "T4 rejects a changed question limit outside the quote" "$numbers" '/Missing information/s/ask at most 1–2 questions/ask at most 1–9 questions/' 1
+  ledger_case "T4 allows updated coverage digits inside the quote" "$numbers" '/on first activation:/s/[0-9]+ of [0-9]+ listed works/7&/' 0
+  ledger_case "T3.6 allows a rewritten quoted disclaimer" "$disclaimer" '/on first activation:/s/"[^"]+"/"This lens draws on the public work of Burer."/' 0
+  ledger_case "T3.6 rejects changed text after the closing quote" "$disclaimer" '/on first activation:/s/Do not repeat it/Repeat it twice/' 1
+  ledger_case "T4 rejects changed wording inside the quote" "$numbers" '/on first activation:/s/listed works/selected works/' 1
+else
+  bad "could not copy Burer's SKILL.md and evidence ledger for the allowance tests"
+fi
+
+echo "6. check_ledger.py --before-ledger: evidence that lives only in the old ledger (Sahinidis copy)"
+LB="$TMP/ledger-baseline"
+SAH=product/minlp-team/nikolaos-v-sahinidis
+if mkdir -p "$LB/references/research" && cp "$SAH/SKILL.md" "$LB/SKILL.md" && cp "$SAH/SKILL.md" "$LB/before.md" &&
+   cp "$SAH/references/research/09-evidence-ledger.md" "$LB/09.before.md" &&
+   cp "$SAH/references/research/09-evidence-ledger.md" "$LB/references/research/09-evidence-ledger.md"; then
+  # drop one straight-quoted quote that only the ledger holds, keeping its heading and the rest of the entry
+  if python3 -X utf8 - "$LB" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+import check_ledger as cl
+m = Path(sys.argv[1])
+nsk = cl.norm_ws((m / "SKILL.md").read_text(encoding="utf-8"))
+lp = m / "references/research/09-evidence-ledger.md"
+led = lp.read_text(encoding="utf-8")
+nled = cl.norm_ws(led)
+for q in cl.quotes(led):
+    if q in nsk or nled.count(q) != 1:
+        continue
+    for line in led.splitlines():
+        parts = line.split('"')
+        for s in parts[1:len(parts) - 1:2]:
+            if cl.norm_ws(s) == q and led.count('"' + s + '"') == 1:
+                lp.write_text(led.replace('"' + s + '"', '"(removed)"'), encoding="utf-8")
+                sys.exit(0)
+sys.exit(1)
+PY
+  then
+    python3 -X utf8 scripts/check_ledger.py "$LB" --before "$LB/before.md" > /dev/null 2>&1; rc_old=$?
+    out=$(python3 -X utf8 scripts/check_ledger.py "$LB" --before "$LB/before.md" --before-ledger "$LB/09.before.md" 2>&1); rc_new=$?
+    if [ $rc_old -eq 0 ] && [ $rc_new -eq 1 ] && grep -q "✗ quote:" <<<"$out"; then
+      ok "a quote dropped from 09 (heading kept) passes with the SKILL.md copy alone and fails with --before-ledger"
+    else bad "--before-ledger: expected exit 0 without it and 1 with it, got $rc_old and $rc_new"; fi
+    out=$(python3 -X utf8 scripts/check_ledger.py "$LB" --before "$LB/before.md" --before-ledger "$LB/no-such-09.md" 2>&1)
+    if grep -q "no ledger before this step" <<<"$out"; then ok "--before-ledger without an old ledger says so and falls back to the SKILL.md copy"
+    else bad "--before-ledger with a missing copy printed no note"; fi
+  else bad "could not drop a ledger-only quote from the Sahinidis copy"; fi
+else bad "could not copy Sahinidis's SKILL.md and evidence ledger"; fi
+for w in synthesize tighten increment; do
+  if grep -q -- '--before-ledger' "scripts/workflows/team-$w.js"; then ok "team-$w: the lossless check gets the old ledger (--before-ledger)"
+  else bad "team-$w: the lossless check has no --before-ledger"; fi
+done
+
+echo "7. audit_claims.py: two auditors, disputes to an adjudicator, --since (Scheinberg copy)"
+AU="$TMP/audit"
+if mkdir -p "$AU/dfo-team" && cp product/dfo-team/team.json "$AU/dfo-team/" && cp -r product/dfo-team/katya-scheinberg "$AU/dfo-team/"; then
+  AM="$AU/dfo-team/katya-scheinberg"
+  if python3 -X utf8 scripts/audit_claims.py "$AM" --sample --n 4 --out "$AU/packet.json" > /dev/null 2>&1 &&
+     python3 -X utf8 - "$AU" <<'PY'
+import json, sys
+d = sys.argv[1]
+pk = json.load(open(f"{d}/packet.json", encoding="utf-8"))
+ks = [i["k"] for i in pk["items"]]
+def w(name, role, label, vs):
+    json.dump({role: label, "packet_id": pk["packet_id"], "date": "2026-11-29", "verdicts": vs},
+              open(f"{d}/{name}", "w", encoding="utf-8"))
+w("A.json", "auditor", "A", [{"k": k, "verdict": "supported", "reason": "r"} for k in ks])
+w("B.json", "auditor", "B", [{"k": k, "verdict": "partial" if k == ks[0] else "supported", "reason": "r"} for k in ks])
+w("Bshort.json", "auditor", "B", [{"k": k, "verdict": "supported", "reason": "r"} for k in ks[1:]])
+w("C.json", "adjudicator", "C", [{"k": ks[0], "verdict": "partial", "reason": "r"}])
+PY
+  then
+    ac() { python3 -X utf8 scripts/audit_claims.py "$AM" "$@" --packet "$AU/packet.json" > "$AU/out.txt" 2>&1; echo $?; }
+    [ "$(ac --report "$AU/A.json")" = 2 ] && ok "--report refuses a single auditor (exit 2)" || bad "--report accepted one verdict file"
+    [ "$(ac --report "$AU/A.json" "$AU/Bshort.json")" = 2 ] && ok "--report refuses a verdict file with an item missing (exit 2)" \
+      || bad "--report accepted a verdict file with an item missing"
+    [ "$(ac --report "$AU/A.json" "$AU/B.json")" = 2 ] && ok "--report refuses a dispute without an adjudicator (exit 2)" \
+      || bad "--report merged a dispute without an adjudicator"
+    if [ "$(ac --disputes "$AU/A.json" "$AU/B.json" --out "$AU/adj.json")" = 0 ] && [ -f "$AU/adj.json" ]; then
+      ok "--disputes writes the adjudication packet (only the disputed item)"
+    else bad "--disputes did not write the adjudication packet"; fi
+    rc=$(ac --report "$AU/A.json" "$AU/B.json" --adjudicator "$AU/C.json")
+    if [ "$rc" = 0 ] && grep -qF "A: supported · B: partial → adjudicated" "$AM/references/research/10-claim-audit.md"; then
+      ok "--report merges the two auditors and the adjudicator into 10-claim-audit.md"
+    else bad "--report with an adjudicator (exit $rc): $(tail -1 "$AU/out.txt")"; fi
+  else bad "audit_claims.py --sample on the Scheinberg copy failed"; fi
+else bad "could not copy the Scheinberg folder for the audit tests"; fi
+if git rev-parse -q --verify "029932d^1^{commit}" > /dev/null 2>&1; then
+  full=$(python3 -X utf8 -c 'import json,sys;print(json.load(open(sys.argv[1],encoding="utf-8"))["pool"])' "$AU/packet.json" 2>/dev/null)
+  python3 -X utf8 scripts/audit_claims.py product/minlp-team/nikolaos-v-sahinidis --sample --n 5 --since "029932d^1" \
+    --files SKILL.md,references/research/09-evidence-ledger.md --out "$AU/since.json" > /dev/null 2>&1; rc=$?
+  python3 -X utf8 scripts/audit_claims.py product/minlp-team/nikolaos-v-sahinidis --sample --n 5 \
+    --files SKILL.md,references/research/09-evidence-ledger.md --out "$AU/all.json" > /dev/null 2>&1
+  msg=$(python3 -X utf8 -c 'import json,sys
+s, a = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
+print(s.get("since", ""), s["pool"], a["pool"])' "$AU/since.json" "$AU/all.json" 2>/dev/null)
+  read -r since_base since_pool all_pool <<<"$msg"
+  if [ $rc -eq 0 ] && [ -n "$since_base" ] && [ "${since_pool:-0}" -gt 0 ] && [ "${since_pool:-0}" -lt "${all_pool:-0}" ]; then
+    ok "--since: the pool holds only claims new or changed since the commit ($since_pool of $all_pool, base $since_base)"
+  else bad "--since: expected a smaller pool than the full one (exit $rc; $msg)"; fi
+else ok "--since check skipped: commit 029932d is not in this checkout"; fi
+
+echo "8. robustness fixes (offline, no tokens): team-read status and resume inventory, HTTP 429, page markers, answer_standard paths"
+# P4a: team-read's status. --bools false: the Plan agents find no batch file -> status failed, no "All batches" line and no
+# further-round command; the example answers: Bo's c02 lacks its text -> pending; every batch already carded (and a member
+# with an empty batch list) -> already_complete, "All batches of this round have cards." and the further-round command.
+RD=scripts/workflows/examples/team-read
+cat > "$TMP/read-done.answers.json" <<'EOF'
+{"^plan:ada-example$": {"file_exists": true, "batches": [{"bid": "c01", "mode": "core", "papers": 4}, {"bid": "s01", "mode": "supplement", "papers": 7}],
+  "already_carded": ["c01", "s01"], "cards_no_digest": [], "problems": ["MISSING-TXT c01 S004"]},
+ "^plan:bo-sample$": {"file_exists": true, "batches": [], "already_carded": [], "cards_no_digest": [], "problems": []}}
+EOF
+cat > "$TMP/readstatus.py" <<'PY'
+import json, sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+want = {"false": "failed", "example": "pending", "done": "already_complete"}
+probs = []
+for case, out in zip(want, sys.argv[1:]):
+    try:
+        r = json.load(open(f"{out}/return.json", encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        probs.append(f"{case}: no return.json ({e})")
+        continue
+    nxt = r.get("next") or []
+    done = any(l.startswith("All batches of this round have cards") for l in nxt)
+    further = any(l.startswith("Further rounds:") for l in nxt)
+    if r.get("status") != want[case]:
+        probs.append(f"{case}: status {r.get('status')!r}, expected {want[case]!r}")
+    if done != (want[case] == "already_complete") or further != (want[case] == "already_complete"):
+        probs.append(f"{case}: 'All batches ...' {done}, 'Further rounds' {further}: {nxt[:2]}")
+    if case == "false" and not any(l.startswith("Fix first: ") and "plan_reading_batches.py" in l for l in nxt):
+        probs.append("false: no 'Fix first' line with the plan_reading_batches.py command")
+    if case == "example" and not any(l.startswith("Still to do: bo-sample: text files missing for c02") for l in nxt):
+        probs.append("example: no 'Still to do' line for bo-sample's missing text (c02)")
+print("\n".join(probs) or "no batch file -> failed (a Fix first line, no further round); a missing text -> pending; "
+      "all batches carded or none listed -> already_complete with 'All batches of this round have cards.'")
+sys.exit(1 if probs else 0)
+PY
+node scripts/workflows/dry_run.mjs scripts/workflows/team-read.js "$RD.args.json" --bools false --quiet --strict --out "$TMP/read-false" > /dev/null 2>&1; r1=$?
+node scripts/workflows/dry_run.mjs scripts/workflows/team-read.js "$RD.args.json" --answers "$RD.answers.json" --quiet --strict --out "$TMP/read-example" > /dev/null 2>&1; r2=$?
+node scripts/workflows/dry_run.mjs scripts/workflows/team-read.js "$RD.args.json" --answers "$TMP/read-done.answers.json" --quiet --strict --check-answers --out "$TMP/read-done" > /dev/null 2>&1; r3=$?
+r=$(python3 -X utf8 "$TMP/readstatus.py" "$TMP/read-false" "$TMP/read-example" "$TMP/read-done" 2>&1); rc=$?
+if [ $r1$r2$r3 = 000 ] && [ $rc -eq 0 ]; then ok "team-read status: $r"; else bad "team-read status (dry_run exits $r1 $r2 $r3): $(head -1 <<<"$r")"; tail -n +2 <<<"$r" | head -4 | sed 's/^/    /'; fi
+
+# P8: args.batches takes the same on-disk inventory as the plan. c01 has cards and digest (skipped), c02 cards only
+# ("cards present, digest missing", not re-read), s01 and a01 nothing (read), x09 is not in the batch file (a failure);
+# with overwrite: true c01 and c02 are read too.
+cat > "$TMP/read-resume.answers.json" <<'EOF'
+{"^plan:ada-example$": {"file_exists": true, "batches": [], "already_carded": ["c01"], "cards_no_digest": ["c02"], "problems": ["NOT-IN-FILE x09"]},
+ "^read:": {"cards_written": 4, "full_read": ["S001"], "partial_read": [], "unreadable": [], "problems": []},
+ "^gate:": {"merged_chase": true, "quotes_total": 12, "quotes_fixed": 0, "quotes_not_found": 0, "status_row": "| ada-example | fictional |"}}
+EOF
+resume_args() {  # overwrite (true/false) -> inline args: Ada only, an explicit batch list
+  python3 -X utf8 -c 'import json,sys;d=json.load(open(sys.argv[1]));d["members"]=d["members"][:1];d["overwrite"]=sys.argv[2]=="true";d["batches"]={"ada-example":[{"bid":b,"mode":m} for b,m in (("c01","core"),("c02","core"),("s01","supplement"),("a01","abstract"),("x09","core"))]};print(json.dumps(d))' "$RD.args.json" "$1"
+}
+node scripts/workflows/dry_run.mjs scripts/workflows/team-read.js "$(resume_args false)" --answers "$TMP/read-resume.answers.json" --quiet --strict --check-answers --out "$TMP/read-resume" > /dev/null 2>&1; r1=$?
+node scripts/workflows/dry_run.mjs scripts/workflows/team-read.js "$(resume_args true)" --answers "$TMP/read-resume.answers.json" --quiet --strict --out "$TMP/read-resume-ow" > /dev/null 2>&1; r2=$?
+r=$(python3 -X utf8 - "$TMP/read-resume" "$TMP/read-resume-ow" 2>&1 <<'PY'
+import json, sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+probs = []
+def load(out):
+    calls = json.load(open(f"{out}/calls.json", encoding="utf-8"))
+    return {c["label"] for c in calls}, json.load(open(f"{out}/return.json", encoding="utf-8"))
+labels, r = load(sys.argv[1])
+read = sorted(l.split(":")[2] for l in labels if l.startswith("read:"))
+if "plan:ada-example" not in labels:
+    probs.append("args.batches: no Plan agent (no on-disk inventory)")
+if read != ["a01", "s01"]:
+    probs.append(f"args.batches, overwrite false: read {read}, expected a01 and s01 only")
+m = r["members"][0]
+if m.get("batches_already_carded") != ["c01"] or m.get("batches_cards_no_digest") != ["c02"] or m.get("batches_not_in_file") != ["x09"]:
+    probs.append(f"inventory: carded {m.get('batches_already_carded')}, cards without digest {m.get('batches_cards_no_digest')}, not in file {m.get('batches_not_in_file')}")
+nxt = r.get("next") or []
+if r.get("status") != "failed" or not any("cards present, digest missing: c02" in l for l in nxt) or not any("x09" in l and l.startswith("Fix first") for l in nxt):
+    probs.append(f"status {r.get('status')!r}; next lacks the c02 'cards present, digest missing' or the x09 'Fix first' line")
+labels, r = load(sys.argv[2])
+read = sorted(l.split(":")[2] for l in labels if l.startswith("read:"))
+if read != ["a01", "c01", "c02", "s01"]:
+    probs.append(f"overwrite true: read {read}, expected a01, c01, c02 and s01")
+print("\n".join(probs) or "args.batches runs the Plan inventory: c01 (cards and digest) skipped, c02 (cards, no digest) "
+      "reported and not re-read, x09 (not in the file) a failure; overwrite: true re-reads c01 and c02")
+sys.exit(1 if probs else 0)
+PY
+); rc=$?
+if [ $r1$r2 = 00 ] && [ $rc -eq 0 ]; then ok "team-read resume: $r"; else bad "team-read resume (dry_run exits $r1 $r2): $(head -1 <<<"$r")"; tail -n +2 <<<"$r" | head -4 | sed 's/^/    /'; fi
+
+# P9: acquire_fulltexts.py and HTTP 429, offline (urlopen and time.sleep replaced; nothing reaches the network). Run 1:
+# S001's PDF and S004's arXiv title search answer 429 -> "ratelimited" (not no-oa), exit 3, one line per work, a retry
+# command; chase_chunks.py, plan_reading_batches.py and team_status.py treat those rows as unfinished; --only S002 keeps
+# them; a plain run with the network back retries them (S003, no-oa from earlier, is not looked up) and exits 0.
+cat > "$TMP/ratelimit.py" <<'PY'
+import contextlib, io, json, os, subprocess, sys, urllib.error
+from pathlib import Path
+scripts, root = Path(sys.argv[1]), Path(sys.argv[2])
+sys.path.insert(0, str(scripts))
+import acquire_fulltexts as q
+import team_status as ts
+for s in (sys.stdout, sys.stderr):
+    s.reconfigure(encoding="utf-8", errors="replace")
+sk = root / "ada-example"
+pub, papers = sk / "references/sources/publications", sk / "references/sources/papers"
+pub.mkdir(parents=True, exist_ok=True)
+papers.mkdir(parents=True, exist_ok=True)
+(sk / "SKILL.md").write_text("---\nname: ada-example\ntype: research-craft\n---\n# Ada Example (fixture)\n", encoding="utf-8")
+works = [{"id": "S001", "title": "Alpha beta gamma delta", "arxiv": "2101.00001", "cites": 40},
+         {"id": "S002", "title": "Epsilon zeta theta iota", "doi": "10.9999/fict.2", "cites": 30},
+         {"id": "S003", "title": "Kappa lambda omicron sigma", "cites": 20},
+         {"id": "S004", "title": "Upsilon omega rho tau", "cites": 10}]
+(pub / "works.json").write_text(json.dumps({"researcher": "Ada Example", "works": works}), encoding="utf-8")
+q.write_index(papers / "INDEX.md", "Ada Example", [{"ID": "S003", "Year": "—", "Title": "Kappa lambda omicron sigma", "Venue": "—",
+              "Cites": 20, "Kind": "—", "Source": "—", "Full text": "no-oa", "Pages": "", "Role": "supplement", "Read": "—"}])
+calls, limited = [], set()
+class Resp(io.BytesIO):
+    def __enter__(self): return self
+    def __exit__(self, *a): self.close()
+def urlopen(req, timeout=None):
+    url = req.full_url
+    calls.append(url)
+    if any(k in url for k in limited):
+        raise urllib.error.HTTPError(url, 429, "Too Many Requests", None, None)
+    return Resp(b"{}" if "api.unpaywall.org" in url or "api.crossref.org" in url else b"<html>no results</html>")
+q.urllib.request.urlopen = urlopen
+q.time.sleep = lambda s: None
+def run(*extra):
+    calls.clear()
+    q.RATE_LIMITED_HITS.clear()
+    out, code = io.StringIO(), 0
+    sys.argv = [str(scripts / "acquire_fulltexts.py"), str(sk), *extra]
+    with contextlib.redirect_stdout(out):
+        try:
+            q.main()
+        except SystemExit as e:
+            code = e.code or 0
+    return code, out.getvalue(), {r["ID"]: r["Full text"] for r in q.read_index(papers / "INDEX.md").values()}, list(calls)
+probs = []
+def want(cond, msg):
+    if not cond:
+        probs.append(msg)
+limited = {"arxiv.org/pdf/2101.00001", "query=Upsilon"}
+code, out, rows, seen = run()
+want(code == 3, f"run 1: exit {code}, expected 3")
+want(rows == {"S001": "ratelimited", "S002": "no-oa", "S003": "no-oa", "S004": "ratelimited"}, f"run 1: index {rows}")
+want(sum(l.startswith("  ⏳ ratelimited ") for l in out.splitlines()) == 2, "run 1: not one line per rate-limited work")
+want("retry: python3 " in out and "--only S001,S004 --delay 10" in out, "run 1: no 'retry:' command with --only S001,S004 --delay 10")
+want(not any("Kappa" in u for u in seen), "run 1: S003 (no-oa) was looked up")
+idx = (papers / "INDEX.md").read_text(encoding="utf-8")
+want("· ratelimited 2" in idx and "`ratelimited` = the lookup was cut short by HTTP 429" in idx, "run 1: INDEX.md footer or legend lacks ratelimited")
+code, out, rows, seen = run("--only", "S002")
+want(code == 3 and rows.get("S001") == rows.get("S004") == "ratelimited", f"run 2 (--only S002): exit {code}, index {rows}")
+want(not any("2101.00001" in u or "Upsilon" in u for u in seen), "run 2: --only S002 retried S001 or S004")
+# the consumers of the status (offline: none of them downloads)
+UTF8 = {**os.environ, "PYTHONUTF8": "1"}
+r = subprocess.run([sys.executable, str(scripts / "chase_chunks.py"), str(sk), "--out", str(root / "chase.json"), "--date", "2026-01-01"],
+                   capture_output=True, text=True, encoding="utf-8", env=UTF8)
+try:
+    ch = json.loads(r.stdout)
+except ValueError:
+    ch = {}
+picked = sorted(w["id"] for c in json.loads((root / "chase.json").read_text(encoding="utf-8")) for w in c) if ch else []
+want(picked == ["S002", "S003"] and any(e["reason"].startswith("ratelimited") and e["count"] == 2 for e in ch.get("excluded", [])),
+     f"chase_chunks.py: picked {picked}, excluded {ch.get('excluded')}")
+r = subprocess.run([sys.executable, str(scripts / "plan_reading_batches.py"), str(sk)], capture_output=True, text=True, encoding="utf-8", env=UTF8)
+try:
+    pl = json.loads(r.stdout)
+except ValueError:
+    pl = {"summary": {}, "batches": []}
+planned = sorted(p["id"] for b in pl["batches"] for p in b["papers"])
+want(planned == ["S002", "S003"] and pl["summary"].get("ratelimited") == 2 and "ratelimited" in r.stderr,
+     f"plan_reading_batches.py: planned {planned}, summary {pl['summary']}, stderr {r.stderr.strip()[:120]!r}")
+st = ts.member_status(root, {"slug": "ada-example"}, False)
+want(st.get("ratelimited") == 2 and ts.next_step(st, True, False).startswith("acquire_fulltexts.py again"),
+     f"team_status.py: ratelimited {st.get('ratelimited')}, next {ts.next_step(st, True, False)!r}")
+limited = set()
+code, out, rows, seen = run()
+want(code == 0, f"run 3: exit {code}, expected 0")
+want(rows == {"S001": "no-oa", "S002": "no-oa", "S003": "no-oa", "S004": "no-oa"}, f"run 3: index {rows}")
+want(any("arxiv.org/pdf/2101.00001" in u for u in seen) and any("query=Upsilon" in u for u in seen), "run 3: S001 or S004 not retried")
+want(not any("Kappa" in u for u in seen), "run 3: S003 (no-oa) was looked up without --recheck")
+idx = (papers / "INDEX.md").read_text(encoding="utf-8")
+want("ratelimited" not in idx, "run 3: INDEX.md still mentions ratelimited")
+print("\n".join(probs) or "429 -> ratelimited, exit 3, one line per work and a retry --only command; chase, batch planning and "
+      "team_status leave those rows for a retry; --only keeps them; a plain run retries and resolves them (exit 0); "
+      "the no-oa row is never looked up")
+sys.exit(1 if probs else 0)
+PY
+r=$(python3 -X utf8 "$TMP/ratelimit.py" "$REPO/scripts" "$TMP/ratelimit" 2>&1); rc=$?
+if [ $rc -eq 0 ]; then ok "acquire_fulltexts.py HTTP 429: $r"; else bad "acquire_fulltexts.py HTTP 429: $(head -1 <<<"$r")"; tail -n +2 <<<"$r" | head -6 | sed 's/^/    /'; fi
+
+# P16: both extractors write [[page N]] markers on the pdftotext path too (pypdfium2 hidden, pdftotext replaced by a stub
+# that prints "p1 text\fp2 text\f": two pages, the last form feed ends page 2)
+r=$(python3 -X utf8 - "$REPO/scripts" "$TMP/pages" 2>&1 <<'PY'
+import subprocess, sys
+from pathlib import Path
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+scripts, out = Path(sys.argv[1]), Path(sys.argv[2])
+sys.path.insert(0, str(scripts))
+out.mkdir(parents=True, exist_ok=True)
+import acquire_fulltexts as q
+import fetch_fulltexts as f
+probs = []
+got = q.split_pdftotext("p1 text\fp2 text\f")
+if got != ["p1 text", "p2 text"]:
+    probs.append(f"split_pdftotext: {got!r}, expected ['p1 text', 'p2 text']")
+sys.modules["pypdfium2"] = None  # import pypdfium2 raises ImportError: the pdftotext path
+q.subprocess.run = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, stdout=b"p1 text\fp2 text\f", stderr=b"")
+want = "[[page 1]]\np1 text\n\f\n[[page 2]]\np2 text"
+pdf = out / "x.pdf"
+pdf.write_bytes(b"%PDF-1.4 stub")
+n = q.extract_text(pdf, out / "a.txt")
+text = (out / "a.txt").read_text(encoding="utf-8")
+if n != 2 or text != want:
+    probs.append(f"acquire_fulltexts.extract_text via pdftotext: {n} pages, text {text!r}")
+ok = f.extract_text(pdf, out / "f.txt")
+text = (out / "f.txt").read_text(encoding="utf-8") if ok else ""
+if text != want:
+    probs.append(f"fetch_fulltexts.extract_text via pdftotext: ok {ok}, text {text!r}")
+print("\n".join(probs) or "pdftotext output 'p1 text\\fp2 text\\f' is 2 pages with [[page 1]] / [[page 2]] in both extractors")
+sys.exit(1 if probs else 0)
+PY
+); rc=$?
+if [ $rc -eq 0 ]; then ok "page markers: $r"; else bad "page markers: $(head -1 <<<"$r")"; tail -n +2 <<<"$r" | head -4 | sed 's/^/    /'; fi
+
+# P17: answer_standard.py --check and --words on a path that does not exist exit 2; a SKILL.md named directly whose type
+# cannot be recognised is ✗ (exit 1), the same file found by a directory scan is skipped (exit 0)
+mkdir -p "$TMP/answer-std/notype"
+printf -- '---\nname: notype\ndescription: fixture without a type\n---\n# x\n' > "$TMP/answer-std/notype/SKILL.md"
+python3 -X utf8 scripts/answer_standard.py --check "$TMP/answer-std/DOES-NOT-EXIST" > "$TMP/as1.txt" 2>&1; a1=$?
+python3 -X utf8 scripts/answer_standard.py --words "$TMP/answer-std/DOES-NOT-EXIST" > /dev/null 2>&1; a2=$?
+python3 -X utf8 scripts/answer_standard.py --check "$TMP/answer-std/notype/SKILL.md" > "$TMP/as3.txt" 2>&1; a3=$?
+python3 -X utf8 scripts/answer_standard.py --check "$TMP/answer-std" > "$TMP/as4.txt" 2>&1; a4=$?
+if [ "$a1 $a2 $a3 $a4" = "2 2 1 0" ] && grep -q '✗ 1' "$TMP/as1.txt" && grep -q '^  ✗ ' "$TMP/as3.txt" && grep -q '跳过 1' "$TMP/as4.txt"; then
+  ok "answer_standard.py: a missing path exits 2 (--check, --words), a SKILL.md named without a known type is ✗, a directory scan skips it"
+else bad "answer_standard.py: exits --check missing $a1, --words missing $a2, named file without type $a3, directory scan $a4 (expected 2 2 1 0)"; tail -n 2 "$TMP/as1.txt" "$TMP/as3.txt" | sed 's/^/    /'; fi
 
 echo "self-test: $([ $fail -eq 0 ] && echo "✅ all passed" || echo "❌ $fail failed")"
 exit $fail

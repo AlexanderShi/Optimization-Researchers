@@ -49,11 +49,13 @@ kit 文档里的「[skill目录]」「女娲仓库根目录」即**本仓库根�
 ```
 python3 scripts/team_status.py product/dfo-team                  # 每人到了哪一步
 python3 scripts/team_status.py product/dfo-team --coverage       # 覆盖表（可贴进 DEEP-READING.md）
+python3 scripts/team_status.py product/dfo-team --cards          # 选座资料：每位入座者 Roundtable Card 的词数（目标约 350）与总量
 python3 scripts/check_links.py product/nonlinear-team            # 相对链接与锚点
 python3 scripts/team_check.py product/dfo-team                   # 团队整体检查（含 quality_check、引用闭包、answer-std）
 python3 scripts/answer_standard.py --check product/dfo-team      # Answer Standard 一节与 references/answer-standard.md 是否一致（--apply 写入）
 python3 scripts/check_citations.py product/dfo-team --methods    # 引用闭包：每条 [card S012 pp. …] 都指向存在、读过、页码在范围内的卡片；另报每个方法的证据数
-python3 scripts/audit_claims.py product/dfo-team/<member> --sample --n 20 --out $S/audit-<member>.json   # 声明抽审包（零上下文 agent 判定后 --report）
+python3 scripts/audit_claims.py product/dfo-team/<member> --sample --n 20 --out $S/audit-<member>.json   # 声明抽审包（两位零上下文审计员各判一遍 → --disputes → 有分歧第三位裁决 → --report）
+python3 scripts/check_triggers.py                               # 各 skill 的触发词没有撞车（同一句点名只归一个 skill）
 python3 scripts/new_team.py product/<new-team>/team.json         # 按 team.json 铺新团队
 python3 scripts/new_team.py product/<team>/team.json --add-member <slug>
 bash scripts/workflows/selftest.sh product/dfo-team              # kit 自检（以 dfo-team 为已完成样例）
@@ -99,7 +101,7 @@ bash scripts/workflows/selftest.sh product/dfo-team              # kit 自检（
 | `references/fidelity-scorecard.md`（2026-11-26） | 「与女娲流程的关系」一节的社区收录一条去掉指向 `../COMMUNITY.md`、`../CONTRIBUTING.md` 的链接，写明那是原仓库的规则、本仓库不适用 | 两个文件不在本仓库，`check_links.py .` 一直报 2 个断链 |
 | `scripts/workflows/README.en.md`、`scripts/answer_eval/README.en.md`（新增，2026-11-26）；`scripts/workflows/README.md`、`scripts/answer_eval/README.md` | 两个 README 的英文版；中文版标题下加一行语言切换 `[English](README.en.md) \| 中文` | 用户要求每个 README 都有英文版（RUNBOOK §6） |
 | `scripts/dblp_works.py`（2026-11-26） | DataCite 的 arXiv DOI 不论大小写都能取出 arXiv 编号（新增 `arxiv_from_doi()`；旧式编号照 arXiv 的写法，archive 小写、学科分类大写） | DBLP 把一条 DOI 写成 `10.48550/ARXIV.CS/0310034`，原来的 `d.split("arXiv.", 1)[1]` 区分大小写，`--pid 24/5951`（Lübbecke）抛 IndexError；MILP T3.1 的 agent 用临时包装绕过。修后重跑：退出码 0，58 条记录，取到 `cs/0310034` |
-| `scripts/acquire_fulltexts.py`（2026-11-26） | 网络异常统一为 `NET_ERRORS`（`URLError`、`TimeoutError`、`ConnectionError`、`http.client.HTTPException`）：`http_get` 对连接被重置也重试，`try_pdf`、arXiv、Unpaywall、Crossref 的取数失败只记这一项，不再让整次运行退出 | MILP T3.2 里 Fischetti 的运行在第 28/201 篇因 `ConnectionResetError`（WinError 10054，`getresponse()` 原样抛出，不包在 `URLError` 里）退出码 1；模拟重置后 `try_pdf` 返回 fail、运行继续。另：四个进程并行时 arXiv 回 429，每人一个进程要么串行，要么把 `--delay` 设到合计不超过每 3 秒一次 |
+| `scripts/acquire_fulltexts.py`（2026-11-26） | 网络异常统一为 `NET_ERRORS`（`URLError`、`TimeoutError`、`ConnectionError`、`http.client.HTTPException`）：`http_get` 对连接被重置也重试，`try_pdf`、arXiv、Unpaywall、Crossref 的取数失败只记这一项，不再让整次运行退出 | MILP T3.2 里 Fischetti 的运行在第 28/201 篇因 `ConnectionResetError`（WinError 10054，`getresponse()` 原样抛出，不包在 `URLError` 里）退出码 1；模拟重置后 `try_pdf` 返回 fail、运行继续。另：四个进程并行时 arXiv 回 429，所以 T3.2 的下载按成员依次跑，全体一个后台进程，不并行（RUNBOOK §4） |
 | `scripts/acquire_fulltexts.py`（2026-11-26，第二处） | 一篇全文只挂一个作品：arXiv 标题匹配还要求标题里的数字一致（新增 `title_numbers()`，`fetch_fulltexts.py` 共用）；标题检索或 Unpaywall 给出的 arXiv ID 若已是 works.json 里另一作品的，不挂、打印是谁的（`urls` 里手填的链接照用，如 D022 的 `2211.13545v1`）；运行结尾按 SHA-1 列出文本相同的作品（`identical texts`） | MILP T3.2 / T3.3 之后又查出 20 份 `same arxiv` 查不到的重复全文：SCIP Optimization Suite 3.2、4.0、5.0、7.0 配上 9.0 的预印本，4.0、6.0 配上 8.0 的（标题相似度 0.97，只差版本号；第一次并行运行被停掉，arXiv ID 没写回 works.json）；期刊版经标题检索或 Unpaywall 拿到会议版、预印本那一行的 arXiv；chase 把报告版文件同时挂到正式版上（Achterberg 9 篇）。离线桩测试 13 项（网络调用打桩）：新脚本全过，旧脚本 9 项失败 |
 | `scripts/workflows/team-synthesize.js`、`team-tighten.js`、`team-increment.js`、`team-integrate.js`、`selftest.sh`（2026-11-27） | 封存件规则进了这四个工作流的 house rules：`holdout.md` 里没解封的条目，其要点、引文、决定不进 SKILL.md、08、09、技术目录、圆桌文件和 SKILL.md 让用户打开的文件，卡片或别的作品说了同一件事也不写，等验证解封；只靠封存证据的方法暂缓、只报名字。`selftest.sh` 渲染四个工作流的样例提示词，查每个写文件的 agent 都带这条规则（增量的规划 agent 不写文件，不查） | 这条规则 2026-11 从女娲 v2 移植时只加进了 T1（`team-base-skills.js`），深读后面的工作流没有。MILP 深读第一轮读到了几处封存件的出处（Lübbecke 博士论文 §4.3 是 H1、S089 附录 F 是 H4；Achterberg 的 ZR 04-13 pp. 8–9 和博士论文三处），T3.6 不知道就会把它们写进 Skill。旧的 `team-synthesize.js` 渲染出的 8 个提示词都没有这条，新的 8 个都有；`selftest.sh`（`PYTHONUTF8=1`）全过 |
 | `scripts/workflows/team-synthesize.js`、`team-increment.js`（2026-11-28） | 两个会改写首次激活免责那一行的工作流，编辑和修订两步的闸门都加上 `answer_standard.py --check`：那一行必须以 Answer Standard 的「放在哪」一句结尾，加的覆盖率说明放在它前面 | MILP T3.6 里 Fischetti 的综合把覆盖率句子接在「放在哪」一句之后，`--check` 报 ✗（只认行尾），而综合的闸门里没有这一项，三位复核和修订都没发现；手工把覆盖率句子挪到前面后 ✓。`--apply` 只会在行尾再补一句、留下重复。改后两个工作流的样例预演无警告，`selftest.sh`（`PYTHONUTF8=1`）全过 |

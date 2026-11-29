@@ -49,8 +49,10 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
 - 混合档团队加轻量档成员：`team-layer.js` 用 `deep_tier: true`（`false` 会把 DEEP-READING 整个换掉）；之后手工删
   "(card evidence pending for <slug>)"、按 `team_status.py --coverage`（及 `--short`）重贴两张表、改成员计数。
 - 调研笔记里的 MATLAB 版本号（R2015b）会被 `check_citations.py` 当作作品 ID：写成行内代码。
-- T3.2 的下载进程按顺序跑，不要并行：arXiv 按来源 IP 限流（每 3 秒一次），四个进程即使各隔 8 秒也会收到 429，被限流的作品
-  记成 no-oa。用默认 `--delay 3` 一个一个跑，跑完 `grep 429` 日志，对那几篇再跑 `--only <ID,…> --recheck`（2026-11-26，MILP Team）。
+- T3.2 的下载进程按顺序跑，不要并行：arXiv 按来源 IP 限流（每 3 秒一次），四个进程即使各隔 8 秒也会收到 429。用默认
+  `--delay 3`、全体一个后台进程依次跑（手册第三节的循环）。重试后仍是 429 的作品记 `ratelimited`（不是 no-oa），那次运行退出码 3、
+  结尾打印 `retry: …` 命令：`grep -h 'retry:' <日志>`，等几分钟照着跑，或者下次普通运行自动重试。2026-11-29 之前被限流、记成
+  no-oa 的旧行不会自动重试，要查就 `--only <ID,…> --recheck`（2026-11-26，MILP Team）。
 - 一篇全文只挂一个作品。T3.2 之后、每次 `merge_chase.py` 之后都看 `acquire_fulltexts.py` 结尾的 `identical texts`（文本逐字节
   相同的作品）和 `validate_works.py` 的 `same arxiv`：文件留给它本来是的那一篇（报告就留在报告那一行，预印本留在带 arXiv ID 的
   那一行），其余 `--drop`、备注写明，chase 加到别的行上的同一链接删掉；T3.2 之后删掉的放进 T3.3 的 `skip_ids`。标题检索已经不再
@@ -59,13 +61,17 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
 - 读卡工作流被用量上限截断时，读卡 agent 先写 `<bid>.md`、后写 digest，磁盘上常留下写完的卡片而没有 digest（2026-11-27，MILP
   Team 第一轮：四个工作流开跑约 10 分钟撞上周上限，86 批里 11 批齐全、29 批只缺 digest、46 批全空）。重跑前逐批分类：卡片和
   digest 都齐的留下；卡片完整（每篇都有 `### <ID> ·` 标题和 Quotes 段）、只缺 digest 的，只从卡片誊写 digest，不重读原文（约为
-  重读的三成），写完核对 digest 的编号、标题和引文都出自它自己的卡片；全空的才重读。重跑用 `only` 只列要重读的批次：带
-  `batches` 时工作流不做「已有卡片」检查，不带 `only` 会覆盖留下的卡片。几个读卡工作流并行之前先估一下这周还剩多少用量。
+  重读的三成），写完核对 digest 的编号、标题和引文都出自它自己的卡片；全空的才重读。带 `batches` 重跑时工作流也先盘点磁盘
+  （2026-11-29 起）：卡片和 digest 都齐的批次跳过，只有卡片的批次报出来、不重读（`overwrite: true` 才重读），全空的才读；
+  结束时的状态分 failed / pending / complete / already_complete，只有后两种才印「All batches … have cards」。几个读卡工作流并行之前
+  先估一下这周还剩多少用量。
 - 深读会读到 `holdout.md` 封存件的出处（博士论文、报告里的某几页）。卡片照常写；T3.6 起的综合、精简、增量和整合工作流的
   house rules 把封存件的要点挡在 Skill、08、09、技术目录和圆桌文件之外，别的作品说了同一件事也不写，等验证解封（2026-11-27）。
 - 读的是替代版本（报告版、预印本、后一版手册）就写版本引用 `[S025 TR pp. 3–12]`，卡片正文写明。
 - 审计包必须给整张卡片（曾因截到 9,000 字符误判 unsupported）；同样深的卡片取最晚一轮（OCR 重读后的）。
-- 写 skill 的 agent 与审计 / 复核的 agent 必须是两个；每条声明两位审计员、有分歧第三位裁定更稳。
+- 写 skill 的 agent 与审计 / 复核的 agent 必须是两个。抽审每次至少两位审计员，各自独立判同一个包，判定不同的条目由第三位
+  裁决，以裁决为准（2026-11-29 定；`audit_claims.py` / `distill_audit.py` 的 `--report` 不收单份判定，分歧没裁决退出码 2）。
+  T4 增量的抽审用 `--since <增量之前的提交>`，只从这次新增或改过的声明里抽。
 - 新成员的 SKILL.md、新圆桌写完后跑 `python3 -X utf8 scripts/answer_standard.py --apply product/<team>`（写入
   Answer Standard 一节，并在研究者 skill 的三处旧条款后补位置说明）；`team_check.py` 的 `answer-std` 一项核对。
   要改回答的写法只改 `references/answer-standard.md` 再 `--apply`，不要逐个改 SKILL.md；改完用同一批题对新旧版本
@@ -78,7 +84,8 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
 - 改语料前后都跑 `python3 -X utf8 scripts/distill_check.py teams/<team> --lint`；填完模板跑全量；装完跑 `--installed`。
 - 「回答标准」一节不手写：填完模板跑 `python3 -X utf8 scripts/answer_standard.py --apply teams/<team>`，装完跑
   `--check --installed`。
-- G7：`scripts/distill_audit.py --sample` → 新 agent 只读审计包 `.md` → `--report`；unsupported = 0，partial 逐条收窄。
+- G7：`scripts/distill_audit.py --sample` → 两个新 agent 各自只读审计包 `.md` → `--disputes`（有分歧交第三个 agent 裁决）
+  → `--report`；unsupported = 0，partial 逐条收窄。
 - 语料版本戳 = 语料最后一次改动的提交（先提交语料，再写 skill）；头部契约与诚实边界两处一致。
 - 跨队 ID（NLP skill 引 `[DFO-R7]`）合法，脚本到对方语料解析；两队语料必须同在 `teams/` 下。
 - 试答题写在 `teams/<team>/00-charter.md`「试答题（G6）」小节，四类各一（选型、陷阱、分寸、语料外）。
@@ -90,6 +97,8 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
 - 语料线安装只复制 `teams/<team>/SKILL.md` 到 `~/.claude/skills/<team>/`；team-kit 产物按 `product/README.md`。
 - 新研究者装进 `~/.claude/skills` 后，在 `~/.claude/settings.json` 的 `skillOverrides` 里给他加一行 `"name-only"`，
   只有入口（总入口、各队圆桌、理事会圆桌、语料团队）保留描述（`product/README.md` 安装一节）。
+- 点名一个队（「LP Team: …」「DFO team …」等）由 `optimization-lead` 认领，先问用户交给 Bertsimas 带队还是交给该队圆桌；圆桌只认带 roundtable / 圆桌 的说法，语料团队 skill 只认自己的名字（2026-11-29 定）。新团队的圆桌模板先认领自己的队名，等 `optimization-lead` 把这个队加进路由时把裸队名移过去。改任何 skill 的 description 之后跑 `python3 -X utf8 scripts/check_triggers.py`（selftest 也跑）：同一句触发词被两个 skill 认领就 ✗。
+- 圆桌可以有召集人：`team.json` 的 `"convener"`（一位成员的 slug；nonlinear-team 是 `jorge-nocedal`，2026-11-29 用户定）。召集人每场都坐，先开场、回应对他框定的质疑、起草方案，主持人查草稿是否中立；`team_check.py` 的 convener 一项核对圆桌写明了召集人，T2 重跑时保留这一节。
 - 合入 main 后告知用户是否推送；不要自行 `git push`。
 - README 一定要有英文版：中文的 `README.md` 旁边放 `README.en.md`，两份顶部互相链接（`[English](README.en.md) | 中文`、
   `English | [中文](README.md)`）；改其中一份时同一次提交里改另一份，内容、数字、链接保持一致。各队的 README 本来就是英文。

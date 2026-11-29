@@ -13,7 +13,9 @@
              `#heuristic-N`、`#signature-<card>`                         （占位写法：账本里至少有一个同前缀锚点）
            同一行里跟在别的 .md 文件后面的 `#锚点` 属于那个文件，不查；不在账本里、但在 SKILL.md 自身里的算本文件锚点。
 
-加 --before <精简前的 SKILL.md 副本> 时再检查:
+加 --before <精简前的 SKILL.md 副本> 时再检查（再加 --before-ledger <改动前的 09 账本副本> 时，下面三项的「精简前」是
+旧 SKILL.md 与旧账本两份合起来：以前已经搬进账本的证据在这一轮被删掉，标题还在也查得出；文件不存在 = 改动前还没有账本，
+只拿 SKILL.md 副本比，并打印一行说明）:
     卡片ID  精简前出现的每个卡片ID（S012、D003、B001、X001、R007、H002…：一个大写字母 + 3–4 位数字）
             都还在 SKILL.md 或账本里
     引页    精简前每条「ID + 页码」引用（如 [S025 p. 11; S018 pp. 27–28]、[card S012, pp. 20–21]、[S012 第3页]）的每个页码，
@@ -26,18 +28,19 @@
 放行的差异不算问题，但仍逐条打印成「~ allowed」信息行，方便复核。可选项:
     frontmatter-date      front matter 只有日期行不同（researched: / updated: / date: / 调研时间: / 更新时间:）
     frontmatter           front matter 除 name: 与 type: 外都可以变（汇总会改 description 里的覆盖数字；name/type 仍须相同）
-    activation-numbers    Activation Rules（激活规则）一节只有数字不同（覆盖数、年份、百分比），文字须逐字相同
-    activation-disclaimer Activation Rules 里提到首次激活免责声明的行（含 disclaimer / first activation /
-                          免责 / 首次激活 字样）可以整行改写，其余行须逐字相同
+    activation-numbers    首次激活免责声明引号内的数字可以更新，其余文字、标点与整节其他内容须逐字相同
+    activation-disclaimer 首次激活免责声明引号内的文字可以改写；引号、同行前后文字和整节其他行须逐字相同
+                          两项都要求能唯一识别首次激活行上的一对引号（“…”、"…"、「…」）
 Research Integrity Rules 与 Student Mode 没有放行项：它们永远逐字节相同。
 各步用法（工作流 prompt 里照此写）:
     T3.6 汇总 team-synthesize.js   --allow frontmatter,activation-disclaimer   （改 researched: 与 description，
-                                    把「没读全文」的免责声明改成覆盖数）
+                                    把引号内「没读全文」的免责声明改成覆盖数）
     T3.7 精简 team-tighten.js      不加 --allow（精简不动 front matter 和 Activation Rules）
-    T4   增量 team-increment.js    --allow frontmatter-date,activation-numbers  （只改 researched: 与免责声明里的数字）
+    T4   增量 team-increment.js    --allow frontmatter-date,activation-numbers  （只改 researched: 与首次激活免责声明引号内的数字）
 
 用法:
-    python3 check_ledger.py <skill目录> [--before <SKILL.before.md>] [--allow ITEM,ITEM] [--ledger PATH] [--show N]
+    python3 check_ledger.py <skill目录> [--before <SKILL.before.md> [--before-ledger <09.before.md>]] [--allow ITEM,ITEM]
+                            [--ledger PATH] [--show N]
 
 示例:
     cp product/<团队>/<成员>/SKILL.md /tmp/SKILL.before.md         # 精简前先存一份
@@ -84,13 +87,19 @@ MD_FILE_RE = re.compile(r"[^\s`'\"()\[\]<>]+\.md\b")
 ALLOWANCES = {
     "frontmatter-date": "front matter may differ in its date line only",
     "frontmatter": "front matter may differ except name: and type:",
-    "activation-numbers": "Activation Rules may differ in numbers only",
-    "activation-disclaimer": "Activation Rules may rewrite the first-activation disclaimer line(s)",
+    "activation-numbers": "only digits inside the quoted first-activation disclaimer may change",
+    "activation-disclaimer": "only the text inside the quoted first-activation disclaimer may be rewritten",
 }
 FM_DATE_RE = re.compile(r"^(?:researched|updated|date|last[_-]?updated|调研时间|更新时间)\s*[:：]", re.I)
 FM_KEEP_RE = re.compile(r"^(?:name|type)\s*:", re.I)
-NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
-DISCLAIMER_RE = re.compile(r"disclaimer|first[ -]activation|免责|首次激活", re.I)
+# 成员的首次激活指令以 first activation / 首次激活起头，或在它前面加一次性提示。
+FIRST_ACTIVATION_RE = re.compile(
+    r'^ {0,3}(?:[-*][ \t]+)?\**(?:(?:one-time disclaimer|disclaimer once|(?:say|state) once|once)\b[ *,]+)?'
+    r'(?:(?:on|at) )?(?:first[ -]activation\b|首次激活)', re.I)
+# 冒号后紧接引文（Nesterov 写成 “: the disclaimer …”）；整行只认一对配好的引号。
+DISCLAIMER_QUOTE_RE = re.compile(
+    r'[^:："“”「」]*[:：][ \t]*(?:the disclaimer[ \t]+)?\**'
+    r'(?P<quote>"[^"“”「」]+"|“[^"“”「」]+”|「[^"“”「」]+」)[^"“”「」]*', re.I)
 
 
 def norm_ws(s: str) -> str:
@@ -201,13 +210,23 @@ def fm_lines(fm: str, allow: set[str]) -> list[str]:
     return lines
 
 
-def activation_view(sec: str, allow: set[str]) -> str:
-    """Activation Rules 一节按放行项规整后的样子：数字换成 #，免责声明行去掉。"""
+def activation_view(sec: str, allow: set[str]) -> tuple[str, ...]:
+    """保留整节原文，只在唯一的首次激活免责声明引号内部按放行项比较。"""
+    candidates = [(i, line) for i, line in enumerate(prose_lines(sec)) if FIRST_ACTIVATION_RE.match(line)]
+    if len(candidates) != 1:
+        return (sec,)
+    i, line = candidates[0]
+    match = DISCLAIMER_QUOTE_RE.fullmatch(line)
+    if not match:
+        return (sec,)
+    offset = sum(len(ln) for ln in sec.splitlines(keepends=True)[:i])
+    start = offset + match.start("quote") + 1
+    end = offset + match.end("quote") - 1
     if "activation-disclaimer" in allow:
-        sec = "".join(ln for ln in sec.splitlines(keepends=True) if not DISCLAIMER_RE.search(ln))
+        return sec[:start], sec[end:]
     if "activation-numbers" in allow:
-        sec = NUMBER_RE.sub("#", sec)
-    return sec
+        return (sec[:start], *re.split(r"\d+", sec[start:end]), sec[end:])
+    return (sec,)
 
 
 def changed_lines(old: str, new: str, limit: int = 3) -> str:
@@ -232,6 +251,9 @@ def main():
     ap.add_argument("skill_dir", help="研究Skill目录（含 SKILL.md），也可直接给 SKILL.md")
     ap.add_argument("--before", default="", help="精简前的 SKILL.md 副本")
     ap.add_argument("--ledger", default="", help=f"证据账本路径（默认 <skill目录>/{LEDGER_REL.as_posix()}）")
+    ap.add_argument("--before-ledger", default="", metavar="09.before.md",
+                    help="改动前的证据账本副本（T3.6 重汇总、T3.7、T4 会改 09 时给）：旧 SKILL.md 与旧账本里的卡片ID、引页、引文"
+                         "都要还在新 SKILL.md 或新账本里；文件不存在 = 改动前没有账本。需要 --before")
     ap.add_argument("--allow", default="", metavar="ITEM,ITEM",
                     help="按设计会变、明确放行的差异（逗号分隔）：" + "；".join(f"{k} = {v}" for k, v in ALLOWANCES.items())
                     + "。需要 --before")
@@ -244,6 +266,9 @@ def main():
         sys.exit(2)
     if allow and not a.before:
         print("❌ --allow only makes sense with --before", file=sys.stderr)
+        sys.exit(2)
+    if a.before_ledger and not a.before:
+        print("❌ --before-ledger only makes sense with --before", file=sys.stderr)
         sys.exit(2)
 
     sk = Path(a.skill_dir)
@@ -318,8 +343,8 @@ def main():
             if so == sn:
                 kept.append(label)
                 continue
-            if label == "Activation Rules" and act_allow and len(so) == len(sn) and \
-                    [activation_view(x, act_allow) for x in so] == [activation_view(x, act_allow) for x in sn]:
+            if label == "Activation Rules" and act_allow and len(so) == len(sn) == 1 and \
+                    activation_view(so[0], act_allow) == activation_view(sn[0], act_allow):
                 allowed.append(f"{'/'.join(sorted(act_allow))}: {changed_lines(''.join(so), ''.join(sn))}")
                 kept.append(f"{label} (allowed: {'/'.join(sorted(act_allow))})")
                 regions += so
@@ -333,6 +358,16 @@ def main():
         for r in regions:
             rest = rest.replace(r, "\n", 1)
         in_region = 0
+        # 旧账本：以前搬进 09 的证据也要有基线（只比卡片ID、引页、引文；账本没有受保护分节，整份都不能丢）
+        old_led_note = ""
+        if a.before_ledger:
+            blp = Path(a.before_ledger)
+            if blp.is_file():
+                old_led = blp.read_text(encoding="utf-8")
+                old, rest = old + "\n" + old_led, rest + "\n" + old_led
+                old_led_note = " + the ledger copy"
+            else:
+                print(f"  ~ note: no ledger before this step ({blp} does not exist): the before SKILL.md is the only baseline")
 
         old_ids = set(CARD_ID_RE.findall(old))
         rest_ids = set(CARD_ID_RE.findall(rest))
@@ -365,7 +400,7 @@ def main():
         if in_region:
             allowed.append(f"{in_region} card id / cited page / quote item(s) of the before copy lived only in the "
                            f"allowed region(s) above and changed with them")
-        stats = (f"; before: {len(old_ids)} card ids, {n_cites} cited pages, {len(old_quotes)} quotes, "
+        stats = (f"; before{old_led_note}: {len(old_ids)} card ids, {n_cites} cited pages, {len(old_quotes)} quotes, "
                  f"verbatim: {', '.join(kept) or 'none found'}")
 
     # ---- 输出 ----

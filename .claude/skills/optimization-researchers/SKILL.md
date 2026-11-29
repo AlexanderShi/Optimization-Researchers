@@ -41,8 +41,9 @@ skill？」前者走语料蒸馏，后者走 team-kit。team-kit 加成员 / 强
     canon）+ G3（结果表结构、语料外数字）+ G4（诚实边界四项、语料版本戳是本仓库提交且在当前历史上、语料自此未变）
     + G5（05 的 F、04 的 R、03 的 H 逐条在）+ G6（00-charter 试答题小节）。0 ✗；每条 ⚠ 改掉或在 LOG 说明。
   - G6 真的去答 `00-charter.md`「试答题」的四类题，答案记 LOG。
-  - `scripts/distill_audit.py teams/<team> --sample --n 20` → **另一个**零上下文 agent 只读审计包 `.md` 判定 →
-    `--report` 写 `teams/<team>/CLAIM-AUDIT.md`；unsupported = 0，partial 收窄后换 seed 再抽。
+  - `scripts/distill_audit.py teams/<team> --sample --n 20` → **两个**零上下文 agent 各自只读审计包 `.md` 判定 →
+    `--disputes` 有分歧就交**第三个** agent 裁决 → `--report` 合并后写 `teams/<team>/CLAIM-AUDIT.md`；
+    unsupported = 0，partial 收窄后换 seed 再抽。
 - 语料版本戳 = 语料最后一次改动的提交（先提交语料再写 skill），头部契约与诚实边界两处一致。
 - 产物 `teams/<team>/SKILL.md` 只复制这一个文件到 `~/.claude/skills/<team>/`，`distill_check.py --installed` 核对。
 - 「回答标准」一节不手写：填完模板后 `answer_standard.py --apply teams/<team>` 写入，`--check` 核对。

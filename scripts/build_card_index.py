@@ -77,8 +77,10 @@ def links(card: dict) -> str:
 
 
 def year_key(c: dict):
+    """按年份、作品排；同一作品的几张卡片按读卡轮次排（c01 是第 1 轮，c4-03 是第 4 轮），"re-read; earlier card in …"
+    才指向真正更早的那一轮。原来按批次字符串排，c4-03 排在 s01 前，就把第 1 轮的卡片标成了重读（2026-11-29）。"""
     y = str(c.get("year") or "")
-    return (int(y) if y.isdigit() else 9999, str(c.get("id")), c["_batch"])
+    return (int(y) if y.isdigit() else 9999, str(c.get("id")), ts_round(c["_batch"]), c["_batch"])
 
 
 def member_entry(member_dir: Path) -> tuple[dict, Path]:

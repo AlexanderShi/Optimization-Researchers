@@ -1,7 +1,7 @@
 export const meta = {
   name: 'team-harvest',
   description: 'T3.1: build each member\'s complete publication list (Google Scholar via WebFetch + DBLP SPARQL + Crossref) into works.json + scholar.md, then an independent audit',
-  whenToUse: 'Deep tier of a nuwa research team, after T1/T2: before acquire_fulltexts.py. One agent chain per member; run one workflow per member in parallel on small machines.',
+  whenToUse: 'Deep tier of a nuwa research team, after T1/T2: before acquire_fulltexts.py. One agent chain per member; run one workflow per member in parallel on small machines (with acquire: true launch ONE workflow for all members instead: its Acquire stage downloads for one member after another).',
   phases: [
     { title: 'Harvest', detail: 'per member: Scholar pages via WebFetch, DBLP via SPARQL, Crossref DOI fill -> works.json + scholar.md, validate_works.py' },
     { title: 'Audit', detail: 'per member: independent year-sorted Scholar pass, DOI/arXiv spot checks, validate_works.py, RESOURCES.md row' },
@@ -22,8 +22,12 @@ export const meta = {
 // Workflow-specific keys:
 //   args.audit    default true; false skips the independent audit (logged; not recommended)
 //   args.acquire  default false; true adds a stage in which an agent runs scripts/acquire_fulltexts.py in the
-//                 background and polls it (long: arXiv delay 3 s per work plus downloads and OCR). The proven path is
-//                 to leave it false and run acquire_fulltexts.py from the main session (one background process per member).
+//                 background and polls it (long: arXiv delay 3 s per work plus downloads and OCR). The Acquire stage
+//                 runs after every audit, for one member after another (downloads never run in parallel: arXiv
+//                 rate-limits by IP, and four processes even 8 s apart got HTTP 429), and skips a member whose harvest
+//                 could not confirm the profile identity (the result says so and what to check first). The proven path
+//                 is to leave it false and run acquire_fulltexts.py from the main session: one background process for
+//                 the whole team that runs the members one after another.
 //   args.search_budget  WebSearch calls this run may use in total (default 2 per member: 1 harvest, 1 audit). Scholar is
 //                 read with WebFetch and DBLP/Crossref with curl, which do not count; the session has about 200 WebSearch
 //                 calls shared by every agent (playbook §六).
@@ -58,10 +62,10 @@ const REQUEST = typeof ARGS.request === 'string' ? ARGS.request.replace(/\s+/g, 
 if (ARGS.request !== undefined && ARGS.request !== null && typeof ARGS.request !== 'string') log(`team-harvest.js: args.request must be a string (the user's request in their own words), got ${Array.isArray(ARGS.request) ? 'array' : typeof ARGS.request}; ignored`)
 const WHY = REQUEST ? `Why this agent runs: in the session that launched this workflow the user asked: "${REQUEST}". This agent is one step of that work (research-team kit, team-harvest.js, stage T3.1). Do the step below.\n\n` : ''
 
-const REPO = ARGS.repo.replace(/\/+$/, '')
+const REPO = ARGS.repo.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const TEAM_REL = ARGS.team.replace(/^\.\//, '').replace(/\/+$/, '')
 const TEAM = `${REPO}/${TEAM_REL}`
-const SCRATCH = ARGS.scratch.replace(/\/+$/, '')
+const SCRATCH = ARGS.scratch.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const DATE = ARGS.date
 const MEMBERS = ARGS.members
 const DO_AUDIT = ARGS.audit !== false
@@ -160,11 +164,12 @@ const ACQ = {
     txt: { type: 'number' },
     pdf_only: { type: 'number' },
     no_oa: { type: 'number' },
+    ratelimited: { type: 'number' },
     mismatches: { type: 'number' },
     ocr_used: { type: 'number' },
     problems: { type: 'array', items: { type: 'string' } },
   },
-  required: ['researcher', 'finished', 'indexed', 'txt', 'no_oa', 'problems'],
+  required: ['researcher', 'finished', 'indexed', 'txt', 'no_oa', 'ratelimited', 'problems'],
 }
 
 function harvestPrompt(m) {
@@ -236,14 +241,14 @@ The audited list is ${MD}/references/sources/publications/works.json (audit repo
 2. Run, in the background with output to ${SCR}/acquire.log:
    OMP_THREAD_LIMIT=1 python3 ${REPO}/scripts/acquire_fulltexts.py ${MD}
    (arXiv by id / title / author listing, Unpaywall with a noreply address, URLs from works.json; it checks each PDF is the paper, OCRs scans and garbled text layers, and writes papers/INDEX.md and abstracts.json). OMP_THREAD_LIMIT=1 matters: multi-threaded tesseract makes a small machine crawl.
-3. Poll the log every few minutes until the script exits (it sleeps ~3 s between arXiv requests, so a few hundred works take a while). If it is stuck for more than 15 minutes on one work, kill it by its exact PID (not pkill -f), note the work, and rerun with --only for the remaining ids if needed.
-4. From ${PAPERS}/INDEX.md count rows by "Full text" (txt / pdf / no-oa) and report mismatches the script rejected and pages that needed OCR.
+3. Poll the log every few minutes until the script exits (it sleeps ~3 s between arXiv requests, so a few hundred works take a while). If it is stuck for more than 15 minutes on one work, kill it by its exact PID (not pkill -f), note the work, and rerun with --only for the remaining ids if needed. This is the only download running for this workflow: never start a second acquire_fulltexts.py beside it (parallel runs from one IP get HTTP 429).
+4. From ${PAPERS}/INDEX.md count rows by "Full text" (txt / pdf / no-oa / ratelimited) and report mismatches the script rejected and pages that needed OCR. Exit code 3 means works were rate-limited (HTTP 429; INDEX.md says "ratelimited", not no-oa, and the next run retries them): count them in ratelimited and copy the "retry:" command the script printed into problems; do not rerun it now.
 Do not edit INDEX.md or works.json by hand. Do not download anything outside what the script fetches.`
 }
 
 phase('Harvest')
 if (!DO_AUDIT) log('args.audit is false: the independent audit is skipped for every member (misses and wrong identifiers will go unchecked)')
-if (!DO_ACQUIRE) log('args.acquire is not true: after this workflow run OMP_THREAD_LIMIT=1 python3 scripts/acquire_fulltexts.py <member dir> from the main session, one background process per member (the proven path), then team-chase.js')
+if (!DO_ACQUIRE) log('args.acquire is not true: after this workflow run OMP_THREAD_LIMIT=1 python3 scripts/acquire_fulltexts.py <member dir> from the main session, in one background process that runs the members one after another, never in parallel (the proven path), then team-chase.js')
 const noScholar = MEMBERS.filter(m => !m.scholar).map(m => m.slug)
 if (noScholar.length) log(`no Google Scholar id in team.json for: ${noScholar.join(', ')} — their harvest agents search for a profile first and fall back to DBLP/homepage`)
 
@@ -265,16 +270,30 @@ const results = await pipeline(
       return { harvest: h, audit: a }
     })
   },
-  (r, m) => {
-    if (!DO_ACQUIRE || !r || !r.harvest) return { ...r, acquire: null }
-    return A(acquirePrompt(m, r.audit), { label: `acquire:${m.slug}`, phase: 'Acquire', schema: ACQ }).then(q => {
-      if (q && !q.finished) log(`${m.slug}: acquisition did not finish: ${q.problems.join('; ')}`)
-      return { ...r, acquire: q }
-    })
-  },
 )
 
-const out = MEMBERS.map((m, i) => ({ member: m.slug, ...(results[i] || { harvest: null, audit: null, acquire: null }) }))
+const out = MEMBERS.map((m, i) => ({ member: m.slug, ...(results[i] || { harvest: null, audit: null }), acquire: null }))
+// a list whose profile identity the harvest could not confirm may be another researcher's: no download for it
+const unconfirmed = out.filter(r => r.harvest && !r.harvest.identity_confirmed)
+const toAcquire = out.filter(r => r.harvest && r.harvest.identity_confirmed)
+if (DO_ACQUIRE) {
+  // T3.2 downloads run one member after another, after every audit: parallel runs from one IP get HTTP 429
+  phase('Acquire')
+  for (const r of unconfirmed) {
+    r.acquire_skipped = 'profile identity not confirmed by the harvest'
+    log(`${r.member}: Acquire skipped: the harvest could not confirm the profile identity (${r.harvest.identity_evidence || 'no evidence given'}); check it before acquiring (see next)`)
+  }
+  for (const r of toAcquire) {
+    const m = MEMBERS.find(x => x.slug === r.member)
+    const q = await A(acquirePrompt(m, r.audit), { label: `acquire:${m.slug}`, phase: 'Acquire', schema: ACQ })
+    if (!q) log(`${m.slug}: acquire agent returned nothing; run acquire_fulltexts.py for this member from the main session`)
+    else {
+      if (!q.finished) log(`${m.slug}: acquisition did not finish: ${q.problems.join('; ')}`)
+      if (q.ratelimited > 0) log(`${m.slug}: ${q.ratelimited} work(s) rate-limited (HTTP 429), recorded as ratelimited: rerun acquire_fulltexts.py later, alone (the retry command is in problems)`)
+    }
+    r.acquire = q
+  }
+}
 const searches = out.reduce((s, r) => s + ((r.harvest && r.harvest.searches_used) || 0) + ((r.audit && r.audit.searches_used) || 0), 0)
 log(`WebSearch calls reported: ${searches} (budget ${BUDGET})`)
 // ids the agents found that team.json lacks: one new_team.py --set-member command per member
@@ -286,6 +305,12 @@ const setIds = MEMBERS.map((m, i) => {
   if (!m.dblp && h.dblp_pid && /^[\w/-]+$/.test(h.dblp_pid)) kv.push(`dblp=${h.dblp_pid}`)
   return kv.length ? `python3 scripts/new_team.py ${TEAM_REL}/team.json --set-member ${m.slug} ${kv.join(' ')}` : null
 }).filter(Boolean)
+// T3.2 as one sequential loop over the members whose identity is confirmed (one background process for all of them)
+const loop = ms => `for M in ${ms.map(r => `${TEAM_REL}/${r.member}`).join(' ')}; do OMP_THREAD_LIMIT=1 python3 scripts/acquire_fulltexts.py "$M"; done`
+const idCheck = unconfirmed.length
+  ? `Profile identity NOT confirmed for ${unconfirmed.map(r => `${r.member} (${r.harvest.identity_evidence || 'no evidence given'})`).join('; ')}${DO_ACQUIRE ? ': Acquire was skipped there' : ''}. Before acquiring full texts for such a member check that works.json is this researcher's list: open the Scholar profile (works.json "scholar_user") or DBLP pid the harvest used and compare name, affiliation and topics with the member's hint in team.json; compare a few titles and coauthors with the homepage or CV. If it is someone else, fix the ids in team.json (new_team.py --set-member) and rerun team-harvest.js for that member; only then acquire, once no other download is running: ${loop(unconfirmed)}`
+  : null
+const ratelimited = out.filter(r => r.acquire && r.acquire.ratelimited > 0).map(r => r.member)
 return {
   stage: 'T3.1 harvest',
   date: DATE,
@@ -293,10 +318,15 @@ return {
   searches_used: searches,
   members: out,
   next: [
+    ...(idCheck ? [idCheck] : []),
     ...(setIds.length ? [`Record the ids the harvest found in team.json (check them against the member's hint first): ${setIds.join(' ; ')}`] : []),
     `Gate: python3 scripts/validate_works.py ${TEAM_REL}/<slug> → 0 errors; the S rows match the Scholar total (no Scholar profile: reconcile with python3 scripts/dblp_works.py --pid <pid> and the CV).`,
     `Commit each member: bash scripts/team_commit.sh ${TEAM_REL}/<slug> "sources(<slug>): publication list".`,
-    DO_ACQUIRE ? 'Acquisition ran in this workflow: check INDEX.md rows = distinct works (python3 scripts/team_status.py <team>, column Indexed ✓), then team-chase.js.'
-      : `T3.2 from the main session, one background process per member: python3 scripts/acquire_fulltexts.py ${TEAM_REL}/<slug> (playbook §三); then team-chase.js per member.`,
+    ...(DO_ACQUIRE
+      ? [`Acquisition ran in this workflow${toAcquire.length ? ` for ${toAcquire.map(r => r.member).join(', ')}` : ' for no member'}: check INDEX.md rows = distinct works (python3 scripts/team_status.py <team>, column Indexed ✓), then team-chase.js.`,
+        ...(ratelimited.length ? [`Rate-limited works (HTTP 429, INDEX.md "ratelimited") for ${ratelimited.join(', ')}: wait a few minutes with no other download running, then run the "retry:" command in each member's acquire problems, one member after another (a plain acquire_fulltexts.py run retries them too).`] : [])]
+      : [toAcquire.length
+        ? `T3.2 from the main session, ONE background process that runs the members one after another, never in parallel (parallel runs from one IP get HTTP 429): ${loop(toAcquire)} (playbook §三 has the nohup form with a PID file). A run that exits 3 recorded rate-limited works as "ratelimited" and printed a "retry:" command; then team-chase.js per member.`
+        : 'T3.2: no member has a confirmed harvest yet (see above); acquire_fulltexts.py waits for it.']),
   ],
 }

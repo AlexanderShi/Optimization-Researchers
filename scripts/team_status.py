@@ -38,8 +38,13 @@
     stderr 提示 team_check.py 的 team.json 一项会报的那几句。
     没有 guests 时输出与以前逐字节相同。没有 team.json 时的目录推断找不到客座。
 
+选座资料（--cards）:
+    圆桌主持人选座时只读每位入座者的 ## Roundtable Card（本队成员、guests 的客座、guest_teams 整队入座的各队成员）。
+    每张卡一行：词数（按空白分词，标题行不算）、是否超过模板的约 350 词目标（只提示，不判错），最后一行是这张圆桌
+    选座时要读的总词数。卡片缺失的写 missing。2026-11-29 的评审：30 张卡里 25 张超过 350 词，理事会入围卡合计约 1.1 万词。
+
 用法:
-    python3 team_status.py <团队目录> [--coverage [--short]] [--json] [--no-quality] [--max-words N]
+    python3 team_status.py <团队目录> [--coverage [--short]] [--cards] [--json] [--no-quality] [--max-words N]
 
 示例:
     python3 scripts/team_status.py product/dfo-team
@@ -147,6 +152,8 @@ def member_status(team: Path, m: dict, with_quality: bool, max_words: int = 1300
         "book_items": sum(1 for w in distinct if str(w.get("id", "")).startswith("B")),
         "index_exists": (papers / "INDEX.md").exists(), "skill_words": skill_words,
         "indexed": len(work_rows), "full_text": sum(1 for r in work_rows if r.get("Full text") == "txt"),
+        # acquire_fulltexts.py 被 HTTP 429 打断、没查完的行（不是 no-oa）：重跑它就重试
+        "ratelimited": sum(1 for r in work_rows if r.get("Full text") == "ratelimited"),
         "read_full": read["carded"], "read_part": read["skimmed"], "abstract": read["abstract"],
         "metadata": read["metadata"] + read["unreadable"], "unreadable": read["unreadable"],
         "skipped": sum(1 for r in work_rows if r.get("Role") == "skip"),
@@ -171,6 +178,8 @@ def member_status(team: Path, m: dict, with_quality: bool, max_words: int = 1300
         stage = "T1 base skill"
     else:
         stage = "T0 scaffold"
+    if st["ratelimited"]:
+        stage += f" · ⏳ {st['ratelimited']} rate-limited (HTTP 429)"
     if not st["skill"] and stage != "T0 scaffold":
         stage += " · ⚠️ no SKILL.md (T1 missing)"
     st["stage"] = stage
@@ -196,6 +205,13 @@ def integrated(team: Path, sts: list[dict]) -> bool:
 
 
 def next_step(s: dict, t2: bool, t38: bool) -> str:
+    step = _next_step(s, t2, t38)
+    if s.get("ratelimited"):  # 被限流、没查完的作品先重查：它们也许有开放全文
+        return f"acquire_fulltexts.py again ({s['ratelimited']} rate-limited; it retries them, one member at a time), then {step}"
+    return step
+
+
+def _next_step(s: dict, t2: bool, t38: bool) -> str:
     stage = s["stage"]
     if stage.startswith("T0"):
         return "team-base-skills.js (T1)"
@@ -316,6 +332,52 @@ def coverage_short_md(sts: list[dict]) -> str:
     return "\n".join(out)
 
 
+CARD_TARGET = 350  # 模板与 team-layer.js 的卡片目标（约 350 词）
+
+
+def card_words(skill: Path) -> int | None:
+    """SKILL.md 里 ## Roundtable Card 一节的词数（标题行不算，到下一个 ## 为止）；没有这一节 → None。"""
+    if not skill.exists():
+        return None
+    m = re.search(r"^## Roundtable Card[^\n]*\n(.*?)(?=^## |\Z)", skill.read_text(encoding="utf-8"), re.M | re.S)
+    return len(m.group(1).split()) if m else None
+
+
+def seat_dirs(team: Path, cfg: dict, members: list[dict]) -> list[tuple[str, Path]]:
+    """圆桌选座时读卡的每个座位：本队成员、guests 的客座、guest_teams 各队的成员（同级团队目录里找）。"""
+    root = team.resolve().parent
+    seats = [(m["slug"], team / m["slug"]) for m in members]
+    for g in cfg.get("guests") or []:
+        if isinstance(g, dict) and isinstance(g.get("slug"), str) and isinstance(g.get("home"), str):
+            seats.append((f"{g['slug']} (guest, {g['home']})", root / g["home"] / g["slug"]))
+    for gt in cfg.get("guest_teams") or []:
+        tj = root / str(gt) / "team.json"
+        try:
+            gm = json.loads(tj.read_text(encoding="utf-8")).get("members") or []
+        except (OSError, ValueError):
+            seats.append((f"{gt} (team.json unreadable)", root / str(gt) / "-"))
+            continue
+        seats += [(f"{m['slug']} ({gt})", root / str(gt) / m["slug"]) for m in gm if isinstance(m, dict) and m.get("slug")]
+    return seats
+
+
+def cards_md(team: Path, cfg: dict, members: list[dict]) -> str:
+    rows, total, over, missing = [], 0, 0, 0
+    for label, d in seat_dirs(team, cfg, members):
+        n = card_words(d / "SKILL.md")
+        if n is None:
+            missing += 1
+            rows.append(f"| {label} | missing | |")
+            continue
+        total += n
+        over += n > CARD_TARGET
+        rows.append(f"| {label} | {n} | {'over ' + str(CARD_TARGET) if n > CARD_TARGET else ''} |")
+    head = ["| Seat | Roundtable Card words | |", "|---|---|---|"]
+    tail = (f"\n{len(rows)} seats · {total} words of Roundtable Cards to read for seating · {over} over the "
+            f"~{CARD_TARGET}-word target" + (f" · {missing} without a card" if missing else ""))
+    return "\n".join(head + rows) + tail
+
+
 def main():
     for _s in (sys.stdout, sys.stderr):  # Windows: the console / redirected output defaults to cp1252; the table prints ✓
         if hasattr(_s, "reconfigure"):
@@ -325,6 +387,7 @@ def main():
     ap.add_argument("--coverage", action="store_true", help="只输出覆盖表（markdown）")
     ap.add_argument("--short", action="store_true", help="与 --coverage 一起用：团队 README 的五列摘要（由全表相加）")
     ap.add_argument("--json", action="store_true", help="输出 JSON")
+    ap.add_argument("--cards", action="store_true", help="只输出选座资料：每位入座者 Roundtable Card 的词数与总量")
     ap.add_argument("--no-quality", action="store_true", help="不跑 quality_check.py（更快）")
     ap.add_argument("--max-words", type=int, default=13000, help="汇总后 SKILL.md（不算 Answer Standard 一节）超过这个词数就提示跑 T3.7（默认 13000）")
     a = ap.parse_args()
@@ -336,6 +399,9 @@ def main():
     cfg, members = load_members(team)
     if not members:
         sys.exit(f"❌ {team} 里没有找到成员（缺 team.json，也没有含 references/research/ 的子目录）")
+    if a.cards:
+        print(cards_md(team, cfg, members))
+        return
     sts = [member_status(team, m, not (a.no_quality or a.coverage or a.json), a.max_words) for m in members]
     t2, t38 = team_layer_done(team, cfg), integrated(team, sts)
     for s in sts:

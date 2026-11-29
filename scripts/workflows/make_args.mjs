@@ -465,7 +465,8 @@ export function buildCalls(o) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('--date must be YYYY-MM-DD')
   const scratch = path.resolve(o.scratch || defaultScratch(teamName))
   const request = typeof o.request === 'string' ? o.request.trim() : ''
-  const base = { repo, team: rel, scratch, date, ...(request ? { request } : {}) }
+  // forward slashes: the workflows put these paths into Bash commands, where a backslash is an escape (P14)
+  const base = { repo: repo.replace(/\\/g, '/'), team: rel, scratch: scratch.replace(/\\/g, '/'), date, ...(request ? { request } : {}) }
   // team-layer names the roundtable folder in its prompts; give it team.json's so the agents see the real path
   if (keys.includes('roundtable') && tj.roundtable && !('roundtable' in extra)) base.roundtable = tj.roundtable
   // the team-level workflows seat the guests (resolved in their home teams); per-member workflows never get them
