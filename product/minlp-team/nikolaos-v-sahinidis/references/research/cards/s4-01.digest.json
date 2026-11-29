@@ -1,0 +1,354 @@
+[
+ {
+  "id": "S263",
+  "year": "1989",
+  "title": "MINLP model for multiproduct scheduling on continuous parallel lines",
+  "read_level": "full",
+  "contribution": "A cyclic multiproduct scheduling MINLP for continuous parallel lines, with variable-length time slots and sequence-dependent transitions. It is linearized exactly in the binaries and solved by GBD: the full NLP's duals are recovered analytically from a reduced NLP, giving two cuts per iteration, and the master is solved only to a first improving point. A 780-binary polymer-plant schedule solves in 20 iterations. Read in the 1989 EDRC report itself; printed pp. 2-3 are missing from the scan.",
+  "problem_entry": "Long-range cyclic scheduling on continuous parallel lines (specialty chemicals). Earlier work discretized time and demand, which allows only short horizons, or assumed sequence-independent set-ups, which fails for continuously operating reactors (abstract, p. 4; p. 5).",
+  "key_idea": "Variable-length time slots with assignment binaries. Exact linearization: t = T·X with a big-M bound, and the transition products as continuous Z under the assignment equalities (17), tighter than the generic (16). GBD on a reduced NLP, with the full NLP's duals recovered from its KKT conditions through per-slot transportation problems, two cuts per iteration, and a master stopped at its first improving integer point and strengthened by (42)-(46) and a demand-based big-M (pp. 8, 14-18, 22-28).",
+  "assumptions": "Constant demand rates, cyclic operation, and parallel lines that share no resources (p. 8). Each product on one line, or inventory computed line by line (p. 13). A triangle inequality on transitions after shortest-path preprocessing (pp. 12, 34-35). GBD's global guarantee needs a convex NLP, proved only when the inventory cost times the production rate is equal within a line, or when there is no inventory cost (pp. 36-39).",
+  "proof_devices": [
+   "uniqueness theorem: (17) with the assignment constraint (2) and binary X has the unique solution Z = X·X, proved by case analysis on the one product per slot (pp. 15-16)",
+   "tightness by inclusion: every point of (17) is feasible for (16), while (16) satisfies Z = X·X only at the optimum (p. 16)",
+   "the full NLP's KKT conditions, given the reduced NLP's primal and dual solution, decompose into one transportation problem per slot, solved by the u-v method; the two alternative dual solutions give two cuts (pp. 22-25)",
+   "convex cases from a change of variables that leaves one nonlinear objective term (Appendix B, pp. 36-39)"
+  ],
+  "experiments": "GAMS with MPSX and MINOS on an IBM-3090. A 3-product, 1-line example: 9 binaries, 2 iterations, 935 $/h at a 102-h cycle. A 26-product, 3-plant polymer problem: 780 binaries, 23,000 continuous variables, 3,200 constraints, solved in 20 iterations and 20 CPU min, with cycles near 2 months at 44 m$/yr. No baseline method. For the constrained case the text gives 52 m$/yr and Table 1 $49,330,900/yr (pp. 17, 28-29, 40; my check).",
+  "positioning": "Against the lot-scheduling literature, of which only the end of the review survives: time discretization and sequence-independent set-ups are named as its limits (p. 5). The linearization is credited to Fortet, Watters and Glover-Woolsey, and the tighter set (17) is called problem-specific (p. 15). GBD comes from Benders and Geoffrion, the suboptimal master from Geoffrion and Graves (pp. 18, 26).",
+  "writing": "The scope sentence (p. 5) returns in the abstract and the conclusions (pp. 4, 30). The results section calls the GBD answer the optimum (p. 29), while Appendix B hedges convexity with 'probably' (p. 39).",
+  "limits_future": "Global optimality stays open beyond two convex cases and is supported only by identical answers from different starting points (pp. 37-39). The symmetry-breaking constraints (47) were abandoned because of their number (p. 28). One real instance (p. 29). No future work stated (p. 30).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "Early form, inside an MILP master. (17) is chosen because it is tighter and has fewer constraints. (42)-(46) and the demand-based big-M are kept for stronger bounds and fewer infeasible subproblems. The valid set (47) is dropped because its size slowed the master. Solving the master only to a first improving point made it several orders of magnitude faster, with an unchanged iteration count.",
+    "pages": "pp. 16, 26-28"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Bounds from problem knowledge, computed once at the model level: a big-M derived from demand and kept as small as possible for a strong relaxation, and a shortest-transition preprocessing that bounds the number of slots and removes the common-cycle constraints. No node-wise reduction.",
+    "pages": "pp. 12, 27-28, 34-35"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Linearize through discreteness of the domain",
+    "evidence": "Existing candidate; the a2-01 card's loose fit now has its mechanism. The continuous transition variables Z are exact because the assignment equalities (17), the one-product-per-slot constraint (2) and binary X force Z = X·X (Theorem).",
+    "pages": "pp. 14-16"
+   },
+   {
+    "pattern": "reduced subproblem, full duals by KKT",
+    "evidence": "New. With the binaries fixed, solve only the reduced NLP (NP + NL constraints and variables) and recover the large NLP's multipliers analytically from its KKT conditions, here per-slot transportation problems solved by the u-v method. Alternative dual solutions give two Benders cuts per iteration.",
+    "pages": "pp. 17-18, 22-25"
+   }
+  ],
+  "transferable": [
+   "Linearize transition products X_i,k-1·X_j,k with Σ_i Z_ijk = X_jk and Σ_j Z_ijk = X_i,k-1. With an assignment constraint and binary X they force Z to equal the product, so Z can stay continuous, and the LP is tighter than with Z ≥ X + X − 1, with fewer constraints (pp. 14-16).",
+   "In GBD, if fixing the binaries forces most continuous variables to zero, solve the reduced NLP and recover the full NLP's multipliers from its KKT conditions. Alternative dual solutions give extra cuts per iteration (pp. 18, 22-25).",
+   "Stop the Benders master at its first integer point below the incumbent, and end the procedure when the master becomes infeasible (pp. 26, 28).",
+   "Before modelling, replace the transition-time matrix by all-pairs shortest transitions (Floyd's algorithm). The triangle inequality then holds, and fewer time slots are needed (pp. 12, 34-35)."
+  ],
+  "coauthors": "I. E. Grossmann (corresponding author)",
+  "quotes": [
+   {
+    "text": "The scope of this work is to develop a rigorous optimization model where transitions will be treated as being sequence dependent, processing times will not be discretized and nonlinear costs and inventory considerations will be accounted for.",
+    "page": 5
+   },
+   {
+    "text": "However, computational experiments have indicated that the objective function probably satisfies the convexity requirements for a global optimum since using different starting points has always yielded the same optimal solution.",
+    "page": 39
+   }
+  ]
+ },
+ {
+  "id": "S036",
+  "year": "1991",
+  "title": "Reformulation of multiperiod MILP models for planning and scheduling of chemical processes",
+  "read_level": "full",
+  "contribution": "A three-step recipe that finds lot-sizing substructures in multiperiod MILPs and disaggregates their activity variables (in the Krarup-Bilde or Martin form). The resulting LP bounds are never weaker, and on 18 problems tighter. Nodes fall on every problem and CPU time by up to about an order of magnitude on large ones, and the cases where the reformulation is slower are explained. Read in the June 1990 report version.",
+  "problem_entry": "Multiperiod planning and scheduling MILPs often need substantial computation. The paper enters through the formulation: more variables and constraints, for tighter LP relaxations and fewer nodes, starting from the lot-sizing substructures embedded in such models (abstract, p. 4; pp. 5, 10).",
+  "key_idea": "Recast the model into inventory balances, disaggregate the activity variables by the period they serve, and add lot-sizing constraints: Krarup-Bilde's, or Martin's when demands are variables. Applied to STN batch scheduling and to capacity expansion read as lot sizing of capacity, with the bounds on the disaggregated variables computed by (NP)(NT) network LPs (pp. 6-11, 16-18, 23-29).",
+  "assumptions": "Lot sizing without backlogging (p. 5). Constraints that can be recast as (3.6)-(3.8) (p. 10). In scheduling, demands fixed by a higher-level plan (p. 15). Linear mass balances and linear fixed-charge investment (p. 19). The main observation first drops expansion bounds, expansion counts and budgets, and restores them later (p. 23).",
+  "proof_devices": [
+   "LP-bound dominance by containment of the LP feasible regions (Theorem 3, p. 12)",
+   "strictness ('may be strictly') shown by the test instances (Theorems 4 and 6, pp. 18, 29, 37)",
+   "equivalence of the per-process expansion problem with a lot-sizing problem, by a record-period construction (Theorem 5, pp. 26, 35-36)",
+   "a stated case with no gain: demand only in the final period reduces (R1) to (P1) (pp. 18-19)"
+  ],
+  "experiments": "18 problems, solved with GAMS and MPSX-MIP/370 on an IBM-3090. 8 STN scheduling problems: BATCH1-4 from Kondili's thesis, BATCH5-8 with demands raised by 50%. 10 planning problems from S054, whose rows repeat S054's tables. Gap reductions of 3-100%, and fewer nodes on every problem. CPU time: −10% to −81% on scheduling; unchanged on PLAN1-4; PLAN5 12% slower (in the table only); −40% to beyond −96% on PLAN8-10, where the standard model left PLAN8 unsolved after 92 min. The reformulation is slower at large demands, and LP iterations per node rise (pp. 30-31, 45-49).",
+  "positioning": "Imports the lot-sizing reformulations of Krarup-Bilde, Martin and Pochet-Wolsey, and Rardin-Choe's disaggregation, into process-systems models (pp. 6-9). Where Kondili et al. pruned nodes with dominance criteria, it tightens the relaxation instead (p. 16). Builds on S021's finding that cuts plus branch and bound work best (p. 23).",
+  "writing": "The method is stated as a numbered three-step strategy (p. 10). The strict part of a theorem is deferred to the computational section (p. 18). The conclusion's 'up to one order of magnitude' (p. 32) matches the large planning rows of Table 9 (p. 47).",
+  "limits_future": "Nothing guarantees a tighter LP (p. 18). Variables grow as O(NT²) and constraints as O(NT³), so the reformulation suits problems with few periods (p. 31). The authors expect it to apply to a large class of multiperiod and multistage planning and scheduling models (p. 32).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "At the formulation level, before any global solver. The stronger formulation is reported per instance, with nodes, LP iterations and CPU time in the same tables, and its losses are explained: more variables, more LP iterations per node, and a standard model that is almost an LP at large demand. PLAN5's loss appears in Table 9 only. Upgrades the a2-01 abstract-level variant.",
+    "pages": "pp. 30-31, 46-49"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Root-level bound computation for an MILP: (NP)(NT) LPs bound the disaggregated variables before branch and bound, and their time is counted. The tighter the bounds, the tighter the relaxation. Not node-wise reduction.",
+    "pages": "pp. 28-29, 31, 48"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Transfer integer-programming devices into global optimization",
+    "evidence": "Existing candidate, on its integer-programming side, now at full-text level. Lot-sizing disaggregation is carried into process-systems MILPs by a stated three-step recipe, with a rule for choosing Martin's form over Krarup-Bilde's when demands are variable, and applied to STN scheduling and to capacity expansion.",
+    "pages": "pp. 10-11, 16-18, 23-29"
+   }
+  ],
+  "transferable": [
+   "In any multiperiod MILP, look for an inventory balance with fixed-charge activation. Disaggregate the activity by the period it serves and add Martin's constraints to inherit the lot-sizing hull (pp. 9-11).",
+   "When the 'demand' of the embedded substructure is itself a variable, use the form that accepts upper bounds in place of the demands (Martin), not the one that needs exact demands (Krarup-Bilde) (p. 11).",
+   "Next to a theorem that the reformulated bound is never weaker, state the case where the reformulation cannot help; here, demand only in the final period (pp. 18-19)."
+  ],
+  "coauthors": "I. E. Grossmann (corresponding author)",
+  "quotes": [
+   {
+    "text": "Notice that there is no guarantee that the reformulation will always yield a tighter linear programming relaxation.",
+    "page": 18
+   },
+   {
+    "text": "Actually, computational results have indicated that for sufficient large demands the standard formulation can be solved so effectively (almost as an LP) that the reformulation requires larger CPU times since it involves more variables and constraints.",
+    "page": 31
+   }
+  ]
+ },
+ {
+  "id": "S062",
+  "year": "1991",
+  "title": "Multiperiod investment model for processing networks with dedicated and flexible plants",
+  "read_level": "full",
+  "contribution": "Extends the 1989 multiperiod capacity-planning MILP to networks of dedicated and flexible, continuous and batch plants, under one constraint form: an exact product-variable linearization, with batch units brought in by a redefined rate coefficient. A 4-process example shows the demand scenario deciding between dedicated and flexible plants. Read in the September 1990 report version.",
+  "problem_entry": "Capacity-expansion planning must choose between competing dedicated and flexible technologies and size them. The 1989 model (S021) covered only continuous dedicated processes (pp. 5-6).",
+  "key_idea": "Flexible plants run alternative schemes with production rates ρ·Q and time shares T. The bilinear product Q·T becomes θ = Q·T, which makes the constraints linear, and T = θ/Q is recovered after the solve. Once batch counts are relaxed, batch units fit the same constraint with ρ = 1/(aτ) (pp. 9-12, 15).",
+  "assumptions": "Material balances linear in a main product (p. 6). Batch units without intermediate inventory (p. 7). Linear operating costs and linear fixed-charge investment (p. 7). Batch-count integrality relaxed as negligible (p. 12). Transitions and inventory omitted to avoid nonlinearities (pp. 16-17), a simplest-adequate-model choice (Research Taste mark 4).",
+  "proof_devices": [
+   "n/a: no theorems; the θ = Q·T linearization is an exact substitution, and the batch relaxation rests on batch times being small against the period (pp. 10-12)"
+  ],
+  "experiments": "One 4-process network over 3 two-year periods, in two demand scenarios. 12 binaries, 100 continuous variables and 97 constraints; 1.2 CPU s with MPSX on an IBM-3083. The dedicated plants win under growing demand, the flexible plant under shifting demand (pp. 17-19).",
+  "positioning": "Extends Sahinidis et al. (1989), i.e. S021, and points to the S054 and S036 reformulations as the route to tighter LPs (pp. 6, 15-16, 23).",
+  "writing": "A short model paper: the model, four numbered discussion remarks, and one illustrative example in two scenarios. The reformulation's benefit is stated as an expectation (pp. 12-19).",
+  "limits_future": "Transitions and inventory omitted (pp. 16-17). Batch stages without intermediate inventory (p. 7). The disaggregated reformulation is proposed but not run (p. 16). One small example (p. 19). No future work stated (p. 19).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "Strength alone is the argument: the tighter disaggregated reformulation is recommended as an expectation, without a run. S036 and S054 measured it (S036 TR pp. 30-31; S054 TR p. 42).",
+    "pages": "p. 16"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Exact linearization by a product variable, factor recovered after the solve",
+    "evidence": "New. Capacity × time share is replaced by θ = Q·T, which makes constraints (10)-(11) linear, and the time shares are recovered as T = θ/Q. Batch units are brought into the same form by redefining one coefficient (ρ = 1/(aτ)).",
+    "pages": "pp. 10-12, 15"
+   }
+  ],
+  "transferable": [
+   "When a time share appears only in its product with capacity, replace capacity × time share by one variable (θ = Q·T). The constraints become linear, and the shares are recovered after the solve (pp. 10-11, 15).",
+   "Cover several unit types with one constraint form by defining one coefficient per type: ρ = 1 for dedicated, a given constant for flexible, 1/(aτ) for batch (pp. 12, 15).",
+   "Show a flexibility trade-off with two demand scenarios on one small network that reverse the optimal technology (pp. 17-19)."
+  ],
+  "coauthors": "I. E. Grossmann (corresponding author)",
+  "quotes": [
+   {
+    "text": "The suggested model provides a unified representation for the different types of process.",
+    "page": 6
+   },
+   {
+    "text": "it is expected that it will exhibit a tighter linear programming relaxation than the more standard formulation presented above and therefore have lower computational requirements for its solution.",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "id": "S054",
+  "year": "1992",
+  "title": "Reformulation of the multiperiod MILP model for capacity expansion of chemical processes",
+  "read_level": "full",
+  "contribution": "Shows that capacity expansion with fixed flows splits into lot-sizing problems, and derives two reformulations. One is a nonconvex NLP solved by GBD, which quickly finds good but uncertified solutions. The other is a Martin-type MILP with LP-computed bounds, whose tighter relaxation solves large planning problems up to an order of magnitude faster. A control shows that the bounds alone do not explain the gain. Read in the 1989 report version.",
+  "problem_entry": "Process selection and capacity expansion, written as a multiperiod MILP. General planning problems are NP-hard, and earlier work simplified them or stayed small, while some IP formulations are more efficient despite having more variables. Large networks need many nodes (pp. 5-7, 13).",
+  "key_idea": "With the flows fixed, each process's expansion is a lot-sizing problem whose capacity demand is a running maximum (Theorem 3). R1 builds in Krarup-Bilde's constraints with smoothed max-definitions; its relaxation is integral for fixed flows, so it can be solved as an NLP or by GBD. R2 uses Martin's form with LP-computed bounds: an MILP with a never-weaker LP bound, read as an approximate separation of lot-sizing cuts built into the model (pp. 18-40).",
+  "assumptions": "Linear mass balances and linear fixed-charge investment (p. 8). The main observation first drops expansion bounds, counts and budgets (p. 18). R1 cannot carry (1.8)-(1.9) or finite expansion bounds (pp. 26, 33). R2's bound LPs are bounded only when finite bounds are specified (p. 37).",
+  "proof_devices": [
+   "equivalence of the fixed-flow expansion problem with a lot-sizing problem, by a record-period construction (Theorem 3, pp. 22-24)",
+   "integrality of R1's relaxation for fixed flows, from the lot-sizing convex-hull theorem applied per process (Theorems 4-5 and Corollary 5.1, pp. 29-30)",
+   "smooth replacement of u = max_n f_n by u ≥ f_n, u ≤ Σθ_n f_n, Σθ_n = 1 (pp. 25-26)",
+   "LP-bound dominance of R2, because (5.3) implies (1.4'), with strictness shown by the examples (Theorem 6, p. 38)"
+  ],
+  "experiments": "Ten problems from three networks (3, 10 and 38 processes), solved through GAMS on an IBM-3090. R1: MINOS was trapped in suboptimal integer points; GBD reached the optimum on two of three, and 442 against 529.8 on the largest. R2: gap reductions of 13-100%, fewer nodes, unchanged CPU time on small problems, 2,100 s down to 192 s on a large one, and an instance unsolved at more than 5,520 s solved in 222 s; the bound LPs take under 1 s. Control: the original model given the same improved bounds (Heuristic 4) has mixed results, and with huge bounds it is one to two orders of magnitude slower (pp. 40-43, 50-56).",
+  "positioning": "Places the problem in OR capacity-expansion work (Manne, Minoux, Fong-Srinivasan) and complexity results (pp. 5-7). Draws on IP formulation theory: Rardin-Choe, Jeroslow-Lowe, Balas, Martin (p. 7). Interprets R2 as strong cutting planes built into the model (pp. 39-40). Builds on S021's comparison of solution strategies (p. 13).",
+  "writing": "A 'Main Observation' section carries the paper (p. 18), in theorem-proof style. The unfavourable R1 results are reported in full (Table II, p. 51). One exclamation marks the point where the bounds-only control backfires (p. 43).",
+  "limits_future": "R1 is nonconvex, has no global guarantee, and cannot handle expansion or budget limits (p. 44). R2 grows polynomially (p. 39) and needs a priori bounds (p. 36). Similar reformulations are anticipated for the related planning problems (p. 44).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "R2's tighter LP is judged by nodes and by CPU time that includes the bound LPs, and the paper says outright that small problems gain nothing. One slightly slower run (2/1, 1.7 s to 1.9 s) appears in the table only.",
+    "pages": "pp. 42, 52-53"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Bounds as the lever, measured at the root of an MILP. LP-derived bounds feed the big-M coefficients. The original model with only those bounds gains or loses, and with huge bounds it needs one to two orders of magnitude more work. Early evidence for Heuristic 2 and the anti-pattern of huge safe bounds. Not node-wise reduction.",
+    "pages": "pp. 36-37, 43, 56"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Early form. NP-hardness is cited, not proved. The fast heuristic (R1 by GBD) is judged against exact MILP optima on three problems, with no analytical bound. The capacity-expansion line later received an asymptotic guarantee (S029).",
+    "pages": "pp. 6-7, 41, 51"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Transfer integer-programming devices into global optimization",
+    "evidence": "Existing candidate, on its integer-programming side, now at full-text level. Lot-sizing disaggregation (Rardin-Choe, Krarup-Bilde, Martin) is imported into capacity planning and read as a separation for strong cutting planes, built into the model.",
+    "pages": "pp. 7, 14-18, 39-40"
+   },
+   {
+    "pattern": "Failure case of the standard decomposition, explained before the fix",
+    "evidence": "Existing candidate. GBD on the nonconvex R1 stops short of the optimum because its Lagrangian cuts cut off part of the feasible space; wanting the exact solution, the authors turn to R2. Read with S023 and S263's convexity appendix, nonconvexity under decomposition runs through the PhD reports before the global line (my inference).",
+    "pages": "pp. 33, 41-42"
+   }
+  ],
+  "transferable": [
+   "To separate a reformulation's gain from the gain of the bounds it needs, rerun the original model with the same bounds, and also with deliberately loose ones (p. 43; Table VII, p. 56).",
+   "Compute big-M coefficients with one LP per process and period that maximizes its main-product flow over the network balances, and include the time of these LPs in the reported totals (pp. 36-37, 42).",
+   "Fix the linking variables to expose an independent textbook subproblem per unit, prove the equivalence, then build the subproblem's strong formulation into the full model (pp. 18-24, 33-36)."
+  ],
+  "coauthors": "I. E. Grossmann (corresponding author)",
+  "quotes": [
+   {
+    "text": "We are interested in finding the exact solution of the problem and, for that reason, we will present a different reformulation which can be solved to global optimality.",
+    "page": 33
+   },
+   {
+    "text": "using very large numbers for these bounds, the solution requirements were one and two orders of magnitude more than those reported in Table VII.",
+    "page": 43
+   }
+  ]
+ },
+ {
+  "id": "S051",
+  "year": "1995",
+  "title": "Global optimization algorithms for chip layout and compaction",
+  "read_level": "partial",
+  "contribution": "Partial reading (pp. 1-7 of 37). Package planning (chip layout and compaction) is NP-complete in special cases and was handled before only by heuristics or by a decomposition without global guarantee. The paper writes it as an MINLP to be solved globally by branch-and-reduce in BARON. The model, algorithms and examples were not read.",
+  "problem_entry": "Minimize package area under design-rule, distance, connectivity, aspect-ratio and perimeter constraints, for a designer at an early stage. Special cases are NP-complete (via 3-PARTITION), and so far there are only heuristics or methods for simplified versions. Maling et al.'s decomposition has no global guarantee, and its formulation is listed as unsolved in Floudas and Pardalos (1990) (pp. 1-5).",
+  "key_idea": "As announced in the introduction: a new MINLP for simultaneous layout and two-dimensional compaction with a global guarantee; convergent global algorithms for it and for Maling et al.'s model; and a convexifying transformation to geometric programming; all built on branch-and-reduce and BARON (pp. 4-5). The model itself was not read (p. 7).",
+  "assumptions": "The input is a planar graph with area and wire-count weights (pp. 5-7). Only rectangular duals, argued to be no restriction (p. 6). Dimensions constrained rather than fixed (p. 3).",
+  "proof_devices": [],
+  "experiments": "not read (§6 is lost); the abstract mentions several example problems (p. 1).",
+  "positioning": "Against circuit-design and facility-location work (p. 2), and against Maling et al.'s three-phase decomposition without global guarantee (p. 4). Builds on Ryoo and Sahinidis's branch-and-reduce and on BARON (pp. 4-5).",
+  "writing": "Opens from the designer's need (p. 2), then hardness (p. 3), then the open problem in a collection (p. 4), then a section map that states the claims (pp. 4-5).",
+  "limits_future": "not read (§7 is lost).",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "A student's application project is implemented in the group's code, BARON, on its branch-and-reduce algorithm, and the BARON report lists it among its projects (S178 p. 7).",
+    "pages": "pp. 1, 4-5"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Hardness, cited rather than proved, leads to an exact global model and algorithm, not to a heuristic with an analytical bound. The gap named is the literature's lack of global guarantees.",
+    "pages": "pp. 3-4"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "recast a neighbouring field's models as global-optimization problems",
+    "evidence": "Existing candidate, now in the manuscript text: VLSI package planning, entered through a formulation listed as unsolved in a global-optimization collection.",
+    "pages": "pp. 2-4"
+   }
+  ],
+  "transferable": [
+   "Search global-optimization test collections for formulations listed as unsolved in your application area, and take one as your target (p. 4).",
+   "Defend a modelling restriction by decomposition: show that the richer shapes are unions of restricted ones, with stated corner and edge constraints (pp. 6-7)."
+  ],
+  "coauthors": "Michael C. Dorneich (first author); Sahinidis is the corresponding author",
+  "quotes": [
+   {
+    "text": "This model solves the layout and compaction problem simultaneously and guarantees a global optimal solution as opposed to the decomposition approach of Maling et al. (1982) which is reviewed in Section 4.",
+    "page": 4
+   },
+   {
+    "text": "As a result of its difficulty, thus far only heuristics and optimization approaches to simplified versions of the problem have been developed for optimal package planning.",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "S178",
+  "year": "1995",
+  "title": "BARON: An all-purpose global optimization software package",
+  "read_level": "full",
+  "contribution": "The mid-1995 BARON report: a branch-and-reduce navigator over seven user subroutines (range reduction before and after each node, relaxation with marginals, feasibility check, starting point, branching, upper bound, objective). It has two modules that need no coding, an option switch per component with a five-rung ablation ladder, and per-component times. Free by ftp for non-commercial use, with five project summaries.",
+  "problem_entry": "An all-purpose, high-performance global optimization code, to support research on global optimization algorithms and on applications in engineering design and manufacturing (p. 2).",
+  "key_idea": "Branch and bound integrated with range-reduction tests and branching schemes, run over user exits (USER1-7), plus the no-coding modules POLY and SCQP. Options switch tightening, marginals tests, probing rationed by violation (one-way or two-way), incumbent branching, local search and node repetition. A suggested five-run ladder adds one component per rung (pp. 2-6).",
+  "assumptions": "Valid underestimators, built by the user from the node bounds (p. 5). Integrality enforced by rounding bounds in USER1 (p. 5). Feasibility checked at a user-chosen tolerance, with 1.d-05 called usually appropriate (p. 5). Absolute and relative gap tolerances (p. 4). A fixed work array caps the number of open nodes (p. 3).",
+  "proof_devices": [
+   "n/a: a report and manual, no proofs (pp. 1-9)"
+  ],
+  "experiments": "None in the report. The project summaries state results without data: a 17% average saving over the literature's heuristics (JIT machine selection) and a win over OSL (process-network planning) (p. 8).",
+  "positioning": "No rival is named; the report lists the group's projects and their papers (pp. 7-9).",
+  "writing": "Report genre: a one-page overview with contact, platforms and ftp address (p. 2), a Fortran manual (pp. 3-6), five project abstracts (pp. 7-8), and references (p. 9).",
+  "limits_future": "The core needs subroutines written by the user (p. 3). More specialized modules are under development (p. 2). The report does not say whether the source code ships (p. 2).",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Sole author, 1995. The code's stated purpose is research. Every component has a switch, and the suggested five-rung ablation ladder is coded into the names of the output files. The group's projects run on this one code, and the code and test problems are public. The manual form of S013's BB/BR1/BR2 comparisons and of the 2019 platform statement.",
+    "pages": "pp. 2-4, 7-8"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Sole author, 1995: Method 1 steps 1-3 in a 1995 interface. Reduction runs before and after every node (USER1). Marginals tests are a switch, with the relaxation's reduced costs passed through USER2. Probing is rationed to the most violated variables. A node is repeated after an objective improvement, capped by maxnodepass. Variant aspect: the reduction subroutine is optional and written by the user.",
+    "pages": "pp. 3-5"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Early form: test problems ship with the code, and the comparisons, against the literature's heuristics and a commercial IP code, are reported without data. No protocol and no library of certified optima.",
+    "pages": "pp. 2, 8"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Per-component time accounting",
+    "evidence": "Existing candidate: the times for relaxation, local search, tightening, marginals tests and probing are returned at termination (common block barinfo).",
+    "pages": "p. 4"
+   },
+   {
+    "pattern": "Finite branching by exhaustiveness and incumbent branching",
+    "evidence": "Existing candidate, only its incumbent half, and no finiteness is claimed: modbranch branches at the incumbent when it lies strictly inside the node's interval.",
+    "pages": "p. 4"
+   }
+  ],
+  "transferable": [
+   "Build the ablation ladder into the code: one option per component, and a run number per rung that names the output files (p. 4).",
+   "Return the time per component at termination, so that every run doubles as a profile (p. 4).",
+   "Ration probing: probe only the k variables with the largest violation, and offer one-way or two-way probing as an option (p. 4)."
+  ],
+  "coauthors": "none (sole author)",
+  "quotes": [
+   {
+    "text": "The software's main purpose is to serve as a flexible platform for research.",
+    "page": 3
+   },
+   {
+    "text": "Its search strategy integrates conventional branch-and-bound with a wide variety of range reduction tests and branching schemes.",
+    "page": 2
+   }
+  ]
+ }
+]

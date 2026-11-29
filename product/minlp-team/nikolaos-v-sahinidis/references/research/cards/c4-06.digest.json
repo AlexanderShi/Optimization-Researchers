@@ -1,0 +1,205 @@
+[
+ {
+  "id": "H014",
+  "year": "2003",
+  "title": "Global Optimization with Baron",
+  "read_level": "full",
+  "contribution": "A sole-authored 42-slide capability talk on BARON at a GAMS workshop: branch-and-reduce on a factorable reformulation with envelope theory, LP tangents for convex terms and duality-based range reduction inside every node, a two-variable example proved global at the root, literature benchmarks (pooling, Gupta-Ravindran MINLPs), four application vignettes and an enumeration demonstration (pp. 3, 5-18, 22-24, 25-41).",
+  "problem_entry": "MINLP with multimodal objective, integrality and nonconvex constraints; algorithms sorted into branch-and-bound, convexification and decomposition, with 'Our approach' combining branch-and-reduce, propagation and duality-based reduction and convexification; the entry is the solver for a GAMS audience, not a research question (pp. 2-3).",
+  "key_idea": "Spatial branch-and-bound on a factorable reformulation whose nodes loop preprocess (feasibility-based reduction), bound, postprocess (optimality-based reduction) until the box stops shrinking, with envelope-based relaxations, LP tangents for convex terms placed by a sandwich algorithm, and branching at the incumbent (pp. 5-17).",
+  "assumptions": "Factorable functions; finite bounds on all variables, auxiliaries included; finiteness claimed only 'in many cases'; a tolerance (10^-6) printed only for BARON's pooling columns; the default relaxation class not stated while CPLEX, MINOS, SNOPT, OSL and SDPA are listed for relaxations (pp. 5, 8, 13, 15-16, 18, 22).",
+  "proof_devices": [
+   "Worked duality-based reduction x1^L <- x1^U - (U - L)/lambda1 = 4.86 from L = -6.89 (relaxation), U = -6.67 (MINOS), lambda1 = 0.2, then probing (x2 <= 0 gives L = -6, lambda2 = 1, x2^L = 0.67), after which the relaxation meets the incumbent: 'Proof of globality with NO Branching!!' (p. 15)",
+   "Reformulation of x1x2 <= 4 as x3^2 - x1^2 - x2^2 <= 8 with x3 = x1 + x2, the concave terms replaced by linear ones in the relaxation (p. 15)",
+   "Generating-set localization result (Tawarmalani and Sahinidis 2002) and the convex extension built by disjunctive programming (p. 7)",
+   "Box vertices as the generating set of multilinear functions; polyhedral envelope from representation theorems (p. 8)",
+   "Product-disaggregation envelope formula: the envelope splits into a sum of envelopes of the bilinear terms (p. 9, image)",
+   "pq pooling formulation with convexification constraints: 'Proof relies on Convex Extensions' (p. 21)",
+   "Poor man's LP panels a-f, without text on the slide; explained in the 2000 manual as one-constraint tightening against the 2n bound LPs [S077 pp. 18-19] (p. 14, image)",
+   "Finite branching rule: incumbent branching makes underestimators exact; finite isolation of the global optimum (p. 16)"
+  ],
+  "experiments": "Pooling: 13 problems, published Foulds '92, Ben-Tal '94 and GOP '96 results from other machines (Linpack-labelled) beside BARON '99 and '01 on one RS6000/43P; '01 solves 10 at the root, Adhya 1-4 drop from 182-19314 s to 0.97-4.48 s, three small rows slower; local-vs-global chart on 14 pooling problems (about 10 show a gap); 24 Gupta-Ravindran MINLPs, 4 better than published; refrigerant design, 29 structures above CCl2F2 in 30 CPU min; all 81 integer points in 511 nodes and 0.56 s against integer cuts in CPLEX; Edmonton location 5.5 h with 95% in relaxations; WDBC bilinear separation 99% against 95% test accuracy; no time limits, failures or version numbers (pp. 22-41).",
+  "positioning": "BARON as the combination of three algorithm families; rivals met on their own problems through published numbers, never criticized in words; formulations credited by author but pq unattributed; the literature and BARON '99 columns reproduce the 1999 pooling paper's Table 14 minus Floudas '93, one tolerance footnote differing [S025 p. 15]; the illustrative example comes from his 1990 thesis via his GBD analysis [S023 TR p. 18] (pp. 3, 19-24, 30, 35-40).",
+  "writing": "Capability talk in four blocks closed by one picture of three pillars over the engine and three domains under it; slogans ('Proof of globality with NO Branching!!', 'Disaggregated formulations are tighter'); hedges only on theory ('often', 'in many cases'); author-year credits on every idea slide; results as numbers; a standing 2002 slide set adapted to the audience (inferred from metadata and recurrences) (pp. 6, 9, 15-16, 22, 42).",
+  "limits_future": "No limits or future work stated; visible: a 5.5 h location solve with 95% of the time in relaxations, finite termination only 'in many cases', comparisons across machines, and three pooling rows slower in BARON '01 left undiscussed (pp. 16, 22, 33).",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Steps 1-3 in his own slides: the marginals rule stated; a local solver's incumbent, one multiplier and one probe close the gap at the root; the node loop runs feasibility-based reduction before bounding and optimality-based reduction after it and re-enters while the box shrinks; multistart search and reduction precede the tree; the poor man's panels show the DM1 trade-off [S077 pp. 18-19].",
+    "pages": "pp. 13-15, 17"
+   },
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "Step 2: convex terms enter the LP as tangents, motivated by LP robustness and speed, with an adaptive sandwich algorithm and six location rules; 'Relaxations take 95% time' is a per-component profile (DM7).",
+    "pages": "pp. 10-12, 33"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "The LP preference is argued, not measured, while MINOS, SNOPT, SDPA and a mixed-integer SDP module are listed: a 2003 point between the 2000 defaults and LP-only 2004-05 of Inner Tension 2, the same say-do gap as the 2004 variant [S006 pp. 3, 7, 23]; tightness results are shown without their cost.",
+    "pages": "pp. 6-10, 18, 21"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "BARON on the Internet since March 1995, an on-line service 1999-2003 and a GAMS link; BARON '99 against '01 on the same RS6000/43P (step 6; Workflow D step 5).",
+    "pages": "pp. 18, 22"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "No fixed protocol: other methods' published times from other machines labelled by Linpack, BARON versions named by year, no machine or tolerance for the Gupta-Ravindran table, three slower rows undiscussed; the 'fixed protocol is a 2010s habit' variant [S006 pp. 22-26].",
+    "pages": "pp. 22, 24"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Early form: certified optima on the literature's own instances against published methods and local solvers, 4 of 24 published MINLP solutions improved, no portfolio [S025 pp. 14-15].",
+    "pages": "pp. 22-24"
+   },
+   {
+    "method": "Heuristic 7",
+    "relation": "evidence",
+    "note": "Local values set beside certified ones on 14 pooling problems; on held-out data, global solution of the separation BLPs gives 99% accuracy against 95% for LP-based local search.",
+    "pages": "pp. 23, 40"
+   },
+   {
+    "method": "Heuristic 10",
+    "relation": "evidence",
+    "note": "One engine pictured under three application domains, demonstrated on molecular design, competitive location, breast-cancer diagnosis and DNA consensus patterns.",
+    "pages": "pp. 25-42"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Failure case of the standard decomposition, explained before the fix",
+    "evidence": "The two-local-minimum example min -x1 - x2, x1x2 <= 4, 0 <= x1 <= 6, 0 <= x2 <= 4 from his 1990 thesis serves his 1990 analysis of generalized Benders decomposition [S023 TR p. 18] and, in 2002-03, the root-node proof of globality by duality-based reduction and probing (also H021 p. 3).",
+    "pages": "p. 15"
+   },
+   {
+    "pattern": "Price of local search on the literature's own instances",
+    "evidence": "Local solvers miss the global value on about 10 of 14 pooling problems (chart); 4 of 24 published Gupta-Ravindran MINLP solutions improved; the price stated in the application's metric on a test set: 99% against 95% accuracy for LP-based local search on WDBC.",
+    "pages": "pp. 23-24, 35, 40"
+   },
+   {
+    "pattern": "Recast a neighbouring field's models as global problems",
+    "evidence": "Bilinear separation for breast-cancer diagnosis (NP-hard, three nonconvex bilinear programs solved exactly), competitive restaurant location with a p-choice utility, consensus patterns in DNA.",
+    "pages": "pp. 32-41"
+   }
+  ],
+  "transferable": [
+   "Duality-based range reduction from one relaxation solve: for a variable at its upper bound with multiplier lambda > 0, set x^L <- x^U - (U - L)/lambda; probe a bound by imposing x <= x^L, re-solving and, when L_probe > U, lifting x^L by (L_probe - U)/lambda; repeat bounding on the reduced box (p. 15; the probe formula is my reading of the numbers).",
+   "Expose concave pieces before relaxing: write x1x2 <= 4 as (x1 + x2)^2 - x1^2 - x2^2 <= 8 and replace each -x_i^2 by its secant over the bounds (p. 15).",
+   "End every node with a 'Reduced?' test that sends it back to bounding while any range shrinks; branch only when none did (p. 17).",
+   "Sandwich algorithm for a convex univariate term: start coarse, add a tangent where an error measure is largest, and choose the location rule (interval or slope bisection, maximum error, chord, angle bisection, maximum projective error) (pp. 11-12).",
+   "Branch at the incumbent when it lies inside the node so the underestimators become exact there; bisect otherwise for exhaustiveness (p. 16).",
+   "Enumerate all feasible or the K best solutions in one tree by fathoming only infeasible nodes and nodes shrunk to points, instead of re-solving with integer cuts (p. 30).",
+   "In a comparison with published competitors, keep your solver's previous version as a column on the same machine and label every machine with its Linpack rating (p. 22).",
+   "Measure what global optimality buys in the application's own metric on held-out data (test accuracy 99% against 95% for local search) (pp. 35, 40)."
+  ],
+  "coauthors": "none (sole author, p. 1); results credited on the slides to Ryoo, Shectman and Tawarmalani (p. 3)",
+  "quotes": [
+   {
+    "text": "If a variable goes to its upper bound at the relaxed problem solution, this variable’s lower bound can be improved",
+    "page": 13
+   },
+   {
+    "text": "Convex NLP solvers are not as robust as LP solvers",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "id": "S194",
+  "year": "2003",
+  "title": "Global optimization with GAMS/BARON",
+  "read_level": "full",
+  "contribution": "A 24-slide software-session talk co-signed with Tawarmalani that reuses 17 slides of H014 (algorithms, the root-node example, literature tables) and adds the GAMS/BARON 6.0 release (dual solution, lower bounds independent of tolerances, new branching and probing options, bug fixes credited to named outside reporters, new defaults) with version 5 against 6 on 102 globallib/gamslib problems (55% less CPU time, 94-96% fewer nodes) and a GAMS flyer (pp. 2-19, 22-24).",
+  "problem_entry": "Same opening as H014 (MINLP challenges, three algorithm families, 'Our approach'); the entry is a software session for GAMS users, ending on what is new in 6.0 and how it compares with 5.0; no research question (pp. 2-3, 22-24).",
+  "key_idea": "H014's branch-and-reduce slides without the convexification theory (factorable reformulation, LP outer approximation, marginals-based reduction, root-node example, flowchart, finite branching, enumeration), followed by the 6.0 release: dual solution, tolerance-independent lower bounds, new branching and probing options, fixes and new defaults (pp. 5-16, 22).",
+  "assumptions": "As H014 for the shared slides (factorable functions, bounded variables); the 6.0 test set is 102 NLP and MINLP problems from globallib and gamslib averaging 40.2 variables, selection rule, machine, limits and tolerances not stated; models enter as GAMS NLP, DNLP or MINLP (pp. 5, 9, 11, 23, 24).",
+  "proof_devices": [
+   "Shared with H014: the worked duality-based reduction and probing example closing the gap at the root (p. 11)",
+   "Shared with H014: the finite branching rule, incumbent branching making underestimators exact (p. 13)",
+   "A certificate-side release change, 'Report lower bounds independent of tolerances', unexplained on the slide (p. 22)"
+  ],
+  "experiments": "Shared tables (24 Gupta-Ravindran MINLPs, 13 pooling problems with literature and BARON '99/'01 columns, local vs BARON chart); new: version 5 against 6 on 102 globallib/gamslib problems: nodes 2,187,512 vs 76,112 (96%), nodes to optimum 438,269 vs 15,825 (96%), nodes in memory 65,765 vs 4,179 (94%), CPU s 4,381 vs 1,975 (55%), aggregates only, no machine, limits, per-problem breakdown or losses; applications (molecular design, metabolic engineering, X-ray imaging, bioinformatics, portfolio optimization with two-segment utilities) named without results (pp. 17-23).",
+  "positioning": "As H014 for the shared slides; BARON positioned as a GAMS solver ('GAMS link since November 2000') and, in the vendor flyer, among the GAMS solvers it calls; outside testers thanked by name, two of them authors of the 2005 comparison of complete global solvers (S001 ref. 102, p. 45), a link to the 6.0 fixes that the slide does not state (pp. 16, 22, 24).",
+  "writing": "17 H014 slides reordered, then two application teasers, a changelog slide (features, fixes with 'Thanks to', new defaults in red), a results slide with '% Improvement' in red and vendor copy; no hedges on the new slides (pp. 12-24).",
+  "limits_future": "No limits or future work stated; the version comparison is aggregate without machine, limits, per-problem losses or hold-out; the application slides announce lines rather than results (pp. 20-23).",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Step 7 with Heuristic 3 in a talk: a dated release with features, fixes credited to outside reporters and changed defaults; step 6: the new version against the old on one public collection; the solver's history (on-line 1999-2003, GAMS link since November 2000). 03 §A3 knows the 6.0 release note; this deck shows it presented to users in 2003.",
+    "pages": "pp. 16, 22-23"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "The version comparison aggregates two libraries with no machine, limits, tolerances or per-problem losses, against step 4 and Workflow C's per-library checkpoint; the 2010s protocol is not yet in place [S006 pp. 22-26].",
+    "pages": "p. 23"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Shared slides as in H014 (marginals rule, root-node proof, node loop); 6.0 adds 'new branching and probing options', consistent with the 2003 dating of depth-scheduled probing in Method 1's variant [S162 p. 43; S095 p. 10], though not described on the slide.",
+    "pages": "pp. 9-12, 22"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "Step 2 as in H014 (LP outer approximation argued from robustness), but 6.0 adds accurate timing of NLP sub-solvers, the solver slide lists MINOS, SNOPT and SDPA for relaxations, and the flyer routes convex relaxations and local search through MINOS and SNOPT as well as CPLEX: the same 2003 say-do gap as H014.",
+    "pages": "pp. 6-8, 16, 22, 24"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Early form on the shared literature tables, as in H014; the flyer adds the caption of the local-vs-BARON chart. Not independent of H014's evidence.",
+    "pages": "pp. 17-19, 24"
+   },
+   {
+    "method": "Heuristic 3",
+    "relation": "evidence",
+    "note": "Outside reporters thanked by name in the release's fix list (Drud, Shcherbina, Neumaier): the 2003 form of crediting the source (Workflow E steps 4-5).",
+    "pages": "p. 22"
+   },
+   {
+    "method": "Heuristic 7",
+    "relation": "evidence",
+    "note": "The release adds a dual solution and lower bounds reported independently of tolerances, so the certificate can be read apart from the stopping rule (Workflow D step 1).",
+    "pages": "p. 22"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Certificate outputs as release features",
+    "evidence": "GAMS/BARON 6.0 adds a dual solution and lower bounds 'independent of tolerances', so that what a run certifies can be read apart from how it was stopped; one instance, close to Heuristic 7.",
+    "pages": "p. 22"
+   },
+   {
+    "pattern": "Price of local search on the literature's own instances",
+    "evidence": "The shared local-vs-BARON chart on 14 pooling problems, captioned in the GAMS flyer as the difference between the global solution and the best of two local solvers; repeats H014's evidence, not independent.",
+    "pages": "pp. 19, 24"
+   }
+  ],
+  "transferable": [
+   "Present a release as three lists: capabilities, fixes (each reporter thanked by name), and new defaults with their purpose (p. 22).",
+   "Compare a release with its predecessor on one fixed public collection by total nodes, nodes to the optimum, peak nodes in memory and CPU seconds, each with its improvement (p. 23).",
+   "Ship the dual solution and a lower bound that does not depend on the termination tolerances, so that users can see what a run proves (p. 22)."
+  ],
+  "coauthors": "Mohit Tawarmalani, Krannert School of Management, Purdue University (p. 1); presenter not named",
+  "quotes": [
+   {
+    "text": "Report lower bounds independent of tolerances",
+    "page": 22
+   },
+   {
+    "text": "Thanks to: Arne Drud, Oleg Shcherbina, Arnold Neumaier",
+    "page": 22
+   }
+  ]
+ }
+]

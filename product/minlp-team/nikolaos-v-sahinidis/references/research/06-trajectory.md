@@ -393,3 +393,38 @@ Counts are carded works (non-skip, any read level) with the coauthor named on th
 - **Relaxation stance (BARON's second generation, §1 and §4)**: not one change from polyhedral (2005) to hybrid (2018) but a dated sequence that follows subsolver technology: in 2000 the IQP module defaulted to a quadratic relaxation (the NLP module to a linear one) and a mixed-integer SDP module shipped [S077 pp. 40, 53, 92–95]; SDPs argued on strength in 2001 [S032 pp. 2, 20]; an LP chosen by gap and time in 2002 [S053 pp. 21–25]; LP-only in 2004–05 [S006 pp. 3, 7; S003 pp. 1–2]; SDPs priced at three orders of magnitude more time in 2011 [S018 pp. 18–19]; hybrid LP/NLP in 2018 [S030]; SDP-quality bounds from convex quadratic cuts in 2021–22 [S133 arXiv pp. 12, 18–22]; quadratic relaxations re-tested in 2025 [S189 arXiv pp. 1–2] (08 §3.2 item 10).
 - **Georgia Tech period (§1, §2)**: the theory and application lines with Dey (co-supervised), Nemhauser and Gounaris prototype in Python/Pyomo or SCIP: with Dey, BARON or SCIP as baseline or bound source [S128 arXiv pp. 17–19; S165 manuscript pp. 23–24]; with Nemhauser, a module in SCIP with no BARON [S269 arXiv p. 11]; with Gounaris, BARON as comparator [S189 arXiv pp. 19, 21]; the BARON-internal papers of 2025–26 are first-authored by TOF staff [S212 pp. 1, 16; S239 p. 1] (08 §2, Method 2; corrected at the T3.6 review).
 - **Turns follow institutional moves (§4.2)**: confirmed by the full texts (08 §8, "Against note 06").
+
+---
+
+## Update 2026-11-28 (second full-text pass, T4)
+
+Source: `08-deep-reading-synthesis.md` §12, built from the 36 cards of batches c4-01–c4-09, b4-01, s4-01 and s4-02 (149 works now read in full or in part). Citations as in the 2026-11-20 update; `TR` names a technical report read instead of the journal text. §§1–11 stay as written.
+
+### 12. Full texts by period, after the pass
+
+Full or partial cards by digest year (the journal year; several texts were written earlier, e.g. S021 in 1988, S054 in 1989, S023, S036 and S062 in 1990, S004, S013 and S093 in 1995, S059 in 2012, S009 and S030 in 2013): 1985–95: 0 → 8 · 1996–2000: 6 → 14 · 2001–05: 22 → 31 · 2006–10: 7 → 7 · 2011–15: 14 → 20 · 2016–20: 29 → 32 · 2021–26: 36 → 38 · undated: 1.
+
+| Period | Added full texts | What they add |
+|---|---|---|
+| 1987–1995 | S021 TR, S054 TR, S263, S023 TR, S036 TR, S062 TR (CMU reports with Grossmann); S178; S051 manuscript (partial) | Planning and scheduling MILP/MINLP formulations judged by nodes and time [S054 TR p. 42; S036 TR pp. 30–31]; GBD's failure on nonconvex problems analysed [S023 TR pp. 18–24]; BARON's first report: a research platform with user subroutines and two modules [S178 pp. 2–5] |
+| 1996–2000 | S004 preprint, S013 preprint, S093 preprint (all written in 1995); H027, H028, S019 preprint, S138 manuscript; S077 (now in full) | Branch and reduce at its source [S013 preprint pp. 5–15]; five modules in the note's file of 4 December 1995 (the text carries no date) [S004 preprint pp. 2–3; RESOURCES row 348]; planning under uncertainty with Ahmed [H027; S019 preprint]; the complexity-first line in full text from 1997 [H028 pp. 2–6; S138 manuscript pp. 1, 4] |
+| 2001–2005 | H015, H017–H022, H014, S194 | His teaching and talks of 2002–03 (course cee498 at UIUC; COCOS 2002; GAMS 2003) |
+| 2011–2015 | X002, S009 manuscript, H025, S109, H026, S059 TR | The Khajavirad convexification line (thesis, papers, a 2012 IBM report); ALAMO's 2013 manuscript and the 2013 and 2015 manuals |
+| 2016–2020 | S030 TR (written 2013), H023, X001 | The hybrid relaxation (BARON 12.0, 2013); his 2017 ALAMO lecture; Nohra's thesis (three BARON modules) |
+| 2021–2026 | H024 (partial), S158 | His 2021 spectral-relaxation talk; a simplex crash paper with Ploskas |
+
+### 13. Turns, refined
+
+- **Before the global line** (inferred link): the PhD reports analyse decomposition failing on nonconvex models [S054 TR pp. 41–42; S023 TR pp. 18–24]; the two-minimum instance of the 1990 report [S023 TR p. 18] returns in 2002–03 as the root-node proof by range reduction [H021 p. 3; H014 p. 15]. No text gives a reason for the turn (§4, *no stated reason*, stands).
+- **BARON as the instrument from 1995**: "The software's main purpose is to serve as a flexible platform for research." [S178 p. 3]; free for non-commercial use [S004 preprint p. 5; S178 p. 2].
+- **The relaxation stance, dated from 1995**: convex nonlinear relaxations solved by MINOS [S013 preprint p. 22]; the 2000 module defaults [S077 pp. 43, 52–53]; LP argued from robustness in the 2002–03 slides while NLP and SDP solvers are listed [H020 pp. 36, 38; H014 pp. 10, 18]; polyhedral 2004–05; the hybrid by May 2013 in BARON 12.0, at convex nodes only [S030 TR pp. 1, 21–24]; QP and QCP modules as BARON 19.12 builds by April 2020 [X001 pp. 1, 93, 136]; his own 2021 slide gives the same history from 1995 on [H024 p. 2].
+- **The heuristics line** starts in full text in 1997 [H028; S138 manuscript], three years before the 2000–2004 texts; it is announced as an agenda in his 2002 deck [H020 p. 4].
+- **Teaching (2002)**: the UIUC course cee498 [H017–H022] shares a deck line with his COCOS talk [H015].
+- **Last 12 months (§7)**: unchanged; the newest of the 36 texts is from 2021 (H024, S158), so there is no *Latest* item.
+
+### 14. Corrections and refinements to §§1–11
+
+- **§11, relaxation stance**: *hybrid LP/NLP in 2018* → written by May 2013 and shipped in BARON 12.0, for nodes proven convex only [S030 TR pp. 1, 21–24]; the sequence now starts in 1995 (above).
+- **§9 table, 1987–1995 row**: *Abstracts and metadata only [S023; S036; S008; S013]* → eight full texts (above); S008 stays abstract-level.
+- **§3.2 and §6 (students and lineage)**: two theses read as the students' voice: Khajavirad, co-advised with Michalek, from mechanical engineering [X002 pp. 2, 6]; Nohra, whose acknowledgments name former members who answered his BARON questions [X001 pp. 3–5].
+- **§1 dated timeline, 1995**: the BARON report UILU-ENG-95-4002 is a separate report of March 1995, revised June 1995, not the report version of the 1996 note [S178 pp. 1–9; S004 preprint p. 1].

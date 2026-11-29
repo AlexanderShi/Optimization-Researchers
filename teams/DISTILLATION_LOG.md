@@ -1,5 +1,40 @@
 # 蒸馏记录
 
+## 2026-11-28 (28) · Sahinidis 第二轮深读：补搜（T3.3）、第四轮读卡、T4 增量、声明抽审与 MINLP T3.8 重跑
+
+- 用户请求：对 Nick Sahinidis 做更彻底的蒸馏（由会话「优化 Optimization Researchers 技能」转来）。报了三档：A 只取已定位的来源（约 500–800 万 token），B 再补搜一轮并读学位论文（+15–30 篇全文、35–50 张卡，约 1,200–1,600 万），C 再加读更多学位论文并全量重新综合（约 2,000–2,600 万）；用户选「B: chase + theses (Recommended)」和「Full B now, in stages」，ScienceDirect 挡住的 9 篇选「Yes, send me the list」（自己手动下载）。补搜被每周用量上限截断后，用户说「Try again」（经发起会话转来），续跑。分支 `sahinidis-deeper`（worktree `../Optimization-Researchers-sahinidis-deeper`），从 main（bb7e997）开出。未推送
+- 用量表：截断前显示 79%，报错之后显示 0%，此后 6% → 17%；读数和上限报错对不上，原因没查明
+- 第一波来源（不用 agent；365d8c6）：CMU KiltHub 对脚本返回 403，改走 figshare 公开 API，取得 1989–90 年的 EDRC 报告五篇（S263 就是报告本身；S023、S036、S062、S054 按报告版读，引作 `[ID TR p. N]`）；他自己的文档 12 份记为 H014–H015、H017–H026：GAMS 演讲归档的两份 BARON 讲稿（H014 2003 年，H015 2002 年 COCOS），2002 年 UIUC 课程 cee498 的讲义与幻灯片（H017–H022，Internet Archive 副本），2017 年 UConn 的 ALAMO 讲座和 2021 年的谱松弛报告（H023、H024），ALAMO 手册 2013、2015 年版（H025、H026）；INFORMS 2003 的讲稿挂到它的 Scholar 行 S194（年份 2014 → 2003）；X001 = Nohra 2020 年博士论文（他指导，学生的口吻）。`team.json` 里他的 `chase_hints` 加五条：KiltHub 的 figshare API、OSTI 的 records API、三个组网站的 Internet Archive 副本、SSRN 与合作者主页、已知对脚本返回 403 的站点。S147 的 arXiv 版作者里没有他，不用
+- T3.3 补搜（`team-chase.js`）：
+  - 第一次运行（wf_792154a2-3a0）被每周用量上限截断，8 个 agent 只跑完 1 个，约 169 万 token。从 agent 记录逐份追出来源，保留 7 份已存的开放副本（b892650）：S013、S004、S093（1995 年预印本，UIUC 组网站上的 PostScript，IA 1997-01-12 的抓取，引作 `[ID preprint p. N]`），S178（UILU-ENG-95-4002 本身，取自 1997 年 baron.tar.Z 的 docs/），S021（EDRC-06-41-88，按报告版读），S158（合作者 Ploskas 的主页），S009（2013 年 10 月的录用稿，CCSI 网站的 IA 副本，`[S009 manuscript p. N]`）；S026 挂到的文件其实是 S263 的报告，删去
+  - 续跑（`resumeFromRunId`，9 个 agent，约 243 万，33 次 WebSearch；3c5f744）：S030、S059 按 IBM 研究报告 RC25385（2013）、RC25318（2012）读，S019、S138 按 1997 年手稿读，S051 只剩 37 页里的前 7 页（IA 的两次抓取在第 81,408 字节之后全是 0），按部分精读计；新行 H027、H028（Ahmed 与他 1996–97 年的笔记，H028 证明过程规划 NP-hard）和 X002（Khajavirad 2011 年博士论文，与 Michalek 合带）；S175 的文件与 S012、S185 逐字节相同，不挂（一篇作品一份全文）；Tawarmalani 2001 年的博士论文在 IDEALS 上只对 Illinois 校内开放，没用
+  - 开放全文 115 → 149（作品 381 → 397：+14 个 `H`、+2 个 `X`）；两篇学位论文行备注写明首页只有学生名、致谢页写他是导师，读卡 agent 不要判 WRONG-TEXT（dc0bb9b）
+- T3.4–T3.5 第四轮读卡（`plan_reading_batches.py --no-abstract --reread S077,S109`，创始文本和报告设 core；`team-read.js` 用 `only` 分三波，每波 4 批以内，每波后查用量）：12 批 36 张卡（核心 c4-01–c4-09、补充 s4-01–s4-02、书籍模式 b4-01 读 Nohra 的 160 页论文），三波各 6 个 agent，约 170 万、185 万、200 万（212f190、2e3f259、4017c3d）；506 条摘录全部逐字。读卡人记下重叠，交给 T4 不要重复计：H020 的 52 张幻灯片有 22 张在 H015 里，S194 的 24 张有 17 张与 H014 相同，H021 p. 1 = H020 p. 19；S036 的规划结果与 S054 逐数相同
+- T4 增量（`team-increment.js`，from integrate，label `second-pass`，max_growth 800；4 个 agent，约 182 万，92 分钟；d529457）：
+  - SKILL.md 预算词数 11,743 → 12,640，低于 13,000，不跑 T3.7；仍是 6 个核心方法，没有新的升级（四项检查的表在 08 §12.5）
+  - 11 处更正，标注而不删：Method 1 写的「从整数规划的 reduced-cost fixing 引入」不成立，1995 年的论文从凸扰动对偶推出缩减规则，缩减部分不引整数规划文献 [S013 preprint pp. 2, 5–8, 31–34]；LP/NLP 混合在 2013 年 5 月的 BARON 12.0 里已有，只用于已证明为凸的节点 [S030 TR pp. 1, 21–24]（原写 2018 年）；Method 2 的固定测试协议定在 2012–13 年；ALAMO 2013 年的形式还没有第一性原理约束；Misener 一条；卡片层面两处：S178 不是 S004 的报告版（a2-01、c4-01 的猜测），S138 的定理 7 依赖的不等式 (18) 在整块移动的规则下不成立（对照 S029 的引理），不引用
+  - 08 §12：每个方法按作品各计一次（重叠讲稿与逐字节相同的文件合并），§11 的缺口逐条标出：1987–1995 关闭，2018 年的转向大体关闭，四项收窄，其余仍开；09 加 37 个 Second pass 块和 25 个原样移入块；技术目录加 PD14–17、DM18–29、EP16–26、WM14–19；RESOURCES 加 341–372 行
+  - 我做的：front matter 描述里的「from 115 of his works」改为 147（149 篇开放全文减去两篇他指导的学位论文；这一步只许改 `researched:`），`check_ledger --before … --allow frontmatter,activation-numbers` 无损
+- 声明抽审（两位零上下文审计员各判同一份包，约 53 万；e612989）：按 seed 2 从 SKILL.md 和台账全部 1,781 条带页码的声明里随机抽 20 条，只有 3 条落在新卡上，所以改用会话 scratchpad 里的抽样脚本，只从第二轮写下的分句里抽（4017c3d..d529457 新增或改动的行上、旧文里没有的分句，共 469 条；SKILL.md 12 条、台账 8 条），打包格式与 `audit_claims.py --sample` 相同，报告仍由 `--report` 写。A 判 18 supported、1 partial、1 uncheckable，B 判 18、2、0；两人只在 k=19 上不同，取较严的 partial，合计 18 / 2 / 0
+  - k=8 收窄：2000 年手册重述了缩减和它对 incumbent 的有效性，没有收敛性的说法 [S077 pp. 12, 15–16, 20–21, 24]；原句移进台账 `#claim-audit`
+  - k=19 保留：卡片没记 Nohra 那句原话，我在论文全文第 93、136 页（印刷页 79、122）逐字找到，台账那一行注明
+  - 之后 `check_ledger --before`（不加 `--allow`）无损，预算词数 12,651
+- MINLP T3.8 重跑（`team-integrate.js`，`new_fault_lines` 0；6 个 agent，约 220 万，65 分钟；b029e24）：
+  - FL3、FL4、FL6 上他那一方加 7 张新卡（S004、S013、S023、S030、S059、S178、H020）：FL3 加「书面上的共同点」，他和 Grossmann 1990 年的报告（Grossmann 为通讯作者）说广义 Benders 分解在非凸问题上可能收敛到连局部最优都不是的点 [S023 TR pp. 3, 24]；FL4 加他 2002 年单独署名幻灯片里用 LP 的两条理由（论证，没有测量）和 BARON 12.0 只在凸节点用 NLP 界；FL6 加从 1995 年手册起在 BARON 里逐项开关组件。7 段新引文我也在本地全文的所引页码逐一找到
+  - 论文清单加 7 条；成员简报也指向 08 的增量一节（其中的更正取代前面各节）；README、DEEP-READING 按第二轮改写，覆盖表与 `team_status.py --coverage`、`--short` 逐行一致；没有加分歧线（已是 6 条上限）
+  - 复核 21 条（1 条阻断：DEEP-READING 里 H007 的年份），修订 agent 全部采纳
+  - 我改的（不在 T3.8 的改动范围内；4e9115e）：SKILL.md 的技术目录指针 WM1–WM13 改为 WM1–WM19，台账那一行加注；08 §12.10 把 S093 改为 1996 年的章节、按 1995 年 6 月的预印本读。DEEP-READING 的覆盖说明补一句：第二轮又找到 8 篇脚本取不到的开放全文，连同 11-20 第二轮读卡时就取不到的 6 篇，共 14 篇待手动下载
+- 理事会：圆桌里他那一方引 S001、S003、S018、S116、S133、S182，第二轮的更正都不涉及，不改；README 的 MINLP 一行加上 11-28 的 T3.8 重跑（04e4028）
+- 闸门：`quality_check.py` 12/12；`verify_card_quotes.py` 506/506 逐字；`check_citations.py` 0 问题，`--roundtable` MINLP 95 处、理事会 183 处成员卡片引用，0 问题 0 警告；`check_ledger.py --before`：对 T4 前的副本（加 `--allow frontmatter,activation-numbers`）和抽审前的副本（不加），都无损；`build_card_index.py --check` 一致（330 行）；`team_check.py` 六个队都 0 失败（dfo 39 项、nonlinear 30、lp 11、milp 34、minlp 40、council 16；跳过的是本 worktree 里没有 txt/ 的摘录核对）；`answer_standard.py --check` 39/39、`--installed` 78/78；`check_links.py .` 500 个文件 0 断链；`selftest.sh`（`PYTHONUTF8=1`）全过；两队 `.md` 里没有 `{{`、`[TODO`
+- 安装：`nikolaos-v-sahinidis`（112 个文件）和 `minlp-roundtable`（1 个）按 `git ls-files` 复制进 `~/.claude/skills`，共 113 个，逐字节一致，无多余文件；覆盖前核对已装副本与 main（bb7e997）的跟踪文件一致（忽略 CR），原文件夹另存在会话 scratchpad 的 `install-backup-20261128-sahinidis-deeper`。回退：按 bb7e997 的跟踪文件重装这两个文件夹
+- 未做 / 未核实：
+  - 14 篇开放全文待手动下载：S020、S111、S135、S099、S139、S150、S241、S264、S268（ScienceDirect 挡脚本），S049、S197、S068、S050、S227（Europe PMC 的渲染器、OUP、Annual Reviews、Taylor & Francis 对脚本返回 403）；S051 的完整文章（tandfonline）也算在内。用户点过「PDFs are saved」，但 papers/ 和用户目录里都没找到（11-28 查了两次），所以没有读
+  - S008（Ryoo 与 Sahinidis 1995）仍是摘要卡；2002 年的书 S005 只有摘要卡（19 条书籍线索，没有读）；S027、S055、S083、S114、S124、S131 等仍无全文；2006–2010 年仍只有 7 篇全文
+  - kit 三处（另做）：`build_card_index.py` 按批次名而不是轮次给同一作品的卡片排序，07 里 S077、S109（还有旧的 S147）的「re-read」注记方向反了（08 §12.1 记了）；`references/team-templates/roundtable-SKILL.md` 的成员简报没有这次加进 MINLP 圆桌的「增量一节」那句，重跑 T2 会丢掉；`audit_claims.py` 没有只抽某次增量写下的分句的选项（这次的抽样脚本留在会话 scratchpad）
+  - 其他成员的摘录核对在本 worktree 里跳过（没有他们的 txt/）
+- 成本（子 agent，不含主会话）：T3.3 被截断的一次 8 个 agent 约 169 万、续跑 9 个约 243 万；读卡三波 18 个约 555 万；T4 4 个约 182 万；声明抽审 2 个约 53 万；T3.8 6 个约 220 万。合计 47 个 agent、约 1,422 万 token，在估价 1,200–1,600 万之内
+- 模型：Opus 5.5
+
 ## 2026-11-28 (27) · MILP Team 深读完成：补搜（T3.3）、三轮读卡（T3.4–T3.5）、综合（T3.6）、精简（T3.7）、声明抽审与全队整合（T3.8）
 
 - 用户请求：「继续强化MILP Team」，在 (26) 之后选了「四位都深读 (Recommended)」：先跑 T3.3 补搜，报每人补到的全文数和读卡估价，再接着读卡、综合、精简、抽审和全队整合，估价合计约 4,000–6,000 万 token。第一轮读卡被每周用量上限截断后，用户两次说「接着做 做好了Merge」；最后说「做好了就开PR push and merge」。仍在分支 `milp-deep`（worktree `../Optimization-Researchers-milp-deep`）

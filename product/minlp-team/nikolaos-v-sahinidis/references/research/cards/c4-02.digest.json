@@ -1,0 +1,246 @@
+[
+ {
+  "id": "S013",
+  "year": "1996",
+  "title": "A branch-and-reduce approach to global optimization",
+  "read_level": "full",
+  "contribution": "Derives optimality-based range-reduction inequalities from the convex relaxation's duals and the incumbent (plus probing for inactive bounds), runs them with feasibility-based reduction at every node of a convergent branch-and-bound (branch-and-reduce), specializes the scheme to univariate polynomials and linear multiplicative programs, and in the first description of BARON shows that on 27 small literature problems plain branch-and-bound fails on 9 while range reduction solves all, most at the root (read in the 1995 preprint).",
+  "problem_entry": "Branch-and-bound solves large integer programs, but continuous global problems certified so far had only a few variables, and convergence is slow and asymptotic when the initial gap is large; of four known remedies (local-global conditions, tight relaxations, range reduction, subdivision) the paper advances range reduction inside branch-and-bound (preprint pp. 1-5).",
+  "key_idea": "If a constraint is active at the convex relaxation's optimum L with multiplier mu > 0 and U is an incumbent value, g_i(x) >= -(U - L)/mu cuts off nothing better than U; for variable bounds x_j >= x_j^U - (U - L)/lambda_j and x_j <= x_j^L + (U - L)/lambda_j; probing fixes an inactive bound at its limit and re-solves (useful only when Z > U); Algorithm 2 runs feasibility-based reduction before bounding and optimality-based reduction after it, rebuilding the relaxation while some range shrinks by delta; branching at the relaxation solution, with periodic bisection and incumbent branching (preprint pp. 5-13).",
+  "assumptions": "A solution exists; the relaxation is convex and solved by a dual-adequate algorithm, with saddle-point multipliers under standard constraint qualifications; X bounded; a convergent branch-and-bound assumed available; Requirements 1-2 on relaxations; in BARON the user supplies relaxation and local-search subroutines; integrality handling and numerical safety of dual-based tests not described (preprint pp. 1, 4-6, 12-14, 22, 30).",
+  "proof_devices": [
+   "Value-function support: a saddle-point multiplier supports the convex perturbation function, which underestimates the nonconvex one, so L - mu y <= phi(y) <= psi(y) <= U bounds y; Lemma 1 replaces y by g_i(x) (Lemmas 1-2, Theorem 2, preprint pp. 5-6)",
+   "Specialization to linear constraints and to active upper and lower variable bounds (Corollaries 1-3, preprint pp. 6-7)",
+   "Probing as the same argument at a restricted problem's value Z, useful only when Z > U (Theorem 3, Corollaries 4-5, Remark 2, preprint pp. 7-9)",
+   "Validity measured against the incumbent: an inequality may cut feasible points but nothing better than U (Definition 5, preprint p. 6)",
+   "Nonconvex (reverse convex) valid inequalities used for bound tightening, since adding them would destroy the relaxation's convexity (Remark 1, preprint p. 8)",
+   "No cycling: each return to bounding needs a delta-reduction of a bounded range, so it happens finitely often (Proposition 3, Remark 3, preprint p. 13)",
+   "Convergence by inheritance from Horst and Tuy's Theorem IV.3: validity, consistency (Lemma 3 with a discontinuity case split), best-bound selection and no cycling; convergence, not finiteness (Theorem 4, preprint pp. 4, 13-15)",
+   "Incumbent branching bounded by n occurrences in any nested sequence of subdivisions (preprint p. 12)",
+   "Monomial convexity conditions, endpoint-derivative optimality checks for the univariate relaxation, and the log transform's equivalence by monotonicity (Theorems 5-7, preprint pp. 18-20); the convex envelope of section 6 is only a convex underestimator, e.g. x^2 - x^3 on [0,1] (my check, preprint p. 18)"
+  ],
+  "experiments": "Worked bilinear example: plain branch-and-bound 51 iterations, modified branching point 13, range reduction fathoms the root (Table III, preprint pp. 15-17); 27 literature problems (up to 12 continuous and 4 integer variables), FORTRAN BARON with MINOS on a SPARC 2, builds BB / BR1 (no probing) / BR2 (probing): BB fails on 9, BR1 and BR2 solve all, root solves 16 and 20; probing cuts iterations on 5 problems but raises CPU on 17 and total CPU from 44.74 s to 66.12 s (my tally, Table V, preprint pp. 22-24); 7 polynomials against published interval-method counts on another machine (Tables VI-VII, pp. 24-25); random linear multiplicative programs, 10 seeds per size, time split by component (Tables VIII-X, pp. 24-28); preliminary MINLPs and concave QPs, competitive with RLT at 5% with times from an IBM 3090 (Tables XI-XIII, pp. 29-30).",
+  "positioning": "Places range reduction among four remedies for slow branch-and-bound; credits Thakur, Hansen et al., Hamed and McCormick, Lamar and Ryoo-Sahinidis 1995; convergence from Horst and Tuy, duality from Minoux, relaxations from McCormick; integer programming only as branch-and-bound's origin and the name reduced costs, no IP bound-tightening source cited; rivals compared only through tables of their published numbers; 3 of 76 references by the authors (preprint pp. 2, 4-5, 8, 13, 31-34).",
+  "writing": "One-sentence contribution that names the method; devices named at definition (optimality-based, feasibility-based, branch-and-reduce, BARON); Theorem-Corollary chain with summary Tables I-II; a worked example switching one device on at a time with a step trace; hedged results (seems, competitive, preliminary) and one categorical abstract claim; no future work (preprint pp. 1, 3, 8-9, 15-17, 24-30).",
+  "limits_future": "Stated: the MINLP and QP results are preliminary because pre- and post-processing are not extensive or tailored. Not stated: small sizes, comparisons with published numbers from other machines, probing's CPU cost, integer handling, numerical validity of dual-based reductions. No future directions (preprint pp. 22-30).",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Method 1 at its source in 1995: reductions in cost order (feasibility-based before bounding, dual- and incumbent-based after, probing only in BR2); the incumbent rule x_j >= x_j^U - (U - L)/lambda_j is Corollary 2; rebuild and repeat while a range shrinks by delta; convergence rests on validity, not on reduction (the speed-device variant); probing rationed: off in sections 8.3-8.4, in 8.1 fewer iterations on 5 of 27 at higher CPU on 17 (my tally).",
+    "pages": "preprint pp. 7, 9-15, 22-24"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Lineage: derived from convex perturbation duality (Minoux) and credited to the global-optimization range-reduction literature, not to integer programming's reduced-cost fixing, so SKILL.md's statement that the device was imported from integer programming rests on later texts; step 5 (numerical safety) absent, duals taken as MINOS or OSL return them.",
+    "pages": "preprint pp. 2, 5-8, 22, 24, 31-34"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "BARON first described as the implementation of the paper's algorithm; the component judged by switching it off inside that code under one setting (BB/BR1/BR2); gains over the 1995 version on the same 21 problems reported; code distributed by anonymous ftp.",
+    "pages": "preprint pp. 22-24, 30"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "The 1995 BARON is a modular navigator over user-written problem-specific subroutines for relaxations and local search, not an automatic general solver; machine, subsolver, tolerance and version change by section, so no fixed protocol yet.",
+    "pages": "preprint pp. 22, 24, 29"
+   },
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "Simple factorable relaxations preferred for simplicity; relaxation size (4,3) against RLT's (23,5); on QPs more iterations but competitive CPU because the relaxations are simpler to solve; predates the 2002 practice; caveat: times from different machines.",
+    "pages": "preprint pp. 13, 17, 29-30"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Early form before the protocol: own algorithm first; rivals' published numbers from other machines and tolerances set beside it, footnoted; hedged verdicts, no portfolio; a random instance generator built because few test problems exist.",
+    "pages": "preprint pp. 17, 24-25, 30"
+   },
+   {
+    "method": "Heuristic 1",
+    "relation": "evidence",
+    "note": "Specialized algorithms for univariate polynomials and linear multiplicative programs replace only the relaxation and initialization of the general algorithm; all other steps shared.",
+    "pages": "preprint pp. 18-22"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Finite branching by exhaustiveness and incumbent branching",
+    "evidence": "existing candidate (Workflow B2 step 5, PD7): relaxation-solution branching with bisection every K iterations and incumbent branching at most n times per nested sequence, 51 to 13 iterations on the worked example; earliest full text, convergence not finiteness proved.",
+    "pages": "preprint pp. 11-12, 15"
+   },
+   {
+    "pattern": "One framework re-derives the rules",
+    "evidence": "existing candidate: one perturbation-function argument (Theorem 2) yields every active-constraint and bound rule (Corollaries 1-3) and, applied at a probing point, the inactive ones (Theorem 3, Corollaries 4-5), summarized in Tables I-II.",
+    "pages": "preprint pp. 6-9"
+   },
+   {
+    "pattern": "Per-component time accounting",
+    "evidence": "existing candidate: CPU split into initialization, relaxations, feasibility-based and optimality-based reduction for every LMP size, showing optimality-based reduction costs at most 0.4 s.",
+    "pages": "preprint pp. 25-27"
+   },
+   {
+    "pattern": "Instance generators, ground-truth families, admission rules",
+    "evidence": "existing candidate: random linear multiplicative programs generated because few test problems exist, ten seeds per size, average, best and worst reported.",
+    "pages": "preprint pp. 24-27"
+   },
+   {
+    "pattern": "Monotone transform to a separable concave form so node relaxations are LPs",
+    "evidence": "new: products of positive affine functions replaced by a sum of logarithms; secants of the concave terms give LP relaxations; the objective cut on the product gives upper bounds t_i^U <= U / prod_{j!=i} t_j^L at every node; fathoming stated in the original scale.",
+    "pages": "preprint pp. 20-22"
+   }
+  ],
+  "transferable": [
+   "Derive bound tightening from one convex-duality fact: with relaxation value L, incumbent U and multiplier mu of an active constraint, g_i(x) >= -(U - L)/mu is valid; specialize to linear constraints and variable bounds (Theorem 2, Corollaries 1-3, preprint pp. 5-7).",
+   "Probe an inactive bound by fixing it at its limit and re-solving; the new value Z gives x_j <= x_j^U + (U - Z)/lambda_j, which tightens only when Z > U (Theorem 3, Corollaries 4-5, preprint pp. 7-8).",
+   "Use a nonconvex valid inequality only to tighten variable bounds, never as a cut that would break the relaxation's convexity (Remark 1, preprint p. 8).",
+   "Loop reduction and bounding at a node only while some range shrinks by at least delta, which rules out cycling in one line (Proposition 3, Remark 3, preprint p. 13).",
+   "Branch at the relaxation solution, bisect every K iterations for exhaustiveness, and branch at the incumbent's value when it lies inside the range, at most n times per nested sequence (preprint pp. 11-12).",
+   "Prove a modified branch-and-bound convergent by showing the new step is valid against the incumbent and cannot cycle, and inherit the rest from Horst and Tuy (preprint pp. 4, 13-15).",
+   "For products of positive affine functions take logarithms, relax the concave terms by secants into LPs, and bound each factor from the objective cut at every node (section 7, preprint pp. 20-22).",
+   "Ablate a component as a ladder inside one code on one machine (none, without probing, with probing) and report iterations, node of the optimum, peak memory and CPU per problem (Table V, preprint pp. 22-23).",
+   "Report CPU split by component so that a reduction step can be shown to cost almost nothing (Tables VIII-IX, preprint p. 25).",
+   "Teach the algorithm on one small example on which each device is switched on in turn, with every step's bounds in a table (section 5, Table III, preprint pp. 15-17)."
+  ],
+  "coauthors": "Hong S. Ryoo (first author)",
+  "quotes": [
+   {
+    "text": "Applied at each node of the search tree, range reduction converts a standard branch-and-bound algorithm into a branch-and-reduce global optimization algorithm.",
+    "page": 3
+   },
+   {
+    "text": "Yet, the relaxations used are simpler to solve and thus the resulting CPU times are competitive.",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "id": "H028",
+  "year": "1997",
+  "title": "Computational complexity of the process planning problem",
+  "read_level": "full",
+  "contribution": "Shows by restriction that the process planning MILP is NP-hard: a one-process special case becomes capacitated lot sizing with zero holding costs (NP-hard by Bitran and Yanasse) and a one-period special case becomes a covering knapsack problem (Karp), and concludes that heuristics and approximation schemes are needed.",
+  "problem_entry": "Can polynomial algorithms exist for the standard process planning MILP (capacity expansion and operation of a process network over a finite horizon)? Answered by exhibiting two known NP-hard special cases (pp. 1-2).",
+  "key_idea": "Restrict along time (one process, many periods; spare capacity as inventory and capacity increments as demand give capacitated lot sizing with zero holding costs) and along the network (one period, parallel processes with fixed expansion sizes and fixed costs only; full-capacity operation gives a covering knapsack) (pp. 2-6).",
+  "assumptions": "Numbered assumption lists per case (five for Case 1, six for Case 2) zero out costs and make constraint blocks redundant; left implicit: the inverse map from any hard instance, the covering-to-packing knapsack equivalence, and unbounded sales in Case 2's full-capacity argument (my reading) (pp. 2-6).",
+  "proof_devices": [
+   "Proof by restriction to a classical NP-hard problem: zero cost terms, fix bounds, drop redundant constraints (pp. 3, 5-6)",
+   "Reinterpretation by substitution: s_t = Q_t - W_t as capacity inventory, d_t = W_t - W_(t-1) as capacity demand, expansions as production (pp. 3-4)",
+   "Dominance argument eliminating operating variables: with no operating cost an installed process runs at full capacity (p. 6)",
+   "Hardness cited from Bitran and Yanasse (four parameter patterns) and Karp (pp. 4, 6, 8)",
+   "Ordinary NP-hardness only; strong NP-hardness not discussed (pp. 1-6)"
+  ],
+  "experiments": "none (no computations)",
+  "positioning": "Hardness sources Bitran and Yanasse 1982 and Karp 1972; three of five references are the group's own (the 1989 planning model, the 1992 reformulation, Liu and Sahinidis on heuristics, cited under a working title and probably S138); no criticism of others (pp. 2, 6, 8).",
+  "writing": "Unpolished 8-page working note: two-sentence abstract, numbered assumption lists, network sketches, a four-sentence conclusion that turns the result into an agenda; typing slips on pp. 3, 5 and 6 (pp. 1-8).",
+  "limits_future": "Limits not stated (ordinary hardness only, nothing on approximability); future: efficient heuristics and approximation schemes are essential and work is underway [3] (p. 6); the approximation scheme came later in S088 (abstract-level card a2-02).",
+  "method_links": [
+   {
+    "method": "Method 6",
+    "relation": "evidence",
+    "note": "Steps 1-2 in a February 1997 full text, three years before the 2000-2004 full texts SKILL.md cites: complexity classified on the simplest restrictions (one process; one period) and read as a brief for heuristics and approximation schemes, with the group's work already underway; the capacitated-lot-sizing restriction recorded for S118 (PD5) appears here first; ordinary hardness from source problems that suggest algorithms, as step 2 allows.",
+    "pages": "pp. 2-6"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Hardness by two restrictions along the model's axes",
+    "evidence": "new: one restriction along time (one process, many periods) and one along the network (one period, many processes), so the hard core survives with a single unit or a single period.",
+    "pages": "pp. 2-6"
+   }
+  ],
+  "transferable": [
+   "Prove a planning model NP-hard by restriction: list numbered assumptions that zero out costs and make constraint blocks redundant until a classical NP-hard problem remains, then cite its hardness (pp. 2-6).",
+   "Expose the classical problem by reinterpreting variables: spare capacity as inventory and capacity increments as demand turn capacity expansion into lot sizing with zero holding costs (pp. 3-4).",
+   "Eliminate operating variables by a dominance argument: with no operating cost an installed unit runs at full capacity (p. 6).",
+   "Restrict once along time and once along the network so the hardness claim does not depend on one dimension (pp. 2-6)."
+  ],
+  "coauthors": "Shabbir Ahmed (first author)",
+  "quotes": [
+   {
+    "text": "These results suggest that there is little hope for polynomial algorithms for the general process planning problem.",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "S019",
+  "year": "1998",
+  "title": "Robust process planning under uncertainty",
+  "read_level": "full",
+  "contribution": "Applies robust optimization (penalty) and restricted recourse (constraint) to two-stage stochastic process planning with the upper partial mean of recourse costs as a linearizable risk measure, proves the two forms equivalent and their optima undominated (the latter only against RR-feasible solutions, my check), gives a bound-tightening heuristic for the RR form, and traces RO and RR efficient frontiers on four small networks (read in the June 1997 manuscript).",
+  "problem_entry": "Two-stage stochastic planning minimizes expected recourse cost and ignores its variability, so a cheap-on-average plan can be costly in the realized scenario; entered by applying the recent RO (Mulvey et al.) and RR (Vladimirou and Zenios) frameworks with an unconventional variability measure, motivated by a two-process, four-scenario example (preprint pp. 2-6).",
+  "key_idea": "Upper partial mean theta = sum_k p_k max{0, scenario cost - expected cost}, linearized by theta_k >= 0 and theta_k >= deviation; RO adds a weighted UPM to the objective, RR bounds it by a tolerance; for the planning MILP the deviation constraints couple all scenarios; the RR heuristic keeps the decomposable model and tightens operating and purchase upper bounds toward the scenario mean by a factor lambda until a half-range bound on the UPM meets the tolerance (preprint pp. 9-17).",
+  "assumptions": "Finite scenarios with known probabilities; right-hand-side uncertainty in availabilities and demands; relatively complete recourse; linear mass balances, no inventories between periods; integers in stage one only; bound (43) needs nonnegative cost coefficients, unstated (my reading) (preprint pp. 3, 7, 11, 14, 16).",
+  "proof_devices": [
+   "RO-RR equivalence through the Lagrangian of the UPM constraint and LP strong duality (Theorem 1, preprint p. 10); its if-direction needs the tolerance to equal the RO solution's UPM, and the MILP PPP is not covered (my check)",
+   "No stochastic dominance by a probability-weighted sum of scenario inequalities (Theorem 2, eqs. 18-20, preprint pp. 10-11); the proof covers only RR-feasible competitors, and a two-scenario LP gives a dominated RR optimum at tolerance 0 and a dominated RO optimum for weights above 2 (my check)",
+   "Upper bound on the UPM by the upper half-ranges of the recourse variables (eq. 43, preprint pp. 16-17)",
+   "Heuristic monotonicity claim: half-ranges shrink by at least the factor lambda (preprint p. 17); not guaranteed when the scenario mean falls, since the cap is anchored to the previous mean (my reading; authors call the anchoring overly restrictive, p. 18)"
+  ],
+  "experiments": "Four example networks (3-6 processes, 4-6 chemicals, 2-3 periods, 20-100 scenarios; Table 4); RO by OSL MIP, RR heuristic in GAMS with OSL on an IBM RS/6000 43P; frontiers of expected revenue, profit and investment against the UPM for RO and RR (Figures 5-8, curves lost in extraction) and lambda-sensitivity for Example 1 (Figures 9-10); no CPU times, no exact RR solve, no mean-variance comparison; the motivating example's Table 3 costs are not reproduced from the stated data (my recomputation: 870.3 and 629.1, not 255.83 and 266.67) (preprint pp. 4-5, 18-19, 22-26).",
+  "positioning": "Builds on Mulvey et al. (RO) and Vladimirou and Zenios (RR); sets aside variance-based robustness as nonlinear (Malcolm and Zenios, Escuredo et al., Paraskevopoulos et al., Watanabe and Ellis), symmetric and prone to dominated solutions; notes the V-Z bound-restriction solutions are not RR-optimal; 4 of 18 references are the group's (recourse properties, a chapter, Liu-Sahinidis two-stage model, the 1989 MILP) (preprint pp. 2-3, 7-9, 11, 20-21).",
+  "writing": "Abstract and conclusion credit the UPM with three properties (intuitive, no dominated solutions, no nonlinearity), the second resting on a narrower proof; limitations named where they arise (major limitation, overly restrictive, suboptimal); results only as figures; cross-reference and typing slips (preprint pp. 1, 9-10, 12, 14-19).",
+  "limits_future": "Stated: RO and RR lose decomposability and add variables; the heuristic is restrictive, lambda-sensitive and suboptimal. Future: exact algorithms for RO and RR, Lagrangian relaxation with Benders, sampling. Not stated: no times, four small examples, the scope of the dominance claim, the MILP case of Theorem 1, the motivating example's costs (preprint pp. 15, 18-19).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "The risk measure is chosen so that the model stays a MILP (variance would add nonlinearity and, as argued, intractability); tractability argued, never timed: no CPU time for RO, RR or the heuristic, and the decomposability that motivates the RR heuristic is not used in the OSL/GAMS runs. The abstract-level a2-02 link (LP-first stance applied to the model) is confirmed.",
+    "pages": "preprint pp. 9, 15-19"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "In the same year as H028, the same student's RR heuristic carries no proven or computed bound; its suboptimality is stated and shown only against the exact RO frontier on four examples, so in 1997 the bound-the-heuristic programme covered the combinatorial planning core, not every heuristic the group wrote.",
+    "pages": "preprint pp. 16-19"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "The stochastic planning line runs on a commercial MIP solver (OSL, through GAMS), not in BARON; no global-optimization component, so a weak counter-instance to every project landing in the one code.",
+    "pages": "preprint p. 18"
+   },
+   {
+    "method": "Heuristic 7",
+    "relation": "evidence",
+    "note": "Heuristic results kept apart from optima: the RR heuristic's solutions are called suboptimal and set beside the exact RO frontier.",
+    "pages": "preprint pp. 18-19"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Choose the model's risk measure by the solver class it keeps",
+    "evidence": "new: the upper partial mean chosen over variance by three stated tests (asymmetry, no stochastically dominated optima, stays linear so the planning model remains a MILP).",
+    "pages": "preprint pp. 8-9"
+   },
+   {
+    "pattern": "Enforce a scenario-coupling constraint through bounds on decomposable variables",
+    "evidence": "new: the UPM constraint is dropped and enforced by iteratively tightening recourse-variable upper bounds from a separable half-range bound, so every iterate remains the decomposable two-stage model (after Vladimirou and Zenios).",
+    "pages": "preprint pp. 15-17"
+   }
+  ],
+  "transferable": [
+   "Linearize an upper partial mean with one nonnegative variable and one constraint per scenario, theta_k >= scenario cost - expected cost, and let the minimization drive it to the definition (eqs. 9-14, preprint pp. 9-10).",
+   "Treat the penalty form (RO) and the constraint form (RR) of one risk measure as one Lagrangian and trace the efficient frontier by sweeping either the weight or the tolerance; check the if-direction, which needs the tolerance to equal the penalized solution's risk (Theorem 1, preprint p. 10; pp. 18-19).",
+   "Keep a decomposable model under a coupling risk constraint: bound the risk by scenario-wise quantities (upper half-ranges, eq. 43) and tighten variable upper bounds toward the scenario mean until the bound meets the tolerance (preprint pp. 16-17).",
+   "When choosing a risk measure, list the tests it must pass (asymmetry, no dominated optima, stays linear) and argue each in one sentence (preprint pp. 8-9).",
+   "Show a heuristic's frontier beside the exact one and say in the text that it is suboptimal (preprint pp. 18-19)."
+  ],
+  "coauthors": "Shabbir Ahmed (first author)",
+  "quotes": [
+   {
+    "text": "the use of variance would result in the inclusion of non-linearities in the formulation making it computationally intractable",
+    "page": 9
+   },
+   {
+    "text": "As mentioned earlier, the solution produced by the above method is not the optimal solution of PPP-RR.",
+    "page": 18
+   }
+  ]
+ }
+]

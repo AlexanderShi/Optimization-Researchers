@@ -1,0 +1,254 @@
+[
+ {
+  "id": "S009",
+  "year": "2014",
+  "title": "Learning surrogate models for simulation‐based optimization",
+  "read_level": "full",
+  "contribution": "In its accepted manuscript of October 5, 2013, proposes ALAMO: low-complexity algebraic surrogates of simulators, chosen by best-subset selection posed as an MILP at fixed size and sized by AICc, and refined by error maximization sampling with a derivative-free solver whose points also estimate the true error. On 57 test functions it gives more accurate and smaller models than least squares, the lasso and same-size Latin hypercubes, and its 12-term adsorber surrogate yields a BARON-solved Pareto curve (pp. 1-34).",
+  "problem_entry": "Black-box simulators block derivative-based and global algebraic solvers, the group's own review judges DFO unable beyond about ten degrees of freedom, and the surrogate literature (kriging, neural networks) 'has focused solely on developing models that are highly accurate', which gives forms that are hard to optimize; the paper enters through surrogates tailored to the tractability of the final optimization model (pp. 2-3, 7).",
+  "key_idea": "Disaggregate into blocks with few inputs. Fit a linear combination of basis functions (polynomial, multinomial, exponential and log forms, and physics-based 'Expected bases') by an MILP that picks the best T-term subset by L1 error with least-squares coefficients, scanning T until AICc worsens. Then sample where the model is most wrong (error maximization with SNOBFIT), add the violating points and refit, stopping when none violate; the sampled points double as a holdout estimate of the true error (pp. 4-17).",
+  "assumptions": "Bounded inputs; a black box evaluable anywhere; small blocks; a model linear in its coefficients over a user-set basis; AICc from normal-error maximum likelihood; subsets selected by L1 error under least-squares stationarity, so not exact for AICc (my reading); the scan over T stops at the first rise; big-M bounds not specified; the relative error of eq. (7) is undefined at z = 0 while the flowchart normalizes by range; no noisy test (pp. 2, 5, 7, 10-17, 22-23).",
+  "proof_devices": [
+   "Binary indicators with big-M links beta^l y_j <= beta_j <= beta^u y_j remove the integer bilinear terms y_j beta_j (pp. 8-9)",
+   "Nested decomposition of the information criterion into model sizing and selection, eq. (4): an outer search over T, an inner MILP with sum_j y_j = T (pp. 9-10)",
+   "L1 linearization for selection plus the least-squares stationarity condition (6) relaxed by U_j(1 - y_j), so selected coefficients are least-squares coefficients (pp. 10-11)",
+   "Upward scan of T with three stopping tests (AICc rise, small relative AICc change, small error), capped at max(1, min(N, |B|)) terms (Algorithm 1, p. 12)",
+   "Error maximization as a black-box problem over the box, eq. (7), solved by a DFO solver that requests points in batches (pp. 13-14, Algorithm 2)",
+   "n/a: no convergence result for the sampling loop or the scan over T"
+  ],
+  "experiments": "Flash-drum example: 13 bases, 2 initial points, AICc stops at five terms at iteration 7, EMS estimate conservative against a 200-point test set (pp. 13-18). Comparison inside ALAMO: model builders M, OLR, EBS and the lasso (MATLAB R2011b, 10-fold CV) crossed with EMS or a same-size Latin hypercube; set A of 45 functions built from the basis (2-3 inputs, true term count known), set B of 12 functions of forms the method cannot represent, five seeds each, error on an independent set (pp. 18, 22-23). M/EMS fits 80% of set A within 0.1% and leads the profiles; mean T_surrogate - T_true is -0.86 for M/EMS against 4.62 (lasso/EMS) and 10.18 (OLR) (pp. 23, 26). EBS dropped above nine terms and on set B for CPU time (pp. 24-26). No CPU times, failures, noise or more than three inputs. Case study: a 2-input CO2 adsorber PDE model, 67 bases, 12-term model, 394 test points, BARON-solved Pareto curve (pp. 28-33).",
+  "positioning": "Departs from the kriging and neural-network surrogates of process systems (Palmer-Realff, Davis-Ierapetritou, Huang et al., Caballero-Grossmann, Henao-Maravelias); dismisses SUMO and Eureqa in a sentence each without running them; engages statistics on stepwise, best subset, regularization and information criteria; cites its own DFO review for DFO's dimension limit and BARON as the target solver (pp. 2-4, 7-10, 13, 33).",
+  "writing": "Problem, three obstacles, DFO limit, accuracy-only literature, then 'we depart' (pp. 2-4); one-sentence contribution claim (p. 4); a worked one-input example before the comparison (pp. 13-18); unhedged claims of outperforming all combinations (p. 23); the conclusion extends the method to experimental data without a test (p. 34).",
+  "limits_future": "No stated limits or future work (pp. 33-34). Visible gaps: no MILP timing, at most three inputs, no noise, no constraints on the fitted response, models not read for physical meaning, no code or data availability statement (pp. 18, 22, 33).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Step 1 (DFO unable beyond about ten degrees of freedom, discrete decisions in scope), step 2 (basis library with physics-based 'Expected bases'), step 3 (best subset by MILP with AICc, beating the lasso), step 5 (adversarial sampling until no new point violates), step 7 (surrogate in a BARON-solved design problem)",
+    "pages": "pp. 2-3, 7-18, 22-26, 33"
+   },
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "The October 2013 method lacks step 4 (no first-principles constraints; SKILL.md's ALAMO anatomy lists them in the 2014 key insight on the strength of the abstract), step 6 (models not read for physics) and step 8 (no time price); step 7 is checked by plotting test points, not by simulating chosen designs; 'best subset' is exact for an L1 criterion at each size, with the scan stopped at the first AICc rise",
+    "pages": "pp. 10-12, 18, 33"
+   },
+   {
+    "method": "Method 4",
+    "relation": "contradiction",
+    "note": "Weak: in a method area new to the group the paper leads with its own method; kriging, neural networks, SUMO and Eureqa are discussed but not run, and the comparison is three statistical baselines and Latin hypercubes rebuilt inside ALAMO",
+    "pages": "pp. 3-4, 18, 22"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Parts of the protocol in another form: ground truth by construction (set A, EP4), structurally new forms (set B, close to EP6 without developer rounds), five seeds, an independent test set, performance profiles",
+    "pages": "pp. 22-23, 26"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Alternatives integrated into ALAMO itself; the 4 x 2 factorial of model builders and samplers ablates both components inside one code",
+    "pages": "pp. 18, 22"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "benchmark-informed division of labour",
+    "evidence": "each solver class gets the subtask the group's own benchmark says it can do: DFO only for the low-dimensional error search ('most effective in low-dimensional cases, like we have here thanks to the decomposition'), an MILP for selection, a global solver for the design; DFO on the whole design is ruled out by the same benchmark",
+    "pages": "pp. 2-3, 10-11, 13, 33"
+   }
+  ],
+  "transferable": [
+   "Pose best-subset regression as an MILP at fixed size T (binary indicators, big-M links, L1 error, least-squares stationarity as big-M constraints) and scan T upward until the information criterion worsens (pp. 9-12).",
+   "Sample where the current model is most wrong by giving the error function to a derivative-free solver; stop when the new points no longer violate the tolerance and use them as the holdout estimate of the true error (pp. 13-14, 17).",
+   "Disaggregate a flowsheet into blocks with few inputs so that each error-maximization subproblem stays in the dimension range where DFO works (pp. 4-5, 13).",
+   "Cross each new component with the standard one in a factorial design and give the standard sampler exactly as many points as the adaptive one (p. 22).",
+   "Test model selection on functions built from the basis, reporting mean and standard deviation of T_surrogate - T_true, and on forms the basis cannot represent (pp. 22-23, 26).",
+   "Start the design at the corners of the box when optima are expected at the bounds (p. 29); check an apparent rise in estimated error against an independent test set before blaming the model (pp. 17, 29)."
+  ],
+  "coauthors": "Alison Cozad (NETL and CMU Chemical Engineering, first author), David C. Miller (NETL); Sahinidis corresponding author",
+  "quotes": [
+   {
+    "text": "Previous work has focused solely on developing models that are highly accurate.",
+    "page": 3
+   },
+   {
+    "text": "Instead, we interrogate the simulation in locations of model inconsistency.",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "id": "S109",
+  "year": "2014",
+  "title": "Relaxations of factorable functions with convex-transformable intermediates",
+  "read_level": "full",
+  "contribution": "Strengthens factorable relaxations through the convex transformability of intermediates: relaxes phi(x) <= t as G(phi(x)) <= conc G(t), proves that the least convexifying transformation gives the tightest such relaxation and when the recursive decomposition already achieves it, and derives transformations and gap formulas for signomials, products and ratios of convex and concave functions, and log-concave functions; average gap reductions of 18-55% on 70 signomial cases, and 11 instead of 99 BARON 9.3 nodes on one example (pp. 1-33).",
+  "problem_entry": "Factorable relaxation needs envelopes of intermediates, known in practice for few nonconvex functions beyond univariate ones; transformation schemes existed only for signomials; generalized convexity rarely applies to whole problems but covers frequent building blocks such as products and ratios of convex and concave functions (p. 2).",
+  "key_idea": "For G-convex phi, relax the intermediate constraint phi(x) <= t as G(phi(x)) <= conc G(t), tightest with Debreu's least convexifying transformation G* (Prop 7, Cor 4); derive G* and gap formulas for signomials, a recursive transformation-and-relaxation scheme with optimal exponent grouping, products and ratios, and log-concave functions; keep the factorable relaxation and intersect it with the new one; Prop 9 marks where the recursive decomposition already gives the same relaxation (pp. 3-33).",
+  "assumptions": "phi continuous on a convex set, G continuous and increasing, C2 for the characterization; bounds on phi from a convex problem and box vertices (intermediates rarely over ten variables); signomials on the nonnegative orthant with I1 nonempty; dominance results need zero lower bounds or equal normalized bounds (Props 13-14) and groups of at most two exponents (Prop 15); sharp bounds in all examples; finite negative exponents for Prop 17 (pp. 3, 5, 10, 13, 15, 20-21, 23, 26, 28).",
+  "proof_devices": [
+   "Composition calculus for G-convexity and for least transformations, mirroring convex analysis (Props 1-4, Cor 1, pp. 3-5)",
+   "Augmented Hessian grad^2 phi + rho grad phi grad phi^T with rho0 as a supremum and the ODE d/dt ln G*'(t) = g(t) to compute G* (eqs. 3-5, p. 5)",
+   "Dominance by the curvature of F = G2 o G1^-1 (Prop 8, p. 7), giving the tightest relaxation at G* (Cor 4, p. 7)",
+   "Projection equivalence of recursive and direct relaxation via (conv f)^-1 = conc(f^-1) for univariate increasing f (Prop 9, p. 8)",
+   "Closed-form gap functions and pointwise, maximum and total gap measures with percent reductions (eqs. 9-15, pp. 9-10)",
+   "Principal-minor signs of the augmented Hessian characterize G-convex and G-concave signomials (Props 10-11, pp. 10-12)",
+   "Maximum-gap problems reduced to univariate concave maximization at equal normalized coordinates; convexity of f(lambda) by a lower bound on its second derivative (Props 12-14, pp. 14-15, 19-20)",
+   "Exchange argument for the optimal exponent pairing, smallest with largest (Prop 15, pp. 20-21)",
+   "Log-sum-exp composition for log-concavity (Prop 19, p. 28)",
+   "Smallest counterexamples to its own dominance claims: (x1x2)^0.9 on [1,2]x[3,4] and x1^0.5 x2^0.6 x3^0.7 on the unit cube (p. 18)",
+   "n/a: no convergence or complexity analysis for branch-and-bound"
+  ],
+  "experiments": "No library. Table 1: 30 signomial cases (n = 2, 3), combined relaxation cuts the factorable maximum and total gaps by 55% and 29% on average (p. 17). Table 2: 40 cases (n = 3-5), RT 28% and 18%, 4% more total-gap reduction combined (pp. 21-23); averages check against the tables (my arithmetic). Examples 1-6: total-gap reductions of 27-99.72% (pp. 25-29). Example 8: BARON 9.3, GAMS/BARON defaults with 10% relative tolerance, 99 nodes (SR) against 11 (SR + GR); the reported 99.83% root-gap reduction is the absolute gap, the relative gap goes from 99.64% to 32.39%, and 11 of 99 nodes is 88.9% fewer (p. 32; my arithmetic). No times, failures or library.",
+  "positioning": "Builds on factorable programming (McCormick, Sherali-Wang, Tawarmalani-Sahinidis) and the authors' envelope papers; claims generality and provable tightness over the Floudas and Westerlund signomial transformations; imports generalized convexity (Avriel et al., Schaible) and economics (Debreu, Kannai); credits Schaible for a special case; compares in section 5 with the tightest factorable relaxation chosen by Lemma 1 (pp. 2, 4, 12, 23-24, 26).",
+  "writing": "Concede-then-sharpen opening (p. 2); roadmap (p. 3); each proposition paired with computed examples (pp. 16-32); the body reports losses (Prop 12, counterexamples) and hedges the solver result as preliminary (pp. 14, 18, 32), but the introduction promises relaxations 'provably tighter than existing relaxations' and the conclusion says 'In all instances' considerably tighter (pp. 2, 33).",
+  "limits_future": "Not yet in a solver; integration and a comprehensive computational study are future research; more complex functional forms matter for nonlinear-relaxation solvers, not for polyhedral ones (p. 33). The 2013 hybrid LP/NLP report does not cite it (S030 TR); the 2018 manual lists it (S112 v17.4.1 p. 31); a 2025 learned-probing paper uses convex-transformable terms as graph features (S212 p. 13).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "Complex functional form costs nothing in a polyhedral solver: BARON solves a crude LP per node and adds supporting-hyperplane cuts only if they shrink the relaxation (DM4); dominance settled by proof (Prop 8, Cor 4, Prop 12; PD4), both relaxations kept where neither dominates",
+    "pages": "pp. 7, 14, 16, 33"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "Relaxations ranked by gap closed on chosen functions and boxes; no time or failure counts; solver evidence is one example in nodes, called preliminary",
+    "pages": "pp. 9-10, 17, 22-23, 32"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Weak: bounds on an intermediate decide the sharpness of its relaxation (Remark 5); all comparisons use sharp bounds",
+    "pages": "pp. 10, 23, 28"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "The paper precedes the code: an alternative decomposition fed to a production BARON 9.3 at default options (EP10); integration left for future work",
+    "pages": "pp. 31-33"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "add, don't replace",
+    "evidence": "keep the old relaxation and intersect it with the new one: 'include both relaxations', combined relaxations cut gaps further, the solver test adds GR to SR (also proposed from batch s05)",
+    "pages": "pp. 16-18, 22-23, 25, 31-32"
+   },
+   {
+    "pattern": "exactness map first",
+    "evidence": "prove where the existing recursive relaxation is already exact (Prop 9; the I1 empty case; ordering-independence of the recursive multilinear scheme) and spend new machinery only on the rest; recurs in S059 (scope, Prop 1) and S030 (Lemma 1, card c4-09)",
+    "pages": "pp. 8, 13"
+   }
+  ],
+  "transferable": [
+   "Compute a least convexifying transformation from the augmented Hessian: rho0 as in eq. (4), then solve d/dt ln G*'(t) = g(t) (p. 5).",
+   "Choose between two transformations of a function by the curvature of F = G2 o G1^-1 instead of comparing relaxations pointwise (Prop 8, p. 7).",
+   "Before adding a relaxation for a composite, prove when the recursive decomposition already achieves it (Prop 9, p. 8) and implement the new one only for the remaining cases.",
+   "Measure relaxations by pointwise, maximum and total gap with percent reductions, and report the pointwise minimum of old and new as a third entry (eqs. 9-15, pp. 9-10; Tables 1-2).",
+   "Compare with the tightest version of the old scheme, chosen by a lemma (Lemma 1, pp. 23-24), and publish the smallest counterexamples to your own dominance claim (p. 18).",
+   "Mix schemes recursively: transform only G-concave groups of terms, relax the rest by the factorable scheme, and group exponents by an exchange argument that pairs the smallest with the largest (pp. 18-21).",
+   "When a dominance theorem needs restrictive bounds, test the comparison on general boxes and report where it fails (pp. 17-18)."
+  ],
+  "coauthors": "Aida Khajavirad (IBM T. J. Watson Research Center, first author), Jeremy J. Michalek (CMU Mechanical Engineering and Engineering and Public Policy); Sahinidis corresponding author",
+  "quotes": [
+   {
+    "text": "The mere incorporation of functional transformations in global optimization of factorable programs may be viewed as obvious.",
+    "page": 2
+   },
+   {
+    "text": "In all instances, the transformation relaxations were shown to be considerably tighter than a widely used factorable scheme.",
+    "page": 33
+   }
+  ]
+ },
+ {
+  "id": "S059",
+  "year": "2015",
+  "title": "Global optimization of nonconvex problems with multilinear intermediates",
+  "read_level": "full",
+  "contribution": "In the IBM report of October 12, 2012, generates facets of multilinear envelopes as cutting planes at every node of BARON 11.5. It recognizes multilinears, lifted ones included, in the factorable reformulation, decomposes them exactly into biconnected components and then by scored graph partitioning into dense low-dimensional components, solves the exponential separation LP with a custom simplex, and adapts the number of cut rounds. On 540 random QCQP, polynomial and multilinear problems it cuts CPU time by 60-70% and nodes by 85-90% on the 279 solvable nontrivial ones and raises the number solved (pp. 2-33).",
+  "problem_entry": "Multilinear envelopes over a box are polyhedral but given by an LP that grows exponentially, and NP-hard in general; solvers including BARON use a termwise linearization that 'can lead to very poor bounds'; the entry is the group's own root-node multiterm result of 2009, aiming at 'strong cuts that are cheap to compute' at every node (pp. 3-5).",
+  "key_idea": "Separate rather than describe: the vertex LP (F2) yields the most violated facet. Four components: recognition of multilinears, lifted ones included, in BARON's factorable reformulation; a two-tier decomposition (exact biconnected components, then dense components from METIS partitions scored by a gain factor trading strength for separation cost); a custom simplex on the dual with Gray-code order, O(1) reduced costs, a submodular-optimal warm start and an early exit; local cut rounds at every node, stopped when deep cuts become rare (pp. 5-22).",
+  "assumptions": "Finite box bounds with nonempty interior; multilinears of at least three variables; no product disaggregation; one constraint at a time; n_max = 15 caps separation LPs at 2^15 columns; long terms split in an order whose strength cannot be determined a priori; parameters set 'After extensive experimentation', with no separate tuning set mentioned (pp. 3, 8-12, 17, 22).",
+  "proof_devices": [
+   "Facets as basic feasible solutions of an LP over box vertices; an optimal solution of the separation LP is the most violated facet and its value certifies membership (Theorem 1 from [2], p. 5)",
+   "Biconnected-component decomposition preserves the envelope, by induction on articulation points using Rikun's shared-variable theorem (Theorem 2, Prop 1, pp. 10-11); Hopcroft-Tarjan in linear time (p. 11)",
+   "Small examples at the limits of the decomposition heuristic: a cycle (no dense component, put down to structure, 'not a shortcoming of our algorithm') and x1x2x3 + x2x4 + x3x4 (an optimal partition misses x1x2x3; handled by random term removal and repartitioning) (pp. 14-16)",
+   "Closed-form starting basis from the simplex obtained by sorting normalized coordinates, optimal under submodularity (Lovasz extension) (p. 19)",
+   "Gray-code vertex order: O(1) reduced-cost updates and 2^n - 1 integers of storage instead of n 2^n reals (pp. 19-20)",
+   "Early-exit certificate: a basis with sum lambda_i L(v^i) <= z* proves no separating facet exists (p. 18)",
+   "n/a: no convergence or complexity result for the decomposition; graph partitioning is NP-complete and handled by METIS (p. 14)"
+  ],
+  "experiments": "Random problems on [0,1]^n by degree, size, constraints and density: 320 quadratic, 120 cubic, 100 quartic, five per cell (p. 23). BARON 11.5 (development version) with and without cuts, 500 s, 10^-6, GAMS/BARON defaults, Xeon X5650, CPLEX 12.4 (p. 22). Quadratic: 119 nontrivial solvable, -60% CPU, -90% nodes, +35% solved; cubic: 96, -70%, -85%, +33%; quartic: 64, -70%, -90%, solved within 500 s from 25 to 63 (pp. 24-27). Effect classes with losses (Table 2, p. 26); time shares of recognition and separation (pp. 25-27). Ablations: no decomposition +1645% CPU on quadratics, worse than no cuts; the best fixed n_max varies by set; the adaptive rule beats all fixed ones on cubic and quartic sets; the dynamic round rule is competitive with the best fixed (pp. 29-32). No other solver, no public library; per-set averages weighted by size give about 66% CPU reduction against the stated 60% (my arithmetic).",
+  "positioning": "Four decades of multilinear relaxation work and explicit envelopes (Al-Khayyal-Falk, Meyer-Floudas, Sherali, Tawarmalani et al.); criticizes the termwise scheme used in BARON, LindoGlobal and Couenne, its own solver included; builds on Bao et al. 2009 and the 2004-05 factorable framework; imports Hopcroft-Tarjan, Kernighan-Lin, METIS, Gray codes and LUMOD; runs no rival solver and does not mention ANTIGONE or GloMIQO (pp. 3-4, 10-11, 14, 19-21).",
+  "writing": "Headline numbers first (pp. 2, 4); four named components with algorithm boxes (pp. 6-22); one running example carried through Algorithms 5-7 with numbers (pp. 12-17); the heuristic's limits shown on two small examples (pp. 14-16); the dynamic-round claim modest (p. 32), but the text twice calls Table 2's factor-of-two class an order of magnitude (pp. 25-26), and figure references for the cubic and quartic separation statistics are swapped (pp. 26-30).",
+  "limits_future": "One constraint at a time, so cuts weaken as constraints grow; no product disaggregation; the decomposition heuristic can miss dense components; full coverage slows the solver; long terms split arbitrarily (pp. 8-9, 15-17, 28). Future: simultaneous convexification of several multilinear functions and of general functions with polyhedral envelopes (p. 33). No instance or code availability statement (my grep).",
+  "method_links": [
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "Step 3: the cheap form of the strongest polyhedral relaxation (multiterm LP inequalities instead of the full hull); the hull without decomposition loses even to no cuts; the gain factor prices strength against separation cost; component time shares reported; losses kept in effect classes (EP3); cuts only when violated, local, rounds stopped when shallow (DM4, in the spirit of DM10 and step 6)",
+    "pages": "pp. 4, 12, 15, 21-22, 25-30, 32"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "Against DM1 (exact once at the root): the 2009 root-only device moves to every node by being made cheap, because local bounds and range reduction make node cuts pay",
+    "pages": "pp. 4, 20-21"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Module in a BARON 11.5 development version, built on BARON's factorable reformulation, judged on/off and against three internal alternatives, parameters printed; the group's protocol (500 s, 10^-6, Xeon X5650, GAMS/BARON defaults) already in place in October 2012; later papers treat the module as part of BARON and reuse its test set (S030 TR p. 8; S090 preprint pp. 18-19, 24)",
+    "pages": "pp. 6-7, 20-24, 28-33"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Cuts at every node to exploit local bounds and to feed feasibility- and optimality-based range reduction; variables fixed by branching and reduction removed from the separation LP",
+    "pages": "pp. 4, 20"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Instances built on the claim's axis (step 8), filter rule stated, performance profiles; but random instances only, no public library, no other solver, parameters tuned 'After extensive experimentation' with no hold-out (Inner Tension 5)",
+    "pages": "pp. 22-23, 26, 29"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "exactness map first",
+    "evidence": "scope limited to multilinears whose termwise relaxation is not already the envelope, exact biconnected decomposition before lossy partitioning, warm start already optimal for submodular cases; recurs in S109 (Prop 9) and S030 (Lemma 1, card c4-09)",
+    "pages": "pp. 5, 11, 19"
+   },
+   {
+    "pattern": "fixed-setting sweep as the yardstick for an adaptive rule",
+    "evidence": "adaptive decomposition size and dynamic cut rounds judged against every fixed value they replace, the best fixed value shown to move with problem structure; S030 judged its online subsolver rank against each fixed solver (card c4-09)",
+    "pages": "pp. 30-32"
+   }
+  ],
+  "transferable": [
+   "For an envelope with exponentially many facets, separate instead of describing: solve the vertex LP for the facet most violated at the current relaxation point, on the one side where the point can be cut (pp. 5-6).",
+   "Decompose in two tiers: first along biconnected components, which loses nothing (Prop 1), then score lossy partitions by covered terms against the number and size of separation LPs (eq. 8, pp. 11-15).",
+   "Recognize lifted multilinears after factorable lifting of polynomials and generate cuts for them (p. 7).",
+   "For a separation dual with exponentially many columns and few rows, use a column-scanning simplex with Gray-code order (O(1) reduced costs), a closed-form warm start optimal under submodularity, and an early exit on a no-cut certificate (pp. 18-20).",
+   "Stop a cut family at a node when the share of deep cuts falls below a threshold (Algorithm 9, p. 22).",
+   "Justify an adaptive rule by sweeping the fixed settings it replaces on every test set (pp. 30-32), and report the new component's share of run time and the yield of separation calls (pp. 25-27).",
+   "Generate random test families by degree, density and number of constraints, five per cell, to show where a cut class helps and where it fades (pp. 22-23, 28)."
+  ],
+  "coauthors": "Xiaowei Bao (Sabre Airline Solutions, first author), Aida Khajavirad (IBM T. J. Watson Research Center), Mohit Tawarmalani (Purdue Krannert); Sahinidis corresponding author",
+  "quotes": [
+   {
+    "text": "With the goal of generating strong cuts that are cheap to compute, we propose a novel decomposition scheme that exploits the structure of a multilinear function to decompose it to lower-dimensional multilinears",
+    "page": 4
+   },
+   {
+    "text": "Interestingly, for this test set, even BARON with no multilinear cuts wins over the no-decomposition strategy by a large margin.",
+    "page": 29
+   }
+  ]
+ }
+]

@@ -21,6 +21,8 @@
 
 **T3.7 review fixes (2026-11-20).** Where an *Added in T3.6* or *Review fixes (T3.6)* line quotes SKILL.md wording that T3.7 shortened, the Before T3.7 block of that section holds that wording; SKILL.md has the shortened line, unless it was restored after the read-only review of the tightening. Restored then, from those blocks and rechecked against the cards: Workflow B1 step 3's incumbent recipe, now in parentheses [S128 arXiv pp. 9–17; S165 manuscript pp. 13–17, 24], and step 4's pooling result [S069 preprint pp. 9–20]; Method 3's step-6 say–do clause [S173 p. 4; S017 pp. 8–14] and S086's scope clause (*where the design's discreteness is not stated*); the authors' counter-position in Method 4's 2013 bullet [S001 p. 41]; Method 5 step 1's numbers [S018 pp. 1, 18–19, 27; S053 pp. 21–22]; the 1996 anatomy's two documents and its finding that the 1996 cut is the same or weaker [S077 pp. 12, 15, 20–21; S006 p. 15]; the 2005 anatomy's *constructive envelopes are one proposition* [S003 pp. 13–14]; Inner Tension 1's *whose next sentence differs* [S002 manuscript p. 22]; a stray space before a comma in Method 3's say–do line was removed. Method 5 step 1, Workflow B1 step 4 and the 2005 key insight now stand in SKILL.md as they did before T3.7; every Before T3.7 block is kept as moved. Budget count after these fixes: 11595 words by `answer_standard.py --words` (11458 after the tightening; target about 11500, hard limit 13000).
 
+**Second pass (2026-11-28, T4 increment, `team-increment.js`).** Twelve new batch files (c4-01 to c4-09, b4-01, s4-01, s4-02; 36 cards: 34 full, 2 partial) were folded in: the 1995 founding texts as the authors' preprints and reports, the 1988–90 CMU reports from his PhD years, his 2002 course notes and slides and 2002–21 talk decks, the 2013 and 2015 ALAMO manuals, later papers as reports or manuscripts, and two theses he advised. The synthesis is `08-deep-reading-synthesis.md` §12. Each section below that this pass touched gains a **Second pass (2026-11-28)** block (what changed in SKILL.md, with card ids and pages, and the detail SKILL.md has no room for) and, where a SKILL.md line changed, a **Before the second pass (moved verbatim)** block with the line as it stood at the start of this pass (last changed 2026-11-21; links re-pointed to work from this folder). Corrections are marked in SKILL.md ("corrected", "updated") and logged here, not deleted. Quotes in these blocks were re-found in the extracted texts on 2026-11-28 (`verify_card_quotes.py`: 506 quotes, 506 exact). Overlapping texts count once: at least 22 of H020's 52 slides recur in H015; 17 of S194's 24 slides equal H014's; H021 p. 1 = H020 p. 19; the worked instance min −x1 − x2 s.t. x1x2 ≤ 4 runs through S077, S162, H014, H018, H021 and S194 (and is the nonconvex example of [S023 TR p. 18]); S036's ten planning problems are S054's. Theses X001 and X002 are the students' voice, never his words; X002's Chapter 5 is a paper without Sahinidis (weak voice). Budget: SKILL.md grew from 12,880 to 13,692 words (`wc -w`), 11,743 to 12,557 by `answer_standard.py --words`.
+
 <a id="how-to-use"></a>
 
 ## How to Use, front matter and the first-activation disclaimer
@@ -55,6 +57,24 @@ description: |
 **Citations**: `[02 I5]` = note 02, item I5: [01 publications](01-publications.md), [02 methodology](02-methodology.md), [03 process evidence](03-process-evidence.md), [04 mentorship](04-mentorship.md), [05 peer critique](05-peer-critique.md), [06 trajectory](06-trajectory.md). **Stated** = he said or co-signed it (voice: *sole*, *co*, *firm* = The Optimization Firm (TOF) document, *press*, *ASR* = YouTube auto-captions of his own talk, wording approximate, not checked against audio); **practice** = the record shows it; **observed** = others wrote it; **inferred** = this skill's reading. His personal share in co-authored work is usually unknown.
 
 - **Disclaimer once**, at first activation, never in follow-ups or roundtable replies: *"This is distilled from public work, not Sahinidis's own advice: his papers, solver manuals and release notes, test libraries, reports, editorials, captioned talks and others' observations, researched on 2026-10-10."* In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
+
+### Second pass (2026-11-28)
+
+- **Front matter**: `researched:` 2026-11-20 → 2026-11-28. The description is unchanged, as this step requires (it still reads *from 115 of his works read in full or in part*; the coverage is now 147 of his works, see the disclaimer); changing it is left to the operator, to the disclaimer's 147.
+- **Citations legend**: + the version word *TR* (technical report): the CMU Engineering Design Research Center reports read for S021, S023, S036, S054 and S062 and the IBM Research Reports read for S030 (RC25385) and S059 (RC25318). + theses he advised are the students' voice: X001 (Nohra 2020) and X002 (Khajavirad 2011, co-advised with Michalek) [b4-01; c4-07].
+- **Disclaimer line** (Activation Rules; numbers and date only, `check_ledger.py --allow frontmatter-date,activation-numbers`): this member's `team_status.py --coverage` row of 2026-11-28: 149 open full texts among 397 indexed works, all 149 read in full or in part (144 full, 5 partial), 147 of them his works (at review *149 of his works* became *147*: the two theses he advised, X001 and X002, are the students' works); 96 abstract-level and 42 metadata-level works, 138 in all; the date 2026-11-28. The words of the line are unchanged; it does not yet name the new kinds of material (course notes, slide decks, advised theses), which the Honest Boundary now lists.
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+*Front matter:*
+
+researched: 2026-11-20
+
+**Citations**: `[S046 arXiv p. 15]` = paper card S046 ([07 paper cards](07-paper-cards.md)) at the page of the file the card read, named by a version word (manuscript, preprint, arXiv, manual, v15.2) when it is not the journal version; ids without pages are abstract- or metadata-level cards. `[02 I5]` = note 02, item I5: [01 publications](01-publications.md), [02 methodology](02-methodology.md), [03 process evidence](03-process-evidence.md), [04 mentorship](04-mentorship.md), [05 peer critique](05-peer-critique.md), [06 trajectory](06-trajectory.md). "Full evidence" pointers lead to the [evidence ledger](09-evidence-ledger.md) ([card key](#card-key)); PD, DM, EP and WM ids are proof devices, design moves, experiment protocols and writing moves of the [technique catalog](../technique-catalog.md). **Stated** = he said or co-signed it (voice: *sole*, *co*, *firm* = The Optimization Firm (TOF) document, *press*, *ASR* = YouTube auto-captions of his own talk, wording approximate, not checked against audio); **practice** = the record shows it; **observed** = others wrote it; **inferred** = this skill's reading. His personal share in co-authored work is usually unknown.
+
+- **Disclaimer once**, at first activation, never in follow-ups or roundtable replies: *"This is distilled from public work, not Sahinidis's own advice: 115 of his works read in full or in part (115 open full texts among 381 indexed works; 155 more known only from abstracts or metadata), his solver manuals and release notes, test libraries, reports, editorials, captioned talks and others' observations, researched on 2026-11-20."* In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
 
 <a id="routing"></a>
 
@@ -260,6 +280,42 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 Six methods pass the four checks (recurrence, say–do, executable, exclusive); on the 115 full texts (113 distinct, 102 linking Methods 1–5), Methods 1–5 held and Method 6 was promoted [08 §1–§4]. Say–do counts: cards linking the method (evidence / variant / contradiction; one card can carry two kinds of link, so the three can sum to more than the total).
 
+### Second pass (2026-11-28)
+
+- **Core Research Methods intro**: + *the second pass (2026-11-28) changed dates and evidence, not methods [08 §12]*. No promotion and no demotion (08 §12.5). At review + the counts once per work, the overlapping 2002–03 deck lines (H015/H020/H021, H014/S194) and the identical files S077 = S097 and S012 = S185 merged: *Methods 1–5: 70, 97, 61, 88, 66 works, 54, 79, 43, 75, 58 read in full or in part [08 §12.2]*; the card counts in each Say–do line stay as defined (cards, not works).
+- **Stated, dated to 1995**: the SKILL.md sentence is word for word in the December 1995 preprint of the BARON note, where it follows the sentence that integrates branch and bound "with a wide variety of range reduction tests" [S004 preprint p. 2]; the 2000 manual repeats it [S077 pp. 19–20]. The mid-1995 report states the same strategy: "Its search strategy integrates conventional branch-and-bound with a wide variety of range reduction tests and branching schemes." [S178 p. 2]. The paper names the method: "Applied at each node of the search tree, range reduction converts a standard branch-and-bound algorithm into a branch-and-reduce global optimization algorithm." [S013 preprint p. 3] (co). In his sole 2002 deck the agenda item reads "Reduce domain by automatically identifying sub-optimal regions" [H015 p. 8] (the same slide is H020 p. 18).
+- **Practice at the source (S013, May 1995 preprint)**: Theorem 2 and Corollaries 1–3 give x_j ≥ x_j^U − (U − L)/λ_j at an active upper bound [S013 preprint pp. 5–7]; probing by Theorem 3 and Corollaries 4–5 [pp. 7–8]; Algorithm 2 adds feasibility-based preprocessing, optional local search and optimality- plus feasibility-based postprocessing, returning to bounding while some range shrinks by δ [pp. 9–13]; convergence is inherited from Horst and Tuy once the reductions are valid against the incumbent and cannot cycle [pp. 4, 13–15], so reduction is a speed device already in 1995. The ladder of builds on 27 literature problems: BB (no reduction) fails on 9, BR1 (no probing) and BR2 (probing) solve all; probing cuts iterations on 5 problems but raises CPU on 17, total 44.74 s → 66.12 s (card tallies) [pp. 22–24]. SKILL.md Practice + the ladder.
+- **The 1995 interface**: USER1 tightens bounds before and after each node; marginals tests switch on with mdo, the relaxation's reduced costs passed through USER2; probing only for the pdo most violated variables, one- or two-way; a node is repeated while the objective improves by creltol or cabstol, up to maxnodepass passes [S178 pp. 3–5]. SKILL.md step 4 bullet + *limited to the most violated variables in 1995*.
+- **The 2000 manual, now read in full**: defaults: one-row propagation in preprocessing; the exact bound LPs once at the root (prelpdo = 1) [S077 p. 52]; marginals in postprocessing; probing off (pdo = 0) and full probing off (pxdo) [p. 49]; maxredpass = 10, maxnodepass = 5, improvement thresholds 0.1 [pp. 49–50]; the incumbent as an objective cut that can empty a node in preprocessing [pp. 32, 34, 57]; the tutorial: the weak relaxation proved at the root with marginals and probing [pp. 30–31], 17 against 7 iterations on a concave QP [p. 32].
+- **Teaching and talks, 2002–03** (his voice; one deck line counted once): the reduction ladder on 25 examples, fewer nodes with probing on 10, never more, higher CPU on 14, 73.0 s → 102.3 s (card tallies) [H015 p. 38 = H020 p. 41]; probing off by default in the course's option table, "0: No probing (default)" [H019 p. 24]; reduction closes the tutorial instance at the root [H019 pp. 8–9; H021 p. 3; H014 p. 15]: "Proof of globality with NO Branching!!" [H021 p. 3]; the node loop runs feasibility-based reduction before bounding and optimality-based reduction after it, and returns to preprocessing on "Significant range reduction?" [H019 p. 17] (the same loop on page images of [H021 p. 4] and [H014 p. 17]).
+- **Later forms**: multilinear cuts at every node to exploit local bounds and to feed range reduction [S059 TR pp. 4, 20]; convexity as one more cheap inference, and reduction revealing convexity [S030 TR pp. 9–10, 16, 19]; convex-transformable cuts built at every node on the tightened bounds [X001 p. 41], and domain reduction "not required to ensure convergence" [X001 p. 17] (student's voice).
+- **Variants**: step 5 has no counterpart in 1995 or 2000, the duals being whatever MINOS, OSL or user2 return [S013 preprint pp. 22, 24; S077 pp. 58–59]; the safety devices read so far: 2003 lower bounds reported "independent of tolerances" [S194 p. 22], 2013 verified LP answers (primal and dual feasibility, zero gap, Farkas certificates) [S030 TR pp. 12–13], the 2025 release note on safe LPs [03 §D2]. S093 calls its algorithm branch-and-reduce but has only root bounding LPs [S093 preprint pp. 9–11]. The PhD-era reports use bounds as a root-level lever and measure it: LP-derived bounds for big-M coefficients, and very large bounds costing one to two orders of magnitude [S054 TR pp. 36–37, 43]; bound LPs counted in the time [S036 TR pp. 28–29, 31]; a demand-derived big-M [S263 pp. 27–28]; an objective cut from two LP-rounding bounds, applied once [S021 TR pp. 10–11].
+- **Lineage (correction)**: *Different from standard practice* said *imported from integer programming's reduced-cost fixing*. The May 1995 preprint derives the rules from convex perturbation duality (Lemma 2, cited from Minoux), credits feasibility-based reduction to Hansen et al., Hamed and McCormick, Ryoo and [54], and cites no integer-programming source for bound tightening; integer programming appears only as the origin of branch and bound and in the name *reduced costs* for the multipliers of bounds [S013 preprint pp. 2, 5–8, 31–34]; the mixed-integer papers its tables cite (Duran; Duran and Grossmann; Grossmann; Kocis and Grossmann) supply test problems (Tables V and XI) [S013 preprint pp. 23, 29]. The integer-programming credit appears later: the 2002 book's preface names "a unified treatment of existing and several new domain reduction techniques from the integer programming and constraint programming literatures" [02 I1], and the 2004 paper credits the early integer-programming literature (Nemhauser–Wolsey, its [27]) for marginals-based techniques, beside Thakur and Lamar (p. 15), and Savelsbergh's MILP preprocessing (its [34]) for feasibility-based reduction (p. 16), while it traces probing to Corollary 4 of the 1996 paper and, in general form, to Tawarmalani's thesis (its [31], [38]; p. 15) [S006 pp. 15–16]. SKILL.md now says so, marked *corrected* (at review: the qualifier *for the reductions*, and *marginals and probing* replaced by the exact 2002 and 2004 credits). The 1996 anatomy's *Why then* inference (a post where reduced-cost fixing was standard) is kept as an inference with a ⚠.
+- **Limitations**: the 1996 paper and note are read in their 1995 preprints [S013 preprint; S004 preprint]; the 1995 paper [S008] stays abstract-level.
+- **Counts** (08 §12.2): 60 cards (46 / 15 / 0) → 79 (60 / 24 / 0), 75 works; read in full or in part 42 → 61 cards (59 works). Of the 19 new cards with a Method 1 link, H015, H020 and H021 are one deck line and H014 and S194 another. Once per work, with those deck lines and the identical files S077 = S097 and S012 = S185 merged: 70 works, 54 read in full or in part (in SKILL.md's Methods intro since the review, with the figures of Methods 2–5).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+*Core Research Methods intro:*
+
+Six methods pass the four checks (recurrence, say–do, executable, exclusive); on the 115 full texts (113 distinct, 102 linking Methods 1–5), Methods 1–5 held and Method 6 was promoted [08 §1–§4]. Say–do counts: cards linking the method (evidence / variant / contradiction; a card can carry two kinds).
+
+- Stated: "These tests are applied to every subproblem of the search tree in pre- and post-processing steps to contract the search space and reduce the relaxation gap." (2000 manual, sole) [S077 p. 20].
+
+- Practice: one homogenized Lagrangian problem yields the known reduction rules, the 1996 cut included [S006 pp. 12–17]; exact bound LPs at the root, cheap propagation at the nodes [S162 pp. 16–18]; reduction switched off inside three production solvers, per library [S046 arXiv pp. 15–16, 21].
+
+- Say–do: ✅ stated + practised, 2000–2026; 60 cards (46 / 15 / 0), 42 read in full or in part.
+
+  - ⚠ A speed device, not a convergence requirement [S046 arXiv pp. 2, 9].
+
+  - ⚠ Step 4 by edition: probing off by default in 2000–02, depth-scheduled from 2003, automatic from 2015 [S077 p. 49; S162 p. 43; S095 p. 10; S159 v15.2 pp. 22–23]; a learned on/off rule for probing was proposed in 2025, without saying whether it ships in BARON [S212 pp. 3, 10–12].
+
+**Different from standard practice**: textbooks treat bound tightening as root preprocessing; here it is the main node operation, imported from integer programming's reduced-cost fixing.
+
+**Limitations**: needs finite bounds on nonlinear expressions ("This is BARON's most consequential modeling requirement", manual, firm [05 A3 3e]); floating point, so valid within tolerances, not interval-rigorous [05 A1]; tailored methods still win on structured classes [05 A6]; the 1995–96 papers are abstract-level cards [S008; S013], so the rule is read in its 2000–2004 statements [S077 p. 15; S006 p. 15].
+
 <a id="method-2"></a>
 
 ## Method 2: The production solver is the lab notebook
@@ -339,6 +395,28 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Evidence, Practice:*
 
 - Practice: a dated version history, 17 students credited [S077 pp. 7–9]; the paper's construct shipped in BARON 7.2 and judged on and off per library [S003 pp. 15, 17–23]; a rival's method rebuilt inside BARON, the new relaxation made default [S116 arXiv pp. 26, 29]; an application class became an engine feature (K-best solutions, from molecular design) [S035 p. 11].
+
+### Second pass (2026-11-28)
+
+- **Stated, 1995 (sole)**: "The software's main purpose is to serve as a flexible platform for research." [S178 p. 3]; the 1995 note opens with the same aim, software to support research on global optimization algorithms and their applications [S004 preprint p. 1]; in his 2002 course: "Modular Approach to B&B is imperative" [H019 p. 2]. SKILL.md Stated + the 1995 sentence.
+- **Practice**: the 1995 manual suggests a five-rung ladder of runs (branch and bound; + local search; + incumbent branching; + marginals tests and tightening; + probing), coded into the output-file names [S178 p. 4] (SKILL.md Practice); the paper's component judged by switching it off in that code (BB, BR1, BR2) and the gains over the 1995 version on the same 21 problems reported [S013 preprint pp. 22–24]; group projects on the one code: chip layout [S051 manuscript pp. 1, 4–5], process planning by concave minimization in the FORTRAN BARON [S093 preprint pp. 2, 24], five project summaries [S178 pp. 7–8]; the 2000 manual's version history with code sizes, from 1,800 GAMS lines to about 26,000 lines of FORTRAN 90 and 17,000 of C, 17 students credited, an off value for every reduction family [S077 pp. 7–9, 49]; one version against the next on the same machine class: BARON '99 against '01 [H014 p. 22; H015 p. 39], '99 against '00 [H020 p. 45]; a 2003 release slide with capabilities, fixes credited by name ("Thanks to: Arne Drud, Oleg Shcherbina, Arnold Neumaier") and new defaults, and version 5 against 6 on 102 globallib and gamslib problems, aggregates only [S194 pp. 22–23]; modules judged on and off inside BARON under the fixed protocol in 2012–13 [S059 TR pp. 22, 29–32; S030 TR pp. 22, 24, 27–30]; ALAMO built on BARON, "Special facilities have been implemented in ALAMO and BARON that make BARON the preferred selection for this option." [H025 p. 7]; three thesis modules judged by named builds and a rival rebuilt inside BARON [X001 pp. 47, 98–99, 105, 139–140].
+- **Protocol, dated**: 1995–2003 papers and talks mix machines and tolerances [S013 preprint pp. 22, 24, 29; H014 pp. 22, 24]; the October 2012 report has GAMS defaults, 500 s, 10^-6 and a Xeon `X5650` but states no thread count [S059 TR p. 22]; the May 2013 report has all five, single-threaded [S030 TR p. 22]. SKILL.md step 3: *2014–2026* → *2013–2026* + [S030 TR p. 22]; the variant bullet + *in place by 2012–13*.
+- **Variants**: the 1995 BARON is a navigator for user-written relaxation and local-search subroutines, not yet an automatic solver [S013 preprint p. 22; S178 pp. 3, 5]; paper before code in the convex-transformable line, integration deferred [S109 p. 33; X002 pp. 47, 94, 118, 134] and done in Nohra's Chapter 2 on BARON 17.2 [X001 pp. 23, 47]; a planning line on OSL through GAMS, not BARON [S019 preprint p. 18]; the lone version through a closed solver's channels, presolved MPS out and BAS files in [S158 p. 10] (EP10); the 2013 off-build also restricts local search to MINOS, so the ablation bundles two changes, separated by single-solver builds [S030 TR pp. 24, 30]; protocol drift between thesis chapters (GAMS 24.6.1 and BARON 17.2 with no thread count, then GAMS 30.1.0 and BARON 19.12 on one thread) and a thesis chapter whose BARON version and MaxNC differ from the arXiv paper while the reported numbers are identical [X001 pp. 47, 93, 133, 136, 142; S133 arXiv pp. 18, 20–23]; in the PhD years the program was MULPLAN, Grossmann's GAMS-based code with option switches [S021 TR p. 18], not his code base.
+- **Counts** (08 §12.2): 85 cards (53 / 35 / 0) → 109 (72 / 47 / 0), 101 works; read in full or in part 61 → 85 cards (83 works). Once per work, deck lines and identical files merged: 97 works, 79 read in full or in part.
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- Stated: "A primary objective of the BARON project is to provide its developers with a platform for experimentation with various branch-and-bound algorithms." (2019, co) [S084 preprint p. 3].
+
+- Practice: a dated version history, 17 students credited [S077 pp. 7–9]; the paper's construct shipped in BARON 7.2 and judged on and off per library [S003 pp. 15, 17–23]; a rival's method rebuilt inside BARON, the new relaxation made default [S116 arXiv pp. 26, 29].
+
+- Say–do: ✅ 1991–2022, ⚠ 2023–2026; 85 cards (53 / 35 / 0), 61 read in full or in part.
+
+  - ⚠ The fixed protocol is a 2010s habit: in 2004 no BARON version, published times from another machine [S006 pp. 22–26].
+
+3. Fix a protocol (modeling system, threads, time limit, tolerances, machine) and keep it across papers; the group's 2014–2026 default: GAMS, one thread, 500 s, optca and optcr 10^-6, one Xeon `X5650` machine class [03 §B1]. Print version, build and the paper to cite in every log [S112 v17.4.1 p. 10].
 
 <a id="method-3"></a>
 
@@ -435,6 +513,24 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
   - ✗ Contradiction links (weak voice, kept): direct black-box search beat both surrogate routes where the design's discreteness is not stated (abstract) [S086]; co-signed industrial lines run a neural policy on a data-driven simulator [S181 pp. 3–4] and sweep integer staffing one role at a time on an agent-based simulator [S183 pp. 17, 19]: the range he co-signs, not a change of method.
 
+### Second pass (2026-11-28)
+
+- **The 2014 paper in its October 2013 manuscript** (SKILL.md Practice and Limitations, marked *updated*): steps 1, 2, 3, 5 and 7 [S009 manuscript pp. 2–3, 8–14, 16–17, 33]: DFO judged unable beyond about ten degrees of freedom with discrete decisions in scope (pp. 2–3); a basis with "Expected bases" from physical phenomena (p. 8); best subset as an MILP at fixed size with an L1 criterion, least-squares stationarity as big-M constraints and an upward scan of the size by AICc (pp. 9–12); "Instead, we interrogate the simulation in locations of model inconsistency." (p. 13), the error-maximization points doubling as a holdout error estimate (pp. 13, 17); against OLR, exhaustive best subset and the lasso rebuilt inside ALAMO, in a 4 × 2 factorial with a same-size Latin hypercube (pp. 18, 22–26); the surrogate inside a BARON-solved design problem (p. 33). Missing: step 4 (no first-principles constraints on the response), step 6 (models printed, not read for physical sense) and step 8 (no CPU time of the MILP or the sampling) [pp. 10–12, 18, 33]; at most three inputs and no noise in the tests (pp. 22–23).
+- **The shipped tool**: the 2013 manual: "The distinguishing feature of the software is that it provides models that are as simple as possible and still accurate." [H025 p. 2], best subset through BARON (pp. 2–3), but no information criterion, no first-principles constraints and no sampler control documented (pp. 4–8). The 2015 manual: BIC the default criterion (p. 7); constrained regression with BARON solving the semi-infinite problems (pp. 2–3, 10–11); "Setting this option to 0 turns off the adaptive sampling step, thus forcing ALAMO to resort to model building using the INITIALPOINTS provided by the user." [H026 p. 7], 0 being the default; a lasso pre-screen, off by default (p. 7).
+- **His 2017 slides** (his voice): steps 1–7 on the slides [H023 pp. 4–6, 9–12, 17–22, 44–45, 51]; the criterion chosen by speed as well as quality: "BIC solves more than two orders of magnitude faster than AIC, MSE and HQC" [H023 p. 15].
+- **Say–do**: stays ⚠ partial. Step 4 ✅ from 2015 is confirmed from both sides: absent in 2013 [S009 manuscript pp. 10–12; H025 pp. 4–8], shipped in 2015 [H026 pp. 10–11]. Adaptive sampling: published in 2013, off by default in the 2015 tool [H026 p. 7] (written into Inner Tension 6, not repeated in the Method 3 line, for budget).
+- **Counts** (08 §12.2): 58 cards (38 / 28 / 3) → 62 (42 / 31 / 3), 61 works; 39 → 43 read in full or in part. Once per work: 61 works, 43 read in full or in part (no deck or identical file links Method 3).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- Practice: exact best subset, certified bounds and error-maximization sampling beating same-size LHS in 120 of 150 problems [S017 pp. 5–8, 11, 13–14]; first-principles constraints certified by a global solve [S039 manuscript pp. 4–5, 7–9]; sparse quadratics from 10 points set against DFO on the raw simulator [S206 manuscript pp. 12, 17–27].
+
+- Say–do: ⚠ partial; 58 cards (38 / 28 / 3), 39 read in full or in part: simplicity and best subset ✅; first-principles constraints ✅ from 2015; adaptive sampling ⚠ stated, not the default until 2024, so teach step 5 as the published method (Inner Tension 6) [03 C8]; step 6 shown in application papers, not in the 2017 methods paper's examples [S173 p. 4; S017 pp. 8–14].
+
+**Limitations**: "the number of input variables is modest, typically fewer than a few dozen" (ALAMO manual §1.1, firm) [05 A8 8c]; noise: unregularized subset selection has "poor performance on noisy data" (doi:10.1214/20-STS806) [05 A8 8d]; the 2014 paper is abstract-level [S009], the method is read in its 2015 and 2017 forms.
+
 <a id="method-4"></a>
 
 ## Method 4: Enter with a benchmark; judge by certified ground truth and portfolios
@@ -526,6 +622,24 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Step 8:*
 
 8. When the public library is easy for your solver or lacks the structure, build instances on the claim's axis, with ground truth by construction or certification and written admission rules: "Thanks to these extensive preliminary tests, we discarded all instances that are solved by at least 30% of the complete solvers within a time limit of 30 seconds." [S031 p. 15]; sizes that settle open questions [H007 pp. 13, 16].
+
+### Second pass (2026-11-28)
+
+- **Early form from 1995** (SKILL.md variant *1999–2005* → *1995–2005*): the group's own algorithm first; rivals' published numbers from other machines and tolerances set beside it with footnotes; a random generator for linear multiplicative programs written because few test problems exist [S013 preprint pp. 17, 24–25, 30]; a tuned OSL baseline, per-set results with the losses, and a caution that random instances behave unlike real ones [S093 preprint pp. 25–26, 29–30]; one instance per module, no baseline [S004 preprint p. 4]; in the 2002–03 decks, local against global values on 14 pooling problems [H014 p. 23; H015 p. 40], 4 of 24 Gupta–Ravindran values improved [H014 p. 24; H015 p. 41; S194 p. 17] and the pooling table with machine, Linpack rating and tolerance per column [H015 p. 39; H020 p. 45; H014 p. 22; S194 p. 18], the 1999 table of [S025 p. 15] carried into talks (one table, counted once).
+- **Contradiction ✗ (weak), new**: in a method area new to the group the 2013 ALAMO manuscript leads with its own method; kriging, neural networks, SUMO and Eureqa are discussed but not run, and the baselines are rebuilt inside ALAMO [S009 manuscript pp. 3–4, 18, 22]. Weak, because Method 4 is stated for solver benchmarks; parts of the protocol appear in another form: ground truth by construction (set A, true term counts), forms the method cannot represent (set B), five seeds, an independent test set and profiles [pp. 22–23, 26]. SKILL.md say–do + *and, weakly, step 1 for ALAMO (rivals discussed, not run)*.
+- **Step 7, first half ✅**: the 2013 benchmark picks ALAMO's sampler: "SNOBFIT outperforms most derivative-free solvers (Rios and Sahinidis, 2013)" [H023 p. 18]; the manuscript keeps DFO to the low-dimensional error search [S009 manuscript pp. 2–3, 13].
+- **The 2013 solver comparison** [S030 TR]: whole public libraries at identical GAMS defaults, every reported solution re-checked by GAMS/EXAMINER [pp. 22, 31]; the yardstick is the best value any solver returned, not a certified optimum [pp. 22–23]; no developer rounds or hold-out; one winner per problem class, not a covering portfolio [pp. 33–34].
+- **Step 8**: random families by degree, density and number of constraints with a stated triviality rule [S059 TR pp. 22–23]; public sets extended to n = 400 and a QSAP set constructed, the rules written out [X001 pp. 94–96]; network density as the generator's knob [S093 preprint pp. 18–21]; the 1995 generator [S013 preprint p. 24].
+- **Other**: whole public LP libraries with a triviality filter and a portfolio of variants run in parallel [S158 pp. 10, 15–16]; literature designs re-solved to certified optimality, libraries used as a census of functional forms (X002, weak voice) [X002 pp. 54, 126–127].
+- **Counts** (08 §12.2): 74 cards (30 / 51 / 7) → 90 (32 / 66 / 8), 90 works; 61 → 77 read in full or in part. Once per work, the two deck lines merged: 88 works, 75 read in full or in part.
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- Say–do: ✅ steps 1–3, 5, 6; ⚠ step 4 (2013 only); ✗ step 7 for own algorithms and BAM; 74 cards (30 / 51 / 7), 61 read in full or in part.
+
+  - ⚠ Early form (1999–2005): certified optima against the literature's local designs on small sets, no portfolio [S025 pp. 14–15; S058 preprint pp. 13–15].
 
 <a id="method-5"></a>
 
@@ -619,6 +733,33 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 **Limitations**: a single nonlinear relaxation can close a gap where BARON's linear relaxations take over 1000 s (Ruiz & Grossmann 2013, doi:10.1016/j.compchemeng.2012.09.017) [05 A5]; reduced-space schools argue full-space auxiliary variables blow up flowsheets [05 A4]; 2004 and 2005 are read in full [S006 p. 3; S003 pp. 1–2], but the 2018 hybrid paper only as an abstract [S030], so step 7's 2018 revision rests on it and per-node switching is read in its 2021–22 forms [S116 arXiv pp. 22–25].
 
+### Second pass (2026-11-28)
+
+- **Stated earlier, in his sole voice** (SKILL.md Stated + the 2002 slide): "Convex Programming Solvers are not robust" and "Linear programs can be solved efficiently" [H020 p. 36; H015 p. 33] (one slide in two overlapping decks); the agenda's "Existing NLP solves are often unreliable" with numerical instability of nonlinear terms [H020 p. 18; H015 p. 8]; "Practically, linear programming is much faster" [H019 p. 10]; "Convex NLP solvers are not as robust as LP solvers" [H014 p. 10] (2003). Both grounds of the 2005 abstract [S003 p. 1] are stated in 2002.
+- **Practice earlier** (SKILL.md Practice and say–do): 1995: "Yet, the relaxations used are simpler to solve and thus the resulting CPU times are competitive." [S013 preprint p. 29], with a relaxation of size (4,3) against RLT's (23,5) [p. 17] (times from different machines); 2000: the NLP module's LP relaxation by default (nlpdolin = 1) [S077 p. 53] and the time per component in every log [S077 pp. 51, 66–94]. At formulation level in the PhD reports: the tighter reformulation judged by nodes and by CPU time that includes its bound LPs, small problems gaining nothing [S054 TR p. 42]; scheduling gains and the losses explained: "Actually, computational results have indicated that for sufficient large demands the standard formulation can be solved so effectively (almost as an LP) that the reformulation requires larger CPU times since it involves more variables and constraints." [S036 TR p. 31]; master strengthening kept or dropped by its measured effect [S263 p. 28]. (The parenthesis on the 1989–90 reports was cut from the SKILL.md say–do line for budget.)
+- **2012–13**: the strongest polyhedral relaxation made cheap, its strength priced against separation cost (eq. 8) and its time share reported: "Interestingly, for this test set, even BARON with no multilinear cuts wins over the no-decomposition strategy by a large margin." [S059 TR pp. 15, 25–29]; the hybrid report [S030 TR pp. 3, 12–13, 21–22, 26–31].
+- **2020–21**: steps 1–6 in one thesis [X001 pp. 32, 42–46, 92, 96–98, 106–107, 134–135]: "In order for these relaxations to be useful in a branch-and-bound setting, it is crucial to design algorithms capable of solving this separation problem efficiently." [X001 p. 149] (student's voice); a rival with the stronger root bound judged by convergence of the whole search [X001 pp. 106–107; H024 p. 35]; "Constructed in the space of original problem variables, they are very inexpensive to solve" [H024 p. 36].
+- **Variants**: 1988 (Grossmann corresponding): cuts recommended on gap closed, branches and pivots, although they slowed every run timed (36–71%; branch and bound 12–26 times faster than every Benders variant; card computations) [S021 TR pp. 36–37] (cut from SKILL.md for budget); 1990: the tighter formulation recommended without a run, "it is expected that it will exhibit a tighter linear programming relaxation than the more standard formulation presented above and therefore have lower computational requirements for its solution." [S062 TR p. 16]; 1997: tractability argued, not timed, "the use of variance would result in the inclusion of non-linearities in the formulation making it computationally intractable" [S019 preprint pp. 9, 18]; 2000: nonlinear defaults inside the IQP and MISDP modules, no cost comparison [S077 pp. 43, 52–53]; 2002–03: envelope slides ranked by gap alone [H020 p. 34; H015 p. 30] while NLP and SDP solvers are listed for relaxations [H020 p. 38; H014 p. 18; S194 p. 16] (SKILL.md variant *In 2004* → *In 2002–04*); 2011–14: relaxations ranked by gap closed alone, integration deferred [X002 pp. 33, 37, 47; S109 pp. 17, 22–23, 32–33]; 2017: a model-selection criterion priced by solve time [H023 pp. 15–16]; 2021: a crash basis priced by time per iteration [S158 p. 15].
+- **Step 7, corrected** (also Inner Tension 2 and the 2018 anatomy): the revision is written by May 28, 2013 [S030 TR p. 1] and ships in BARON 12.0 [p. 24]; an NLP bound is admitted only at nodes whose continuous relaxation is proven convex, started from a crude polyhedral relaxation, accepted if it passes a KKT test, with the polyhedral scheme, then max(Lagrangian, LP bound), then an interval extension as fallbacks [pp. 13, 21–22]; nonlinear relaxations of nonconvex problems are deferred: "However, these relaxations often have many more variables and constraints compared to the original problem and are more prone to solver failures." [p. 22]; the 2004–05 grounds are restated, not reversed [p. 3]. The 2018 journal text adds a fourth test set (its abstract) and was not read.
+- **Limitations**: *step 7's 2018 revision rests on an abstract [S030], per-node switching on its 2021–22 forms* → the deferral of nonconvex nonlinear relaxations in 2013 [S030 TR p. 22] and per-node switching read from an early 2013 form (how often the NLP bound is tried, adjusted from observed success [S030 TR p. 22]) to its 2021–22 forms [S116 arXiv pp. 22–25].
+- **Counts** (08 §12.2): 59 cards (41 / 24 / 2) → 80 (56 / 38 / 2), 70 works; 43 → 64 read in full or in part. Once per work, deck lines and identical files merged: 66 works, 58 read in full or in part.
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- Stated: nonlinear relaxations' potential "can be realized only if they can be solved with sufficient speed and reliability" (Tawarmalani & Sahinidis 2005, abstract, co) [S003 p. 1].
+
+- Practice: 2002, eight relaxations compared on gap, time and solver failures [S053 pp. 21–25]; 2005, the loss the paper discusses (tls4) explained by LP cost per node [S003 p. 22]; 2009, a multiterm relaxation admitted after BARON solves more instances faster [S044 pp. 15–18]; 2021–22, SDP-quality bounds from quadratic cuts, KKT-checked, switched per node [S133 arXiv pp. 12, 18–22].
+
+- Say–do: ✅ practised in 2002 before it was stated in 2005; 59 cards (41 / 24 / 2), 43 read in full or in part.
+
+  - ⚠ In 2004 LP-only was argued, not measured, while the code still linked NLP and SDP solvers [S006 pp. 3, 7, 23].
+
+7. Re-test the stance when subsolver technology changes (the 2005 polyhedral-only view was revised in 2018 on the same stated grounds; Inner Tension 2) [02 CH1].
+
+**Limitations**: a single nonlinear relaxation can close a gap where BARON's linear relaxations take over 1000 s (Ruiz & Grossmann 2013, doi:10.1016/j.compchemeng.2012.09.017) [05 A5]; reduced-space schools argue full-space auxiliary variables blow up flowsheets [05 A4]; step 7's 2018 revision rests on an abstract [S030], per-node switching on its 2021–22 forms [S116 arXiv pp. 22–25].
+
 <a id="method-6"></a>
 
 ## Method 6: Prove the problem hard, then bound the heuristic
@@ -691,6 +832,25 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 5. On every run report the gap to the relaxation bound and label it: "It should be noted that the gap of 10.7% is with respect to the LP relaxation value." [S029 preprint p. 26]; claim optimality only where the a posteriori ratio is 1 [S119 preprint pp. 18, 20].
 
+### Second pass (2026-11-28)
+
+- **The earliest full texts, 1997** (SKILL.md Practice and say–do): the process-planning MILP is NP-hard by restriction, one process over many periods giving capacitated lot sizing with zero holding costs (Bitran and Yanasse) and one period giving a knapsack problem (Karp) [H028 pp. 2–6]; read as a brief: "These results suggest that there is little hope for polynomial algorithms for the general process planning problem." [H028 p. 6]; ordinary, not strong, NP-hardness. The capacity-expansion paper in its May 1997 manuscript: "The approach contrasts and complements the current practice in process systems engineering which is entirely empirical in nature." [S138 manuscript p. 1]; the LP gap does not worsen as periods are added [pp. 8–9]; a worst-case bound from rounding every fractional binary up [pp. 6–7, 14]; an LP-based shifting heuristic [pp. 9–10]; the LP gap and the heuristic's error printed per instance, 0.5% average error, the LP gap falling 6.9, 6.0, 5.3% and the error 1, 0.3, 0.1% across horizon groups [p. 22], and 418 s for the IP against 8 s for the heuristic on random problems [p. 24]; "Our conjecture is that most process synthesis and operations problems cannot be solved in polynomial time." [p. 13]. S138 proves no hardness for capacity expansion (step 1 recommended as an agenda) [pp. 12–13].
+- **Theorem 7 of S138, checked against S029 before citing** (operator's note): the expected-loss bound rests on inequality (18), at most one expansion per process beyond the LP's fractional total, which the paper calls easy to verify [S138 manuscript p. 18]. S029's Lemma 3.4 proves that property for its own rule, which shifts partial amounts, δ = min{U − X_ith, X_itk}, so that every expansion but the last is full [S029 preprint pp. 13–14]. S138's Step 3.2 shifts only whole expansions and opens a new one when the next does not fit [S138 manuscript p. 10]; under that rule the card's example, three LP expansions of 0.6 X^U, gives three expansions against 1.8, an excess of 1.2. S029 therefore does not cover S138's Theorem 7 as stated: SKILL.md cites S138 for the heuristic and its per-instance table only, and steps 3–4 keep S029 and S118 as their sources.
+- **Stated as an agenda, 2002** (SKILL.md say–do): "Computational Complexity" and approximation schemes with "Near-Optimality Proofs" among the challenges of the day [H020 p. 4]. Read the other way in his course: "Certificate for usage of GO techniques comes from complexity theory" [H017 p. 17]; hardness there justifies global methods, here bounded heuristics.
+- **Forerunners and variants** (not in SKILL.md, for budget): 1988, Grossmann corresponding: "It is useful, however, to also consider heuristic methods for which the quality of the solution can be asserted as shown in this section." [S021 TR p. 16]; two LP-rounding lower bounds and two upper bounds give a posteriori gaps of 8.4% and 2.9% [pp. 17–18, 21–22], with no complexity result, no guarantee and the true gap unreported [p. 22] (step 5 practised, steps 1–4 missing). 1989: NP-hardness cited, not proved; a fast reformulation judged against exact optima [S054 TR pp. 6–7, 41, 51]. 1995: hardness cited leads to an exact global model, not a bounded heuristic [S051 manuscript pp. 3–4]. 1997: the same student's restricted-recourse heuristic carries no bound, "As mentioned earlier, the solution produced by the above method is not the optimal solution of PPP-RR." [S019 preprint p. 18].
+- **Say–do**: stated in two reviews (2004 sole, 2002 co) and as a 2002 agenda; practised in six full texts written 1997–2004 (H028, S138, S024, S029, S118, S119); abstracts S061, S088, S213. The era (1995–2004 at UIUC) is unchanged.
+- **Counts**: Method 6 links on the new cards: 8 (3 evidence: H028, S138, H020; 6 variant: S021, S054, S051, S019, H017, S138); the first-pass cards predate the method and carry no Method 6 link.
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- Practice: ten published heat-exchanger-network problems classified: utility targets in P, matches and simultaneous formulations strongly NP-hard [S024 manuscript pp. 5, 10–27]; an LP-based capacity-expansion heuristic proved asymptotically optimal [S029 preprint pp. 9–26]; the same for technology selection [S118 preprint pp. 9–21]; five approximation algorithms with an input-computable guarantee [S119 preprint pp. 6–22].
+
+- Say–do: ✅ stated in two reviews [S002 manuscript p. 18 (sole); S010 preprint p. 8 (co)] and practised in the four full texts above, written 2000–2004; four abstracts [S061; S088; S138; S213]; echoes in 2021 and 2026 [S213; S238 manuscript pp. 10–17].
+
+**Different from standard practice**: the 1997–2004 papers describe process-systems heuristics as justified by testing alone [S119 preprint p. 1; S138]; here hardness comes first and every heuristic carries a proof and a computed bound. The analysis is imported from approximation-algorithm theory [S119 preprint p. 3]: distinctive in process systems, standard in theoretical OR.
+
 <a id="workflow-a"></a>
 
 ## Workflow A: Problem choice
@@ -725,6 +885,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 **🔴 Checkpoint**: stop if no artifact (code, library, data) can come out of it, or no instance set exists on which progress can be measured. If the general version stalls, narrow to a class.
 
 **Output**: one paragraph naming the capability gap, the library, and the tool the result will live in.
+
+### Second pass (2026-11-28)
+
+- Step 4 + [X002 p. 54]: a library census picks the class to study: three classes of functions make up roughly 60% of the primitive functions of GLOBALLib and MINLPLib, and products of nonnegative convex and component-wise concave functions roughly 45% of the nonconvex ones; the counting rule is not stated [X002 pp. 15, 54–55, 96, 134]. Student's voice (Khajavirad's thesis); the third distinct work for the cluster after S090 and S211 (08 §12.5).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+4. If the general problem resists, pick a special class whose small instances defeat current solvers; name what makes them hard; size the class by library statistics [S090 preprint pp. 5, 8, 11] (→ Heuristic 1).
 
 <a id="workflow-b1"></a>
 
@@ -819,6 +989,17 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 **Output**: a module with a switch and a design note.
 
+### Second pass (2026-11-28)
+
+- Step 5 + the stated aim, "Develop finite instead of merely convergent algorithms" (2002, sole) [H020 p. 18] (also [H015 p. 8]): the step's say–do moves from practice to stated. Practice in 1995: branching at the incumbent plus periodic bisection [S013 preprint pp. 11–12], 51 → 13 iterations on the worked example [p. 15], convergence proved, not finiteness; the fixed-charge split E = 0 against E > 0 makes the term exact in both children and the tree finite, at most 2^(NP·NT) LP nodes [S093 preprint pp. 14–15, 17]; the incumbent half of the rule in the 1995 manual [S178 p. 4]; finite isolation on the 2002–03 slides [H020 pp. 24–25; H014 p. 16]; "This partitioning rule makes the incumbent gapless and is also key to finiteness." [S077 p. 24]. Exclusivity stays ⚠ (08 §12.5).
+- Step 3, practice in the PhD reports (integer-programming devices carried across): lot-sizing disaggregation by a stated three-step recipe [S036 TR pp. 10–11] and read as approximate separation of lot-sizing cuts [S054 TR pp. 7, 14–18, 39–40]; transition products linearized exactly through the assignment structure [S263 pp. 14–16]; a capacity × time-share product replaced by one variable [S062 TR pp. 10–11]; pseudo-costs for fixed-charge branching [S093 preprint pp. 12–13]; a spectral branching rule modelled on strong branching [X001 p. 86].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+5. Make the tree finite where the structure allows: change variables so discontinuities are axis-parallel (DM11), branch at the incumbent and at breakpoints, bisect periodically, prove finite consistency [S014 pp. 6–10, 15; S058 preprint p. 9] (PD7).
+
 <a id="workflow-c"></a>
 
 ## Workflow C: Experiment design and execution
@@ -854,6 +1035,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 **🔴 Checkpoint**: if results differ by library, report per library and do not aggregate; without a hold-out, do not claim generalization; if reruns differ, fix determinism before reporting.
 
 **Output**: per-library tables, solved and unsolved analysed apart, named versions, raw data.
+
+### Second pass (2026-11-28)
+
+- Evidence for steps 1–3 (SKILL.md unchanged): an ablation ladder inside one code with per-problem iterations, node of the optimum, peak memory and CPU [S013 preprint pp. 22–23]; CPU split by component, so that a reduction step can be shown to cost almost nothing [S013 preprint p. 25]; ablation hygiene: drop the instances where the feature never fires and the trivial ones, print both counts, analyse solved-by-either on time, nodes and memory and solved-by-neither on the final gap, with a 10% similarity band [X001 pp. 47–48, 100–101, 140–141] (student's voice); an adaptive rule judged against every fixed setting it replaces [S059 TR pp. 30–32]; a bundled ablation split by a one-component build [S030 TR pp. 24–25, 30].
 
 <a id="workflow-d"></a>
 
@@ -897,6 +1082,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Step 2:*
 
 2. List instances that got worse; call modest effects modest (Nohra "average reductions of 19%"; Fourier-Motzkin "up to 6%, 8% and 11%") [03 §E3]; count wins, ties and losses by stated thresholds [S239 pp. 26–27].
+
+### Second pass (2026-11-28)
+
+- Evidence for steps 1, 2 and 6 (SKILL.md unchanged): what global optimality buys, in the application's metric on held-out data (bilinear separation, test accuracy 99% against 95% for LP-based local search) [H014 pp. 35, 40]; the share of run time in the new component and the share of separation calls that yield a cut [S059 TR pp. 25–27]; all solutions or the K best from one tree, against repeated solves with integer cuts [H014 pp. 30–31; H015 pp. 48–49]; 29 refrigerant structures ranked against the current standard's value [H014 p. 29; H020 p. 51].
 
 <a id="workflow-e"></a>
 
@@ -943,7 +1132,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 ### Added in T3.6
 
 - Step 4 + one own-voice instance of students bringing topics [S002 manuscript p. 22] (08 §10 item 6: one line at most). The MS-thesis evidence [S001 p. 41] went to Heuristic 9.
-- Stages without a distillable method + the catalog's writing moves (WM1–WM13) and one instance of a guest editor's recusal [S208 p. 5] (08 §10 item 6).
+- Stages without a distillable method + the catalog's writing moves (WM1–WM13) and one instance of a guest editor's recusal [S208 p. 5] (08 §10 item 6). (2026-11-28: the second pass added WM14–WM19 to the catalog; the operator changed SKILL.md's pointer to WM1–WM19, as the T3.8 review asked.)
 
 ### Before T3.6 (moved verbatim)
 
@@ -986,6 +1175,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 4. Pass solver know-how through postdocs; make the sponsor's engineer a co-mentor; land each thesis as a module [04 §3.2, §3.4]. Students bring topics too: two "introduced me to many of the topics discussed in this paper" (2004, sole) [S002 manuscript p. 22].
 
+### Second pass (2026-11-28)
+
+- Evidence (students' accounts, genre-biased; SKILL.md unchanged): a student from outside optimization (B.S. mechanical engineering), co-advised by Michalek and Sahinidis, who "introduced me to the intriguing world of global optimization", the co-advisor supplying the motivating applications [X002 pp. 2, 6]; former group members answered the student's BARON questions and guided his convexification reading, and group meetings gave feedback [X001 pp. 3–5]; each thesis lands as BARON modules, one of them only years later through another student [X001 pp. 19–20; X002 pp. 47, 134] (Workflow F step 4).
+
 <a id="heuristic-1"></a>
 
 ## Heuristic 1: Special classes first, then generalize
@@ -1011,6 +1204,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Heuristic 1:*
 
 1. **Special classes first, then generalize**: if the general problem stalls, solve named classes where small instances defeat solvers, then fold the modules into the general code. Case: "Therefore, about ten years ago, we decided to concentrate on special classes of mixed-integer nonlinear programs" (2002 preface, co) [02 P1]; 12 specialized modules in 1998, none in 2026 [03 §C1]; the general module checked against the specialized one on its class [S006 pp. 23–24]. ([ledger](#heuristic-1))
+
+### Second pass (2026-11-28)
+
+- SKILL.md + the dated module counts: two no-coding modules in mid-1995 (POLY, SCQP) [S178 p. 2], five in the note's file of 4 December 1995 [S004 preprint pp. 2–3; RESOURCES row 348] (the text carries no date; its access table runs to September 1995 [S004 preprint p. 5]; SKILL.md: *by December 1995 (file date)*), eleven special-class modules beside the general one in 2000 [S077 pp. 36–41], 12 in 1998 per note 03 [03 §C1] (the 2000 manual counts eleven plus the factorable NLP module). In 1995 the specialized algorithms replace only the relaxation and the initialization of the general algorithm [S013 preprint pp. 18–22]. The library census that picks a class [X002 p. 54] (Workflow A step 4).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+1. **Special classes first, then generalize**: if the general problem stalls, solve named classes where small instances defeat solvers, then fold the modules into the general code. Case: "Therefore, about ten years ago, we decided to concentrate on special classes of mixed-integer nonlinear programs" (2002 preface, co) [02 P1]; 12 specialized modules in 1998, none in 2026 [03 §C1]. ([ledger](#heuristic-1))
 
 <a id="heuristic-2"></a>
 
@@ -1042,6 +1245,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 2. **Problem knowledge into the model before solver options**: finite physical bounds, no huge "safe" bounds, convexity declared only when proven, relaxation-only constraints passed to the solver (DM5). Case: "Tight bounds based on physical or problem-specific knowledge are often more valuable than any algorithmic option in this manual." (manual §4.1, firm) [02 X5]; doi:10.1007/s10898-004-2705-8 [02 I6]; a convexity declaration: 35 vs 1793 nodes [S003 p. 17]. ([ledger](#heuristic-2))
 
+### Second pass (2026-11-28)
+
+- SKILL.md + the 1989 case: "using very large numbers for these bounds, the solution requirements were one and two orders of magnitude more than those reported in Table VII." [S054 TR p. 43]. Further cases: a big-M derived from demand and kept as small as possible [S263 pp. 27–28]; big-M values from the data give a zero-gap formulation and one Benders iteration where a loose M needs four [S023 TR pp. 16–17]; finite bounds demanded at web submission [H019 p. 23]; every written formulation of the 2002 applications deck bounded [H022 pp. 2, 4, 6, 8]; physical bounds in the course's tank example, x2 ≥ 14.7 and x3 ≥ −459.67 (one atmosphere in psia; absolute zero in °F) [H019 p. 21; H015 p. 36]. Variant: in 2000 bounds were optional in the parser and 1e31 stood for an absent bound [S077 pp. 64, 73, 100].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+2. **Problem knowledge into the model before solver options**: finite physical bounds, no huge "safe" bounds, convexity declared only when proven, relaxation-only constraints passed to the solver (DM5). Case: "Tight bounds based on physical or problem-specific knowledge are often more valuable than any algorithmic option in this manual." (manual §4.1, firm) [02 X5]; a convexity declaration: 35 vs 1793 nodes [S003 p. 17]. ([ledger](#heuristic-2))
+
 <a id="heuristic-3"></a>
 
 ## Heuristic 3: Users' models as bug finder and agenda
@@ -1068,6 +1281,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 3. **Users' models as bug finder and agenda**: ask for the failing model, credit the source in the log. Case: "If everything else fails, send us the .bar file with your model." (manual §13.3) [03 §C5]; 163 researchers and users sent over 6,100 problems, October 1999 to July 2002 (2002 manual) [S162 p. 2]; the book counts 164 to August 2002 [02 I4]. ([ledger](#heuristic-3))
 
+### Second pass (2026-11-28)
+
+- SKILL.md + "All problems are stored for further development purposes." (the 2002 web form) [H019 p. 23] and the 2003 release slide's "Thanks to: Arne Drud, Oleg Shcherbina, Arnold Neumaier" [S194 p. 22]. That the thanked names are the testers of Neumaier et al. 2005 is the card's inference (05 A1; 03 §E6). Usage counts differ by deck and date: "Used by 135 research groups" and "Over 6000 problems solved" (February 2002) [H020 p. 40]; 165 research groups and over 6100 problems (October 2002) [H015 p. 37]; 163 researchers and users to July 2002 in the manual [S162 p. 2]; SKILL.md keeps the manual's count. In 2000 comments were invited by e-mail, with no request for failing models [S077 p. 8].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+3. **Users' models as bug finder and agenda**: ask for the failing model, credit the source in the log. Case: "If everything else fails, send us the .bar file with your model." (manual §13.3) [03 §C5]; 163 researchers and users sent over 6,100 problems in 1999–2002 (2002 manual) [S162 p. 2]. ([ledger](#heuristic-3))
+
 <a id="heuristic-4"></a>
 
 ## Heuristic 4: Each baseline in its strongest fair mode; filter honestly
@@ -1093,6 +1316,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Heuristic 4:*
 
 4. **Each baseline in its strongest fair mode; filter honestly**: force MIP solvers into global mode, wrap closed code, best hardware for ML baselines, list deteriorations. Case: "set the CPLEX option optimalitytarget to 3 and the GUROBI option nonconvex to 2" (Nohra §3.6) [03 §B3]; a stronger CPLEX setting as second baseline [S239 p. 22]. Practice only. ([ledger](#heuristic-4))
+
+### Second pass (2026-11-28)
+
+- SKILL.md + [X001 p. 93]: the Nohra quote is now read in the thesis itself (also p. 136; claim audit of 2026-11-28, k = 19: the card records the protocol on both pages but not the wording, which was checked in the thesis text, file pp. 93 and 136, printed pp. 79 and 122). Further cases: OSL's options tuned to its best MILP strategy before BARON was compared with it [S093 preprint pp. 25–26]; the original model given the same improved bounds, so that the reformulation's own gain shows [S054 TR p. 43]; a rival reformulation (QCR) rebuilt inside BARON with BARON's other relaxations off [X001 pp. 105–106]; baselines built with envelopes "not implemented in current global solvers" [X002 pp. 77, 93, 111, 115] (student's voice); a rival's stronger configuration disclosed [S030 TR p. 30].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+4. **Each baseline in its strongest fair mode; filter honestly**: force MIP solvers into global mode, wrap closed code, best hardware for ML baselines, list deteriorations. Case: "set the CPLEX option optimalitytarget to 3 and the GUROBI option nonconvex to 2" (Nohra §3.6) [03 §B3]. Practice only. ([ledger](#heuristic-4))
 
 <a id="heuristic-5"></a>
 
@@ -1124,6 +1357,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 5. **Measure the ceiling before learning a rule**: solve every instance under each setting; judge the learned rule against the per-instance best; drop ambiguous labels (<10% difference). Case: in the probing paper, picking the setting per instance would cut solve times by about 40% (MINLP) and 25% (NLP), the ceiling the learned rule is judged against [S212 p. 10]; tuning per instance 57% against one setting 34% [S084 preprint pp. 8, 11]. Practice only. ([ledger](#heuristic-5))
 
+### Second pass (2026-11-28)
+
+- Evidence (SKILL.md unchanged): a hand-made branching proxy scored against complete enumeration and against the worst choice on random matrices before use [X001 pp. 89–90]; an online subsolver rank judged only against each fixed solver, not the per-instance best [S030 TR pp. 21, 30] (a gap against this heuristic).
+
 <a id="heuristic-6"></a>
 
 ## Heuristic 6: Reproducible by construction
@@ -1149,6 +1386,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Heuristic 6:*
 
 6. **Reproducible by construction**: named versions, deterministic work limits, single thread, pinned seeds. Case: "Random seeds are now pinned in BARON's subsolvers for deterministic behavior across runs." (2026.9.10) [03 §D3]; cite BARON by "mentioning the version of the software utilized" [03 §F1]; nondeterministic options flagged [S191 p. 22]. ([ledger](#heuristic-6))
+
+### Second pass (2026-11-28)
+
+- Evidence (SKILL.md unchanged): version, build date and the paper to cite printed in the ALAMO banner in 2013 and 2015 [H025 p. 11; H026 pp. 15–16]; one thread and named versions, with times excluding the modelling system's overhead [X001 p. 93]. Variant: random starting points with no documented seed in 2000 [S077 pp. 48, 60].
 
 <a id="heuristic-7"></a>
 
@@ -1176,6 +1417,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 7. **Keep evidence and proof apart**: never present a multistart value as a global optimum. Case: "It does not prove global optimality." (manual §10.4) [02 J4]; outputs ending "*** Globality is therefore not guaranteed ***" [03 §D4]; local values beside certified optima since 1999 [S025 pp. 14–15]. ([ledger](#heuristic-7))
 
+### Second pass (2026-11-28)
+
+- SKILL.md + the 2003 release's lower bounds "independent of tolerances" [S194 p. 22] (with "Provide dual solution"). The root form, 1990: "Although finite convergence of generalized Benders decomposition is guaranteed by Theorem 5, the algorithm in the nonconvex case: (i) may fail to identify the global optimum, (ii) may converge to a point which is not even a local optimum." [S023 TR p. 24]; UB = LB termination is no evidence when the algorithm's feasible set is a relaxation [H027 pp. 8–9]. Further cases: only the reduced relaxation is called proof [H021 p. 3]; local values beside certified ones [H014 p. 23]; a heuristic's frontier called suboptimal beside the exact one [S019 preprint pp. 18–19]; suboptimal answers set beside certified optima [S054 TR pp. 41, 44, 51]; status codes and a separate multistart mode in 2000 [S077 pp. 48, 50, 56]. Variant: a 1989 report calls its decomposition answer the optimum while its appendix rests global optimality on agreement across starts, "However, computational experiments have indicated that the objective function probably satisfies the convexity requirements for a global optimum since using different starting points has always yielded the same optimal solution." [S263 pp. 29, 39].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+7. **Keep evidence and proof apart**: never present a multistart value as a global optimum. Case: "It does not prove global optimality." (manual §10.4) [02 J4]; local values beside certified optima since 1999 [S025 pp. 14–15]. ([ledger](#heuristic-7))
+
 <a id="heuristic-8"></a>
 
 ## Heuristic 8: Keep the rival's insight, replace the part that clashes with practice
@@ -1201,6 +1452,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Heuristic 8:*
 
 8. **Keep the rival's insight, replace the part that clashes with practice**. Case: on DIRECT, "the interesting thing that I feel uh Jones came up with was a way to do this selection of boxes" and "what I don't like though about this algorithm is this tri-section" (TAMU 2025, ASR [0:45:29]-[0:45:46]) [02 I8]; in print [S014 pp. 4, 8; S170 pp. 3, 23]. ([ledger](#heuristic-8))
+
+### Second pass (2026-11-28)
+
+- SKILL.md + [H027 pp. 7, 10–12]: the decomposition and the quadrature evaluation of a rival's algorithm are kept, and its restriction of the probability space, which can return plans infeasible for some realizations, is replaced by first-stage feasibility cuts or a priori recourse constraints; the note's claim: "This paper points out that a recently proposed algorithm by Ierapetritou and Pistikopoulos (1994) for the solution of 2S-SLP arising from chemical process planning problems, may fail to satisfy the feasibility requirements of the problem in certain cases." [H027 p. 2]. Further cases (student's voice): Dong's semi-infinite view and coordinate method kept and his fixed regularizer replaced; QCR's perturbation kept and its one-time computation replaced [X001 pp. 72, 111, 132].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+8. **Keep the rival's insight, replace the part that clashes with practice**. Case: on DIRECT he credits Jones's box selection and dislikes its tri-section (TAMU 2025, ASR [0:45:29]-[0:45:46]) [02 I8]; in print [S014 pp. 4, 8; S170 pp. 3, 23]. ([ledger](#heuristic-8))
 
 <a id="heuristic-9"></a>
 
@@ -1258,6 +1519,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 10. **When the problem source moves, keep the engine**. Case: turns follow institutional moves with a 1-3 year lag (inferred) [06 §4.2]; "In our group, we also develop the algorithms ourselves and then we apply them to many application domains" (press 2018) [04 §1.6]; the DFO engine taken to a materials group's devices [S205 p. 1]. ([ledger](#heuristic-10))
 
+### Second pass (2026-11-28)
+
+- Evidence (SKILL.md unchanged): one engine across molecular design, location, diagnosis and DNA motifs [H014 pp. 25–42]; chip layout entered through a formulation listed as unsolved in a global-optimization collection [S051 manuscript pp. 2–4]; the ALAMO method tied to NETL's Carbon Capture Simulation Initiative [S009 manuscript p. 34].
+
 <a id="heuristic-11"></a>
 
 ## Heuristic 11: Find which bound stalls, then split the labour
@@ -1305,6 +1570,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 Written into steps instead (they fail exclusivity): which bound stalls (Workflow B1 step 3); the ranked pool when the data are estimates (Workflow D step 6).
 
+### Second pass (2026-11-28)
+
+- Evidence (SKILL.md unchanged): in the 2002 ladder, standard branch and bound finds the optimum at node 1 on 19 of 25 problems, so the dual side is what stalls (card tally of the Nopt column) [H015 pp. 7, 38]; a contrast: a thesis chapter puts a primal-side failure (no feasible point for 20 products) down to weak lower bounds [X002 pp. 127–128] (weak voice).
+
 <a id="heuristic-12"></a>
 
 ## Heuristic 12: When the model's data are estimates, return the ranked pool
@@ -1336,6 +1605,10 @@ Written into steps instead (they fail exclusivity): which bound stalls (Workflow
 ### Before T3.6
 
 Not in SKILL.md before T3.6.
+
+### Second pass (2026-11-28)
+
+- Evidence (SKILL.md unchanged): all solutions of an 81-point integer program in one tree, 511 nodes and 0.56 s, against repeated solves with integer cuts [H014 p. 30; H015 p. 48]; 8 and 16 solutions of two continuous problems [H014 p. 31; H015 p. 49]; all 44 feasible refrigerants returned and 28 listed against the current standard [H020 p. 51].
 
 <a id="anatomy-branch-and-reduce"></a>
 
@@ -1378,6 +1651,25 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Key insight and Minimum evidence:*
 
 - **Key insight**: range contraction from duals and the incumbent, at every node (1995–96 papers abstract-level [S008; S013; S004]; read in the 2000 manual [S077 pp. 12, 15, 20–21] and a 2004 restatement under which the 1996 cut is the same or weaker [S006 p. 15]). **Minimum evidence**: Ryoo's MS thesis on range reduction [01 SW1] (year disputed between primary records).
+
+### Second pass (2026-11-28)
+
+- **Key insight** (SKILL.md, marked *updated*): read in the May 1995 preprint: duality- and incumbent-based range contraction at every node, valid against the incumbent, so that convergence is inherited [S013 preprint pp. 5–15]; the 2000 and 2004 restatements kept beside it [S077 pp. 12, 15, 20–21; S006 p. 15]; the 1995 paper [S008] stays abstract-level.
+- **Minimum evidence**: Ryoo's MS thesis is reference [53] of the preprint, dated 1994 there [S013 preprint p. 33]; the CV lists it under 1995 (RESOURCES row 330); still disputed, now with the full text's date in SKILL.md.
+- **Origin**: + *pre-history (inferred link)*: the 1990 report with Grossmann, the corresponding author [S023 TR p. 3] (so mostly the adviser's voice; SKILL.md said *his 1990 analysis* until the review), proves that generalized Benders decomposition can stop at non-local points of nonconvex problems, with a two-variable instance [S023 TR pp. 18–24], and the 1989 capacity-expansion report found GBD trapped on its nonconvex reformulation [S054 TR pp. 41–42]; the same two-minimum instance returns in 2002–03 as the root-node proof by reduction [H021 p. 3; H014 p. 15; S023 TR p. 18]. That this motivated the turn to global optimization is this skill's inference; no text states a reason. The 2002–03 talks place decomposition, his adviser's family, among the three approaches and do not adopt it, without comment [H015 p. 5; H014 p. 3].
+- **Why then**: + ⚠ the 1995 text cites no integer-programming source for bound tightening [S013 preprint pp. 31–34] (see Method 1, lineage); SKILL.md: *for its reductions* [S013 preprint pp. 2, 8, 31–34], the qualifier added at review.
+- **Shows**: + Method 5: the simpler relaxation kept for competitive CPU times [S013 preprint p. 29].
+- **The note and the report** (correction to card guesses): S178 is a separate report of March 1995, revised 1 June 1995: a manual with seven user subroutines and five project summaries, without S004's results and download tables [S178 pp. 1–9]; the a2-01 metadata card's guess that S178 is the report version of S004, and the c4-01 card's *probably the journal form of the 1995 report S178*, hold only in part (the two share their opening aim [S178 p. 2; S004 preprint p. 1]).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- **Origin**: stated (co, 2002): no software solved small MINLPs globally, so special classes first; inferred: molecular-structure grant and talks 1992-93 [06 Turn B]. **Why then** (inferred): an industrial-engineering post where reduced-cost fixing was standard; GAMS for prototyping.
+
+- **Key insight**: range contraction from duals and the incumbent, at every node (1995–96 papers abstract-level [S008; S013; S004]; read in the 2000 manual [S077 pp. 12, 15, 20–21] and a 2004 restatement under which the 1996 cut is the same or weaker [S006 p. 15]). **Minimum evidence**: Ryoo's MS thesis on range reduction [01 SW1] (year disputed).
+
+- **Abandoned**: the direct general attempt; molecular mechanics (no 1990s paper). **Reception**: Neumaier et al. 2005 found it fastest and most robust, with wrong claimed optima before fixes [05 A1]. **Shows**: Methods 1-2, Heuristic 1. ([full evidence](#anatomy-branch-and-reduce))
 
 <a id="anatomy-minlp-2004"></a>
 
@@ -1431,6 +1723,17 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 *Key insight:*
 
 - **Key insight** (corrected): lifted outer approximation, linearizing a composition layer by layer, which for separable sums matches what direct linearization needs exponentially many cuts to reach [S003 pp. 3–7]; constructive envelopes are one proposition [S003 pp. 13–14].
+
+### Second pass (2026-11-28)
+
+- **Abandoned** (marked *corrected*): *polyhedral-only stance revised 2018* → *revised by 2013, for convex nodes* [S030 TR pp. 21–24]: the May 2013 report admits a KKT-checked NLP bound only at nodes whose continuous relaxation is proven convex and keeps the LP everywhere else (Method 5, step 7).
+- **Why then** (not changed in SKILL.md, for budget): the reliability ground is stated in his sole 2002 slides, "Convex Programming Solvers are not robust" [H020 p. 36; H015 p. 33], and in 2003, "Convex NLP solvers are not as robust as LP solvers" [H014 p. 10].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- **Abandoned**: the mixed-integer SDP module, documented 2000–2004 [S077 pp. 92–95; S006 p. 23], gone by 2026 (reason unknown); polyhedral-only stance revised 2018. **Reception**: INFORMS Computing Society Prize 2004, Beale-Orchard-Hays Prize 2006 [01 SW2]. **Shows**: Methods 5, 2. ([full evidence](#anatomy-polyhedral-branch-and-cut))
 
 <a id="anatomy-approximation-hens"></a>
 
@@ -1523,6 +1826,17 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 - **Key insight**: best subset by integer programming + adaptive sampling + first-principles constraints (2014 abstract only [S009]; read in its 2015 and 2017 forms). **Minimum evidence**: in 2017, error-maximization sampling beat equal-size LHS in 120 of 150 problems, with losses to LHS-50 reported [S017 pp. 11–12].
 
+### Second pass (2026-11-28)
+
+- **Key insight, corrected**: the abstract-level line listed first-principles constraints among the 2014 insights. The October 2013 manuscript has best subset as an MILP sized by an information criterion and error-maximization sampling, and no constraints on the fitted response [S009 manuscript pp. 8–14]; first-principles constraints arrive with the 2015 paper and the 2015 manual [S039 manuscript pp. 4–5; H026 pp. 10–11]. Its entry: "Previous work has focused solely on developing models that are highly accurate." [S009 manuscript p. 3].
+- **Minimum evidence in 2013** (not in SKILL.md): M/EMS fits 80% of the 45 constructed functions within 0.1% error and its models are no larger than the alternatives' in nearly every case; mean surrogate size minus true size −0.86, against 4.62 and 3.88 for the lasso and 10.18 for least squares on all bases [S009 manuscript pp. 23, 26].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- **Key insight**: best subset by integer programming + adaptive sampling + first-principles constraints (2014 abstract only [S009]). **Minimum evidence**: in 2017, error-maximization sampling beat equal-size LHS in 120 of 150 problems, with losses to LHS-50 reported [S017 pp. 11–12].
+
 <a id="anatomy-hybrid-lp-nlp"></a>
 
 ## Anatomy: A hybrid LP/NLP paradigm for global optimization relaxations (2018)
@@ -1555,6 +1869,21 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 - **Key insight**: polyhedral and nonlinear relaxations with fail-safes and learned switching. **Minimum evidence**: "increases by 30% the number of problems that are solvable to global optimality within 500 s" (abstract-level card [S030]; per-node switching read in its 2021–22 forms [S116 arXiv pp. 22–25]).
 
+### Second pass (2026-11-28)
+
+- **Key insight, corrected from the May 2013 report**: convexity recognized cheaply and symbolically is used twice: inside the polyhedral relaxation (six more convex classes, gradient cuts only when violated, convexity-based bound tightening, quasi-convex cuts, safe cuts and verified LP answers) and around it (at nodes proven convex, a KKT-checked NLP bound with polyhedral fallbacks); the abstract's "learning strategies" are win/loss counters that halve or double a subsolver's rank and adjust how often the NLP bound is tried [S030 TR pp. 2, 5–22].
+- **Minimum evidence**: the abstract's "increases by 30%" is kept as the abstract's claim; the report's counts: BARON 12.0 solves 1100 of 1599 models within 500 s, against 864 for BARON X, the same version with the new techniques off and local search restricted to MINOS [S030 TR pp. 24–25]; with all techniques and MINOS alone it solves 70%, 63% and 54% by library [S030 TR p. 30], so most of the gain comes from the new techniques (card computation). The published abstract adds a fourth test set (IBMLib) that the report does not have; the journal text was not read.
+- **Origin, stated in the report** (cut from SKILL.md for budget): polyhedral relaxations "constitute the dominant approach in global optimization practice" [S030 TR p. 2]; the framework adopted by Couenne, GlobSol and SCIP; LP-based solvers run branch-and-cut even on convex problems, often orders of magnitude slower than gradient methods [S030 TR pp. 3–4].
+- **Abandoned**: the polyhedral-only doctrine, at convex nodes only: nonlinear relaxations of nonconvex problems stay deferred [S030 TR p. 22].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- **Key insight**: polyhedral and nonlinear relaxations with fail-safes and learned switching. **Minimum evidence**: "increases by 30% the number of problems that are solvable to global optimality within 500 s" (abstract-level card [S030]).
+
+- **Abandoned**: the polyhedral-only doctrine; FilterSD off by default [03 §H]. **Reception**: SCIP 8 study, "a small lead of BARON before SCIP" (doi:10.1007/s10898-023-01345-1) [05 A2]. **Shows**: Methods 5, 2, 1. ([full evidence](#anatomy-hybrid-lp-nlp))
+
 <a id="anti-patterns"></a>
 
 ## Research Anti-patterns
@@ -1574,6 +1903,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 ### Before T3.6
 
 The six earlier rows are unchanged in SKILL.md; the table is not repeated here.
+
+### Second pass (2026-11-28)
+
+- Evidence (SKILL.md unchanged): the *huge bounds* row has a 1989 measurement, one to two orders of magnitude more work with very large bounds [S054 TR p. 43]; the *unchecked subsolver answer* row has its 2013 remedy, every LP answer verified and nodes pruned as infeasible only on a Farkas certificate [S030 TR pp. 12–13].
 
 <a id="trajectory"></a>
 
@@ -1637,6 +1970,22 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 Turns follow institutional moves and funding with a 1-3 year lag; the engine stays (inferred) [06 §4]; the full texts agree [08 §8]. Constant: certified optima as the yardstick from 1999 [S025 pp. 14–15] to 2026 [S272 p. 8]; duality-based reduction from 2000 [S077 p. 12] to 2025 [S190 pp. 4–9]. ([full evidence](#trajectory))
 
+### Second pass (2026-11-28)
+
+- **1986–1991** (marked *updated*): the PhD-era reports are read: S021 (EDRC-06-41-88, March 1988), S054 (July 1989), S263 (November 1989), S023 (May 1990), S036 (June 1990), S062 (September 1990); reformulations judged by nodes and time [S054 TR pp. 41–43; S036 TR pp. 30–31]; decomposition's failure on nonconvex models analysed [S023 TR pp. 18–24]; Benders judged to have "little promise": "Benders decomposition in its various forms would seem to have little promise." [S021 TR p. 23] (Grossmann corresponding).
+- **Recurring**: + the 2013 yardstick, the best value any solver returned [S030 TR pp. 22–23]; duality-based range reduction from 1995 [S013 preprint pp. 5–7].
+- **The relaxation history in his own 2021 slide**: nonlinear outer approximations of factorable functions (Ryoo and Sahinidis 1995), polyhedral outer approximations (2005), some nonlinear relaxations (2018), convex NLP cases (2021) and dynamic selection among LP, NLP and MIP relaxations [H024 p. 2] (written into Inner Tension 2).
+- **Teaching, 2002**: the UIUC course cee498 (lectures 1–3, a signed deck, two handouts) [H017; H018; H019; H020; H021; H022]; the two-minimum example of the 1990 report with Grossmann, the corresponding author [S023 TR p. 3], reused in teaching and talks (Anatomy, branch-and-reduce).
+- No *Latest* item: the newest of the 36 new texts is from 2021 (H024, S158).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- **1986-1991**: planning and scheduling MINLP, PhD with Grossmann (doi:10.1016/0098-1354(91)87008-w); no full text read before 1996.
+
+Turns follow institutional moves and funding with a 1-3 year lag; the engine stays (inferred) [06 §4]; the full texts agree [08 §8]. Recurring, but not constant: a known optimum as the yardstick, certified by BARON in 1999 [S025 pp. 12, 15], the best value the compared solvers found in 2009, 2017 and 2025 [S044 p. 15; S046 p. 16; S170 p. 26], and of unstated origin in the 2026 slides [S272 p. 8]; range reduction, duality-based in 2000 [S077 p. 12] and driven by the incumbent in 2025 [S190 pp. 4–9]. ([full evidence](#trajectory))
+
 <a id="lineage"></a>
 
 ## Academic Lineage and collaboration pattern
@@ -1665,6 +2014,10 @@ Counts are carded works (non-skip, any read level) with the coauthor named on th
 ### Added in T3.6
 
 - SKILL.md's Academic Lineage is unchanged in T3.6; the collaboration pattern above (08 §9) is the full-text record behind its statements, and note 06's T3.6 section summarizes it.
+
+### Second pass (2026-11-28)
+
+- Evidence (SKILL.md unchanged): coauthors of the new texts: Grossmann (adviser, corresponding author of the 1988–90 reports) [S021 TR pp. 2–3; S023 TR p. 3; S054 TR p. 3]; Ryoo [S013 preprint p. 1]; Ahmed [H027 p. 1; H028 p. 1; S019 preprint p. 1]; M. L. Liu and Shectman [S093 preprint p. 1; S138 manuscript p. 1]; Dorneich [S051 manuscript p. 1]; Cozad and D. C. Miller [S009 manuscript p. 1]; Khajavirad (and Michalek) [S109 p. 1; S030 TR p. 2; X002 p. 6]; Bao and Tawarmalani [S059 TR p. 2]; Tawarmalani on a 2003 deck [S194 p. 1]; Nohra and Raghunathan [X001 p. 3; H024 p. 1]; Ploskas and Samaras [S158 p. 18]. The 2002 talk thanks four former students with their 2002 posts (Ahmed, Ryoo, Shectman, Tawarmalani) [H015 p. 2].
 
 <a id="inner-tensions"></a>
 
@@ -1719,6 +2072,23 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 
 - **Tension 2: the relaxation stance moves with subsolver technology**, a dated sequence, not one change: in 2000 the IQP module defaulted to a quadratic relaxation (the NLP module to a linear one) and a mixed-integer SDP module shipped [S077 pp. 40, 53, 92–95]; LP-only in 2004–05 [S006 p. 3; S003 pp. 1–2]; hybrid LP/NLP in 2018 [S030]; SDP-quality bounds from quadratic cuts in 2021–22 [S133 arXiv pp. 12, 18–22]. The stated grounds stay speed and robustness [01 C8]; the 2001, 2002, 2011 and 2025 steps are in the ledger.
 
+### Second pass (2026-11-28)
+
+- **Tension 2** (marked *corrected*): + 1995, convex nonlinear relaxations solved by MINOS [S013 preprint p. 22]; *hybrid LP/NLP in 2018 [S030]* → by 2013, at convex nodes only [S030 TR pp. 21–24]; + his 2021 history slide [H024 p. 2]. Further dated points (ledger only): 2002–03 slides argue LP from robustness while listing NLP and SDP solvers [H020 pp. 36, 38; H014 pp. 10, 18]; 2011 envelopes derived as cutting planes for a polyhedral solver [X002 pp. 5, 13, 33]; QP and QCP modules as BARON 19.12 builds by April 2020, before the 2021–22 journal dates [X001 pp. 1, 93, 136].
+- **Tension 6**: + the 2015 manual's default SAMPLER 0 [H026 p. 7]; the 2013 manual documents no sampler control [H025 pp. 4–8].
+- **Tension 5** (ledger only): module parameters set "After extensive experimentation", with no tuning set named [S059 TR p. 22]; initial subsolver ranks from prior knowledge on unnamed test problems [S030 TR p. 21]; development libraries double as evaluation sets [X001 pp. 94–96, 136].
+- **Tension 4** (ledger only): in 1995 BARON was free for non-commercial use and redistribution [S004 preprint p. 5; S178 p. 2], before the firm of 2001.
+- **Tension 1** (ledger only; weak voice): one thesis holds both a general-solver programme and a tailored decomposition that beats all-in-one BARON on its design problems [X002 pp. 14–15, 127–133].
+- **Tension 7** (ledger only): in 1995 feasibility is checked at a tolerance the user picks and a status code reports numerical difficulties [S178 pp. 3, 5].
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- **Tension 2: the relaxation stance moves with subsolver technology**, a dated sequence, not one change: in 2000 the IQP module defaulted to a quadratic relaxation and a mixed-integer SDP module shipped [S077 pp. 40, 53, 92–95]; LP-only in 2004–05 [S006 p. 3; S003 pp. 1–2]; hybrid LP/NLP in 2018 [S030]; SDP-quality bounds from quadratic cuts in 2021–22 [S133 arXiv pp. 12, 18–22]. The stated grounds stay speed and robustness [01 C8]; the 2001, 2002, 2011 and 2025 steps are in the ledger.
+
+- **Tension 6: published method vs shipped default**: adaptive sampling published 2014, effectively off until 2020, default only from 2024 [03 C8]; a 2017 third-party report lists it as not yet available [S249 p. 24].
+
 <a id="roundtable-card"></a>
 
 ## Roundtable Card
@@ -1738,6 +2108,16 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 - **Default recommendation**: tighten bounds and reformulate with problem knowledge; run a general global solver with aggressive reduction at defaults; if it stalls, add a reduction or cheap relaxation for the hard structure inside the solver; judge by ablation over whole libraries under a deterministic protocol; conclude with a portfolio.
 - **Will push back on**: huge "safe" bounds; heuristic values called global optima; single-winner claims; strong relaxations without time and failure counts; neural networks where a sparse algebraic model would do; showcase instances; unrepeatable runs.
   - *Dey*: problem-specific inequalities (doi:10.1109/TPWRS.2015.2402640) vs default solver judged by ablation (doi:10.1007/s10601-016-9267-5); co-authors.
+
+### Second pass (2026-11-28)
+
+- *Misener* (marked ⚠): the DOI given for Sahinidis's *reduction-first general design* is the 2015 multilinear paper, which is itself a structure-specific relaxation (facets of multilinear envelopes) made general by automatic recognition and decomposition inside BARON, and which does not mention ANTIGONE or GloMIQO [S059 TR pp. 4–6, 21]. The contrast rests on other sources (the branch-and-reduce design, Method 1); the DOI is kept with the marker rather than replaced, since no carded work states the contrast.
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+  - *Misener*: structure-specific relaxations in ANTIGONE (doi:10.1007/s10898-014-0166-2) vs reduction-first general design (doi:10.1007/s12532-014-0073-z).
 
 <a id="honest-boundary"></a>
 
@@ -1811,6 +2191,25 @@ This skill is distilled from public information and has these limits:
 - **Integrity**: no public statement by him against misconduct found.
 - **Research date**: 2026-10-10. Sahinidis is active (BAM, BARON releases, new preprints in the last year); later work is not covered. Update this skill periodically, at least yearly.
 
+### Second pass (2026-11-28)
+
+- **Coverage bullet**: this member's coverage row of 2026-11-28 (409 · 397 · 149 · 144 · 5 · 96 · 42 · 110 · 0 · 506). *113 distinct texts; 104 research texts and 11 editorial or service notices* → *147 distinct texts, including 11 editorial or service notices and two advised theses [X001; X002]* (149 works, minus the two byte-identical pairs S077 = S097 and S012 = S185; the 151 full or partial cards include second cards for S077 and S109). *47 of the 115* → *63 of the 149*: + 14 cards read in another version (TR: S021, S023, S036, S054, S062, S030, S059; preprint: S004, S013, S019, S093; manuscript: S009, S138, S051) and the reports S263 and S178 read as listed. Four 2002–03 decks overlap heavily (H015 and H020; H014 and S194) and count as two (08 §12.1); cut from the SKILL.md bullet for budget at first, restored at review as *145 counting the overlapping decks H015/H020 and H014/S194 once*.
+- **Voice bullet**: + his sole 1995 report [S178] and note [S004 preprint], the 2002 course material (H017–H019, H021 and H022 print no author line and are attributed by the course page; H020 is signed) and the talk decks of 2002 [H015], 2003 [H014; S194, co-signed with Tawarmalani], 2017 [H023] and 2021 [H024]. The ALAMO manuals speak in the software's documentation voice [H025; H026]. None is an account of how he works. At review the SKILL.md sentence was rewritten to carry these voices: the range *H014–H024* (it spans an id between H015 and H017 that no work carries) became [H015; H014; H023; H024] for the decks, the course material names H020 as signed and H017–H019, H021, H022 as attributed by the course page, and *teaching material* no longer covers the 1995 report and note; S194, co-signed, and H024, *joint work with* Nohra and Raghunathan (speaker named), are as stated here.
+- **Not read in full text**: S013, S004, S009 and S030 left the list (read before publication: two 1995 preprints, a 2013 manuscript, a 2013 report; journal texts not compared), and *nothing before 1996* is gone (the 1988–90 CMU reports). Still not read: S008, S005, S055, S027, S083, S121, S180, BAM's paper. At review the *read before publication only* list was completed: also S093 (1995 preprint), S051 (manuscript, pp. 1–7 of 37), S019 and S138 (1997 manuscripts) and S059 (the 2012 IBM report). 08 §12.10 says for each open gap of 08 §11 whether it is closed, narrowed or still open.
+- **Research date**: 2026-11-28 (second deep-reading pass; first 2026-11-20; web research 2026-10-10).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- **Full-text coverage**: 409 Scholar rows, 381 distinct works indexed, 115 open full texts: 110 read in full, 5 in part (113 distinct texts; 104 research texts and 11 editorial or service notices); 111 abstract only; 44 metadata only (incl. unreadable); 111 skipped (talks, listings, works not his); 435 card quotes verified (2026-11-20). 47 of the 115 are manuscripts, preprints, arXiv versions, a report or BARON manual editions; cited pages are those of the version read [08 §1]. ([full evidence](#honest-boundary))
+
+- **No first-person account of method or supervision.** His voice comes from co-signed prefaces, review conclusions, editorials, talk abstracts, the firm-authored BARON manual, one press article and two machine-captioned talks (UConn 2017, TAMU 2025), whose quotes are marked ASR and unchecked against audio [02 Gaps]; the sole-authored 2004 review comes closest [S002 manuscript p. 18].
+
+- **Not read in full text**: Ryoo & Sahinidis 1995 and 1996 and the 1996 BARON note [S008; S013; S004]; the 2002 book [S005]; Cozad et al. 2014 [S009]; the 2018 symbolic-regression MINLP [S055]; Khajavirad & Sahinidis 2018 [S030]; Kılınç & Sahinidis 2018 [S027]; Zhang & Sahinidis 2025 [S083]; the group's own DFO algorithms [S121; S180]; BAM (slides only); nothing before 1996 [08 §11].
+
+- **Research date**: 2026-11-20 (deep reading; web research 2026-10-10). Sahinidis is active (BAM, BARON releases, new preprints in the last year); later work is not covered. Update this skill periodically, at least yearly.
+
 <a id="corrections"></a>
 
 ## Corrections from the full texts
@@ -1858,6 +2257,16 @@ This skill is distilled from public information and has these limits:
 - SKILL.md keeps the short list (house format: a corrections list near the Honest Boundary, one line each) and corrects it: Methods 1, 3, 5 now say what is read and what is still abstract-level (1995–96 [S008; S013], 2014 [S009], 2018 [S030]), the bare [S003] now [S003 pp. 1–2]; Method 2's *code authorship partly documented [S212 pp. 9–10]* → *TOF staff first-author the BARON-internal papers [S212 p. 1; S239 p. 1], code authorship undocumented*; the Honest Boundary line cites the practice [S119 preprint p. 18] instead of the statement [S002 manuscript p. 18]; the Workflow B1 step 3 line + [S165 manuscript p. 11].
 - Where items landed, changed at review: item 6 → Method 5 Limitations, restored ([Method 5](#method-5)); item 15 → Workflow B1 step 3 (Heuristic 11 written into the step); item 4 → Method 1 Limitations with the abstract-level clause restored ([Method 1](#method-1)).
 
+### Second pass (2026-11-28)
+
+- New line *Second pass (2026-11-28), marked in place*: the corrections and updates are marked where they stand in SKILL.md; their sources, card by card, are in the sections above (Method 1, Method 2, Method 3, Method 5, inner tensions, the three anatomies, trajectory, Roundtable Card) and in 08 §12.4, which lists each with the old text, the finding and the change. The first-pass line *Methods 1, 3, 5* gained *(all but S008 read in the second pass)*, so that the list does not contradict the new line; at review its *still abstract-level: …* became *abstract-level until 2026-11-28: …; only S008 still is*, which no longer calls read works abstract-level (the first-pass wording is kept verbatim below). Also at review: *(updated)* markers on Method 2 step 3 (*2014–2026* → *2013–2026*), Method 5 Limitations (the 2018-abstract clause, now 2013 report clauses) and Method 6 Say–do (four full texts → six, S138 out of the abstracts), and the new line names Methods 1–3, 5 and 6. Three corrections concern cards, not SKILL.md: S178 is not S004's report version (Anatomy, branch-and-reduce); S138's Theorem 7 rests on a counting step its own rule does not ensure (Method 6); the c4-01 card's *probably the journal form of the 1995 report S178* (Anatomy, branch-and-reduce).
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+- Methods 1, 3, 5: "not read" → read [S077 p. 15; S006 p. 15; S039 manuscript pp. 7–9; S003 pp. 1–2]; still abstract-level: 1995–96 [S008; S013], 2014 [S009], 2018 [S030].
+
 <a id="rejected"></a>
 
 ## Rejected updates (08 §10)
@@ -1885,6 +2294,10 @@ This skill is distilled from public information and has these limits:
 
 - Item 7: the verdict *inside Method 3's own scope clause* holds for S086 only; S181 and S183 are kept as marked contradictions, the range of co-signed work rather than a change of method ([Method 3](#method-3)). Method 3 is still not deleted or narrowed, as item 7 rejects.
 - Item 4 now lands in Method 5's *Different from standard practice* line and quick-check item 7; the warning sign of the same name left the taste list to keep the criteria at eight ([warning signs](#taste-warnings)).
+
+### Second pass (2026-11-28)
+
+- Rejected in the second pass (08 §12.9): promoting *failure case of the standard decomposition, explained before the fix* (four full texts, S021, S054, S023, H027) or *finite branching* (now stated) to a method; a heuristic from *exactness map first* or *recognize structure in the solver's own reformulation*; citing S138's Theorem 7 as proved; carrying the cards' notes on internal inconsistencies into SKILL.md (house rule); using X001 or X002 as his own voice; updating the front-matter description (not allowed at this step); a *Latest* item (no new work after October 2025).
 
 <a id="claim-audit"></a>
 
@@ -1918,6 +2331,16 @@ Turns follow institutional moves and funding with a 1-3 year lag; the engine sta
 
 - Method 2: TOF staff first-author the BARON-internal papers [S212 p. 1; S239 p. 1], code authorship undocumented; the fixed protocol dates from the 2010s [S006 pp. 22–26].
 
+## Claim audit, second pass (2026-11-28)
+
+Two independent auditors judged 20 clauses that the second pass wrote (12 in SKILL.md, 8 in this ledger; seed 2, drawn from the 469 page-cited clauses on lines the pass added or changed) against their cards ([10-claim-audit.md](10-claim-audit.md)): 18 supported, 2 partial, 0 unsupported. k = 8 was narrowed in SKILL.md; k = 19 is a line of this ledger (Heuristic 4, second pass), kept, with the wording checked in the thesis text and the check noted on the line. The SKILL.md line as it stood before the audit:
+
+### Before the second claim audit (moved verbatim)
+
+**Signature Work Anatomy, branch and reduce, Key insight (k = 8: the S077 card has the reduction at every node and its validity against the incumbent, pp. 12, 15–16, 19–21, but records that the manual gives no convergence statement, p. 24)**
+
+- **Key insight** (updated: read in the May 1995 preprint): range contraction from duals and the incumbent at every node, valid against the incumbent, so convergence is inherited [S013 preprint pp. 5–15]; restated in the 2000 manual [S077 pp. 12, 15, 20–21] and in 2004, where the 1996 cut is the same or weaker [S006 p. 15]; the 1995 paper is abstract-level [S008]. **Minimum evidence**: Ryoo's MS thesis on range reduction [01 SW1] (year disputed: 1994 in the preprint [S013 preprint p. 33], 1995 in the CV).
+
 <a id="sources"></a>
 
 ## Sources
@@ -1930,11 +2353,23 @@ Turns follow institutional moves and funding with a 1-3 year lag; the engine sta
 
 Research notes [01](01-publications.md)-[06](06-trajectory.md) (see How to Use) hold the full reference lists with titles. Papers carry their DOI or arXiv id where the body cites them; this appendix keeps only the identifiers of sources the body names by short name.
 
+### Second pass (2026-11-28)
+
+- *Deep reading* line: + *second pass 2026-11-28*; 294 → 330 card entries. *Stated methodology and process evidence*: + Khajavirad's 2011 thesis with its URL beside Nohra's, and a pointer to RESOURCES rows 341–372 for the URLs of the 1995 documents, the course material and the talk decks.
+
+### Before the second pass (moved verbatim)
+
+The SKILL.md lines this pass changed, as they stood at its start (2026-11-28, before any edit); links re-pointed to work from this folder. The changed lines are in SKILL.md.
+
+**Deep reading (2026-11-20)**: [papers/INDEX.md](../sources/papers/INDEX.md) (full-text index); [07-paper-cards.md](07-paper-cards.md) (294 card entries; batches in `cards/`); [08-deep-reading-synthesis.md](08-deep-reading-synthesis.md); [09-evidence-ledger.md](09-evidence-ledger.md); [technique catalog](../technique-catalog.md).
+
+- Nohra, PhD thesis, CMU (2020), doi:10.1184/R1/12584804.v1
+
 <a id="card-key"></a>
 
 ## Card key
 
-Every card id cited in SKILL.md, this ledger or the technique catalog: year, title (as on the card), deepest read level and its batch file in `cards/`. Abstract-, metadata-level and unreadable cards are cited by id only.
+Every card id cited in SKILL.md, this ledger or the technique catalog: year, title (as on the card), deepest read level and its batch file in `cards/`. Regenerated on 2026-11-28 after the second pass (from the digests, by script). Abstract-, metadata-level and unreadable cards are cited by id only.
 
 | Card | Year | Title | Read level | Batch |
 |---|---|---|---|---|
@@ -1945,35 +2380,51 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | H011 | 2018 | Announcement: Howard Rosenbrock Prize 2017 | full | s06 |
 | H012 | 2021 | Announcement: Howard Rosenbrock Prize 2020 | full | s08 |
 | H013 | 2014 | Cooling Crystallization Solvent Design | full | s05 |
+| H014 | 2003 | Global Optimization with Baron | full | c4-06 |
+| H015 | 2002 | Global Optimization and Constraint Satisfaction: The Branch-and-Reduce Approach (talk slides) | full | c4-04 |
+| H017 | 2002 | Global optimization course notes, lecture 1: global versus local optimality, application problems, convex sets and functions | full | c4-04 |
+| H018 | 2002 | Global optimization course notes, lecture 2: stochastic versus deterministic methods, convex outer-approximation, branch and bound, finiteness, branch-and-reduce | full | c4-04 |
+| H019 | 2002 | Global optimization course notes, lecture 3: acceleration techniques, BARON core and user modules, algorithmic options, available software | full | c4-05 |
+| H020 | 2002 | Global Optimization: Theory, Algorithms, Software, Applications (course slides) | full | c4-05 |
+| H021 | 2002 | Range reduction and probing (course slides) | full | c4-05 |
+| H022 | 2002 | Applications of global optimization (course slides) | full | s4-02 |
+| H023 | 2017 | The ALAMO approach to machine learning: Best subset selection, adaptive sampling, and constrained regression (talk slides) | full | s4-02 |
+| H024 | 2021 | Spectral relaxations for global optimization of mixed-integer quadratic programs (talk slides) | partial | s4-02 |
+| H025 | 2013 | ALAMO user manual and installation guide v. 2013.10.0 | full | s4-02 |
+| H026 | 2015 | ALAMO user manual and installation guide v. 2015.9.18 | full | s4-02 |
+| H027 | 1996 | Recourse properties of process planning under uncertainty | full | c4-01 |
+| H028 | 1997 | Computational complexity of the process planning problem | full | c4-02 |
 | S001 | 2013 | Derivative-free optimization: a review of algorithms and comparison of software implementations | full | c03 |
 | S002 | 2004 | Optimization under uncertainty: state-of-the-art and opportunities | full | c01 |
 | S003 | 2005 | A polyhedral branch-and-cut approach to global optimization | full | c02 |
-| S004 | 1996 | BARON: A general purpose global optimization software package | abstract | a2-01 |
+| S004 | 1996 | BARON: A general purpose global optimization software package | full | c4-01 |
 | S005 | 2013 | Convexification and global optimization in continuous and mixed-integer nonlinear programming: theory, algorithms, software, and applications | abstract | a2-04 |
 | S006 | 2004 | Global optimization of mixed-integer nonlinear programs: A theoretical and computational study | full | c01 |
 | S007 | 2016 | Simulation optimization: a review of algorithms and applications | full | c03 |
 | S008 | 1995 | Global optimization of nonconvex NLPs and MINLPs with applications in process design | abstract | a2-01 |
-| S009 | 2014 | Learning surrogate models for simulation‐based optimization | abstract | a2-04 |
+| S009 | 2014 | Learning surrogate models for simulation‐based optimization | full | c4-08 |
 | S010 | 2002 | A critical review and annotated bibliography for heat exchanger network synthesis in the 20th century | full | c3-01 |
 | S012 | 2005 | BARON 7.2.5: Global optimization of mixed-integer nonlinear programs | full | c02 |
-| S013 | 1996 | A branch-and-reduce approach to global optimization | abstract | a2-01 |
+| S013 | 1996 | A branch-and-reduce approach to global optimization | full | c4-02 |
 | S014 | 2004 | A finite branch-and-bound algorithm for two-stage stochastic integer programs | full | c02 |
 | S015 | 2011 | GPU-BLAST: using graphics processors to accelerate protein sequence alignment | full | c02 |
 | S017 | 2017 | The ALAMO approach to machine learning | full | c04 |
 | S018 | 2011 | Semidefinite relaxations for quadratically constrained quadratic programming: A review and comparisons | full | c03 |
+| S019 | 1998 | Robust process planning under uncertainty | full | c4-02 |
+| S021 | 1989 | Optimization model for long range planning in the chemical industry | full | c4-01 |
 | S022 | 2016 | Computer-aided molecular design: An introduction and review of tools, applications, and solution techniques | full | c04 |
-| S023 | 1991 | Convergence properties of generalized Benders decomposition | abstract | a2-01 |
+| S023 | 1991 | Convergence properties of generalized Benders decomposition | full | c4-01 |
 | S024 | 2001 | Computational complexity of heat exchanger network synthesis | full | c01 |
 | S025 | 1999 | A Lagrangian approach to the pooling problem | full | c3-01 |
 | S027 | 2018 | Exploiting integrality in the global optimization of mixed-integer nonlinear programming problems with BARON | abstract | a2-05 |
 | S028 | 2002 | Convex extensions and envelopes of lower semi-continuous functions | full | s3-01 |
 | S029 | 2003 | An approximation scheme for stochastic integer programs arising in capacity expansion | full | s02 |
-| S030 | 2018 | A hybrid LP/NLP paradigm for global optimization relaxations | abstract | a2-05 |
+| S030 | 2018 | A hybrid LP/NLP paradigm for global optimization relaxations | full | c4-09 |
 | S031 | 2019 | QPLIB: a library of quadratic programming instances | full | c05 |
 | S032 | 2001 | Semidefinite relaxations of fractional programs via novel convexification techniques | full | s3-01 |
 | S034 | 2020 | Or-gym: A reinforcement learning library for operations research problems | full | s07 |
 | S035 | 2003 | Design of alternative refrigerants via global optimization | full | s02 |
-| S036 | 1991 | Reformulation of multiperiod MILP models for planning and scheduling of chemical processes | abstract | a2-01 |
+| S036 | 1991 | Reformulation of multiperiod MILP models for planning and scheduling of chemical processes | full | s4-01 |
 | S038 | 2019 | Mixed-integer nonlinear programming 2018 | full | s06 |
 | S039 | 2015 | A combined first-principles and data-driven approach to model building | full | s05 |
 | S041 | 1997 | Process planning in a fuzzy environment | abstract | a2-01 |
@@ -1982,15 +2433,16 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S046 | 2017 | Domain reduction techniques for global NLP and MINLP optimization | full | c05 |
 | S047 | 2008 | A branch-and-bound algorithm for the continuous facility layout problem | abstract | a2-03 |
 | S048 | 2013 | Optimization‐based framework for computer‐aided molecular design | abstract | a2-04 |
-| S051 | 1995 | Global optimization algorithms for chip layout and compaction | abstract | a2-01 |
+| S051 | 1995 | Global optimization algorithms for chip layout and compaction | partial | s4-01 |
 | S052 | 2013 | Uncertainty Quantification in CO2 Sequestration Using Surrogate Models from Polynomial Chaos Expansion | full | s04 |
 | S053 | 2002 | Global optimization of 0-1 hyperbolic programs | full | s3-01 |
-| S054 | 1992 | Reformulation of the multiperiod MILP model for capacity expansion of chemical processes | abstract | a2-01 |
+| S054 | 1992 | Reformulation of the multiperiod MILP model for capacity expansion of chemical processes | full | s4-01 |
 | S055 | 2018 | A global MINLP approach to symbolic regression | abstract | a2-05 |
 | S058 | 2000 | Applications of global optimization to process and molecular design | full | s01 |
-| S059 | 2015 | Global optimization of nonconvex problems with multilinear intermediates | abstract | a2-04 |
+| S059 | 2015 | Global optimization of nonconvex problems with multilinear intermediates | full | c4-08 |
 | S060 | 2013 | Convex envelopes generated from finitely many compact convex sets | abstract | a2-04 |
 | S061 | 1995 | Heuristic bounds and test problem generation for the time-dependent traveling salesman problem | abstract | a2-01 |
+| S062 | 1991 | Multiperiod investment model for processing networks with dedicated and flexible plants | full | s4-01 |
 | S063 | 2022 | Review and comparison of algorithms and software for mixed-integer derivative-free optimization | full | c06 |
 | S067 | 2012 | Convex envelopes of products of convex and component-wise concave functions | abstract | a2-04 |
 | S068 | 2006 | Residue-rotamer-reduction algorithm for the protein side-chain conformation problem | abstract | a2-03 |
@@ -1999,14 +2451,14 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S071 | 2007 | A reduction-based exact algorithm for the contact map overlap problem | abstract | a2-03 |
 | S073 | 2007 | In vivo performance of implantable biodegradable preparations delivering Paclitaxel and Etanidazole for the treatment of glioma | abstract | a2-03 |
 | S074 | 2018 | Optimization of circuitry arrangements for heat exchangers using derivative-free optimization | full | s06 |
-| S077 | 2000 | BARON—Branch and reduce optimization navigator | partial | s01 |
+| S077 | 2000 | BARON—Branch and reduce optimization navigator | full | c4-03 |
 | S079 | 1999 | Globally optimal robust process control | full | s01 |
 | S083 | 2025 | Solving continuous and discrete nonlinear programs with BARON | abstract | a2-06 |
 | S084 | 2019 | Tuning BARON using derivative-free optimization algorithms | full | s07 |
 | S086 | 2022 | Data-driven strategies for extractive distillation unit optimization | abstract | a2-06 |
 | S088 | 2000 | Analytical investigations of the process planning problem | abstract | a2-02 |
 | S090 | 2020 | On the impact of running intersection inequalities for globally solving polynomial optimization problems | full | s08 |
-| S093 | 1996 | Planning of chemical process networks via global concave minimization | abstract | a2-01 |
+| S093 | 1996 | Planning of chemical process networks via global concave minimization | full | s4-02 |
 | S095 | 2004 | BARON: The GAMS solver manual | full | s02 |
 | S097 | 2005 | Baron | partial | s03 |
 | S101 | 2002 | Product disaggregation in global optimization and relaxations of rational programs | full | s02 |
@@ -2014,7 +2466,7 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S104 | 2019 | Automated learning of chemical reaction networks | full | s07 |
 | S106 | 2014 | Global optimization of general non-convex problems with intermediate bilinear substructures | abstract | a2-04 |
 | S108 | 2022 | Deterministic symbolic regression with derivative information: General methodology and application to equations of state | full | c06 |
-| S109 | 2014 | Relaxations of factorable functions with convex-transformable intermediates | partial | s05 |
+| S109 | 2014 | Relaxations of factorable functions with convex-transformable intermediates | full | c4-08 |
 | S112 | 2018 | BARON user manual | full | s06 |
 | S114 | 2017 | Bounds tightening based on optimality conditions for nonconvex box-constrained optimization | abstract | a2-05 |
 | S116 | 2021 | Spectral relaxations and branching strategies for global optimization of mixed-integer quadratic programs | full | s08 |
@@ -2029,8 +2481,9 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S131 | 2017 | Deletion presolve for accelerating infeasibility diagnosis in optimization models | abstract | a2-05 |
 | S133 | 2022 | SDP-quality bounds via convex quadratic relaxations for global optimization of mixed-integer quadratic programs | full | c06 |
 | S134 | 2020 | GPU parameter tuning for tall and skinny dense linear least squares problems | full | s08 |
-| S138 | 1997 | Bridging the gap between heuristics and optimization: Capacity expansion case | abstract | a2-02 |
+| S138 | 1997 | Bridging the gap between heuristics and optimization: Capacity expansion case | full | s4-02 |
 | S147 | 2021 | Active metric learning for supervised classification | metadata | a2-05 |
+| S158 | 2021 | A triangulation and fill-reducing initialization procedure for the simplex algorithm | full | s4-02 |
 | S159 | 2015 | BARON user manual v. 15.6. 5 | full | s05 |
 | S160 | 2012 | SAS-Pro: Simultaneous residue assignment and structure superposition for protein structure alignment | full | s04 |
 | S161 | 2008 | SnB version 2.3: triplet sieve phasing for centrosymmetric structures | full | s03 |
@@ -2041,6 +2494,7 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S173 | 2012 | Computational tools for accelerating carbon capture process development | full | s04 |
 | S174 | 2011 | An integer programming approach to DNA sequence assembly | abstract | a2-03 |
 | S176 | 1997 | Globally optimal robust control of large scale sheet and film processes | abstract | a2-02 |
+| S178 | 1995 | BARON: An all-purpose global optimization software package | full | s4-01 |
 | S179 | 2022 | Transfer learning in information criteria-based feature selection | partial | s09 |
 | S180 | 2021 | Decomposition in derivative-free optimization | abstract | a2-06 |
 | S181 | 2020 | An industrial application of deep reinforcement learning for chemical production scheduling | full | s08 |
@@ -2051,6 +2505,7 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S189 | 2025 | Constructing tight quadratic relaxations for global optimization: II. underestimating difference-of-convex (DC) functions | full | c08 |
 | S190 | 2025 | New bounds and formulations for the deterministic global optimization of Lennard–Jones clusters | full | c09 |
 | S191 | 2020 | BARON user manual v. 2021.1.13 | full | s08 |
+| S194 | 2003 | Global optimization with GAMS/BARON | full | c4-06 |
 | S195 | 2013 | Developing Surrogate Models for CO2 Sequestration Using Polynomial Chaos Expansion | full | s04 |
 | S198 | 2005 | Polynomial-time algorithms for the integer minimal principle for centrosymmetric structures | full | s03 |
 | S204 | 2009 | Stabilizing controller design and the belgian chocolate problem | full | s04 |
@@ -2073,7 +2528,7 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S243 | 2023 | Optimizing the designs and operations of water networks: A decomposition approach | full | s09 |
 | S249 | 2017 | Evaluation and demonstration of commercialization potential of CCSI tools within gPROMS advanced simulation platform | partial | s06 |
 | S254 | 2010 | Exploiting physical properties in protein structure alignment | full | s04 |
-| S263 | 1989 | MINLP model for multiproduct scheduling on continuous parallel lines | abstract | a2-01 |
+| S263 | 1989 | MINLP model for multiproduct scheduling on continuous parallel lines | full | s4-01 |
 | S269 | 2026 | Speeding Up Mixed-Integer Programming Solvers with Sparse Learning for Branching | full | c11 |
 | S270 | 2026 | Algorithm-guided experimentation for autonomous AI systems in self-driving laboratories | full | c11 |
 | S271 | 2026 | MINLP for regularized symbolic regression with applications to data-driven discovery of physical laws | full | c11 |
@@ -2096,3 +2551,5 @@ Every card id cited in SKILL.md, this ledger or the technique catalog: year, tit
 | S382 | 1999 | CAST Division of AIChE-1999 Executive Committee | full | s01 |
 | S387 | 2026 | MINLP for regularized symbolic regression with applications to data-driven modeling of critical minerals processes | full | s10 |
 | S388 | 2024 | The Treewidth-Convex HullTheorem and DP for Cut Generation in MINLP | full | s10 |
+| X001 | 2020 | Novel Relaxation Techniques for Global Optimization of NLPs and MINLPs | full | b4-01 |
+| X002 | 2011 | Convexification Techniques for Global Optimization of Nonconvex Nonlinear Optimization Problems | full | c4-07 |

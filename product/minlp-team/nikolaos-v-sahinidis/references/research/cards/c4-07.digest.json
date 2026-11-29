@@ -1,0 +1,116 @@
+[
+  {
+    "id": "X002",
+    "year": "2011",
+    "title": "Convexification Techniques for Global Optimization of Nonconvex Nonlinear Optimization Problems",
+    "read_level": "full",
+    "contribution": "Khajavirad's 2011 CMU mechanical-engineering thesis, co-advised by Michalek and Sahinidis, has four parts. It gives relaxations for convex-transformable intermediates (the thesis version of S109). It writes convex envelopes as convex programs when the generating set is a finite union of compact convex sets, with closed forms for products of convex and component-wise concave functions (the only open text of S060 and S067). It adds a Lagrangian-decomposition branch-and-bound for quasi-separable design problems that beats all-in-one BARON as the instances grow (the thesis version of [22], without Sahinidis).",
+    "problem_entry": "Factorable programming is 'easy to automate' but 'often leads to weak relaxations' (pp. 5, 13). Generalized convexity, unused because whole problems are not generalized convex, is entered at the level of a decomposition's building blocks (pp. 13, 16-17). Envelopes of the summands give a '(possibly tight)' underestimator (pp. 14-15). A census of GLOBALLib and MINLPLib (three classes roughly 60% of primitive functions, class 2 roughly 45% of nonconvex ones) picks the class (p. 54). The design applications of the co-advisor supply the pull (pp. 6, 15).",
+    "key_idea": "Ch 2: relax phi(x) <= t as G(phi(x)) <= conc G(t), tightest with the least convexifying G* (Prop 2.7, Cor 2.4, pp. 22-24). Ch 3: with a finite-union generating set the envelope is the perspective program CX (pp. 51-52). For f(x)g(y) with power or exponential f and component-wise concave g, submodular and monotone at the vertices, the multipliers of conv g stay optimal and independent of x, giving closed forms (Thms 3.1, 3.3, pp. 60, 66-67). Ch 4 does the same for g changing sign, convexifying first over the negative vertices (pp. 98-100). Ch 5: Lagrangian decomposition with BARON on the blocks (pp. 121-124). Closed forms are wanted because CX/CN are non-differentiable at their optima (pp. 52-53, 99).",
+    "assumptions": "Ch 2: continuous phi on a convex set, increasing G, C2 for the characterization (pp. 18, 20). The dominance results need zero lower bounds or equal normalized bounds, nonnegative exponents, and groups of at most two (pp. 31, 35-36). Ch 3-4: lsc phi with a generating set that is a finite union of compact convex sets, which fails for x^2 y on a non-box domain (p. 53). Boxes; f nonnegative convex of power or exponential form, univariate and monotone in Ch 4 (pp. 55-56, 96). g component-wise concave, a recognizable sufficient condition (Remark 4.1, p. 106), submodular and monotone at the vertices or flipped into that case (pp. 69-70). Ch 5: additive objective and links, fixed platform, depth-first search, 0.01% and 0.1% tolerances (pp. 121-126, 131).",
+    "proof_devices": [
+      "G-convexity composition calculus carried to least convexifying transformations (Props 2.1-2.4, Cor 2.1, pp. 18-20)",
+      "augmented Hessian grad2 phi + rho grad phi grad phi^T, rho0 as a supremum and the ODE for G* (eqs. 2.3-2.5, p. 21); principal-minor signs for signomials (pp. 25-28)",
+      "dominance by the curvature of F = G2 o G1^-1, hence the least transformation is tightest (Prop 2.8, Cor 2.4, pp. 23-24)",
+      "closed-form gap functions; max-gap problem reduced to a univariate concave maximization (eqs. 2.10, 2.23, 2.29-2.33, pp. 24, 29-32)",
+      "a proof that the old relaxation wins: the standard signomial overestimator dominates when I1 is empty or one negative exponent dominates (Prop 2.11, pp. 29-30)",
+      "exchange argument for the optimal pairing of exponents, smallest with largest (Prop 2.14, pp. 35-36)",
+      "generating set by Caratheodory, the exclusion criterion of [62] and transmission of extremality to faces (pp. 51, 53)",
+      "perspective substitution x^i = lambda_i z^i turning the envelope problem into the convex program CX (p. 52)",
+      "partial minimization by KKT, leaving a multiplier problem whose optimality at the vertex multipliers (Lovasz extension on Kuhn's triangulation) is submodularity of a derived vertex function (eq. 3.12, pp. 58-60)",
+      "case analysis over active-bound partitions I1, I2, I3 with phi_r inequalities and a continuity argument for the limiting partition (pp. 60-66)",
+      "exponential case as the r -> 0 limit of phi_r(x) = (x^r - 1)/r (eq. 3.13, pp. 60, 66-69)",
+      "coordinate flip T(y_k) = ybar_k + ylow_k - y_k into the monotone case (Remark 3.1, pp. 69-70)",
+      "bivariate classification by the sign of delta(g) and the vertex ordering (Lemma 3.3, pp. 80-82)",
+      "submodularity via a continuous concave nondecreasing extension and Topkis's composition lemma (eqs. 4.13, 4.24, pp. 101, 105-106)",
+      "monotone f gives opposite signs in the KKT system, so no interior optimum and CN reduces to LPs over regions (eqs. 4.9-4.11, pp. 100-101)",
+      "weak duality, separable dual and diminishing-step subgradients from [7] (pp. 122-123)"
+    ],
+    "experiments": "Ch 2: Table 2.1, nine G-concave signomials, average max-gap reduction 21.42-80.71% over five random boxes (p. 33); Table 2.2, twelve RT cases, 10.50-44.37% (p. 37); plots up to 99% (p. 44); no solver. Ch 3-4: thirteen examples give the percent of the factorable gap closed as contours, with maxima of 50-90%, some against baselines with envelopes not in current solvers (pp. 71-117). Ch 5: two literature motor designs re-solved by BARON at 0.01% (Table 5.1, pp. 126-127). 5-20 products: BARON 26, 690, 2725 s and no feasible point at 20, against 31, 77, 108, 156 s for the proposed method (Table 5.2, p. 128); root bounds within 1% against far weaker factorable ones (Table 5.3, p. 128). Weight scale: BARON at a 32.1% gap after 24 h, against 0.1% in 4 h 26 min (pp. 131-132). No machine, versions or seeds are reported.",
+    "positioning": "Builds on McCormick and BARON [36, 49, 63, 64], Tawarmalani-Sahinidis envelopes [61, 62], the perspective and disjunctive line (Balas, Ceria-Soares, Stubbs-Mehrotra, Grossmann-Lee, Frangioni-Gentile, Gunluk-Linderoth) and Tawarmalani et al. [58-60] (pp. 13, 48-53). It claims to be 'provably tighter' than signomial transformation schemes (p. 17) and to unify the non-polyhedral envelope results (p. 50). It credits by subsumption: Schaible (pp. 28, 40) and [58] 'For completeness' (pp. 75-76). Ch 5 is set against local and GA design methods (pp. 120, 124). 9 of 67 references carry Sahinidis's name (my count, pp. 135-139).",
+    "writing": "Stapled papers: Chapters 3-4 open with the S060 and S067 abstracts almost verbatim (pp. 48, 95). It uses WM1 (p. 17) and WM3 (Figs 2.1-4.4). The body reports losses (Prop 2.11, p. 29; pp. 32, 70, 86-87), but the conclusions overreach. They say 'In all instances ... considerably tighter' (pp. 47, 133), 'all taken from real-world applications' (p. 134) and 'would have an immediate impact' with no solver run (p. 134). BARON 'increases exponentially' is read from three sizes (p. 132). The library shares drift between 30%, 45% and 60% with no counting rule (pp. 15, 54, 96, 134).",
+    "limits_future": "Stated: no solver integration for Chapters 2-4 (pp. 47, 93-94, 118, 134); restrictive bounds (pp. 31, 36); the finite-union assumption (p. 53); non-differentiability and exponential size of CX (pp. 52-53, 99); the global guarantee is costlier than local solvers (p. 132). Future: quasi-convex lifting inequalities, the other two classes, ANN training and portfolios, Lagrangian bounding in general solvers (pp. 133-134). Unstated: hand-picked functions and boxes, no time counts, one instance per size, no computing environment. Later: the journal S109 adds one BARON 9.3 example (card S109, pp. 31-32), and S144 (2018, abstract) puts convex-transformable cuts into BARON.",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Closed-form envelopes replace an unreliable nonlinear subproblem. The perspective program is non-differentiable where multipliers vanish, its optima sit there over large regions and its size grows exponentially, so gradient-based solvers 'cannot be easily employed'. The envelopes are framed as cutting planes for polyhedral factorable solvers, and RT stays low-dimensional for them (step 2).",
+        "pages": "pp. 5, 13, 33, 52-53, 99, 134"
+      },
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Weak voice (Chapter 5 is the thesis version of [22], without Sahinidis). Lagrangian bounds that are more expensive than factorable ones are accepted because they cut total time. Root bounds come within 1% of the optimum, and the 20-product case solves in 156 s where all-in-one BARON found no feasible point.",
+        "pages": "pp. 127-128"
+      },
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "Chapters 2-4 rank relaxations by gap closed alone (maximum-gap reduction, percent of gap closed) on hand-picked functions and boxes. There are no time, node or failure counts and no solver run; pricing is deferred to future work, as in the journal S109.",
+        "pages": "pp. 33, 37, 47, 71, 93-94, 110, 118, 134"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Paper before code: no relaxation of the thesis runs in BARON. The journal S109 later adds one BARON 9.3 example, and S144 (2018, another student) implements convex-transformable cuts. Chapter 5 builds its own branch-and-bound outside BARON, with BARON as the block solver and the baseline, so Workflow F step 4 (thesis lands as a module) holds only years later.",
+        "pages": "pp. 47, 94, 118, 122-127, 134"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Early form extended to 2009-2011 (weak voice, Chapter 5). The literature's own two motor-family designs, by physical programming and by GA, are re-solved to certified optimality by BARON at 0.01%, and their losses are reported in mass and efficiency, with no library and no portfolio. The public libraries serve as a census of functional forms, not as a test set.",
+        "pages": "pp. 54, 126-127"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Library statistics justify the special class",
+        "evidence": "A census of GLOBALLib and MINLPLib picks which envelopes to derive. Three classes are roughly 60% of the primitive functions, and products of nonnegative convex and component-wise concave functions roughly 45% of the nonconvex ones, so Chapters 3-4 take that class. The envelopes cover 'over 30%'. This is the third distinct work after S090 and S211; the counting rule is not stated and the denominators drift.",
+        "pages": "pp. 15, 54-55, 96, 134"
+      },
+      {
+        "pattern": "Generating-set recipe for envelopes",
+        "evidence": "Carathéodory, then exclusion of non-PSD interior points and transmission of extremality to faces to find the generating set. A finite union of compact convex sets then turns the envelope into the perspective convex program CX, and for box products the vertex multipliers of conv g are tested by submodularity.",
+        "pages": "pp. 51-60"
+      },
+      {
+        "pattern": "Failure case of the standard decomposition, explained before the fix",
+        "evidence": "All-in-one BARON time grows from 26 s to 2725 s and finds no feasible point at 20 products. This is explained by root bounds (factorable 0.015 against an optimum of 6.646; Lagrangian within 1%) before the Lagrangian fix. Chapter 3 likewise explains why sequential convexification blows up before the joint treatment. Weak voice for Chapter 5.",
+        "pages": "pp. 56, 127-128"
+      },
+      {
+        "pattern": "Add, don't replace: combine non-dominating relaxations",
+        "evidence": "Neither the transformation nor the standard signomial overestimator dominates, so 'include both relaxations', and including both gives an even tighter integrated relaxation. This is the thesis version of S109: do not count it as another paper.",
+        "pages": "pp. 32, 45"
+      },
+      {
+        "pattern": "Decompose for the bound, with a general global solver on the blocks",
+        "evidence": "The mirror of the incumbent-side decomposition of Workflow B1 step 3. A Lagrangian dual splits the model, BARON solves each block globally, a local solver supplies incumbents, and the scheme beats all-in-one BARON as size grows. Weak: from [22], Khajavirad and Michalek 2009, without Sahinidis.",
+        "pages": "pp. 119-124, 127-132"
+      }
+    ],
+    "transferable": [
+      "Before deriving relaxations, count the nonconvex expressions of GLOBALLib and MINLPLib by functional class and attack the largest class; state the counting rule and keep one denominator (pp. 15, 54, 134).",
+      "Envelope recipe: find the generating set by excluding non-PSD interior points and using transmission of extremality to faces (p. 53). If it is a finite union of compact convex sets, write the perspective program CX (p. 52). Partially minimize over the copies by KKT and test whether the vertex multipliers of conv g stay optimal through submodularity of a derived vertex function (eq. 3.12, pp. 58-60).",
+      "When an exact relaxation is a convex program that is non-differentiable at its optimum (a perspective at lambda = 0), solve it in closed form for the structured class instead of calling an NLP solver at nodes (pp. 52-53, 99).",
+      "Get the exponential-form theorem as the r -> 0 limit of the power-form proof with phi_r(x) = (x^r - 1)/r (eq. 3.13, pp. 60, 66-69); move a function into the covered monotone case by the flip T(y_k) = ybar_k + ylow_k - y_k (Remark 3.1, pp. 69-70).",
+      "To prove a vertex function submodular, build a continuous concave nondecreasing extension over an interval containing its values and apply Topkis's composition lemma (pp. 101, 105-106).",
+      "Strengthen the baseline before comparing: build the old scheme with the best envelopes available, even ones not implemented in current solvers, and compare with both aggregated and disaggregated decompositions (pp. 77, 93, 111, 115).",
+      "Report the percent of the old gap closed, (conv phi - phi_old)/(phi - phi_old) x 100%, as a contour map on a two-dimensional slice (p. 71; Figs 3.1-4.4).",
+      "Quasi-separable models: copy the linking variables and relax consistency by multipliers. Solve the blocks globally inside a diminishing-step subgradient loop for the bound, take incumbents from a local solve at the dual point, and branch on the linking variable with the largest variance across its copies at their mean (pp. 121-124).",
+      "Before arguing for global optimization in an application field, re-solve the field's published designs to certified optimality and report the losses in its units; check the percentage bases, since the GA mass is 10.2% above the optimum, not 9.2% (pp. 126-127, Table 5.1, my arithmetic).",
+      "When a general solver stalls with size, tabulate its root bound against your method's and the optimum, size by size (Table 5.3, p. 128)."
+    ],
+    "coauthors": "Aida Khajavirad (sole author, PhD student, B.S. Mechanical Engineering, University of Tehran); advisors Jeremy J. Michalek and Nikolaos V. Sahinidis; committee John Hooker and Kenji Shimada (pp. 2, 6). Chapters 2-4 are papers with Sahinidis ([23] with Michalek, [25], [26]); Chapter 5 is [22] with Michalek only (p. 136).",
+    "quotes": [
+      {
+        "text": "While it is easy to automate, this factorable programming technique often leads to weak relaxations.",
+        "page": 13
+      },
+      {
+        "text": "Thus, efficient gradient-based convex solvers cannot be easily employed to solve Problem CN.",
+        "page": 99
+      }
+    ]
+  }
+]

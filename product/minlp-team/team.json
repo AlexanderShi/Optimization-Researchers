@@ -61,7 +61,12 @@
    "homepage": "https://sahinidis.coe.gatech.edu/",
    "chase_hints": [
     "publications on his group site https://sahinidis.coe.gatech.edu/",
-    "BARON documentation and reference list at https://minlp.com/"
+    "BARON documentation and reference list at https://minlp.com/",
+    "CMU KiltHub (CMU Engineering Design Research Center reports of 1989-91 and CMU PhD theses he advised): kilthub.cmu.edu answers 403 to scripts, so use the public figshare API: POST https://api.figshare.com/v2/articles/search with {\"search_for\": \"<title words>\"}, then GET https://api.figshare.com/v2/articles/<id> for files[].download_url (ndownloader.figshare.com); the PDFs open with a CMU Libraries copyright notice page",
+    "OSTI.gov for DOE-funded work (CCSI, IDAES, NETL, RAPID): https://www.osti.gov/api/v1/records?q=<title words> (Accept: application/json); a record with a links entry rel=fulltext has the accepted manuscript at https://www.osti.gov/servlets/purl/<osti_id>",
+    "Internet Archive copies of his group sites and coauthors' pages: archimedes.scs.uiuc.edu (UIUC, 1990s-2007), archimedes.cheme.cmu.edu (CMU, 2007-2020), sahinidis.coe.gatech.edu (Georgia Tech, since 2020); list PDFs with http://web.archive.org/cdx/search/cdx?url=<host>&matchType=domain&filter=mimetype:application/pdf&fl=original,timestamp,length and fetch http://web.archive.org/web/<timestamp>id_/<original>; the CDX server is sometimes 'Temporarily Offline': retry later",
+    "SSRN preprints of recent Elsevier papers, and coauthors' own pages (Tawarmalani at Purdue, Khajavirad at Lehigh, Ahmed at Georgia Tech, Puranik, Kilinc, Cozad, Wilson, Ma, Zhang, Nohra)",
+    "already known on 2026-11-28 (do not retry): Europe PMC's PDF renderer, academic.oup.com, annualreviews.org, tandfonline.com and ScienceDirect answer 403 to scripts; those works are on the user's manual-download list"
    ],
    "student_mode": false
   },

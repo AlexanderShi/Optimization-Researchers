@@ -403,3 +403,20 @@ What the study covered [stated-joint, P]:
 77. zbMATH Open, author search "au:Sahinidis" (91 documents). Reviews: Zbl 1031.90022 by A. Žilinskas; 1068.90084 by G. Zhao; 1284.90055 by R. Pini; 1052.90091 and 0982.90054 by K. Zimmermann; 1301.65047 and 1480.90232 by N. Djuranović-Miličić. https://api.zbmath.org/v1/document/_search. P.
 78. Semantic Scholar Graph API, citation contexts for the DOIs listed under Method (fetched 2026-10-10), https://api.semanticscholar.org/graph/v1. S (index).
 79. Crossref REST API: DOI checks and the issue listing of *Stat. Sci.* 35(4), https://api.crossref.org. S (index).
+
+---
+
+## Update 2026-11-28 (second full-text pass, T4)
+
+Source: the 36 cards of batches c4-01–c4-09, b4-01, s4-01 and s4-02 (`08-deep-reading-synthesis.md` §12). Citations like [S030 TR p. 22] point to a card and the page of the file it read; `TR` names a technical report read instead of the journal text. The sections above stay as written on 2026-10-10.
+
+**No new published review.** None of the 36 new texts is a review of his work: they are his own documents (reports, preprints, manuals, course material, talk decks), his group's papers, or two theses he advised (the students' voice, not peer critique) [X001; X002]. No review, errata or addendum of the 2002 book was read [S005].
+
+**Peer voices the new texts carry, and how they bear on A1–A9.**
+- **A1 (complete, not rigorous)**: the 2003 GAMS/BARON 6.0 release slide thanks Arne Drud, Oleg Shcherbina and Arnold Neumaier for fixes, beside *lower bounds independent of tolerances* and a dual solution [S194 p. 22]; Shcherbina and Neumaier are authors of the 2005 comparison of complete solvers (A1). That the thanked names are those testers is the card's inference. The first texts have no numerical safeguard for the duality-based tests [S013 preprint pp. 22, 24; S077 pp. 58–59]; by 2013 every LP answer is verified and cuts must pass a scaling window [S030 TR pp. 12–13]. The record still makes no claim of interval rigor.
+- **A5 (polyhedral-only design)**: the 2013 report answers the critique narrowly: NLP bounds at nodes proven convex, checked by KKT, while nonlinear relaxations of nonconvex problems stay deferred as more prone to solver failures [S030 TR pp. 21–22]; its rival comparison grants CONOPT and IPOPT the lead on large PrincetonLib problems and SCIP the lead on MINLPLib [S030 TR pp. 31–32].
+- **A7 (the DFO benchmark)**: the group uses its own 2013 benchmark to pick ALAMO's sampler [H023 p. 18]; the ALAMO paper itself did not benchmark the existing surrogate codes (discussed, not run) [S009 manuscript pp. 3–4, 22].
+- **A8 (ALAMO: few inputs, noise)**: the 2013 manuscript tests at most three inputs and no noise [S009 manuscript pp. 22–23]; the 2017 slides compare selection criteria on seventy generated noisy data sets [H023 pp. 15–16]; the manual's input-size scope (A8 8c) is not contradicted.
+- **A9 (finite termination)**: the stated aim "Develop finite instead of merely convergent algorithms" (2002, his slides) [H020 p. 18]; the 1995 paper proves convergence, not finiteness [S013 preprint pp. 14–15].
+
+**Co-signed critiques of others in the new texts** (the mirror of this note, recorded for §B; neither is his sole voice): a published decomposition's success from every start explained by test problems with one local minimizer, in the 1990 report with Grossmann, the corresponding author [S023 TR pp. 3, 22]; a stochastic-planning algorithm shown to return plans infeasible for some realizations, with two repairs, in the 1996 note with Ahmed, the first author [H027 pp. 1, 2, 7–12]. Both are demonstrations with the smallest breaking instance, not subsumption.

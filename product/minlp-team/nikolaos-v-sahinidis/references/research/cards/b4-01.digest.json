@@ -1,0 +1,121 @@
+[
+  {
+    "id": "X001",
+    "year": "2020",
+    "title": "Novel Relaxation Techniques for Global Optimization of NLPs and MINLPs",
+    "read_level": "full",
+    "contribution": "Nohra's 2020 CMU thesis (advisor Sahinidis, student's voice) compiles three BARON relaxation modules: supporting-hyperplane cuts for convex-transformable intermediates recognized in BARON's factorable reformulation (19% less time and 18% fewer nodes on 34 solved problems), eigenvalue-based convex QP relaxations with SDP equivalences and spectral branching for MIQPs (at least ten times faster than the ablated build on nearly half of 412 instances), and SDP-approximating quadratic cuts with a smooth adaptive separation (29.6% lower shifted-geometric-mean time); a closing chapter adds limits and future work that the papers omit.",
+    "problem_entry": "Capability gap (many classes still not solvable to global optimality, p. 6) and three levers of branch-and-bound performance: bounds, domain reduction, partitioning (p. 17). Ch. 2 enters at the solver integration of Khajavirad et al.'s G-convexity relaxations (pp. 22-23); Ch. 3 at the cheap smallest-eigenvalue convexification, which already beats polyhedral relaxations (p. 54); Ch. 4 at the cost-strength trade-off of SDP-approximating cuts (pp. 110-111).",
+    "key_idea": "Put stronger relaxations into an LP-based solver in the cheapest form that keeps most of their bound, rebuilt on each node's box. Ch. 2: G-convexity relaxations as node-level supporting-hyperplane cuts for structures recognized in BARON's factorable reformulation, accepted only if violated, tighter than the factorable relaxation, deep and well scaled (pp. 32, 36-46). Ch. 3: eigenvalue perturbations recomputed per node instead of one SDP-based reformulation (p. 72). Ch. 4: QCP cuts at the root only, with the inherited perturbation plus one separation at other nodes (pp. 133-135). All of them are switched per node by bound difference and checked by KKT tests (pp. 91-92, 135).",
+    "assumptions": "Finite variable bounds; linear inequalities not used to convexify (p. 53). A of full row rank and each S_i a finite union of intervals (p. 109). Recognition limited to the listed functional forms, with bounds needed on each intermediate (pp. 24, 33-35). The SDP equivalences need interior points; the Theorem 4.1 condition fails for binaries (pp. 68-69, 118, 121). Integers only outer-approximated (p. 135).",
+    "proof_devices": [
+      "Lagrangian-dual formula for an SDP with lifted constraints, used to identify each cheap QP relaxation with an SDP (Prop. 3.1, pp. 66-67)",
+      "Slater from explicit strictly feasible points built on the concave envelope of x_i^2 (Props. 3.2, 3.5, pp. 68-69, 73-74)",
+      "Rayleigh-quotient orderings EIG <= GEIG <= EIGNS and the monotone limit of lambda_min(Q, I + delta A^T A) as delta grows (Props. 3.4, 3.7, 3.8, pp. 71, 75-77)",
+      "Weak duality plus an explicit primal point X = xx^T + gamma Zv(Zv)^T where Slater fails (Prop. 3.9, pp. 79-81)",
+      "Best-in-class via a four-step recipe and the Faye-Roupin characterization of quadratics vanishing on Ax = b (Props. 3.10-3.12, Thm. 3.1, pp. 81-85; Prop. 4.4, Thm. 4.2, pp. 122-124)",
+      "Gershgorin-circle reading of the eigenvector branching proxy (pp. 88-89)",
+      "Inclusion of perturbation sets and a sandwich from the self-duality of the PSD cone (Props. 4.2-4.3, pp. 115-118)",
+      "Auxiliary SDP in nullspace coordinates to recover Slater (Thm. 4.1, pp. 118-121)",
+      "Non-attainment example explained by the dual; attainment under rho d^T d via a strictly feasible primal-dual pair (Ex. 4.1, Prop. 4.5, pp. 127-128)",
+      "Closed-form coordinate step with a Sherman-Morrison update (Prop. 4.6, pp. 129-130)",
+      "Design argument: concavity decided by interval bounds on a diagonal Hessian, deferred to nodes when the root box cannot settle it (Remark 4, pp. 43-44)"
+    ],
+    "experiments": "Ch. 2: BARON 17.2 with and without the new cuts, GAMS 24.6.1, X5650, 10^-6, 500 s, at most 4 cut rounds, theta = 10^-3 (pp. 46-47); 262 problems from five libraries, 157 never-cut and 19 trivial dropped, leaving 86 (pp. 47-48); on the 34 solved, average reductions of 19% (time), 18% (nodes) and 11% (memory), +6% solved; little effect on bounds of the 52 unsolved (pp. 49-50). Ch. 3: GAMS 30.1.0, one thread, seven solvers with CPLEX/GUROBI forced global, 1551 CBQP/QSAP/BoxQP/EIQP instances partly constructed by the author (pp. 93-96); SDPs 1-2 orders slower than the spectral relaxations (p. 97); ablation on 412 solved (nearly 50% at least 10x faster) and 993 unsolved (pp. 100-101); CPLEX/GUROBI one-to-one (pp. 103-104); QCR rebuilt as BARONqcr: better root bounds on 85%/93% of instances but at least 10x slower on nearly 70% of 442 (pp. 105-107). Ch. 4: 367 never-activated and 62 trivial dropped, leaving 1122; shifted geometric means improve by 29.6/57.7/47.7/25.7% (Table 4.1, pp. 140-142); rivals (pp. 142-144). Thesis vs arXiv: BARON 19.12 and MaxNC = 21 here (pp. 133, 136) vs BARON 20.4 and MaxNC = 20 in S133 arXiv (pp. 18, 20-21), with identical table values (p. 142; S133 arXiv p. 23); the arXiv's loss paragraph (S133 arXiv p. 22) is absent here (p. 140).",
+    "positioning": "Ch. 2 integrates Khajavirad, Michalek & Sahinidis 2014 into BARON, relying on BARON's multilinear and convexity modules (pp. 22-23, 35, 37). Ch. 3 gives a neutral three-family review of QP relaxations (pp. 57-65) and sets the new relaxations apart from QCR in three ways (p. 72). Ch. 4 refines Dong 2016 'in several directions' (p. 111); Saxena et al. are credited for tightness and criticized for cost (p. 110). BARON is cited through the group's own papers (pp. 17, 41-42, 90). The thesis cites none of its own chapter papers (bibliography, pp. 150-160).",
+    "writing": "Compilation thesis: the chapters mirror the papers, with a worked one-variable branch-and-bound example (pp. 16-17) and a separate future-work chapter added (pp. 148-149). Claims are scoped 'for our test problems' in the conclusions (pp. 52, 108, 145) but less tightly in the abstract (p. 7). Headline thresholds change by chapter: twice as fast (p. 103) vs 1.1 times (p. 142). Ch. 2 calls its test sets 'publicly available' (p. 23) although two of its five libraries are personal communications (pp. 150, 154).",
+    "limits_future": "Stated: transformation estimators do not dominate factorable ones (p. 28); little bound effect on unsolved problems and some node increases (pp. 49-50); QCR has better root bounds (p. 106); BoxQP/EIQP hard for all solvers (p. 102); QCPs run at the root only for cost (p. 134); binary case outside Thm. 4.1 (p. 121). Future work: consumer-choice estimation problems, QCQP extension, Krylov eigensolvers beyond 400 variables, first-order QCP methods, other SDP approximations whose separation must be efficient (pp. 148-149). Unstated: no hold-out; own expanded libraries; best-known rather than certified optima (pp. 94-96); unmeasured overhead behind the applicability filter (pp. 47-48).",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Steps 1-6 in one student's modules: nonlinear relaxations entered into the LP relaxation as supporting hyperplanes because NLP-based use would cost performance; relaxations ranked by gap and time together; QCP at the root only because it is an order of magnitude more expensive; per-node switching; KKT and scaling checks; a stronger static QCR root bound loses to cheaper per-node relaxations; efficient separation called crucial.",
+        "pages": "pp. 32, 42-46, 91-92, 96-98, 106-107, 134-135, 149"
+      },
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Cuts generated at every node to use the bounds BARON has just tightened, and used themselves for range reduction; QP relaxations rebuilt on unfixed variables per node; an undecided property re-tested after range reduction.",
+        "pages": "pp. 23, 41, 43-44, 72, 91, 135"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Matches SKILL.md's existing variant: domain reduction is a speed device, not required for convergence.",
+        "pages": "p. 17"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Each chapter is a BARON module judged by named on/off builds (BARONctf/BARONdef; BARONnoqp/BARONnosb/BARONqp1; BARONqp1/BARONqp2); a rival rebuilt inside BARON (BARONqcr); one machine class, tolerance and time limit; outcome stated as a new BARON version; carries out the solver integration that S109 (p. 33) postponed.",
+        "pages": "pp. 7, 47, 93, 98-99, 105, 136, 139-140"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Protocol drifts between chapters (GAMS 24.6.1, BARON 17.2, no thread count vs GAMS 30.1.0, BARON 19.12, one thread); the BARON version and MaxNC printed for Ch. 4 differ from the S133 arXiv (20.4, MaxNC = 20; S133 arXiv pp. 18, 20-23) while the table values are identical.",
+        "pages": "pp. 47, 93, 133, 136, 142"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Step 8: public BoxQP and EIQP sets extended to n = 400 and a QSAP set constructed, with the generation rules written out.",
+        "pages": "pp. 94-96"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Steps 2 and 7 unmet for the group's own algorithms: gaps are measured against the best available upper bound, not certified optima; evaluation is on the development libraries with no hold-out; one-to-one comparisons pool the libraries (as card S116 found for the paper).",
+        "pages": "pp. 96, 100-104, 140-144"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Recognize structure among the intermediates of the solver's own factorable reformulation",
+        "evidence": "Recognition runs on BARON's factorable decomposition, not on the user's expressions, and finds convex-transformable structure that appears only after intermediates are introduced (example 2.24); the bibliography titles of the group's multilinear, bilinear and polynomial work show the same framing.",
+        "pages": "pp. 36-37, 39-42; refs pp. 151, 159"
+      },
+      {
+        "pattern": "Scope a new module to the gap the existing components leave",
+        "evidence": "Classes chosen by a survey of application models, minus signomials that BARON's factorable estimator dominates, convex/concave functions handled by the convexity module, and functions whose envelopes BARON already implements.",
+        "pages": "pp. 33, 35-36"
+      },
+      {
+        "pattern": "Re-derive cheap relaxations per node",
+        "evidence": "Pool cluster: Ch. 2 cuts on the tightened bounds of every node; Ch. 3 per-node perturbations against QCR's static one; Ch. 4 inherited perturbation plus one separation per node.",
+        "pages": "pp. 41, 72, 107, 133-134"
+      },
+      {
+        "pattern": "Add, don't replace: combine non-dominating relaxations",
+        "evidence": "Pool cluster: transformation estimators do not dominate factorable ones; the RT scheme combines the two; a cut is added beside the factorable relaxation only where it is tighter at the current point.",
+        "pages": "pp. 28-30, 43"
+      },
+      {
+        "pattern": "Ablate only where the feature fires, and count what was dropped",
+        "evidence": "157 of 262 problems where no cut is added are dropped in Ch. 2 (justified by speed, not measured); 367 of 1551 never-activated instances are dropped in Ch. 4; trivial instances removed by a stated time threshold.",
+        "pages": "pp. 47-48, 140"
+      }
+    ],
+    "transferable": [
+      "Enter a nonlinear relaxation into an LP-based solver as supporting-hyperplane cuts at the relaxation point, accepted only if violated, tighter than the existing relaxation there, deeper than theta = 10^-3 and well scaled; at most 4 rounds per node, not in the node's first LP (pp. 42-43, 45-47).",
+      "Run structure recognition on the solver's factorable reformulation, scanning bilinear and monomial intermediates and rebuilding the expressions behind them (pp. 36-37, 39-42).",
+      "Scope a recognizer by surveying application models, then drop every class the solver's other components already dominate or cover (pp. 33, 35-36).",
+      "Re-test an undecided structural property at nodes after range reduction instead of discarding the expression (pp. 43-44).",
+      "Ablation hygiene: drop never-fires and trivial instances and print both counts; analyse solved-by-either (time, nodes, memory) apart from solved-by-neither (final gap) with a 10% similar band (pp. 47-48, 100-101, 140-141).",
+      "Rebuild a static-reformulation rival inside your solver with your own relaxations and branching switched off for it, and state how its preprocessing time was treated (pp. 105-106).",
+      "In a future-work section, give each component's tested range and the replacement needed beyond it (direct eigensolvers up to n = 400, Krylov methods beyond) (p. 149).",
+      "Before building a strong relaxation, test the cheapest classical device against the solver's default relaxation on a library and refine it only if it wins (pp. 54, 96-98)."
+    ],
+    "coauthors": "Sole author Carlos J. Nohra Khouri (p. 1); advisor N. V. Sahinidis; committee I. E. Grossmann, C. E. Gounaris, J. Peña; much of the work done with A. U. Raghunathan (MERL) (p. 3). The chapter papers are Nohra & Sahinidis (S144) and Nohra, Raghunathan & Sahinidis (S116, S133).",
+    "quotes": [
+      {
+        "text": "Note that by executing our cutting plane generation algorithm at each node of the branch-and-bound tree, we can fully exploit BARON’s bound tightening capabilities, and use tight bounds for relaxation construction, which clearly has a significant impact on the quality of the resulting relaxations.",
+        "page": 41
+      },
+      {
+        "text": "In order for these relaxations to be useful in a branch-and-bound setting, it is crucial to design algorithms capable of solving this separation problem efficiently.",
+        "page": 149
+      }
+    ]
+  }
+]
