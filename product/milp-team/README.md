@@ -52,7 +52,7 @@ Restart Claude Code so it picks up the new skills.
   with the seed, and 3 feasible models now come back "infeasible". One engineer, three months, 32 machines: should it ship on by default?
 ```
 
-Name the roundtable to start it directly. Saying `MILP Team: …` instead first asks whether Bertsimas leads (`optimization-lead`, installed with the [Optimization Council](../optimization-council/README.md): he routes the question, reviews the team's answer and writes one answer) or this roundtable takes it.
+Name the roundtable to start it directly. Saying `MILP Team: …` instead first asks whether Bertsimas leads (`optimization-lead`, installed with the [Optimization Council](../optimization-council/README.md): he routes the question, reviews the team's answer and writes one answer) or this roundtable takes it. For a question that spans teams, the council roundtable seats this team as one of its five delegations (since 2026-11-29).
 
 Each seated member runs as **its own agent** that reads its own skill file; the main session moderates. You chair the discussion — it pauses at four checkpoints:
 
