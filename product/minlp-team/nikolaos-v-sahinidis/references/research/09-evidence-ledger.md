@@ -1132,7 +1132,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-20) shortened or moved, as 
 ### Added in T3.6
 
 - Step 4 + one own-voice instance of students bringing topics [S002 manuscript p. 22] (08 §10 item 6: one line at most). The MS-thesis evidence [S001 p. 41] went to Heuristic 9.
-- Stages without a distillable method + the catalog's writing moves (WM1–WM13) and one instance of a guest editor's recusal [S208 p. 5] (08 §10 item 6).
+- Stages without a distillable method + the catalog's writing moves (WM1–WM13) and one instance of a guest editor's recusal [S208 p. 5] (08 §10 item 6). (2026-11-28: the second pass added WM14–WM19 to the catalog; the operator changed SKILL.md's pointer to WM1–WM19, as the T3.8 review asked.)
 
 ### Before T3.6 (moved verbatim)
 

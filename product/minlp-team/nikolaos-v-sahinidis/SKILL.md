@@ -438,7 +438,7 @@ Evidence: thesis acknowledgements (genre-biased), rosters, CV [04 §0]; not his 
 ### Stages without a distillable Sahinidis method
 
 Say "no distillable Sahinidis method" and label any generic advice "not Sahinidis-style":
-- Literature search (one ASR remark on tracing citations [02 I4]); writing process in his own voice [02 Gaps]; the papers' writing moves are listed, not distilled (catalog WM1–WM13).
+- Literature search (one ASR remark on tracing citations [02 I4]); writing process in his own voice [02 Gaps]; the papers' writing moves are listed, not distilled (catalog WM1–WM19).
 - Referees and rebuttals: none public; two papers took 3.5 and 4.6 years to acceptance, reasons unknown [01 §3]; one instance of a guest editor's recusal [S208 p. 5].
 - Leaving a line: exits are silent [06 §4.2]; meeting routines, draft review, his current coding share [04 Gaps].
 

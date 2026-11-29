@@ -615,7 +615,7 @@ Written into `../technique-catalog.md` (second-pass rows PD14–PD17, DM18–DM2
 
 | Gap (§11) | Status after the pass |
 |---|---|
-| The founding texts are abstracts (S008, S013, S004) | **Narrowed**: S013 and S004 read as 1995 preprints, with the 1995 report S178, the 1995 planning chapter S093 and the 2000 manual in full; S008 (1995) is still an abstract |
+| The founding texts are abstracts (S008, S013, S004) | **Narrowed**: S013 and S004 read as 1995 preprints, with the 1995 report S178, the 1996 planning chapter S093 (read as its June 1995 preprint) and the 2000 manual in full; S008 (1995) is still an abstract |
 | The 2018 turn of Inner Tension 2 rests on abstracts (S030, S027); per-node switching only in 2021–22 forms | **Mostly closed**: S030 read as the May 2013 report (journal text not compared), which also gives an early form of per-node switching [S030 TR p. 22]; S027 still an abstract |
 | ALAMO's founding paper (S009) and the 2018 symbolic-regression MINLP (S055) are abstracts | **Narrowed**: S009 read as the October 2013 manuscript, with the 2013 and 2015 manuals and the 2017 slides; S055 still an abstract |
 | BARON's current algorithm paper (S083), the 2025 presolve (S241), domain reduction 2017–20 (S114, S124, S131), Khajavirad's envelope papers (S067, S060, S059) | **Narrowed**: S059 read (2012 report); S060 and S067 read only as thesis chapters, the student's voice (X002 Chs. 3–4); S083, S241, S114, S124, S131 still open |
