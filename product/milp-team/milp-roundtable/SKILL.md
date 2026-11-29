@@ -4,9 +4,9 @@ description: |
   Personal research team for MILP solver engineering: branch-and-cut components, decomposition (Dantzig-Wolfe, branch-and-price, Benders), numerics and exact solving, and benchmarking on model libraries. Runs the research-craft skills of Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg, Matteo Fischetti, John J. H. Forrest, Robert E. Bixby as separate agents
   that discuss the user's solver component, default decision, decomposition choice, wrong or unstable answer, or benchmark design,
   with the user in the loop at every round, and converge on a concrete plan (solver and build; formulation; component, default and retreat; tolerances; baselines; test set, seeds and metrics; fallback).
-  Triggers: "MILP Team", "ask the team", "convene the roundtable", "milp-roundtable", "what would the team do",
-  or a problem in this field brought to "the team".
-  Not for solver usage help, MINLP (minlp-team), LP engine internals (lp-team), polyhedral theory or ML for MIP.
+  Triggers: "MILP roundtable", "convene the MILP roundtable", "milp-roundtable", "MILP 圆桌", or the roundtable chosen
+  when optimization-lead asks about an MILP Team question.
+  Not for solver usage help, MINLP (minlp-roundtable), LP engine internals (lp-roundtable), polyhedral theory or ML for MIP.
 type: roundtable
 ---
 
@@ -114,7 +114,8 @@ Read it first — at least: Activation Rules, Research Integrity Rules, Roundtab
 Core Research Methods, Stage Workflows. Open files under its references/ only if you need them,
 except: before you propose an experiment, a design or a proof, consult references/technique-catalog.md and
 references/research/08-deep-reading-synthesis.md (its "Variants and contradictions" and "Technique inventory"
-sections, or their equivalents in the skill's language) if they exist, and cite the card ids they give.
+sections, or their equivalents in the skill's language, and any increment section added after them, such as
+"12. Increment second-pass", whose corrections supersede the earlier sections) if they exist, and cite the card ids they give.
 If the skill has a "Student Mode" and the user is in student mode, follow it, and also consult
 references/proof-playbook.md, references/open-problems.md and references/reading-path.md if they exist.
 

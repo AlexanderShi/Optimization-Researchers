@@ -49,9 +49,11 @@ Restart Claude Code so it picks up the new skills.
 **Convene the whole team on a problem:**
 
 ```
-> MINLP Team: our water-network design MINLP (40 on/off units, bilinear mixing, big-M constants of 10^6) still has a 9% gap after
+> MINLP roundtable: our water-network design MINLP (40 on/off units, bilinear mixing, big-M constants of 10^6) still has a 9% gap after
   1 h of BARON; DICOPT is fast but certifies nothing and its NLPs fail at zero flow. Two months, 20 plant instances: we need a certified 1%.
 ```
+
+Name the roundtable to start it directly. Saying `MINLP Team: …` instead first asks whether Bertsimas leads (`optimization-lead`, installed with the [Optimization Council](../optimization-council/README.md): he routes the question, reviews the team's answer and writes one answer) or this roundtable takes it.
 
 Each seated member runs as **its own agent** that reads its own skill file; the main session moderates. You chair the discussion — it pauses at four checkpoints:
 
@@ -80,8 +82,8 @@ Cost: one agent call per member per turn — about 3 per round with default seat
 **Other modes:**
 
 ```
-> MINLP Team, quick: …                                    # best-fit 1–2 members, straight to plan
-> MINLP Team, debate Grossmann vs Misener: hull, big-M or a P-split for our disjunctive process model?   # two lenses argue one decision
+> MINLP roundtable, quick: …                                    # best-fit 1–2 members, straight to plan
+> MINLP roundtable, debate Grossmann vs Misener: hull, big-M or a P-split for our disjunctive process model?   # two lenses argue one decision
 > Use the Sahinidis lens on my stalled BARON log and the variable bounds in my model
 > Use the Misener lens on my solver comparison: five global solvers on MINLPLib and QPLIB instances, one results table
 > How would Leyffer handle NLP subproblems that fail at nodes of our nonlinear branch-and-bound?   # a single member directly

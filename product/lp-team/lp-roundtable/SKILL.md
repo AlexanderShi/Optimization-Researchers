@@ -4,8 +4,8 @@ description: |
   Personal research team for simplex LP solver engineering: the dual and primal revised simplex method (pricing and CHUZR, bound flipping, dual steepest edge, LU updates, hyper-sparsity, parallel simplex), start bases, crash and sifting, and measuring LP codes on real models. Runs the research-craft skills of Qi Huangfu, John J. H. Forrest and Robert E. Bixby as separate agents
   that discuss the user's simplex-solver design, debugging, benchmark or default decision,
   with the user in the loop at every round, and converge on a concrete plan (code, build and baseline; algorithm, start and settings; test set and comparison protocol with losses counted; switch rule; fallback).
-  Triggers: "LP Team", "ask the team", "convene the roundtable", "lp-roundtable", "what would the team do",
-  or a problem in this field brought to "the team".
+  Triggers: "LP roundtable", "convene the LP roundtable", "lp-roundtable", "LP 圆桌", or the roundtable chosen when
+  optimization-lead asks about an LP Team question.
   Not for MIP questions (use milp-roundtable), interior-point, PDLP or presolve internals, LP modelling, or routine solver usage help.
 type: roundtable
 ---
@@ -105,7 +105,8 @@ Read it first — at least: Activation Rules, Research Integrity Rules, Roundtab
 Core Research Methods, Stage Workflows. Open files under its references/ only if you need them,
 except: before you propose an experiment, a design or a proof, consult references/technique-catalog.md and
 references/research/08-deep-reading-synthesis.md (its "Variants and contradictions" and "Technique inventory"
-sections, or their equivalents in the skill's language) if they exist.
+sections, or their equivalents in the skill's language, and any increment section added after them, such as
+"12. Increment second-pass", whose corrections supersede the earlier sections) if they exist.
 If the skill has a "Student Mode" and the user is in student mode, follow it, and also consult
 references/proof-playbook.md if it exists.
 

@@ -37,9 +37,11 @@ Restart Claude Code so it picks up the new skills.
 **Convene the whole team on a problem:**
 
 ```
-> LP Team: our dual simplex is 3x slower than HiGHS on 40 crew-pairing LPs (about 800 rows, 2 million columns) in a 600-LP
+> LP roundtable: our dual simplex is 3x slower than HiGHS on 40 crew-pairing LPs (about 800 rows, 2 million columns) in a 600-LP
   test set; 2 turn infeasible with scaling off. One developer, three months, 16 cores; 10 minutes per LP; no other LP may get slower.
 ```
+
+Name the roundtable to start it directly. Saying `LP Team: …` instead first asks whether Bertsimas leads (`optimization-lead`, installed with the [Optimization Council](../optimization-council/README.md): he routes the question, reviews the team's answer and writes one answer) or this roundtable takes it.
 
 Each seated member runs as **its own agent** that reads its own skill file; the main session moderates. You chair the discussion — it pauses at four checkpoints:
 
@@ -68,8 +70,8 @@ Cost: one agent call per member per turn — about 3 per round with default seat
 **Other modes:**
 
 ```
-> LP Team, quick: …                                    # best-fit 1–2 members, straight to plan
-> LP Team, debate Huangfu vs Forrest: compare with Clp at parity (presolve and crash off), or at its defaults?   # two lenses argue one decision
+> LP roundtable, quick: …                                    # best-fit 1–2 members, straight to plan
+> LP roundtable, debate Huangfu vs Forrest: compare with Clp at parity (presolve and crash off), or at its defaults?   # two lenses argue one decision
 > Use the Forrest lens on my bug report: an LP our code calls infeasible solves to optimality with scaling off
 > Use the Bixby lens on our release benchmark table before the new pricing rule becomes the default
 > How would Huangfu handle the choice between the Forrest–Tomlin and MPF updates for a new dual simplex?   # a single member directly

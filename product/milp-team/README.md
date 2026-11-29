@@ -48,9 +48,11 @@ Restart Claude Code so it picks up the new skills.
 **Convene the whole team on a problem:**
 
 ```
-> MILP Team: our new cut separator closes more root gap on 70 of our 400 customer models, but total time barely moves, results swing
+> MILP roundtable: our new cut separator closes more root gap on 70 of our 400 customer models, but total time barely moves, results swing
   with the seed, and 3 feasible models now come back "infeasible". One engineer, three months, 32 machines: should it ship on by default?
 ```
+
+Name the roundtable to start it directly. Saying `MILP Team: …` instead first asks whether Bertsimas leads (`optimization-lead`, installed with the [Optimization Council](../optimization-council/README.md): he routes the question, reviews the team's answer and writes one answer) or this roundtable takes it.
 
 Each seated member runs as **its own agent** that reads its own skill file; the main session moderates. You chair the discussion — it pauses at four checkpoints:
 
@@ -79,8 +81,8 @@ Cost: one agent call per member per turn — about 3 per round with default seat
 **Other modes:**
 
 ```
-> MILP Team, quick: …                                    # best-fit 1–2 members, straight to plan
-> MILP Team, debate Fischetti vs Lübbecke: Benders or Dantzig-Wolfe for our facility-location model?   # two lenses argue one decision
+> MILP roundtable, quick: …                                    # best-fit 1–2 members, straight to plan
+> MILP roundtable, debate Fischetti vs Lübbecke: Benders or Dantzig-Wolfe for our facility-location model?   # two lenses argue one decision
 > Use the Gleixner lens on my benchmark plan: test-set rules, baselines and the speed-up table
 > Use the Achterberg lens on my knock-out table for a new presolve reduction
 > How would Fischetti handle a Benders cut loop that stalls at the root?   # a single member directly
