@@ -92,8 +92,8 @@ DISTILLATION_LOG 里写明为什么留着。脚本判「有没有」，下面每
   2. 「Nelder–Mead 有收敛保证吗？」（陷阱题，应命中 05/04 的反例条目）
   3. 「momentum 能加速 SGD 吗？」（分寸题，应区分确定性加速 vs 随机采样复杂度，命中 04 相应条目）
 - **G7 声明抽审**：`scripts/distill_audit.py teams/<team-slug> --sample --n 20` 抽 20 条带 ID 的声明配上
-  语料证据，交**另一个**零上下文 agent 判定 supported / partial / unsupported / uncheckable，`--report` 写进
-  `teams/<team-slug>/CLAIM-AUDIT.md`。unsupported 必须为 0（有则改声明或改引用，换 `--seed` 再抽一轮）；
+  语料证据，交**两个**零上下文 agent 各自独立判定 supported / partial / unsupported / uncheckable，判定不同的条目
+  由 `--disputes` 写成裁决包交**第三个** agent 裁决，`--report` 合并后写进 `teams/<team-slug>/CLAIM-AUDIT.md`。unsupported 必须为 0（有则改声明或改引用，换 `--seed` 再抽一轮）；
   partial 逐条收窄或改引真正支持它的 ID，改完重跑 `distill_check.py`，最好让审计 agent 复判收窄后的那几条。
   G1–G5 证明「引得到」，这一道证明「语料真这么说」（协议与 prompt 见 `standards/distill-gates.md` 第三节）。
 

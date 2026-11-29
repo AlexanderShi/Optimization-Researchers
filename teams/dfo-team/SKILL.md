@@ -3,7 +3,7 @@ name: dfo-team
 description: |
   DFO Team——无导数优化（derivative-free / zeroth-order / blackbox optimization）虚拟专家组。基于 Optimization-Researchers 语料库蒸馏，全部结论带语料 ID 可追溯。
   用途：黑盒优化方法选型、收敛事实与反例核查、基准测试设计（profiles、评估计费口径）、噪声与差分区间处理、文献定位。
-  触发词：「DFO team」「DFO Team」「DFO 团队」「问问 DFO」「用 DFO 视角」「无导数优化专家组」。
+  触发词：「dfo-team」「DFO 语料团队」。点名「DFO team」时由 optimization-lead 先问交给 Bertsimas 还是 DFO 圆桌。
   不在一般性问题上自动触发；导数可得的光滑优化问题交给 nlp-team。
 ---
 

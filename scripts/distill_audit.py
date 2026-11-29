@@ -4,8 +4,8 @@
 
 distill_check.py 只能证明 SKILL.md 里的每个 ID 真的存在、05 的禁区逐条搬过去了、（作者, 年份）都在 canon 里；
 它证明不了带着 [DFO-S12] 的那句话是语料**真的这么说**的——「真 ID + 编造内容」正是此前团队 skill 胡说的机制
-（standards/grounding.md 第 5 节）。本脚本把声明和它所引 ID 的语料证据配成对，交给一个零上下文的审计 agent
-判定蕴含关系，再把判定写成报告。两步：
+（standards/grounding.md 第 5 节）。本脚本把声明和它所引 ID 的语料证据配成对，交给两位零上下文的审计 agent
+各自独立判定蕴含关系，判定不同的条目交第三位裁决，再写成报告。三步：
 
   --sample   从 SKILL.md 承重部分（框架概览 / 流派对比 / 决策启发式 / 关键结果速查 / 绝不做）抽 N 条带 ID 的声明。
              声明 = 同一条目里上一组方括号之后、这组方括号之前的分句（太短时补上条目开头）；结果表每行一条
@@ -14,7 +14,9 @@ distill_check.py 只能证明 SKILL.md 里的每个 ID 真的存在、05 的禁�
              写成审计包 JSON + 同名 .md（给审计 agent 读的排版版本）。
              审计 agent 只读这个包：不读 SKILL.md、不读语料全文、不上网、不用自己的领域知识补证据
              （SkillLens，arXiv 2605.23899：LLM 自评 skill 质量准确率 46.4%，答题者与评分者必须是两个 agent）。
-  --report   把审计 agent 返回的判定（verdicts JSON）追加到 teams/<team>/CLAIM-AUDIT.md，并按判定给退出码。
+  --disputes 校验两位（或更多）审计员的判定，列出判定不同的条目；有分歧时写裁决包（只含分歧条目，带各审计员的判定与理由）。
+  --report   校验各审计员的判定与裁决人的裁决，合并（一致 → 那个判定；分歧 → 裁决），追加到 teams/<team>/CLAIM-AUDIT.md，
+             并按合并后的判定给退出码。判定与裁决的格式、校验规则见 audit_verdicts.py（与 audit_claims.py 共用）。
 
 判定（每条声明一个）:
   supported     语料在所引 ID 处写了这件事，声明没有超出语料（措辞可以不同；中英混写不算差异）
@@ -22,22 +24,31 @@ distill_check.py 只能证明 SKILL.md 里的每个 ID 真的存在、05 的禁�
   unsupported   语料没有这个内容，或内容相反
   uncheckable   所引 ID 的证据只有一行文献表（题目 + 角色），声明讲的是题目推不出来的内容，无法判断
 
-verdicts JSON（审计 agent 写）:
-  {"auditor": "<模型 / agent 名>", "date": "YYYY-MM-DD",
+verdicts JSON（每位审计员各写一份；标签由操作者给，两位不能相同）:
+  {"auditor": "<标签，如 A · 模型名>", "packet_id": "<包里的 packet_id>", "date": "YYYY-MM-DD",
    "verdicts": [{"k": 1, "verdict": "supported", "reason": "一句话：语料哪里写了 / 哪里不一致"}, …]}
 
-退出码（--report）：unsupported > 0 → 1；否则 0（partial 要人看一眼，报告里单列）。
+规则（2026-11-29 定）：至少两位审计员，各自独立判同一个包；判定不同的每一条交第三位裁决人（不是审计员、也不是写稿的
+agent），以裁决为准。
+退出码（--report）：判定文件不合格（缺判、多判、重复、值不对、标签缺失或相同、packet_id 不符、分歧没有裁决）→ 2，
+报告不写；合并后 unsupported > 0 → 1；否则 0（partial 要人看一眼，报告里单列）。--disputes：不合格 → 2；否则 0。
 样本量：默认 20 条（两份 skill 各约 100–150 条带 ID 的声明，20 条是抽查不是普查；想严就 --n 40 或换 --seed 再抽）。
 抽样可复现：同一 --seed 抽到同一批；每个首引 ID 最多 --per-id 条（默认 2），让样本覆盖更多 ID。
 
 用法:
     python3 scripts/distill_audit.py teams/<team> --sample --out <包.json> [--n 20] [--seed 1] [--per-id 2] [--list]
-    python3 scripts/distill_audit.py teams/<team> --report <verdicts.json> [--packet <包.json>] [--date YYYY-MM-DD]
+    python3 scripts/distill_audit.py teams/<team> --disputes <A.json> <B.json> --packet <包.json> --out <裁决包.json>
+    python3 scripts/distill_audit.py teams/<team> --report <A.json> <B.json> [--adjudicator <C.json>] --packet <包.json>
+                                     [--date YYYY-MM-DD]
 示例:
     S=${TMPDIR:-/tmp}/distill-scratch
     python3 scripts/distill_audit.py teams/dfo-team --sample --n 20 --seed 1 --out $S/audit-dfo-team.json --list
-    # → 把 $S/audit-dfo-team.md 交给一个新 agent（只给它这个路径），让它写 $S/verdicts-dfo-team.json
-    python3 scripts/distill_audit.py teams/dfo-team --report $S/verdicts-dfo-team.json --packet $S/audit-dfo-team.json
+    # → 两个新 agent 各自只拿 $S/audit-dfo-team.md（标签 A、B），分别写 $S/verdicts-A-dfo-team.json、$S/verdicts-B-dfo-team.json
+    python3 scripts/distill_audit.py teams/dfo-team --disputes $S/verdicts-A-dfo-team.json $S/verdicts-B-dfo-team.json \
+        --packet $S/audit-dfo-team.json --out $S/adjudicate-dfo-team.json
+    # → 有分歧：第三个新 agent 只拿裁决包（标签 C），写 $S/adjudicator-dfo-team.json
+    python3 scripts/distill_audit.py teams/dfo-team --report $S/verdicts-A-dfo-team.json $S/verdicts-B-dfo-team.json \
+        --adjudicator $S/adjudicator-dfo-team.json --packet $S/audit-dfo-team.json
 """
 
 from __future__ import annotations
@@ -53,16 +64,18 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import distill_check as dc  # noqa: E402
+import audit_verdicts as av  # noqa: E402  判定的校验与合并（两位审计员 + 分歧裁决），与 audit_claims.py 共用
 
-VERDICTS = ("supported", "partial", "unsupported", "uncheckable")
+VERDICTS = av.VERDICTS
 REPORT_NAME = "CLAIM-AUDIT.md"
 SAMPLE_SECTIONS = dc.LOAD_BEARING + ["results"]
 BLOCK_CAP = 7000      # 每个 ID 的证据上限（字符）
 ITEM_CAP = 18000      # 每条声明全部证据上限
 MIN_CLAUSE = 40
 
-BRIEF = """You are the AUDITOR in a two-agent check of a team-level skill distilled from a closed corpus
-(Optimization-Researchers, DISTILL.md protocol). Another agent wrote the skill; you did not. You see only this packet.
+BRIEF = """You are an AUDITOR in an independent check of a team-level skill distilled from a closed corpus
+(Optimization-Researchers, DISTILL.md protocol). Another agent wrote the skill; you did not. At least one other auditor
+judges the same packet separately; do not look for or coordinate with them. You see only this packet.
 Rules:
 - Do not open the skill, the corpus files or the web, and do not use your own knowledge of the field to supply
   evidence. The question is only: does the CORPUS EVIDENCE cited by the claim support the CLAIM?
@@ -77,8 +90,8 @@ Rules:
   the only evidence is a canon row (title + role) and the claim is about content that the title does not imply.
 - Be strict about numbers, constants, rates, assumptions, proved-vs-cited status, who-said-what, noise models and
   dimension factors; be tolerant of wording.
-- Write one JSON file: {"auditor": "<your model or agent name>", "date": "<today>",
-  "verdicts": [{"k": <item k>, "verdict": "<one of the four>", "reason": "<one sentence, naming the file:line in the
+- Write one JSON file: {"auditor": "<the auditor label you were given>", "packet_id": "<packet_id from this packet>",
+  "date": "<today>", "verdicts": [{"k": <item k>, "verdict": "<one of the four>", "reason": "<one sentence, naming the file:line in the
   evidence that supports or contradicts>"}]} with exactly one entry per item, in order. Nothing else."""
 
 
@@ -228,6 +241,7 @@ def sample(c: dc.Corpus, reg: dc.Registry, n: int, seed: int, per_id: int) -> tu
 def render_md(packet: dict) -> str:
     out = [f"# Claim-audit packet · {packet['team']} · {packet['date']}",
            f"\n{packet['n']} claims sampled from teams/{packet['team']}/SKILL.md (seed {packet['seed']}, pool {packet['pool']}).",
+           f"\npacket_id: `{packet.get('packet_id', '')}` (copy it into your verdicts JSON)",
            "\n## Brief\n", packet["brief"]]
     for it in packet["items"]:
         out.append(f"\n---\n\n## Item {it['k']} · SKILL.md:{it['line']} · {it['section']}\n")
@@ -244,42 +258,34 @@ def render_md(packet: dict) -> str:
     return "\n".join(out)
 
 
-def write_report(team_dir: Path, packet: dict, verdicts: dict, date: str) -> tuple[Path, dict]:
-    items = {i["k"]: i for i in packet["items"]}
-    vs = {int(v["k"]): v for v in verdicts.get("verdicts", []) if "k" in v}
-    counts = {v: 0 for v in VERDICTS}
-    rows, missing = [], []
+def write_report(team_dir: Path, packet: dict, merged: dict, date: str) -> tuple[Path, dict]:
+    items = {int(i["k"]): i for i in packet["items"]}
+    vs = merged["by_k"]
+    counts = av.counts(merged)
+    rows = []
     for k in sorted(items):
         it = items[k]
-        v = vs.get(k)
-        if not v or v.get("verdict") not in VERDICTS:
-            missing.append(k)
-            verdict, reason = "—", "(no verdict returned)"
-        else:
-            verdict = v["verdict"]
-            reason = str(v.get("reason") or "").replace("|", "\\|").replace("\n", " ")
-            counts[verdict] += 1
+        r = vs[k]
+        verdict, reason = r["verdict"], r["reason"].replace("|", "\\|").replace("\n", " ")
         claim = it["claim"].replace("|", "\\|")
         rows.append(f"| {k} | SKILL.md:{it['line']} · {it['section']} | {claim[:160]}{'…' if len(claim) > 160 else ''} "
-                    f"| {', '.join(it['cites'])} | **{verdict}** | {reason[:240]} |")
-    judged = sum(counts.values())
+                    f"| {', '.join(it['cites'])} | {av.votes_cell(r)} | **{verdict}** | {reason[:240]} |")
     now = re.search(r"语料版本\s*[:：]?\s*([0-9a-f]{7,40})", (team_dir / "SKILL.md").read_text(encoding="utf-8", errors="replace"))
     stamp = packet.get("stamp") or "?"
     if now and now.group(1) != stamp:
         stamp += f" when sampled, {now.group(1)} now"
     head = (f"\n## Audit {date} · {packet['n']} claims from SKILL.md (seed {packet['seed']}, pool {packet['pool']} ID-bearing claims"
             f"; skill stamp {stamp})\n\n"
-            f"- Auditor: {verdicts.get('auditor', '(unnamed)')} · zero-context (packet only) · judged {judged}/{packet['n']}"
-            + (f" · no verdict for k = {', '.join(map(str, missing))}" if missing else "") + "\n"
-            f"- supported {counts['supported']} · partial {counts['partial']} · unsupported {counts['unsupported']} · "
+            + av.header_lines(merged, packet["n"]) +
+            f"- Final: supported {counts['supported']} · partial {counts['partial']} · unsupported {counts['unsupported']} · "
             f"uncheckable {counts['uncheckable']}\n"
             f"- Evidence layer: the corpus files 00–05 and researchers/ (definitions of the cited IDs plus every passage "
-            f"that mentions them); the skill itself was not shown to the auditor.\n"
+            f"that mentions them); the skill itself was not shown to the auditors or the adjudicator.\n"
             f"- Gate (G7): unsupported must be 0 before delivery; each partial is listed for a human look.\n\n"
-            "| k | where | claim (clause before the citation) | cites | verdict | auditor's reason |\n"
-            "|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
-    acts = [f"- k={k}: SKILL.md:{items[k]['line']} [{', '.join(items[k]['cites'])}] — {vs[k].get('reason', '')}"
-            for k in sorted(items) if vs.get(k, {}).get("verdict") in ("unsupported", "partial")]
+            "| k | where | claim (clause before the citation) | cites | auditors | final | reason |\n"
+            "|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+    acts = [f"- k={k}: SKILL.md:{items[k]['line']} [{', '.join(items[k]['cites'])}] — {vs[k]['reason']}"
+            for k in sorted(items) if vs[k]["verdict"] in ("unsupported", "partial")]
     if acts:
         head += ("\n**To act on** (unsupported: correct the claim or the citation; partial: narrow the claim or cite the "
                  "corpus entry that supports it; then re-run distill_check.py and sample again with a new seed):\n\n"
@@ -287,7 +293,7 @@ def write_report(team_dir: Path, packet: dict, verdicts: dict, date: str) -> tup
     path = team_dir / REPORT_NAME
     if not path.exists():
         path.write_text(f"# {team_dir.name} · Claim-to-corpus audit (G7)\n\n"
-                        "> Sampled claims from `SKILL.md`, each checked by a zero-context auditor against the corpus entries it "
+                        "> Sampled claims from `SKILL.md`, each checked by zero-context auditors against the corpus entries it "
                         "cites (`scripts/distill_audit.py`; protocol in `standards/distill-gates.md`). Sections are appended per "
                         "audit; nothing is rewritten. This file is a product of distillation, not corpus.\n", encoding="utf-8")
     with path.open("a", encoding="utf-8") as fh:
@@ -303,9 +309,11 @@ def main():
     ap.add_argument("team_dir", help="teams/<team>（含 01-canon.md 与 SKILL.md）")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--sample", action="store_true", help="抽样并写审计包（JSON + 同名 .md）")
-    g.add_argument("--report", metavar="VERDICTS_JSON", help="由审计 agent 的判定写报告")
-    ap.add_argument("--out", help="--sample：审计包的输出路径（.json）")
-    ap.add_argument("--packet", help="--report：对应的审计包（默认用 verdicts 同目录里同名的 audit-*.json）")
+    g.add_argument("--report", nargs="+", metavar="VERDICTS_JSON", help="由至少两位审计员的判定（加分歧的裁决）写报告")
+    g.add_argument("--disputes", nargs="+", metavar="VERDICTS_JSON", help="校验各审计员的判定、列出分歧，写裁决包（--out）")
+    ap.add_argument("--adjudicator", help="--report：裁决人的判定文件（审计员有分歧时必须给）")
+    ap.add_argument("--out", help="--sample：审计包的输出路径（.json）；--disputes：裁决包的输出路径")
+    ap.add_argument("--packet", help="--report / --disputes：对应的审计包（--sample 写的那个 JSON）")
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--per-id", type=int, default=2, help="每个首引 ID 最多抽几条（默认 2）")
@@ -329,7 +337,8 @@ def main():
             ap.error("--sample needs --out <packet.json>")
         items, pool = sample(c, reg, a.n, a.seed, a.per_id)
         packet = {"team": c.slug, "prefix": c.prefix, "date": a.date, "stamp": stamp.group(1) if stamp else "",
-                  "n": len(items), "seed": a.seed, "per_id": a.per_id, "pool": pool, "brief": BRIEF, "items": items}
+                  "n": len(items), "seed": a.seed, "per_id": a.per_id, "pool": pool, "packet_id": av.packet_id(items),
+                  "brief": BRIEF, "items": items}
         out = Path(a.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(packet, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -341,27 +350,33 @@ def main():
         nf = [i["k"] for i in items if any(not e.get("found") for e in i["evidence"])]
         print(f"✅ packet: {out} (+ {md.name}) · {len(items)} claims (pool {pool}) · seed {a.seed}"
               + (f" · ⚠ {len(nf)} item(s) cite an ID with no corpus entry: k = {nf}" if nf else ""))
-        print("Next: give ONE fresh agent only the .md packet path (it reads the brief and the items) and have it write the"
-              f" verdicts JSON; then: python3 scripts/distill_audit.py {team_dir} --report <verdicts.json> --packet {out}")
+        print("Next: give TWO fresh agents, separately, only the .md packet path (each reads the brief and the items) and a"
+              " label each (A, B); neither wrote the skill. Each writes its own verdicts JSON. Then: python3 "
+              f"scripts/distill_audit.py {team_dir} --disputes <A.json> <B.json> --packet {out} --out <adjudication.json>")
         sys.exit(0)
 
-    vpath = Path(a.report)
-    if not vpath.exists():
-        print(f"❌ no such file: {vpath}", file=sys.stderr)
-        sys.exit(2)
-    ppath = Path(a.packet) if a.packet else vpath.with_name(vpath.name.replace("verdicts", "audit"))
-    if not ppath.exists():
-        print(f"❌ packet not found: {ppath} (give --packet)", file=sys.stderr)
+    ppath = Path(a.packet) if a.packet else None
+    if not ppath or not ppath.exists():
+        print(f"❌ packet not found: {ppath} (give --packet <the packet --sample wrote>)", file=sys.stderr)
         sys.exit(2)
     packet = json.loads(ppath.read_text(encoding="utf-8"))
-    verdicts = json.loads(vpath.read_text(encoding="utf-8"))
     if packet.get("team") != c.slug:
         print(f"❌ packet is for {packet.get('team')}, not {c.slug}", file=sys.stderr)
         sys.exit(2)
-    path, counts = write_report(team_dir, packet, verdicts, a.date)
+    if a.disputes:
+        sys.exit(av.cli_disputes(packet, a.disputes, a.out, "distill_audit.py", str(team_dir), str(ppath)))
+    try:
+        merged = av.merge(packet, av.load_auditors(a.report, packet), a.adjudicator)
+    except av.VerdictError as e:
+        for x in e.problems:
+            print(f"  ✗ {x}")
+        print(f"❌ verdicts not usable: {len(e.problems)} problem(s); no report written")
+        sys.exit(2)
+    path, counts = write_report(team_dir, packet, merged, a.date)
     bad = counts["unsupported"]
     print(f"{'❌' if bad else '✅'} {path}: supported {counts['supported']} · partial {counts['partial']} · "
-          f"unsupported {counts['unsupported']} · uncheckable {counts['uncheckable']} (of {packet['n']})")
+          f"unsupported {counts['unsupported']} · uncheckable {counts['uncheckable']} (of {packet['n']}; "
+          f"{len(merged['auditors'])} auditors, {len(merged['disputed'])} adjudicated)")
     sys.exit(1 if bad else 0)
 
 

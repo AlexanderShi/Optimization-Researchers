@@ -3,7 +3,7 @@ export const meta = {
   description: 'T3.5 deep reading: per team member, read each planned batch of open full texts or abstracts into D1-D8 paper cards, then gate the round (cards complete, quotes verbatim, Read column filled)',
   whenToUse: 'After plan_reading_batches.py has written a batch file for each member (research-team playbook, stage T3.5). For throughput launch one workflow per member in parallel.',
   phases: [
-    { title: 'Plan', detail: 'list the batches in each member batch file; skip batches already carded' },
+    { title: 'Plan', detail: 'list the batches in each member batch file (or the bids args.batches gives) and take their on-disk inventory: skip batches already carded, keep cards that lack a digest, find missing texts' },
     { title: 'Read', detail: 'one agent per batch writes cards/<bid>.md + <bid>.digest.json; one retry per failed batch' },
     { title: 'Gate', detail: 'per member: cards complete, merge_chase, verify_card_quotes all exact, mark_read_from_cards, team_status' },
   ],
@@ -29,9 +29,19 @@ export const meta = {
  *                      python3 scripts/plan_reading_batches.py <team>/<slug> --out-dir <scratch> [--no-abstract]
  *                    (it writes <scratch>/batches-<slug>-r<N>.json, the default path below, and prints N)
  *                    default: <scratch>/batches-<slug>-r<round>.json (old name batchFiles still accepted, with a log line)
- *   args.batches     optional {slug: [{bid, mode}]}: skip the Plan agent for that member (then no already-carded check)
+ *   args.batches     optional {slug: [{bid, mode}]}: run this batch list instead of every batch of the batch file. The Plan
+ *                    agent still runs, for these bids only: the same on-disk inventory as without args.batches (cards and
+ *                    digest present, cards without digest, MISSING-TXT); a bid the batch file lacks is a failure
  *   args.only        optional {slug: [bid, ...]}: run only these batches of that member (the others are logged as skipped)
- *   args.overwrite   default false: batches whose cards/<bid>.md and <bid>.digest.json already exist are skipped (resume)
+ *   args.overwrite   default false: a batch whose cards/<bid>.md and <bid>.digest.json both exist is skipped (resume), and
+ *                    one whose <bid>.md exists without <bid>.digest.json is not re-read either (re-reading would overwrite
+ *                    the cards): it is reported as "cards present, digest missing". true re-reads both kinds.
+ * Status (the return value's "status", also per member): "complete" (every batch run now passed the Gate: cards
+ *   complete, ids match the plan, quotes all exact), "already_complete" (nothing to read: every batch listed already
+ *   had cards and digest, or none was listed), "pending" (batches left: texts missing, cards without digest, batches
+ *   left out by args.only) or "failed" (no batch file or Plan agent, readers that wrote no cards, a Gate that returned
+ *   nothing, incomplete cards, id mismatches, quotes not found). "next" moves on to the next round only after
+ *   "complete" or "already_complete"; otherwise it lists what to fix first.
  *   args.retry       default true: re-run a batch once when its agent died or wrote no cards
  *   args.search_budget  WebSearch calls this run may use in total (default 8 per member). Only abstract batches search
  *                    (full-text batches read files); each abstract batch gets an equal share. The session has about 200
@@ -84,10 +94,10 @@ const REQUEST = typeof a.request === 'string' ? a.request.replace(/\s+/g, ' ').t
 if (a.request !== undefined && a.request !== null && typeof a.request !== 'string') log(`team-read.js: args.request must be a string (the user's request in their own words), got ${Array.isArray(a.request) ? 'array' : typeof a.request}; ignored`)
 const WHY = REQUEST ? `Why this agent runs: in the session that launched this workflow the user asked: "${REQUEST}". This agent is one step of that work (research-team kit, team-read.js, stage T3.5). Do the step below.\n\n` : ''
 
-const REPO = String(a.repo).replace(/\/+$/, '')
+const REPO = String(a.repo).replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const TEAM_REL = String(a.team).replace(/^\.\//, '').replace(/\/+$/, '')
 const TEAM = `${REPO}/${TEAM_REL}`
-const SCR = String(a.scratch).replace(/\/+$/, '')
+const SCR = String(a.scratch).replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const DATE = a.date
 const ROUND = Number(a.round || 1)
 const RETRY = a.retry !== false
@@ -237,11 +247,15 @@ Edit no file other than the card files, abstracts-chase-${b.bid}.json and any op
 Return the structured status (bid "${b.bid}"; count works with an abstract as partial_read and metadata-only works as unreadable; searches_used = your WebSearch calls).`
 }
 
-function planPrompt(m, bf) {
+function planPrompt(m, bf, given) {
+  const which = given
+    ? `The operator gave the batch list to run (args.batches): ${given.map(b => `${b.bid} (${b.mode})`).join(', ') || '(empty)'}. Report exactly these batches, in this order, with the bid and mode given here and the number of works and total pages from the batch file; add "NOT-IN-FILE <bid>" to problems for a bid the batch file does not have. Everything below concerns these batches only.`
+    : 'With python, for each batch report bid, mode, number of works and total pages.'
   return `${teamCtx(m)}
 
-Your job (PLAN, read-only): list the reading batches of ${m.name} in the batch file ${bf} (JSON written by scripts/plan_reading_batches.py: {"summary", "batches": [{"bid", "mode", "papers": [...]}]}).
-With python, for each batch report bid, mode, number of works and total pages, and put in already_carded the bids for which BOTH ${cardsDir(m)}/<bid>.md and <bid>.digest.json already exist.
+Your job (PLAN, read-only): list the reading batches of ${m.name} in the batch file ${bf} (JSON written by scripts/plan_reading_batches.py: {"summary", "batches": [{"bid", "mode", "papers": [...]}]}) and take the on-disk inventory of their cards.
+${which}
+Inventory (with python): put in already_carded the bids for which BOTH ${cardsDir(m)}/<bid>.md and <bid>.digest.json exist, and in cards_no_digest the bids for which <bid>.md exists but <bid>.digest.json does not (a reader stopped between the two files; those cards must not be overwritten).
 Also check, for every non-abstract batch, that each work's "txt" file exists (relative paths are relative to ${REPO}); add "MISSING-TXT <bid> <id>" to problems for each one missing (PDFs and txt/ are git-ignored, so a fresh checkout lacks them until scripts/acquire_fulltexts.py is rerun).
 If the file does not exist or is not valid JSON, return file_exists false and say why in problems. Do not edit any file.`
 }
@@ -257,7 +271,7 @@ function gatePrompt(m, rd) {
 Your job (GATE for the reading round just finished). Batch file: ${rd.bf}. Batches run now: ${rd.todo.map(b => b.bid).join(', ')}.
 Readers' reports: ${JSON.stringify(reports)}
 1. Completeness: for every batch above, ${CARDS}/<bid>.md and <bid>.digest.json exist; the digest parses as a JSON array; its ids equal the batch's work ids (compare with the batch file in python); every object has the digest fields of ${REPO}/references/paper-reading-card.md section 四 and a read_level in full|partial|abstract|metadata|unreadable; every id has a "### <ID> ·" heading in the .md. Repair small format problems yourself (a missing field → "" or [], a heading typo). Do NOT write missing cards: list those batch ids in batches_incomplete and the missing or extra work ids in id_mismatches.
-2. Chase output: if any ${SK}/references/sources/papers/abstracts-chase-*.json exists or a reader reported NEW-PDF, run python3 ${REPO}/scripts/merge_chase.py ${SK}. It merges the abstracts into abstracts.json / abstract-sources.json (never overwriting an existing abstract; cleanly merged chunk files are deleted), then reruns acquire_fulltexts.py, which indexes the PDFs the readers saved and lists the ids that now have a full text: put those in new_texts (they are read in the next round, not here). If the acquisition step fails (e.g. no network), rerun with --no-acquire and say so in problems.
+2. Chase output: if any ${SK}/references/sources/papers/abstracts-chase-*.json exists or a reader reported NEW-PDF, run python3 ${REPO}/scripts/merge_chase.py ${SK}. It merges the abstracts into abstracts.json / abstract-sources.json (never overwriting an existing abstract; cleanly merged chunk files are deleted), then reruns acquire_fulltexts.py, which indexes the PDFs the readers saved and lists the ids that now have a full text: put those in new_texts (they are read in the next round, not here). If the acquisition step fails (e.g. no network), rerun with --no-acquire and say so in problems. If it only reports rate-limited works (acquire_fulltexts.py exit 3, "ratelimited" lines and a "retry:" command), do not rerun anything: copy the retry command into problems (the operator runs it later, never in parallel with another download).
 3. Quotes: python3 ${REPO}/scripts/verify_card_quotes.py ${SK}. For every NOT FOUND quote, open the text at the cited page and either replace the quote by the exact text or remove the quotation marks and keep it as a paraphrase with the page, in BOTH the .md card and the .digest.json. Rerun until every quote is exact (quotes_not_found must be 0; if one cannot be fixed, say why in problems).
 4. python3 ${REPO}/scripts/mark_read_from_cards.py ${SK} (fills INDEX.md's Read column from read_level).
 5. python3 ${REPO}/scripts/team_status.py ${TEAM} --no-quality; copy this member's row into status_row.
@@ -287,9 +301,10 @@ const PLAN = {
     file_exists: { type: 'boolean' },
     batches: { type: 'array', items: { type: 'object', properties: { bid: { type: 'string' }, mode: { type: 'string' }, papers: { type: 'number' }, pages: { type: 'number' } }, required: ['bid', 'mode', 'papers'] } },
     already_carded: { type: 'array', items: { type: 'string' } },
+    cards_no_digest: { type: 'array', items: { type: 'string' } },
     problems: { type: 'array', items: { type: 'string' } },
   },
-  required: ['file_exists', 'batches', 'already_carded', 'problems'],
+  required: ['file_exists', 'batches', 'already_carded', 'cards_no_digest', 'problems'],
 }
 const GATE = {
   type: 'object',
@@ -312,19 +327,29 @@ const GATE = {
 
 async function planStage(m) {
   const bf = batchFile(m)
-  if (a.batches && Array.isArray(a.batches[m.slug])) {
-    return { bf, batches: a.batches[m.slug], already_carded: [], problems: [] }
-  }
-  const p = await A(planPrompt(m, bf), { label: `plan:${m.slug}`, phase: 'Plan', schema: PLAN, effort: 'low' })
+  // args.batches replaces the batch list, not the inventory: the Plan agent still checks these bids on disk
+  // (cards and digest, cards without digest, missing texts), so a resume never re-reads or overwrites finished cards
+  const raw = a.batches && Array.isArray(a.batches[m.slug]) ? a.batches[m.slug] : null
+  const given = raw && raw.filter(b => b && typeof b === 'object' && typeof b.bid === 'string' && b.bid && typeof b.mode === 'string')
+  const badGiven = raw ? raw.length - given.length : 0
+  if (badGiven) log(`${m.slug}: args.batches has ${badGiven} entr${badGiven === 1 ? 'y' : 'ies'} without a string bid and mode, ignored`)
+  if (given) log(`${m.slug}: args.batches gives ${given.length} batch(es) (${given.map(b => b.bid).join(', ') || 'none'}); the Plan agent takes their on-disk inventory`)
+  const p = await A(planPrompt(m, bf, given), { label: `plan:${m.slug}`, phase: 'Plan', schema: PLAN, effort: 'low' })
   if (!p) { log(`${m.slug}: plan agent returned nothing; member skipped`); return { bf, skipped: 'plan agent failed' } }
-  if (!p.file_exists) { log(`${m.slug}: batch file ${bf} missing or invalid (${list(p.problems)}); member skipped`); return { bf, skipped: 'no batch file', problems: p.problems } }
-  if (p.problems.length) log(`${m.slug}: plan found ${p.problems.length} problem(s), e.g. ${p.problems.slice(0, 3).join('; ')} (full list in the result)`)
-  return { bf, batches: p.batches, already_carded: p.already_carded, problems: p.problems }
+  if (!p.file_exists) { log(`${m.slug}: batch file ${bf} missing or invalid (${list(p.problems) || 'no reason given'}); member skipped`); return { bf, skipped: 'no batch file', problems: p.problems } }
+  const problems = p.problems || []
+  if (problems.length) log(`${m.slug}: plan found ${problems.length} problem(s), e.g. ${problems.slice(0, 3).join('; ')} (full list in the result)`)
+  const notInFile = given ? [...new Set(problems.filter(x => /^NOT-IN-FILE\s/.test(x)).map(x => x.split(/\s+/)[1]))].filter(bid => given.some(b => b.bid === bid)) : []
+  if (notInFile.length) log(`${m.slug}: args.batches names batch(es) not in ${bf}: ${notInFile.join(', ')}; not run (their readers would find no work list)`)
+  const batches = given ? given.filter(b => !notInFile.includes(b.bid)) : p.batches
+  return { bf, batches, given: Boolean(given), bad_given: badGiven, not_in_file: notInFile, already_carded: p.already_carded || [], cards_no_digest: p.cards_no_digest || [], problems }
 }
 
 async function readStage(pl, m) {
   if (pl.skipped) return pl
   let todo = pl.batches
+  const done = new Set(pl.already_carded), partial = new Set(pl.cards_no_digest)
+  let notRun = []
   const only = a.only && a.only[m.slug]
   if (Array.isArray(only)) {
     const keep = new Set(only)
@@ -333,6 +358,17 @@ async function readStage(pl, m) {
     if (dropped.length) log(`${m.slug}: args.only, not running ${dropped.length} batch(es): ${dropped.join(', ')}`)
     if (unknown.length) log(`${m.slug}: args.only names batches not in ${pl.bf}: ${unknown.join(', ')}`)
     todo = todo.filter(b => keep.has(b.bid))
+    notRun = dropped.filter(bid => !done.has(bid) && !partial.has(bid)) // left out and not finished on disk
+  }
+  // inventory first, then the text check: a finished batch whose txt/ is missing (fresh checkout) needs nothing
+  let carded = []
+  if (!OVERWRITE) {
+    carded = todo.filter(b => done.has(b.bid)).map(b => b.bid)
+    if (carded.length) log(`${m.slug}: ${carded.length} batch(es) already carded, skipped (overwrite: true redoes them): ${carded.join(', ')}`)
+    todo = todo.filter(b => !done.has(b.bid))
+    const noDigest = todo.filter(b => partial.has(b.bid)).map(b => b.bid)
+    if (noDigest.length) log(`${m.slug}: ${noDigest.length} batch(es) with cards present, digest missing, not re-read (that would overwrite the cards): ${noDigest.join(', ')}`)
+    todo = todo.filter(b => !partial.has(b.bid))
   }
   const noTxt = new Set(pl.problems.filter(p => /^MISSING-TXT\s/.test(p)).map(p => p.split(/\s+/)[1]))
   const blockedByTxt = todo.filter(b => noTxt.has(b.bid)).map(b => b.bid)
@@ -340,13 +376,11 @@ async function readStage(pl, m) {
     log(`${m.slug}: skipping ${blockedByTxt.length} batch(es) whose text files are missing (${blockedByTxt.join(', ')}); run python3 scripts/acquire_fulltexts.py ${TEAM_REL}/${m.slug} to restore txt/, then rerun with only: {"${m.slug}": ${JSON.stringify(blockedByTxt)}}`)
     todo = todo.filter(b => !noTxt.has(b.bid))
   }
-  if (!OVERWRITE && pl.already_carded.length) {
-    const done = new Set(pl.already_carded)
-    const skipped = todo.filter(b => done.has(b.bid)).map(b => b.bid)
-    if (skipped.length) log(`${m.slug}: ${skipped.length} batch(es) already carded, skipped (overwrite: true redoes them): ${skipped.join(', ')}`)
-    todo = todo.filter(b => !done.has(b.bid))
-  }
-  if (!todo.length) { log(`${m.slug}: nothing to read`); return { ...pl, todo: [], reports: [], failed: [], missing_txt: blockedByTxt } }
+  const ran = new Set(todo.map(b => b.bid))
+  // cards without digest that this run does not re-read (all of them unless overwrite, plus any left out by only)
+  const noDigestLeft = pl.batches.filter(b => partial.has(b.bid) && !done.has(b.bid) && !ran.has(b.bid)).map(b => b.bid)
+  const inv = { already_carded_skipped: carded, cards_no_digest: noDigestLeft, not_run_only: notRun, missing_txt: blockedByTxt }
+  if (!todo.length) { log(`${m.slug}: nothing to read`); return { ...pl, ...inv, todo: [], reports: [], failed: [] } }
   const byMode = {}
   todo.forEach(b => { byMode[b.mode] = (byMode[b.mode] || 0) + 1 })
   log(`${m.slug}: reading ${todo.length} batch(es) ${JSON.stringify(byMode)}`)
@@ -368,18 +402,50 @@ async function readStage(pl, m) {
   }
   const failed = bad().map(b => b.bid)
   if (failed.length) log(`${m.slug}: still no cards for ${failed.join(', ')}; rerun with only: {"${m.slug}": ${JSON.stringify(failed)}}`)
-  return { ...pl, todo, reports, failed, missing_txt: blockedByTxt }
+  return { ...pl, ...inv, todo, reports, failed }
+}
+
+// A member's verdict. failures: something went wrong and must be fixed first (no batch file or Plan agent, a bid
+// args.batches names that the file lacks, readers that wrote no cards, no Gate, incomplete cards, id mismatches, quotes
+// not found). pending: nothing failed, but batches of this round are still to do (texts missing, cards without digest,
+// batches left out by args.only). status: failed > pending > complete (batches read now, Gate passed) > already_complete.
+function verdict(m, rd, g) {
+  const M = `${TEAM_REL}/${m.slug}`
+  const only = bids => `only: {"${m.slug}": ${JSON.stringify(bids)}}`
+  const failures = [], pending = []
+  if (rd.skipped === 'plan agent failed') failures.push(`its Plan agent returned nothing: rerun team-read for ${m.slug} (or resume this run with resumeFromRunId)`)
+  else if (rd.skipped) failures.push(`batch file ${rd.bf} missing or invalid${rd.problems && rd.problems.length ? ` (${list(rd.problems)})` : ''}: plan the round first with python3 scripts/plan_reading_batches.py ${M} --out-dir ${SCR} --no-abstract (it prints the round N), then team-read with round: N (or give batch_files)`)
+  if (rd.skipped) return { failures, pending, status: 'failed' }
+  if (rd.bad_given) failures.push(`args.batches has ${rd.bad_given} entr${rd.bad_given === 1 ? 'y' : 'ies'} without a string bid and mode: fix args.batches`)
+  if (rd.not_in_file.length) failures.push(`args.batches names batch(es) that ${rd.bf} does not have: ${rd.not_in_file.join(', ')}: fix args.batches (or round / batch_files)`)
+  if (rd.failed.length) failures.push(`no cards for ${rd.failed.join(', ')} (reader died or wrote none${RETRY ? ', also on the retry' : '; args.retry is false'}): rerun team-read with ${only(rd.failed)}`)
+  if (rd.todo.length && !g) {
+    failures.push(`the Gate returned nothing, so the cards, ids and quotes of ${rd.todo.map(b => b.bid).join(', ')} are unchecked: resume this run with resumeFromRunId (the readers are cached, the Gate runs again), or by hand: python3 scripts/merge_chase.py ${M} if abstracts-chase files exist, python3 scripts/verify_card_quotes.py ${M} until all exact, python3 scripts/mark_read_from_cards.py ${M}`)
+  } else if (g) {
+    if (g.batches_incomplete.length) failures.push(`the Gate found incomplete cards in ${g.batches_incomplete.join(', ')}: re-read them with overwrite: true and ${only(g.batches_incomplete)}`)
+    if (g.id_mismatches.length) failures.push(`work ids differ between the plan and the cards: ${list(g.id_mismatches)}: add the missing cards or remove the extra ones (or re-read those batches with overwrite: true and only), then python3 scripts/verify_card_quotes.py ${M}`)
+    if (g.quotes_not_found > 0) failures.push(`${g.quotes_not_found} quote(s) NOT FOUND: fix them (the exact text, or a paraphrase without quotation marks) until python3 scripts/verify_card_quotes.py ${M} is all exact`)
+  }
+  if (rd.missing_txt.length) pending.push(`text files missing for ${rd.missing_txt.join(', ')}: python3 scripts/acquire_fulltexts.py ${M} restores txt/ (PDFs and txt/ are git-ignored), then rerun team-read with ${only(rd.missing_txt)}`)
+  if (rd.cards_no_digest.length) pending.push(`cards present, digest missing: ${rd.cards_no_digest.join(', ')}: write each cards/<bid>.digest.json from its own <bid>.md (no re-reading; every id, title and quote must come from that card), then python3 scripts/verify_card_quotes.py ${M} and python3 scripts/mark_read_from_cards.py ${M}; or re-read them with overwrite: true and ${only(rd.cards_no_digest)} (that overwrites those cards)`)
+  if (rd.not_run_only.length) pending.push(`left out by args.only and not finished on disk: ${rd.not_run_only.join(', ')}: rerun team-read with ${only(rd.not_run_only)}`)
+  const status = failures.length ? 'failed' : pending.length ? 'pending' : rd.todo.length ? 'complete' : 'already_complete'
+  return { failures, pending, status }
 }
 
 async function gateStage(rd, m) {
-  if (rd.skipped) return { slug: m.slug, skipped: rd.skipped, problems: rd.problems || [] }
+  if (rd.skipped) return { slug: m.slug, skipped: rd.skipped, problems: rd.problems || [], ...verdict(m, rd, null) }
   const done = rd.reports.filter(Boolean)
   const summary = {
     slug: m.slug,
     batch_file: rd.bf,
     batches_run: rd.todo.map(b => b.bid),
     batches_failed: rd.failed,
-    batches_skipped_missing_txt: rd.missing_txt || [],
+    batches_already_carded: rd.already_carded_skipped,
+    batches_cards_no_digest: rd.cards_no_digest,
+    batches_skipped_missing_txt: rd.missing_txt,
+    batches_not_run_only: rd.not_run_only,
+    batches_not_in_file: rd.not_in_file,
     cards_written: done.reduce((s, r) => s + (r.cards_written || 0), 0),
     unreadable: done.flatMap(r => r.unreadable),
     new_pattern_candidates: done.flatMap(r => r.new_pattern_candidates),
@@ -387,22 +453,38 @@ async function gateStage(rd, m) {
     searches_used: done.reduce((s, r) => s + (r.searches_used || 0), 0),
     plan_problems: rd.problems || [],
   }
-  if (!rd.todo.length) return { ...summary, gate: null }
-  const g = await A(gatePrompt(m, rd), { label: `gate:${m.slug}`, phase: 'Gate', schema: GATE })
-  if (!g) log(`${m.slug}: gate agent returned nothing; run verify_card_quotes.py and mark_read_from_cards.py by hand`)
-  else {
-    log(`${m.slug}: ${summary.cards_written} cards; quotes ${g.quotes_total} (fixed ${g.quotes_fixed}, not found ${g.quotes_not_found}); incomplete batches ${g.batches_incomplete.length}; new PDFs ${g.new_pdfs.length}; re-OCR ${g.reocr.length}`)
-    if (g.quotes_not_found > 0) log(`${m.slug}: ${g.quotes_not_found} quote(s) still NOT FOUND; synthesis must wait until verify_card_quotes.py is all exact`)
+  let g = null
+  if (rd.todo.length) {
+    g = await A(gatePrompt(m, rd), { label: `gate:${m.slug}`, phase: 'Gate', schema: GATE })
+    if (!g) log(`${m.slug}: gate agent returned nothing; run verify_card_quotes.py and mark_read_from_cards.py by hand`)
+    else {
+      log(`${m.slug}: ${summary.cards_written} cards; quotes ${g.quotes_total} (fixed ${g.quotes_fixed}, not found ${g.quotes_not_found}); incomplete batches ${g.batches_incomplete.length}; new PDFs ${g.new_pdfs.length}; re-OCR ${g.reocr.length}`)
+      if (g.quotes_not_found > 0) log(`${m.slug}: ${g.quotes_not_found} quote(s) still NOT FOUND; synthesis must wait until verify_card_quotes.py is all exact`)
+    }
   }
-  return { ...summary, gate: g }
+  const v = verdict(m, rd, g)
+  log(`${m.slug}: status ${v.status}${v.failures.length ? `; ${v.failures.length} failure(s)` : ''}${v.pending.length ? `; ${v.pending.length} item(s) still to do` : ''}`)
+  return { ...summary, gate: g, ...v }
 }
 
 const results = await pipeline(MEMBERS, planStage, readStage, gateStage)
-const members = results.map((r, i) => r || { slug: MEMBERS[i].slug, error: 'a stage threw; this member was dropped (see the run transcript)' })
+const members = results.map((r, i) => r || { slug: MEMBERS[i].slug, error: 'a stage threw; this member was dropped (see the run transcript)', status: 'failed', failures: ['a stage threw (see the run transcript): rerun team-read for this member, or resume the run with resumeFromRunId'], pending: [] })
 const ids = xs => [...new Set((xs || []).flatMap(x => String(x).match(/\b[A-Z]\d{3,}\b/g) || []))]
-const incomplete = members.filter(r => (r.batches_failed && r.batches_failed.length) || (r.batches_skipped_missing_txt && r.batches_skipped_missing_txt.length) || (r.gate && r.gate.batches_incomplete.length)).map(r => r.slug)
+const has = s => members.some(r => r.status === s)
+const runStatus = has('failed') ? 'failed' : has('pending') ? 'pending' : has('complete') ? 'complete' : 'already_complete'
+const slugsWith = s => members.filter(r => r.status === s).map(r => r.slug).join(', ')
+const canAdvance = runStatus === 'complete' || runStatus === 'already_complete'
+const statusLine = {
+  complete: 'All batches of this round have cards: every batch run now passed the Gate (cards complete, ids match the plan, quotes all exact).',
+  already_complete: 'All batches of this round have cards: nothing was read in this run, every batch listed already had its cards and digest (overwrite: true redoes them).',
+  pending: `Not finished: nothing failed, but batches of this round are still to do for ${slugsWith('pending')}. Do the "Still to do" items below, then rerun; plan no further round and do not synthesize until the status is complete.`,
+  failed: `FAILED for ${slugsWith('failed')}: fix the "Fix first" items below before anything else; plan no further round and do not synthesize until the status is complete.`,
+}[runStatus]
+log(`team-read status: ${runStatus}`)
 const searches = members.reduce((s, r) => s + (r.searches_used || 0), 0)
 if (searches) log(`WebSearch calls reported by the readers: ${searches} (budget ${BUDGET})`)
+const fixes = members.flatMap(r => [...(r.failures || []).map(f => `Fix first: ${r.slug}: ${f}`), ...(r.pending || []).map(p => `Still to do: ${r.slug}: ${p}`)])
+const wrote = members.some(r => r.cards_written > 0 || r.gate)
 const redo = []
 for (const r of members.filter(x => x.gate)) {
   const M = `${TEAM_REL}/${r.slug}`
@@ -410,7 +492,8 @@ for (const r of members.filter(x => x.gate)) {
   const again = [...reocr, ...wrong]
   if (reocr.length) redo.push(`${r.slug}: re-OCR the garbled texts: python3 scripts/acquire_fulltexts.py ${M} --reocr ${reocr.join(',')}`)
   if (wrong.length) redo.push(`${r.slug}: drop the wrong files (another work): python3 scripts/acquire_fulltexts.py ${M} --drop ${wrong.join(',')} (then look for the right copy with team-chase.js, or leave it to an abstract card)`)
-  if (again.length || r.gate.new_texts.length || r.gate.new_pdfs.length) {
+  // the next round only once this member's round is complete
+  if (r.status === 'complete' && (again.length || r.gate.new_texts.length || r.gate.new_pdfs.length)) {
     redo.push(`${r.slug}: plan the next round: python3 scripts/plan_reading_batches.py ${M} --out-dir ${SCR} --no-abstract${again.length ? ` --reread ${again.join(',')}` : ''} (it prints the round N), then team-read.js with round: N`)
   }
 }
@@ -418,14 +501,20 @@ return {
   stage: 'T3.5 read',
   date: DATE,
   round: ROUND,
+  status: runStatus,
   search_budget: BUDGET,
   searches_used: searches,
   members,
   next: [
-    `Commit each member's references/ (cards, INDEX.md, abstracts*.json): bash scripts/team_commit.sh ${TEAM_REL}/<slug> "cards(<slug>): round ${ROUND}" (PDFs and txt/ stay out of git).`,
-    incomplete.length ? `Incomplete or skipped batches for: ${incomplete.join(', ')}; restore missing texts with acquire_fulltexts.py if listed, then rerun team-read with args.only for those batch ids.` : 'All batches of this round have cards.',
-    ...(redo.length ? redo : ['No new open texts, re-OCR or wrong-text items reported.']),
-    `Further rounds: python3 scripts/plan_reading_batches.py ${TEAM_REL} --out-dir ${SCR} --no-abstract plans every member's next round and prints its number; a member with no full-text batch left gets the final round (without --no-abstract).`,
-    'When every member is fully carded and verify_card_quotes.py is all exact: team-synthesize.js.',
+    statusLine,
+    ...fixes,
+    ...(wrote ? [canAdvance
+      ? `Commit each member's references/ (cards, INDEX.md, abstracts*.json): bash scripts/team_commit.sh ${TEAM_REL}/<slug> "cards(<slug>): round ${ROUND}" (PDFs and txt/ stay out of git).`
+      : `Checkpoint (the round is not finished): commit the cards written so far: bash scripts/team_commit.sh ${TEAM_REL}/<slug> "cards(<slug>): round ${ROUND}, partial" (PDFs and txt/ stay out of git).`] : []),
+    ...(redo.length ? redo : canAdvance && wrote ? ['No new open texts, re-OCR or wrong-text items reported.'] : []),
+    ...(canAdvance ? [
+      `Further rounds: python3 scripts/plan_reading_batches.py ${TEAM_REL} --out-dir ${SCR} --no-abstract plans every member's next round and prints its number; a member with no full-text batch left gets the final round (without --no-abstract).`,
+      'When every member is fully carded and verify_card_quotes.py is all exact: team-synthesize.js.',
+    ] : []),
   ],
 }

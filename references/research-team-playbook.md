@@ -145,14 +145,14 @@ apt-get update && apt-get install -y tesseract-ocr ghostscript     # OCR；ps2pd
 | T1 基础Skill | `team-base-skills.js`（`to` / `from` 分段，见下方人工检查点；`tier: "quick"` 只跑调研 01–03）；只给本队成员，客座的 T1 在他的主队跑 | 成员信息 → `<M>/SKILL.md`（含 Roundtable Card）、`<M>/FIDELITY.md`、`research/00-prior.md`、`01–06`、`holdout.md` | `quality_check.py` 12/12 | 23–27 agent（quick 档 20–24） | 每人一个工作流 |
 | T2 团队层 | `team-layer.js`（`members` 放**全体**；只做轻量档时 `deep_tier: false`）。有客座时，等每位客座在本分支上都有 SKILL.md 再跑（先合并他主队的分支）；客座由 `make_args.mjs` 放进 `guests`，只读 | 各人的 Roundtable Card → README、圆桌 SKILL.md、各人 RESOURCES.md（客座的文件只读、不改） | `check_links.py` 0；每人都有 Roundtable Card；每条 fault line 双方都有证据；模板闸门：轻量档没有输出，深读档只剩标给 T3 各步的 TODO。圆桌不跑 `quality_check.py` | 每人 2 个，团队另加 4–5 个；每位客座另加 1 个只读的（客座的 T1、T3、T4 在他的主队跑，T3.8 只多读一遍他的文件，不另加 agent） | 团队一次 |
 | T3.1 发表全表 | `team-harvest.js`（DBLP 走 `dblp_works.py`；`acquire` 默认 false，T3.2 在主会话里跑） | Scholar id、DBLP、Crossref → `works.json`、`scholar.md`；再做独立审计 | `validate_works.py` 0 errors；`S` 行数与 Scholar 总数对得上。没有 Scholar 主页时，改为与 `dblp_works.py --pid` 的记录数对账（`D` 行；差额要逐条说得清，例如并进正式版的 CoRR 预印本、重复、编辑的文集），`H` 行与主页 CV 对账 | 3 agent / 40 万 token | 每人一个 |
-| T3.2 开放全文 | `acquire_fulltexts.py` | `works.json` → PDF、`txt/`、`INDEX.md`、`abstracts.json` | INDEX 行数 = `works.json` 里不是重复（`dup_of` 为空）的条目数（`team_status.py` 的 Indexed 列打 ✓；书的开放部分 B### 另计） | 0 agent；arXiv 请求间隔 3 秒 | 每人一个后台进程 |
+| T3.2 开放全文 | `acquire_fulltexts.py` | `works.json` → PDF、`txt/`、`INDEX.md`、`abstracts.json` | INDEX 行数 = `works.json` 里不是重复（`dup_of` 为空）的条目数（`team_status.py` 的 Indexed 列打 ✓；书的开放部分 B### 另计） | 0 agent；arXiv 请求间隔 3 秒 | 全体一个后台进程，按成员依次跑，不并行 |
 | T3.3 补搜、合并 | `team-chase.js`（最后自动跑 `merge_chase.py`） | 仍为 no-oa 的作品（每块 20 篇）→ PDF、`abstracts-chase-<date>-r<run>-<块>.json` → 并入 `abstracts.json`、`abstract-sources.json`，重跑获取 | 只用合法开放来源；在首页核对作者；报告新增全文数 | 5 / 90 万 | 每人一个 |
 | T3.4 切批 | `plan_reading_batches.py <team> --out-dir <scratch>`，分轮跑 | INDEX → 角色（写回 INDEX）、`<scratch>/batches-<slug>-r<N>.json`（team-read 默认读的文件名；轮次自动取下一轮，scratch 里其他轮的计划自动排除） | 批次不超上限；打印的轮次 N 就是 team-read 的 `round` | 0 | 一条命令规划全体 |
 | T3.5 读卡 | `team-read.js`（`round: N`），每轮一次 | 批次计划与全文 → `cards/<bid>.md` + `.digest.json` | 每轮：本轮每个批次都有卡片，`verify_card_quotes.py` 的 NOT FOUND = 0。最后一轮（不带 `--no-abstract`）之后，`mark_read_from_cards.py` 跑完没有未读行。中间轮次留下的 no-oa 行本来就是未读，要等最后一轮 | 22 / 580 万 | 每人一个；各轮之间串行 |
-| T3.6 汇总 | `team-synthesize.js` | 卡片 → 07、08、09、`technique-catalog.md`，SKILL.md 保守更新 | 三位质疑者复核（删改检测：`check_ledger.py <M> --before <汇总前备份> --allow frontmatter,activation-disclaimer`，没有 ✗）；12/12；`check_ledger.py <M>`（不带 `--before`：指向账本的锚点都能解析）；字数不超预算 | 6 / 240 万 | 每人一个 |
-| T3.7 精简 | `team-tighten.js`（SKILL.md 仍超预算时才跑） | SKILL.md 精简到约 11.5k 词，长证据移入 `09-evidence-ledger.md` | `check_ledger.py <M> --before <精简前的备份>`（不加 `--allow`）通过；12/12 | 3 / 70 万 | 每人一个 |
+| T3.6 汇总 | `team-synthesize.js` | 卡片 → 07、08、09、`technique-catalog.md`，SKILL.md 保守更新 | 三位质疑者复核（修复员重跑同一删改检测：`check_ledger.py <M> --before <汇总前备份> --before-ledger <同次09备份> --allow frontmatter,activation-disclaimer`，没有 ✗）；12/12；`check_ledger.py <M>`（不带 `--before`：指向账本的锚点都能解析）；字数不超预算 | 6 / 240 万 | 每人一个 |
+| T3.7 精简 | `team-tighten.js`（SKILL.md 仍超预算时才跑） | SKILL.md 精简到约 11.5k 词，长证据移入 `09-evidence-ledger.md` | `check_ledger.py <M> --before <精简前的备份> --before-ledger <同次09备份>`（不加 `--allow`）通过；12/12 | 3 / 70 万 | 每人一个 |
 | T3.8 团队整合 | `team-integrate.js` | 各人的 08 → README 诚实边界、DEEP-READING.md、圆桌 fault lines | `team_check.py <team>` 退出码 0：DEEP-READING 的覆盖表原样是 `team_status.py --coverage`，README 的 5 列摘要原样是 `team_status.py --coverage --short`；`check_links.py` 0；fault line 双方都有卡片证据且卡片 ID 存在；模板闸门没有输出；每人 12/12、摘录、账本、发表全表 | 团队一次，6–7 agent（DFO 用旧版时 4 / 100 万） | 团队一次 |
-| T4 增量 | `team-increment.js`（`find: ["book-parts"]` 或 `["new-papers"]`） | 书的开放部分、新论文 → 新批次卡片（批次名接着轮次，如 `c5-01`），再保守更新 | 与 T3.5–T3.7 相同；删改检测 `check_ledger.py <M> --before <增量前备份> --allow frontmatter-date,activation-numbers` | 每位书作者 4 / 100 万（旧版实测；现版多一位复核员，一批时每人 5–6 个） | 每人一个 |
+| T4 增量 | `team-increment.js`（`find: ["book-parts"]` 或 `["new-papers"]`） | 书的开放部分、新论文 → 新批次卡片（批次名接着轮次，如 `c5-01`），再保守更新 | 与 T3.5–T3.7 相同；删改检测 `check_ledger.py <M> --before <增量前备份> --before-ledger <同次09备份> --allow frontmatter-date,activation-numbers` | 每位书作者 4 / 100 万（旧版实测；现版多一位复核员，一批时每人 5–6 个） | 每人一个 |
 
 成本列里 T3.1–T3.7 和 T4 是 DFO 的实测（第六节）；T1、T2、T3.8 的 agent 数，以及现版 T4 的数字，按现在的工作流结构估算，DFO 没有单独计量这几步。
 
@@ -201,6 +201,7 @@ bash scripts/team_commit.sh $T "feat(<team>): scaffold"
 node scripts/workflows/make_args.mjs team-base-skills --team $T --set to=review   # T1 的启动参数，每人一个
 
 # T1 → T2 之后
+# 处理 next 里的手改待办：读卡员与核查员判断不一致时按原文核对，确认缺行后补写。手改记入 teams/DISTILLATION_LOG.md（成员、日期、分节、改前改后、理由）。
 python3 scripts/quality_check.py $T/$M/SKILL.md   # 每人 12/12（只给成员；圆桌不是研究Skill，不跑它）
 python3 scripts/check_links.py $T                 # 0 broken
 #   圆桌的闸门：每位成员都在 Team 表和座位表里、都有 Roundtable Card；每条 fault line 双方都有证据
@@ -213,12 +214,16 @@ bash scripts/team_commit.sh $T "feat(<team>): base skills + roundtable"    # 轻
 # T3.1 之后
 python3 scripts/validate_works.py $T/$M           # 0 errors
 python3 scripts/new_team.py $T/team.json --set-member $M scholar=<id> dblp=<pid>   # harvest 的 next 里给出的 id（team.json 缺的才有）
-# T3.2 在主会话里跑，每人一个后台进程（推荐；harvest 的 acquire 默认 false。设成 true 时由 agent 起进程再轮询，不如这里稳）。
-# 下面这条自己记 PID（bash -c 里的 $$ 就是 exec 之后的 python 进程），用 Bash 工具的 run_in_background 跑或末尾加 & 都行，
-# 查进度的命令两种方式都适用。非英文的扫描件：加 --ocr-lang <语言>（如 deu、chi_sim），或先 export NUWA_OCR_LANG=<语言>
-nohup bash -c 'echo $$ > "$1"; exec python3 scripts/acquire_fulltexts.py "$2"' _ $S/acq-$M.pid $T/$M > $S/acq-$M.log 2>&1 < /dev/null &
-tail -n 3 $S/acq-$M.log; kill -0 $(cat $S/acq-$M.pid) 2>/dev/null && echo running || echo finished    # 查进度
-# kill $(cat $S/acq-$M.pid)                       # 要中途停下时才用：按 PID 停，别用 pkill -f
+# T3.2 在主会话里跑：全体成员一个后台进程，按成员依次跑，不要并行（arXiv 按来源 IP 限流，几个进程同时跑，即使各隔 8 秒也会
+# 收到 429）。它会下载大量 PDF：先征得用户同意。推荐这样跑；harvest 的 acquire 默认 false（设成 true 时由 agent 依次起进程再轮询，不如这里稳）。
+# 下面这条自己记 PID（bash -c 里的 $$ 是跑循环的 bash；它收到 TERM 时先停掉正在跑的那位再退出），用 Bash 工具的 run_in_background
+# 跑或末尾加 & 都行，查进度的命令两种方式都适用。成员目录照 team.json 的顺序一个个列出。非英文的扫描件：加 --ocr-lang <语言>
+# （如 deu、chi_sim），或先 export NUWA_OCR_LANG=<语言>
+nohup bash -c 'echo $$ > "$1"; shift; trap "kill \$c 2>/dev/null; exit 143" TERM; for M; do python3 scripts/acquire_fulltexts.py "$M" & c=$!; wait $c; done' _ $S/acq.pid $T/<成员1> $T/<成员2> … > $S/acq.log 2>&1 < /dev/null &
+tail -n 3 $S/acq.log; kill -0 $(cat $S/acq.pid) 2>/dev/null && echo running || echo finished    # 查进度
+grep -h 'retry:' $S/acq.log                       # 跑完后：有作品被 429 限流的成员各有一行重试命令（INDEX 记 ratelimited，不是 no-oa；
+#   那次运行退出码 3）。等几分钟、没有别的下载在跑时一条一条跑；不跑也行，之后的普通运行会重试 ratelimited 的行
+# kill $(cat $S/acq.pid)                          # 要中途停下时才用：按 PID 停，别用 pkill -f
 bash scripts/team_commit.sh $T/$M "sources($M): publication list + open full texts"      # 等获取进程跑完再提交（中途可提交检查点）
 
 # T3.3 补搜之后（chase 带 merge: false 时才要手动合并）。摘要文件是 papers/abstracts-chase-<date>-r<run>-<块>.json，
@@ -246,13 +251,15 @@ python3 scripts/plan_reading_batches.py $T/$M --out-dir $S --no-abstract --rerea
 python3 scripts/quality_check.py $T/$M/SKILL.md   # 12/12
 python3 scripts/check_ledger.py $T/$M             # 不带 --before：只查 SKILL.md 指向账本的锚点，必须 ✅
 python3 scripts/check_citations.py $T/$M          # 引用闭包：每条卡片引用都指向存在、读过、页码在范围内的卡片，0 problems
-# 声明抽审（第四节「声明抽审」，协议 references/claim-audit.md）：抽 20 条 → 交给一个新 agent 判定 → 写报告
+# 声明抽审（第四节「声明抽审」，协议 references/claim-audit.md）：抽 20 条 → 两位审计员各判一遍 → 分歧交第三位裁决 → 写报告
 python3 scripts/audit_claims.py $T/$M --sample --n 20 --seed 1 --out $S/audit-$M.json --list
-#   （新 agent 只读 $S/audit-$M.json，写 $S/verdicts-$M.json）
-python3 scripts/audit_claims.py $T/$M --report $S/verdicts-$M.json --packet $S/audit-$M.json   # unsupported 必须为 0
+#   （两个新 agent 各自只读 $S/audit-$M.json，标签 A、B，分别写 $S/verdicts-A-$M.json、$S/verdicts-B-$M.json）
+python3 scripts/audit_claims.py $T/$M --disputes $S/verdicts-A-$M.json $S/verdicts-B-$M.json --packet $S/audit-$M.json --out $S/adjudicate-$M.json
+#   （有分歧：第三个新 agent 只读裁决包，标签 C，写 $S/adjudicator-$M.json；没有分歧就不给 --adjudicator）
+python3 scripts/audit_claims.py $T/$M --report $S/verdicts-A-$M.json $S/verdicts-B-$M.json --adjudicator $S/adjudicator-$M.json --packet $S/audit-$M.json   # 不合格退出码 2；unsupported 必须为 0
 # 和汇总前对比（工作流的复核员已跑过，人工复核时再跑）：汇总按设计会改 front matter（researched 日期、description 里的数字）
-# 和首次激活的免责声明，--allow 放行这两处，打印成「~ allowed」；剩下的每一行 ✗ 都是问题
-python3 scripts/check_ledger.py $T/$M --before $S/$M-SKILL.before-synth-<date>.md --allow frontmatter,activation-disclaimer
+# 和首次激活行引号内的免责声明。引号、同行其余文字和节内其他行须逐字相同。放行的差异打印成「~ allowed」；剩下的每一行 ✗ 都是问题
+python3 scripts/check_ledger.py $T/$M --before $S/$M-SKILL.before-synth-<date>.md --before-ledger $S/$M-09.before-synth-<date>.md --allow frontmatter,activation-disclaimer   # 汇总前没有 09 时它说一声、只拿 SKILL.md 副本比
 bash scripts/team_commit.sh $T/$M "synth($M): deep-reading synthesis"
 # 闸门两轮修复后仍不过：人工改好 SKILL.md，再用 team-synthesize.js 的 from: "verify"（只重跑复核和修复）或 "fix"（只跑闸门）
 
@@ -260,7 +267,7 @@ bash scripts/team_commit.sh $T/$M "synth($M): deep-reading synthesis"
 git show HEAD:$T/$M/SKILL.md > $S/$M-SKILL.before-tighten-<date>.md
 # T3.7 之后
 python3 scripts/quality_check.py $T/$M/SKILL.md
-python3 scripts/check_ledger.py $T/$M --before $S/$M-SKILL.before-tighten-<date>.md   # 不加 --allow，必须 ✅（无损）
+python3 scripts/check_ledger.py $T/$M --before $S/$M-SKILL.before-tighten-<date>.md --before-ledger $S/$M-09.before-tighten-<date>.md   # 不加 --allow，必须 ✅（无损，旧账本里的证据也算）
 bash scripts/team_commit.sh $T/$M "tighten($M): evidence to 09-evidence-ledger.md"
 
 # T3.8 之后
@@ -275,7 +282,8 @@ bash scripts/team_commit.sh $T "docs(<team>): integrate the deep reading"
 
 # T4 每次 team-increment.js 之后（工作流自己跑过这些闸门；人工复核时再跑）。备份名里的 <label> 是工作流的 label（默认 inc-<date>）
 python3 scripts/verify_card_quotes.py $T/$M       # NOT FOUND 必须为 0
-python3 scripts/check_ledger.py $T/$M --before $S/$M-SKILL.before-<label>.md --allow frontmatter-date,activation-numbers
+python3 scripts/check_ledger.py $T/$M --before $S/$M-SKILL.before-<label>.md --before-ledger $S/$M-09.before-<label>.md --allow frontmatter-date,activation-numbers   # 激活规则只放行首次激活免责声明引号内的数字
+python3 scripts/audit_claims.py $T/$M --sample --n 10 --since HEAD --files SKILL.md,references/research/09-evidence-ledger.md --out $S/audit-$M-<label>.json   # 增量的抽审只抽这次新增或改过的声明（提交前；提交后 --since 给增量之前的那个提交），之后同上：两位审计员 + 分歧裁决
 bash scripts/team_commit.sh $T/$M "increment($M): <label>"   # 之后带全体成员跑 team-integrate.js，再跑 team_check.py
 ```
 
@@ -293,9 +301,9 @@ bash scripts/team_commit.sh $T/$M "increment($M): <label>"   # 之后带全体�
 | 读完 | `mark_read_from_cards.py <M>`，再 `team_status.py <team>` | 未读行 = 0 | 最后一轮（不带 `--no-abstract`）读卡之后；中间轮次不查 |
 | 账本锚点 | `check_ledger.py <M>`（不带 `--before`） | SKILL.md 指向 `09-evidence-ledger.md` 的锚点都能解析 | T3.6 之后 |
 | 引用闭包 | `check_citations.py <M>`（团队目录：全体 + 圆桌；`--roundtable` 只查圆桌；`--methods` 另报每个方法的证据数） | 0 problems：SKILL.md、账本、技术目录、学生模式文件、01–09 里每条 `[card S012 pp. …]` 都指向真实存在的卡片；页码只出现在读过全文（full / partial）的卡片上，且不超过 INDEX.md 的页数；读的是替代版本就写成版本引用（`[S025 TR pp. 3–12]`、`[S133 v2.0 p. 1]`，卡片正文写明）；圆桌的 `[<slug> card …]` 同样。⚠ 只是提醒（提到 skip 行、圆桌里的裸 ID） | T3.6、T3.7、T4 之后；T3.8 之后查圆桌；交付之前（`team_check.py` 含） |
-| 声明抽审 | `audit_claims.py <M> --sample` → 零上下文 agent 判定 → `audit_claims.py <M> --report`（协议见 [claim-audit.md](claim-audit.md)） | unsupported = 0；partial 逐条人看；报告追加在 `<M>/references/research/10-claim-audit.md`。卡片是证据层：它证明的是「SKILL.md 的话是卡片撑得住的」 | T3.6 之后、T3.8 之前（每位成员 20 条）；T4 之后 |
-| 精简无损 | `check_ledger.py <M> --before <scratch>/<slug>-SKILL.before-tighten-<date>.md`（不加 `--allow`） | 精简前的卡片 ID、「ID + 页码」引用和引文都还在 SKILL.md 或账本里；指向账本的锚点都能解析；front matter 和激活规则、诚信规则、学生模式各节逐字不变 | T3.7 之后（只有跑了 T3.7 的成员）。备份不在了就用 `git show <精简前的提交>:<M>/SKILL.md` 取回 |
-| 汇总、增量没删东西 | T3.6：`check_ledger.py <M> --before <scratch>/<slug>-SKILL.before-synth-<date>.md --allow frontmatter,activation-disclaimer`；T4：`… --before <scratch>/<slug>-SKILL.before-<label>.md --allow frontmatter-date,activation-numbers` | 按设计会变的地方（front matter、免责声明或其中的数字）打印成 `~ allowed`；没有任何 ✗ 行 | T3.6、T4 之后（工作流的复核员已跑；人工复核时再跑） |
+| 声明抽审 | `audit_claims.py <M> --sample` → 两位零上下文审计员各判一遍 → `--disputes`（有分歧交第三位裁决）→ `audit_claims.py <M> --report A B [--adjudicator C]`（协议见 [claim-audit.md](claim-audit.md)） | unsupported = 0；partial 逐条人看；报告追加在 `<M>/references/research/10-claim-audit.md`。卡片是证据层：它证明的是「SKILL.md 的话是卡片撑得住的」 | T3.6 之后、T3.8 之前（每位成员 20 条）；T4 之后 |
+| 精简无损 | `check_ledger.py <M> --before <scratch>/<slug>-SKILL.before-tighten-<date>.md --before-ledger <scratch>/<slug>-09.before-tighten-<date>.md`（不加 `--allow`） | 精简前的卡片 ID、「ID + 页码」引用和引文都还在 SKILL.md 或账本里；指向账本的锚点都能解析；front matter 和激活规则、诚信规则、学生模式各节逐字不变 | T3.7 之后（只有跑了 T3.7 的成员）。备份不在了就用 `git show` 从精简前的同一提交取回 SKILL.md 和当时已有的 09 |
+| 汇总、增量没删东西 | T3.6：`check_ledger.py <M> --before <scratch>/<slug>-SKILL.before-synth-<date>.md --before-ledger <scratch>/<slug>-09.before-synth-<date>.md --allow frontmatter,activation-disclaimer`；T4：`… --before <scratch>/<slug>-SKILL.before-<label>.md --before-ledger <scratch>/<slug>-09.before-<label>.md --allow frontmatter-date,activation-numbers` | 放行的差异打印成 `~ allowed`。激活规则中，T3.6 只放行首次激活免责声明引号内的文字，T4 只放行引号内的数字；没有任何 ✗ 行 | T3.6、T4 之后（工作流的复核员和修复员都跑；人工复核时再跑） |
 | 链接 | `check_links.py <team>` | 0 broken | T2、T3.8 之后；交付之前 |
 | 覆盖 | `team_status.py <team> --coverage`，`team_status.py <team> --coverage --short` | DEEP-READING 的 Coverage 原样是 11 列全表；README 诚实边界原样是 5 列摘要（成员；作品数；全读 / 部分读；摘要 + 元数据；跳过），由脚本从全表相加，不手算 | T3.8；T4 之后的 T3.8 |
 | 模板 | `grep -rn --include='*.md' -e '{{' -e '\[TODO' <team>` | 没有输出 | 轻量档 T2 之后；深读档 T3.8 之后；交付之前 |
@@ -331,7 +339,7 @@ bash scripts/team_commit.sh $T/$M "increment($M): <label>"   # 之后带全体�
 | 工作流日志说批次文件不存在、成员被跳过；T3.6/T4 找不到备份 | 各阶段用了不同的 scratch 目录 | 所有阶段用同一个 scratch：`make_args.mjs` 默认固定为 `${TMPDIR:-/tmp}/<team>-scratch` |
 | 重跑获取后，旧团队的 INDEX.md 最后一行（汇总行）变了 | 旧版脚本写的汇总行格式不同（如 DFO 的 Conn、Scheinberg、Audet） | 正常：只有这一行变，内容不变，跟着这一次的提交一起提交即可 |
 | `check_ledger.py` 退出码 2 | `--before` 的备份不存在：没跑 T3.7，或 scratch 丢了 | 没跑 T3.7 的成员只跑不带 `--before` 的锚点检查；scratch 丢了，用 `git show <精简前的提交>:<M>/SKILL.md` 取回 |
-| `check_ledger.py --before` 报 front matter、Activation Rules 不同 | 拿汇总前（`before-synth`）或增量前（`before-<label>`）的备份对比，没加 `--allow`：这两步按设计会改 researched 日期、description 和免责声明里的覆盖数字 | 用 `--allow` 放行：T3.6 `frontmatter,activation-disclaimer`，T4 `frontmatter-date,activation-numbers`；T3.7 不放行。放行后剩下的每一行 ✗ 都是问题，不凭眼睛判断「是不是故意的」 |
+| `check_ledger.py --before` 报 front matter、Activation Rules 不同 | 拿汇总前（`before-synth`）或增量前（`before-<label>`）的备份对比，没加 `--allow`：T3.6 会更新 front matter 和首次激活免责声明引号内的文字，T4 只改日期行和这段引文里的数字 | 用 `--allow` 放行：T3.6 `frontmatter,activation-disclaimer`，T4 `frontmatter-date,activation-numbers`；T3.7 不放行。放行后剩下的每一行 ✗ 都是问题，不凭眼睛判断「是不是故意的」 |
 | SKILL.md 膨胀到约 21k 词（DFO 当时） | 汇总时没有给字数预算 | `team-synthesize.js` 现在默认给 11,500 词预算并同时写 `09-evidence-ledger.md`；仍超预算再跑 T3.7。预算不算 Answer Standard 一节（各 skill 统一生成的标准块），用 `answer_standard.py --words` 量 |
 | 汇总提出的新方法站不住 | 排他性不过关 | 保留质疑复核；新的核心方法要有 ≥3 篇论文支撑，并过四重验证 |
 | 容器重启，工作丢了 | 容器是临时的 | 每一步 commit；T1 在 `to: "review"` 之后就 commit 调研笔记；scratch 里的提炼记录丢了，重跑 T1 的 `from: "synthesis"` |
@@ -467,7 +475,7 @@ DFO 深读档的实测：5 人，Scholar 935 行，421 篇开放全文，795 张
 - [ ] 每位成员 `quality_check.py` 12/12，都有 `## Roundtable Card`（圆桌不跑 `quality_check.py`，按第四节最后一行检查）
 - [ ] 每条 fault line 都有双方的证据；深读档要有双方的卡片证据
 - [ ] 历史人物和在世成员的时间边界、调研日期写进了诚实边界；`private/` 下只有 `README.md` 被 git 跟踪
-- [ ] 深读档：`validate_works.py` 0 errors，条目数与 Scholar 总数（没有主页时与 DBLP 记录数和 CV）对得上；`verify_card_quotes.py` 全部通过；最后一轮读卡之后 `team_status.py` 显示没有未读行；每人 `check_ledger.py` 锚点通过，跑过 T3.7 的成员 `check_ledger.py --before <精简前的备份>`（不加 `--allow`）通过；每人 `check_citations.py` 0 problems；每人 `10-claim-audit.md` 最近一次抽审 unsupported = 0
+- [ ] 深读档：`validate_works.py` 0 errors，条目数与 Scholar 总数（没有主页时与 DBLP 记录数和 CV）对得上；`verify_card_quotes.py` 全部通过；最后一轮读卡之后 `team_status.py` 显示没有未读行；每人 `check_ledger.py` 锚点通过，跑过 T3.7 的成员 `check_ledger.py --before <精简前的备份> --before-ledger <同次09备份>`（不加 `--allow`）通过；每人 `check_citations.py` 0 problems；每人 `10-claim-audit.md` 最近一次抽审 unsupported = 0
 - [ ] `team_status.py --coverage` 的表原样贴进了 DEEP-READING.md；README 诚实边界的 5 列摘要原样是 `team_status.py --coverage --short` 的输出
 - [ ] `check_links.py product/<team>` 0 broken；`grep -rn --include='*.md' -e '{{' -e '\[TODO' product/<team>` 没有输出（轻量档也一样：DEEP-READING.md 和 RESOURCES.md 里给深读档留的项按模板的轻量档写法改掉了）
 - [ ] 每次提交都用了 `scripts/team_commit.sh`：git 里没有任何文件夹下的 PDF、PostScript、DjVu、EPUB，没有 `txt/`，`private/` 下只有 `README.md`（`git ls-files product/<team> | grep -Ei '\.(pdf|ps|ps\.gz|djvu|epub)$|/txt/|/private/'` 只列出 `private/README.md`）；每一步都已 commit

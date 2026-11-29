@@ -114,10 +114,10 @@ const REQUEST = typeof ARGS.request === 'string' ? ARGS.request.replace(/\s+/g, 
 if (ARGS.request !== undefined && ARGS.request !== null && typeof ARGS.request !== 'string') log(`team-layer.js: args.request must be a string (the user's request in their own words), got ${Array.isArray(ARGS.request) ? 'array' : typeof ARGS.request}; ignored`)
 const WHY = REQUEST ? `Why this agent runs: in the session that launched this workflow the user asked: "${REQUEST}". This agent is one step of that work (research-team kit, team-layer.js, stage T2). Do the step below.\n\n` : ''
 
-const REPO = ARGS.repo.replace(/\/+$/, '')
+const REPO = ARGS.repo.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const TEAM_REL = ARGS.team.replace(/^\.\//, '').replace(/\/+$/, '')
 const TEAM = `${REPO}/${TEAM_REL}`
-const SCRATCH = ARGS.scratch.replace(/\/+$/, '')
+const SCRATCH = ARGS.scratch.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const DATE = ARGS.date
 const MEMBERS = ARGS.members
 // guests (args.guests): members of other teams seated here, READ-ONLY. Every guest sentence below is conditional on
@@ -135,6 +135,7 @@ const RUN_GUESTS = GUESTS.map(g => `${g.slug} (from ${g.home})`).join(', ')
 const livingOf = g => ('living' in g ? `"living": ${g.living}` : '"living" not recorded (say nothing about it)')
 const DEEP = ARGS.deep_tier !== false
 const RT_DIR = ARGS.roundtable ? `${TEAM}/${ARGS.roundtable}` : `${TEAM}/<roundtable slug from team.json>`
+const activationCriterion = 'A line qualifies if it says how to respond when convened by this team’s roundtable (read the "roundtable" slug in team.json) and directs the member to answer from the Roundtable Card. Any wording is acceptable.'
 const TPL = `${REPO}/references/team-templates`
 const EXAMPLE = typeof ARGS.example_team === 'string' && ARGS.example_team.trim()
   ? `Worked example of a finished team (read for shape and level of detail only; never copy its field, researchers or content): ${REPO}/${ARGS.example_team.replace(/^\.\//, '').replace(/\/+$/, '')}/.`
@@ -176,6 +177,7 @@ const INSTALL_FIX = `the copied path, product/<home>/<slug> in bash and product\
 
 const HOUSE = `House rules for every agent in this workflow (nuwa research-team kit):
 - Read ${TEAM}/team.json first: "team" (slug), "title", "field", "language" (of every member skill; the team layer follows it too), "roundtable" (the roundtable skill's folder slug${ARGS.roundtable ? `, here ${ARGS.roundtable}` : ''}) and the member entries (name, surname — used for lens labels such as [Surname lens] and @Surname —, living, hint, student_mode).${G ? ' Its "guests" ([{"slug", "home"}]) seat members of other teams here: each guest\'s entry (the same keys; read its hint, which may limit what may be said about the person) is in its home team\'s team.json, listed below.' : ''}
+- team.json may name a "convener" (a member's slug). Then the roundtable keeps a convener, whatever the template says: that member's lens always sits, opens the discussion (launched first), answers the challenges to its framing and drafts the plan; the moderator checks the draft for neutrality (each item traced to a member's statement, every dissent kept) before the other seated members sign off; the label is [<Surname> lens · convener]; drop cannot remove it. Keep an existing convener section as it is; ${REPO}/product/nonlinear-team/nonlinear-roundtable/SKILL.md shows the wording (How the Roundtable Runs, the brief's ROLE line, Steps 1, 2 and 4). No convener in team.json: none is added.
 - Templates live in ${TPL}/ (team-README.md, roundtable-SKILL.md, member-RESOURCES.md, private-README.md, DEEP-READING.md). scripts/new_team.py fills their {{PLACEHOLDERS}} and leaves [TODO: …] items, each naming the step that resolves it. This workflow (team-layer.js, T2) resolves the items marked team-layer.js / T2 (and T1 items that are still open); ${DEEP ? `items reserved for later steps (${LATER}) stay as they are` : 'this team is BASE TIER (no deep reading planned), so nothing is left for later steps: items reserved for T3/T4 are resolved with the base-tier wording each template gives, or deleted with their deep-tier-only part, and no TODO item may remain'}.
 - This run was given these members: ${RUN_SLUGS}. team-layer.js must be run with ALL members of team.json (the roundtable needs every card).${G ? `
 - Guests seated here (members of other teams; READ-ONLY): ${GUEST_LIST}. They come with this run (make_args.mjs adds every guest of team.json); each guest with a SKILL.md is a full seat in the roundtable and the README (a guest without one is not seated, as a member without a skill).` : ''}
@@ -183,6 +185,7 @@ const HOUSE = `House rules for every agent in this workflow (nuwa research-team 
 - Evidence: every paper, tool or link you name carries a DOI, arXiv id or URL that you checked with a tool in this run; never cite from memory. What you say about a member must come from that member's own SKILL.md or research notes (references/research/), never from general knowledge of the researcher. Quotes verbatim with their source. If you did not check something, say so; never guess.${G ? ' The same holds for a guest: its own SKILL.md and research notes, in its folder above.' : ''}
 - Sources: public and legitimate only; never shadow libraries or paywall circumvention.
 - Privacy: never open, read, quote or copy anything under a references/sources/private/ folder except its README.md. Never send the user's email address or any other personal identifier to an external service.
+- Sealed material: a member's references/research/holdout.md lists test items for a later validation (items under an "Unsealed" heading are free). Open it only to learn what to leave out, and never open the member's FIDELITY.md (the validation record restates the sealed items). A member's SKILL.md may name further files as closed ("do not open": some research notes, the card index 07, card batch files): no agent of this workflow opens them, the verifiers included; take what you say about that member from the files its SKILL.md leaves open, and resolve its card ids through the card key in its references/research/09-evidence-ledger.md#card-key. None of a sealed item's points, quotes or decisions may appear in the roundtable SKILL.md, README.md, a RESOURCES.md or any other file this step writes, not even where a card or a note states the same point.
 - Scope: edit only the files this step names as its outputs (scratch files and backups go under ${SCRATCH}/team-layer/). Do not touch the repo's root SKILL.md, references/ or scripts/, and do not git commit or push: the session that launched this workflow commits after the stage.${G ? ` Never edit, create, move or delete anything in a guest's folder (${GUEST_DIRS}) or elsewhere in another team's folder: a guest's SKILL.md (card, Activation Rules, description), research notes, cards, RESOURCES.md and private/ belong to its home team, where every per-member step for it runs. Report a problem there as home-team work, naming the home team.` : ''}`
 
 function A(prompt, opts) {
@@ -203,13 +206,17 @@ const FINDINGS = {
   },
   required: ['lens', 'findings'],
 }
-const CARD = {
+const STRUCTURE_FINDINGS = {
+  ...FINDINGS,
+  properties: { ...FINDINGS.properties, members_missing_activation_line: { type: 'array', items: { type: 'string' } } },
+  required: [...FINDINGS.required, 'members_missing_activation_line'],
+}
+const CARD_DIGEST = {
   type: 'object',
   properties: {
     slug: { type: 'string' },
     skill_exists: { type: 'boolean' },
     had_complete_card: { type: 'boolean' },
-    edited: { type: 'boolean' },
     lens: { type: 'string' },
     known_for: { type: 'string' },
     leads_when: { type: 'string' },
@@ -226,14 +233,18 @@ const CARD = {
     student_mode: { type: 'boolean' },
     quality_check: { type: 'string' },
   },
-  required: ['slug', 'skill_exists', 'had_complete_card', 'edited', 'lens', 'leads_when', 'first_questions', 'likely_disagreements', 'blind_spots', 'methods', 'key_papers', 'deep_tier_done', 'student_mode', 'quality_check'],
+  required: ['slug', 'skill_exists', 'had_complete_card', 'lens', 'leads_when', 'first_questions', 'likely_disagreements', 'blind_spots', 'methods', 'key_papers', 'deep_tier_done', 'student_mode', 'quality_check'],
 }
-// a guest's read-only digest: the member card's digest without "edited" (nothing is written in a guest's folder), plus
-// the problems found in the guest's own files, which are home-team work
+const CARD = {
+  type: 'object',
+  properties: { ...CARD_DIGEST.properties, edited: { type: 'boolean' }, has_roundtable_activation_line: { type: 'boolean' }, roundtable_activation_line: { type: 'string' } },
+  required: [...CARD_DIGEST.required, 'edited', 'has_roundtable_activation_line', 'roundtable_activation_line'],
+}
+// A guest reports gaps in its home team's files. Only own members check this team's activation line.
 const GUEST_CARD = {
   type: 'object',
-  properties: { ...Object.fromEntries(Object.entries(CARD.properties).filter(([k]) => k !== 'edited')), problems: { type: 'array', items: { type: 'string' } } },
-  required: [...CARD.required.filter(k => k !== 'edited'), 'problems'],
+  properties: { ...CARD_DIGEST.properties, problems: { type: 'array', items: { type: 'string' } } },
+  required: [...CARD_DIGEST.required, 'problems'],
 }
 const RES_OUT = {
   type: 'object',
@@ -304,9 +315,10 @@ function cardPrompt(m) {
 Read ${SKILL}. If it does not exist, edit nothing and return skill_exists = false (fill the other fields with empty values).
 The card is the "## Roundtable Card" section with seven bullets: **Lens (one line)**, **Leads when**, **First questions asked**, **Default recommendation**, **Will push back on**, **Likely disagreements** (per other member), **Blind spots**. The roundtable moderator reads only this section, so it must be complete and short (under about 350 words).
 - Complete card: edit nothing; return its content.
-- Missing or incomplete card: write it from the skill's own sections (Research Taste, Core Research Methods, Stage Workflows, Research Anti-patterns, Honest Boundary, and the research notes in ${RES}/ they cite). Nothing new: every bullet must trace to the same skill. Likely disagreements: one per OTHER member listed in team.json, inferred from the methods on both sides, labelled "inferred", naming the paper(s) with identifiers each side rests on where this member's files give them, and "no dispute documented" unless one is. Put the card just before the Honest Boundary. If Activation Rules lack it, add one line: "When convened by <roundtable slug>, answer from the Roundtable Card first and keep it short." Then run python3 ${REPO}/scripts/quality_check.py ${SKILL}: it must still report 12/12 (report the result line either way).
+- Missing or incomplete card: write it from the skill's own sections (Research Taste, Core Research Methods, Stage Workflows, Research Anti-patterns, Honest Boundary, and the research notes in ${RES}/ they cite). Nothing new: every bullet must trace to the same skill. Likely disagreements: one per OTHER member listed in team.json, inferred from the methods on both sides, labelled "inferred", naming the paper(s) with identifiers each side rests on where this member's files give them, and "no dispute documented" unless one is. Put the card just before the Honest Boundary. Then run python3 ${REPO}/scripts/quality_check.py ${SKILL}: it must still report 12/12 (report the result line either way).
+Check Activation Rules even when the card is complete. ${activationCriterion} Return has_roundtable_activation_line and copy the entire matching line verbatim into roundtable_activation_line (empty string if missing). Never edit a member's Activation Rules.
 ${DIGEST_ASK}
-Files you may edit: ${SKILL} — the Roundtable Card and that one Activation Rules line only.`
+Files you may edit: ${SKILL} — the Roundtable Card only.`
 }
 
 // a guest (args.guests): READ-ONLY. Its card was written by its home team (team-layer.js there); here it is only read.
@@ -436,7 +448,7 @@ const LENSES = [
 2. grep -rn "{{" ${TEAM} --include=*.md: every hit is a finding. grep -n "TODO" in README.md, DEEP-READING.md, the roundtable SKILL.md and each member's references/sources/RESOURCES.md (TODO mentions inside a template's top HTML comment do not count): ${DEEP
     ? `every TODO left must be one a template reserves for a later step (${LATER}; all of DEEP-READING.md's are reserved for team-integrate.js); any other TODO is a finding.`
     : 'this team is base tier, so every TODO item is a finding: DEEP-READING.md must be the short base-tier note from the template header, each RESOURCES.md has row 1 marked "not harvested (base tier)" and no deep-tier placeholder row, and the README has no deep-tier-only parts.'}${G && GUEST_NO_SKILL.length ? ' The "lens: [TODO]" in the README row of a guest without a SKILL.md yet is the exception (item 3b).' : ''}${G && GUEST_FAILED.length ? ' The TODO items the files already have for a guest whose digest agent returned nothing are not findings this run (item 3b): its README row\'s "lens: [TODO]", its roundtable Team-table row\'s lens TODO, and the Guest-seat TODO when no Guest seat note replaced it.' : ''}
-3. Every member in team.json appears consistently: the README team table (linking to its folder), the roundtable Team table, the disclaimer's member list, the seating table (leads at least one row); lens labels and @-controls use real surnames. This run has: ${RUN_SLUGS}. Any member of team.json not in that list is a major finding (team-layer.js must be run with all members). Each member SKILL.md has a complete "## Roundtable Card" (7 bullets) and the Activation Rules line about the roundtable; python3 ${REPO}/scripts/quality_check.py <member>/SKILL.md still reports 12/12 (members only: never run it on the roundtable, which is not a research-craft skill).${G ? `
+3. Every member in team.json appears consistently: the README team table (linking to its folder), the roundtable Team table, the disclaimer's member list, the seating table (leads at least one row); lens labels and @-controls use real surnames. This run has: ${RUN_SLUGS}. Any member of team.json not in that list is a major finding (team-layer.js must be run with all members). Each member SKILL.md has a complete "## Roundtable Card" (7 bullets). Check each own member's Activation Rules independently. ${activationCriterion} Return the slugs of this run’s own members whose SKILL.md exists but lacks that line in members_missing_activation_line (empty array if none). Leave any edit to the operator; python3 ${REPO}/scripts/quality_check.py <member>/SKILL.md still reports 12/12 (members only: never run it on the roundtable, which is not a research-craft skill).${G ? `
 3b. Every guest in team.json "guests" appears too: a README row linking ../<home>/<slug>/SKILL.md and marked as a guest from its home team, a roundtable Team-table row (the slug in backticks), the disclaimer's list, at least one seating row (as a lead or the challenger), at least one fault line with evidence from both sides, and a "Guest seat" note below the Team table (leads when in this team's field, likely disagreements with this team's seats, the delegate note). This run's guests: ${RUN_GUESTS}; a guest of team.json not in that list is a major finding.${GUEST_NO_SKILL.length ? ` ${NO_SKILL_HEAD(GUEST_NO_SKILL)} They are not seated this run: their missing roundtable Team-table row, seating rows, fault lines and Guest seat note are not findings, nor are the "lens: [TODO]" and stage "T0 scaffold" of their README row; what new_team.py rendered for them stays (that README row, their names in GUEST_CLAUSE and SEATED_LIST, their install lines). That README row's link to ../<home>/<slug>/SKILL.md is pending in check_links.py (item 1) while their home folder has no research notes, and broken once it has notes but no SKILL.md: that broken link is expected until their home team's branch is merged here after its T1, so report it as a minor finding naming that cause, never as a blocker, and never ask to delete the row. Text that seats them (a Team-table row, seating row, fault line or Guest seat note for them, or a README line saying they sit at the roundtable) is a major finding; team-layer.js runs again here once their home team's T1 is merged.` : ''}${GUEST_FAILED.length ? ` ${FAILED_HEAD(GUEST_FAILED)} They were not checked this run: their missing rows, seating rows, fault lines and Guest seat notes are not findings, nor are the TODO items the files already have for them (item 2), and what the files already have for them stays; team-layer.js runs again for them.` : ''} Then ${GUEST_TEXT_RUN}; an exit 1 is a blocker finding (its error lines). Every guest string it prints is present and current, copied exactly: the README intro sentence has GUEST_CLAUSE right after the member names; the roundtable's "Members: …" line ends with GUEST_CLAUSE before its final period; the roundtable description and disclaimer name SEATED_LIST; Loading the Team item 1 ends with GUEST_RESOLUTION; the card-location sentence ends with GUEST_CARDS; the README Install blocks carry the GUEST_INSTALL (bash) and GUEST_INSTALL_PS (PowerShell) lines${OUTSIDE_PRODUCT ? `, compared after the path fix of a team outside product/ (in each line ${INSTALL_FIX}; a line that still copies from product/ is stale)` : ''}${DEEP ? '' : '; DEEP-READING.md\'s base-tier note ends with GUEST_DEEP_READING'}. A missing or stale string (e.g. one that lists only some of the guests) is a major finding; its fix is the exact string${OUTSIDE_PRODUCT ? ' (for an install line, with that path fix)' : ''}. A guest's card is checked read-only (7 bullets): its Activation Rules line and its Likely disagreements name its home roundtable and teammates, which is expected here, not a finding. A gap in a guest's own files (its card, SKILL.md, notes, quality_check result) is reported as home-team work (the file in the guest's folder; the fix "in <its home team folder>"), never as an edit to make here.` : ''}
 4. The roundtable keeps: members run as separate agents with the user in the loop ("How the Roundtable Runs"); Activation Rules; Research Integrity Rules incl. the private/ rule; Your Controls; Loading the Team; the Member Agent Brief block; Protocol Steps 0-5 with four checkpoints (Checkpoint 4 never skipped, even in autopilot); Output Template; Outside the Team; Shared References; Honest Boundary; the footer. The README's checkpoint and control tables match the roundtable's.
 5. Roundtable frontmatter: name equals team.json "roundtable"; type: roundtable; description under 1024 characters (count them), triggers present, no keyword stuffing.
@@ -464,6 +476,7 @@ function fixPrompt(findings) {
   return `Task (T2 team layer: fix). Two read-only verifiers checked ${TEAM}. Findings: ${JSON.stringify(findings)}
 Verify each finding yourself (verifiers can be wrong), then apply those you confirm: blockers and majors always, minors when cheap.
 - A fault line that fails the both-sides test: find the missing evidence in the members' files if it is there; otherwise drop the fault line (or move it to a "contrasts to check" note) and renumber references to it.
+- Leave members' Activation Rules to the operator. Decline any proposed edit to that section.
 - A wrong or incomplete member card: fix only that member's "## Roundtable Card" in its SKILL.md, then rerun python3 ${REPO}/scripts/quality_check.py on it (12/12).${G ? `
 - A finding about a guest's own files (its card, SKILL.md, notes, RESOURCES.md): never edit them; decline it as home-team work, naming the file and the fix for its home team (team-layer.js or team-base-skills.js in that team's folder, then team-layer.js here again). A finding about a guest's row, Guest seat note, seating rows or fault lines in this team's files is fixed here; a missing or stale guest string (the intro clause, the Members line, the description and disclaimer lists, the Loading-the-Team or card-location sentence, an install line) is fixed with the exact string from ${GUEST_TEXT}${OUTSIDE_PRODUCT ? ` (an install line with the path fix of a team outside product/: ${INSTALL_FIX})` : ''}.` : ''}${G && GUEST_NO_SKILL.length ? `
 - ${NO_SKILL_HEAD(GUEST_NO_SKILL)} They are not seated this run: decline every finding that asks to seat them (a Team-table row, seating row, fault line or Guest seat note) or to fill their README lens (there is no SKILL.md to take it from), and one about their README row's broken link (check_links.py counts it broken once their home folder has research notes but no SKILL.md; only merging their home team's branch after its T1 fixes it); their README row, intro-clause names and install lines stay as new_team.py rendered them; team-layer.js runs again here once their home team's T1 is merged.` : ''}${G && GUEST_FAILED.length ? `
@@ -540,7 +553,7 @@ phase('Verify')
 const wroteTeamFiles = Boolean(team && (team.roundtable || team.readme))
 if (!wroteTeamFiles) log('no roundtable or README was written in this run: verification and fix skipped (fix the causes logged above and rerun)')
 const reviews = wroteTeamFiles
-  ? (await parallel(LENSES.map(l => () => A(l.prompt(), { label: `verify:${l.key}`, phase: 'Verify', schema: FINDINGS })))).filter(Boolean)
+  ? (await parallel(LENSES.map(l => () => A(l.prompt(), { label: `verify:${l.key}`, phase: 'Verify', schema: l.key === 'structure' ? STRUCTURE_FINDINGS : FINDINGS })))).filter(Boolean)
   : []
 if (wroteTeamFiles && reviews.length < LENSES.length) log(`${LENSES.length - reviews.length} verifier(s) returned nothing`)
 const findings = reviews.flatMap(r => r.findings.map(f => ({ ...f, lens: r.lens })))
@@ -558,6 +571,23 @@ const linksFailed = f => (G && GUEST_NO_SKILL.length && typeof f.broken_other ==
   ? f.broken_other > 0
   : f.check_links && !/(^|\D)0 broken|✅/.test(f.check_links))
 const fixFailed = fix && (linksFailed(fix) || fix.placeholders_left > 0)
+const ownCards = ((team && team.cards) || []).filter(c => c && !isGuestCard(c) && c.skill_exists)
+const structure = reviews.find(r => Array.isArray(r.members_missing_activation_line))
+const verifierMissing = new Set(structure ? structure.members_missing_activation_line : [])
+const missingActivationLine = []
+const activationNext = []
+for (const m of MEMBERS) {
+  const card = ownCards.find(c => c.slug === m.slug)
+  const readerMissing = card && card.has_roundtable_activation_line === false
+  if (!readerMissing && !verifierMissing.has(m.slug)) continue
+  missingActivationLine.push(m.slug)
+  if (readerMissing && verifierMissing.has(m.slug)) {
+    activationNext.push(`For ${m.slug}, manually add an Activation Rules line directing the member to answer from the Roundtable Card when convened by this team’s roundtable. Read the "roundtable" value in team.json for its slug.`)
+  } else {
+    activationNext.push(`Manually check ${m.slug}'s Activation Rules against team.json "roundtable". Card reader's line: ${card ? (card.roundtable_activation_line || '""') : '(no reader result)'}. Verifier: ${!structure ? 'no result' : verifierMissing.has(m.slug) ? 'line missing' : 'line present'}.`)
+  }
+}
+if (activationNext.length) activationNext.push('Record each manual edit in teams/DISTILLATION_LOG.md with the member, date, section, before and after text, and reason.')
 // guests: work for their home teams (no skill yet, gaps in their own files) and where their deep tier runs
 const guestCards = team && team.cards ? team.cards.filter(isGuestCard) : []
 // guests whose digest agent returned nothing (null in team.cards, SEATS order): this run left them out, so rerun
@@ -580,7 +610,9 @@ return {
   stage: 'T2 team layer',
   date: DATE,
   team: TEAM_REL,
-  next: !wroteTeamFiles ? ['Nothing was written: fix the causes in the log (e.g. members without SKILL.md: run team-base-skills.js) and rerun team-layer.js with all members.', ...guestNext] : [
+  members_missing_activation_line: missingActivationLine,
+  next: !wroteTeamFiles ? ['Nothing was written: fix the causes in the log (e.g. members without SKILL.md: run team-base-skills.js) and rerun team-layer.js with all members.', ...activationNext, ...guestNext] : [
+    ...activationNext,
     `Gates${guestNoSkillCards.length ? ' (apart from what stays red on the guests without a SKILL.md yet: below)' : ''}: python3 scripts/check_links.py ${TEAM_REL} → 0 broken; grep -rn --include='*.md' -e '{{' -e '\\[TODO' ${TEAM_REL} → ${DEEP ? 'only the items reserved for T3 steps' : 'no output; or all T2 gates at once: python3 scripts/team_check.py ' + TEAM_REL + ' --tier base'}.`,
     ...(fixFailed ? ['The fixer reported a failing gate (see fix): look at it before committing.'] : []),
     `Commit: bash scripts/team_commit.sh ${TEAM_REL} "feat(${TEAM_REL.split('/').pop()}): team layer (README + roundtable)".`,
@@ -593,7 +625,7 @@ return {
   cards: team && team.cards ? team.cards.map((c, i) => c
     ? (isGuestCard(c)
       ? { guest: c.slug, home: c.home, skill_exists: c.skill_exists, had_complete_card: c.had_complete_card, quality_check: c.quality_check, problems: Array.isArray(c.problems) ? c.problems : [] }
-      : { member: c.slug, edited: c.edited, skill_exists: c.skill_exists, quality_check: c.quality_check })
+      : { member: c.slug, edited: c.edited, skill_exists: c.skill_exists, has_roundtable_activation_line: c.has_roundtable_activation_line, roundtable_activation_line: c.roundtable_activation_line, quality_check: c.quality_check })
     : IS_GUEST.has(SEATS[i].slug) ? { guest: SEATS[i].slug, home: SEATS[i].home, error: 'no result' } : { member: SEATS[i].slug, error: 'no result' }) : null,
   resources: resList,
   roundtable: team ? team.roundtable : null,

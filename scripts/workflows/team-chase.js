@@ -65,10 +65,10 @@ const REQUEST = typeof ARGS.request === 'string' ? ARGS.request.replace(/\s+/g, 
 if (ARGS.request !== undefined && ARGS.request !== null && typeof ARGS.request !== 'string') log(`team-chase.js: args.request must be a string (the user's request in their own words), got ${Array.isArray(ARGS.request) ? 'array' : typeof ARGS.request}; ignored`)
 const WHY = REQUEST ? `Why this agent runs: in the session that launched this workflow the user asked: "${REQUEST}". This agent is one step of that work (research-team kit, team-chase.js, stage T3.3). Do the step below.\n\n` : ''
 
-const REPO = ARGS.repo.replace(/\/+$/, '')
+const REPO = ARGS.repo.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const TEAM_REL = ARGS.team.replace(/^\.\//, '').replace(/\/+$/, '')
 const TEAM = `${REPO}/${TEAM_REL}`
-const SCRATCH = ARGS.scratch.replace(/\/+$/, '')
+const SCRATCH = ARGS.scratch.replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const DATE = ARGS.date
 const MEMBERS = ARGS.members
 const CHUNK = Number.isInteger(ARGS.chunk_size) && ARGS.chunk_size > 0 ? ARGS.chunk_size : 20
@@ -195,7 +195,7 @@ function mergePrompt(m, chunks) {
 1. For each found item: check the file exists at its path and starts with %PDF. Then add its URL to that work's "urls" list in ${PUB}/works.json if it is not there yet (change nothing else; json.dump(..., ensure_ascii=False, indent=1)). The URL tells the index where the copy came from.
 2. Run python3 ${REPO}/scripts/validate_works.py ${PUB}/works.json and fix any error you introduced (0 errors).
 3. Run python3 ${REPO}/scripts/merge_chase.py ${MD} in the background with OMP_THREAD_LIMIT=1 and output to ${SCRATCH}/chase/${m.slug}-merge.log. It merges the abstracts-chase files into abstracts.json / abstract-sources.json (never overwriting an existing abstract), then re-runs scripts/acquire_fulltexts.py, which indexes the new PDFs, extracts their text and OCRs scans. Poll the log until it exits; if it hangs for more than 15 minutes on one work, kill it by exact PID and report. If merge_chase.py reports a malformed chunk file, fix the JSON syntax (not the content) and run it again. If it keeps a file back because of an id that is not in works.json / INDEX.md, look the work up by its title in works.json: rename the key to the right id when the match is certain, otherwise delete that entry (and its __src) and name it in problems; then run it again.
-4. From its output and ${PAPERS}/INDEX.md: the ids that now have "txt"; files acquisition rejected as mismatches (delete those PDFs); how many selected works are still "no-oa".
+4. From its output and ${PAPERS}/INDEX.md: the ids that now have "txt"; files acquisition rejected as mismatches (delete those PDFs); how many selected works are still "no-oa". Works marked "ratelimited" (HTTP 429 cut their lookup short; merge_chase.py then exits 1 and prints acquire_fulltexts.py's "retry:" command) are not no-oa: do not rerun anything now, put the retry command in problems.
 ${leads.length ? `5. Book leads: the chase agents found openly available parts of books: ${JSON.stringify(leads)}. Merge them into ${PAPERS}/book-leads.json, a JSON object {"<work id>": [{"part": "...", "url": "..."}]} (create it if missing; keep existing entries; no duplicate URL per id; json.dump(..., ensure_ascii=False, indent=1)), and report its path in book_leads_file. team-increment.js (find: ["book-parts"]) starts from this file.
 ` : ''}Edit only works.json ("urls" lists)${leads.length ? ', papers/book-leads.json' : ''} and, when merge_chase.py keeps one back, a papers/abstracts-chase-*.json file (its JSON syntax, or a key as described above; never an abstract's text); the scripts write INDEX.md, abstracts.json and abstract-sources.json.`
 }

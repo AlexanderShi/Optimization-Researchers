@@ -8,7 +8,8 @@ team-chase.js 的 Plan 阶段跑它（以前由 agent 现写 Python 做同样的
                                     [--chunk-size 20] [--skip-ids S012,S090]
 
 选择规则（与 team-chase.js 一致）:
-    选 INDEX.md 里 Full text = no-oa、Role ≠ skip 的作品；排除并按原因计数：dup_of 非空；kind 为 patent / talk；
+    选 INDEX.md 里 Full text = no-oa、Role ≠ skip 的作品；Full text = ratelimited 的（获取脚本被 HTTP 429 打断、
+    没查完）不选，计入 excluded，先重跑 acquire_fulltexts.py；排除并按原因计数：dup_of 非空；kind 为 patent / talk；
     kind 为 other 且既没有 DOI 也没有 venue（Scholar 的 other 行多是残片）；书的开放部分（Venue = book material，
     B### 行，由 team-increment.js 处理）；--skip-ids 指定的。
     每篇给出 {"id","year","title","authors","venue","doi","kind","urls","target"}；target 是 acquire_fulltexts.py
@@ -76,6 +77,10 @@ def main():
             drop("duplicate (dup_of set)")
             continue
         row = index.get(wid)
+        if row and row.get("Full text") == "ratelimited" and row.get("Role") != "skip":
+            # 获取脚本被 HTTP 429 打断、还没查完的作品：先重跑 acquire_fulltexts.py（它会重试），再补搜
+            drop("ratelimited (HTTP 429: rerun acquire_fulltexts.py first, it retries them)")
+            continue
         if not row or row.get("Full text") != "no-oa" or row.get("Role") == "skip":
             continue
         kind = w.get("kind") or ""

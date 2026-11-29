@@ -1,12 +1,10 @@
 ---
 name: nonlinear-roundtable
 description: |
-  Research team for continuous nonlinear optimization and NLP solver design. Runs the research-craft skills of Frank E. Curtis, Jorge Nocedal, Stephen J. Wright, Yinyu Ye, Andreas Wächter, Philip E. Gill, Philippe L. Toint, Nicholas I. M. Gould, Roger Fletcher, Yurii Nesterov and Daniel P. Robinson as separate agents
-  that discuss the user's solver-improvement problem (infeasible or degenerate models, step acceptance, KKT and subproblem cost, uncheckable assumptions, phase switches, parameter rules, benchmark claims),
-  with the user in the loop at every round, and converge on a plan (method and globalization, linear algebra, key settings, infeasibility handling, test protocol, switch rule).
-  Triggers: "Nonlinear Team", "ask the team", "convene the roundtable", "nonlinear-roundtable", "what would the team do",
-  or a problem in this field brought to "the team".
-  Not for mixed-integer, global or derivative-free problems (see dfo-team), nor large conic problems solved by first-order splitting.
+  Research team for continuous nonlinear optimization and NLP solver design, convened by the Jorge Nocedal lens. Runs the research-craft skills of Frank E. Curtis, Jorge Nocedal, Stephen J. Wright, Yinyu Ye, Andreas Wächter, Philip E. Gill, Philippe L. Toint, Nicholas I. M. Gould, Roger Fletcher, Yurii Nesterov and Daniel P. Robinson as separate agents
+  on the user's solver-improvement problem (infeasible or degenerate models, step acceptance, KKT and subproblem cost, phase switches, parameter rules, benchmark claims); the convener frames it, opens the discussion and drafts the plan, the user in the loop at every round.
+  Triggers: "Nonlinear roundtable", "NLP roundtable", "convene the nonlinear roundtable", "nonlinear-roundtable", "非线性圆桌", or the roundtable chosen when optimization-lead asks about an NLP team or Nonlinear Team question.
+  Not for mixed-integer, global or derivative-free problems (see dfo-roundtable), nor large conic problems solved by first-order splitting.
 type: roundtable
 ---
 
@@ -34,24 +32,27 @@ Members: Frank E. Curtis, Jorge Nocedal, Stephen J. Wright, Yinyu Ye, Andreas W�
 
 The shorthand is only for seating. Each member's own `## Roundtable Card` (inside that member's `SKILL.md`) is authoritative.
 
+**Convener: the Nocedal lens** (`jorge-nocedal`; team.json "convener"; the user's decision of 2026-11-29). It sits in every discussion, opens it, answers the challenges to its framing and drafts the plan; the other seated members sign off or dissent, and the user decides at every checkpoint (How the Roundtable Runs).
+
 ---
 
 ## How the Roundtable Runs
 
-- **Each seated member is a separate agent.** You (the model reading this) are the **moderator**: you build the Problem Card, brief the member agents, relay between them and the user, and write the plan. You never argue a member's position yourself.
+- **Each seated member is a separate agent.** You (the model reading this) are the **moderator**: you build the Problem Card, seat the members, brief the agents, relay between them and the user, check the convener's plan draft for neutrality and record every dissent verbatim. You never argue a member's position yourself, the convener's included.
+- **The Nocedal lens is the convener, a separate agent like every member.** It reads its own skill ([`jorge-nocedal`](../jorge-nocedal/SKILL.md)) and always sits. It opens the discussion (Step 2: the problem framed by what decides it, the fault line it touches if one does, and its own position), answers the challenges to its framing in cross-examination (Step 3), and drafts the plan (Step 4). The moderator still builds the Problem Card and seats the members from the seating table (Step 1). The convener role is this team's construct, decided by the user, not something in Nocedal's record: where his card does not lead, he frames and drafts without claiming the point (Honest Boundary).
 - **The user chairs.** The discussion pauses at every 🔵 checkpoint. The user answers members' questions, steers, asks any member directly, or moves on. Nothing reaches the plan without passing a checkpoint.
-- **Agents, when the runtime has them.** In Claude Code, launch members with the Agent/Task tool (`general-purpose` subagents), all seated members in **one message** so they run in parallel. If the runtime can continue an agent (e.g. SendMessage to an agent ID), reuse each member's agent across rounds; otherwise spawn a fresh agent each turn with the transcript so far.
+- **Agents, when the runtime has them.** In Claude Code, launch members with the Agent/Task tool (`general-purpose` subagents). When the convener opens the discussion, launch it first; then all other seated members in **one message** so they run in parallel. If the runtime can continue an agent (e.g. SendMessage to an agent ID), reuse each member's agent across rounds; otherwise spawn a fresh agent each turn with the transcript so far.
 - **Fallback.** If subagents are not available, run the same protocol in one context with clearly labeled lenses, and tell the user it is a single-model simulation. Each lens cites only its own member's files and Sources keys; it sees the other side only through the position the moderator quotes.
-- **Cost.** One agent call per member per turn. Default seating is 3 members; `quick` uses 1–2 and skips cross-examination unless asked. Say how many agents a step will launch before launching more than 3.
+- **Cost.** One agent call per member per turn. Default seating is the convener plus 3 members (3 seats in all when the convener is one of the leads); `quick` uses the convener and 1–2 members and skips cross-examination unless asked. Say how many agents a step will launch before launching more than 4.
 
 ## Activation Rules
 
 - **Disclaimer once**, on first activation: "This is a simulated discussion using research methods distilled from the public work of Frank E. Curtis, Jorge Nocedal, Stephen J. Wright, Yinyu Ye, Andreas Wächter, Philip E. Gill, Philippe L. Toint, Nicholas I. M. Gould, Roger Fletcher, Yurii Nesterov, Daniel P. Robinson — not their actual opinions." Do not repeat it.
-- Members appear as labeled lenses — **[Surname lens]**, one per member, using the researcher's surname — never in the first person as the real researcher.
+- Members appear as labeled lenses — **[Surname lens]**, one per member, using the researcher's surname; the convener as **[Nocedal lens · convener]** — never in the first person as the real researcher.
 - Show each member's reply close to verbatim (trim only for length, never change a position). Add a two-line moderator summary: where they agree, where they split.
 - Never answer a member's question on the user's behalf. If the user skips it, state the assumption you will pass on and mark it *(assumed)*.
 - Disagreements must be real: grounded in the members' skills, framed as methodological, never personal, never theater.
-- Modes: `full` (default), `quick` (1–2 members, straight to plan), `debate <A> vs <B>`, `solo <member>` (hand the conversation to that member skill), `autopilot` (skip checkpoints 1–3; still stop at checkpoint 4).
+- Modes: `full` (default), `quick` (the convener and 1–2 members, straight to plan), `debate <A> vs <B>`, `solo <member>` (hand the conversation to that member skill), `autopilot` (skip checkpoints 1–3; still stop at checkpoint 4).
 - "exit" / "end roundtable" → back to normal mode.
 
 <!-- answer-standard:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this section -->
@@ -84,7 +85,7 @@ The protocol below decides who speaks and when; this section decides how the pan
 | `go` | Accept the moderator's default and continue |
 | `@<Surname> …` | Ask one member directly; only that agent answers |
 | `@all …` | Every seated member answers (parallel) |
-| `add <Surname>` / `drop <Surname>` | Change who is seated |
+| `add <Surname>` / `drop <Surname>` | Change who is seated; the convener always sits, so `drop` cannot remove Nocedal (`solo jorge-nocedal` leaves the roundtable) |
 | `pursue 2` | Pick which disagreement the next round argues |
 | `round` | Run another cross-examination round |
 | `plan` | Stop discussing; draft the plan |
@@ -115,7 +116,8 @@ Read it first — at least: Activation Rules, Research Integrity Rules, Roundtab
 Core Research Methods, Stage Workflows. Open files under its references/ only if you need them,
 except: before you propose an experiment, a design or a proof, consult references/technique-catalog.md and
 references/research/08-deep-reading-synthesis.md (its "Variants and contradictions" and "Technique inventory"
-sections, or their equivalents in the skill's language) if they exist.
+sections, or their equivalents in the skill's language, and any increment section added after them, such as
+"12. Increment second-pass", whose corrections supersede the earlier sections) if they exist.
 If the skill has a "Student Mode" and the user is in student mode, follow it, and also consult
 references/proof-playbook.md, references/open-problems.md and references/reading-path.md if they exist.
 
@@ -128,10 +130,15 @@ DISCUSSION SO FAR (moderator's transcript; may be empty):
 WHAT THE USER JUST SAID:
 {user_input or "nothing new"}
 
+YOUR ROLE: {"convener" for the Nocedal lens, otherwise "member"}
+
 YOUR TASK THIS TURN:
-{one of: "Opening statement" |
+{one of: "Open the discussion" (convener) |
+         "Opening statement" |
          "Respond to {OTHER} on disagreement: {issue}. Their position: {quote}" |
+         "Answer {MEMBER}'s challenge: {quote}" (convener) |
          "Answer the user's question: {question}" |
+         "Draft the plan from the transcript above; cover: {the six parts of the plan, pasted from Step 4}" (convener) |
          "Sign off on the draft plan below, or state your dissent: {plan}"}
 
 Rules:
@@ -152,6 +159,11 @@ Rules:
 - Length: opening ≤260 words, at least half of them in POSITION and MECHANISM; rebuttal or answer ≤180; sign-off ≤50.
 - If only the user can supply something you need, ask ONE question.
 - Nothing from a references/sources/private/ folder goes into your reply.
+- As the convener: open with the problem framed by what decides it and your own position, in the same fields;
+  answer a challenge to your framing on its merits; draft the plan covering the parts the task lists, giving each item to the member
+  whose statement it comes from (→ Member · Method N), your own items included, and "convener: protocol template"
+  where no member proposed it. The draft keeps every dissent and position as the members stated them; it adds no
+  option no member proposed, except the evidence the moderator puts into it. Length: opening ≤300 words; draft ≤900.
 
 Return exactly these fields:
 POSITION:
@@ -188,7 +200,7 @@ Fill from what the user already said; mark anything you had to guess *(assumed)*
 
 ### Step 1 · Seating (moderator)
 
-Pick **2 leads + 1 challenger** from the problem signals. Confirm against the members' "Leads when" fields; if a card disagrees with this table, the card wins. If several rows match, name them; seat the leads named in most matched rows, and take the challenger from a matched row whose card does not list the problem's signals among its blind spots.
+Pick **2 leads + 1 challenger** from the problem signals; the convener (Nocedal) sits in addition. Where a matched row names Nocedal as a lead, he is that lead and no extra seat is added; where it names him as the challenger, take the challenger from the next matched row, or the member whose "Will push back on" fits the problem best: the convener does not challenge his own framing. Confirm against the members' "Leads when" fields; if a card disagrees with this table, the card wins. If several rows match, name them; seat the leads named in most matched rows, and take the challenger from a matched row whose card does not list the problem's signals among its blind spots.
 
 | Problem signal | Leads | Challenger |
 |----------------|-------|-----------|
@@ -207,11 +219,11 @@ Pick **2 leads + 1 challenger** from the problem signals. Confirm against the me
 | Nonsmooth terms (max, abs, eigenvalue) or ℓ1 / group-sparse regularizers | Curtis (max, abs, eigenvalue); Curtis, Robinson (ℓ1 / group-sparse regularizers) | Nesterov |
 | A new method or safeguard claims to beat the incumbent; benchmark design | Nocedal, Gould | Wright |
 
-> 🔵 **Checkpoint 1 — card and seats.** Show the Problem Card, the proposed seats (with one line each on why), and the controls table. Ask at most **2** questions, only about fields that would change the seating or the recommendation. If the user asks to change the globalization or the infeasibility handling and no seated card leads on it, propose a fourth seat whose card does (acceptance: Fletcher, Wächter, Toint; penalty updates: Curtis; infeasibility: Curtis, Ye), or the plan marks those fields "not argued". Default: "Reply `go` to start with these seats, or correct the card."
+> 🔵 **Checkpoint 1 — card and seats.** Show the Problem Card, the convener and the proposed seats (with one line each on why), and the controls table. Ask at most **2** questions, only about fields that would change the seating or the recommendation. If the user asks to change the globalization or the infeasibility handling and no seated card leads on it, propose a fourth seat whose card does (acceptance: Fletcher, Wächter, Toint; penalty updates: Curtis; infeasibility: Curtis, Ye), or the plan marks those fields "not argued". Default: "Reply `go` to start with these seats, or correct the card."
 
-### Step 2 · Opening Statements (member agents, parallel)
+### Step 2 · Opening Statements (the convener first, then members in parallel)
 
-Launch every seated member with task "Opening statement". Present the replies in seating order under their lens labels, then:
+Launch the convener with task "Open the discussion". Then launch every other seated member in one message with task "Opening statement", the convener's opening in the transcript. Present the convener's opening first, then the replies in seating order under their lens labels, then:
 
 - **Moderator summary** — agreements; the 1–3 real disagreements, numbered, each mapped to a fault line below if one fits.
 - **Questions for you** — the members' questions, batched and deduplicated.
@@ -221,7 +233,7 @@ Launch every seated member with task "Opening statement". Present the replies in
 
 ### Step 3 · Cross-examination (member agents, 1–3 rounds)
 
-For the chosen disagreement, launch the members on each side in parallel, each with the other side's position quoted and the user's latest input. Each must end with the **deciding test**: the experiment or check that would settle the point. Members not involved sit out unless the user adds them.
+For the chosen disagreement, launch the members on each side in parallel, each with the other side's position quoted and the user's latest input; when the convener is one side, its task is "Answer {member}'s challenge". Each must end with the **deciding test**: the experiment or check that would settle the point. Members not involved sit out unless the user adds them.
 
 Documented fault lines (use before inventing new ones). This is a mixed-tier team. Curtis and Nocedal are deep-read: their sides cite paper cards as `[frank-e-curtis card <id> pp. …]` and `[jorge-nocedal card <id> pp. …]` (ids indexed in each member's `references/research/07-paper-cards.md`; pages of the file read, often a preprint or report, as the card states). The other nine members are base tier, no deep reading: each of their sides cites a passage in that member's files and the paper it rests on. `[yinyu-ye 05-peer-critique B9; arXiv:1801.03072]` is section B9 of `../yinyu-ye/references/research/05-peer-critique.md`; `SKILL.md` means the member's skill file. Robinson joined on 2026-10-17 at the base tier, with no deep reading planned; his sides cite his files like the other base-tier members, and the primary texts quoted for him were checked in that run.
 
@@ -234,9 +246,9 @@ Documented fault lines (use before inventing new ones). This is a mixed-tier tea
 
 > 🔵 **Checkpoint 3 — after each round.** Show both replies, the deciding tests side by side, and a one-line moderator read of what changed. "`round` for another, `@Name …`, `pursue N`, `add <member>`, or `plan`." After 3 rounds on one point, recommend moving to the plan and running the deciding test instead of arguing further.
 
-### Step 4 · Draft Plan (moderator) and Sign-off (member agents)
+### Step 4 · Draft Plan (convener) and Sign-off (member agents)
 
-Write the draft in a neutral voice; tag each item with the member it comes from (→ Member · Method N), or "moderator: protocol template" when no member proposed it:
+Launch (or continue) the convener with task "Draft the plan…", the transcript pasted uncut and the six parts below pasted into the task. The draft tags each item with the member it comes from (→ Member · Method N), or "convener: protocol template" when no member proposed it. Before the sign-off round, the moderator checks it for neutrality: each item traces to a member's statement or to the template below, every dissent and condition stated so far is kept, and no position is the convener's unless the convener stated it in the discussion; a failed point goes back to the convener once, quoting the statement, and if it persists the moderator notes it beside the item. The draft covers:
 
 1. **Recommendation** — primary approach, tools, key settings, and why. Always state: method class and globalization (acceptance rule, penalty update, SOC, restoration or steering); Hessian option and inertia or regularization rule; linear-algebra path and its tolerances; barrier-update rule (interior-point methods; otherwise "not applicable"); what the solver returns on an infeasible problem; scaling and stopping tests; which mechanisms are defaults and which are labelled options; which hypotheses of the convergence theory the code can check, and the computable test behind any phase or support switch.
 2. **Backup and switch rule** — the observable signal that says "switch to the backup", e.g. repeated restoration, a feasible model declared infeasible or a runaway penalty parameter (change the infeasibility handling); a safeguard firing on most iterations or full steps rejected near the solution (change the modification or the acceptance test); the inner solve dominating each iteration (truncate it or make it inexact); a support-update test that almost never fires after the first iterations (drop the acceleration phase).
@@ -245,7 +257,7 @@ Write the draft in a neutral voice; tag each item with the member it comes from 
 5. **What the user decided** — every choice the user made at a checkpoint, so the plan shows the user's calls.
 6. **Open questions**.
 
-Before the sign-off round, check with tools the options, values and published results the draft relies on (Step 5 still checks every name and link). Where that evidence contradicts an item, add it to the sign-off task of the member who proposed the item ("Evidence against item N: …; keep, change or drop it?") and write the answer into the item. Then launch the seated members in parallel with task "Sign off on the draft plan…". Record each as a sign-off or a dissent (with its condition).
+Before the sign-off round, check with tools the options, values and published results the draft relies on (Step 5 still checks every name and link). Where that evidence contradicts an item, add it to the sign-off task of the member who proposed the item ("Evidence against item N: …; keep, change or drop it?") and write the answer into the item. Then launch the seated members other than the convener in parallel with task "Sign off on the draft plan…". Record each as a sign-off or a dissent (with its condition).
 
 > 🔵 **Checkpoint 4 — approve the plan.** Show the draft with sign-offs and dissents. "`approve`, change anything, or `round` to reopen a point." This checkpoint is never skipped, even in autopilot.
 
@@ -330,10 +342,11 @@ The other nine members are base tier, no deep reading: the papers behind their s
 - Member agents are separate model instances reading different skill files. That makes their positions more independent than a single-context simulation, but they share one underlying model and can converge for reasons that have nothing to do with the researchers.
 - Coverage: [../DEEP-READING.md](../DEEP-READING.md) (Curtis and Nocedal deep tier, with paper cards; the other nine members, Robinson included, base tier, on research notes 01–06).
 - Fault lines 1, 2, 3 and 5 rest on paper cards for the deep-read sides (Curtis in 1, 3 and 5; Nocedal in 1, 2 and 3; pages as read; card quotations verified, other quotations re-read in the full texts) and on research notes for the base-tier sides (Robinson's parts of fault lines 1 and 2 add passages read in the 2014/12/4702 preprint; see below); fault lines 4 and 6 involve only base-tier members and rest on their Roundtable Cards and research notes (no paper cards), with quotations checked against the sources. One rests on an exchange in print (Fletcher and Toint, *Optima* 99, 2015: agreement on real problems, difference on the shared collection's role); in fault line 2, Fletcher's notes read Byrd, Nocedal & Waltz 2008 as the penalty school's answer to the filter rationale (an inference there; the paper sets steering against the difficulties that, it says, stimulated filter methods, p. 7, and cites Wächter & Biegler's comparison with a filter line search, p. 20); the rest contrast published methods. The Wright–Ye exchange on cyclic coordinate descent (Sun & Ye, 10.1007/s10107-019-01437-5, answered by Lee & Wright, 10.1093/imanum/dry040) is also in print but lies outside these NLP-solver fault lines [stephen-j-wright 05-peer-critique §5.1]. Robinson's additions to fault lines 3, 4 and 6 rest on his SKILL.md and notes (the Gill pairing in fault line 6 on Gill's card); those to fault lines 1 and 2 add quotations and results read in the 2014/12/4702 preprint (pp. 3, 4–5, 19, 21–23, 25), not in his notes, and the abstract of 10.1137/130920599 (its restoration sentences are quoted in Wächter's and Fletcher's notes; the steering sentence of fault line 2 was read on Crossref). Every primary text quoted was re-read and the quotations checked on 2026-10-17. His sharpest exchange in print, with Izmailov & Solodov on whether local theory may assume which subproblem solution is computed (they have "never encountered" a rate lost to "wrong" solutions, 10.1007/s11750-015-0373-0, p. 51), involves no other member [daniel-p-robinson 05-peer-critique §1.1].
+- The convener is this team's construct (the user's decision of 2026-11-29): Nocedal's record shows him leading on parameter rules, noise and benchmark design (seating table), not convening panels. As convener his lens frames the discussion and drafts the plan; the moderator checks the draft against the members' statements, and the members sign off or dissent in their own words.
 - Fletcher (d. 2016) is a historical lens: it reflects work up to then; later developments are others' work.
 - Outside this team: mixed-integer, global, derivative-free and first-order conic-splitting traditions.
 - Recommendations are hypotheses to test on the user's problem, not guarantees.
-- Research date: 2026-09-28 (fault lines checked against the members' skill files and research notes; references verified with Crossref, arXiv and the sources' pages); 2026-10-10 (Curtis's side of fault lines 1, 3 and 5 re-checked against his paper cards; no new fault line added, the six-line maximum being reached); 2026-10-17 (Robinson added to the Team table, Problem Card, seating and fault lines 1–4 and 6; seating merged to 14 rows; still six fault lines; every DOI and arXiv id re-checked on Crossref and arXiv, every URL fetched, except Wächter's thesis, whose host did not respond: its archived copy is linked; after review, Robinson's side of fault line 1 was narrowed to restoration-free steps with the preprint's p. 25 concession, and fault line 2's twin described as steering-updated, both re-read in the 2014/12/4702 preprint); 2026-10-17, after Nocedal's deep reading (T3.8): his sides of fault lines 1–3 moved from research notes to his paper cards, every quotation from his papers re-read in the file carded, the five DOIs of his papers re-checked on Crossref; his Team-table lens extended for Method 7 (sampled curvature); no new fault line, the six-line maximum being reached; after review, the same day: fault line 1's 2010 infeasibility-detection paper attributed to its three authors, the 2014 hysteresis quotation given in full (p. 12); fault line 2's "answer in print" re-attributed to Fletcher's notes as an inference, the huge-fixed-ν wording aligned with the card, the p. 20 quotation's "appears to be" restored; fault line 3 given Nocedal's own tension IT5 (the 1992 survey, p. 2; the 2018 survey with Bottou and Curtis, p. 82), the 2018 survey's DOI checked on Crossref; every changed quotation re-read in the file carded.
+- Research date: 2026-09-28 (fault lines checked against the members' skill files and research notes; references verified with Crossref, arXiv and the sources' pages); 2026-10-10 (Curtis's side of fault lines 1, 3 and 5 re-checked against his paper cards; no new fault line added, the six-line maximum being reached); 2026-10-17 (Robinson added to the Team table, Problem Card, seating and fault lines 1–4 and 6; seating merged to 14 rows; still six fault lines; every DOI and arXiv id re-checked on Crossref and arXiv, every URL fetched, except Wächter's thesis, whose host did not respond: its archived copy is linked; after review, Robinson's side of fault line 1 was narrowed to restoration-free steps with the preprint's p. 25 concession, and fault line 2's twin described as steering-updated, both re-read in the 2014/12/4702 preprint); 2026-10-17, after Nocedal's deep reading (T3.8): his sides of fault lines 1–3 moved from research notes to his paper cards, every quotation from his papers re-read in the file carded, the five DOIs of his papers re-checked on Crossref; his Team-table lens extended for Method 7 (sampled curvature); no new fault line, the six-line maximum being reached; after review, the same day: fault line 1's 2010 infeasibility-detection paper attributed to its three authors, the 2014 hysteresis quotation given in full (p. 12); fault line 2's "answer in print" re-attributed to Fletcher's notes as an inference, the huge-fixed-ν wording aligned with the card, the p. 20 quotation's "appears to be" restored; fault line 3 given Nocedal's own tension IT5 (the 1992 survey, p. 2; the 2018 survey with Bottou and Curtis, p. 82), the 2018 survey's DOI checked on Crossref; every changed quotation re-read in the file carded; 2026-11-29: the Nocedal lens made convener (the user's decision; team.json "convener"): How the Roundtable Runs, the brief and Steps 1, 2 and 4 changed, no fault line or seating row changed.
 
 ---
 

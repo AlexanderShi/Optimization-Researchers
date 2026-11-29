@@ -2,7 +2,7 @@
 name: nlp-team
 description: |
   NLP Team——非线性规划（nonlinear programming）虚拟专家组：一阶/二阶方法、凸分析速率体系、约束优化（KKT/信赖域/内点）、随机梯度与 momentum。基于 Optimization-Researchers 语料库蒸馏，全部结论带语料 ID 可追溯。
-  触发词：「NLP team」「NLP Team」「nonlinear team」「非线性规划团队」「非线性规划专家组」「问问 NLP team」。
+  触发词：「nlp-team」「NLP 语料团队」。点名「NLP team」时由 optimization-lead 先问交给 Bertsimas 还是非线性圆桌。
   注意：此处 NLP = nonlinear programming，与自然语言处理无关，自然语言处理问题不触发。
   导数不可得的黑盒问题交给 dfo-team。不在一般性问题上自动触发。
 ---

@@ -46,14 +46,22 @@ DISTILL.md Phase 4 的七道门里，能由脚本判定的部分全部交给脚�
 
 铁律同 `references/claim-audit.md`：**写 skill 的 agent 与审计 agent 必须是两个**，审计 agent 只读审计包，
 不读 skill、不读语料全文、不上网、不用领域知识补证据。能用别的模型当审计员更好。
+**每次抽审至少两位审计员，再加一位裁决人（2026-11-29 定）**：两位审计员各自独立判同一个包，判定不同的每一条交第三个
+新 agent 裁决，以裁决为准；`--report` 少于两份判定、判定不合格或分歧没有裁决时退出码 2，报告不写（规则与
+`audit_claims.py` 共用 `scripts/audit_verdicts.py`）。
 
 ```bash
 S=${TMPDIR:-/tmp}/distill-scratch; T=teams/<team>
 # 1. 抽样 → 审计包（.json 给脚本，.md 给审计 agent 读）
 python3 scripts/distill_audit.py $T --sample --n 20 --seed 1 --out $S/audit-<team>.json --list
-# 2. 新开一个 agent，只给它 $S/audit-<team>.md 的路径和下面的 prompt，让它写 $S/verdicts-<team>.json
-# 3. 写报告（追加到 teams/<team>/CLAIM-AUDIT.md），unsupported > 0 退出码 1
-python3 scripts/distill_audit.py $T --report $S/verdicts-<team>.json --packet $S/audit-<team>.json
+# 2. 新开两个 agent（标签 A、B），各自只拿 $S/audit-<team>.md 的路径和下面的 prompt，
+#    分别写 $S/verdicts-A-<team>.json、$S/verdicts-B-<team>.json
+# 3. 校验、找分歧；有分歧就写裁决包，交第三个新 agent（标签 C；prompt 同 references/claim-audit.md 第三节的裁决人）
+python3 scripts/distill_audit.py $T --disputes $S/verdicts-A-<team>.json $S/verdicts-B-<team>.json \
+    --packet $S/audit-<team>.json --out $S/adjudicate-<team>.json
+# 4. 合并、写报告（追加到 teams/<team>/CLAIM-AUDIT.md）：不合格 → 2，unsupported > 0 → 1
+python3 scripts/distill_audit.py $T --report $S/verdicts-A-<team>.json $S/verdicts-B-<team>.json \
+    [--adjudicator $S/adjudicator-<team>.json] --packet $S/audit-<team>.json
 ```
 
 抽什么：承重部分（框架概览 / 流派对比 / 决策启发式 / 关键结果速查 / 绝不做）里带 ID 的声明。一条声明 =

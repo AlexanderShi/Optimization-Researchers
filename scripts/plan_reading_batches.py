@@ -13,7 +13,8 @@
 批次类型:
     core / supplement  按页数装箱（core ≤110页且≤5篇，supplement ≤220页且≤8篇）
     book               >150页的书、学位论文、长报告，单独一批，按章读
-    abstract           没有全文的，30篇一批，只写摘要级卡片
+    abstract           没有全文的，30篇一批，只写摘要级卡片（Full text = ratelimited 的不排：获取脚本被 HTTP 429
+                       打断、没查完，先重跑 acquire_fulltexts.py，它会重试）
 
 用法:
     python3 plan_reading_batches.py <skill目录> [--round N] [--exclude 上一轮批次.json,...]
@@ -177,14 +178,21 @@ def plan(skill: Path, a, rnd: int, exclude: list[Path]) -> dict:
         if group:
             emit(role, group)
 
-    rest = [r for r in rows if r["Role"] != "skip" and r["ID"] not in carded
+    # ratelimited：获取脚本被 HTTP 429 打断、没查完的作品，也许有开放全文。不排进摘要批次（那会把它们当成读完），
+    # 等 acquire_fulltexts.py 重试过再排
+    limited = [r["ID"] for r in rows if r["Full text"] == "ratelimited" and r["Role"] != "skip" and r["ID"] not in carded]
+    if limited:
+        warn(f"{skill.name}: {len(limited)} works are ratelimited in INDEX.md (HTTP 429, their lookup did not finish: "
+             f"{', '.join(limited[:8])}{' …' if len(limited) > 8 else ''}); not planned. Rerun python3 scripts/acquire_fulltexts.py "
+             f"{skill.as_posix()} (it retries them, one member at a time), then plan again")
+    rest = [r for r in rows if r["Role"] != "skip" and r["ID"] not in carded and r["Full text"] != "ratelimited"
             and not (r["Full text"] == "txt" and r["ID"] in txt_files)]
     rest.sort(key=lambda r: (r["Year"] if r["Year"].isdigit() else "9999", r["ID"]))
     if not a.no_abstract:
         for i in range(0, len(rest), a.abs_size):
             emit("abstract", rest[i:i + a.abs_size])
 
-    summary = {"rows": len(rows), "full_to_read": len(full), "abstract_only": len(rest),
+    summary = {"rows": len(rows), "full_to_read": len(full), "abstract_only": len(rest), "ratelimited": len(limited),
                "skip": sum(1 for r in rows if r["Role"] == "skip"), "round": rnd,
                "batches": {k: sum(1 for b in batches if b["mode"] == k) for k in ("core", "supplement", "book", "abstract")}}
     return {"summary": summary, "batches": batches}
@@ -264,12 +272,17 @@ def main():
                 f"{s['abstract_only']} without")
         if excl:
             line += f"; excluded {len(excl)} other plan(s)"
+        if s["ratelimited"]:
+            line += f"; {s['ratelimited']} rate-limited, not planned (rerun acquire_fulltexts.py first)"
         if not res["batches"]:
             print(f"{line} — nothing to plan, no file written")
         else:
             dest.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             print(f"{line} → {dest}")
-        if a.no_abstract and not nfull and s["abstract_only"]:
+        if a.no_abstract and not nfull and s["ratelimited"]:
+            print(f"  {slug}: no full-text batches left, but {s['ratelimited']} works are rate-limited: rerun "
+                  f"python3 scripts/acquire_fulltexts.py {skill.as_posix()} first (it retries them), then plan again")
+        elif a.no_abstract and not nfull and s["abstract_only"]:
             print(f"  {slug}: no full-text batches left: plan the final round now, without --no-abstract "
                   f"({s['abstract_only']} works go to abstract / metadata batches)")
     sys.exit(rc)

@@ -3,8 +3,8 @@
 研究Skill的「声明 → 证据」抽样审计（claim audit；研究Skill · 深读档的内容级闸门，补 check_citations.py 查不到的那一层）。
 
 check_citations.py 只能证明一条引用指向真实存在、确实读过、页码在范围内的卡片；它证明不了 SKILL.md 那句话是卡片
-真正支持的（「真论文 + 编造内容」正是此前团队 skill 胡说的机制）。本脚本把声明和它所引的卡片配成对，交给一个
-零上下文的审计 agent 判定蕴含关系，再把判定写成报告。两步：
+真正支持的（「真论文 + 编造内容」正是此前团队 skill 胡说的机制）。本脚本把声明和它所引的卡片配成对，交给两位
+零上下文的审计 agent 各自独立判定蕴含关系，判定不同的条目交第三位裁决，再写成报告。三步：
 
   --sample   从 SKILL.md（或 --files 指定的文件）里抽 N 条带「卡片 ID + 页码」的声明。每条声明 = 该引用之前的那个
              分句（同一行里上一条引用之后的文字；太短时补上整行开头的上下文）。连同所引卡片的全文
@@ -12,8 +12,12 @@ check_citations.py 只能证明一条引用指向真实存在、确实读过、�
              INDEX.md 的页数）写成一个审计包（JSON）+ 审计简报（包里的 "brief"）。
              审计 agent 只读这个包：不读 SKILL.md、不读调研笔记、不上网、不用自己的领域知识补证据
              （SkillLens，arXiv 2605.23899：LLM 自评 skill 质量准确率 46.4%，答题者与评分者必须是两个 agent）。
-  --report   把审计 agent 返回的判定（verdicts JSON）写进 <成员>/references/research/10-claim-audit.md（追加一节，
-             不覆盖历史），并按判定给退出码。
+             --since <提交>：只从相对那个提交新增或改了措辞 / 页码的声明里抽（T4 增量用：不让旧正文稀释抽样）；
+             比较的是 --files 全部文件的声明并集，所以原样从 SKILL.md 搬进 09 的声明不算新的。
+  --disputes 校验两位（或更多）审计员的判定，列出判定不同的条目；有分歧时写裁决包（只含分歧条目，带各审计员的判定与理由）。
+  --report   校验各审计员的判定与裁决人的裁决，合并（一致 → 那个判定；分歧 → 裁决），写进
+             <成员>/references/research/10-claim-audit.md（追加一节，不覆盖历史），并按合并后的判定给退出码。
+             判定与裁决的格式、校验规则见 audit_verdicts.py。
 
 判定（每条声明一个）:
   supported     卡片在所引页码 / 维度上写了这件事，声明没有超出卡片
@@ -21,23 +25,32 @@ check_citations.py 只能证明一条引用指向真实存在、确实读过、�
   unsupported   卡片没有这个内容，或内容相反
   uncheckable   卡片没覆盖所引页码或主题（例如摘要级卡片、页码对应不上），无法判断
 
-verdicts JSON 的格式（审计 agent 写）:
-  {"auditor": "<模型 / agent 名>", "date": "YYYY-MM-DD",
+verdicts JSON 的格式（每位审计员各写一份；标签由操作者给，两位不能相同）:
+  {"auditor": "<标签，如 A · 模型名>", "packet_id": "<包里的 packet_id>", "date": "YYYY-MM-DD",
    "verdicts": [{"k": 1, "verdict": "supported", "reason": "一句话：卡片哪里写了 / 哪里不一致"}, …]}
 
-退出码（--report）：unsupported > 0 → 1；否则 0（partial 要人看一眼，报告里单列）。
+规则（2026-11-29 定）：至少两位审计员，各自独立判同一个包；判定不同的每一条交第三位裁决人（不是审计员、也不是写稿的
+agent），以裁决为准。
+退出码（--report）：判定文件不合格（缺判、多判、重复、值不对、标签缺失或相同、packet_id 不符、分歧没有裁决）→ 2，
+报告不写；合并后 unsupported > 0 → 1；否则 0（partial 要人看一眼，报告里单列）。--disputes：不合格 → 2；否则 0。
 样本量：默认 20 条（每位成员 SKILL.md 约 300–500 条带页码引用，20 条是抽查不是普查；想严就 --n 40）。
 抽样可复现：同一 --seed 同一文件抽到同一批；每个作品最多 --per-id 条（默认 2），让样本覆盖更多卡片。
 
 用法:
     python3 audit_claims.py <成员目录> --sample --out <包.json> [--n 20] [--seed 1] [--per-id 2] [--files SKILL.md,…]
-    python3 audit_claims.py <成员目录> --report <verdicts.json> --packet <包.json> [--date YYYY-MM-DD]
+                                       [--since <提交>]
+    python3 audit_claims.py <成员目录> --disputes <A.json> <B.json> --packet <包.json> --out <裁决包.json>
+    python3 audit_claims.py <成员目录> --report <A.json> <B.json> [--adjudicator <C.json>] --packet <包.json> [--date YYYY-MM-DD]
     python3 audit_claims.py <成员目录> --sample --out <包.json> --list        # 只看抽到了哪些声明
 示例:
     S=${TMPDIR:-/tmp}/dfo-team-scratch
     python3 scripts/audit_claims.py product/dfo-team/katya-scheinberg --sample --n 20 --seed 1 --out $S/audit-katya-scheinberg.json
-    # → 把 $S/audit-katya-scheinberg.json 交给一个新 agent（只给它这个路径和包里的 brief），让它写 $S/verdicts-katya-scheinberg.json
-    python3 scripts/audit_claims.py product/dfo-team/katya-scheinberg --report $S/verdicts-katya-scheinberg.json --packet $S/audit-katya-scheinberg.json
+    # → 两个新 agent 各自只拿这个包（标签 A、B），分别写 $S/verdicts-A-katya-scheinberg.json、$S/verdicts-B-katya-scheinberg.json
+    python3 scripts/audit_claims.py product/dfo-team/katya-scheinberg --disputes $S/verdicts-A-katya-scheinberg.json \
+        $S/verdicts-B-katya-scheinberg.json --packet $S/audit-katya-scheinberg.json --out $S/adjudicate-katya-scheinberg.json
+    # → 有分歧：第三个新 agent 只拿裁决包（标签 C），写 $S/adjudicator-katya-scheinberg.json
+    python3 scripts/audit_claims.py product/dfo-team/katya-scheinberg --report $S/verdicts-A-katya-scheinberg.json \
+        $S/verdicts-B-katya-scheinberg.json --adjudicator $S/adjudicator-katya-scheinberg.json --packet $S/audit-katya-scheinberg.json
 """
 
 from __future__ import annotations
@@ -47,6 +60,7 @@ import datetime
 import json
 import random
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -54,14 +68,16 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_citations import CITE_RE, DOI_PREFIX_RE, Member, heading_at, page_numbers  # noqa: E402
 from check_links import prose_lines  # noqa: E402
+import audit_verdicts as av  # noqa: E402  判定的校验与合并（两位审计员 + 分歧裁决），与 distill_audit.py 共用
 
-VERDICTS = ("supported", "partial", "unsupported", "uncheckable")
+VERDICTS = av.VERDICTS
 REPORT_REL = Path("references/research/10-claim-audit.md")
 CARD_CAP = 60000  # 卡片全文上限（字符）；超过才截，并在 item["card"]["truncated"] 标出
 CARD_HEAD_RE = re.compile(r"^###\s+(?P<id>[A-Z]\d{3,4})\b", re.M)
 
-BRIEF = """You are the AUDITOR in a two-agent check of a research-craft skill (nuwa research-team kit).
-Another agent wrote the skill; you did not. You see only this packet. Rules:
+BRIEF = """You are an AUDITOR in an independent check of a research-craft skill (nuwa research-team kit).
+Another agent wrote the skill; you did not. At least one other auditor judges the same packet separately; do not look
+for or coordinate with them. You see only this packet. Rules:
 - Do not open the skill, its research notes, the paper texts or the web, and do not use your own knowledge of the
   researcher or the field to supply evidence. The question is only: does the CITED CARD support the CLAIM?
 - For each item, read `claim` (one sentence or clause from the skill), the citation (`cite.id`, `cite.pages`) and the
@@ -74,7 +90,8 @@ Another agent wrote the skill; you did not. You see only this packet. Rules:
   contain it or says the opposite; uncheckable = the card does not cover the cited pages or topic (e.g. an
   abstract-level card), so you cannot tell.
 - Be strict about numbers, constants, attributions (who said it) and page positions; be tolerant of paraphrase.
-- Write one JSON file: {"auditor": "<your model or agent name>", "date": "<today>",
+- Write one JSON file: {"auditor": "<the auditor label you were given>", "packet_id": "<packet_id from this packet>",
+  "date": "<today>",
   "verdicts": [{"k": <item k>, "verdict": "<one of the four>", "reason": "<one sentence: where the card says it, or what differs>"}]}
   with exactly one entry per item, in order. Nothing else."""
 
@@ -149,12 +166,39 @@ def card_text(mem: Member, cid: str) -> dict:
     return best or {"found": False}
 
 
-def sample(mem: Member, files: list[str], n: int, seed: int, per_id: int) -> list[dict]:
+def claim_key(c: dict) -> tuple[str, str, str]:
+    """一条声明的身份：规整后的分句 + 卡片 ID + 页码（行号和所在文件不算：原样搬动的声明不是新声明）。"""
+    words = re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", c["claim"])).strip().casefold()
+    pages = re.sub(r"\s+", "", c["cite"]["pages"]).replace("–", "-").replace("—", "-")
+    return words, c["cite"]["id"], pages
+
+
+def old_claim_keys(mem: Member, files: list[str], since: str) -> tuple[set, str]:
+    """--since：那个提交里 --files 各文件的声明（并集）；文件当时不存在 → 没有旧声明。返回 (键集合, 短提交号)。"""
+    rc = subprocess.run(["git", "-C", str(mem.dir), "rev-parse", "--short", f"{since}^{{commit}}"],
+                        capture_output=True, text=True, encoding="utf-8")
+    if rc.returncode != 0:
+        print(f"❌ --since {since}: not a commit in this repository ({rc.stderr.strip()})", file=sys.stderr)
+        sys.exit(2)
+    short = rc.stdout.strip()
+    keys = set()
+    for f in files:
+        r = subprocess.run(["git", "-C", str(mem.dir), "show", f"{short}:./{f}"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        if r.returncode == 0:
+            keys |= {claim_key(c) for c in claims_in(r.stdout, mem, f)}
+    return keys, short
+
+
+def sample(mem: Member, files: list[str], n: int, seed: int, per_id: int, since_keys: set | None = None):
     pool = []
     for f in files:
         p = mem.dir / f
         if p.exists():
             pool += claims_in(p.read_text(encoding="utf-8"), mem, f)
+    if since_keys is not None:
+        pool = [c for c in pool if claim_key(c) not in since_keys]
+    by_file = {f: sum(1 for c in pool if c["file"] == f) for f in files}
     rng = random.Random(seed)
     rng.shuffle(pool)
     picked, used = [], {}
@@ -170,48 +214,43 @@ def sample(mem: Member, files: list[str], n: int, seed: int, per_id: int) -> lis
     for k, c in enumerate(picked, 1):
         c["k"] = k
         c["card"] = card_text(mem, c["cite"]["id"])
-    return picked, len(pool)
+    return picked, len(pool), by_file
 
 
-def write_report(mem: Member, packet: dict, verdicts: dict, date: str) -> tuple[Path, dict]:
-    items = {i["k"]: i for i in packet["items"]}
-    vs = {int(v["k"]): v for v in verdicts.get("verdicts", []) if "k" in v}
-    counts = {v: 0 for v in VERDICTS}
-    rows, missing = [], []
+def write_report(mem: Member, packet: dict, merged: dict, date: str) -> tuple[Path, dict]:
+    items = {int(i["k"]): i for i in packet["items"]}
+    vs = merged["by_k"]
+    counts = av.counts(merged)
+    rows = []
     for k in sorted(items):
         it = items[k]
-        v = vs.get(k)
-        if not v or v.get("verdict") not in VERDICTS:
-            missing.append(k)
-            verdict, reason = "—", "(no verdict returned)"
-        else:
-            verdict, reason = v["verdict"], str(v.get("reason") or "").replace("|", "\\|").replace("\n", " ")
-            counts[verdict] += 1
+        r = vs[k]
+        verdict, reason = r["verdict"], r["reason"].replace("|", "\\|").replace("\n", " ")
         # 声明里的 markdown 链接只留文字：锚点在报告文件里不存在，会被 check_links.py 判成断链
         claim = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", it["claim"]).replace("|", "\\|")
         rows.append(f"| {k} | {it['file']}:{it['line']} | {claim[:160]}{'…' if len(claim) > 160 else ''} "
                     f"| {it['cite']['id']} {'TR ' if it['cite'].get('tr') else ''}pp. {it['cite']['pages']} "
-                    f"| {it['card'].get('read_level') or '?'} | **{verdict}** | {reason[:220]} |")
-    judged = sum(counts.values())
+                    f"| {it['card'].get('read_level') or '?'} | {av.votes_cell(r)} | **{verdict}** | {reason[:220]} |")
+    since = (f", only claims new or changed since {packet['since']}: "
+             + ", ".join(f"{f} {c}" for f, c in packet.get("pool_by_file", {}).items())) if packet.get("since") else ""
     head = (f"\n## Audit {date} · {packet['n']} claims sampled from {', '.join(packet['files'])} "
-            f"(seed {packet['seed']}, pool {packet['pool']} page-cited claims)\n\n"
-            f"- Auditor: {verdicts.get('auditor', '(unnamed)')} · zero-context (packet only) · judged {judged}/{packet['n']}"
-            + (f" · no verdict for k = {', '.join(map(str, missing))}" if missing else "") + "\n"
-            f"- supported {counts['supported']} · partial {counts['partial']} · unsupported {counts['unsupported']} · "
+            f"(seed {packet['seed']}, pool {packet['pool']} page-cited claims{since})\n\n"
+            + av.header_lines(merged, packet["n"]) +
+            f"- Final: supported {counts['supported']} · partial {counts['partial']} · unsupported {counts['unsupported']} · "
             f"uncheckable {counts['uncheckable']}\n"
             f"- Evidence layer: the paper cards (`references/research/cards/`), whose quotes passed `verify_card_quotes.py`; "
-            f"the paper texts themselves were not shown to the auditor.\n"
+            f"the paper texts themselves were not shown to the auditors or the adjudicator.\n"
             f"- Gate: unsupported must be 0 before delivery; each partial is listed for a human look.\n\n"
-            "| k | where | claim (clause before the citation) | cited | card level | verdict | auditor's reason |\n"
-            "|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
-    acts = [f"- k={k}: {items[k]['file']}:{items[k]['line']} [{items[k]['cite']['id']} pp. {items[k]['cite']['pages']}] — {vs[k].get('reason', '')}"
-            for k in sorted(items) if vs.get(k, {}).get("verdict") in ("unsupported", "partial")]
+            "| k | where | claim (clause before the citation) | cited | card level | auditors | final | reason |\n"
+            "|---|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
+    acts = [f"- k={k}: {items[k]['file']}:{items[k]['line']} [{items[k]['cite']['id']} pp. {items[k]['cite']['pages']}] — {vs[k]['reason']}"
+            for k in sorted(items) if vs[k]["verdict"] in ("unsupported", "partial")]
     if acts:
         head += "\n**To act on** (unsupported: correct the claim or the citation; partial: narrow the claim or add the card that supports it):\n\n" + "\n".join(acts) + "\n"
     path = mem.dir / REPORT_REL
     if not path.exists():
         path.write_text(f"# {mem.name} · Claim-to-evidence audit\n\n"
-                        "> Sampled claims from the skill, each checked by a zero-context auditor against the paper card it cites "
+                        "> Sampled claims from the skill, each checked by zero-context auditors against the paper card it cites "
                         "(`scripts/audit_claims.py`; protocol in `references/claim-audit.md`). Sections are appended per audit; "
                         "nothing is rewritten.\n", encoding="utf-8")
     with path.open("a", encoding="utf-8") as fh:
@@ -227,9 +266,12 @@ def main():
     ap.add_argument("member_dir", help="成员目录（含 SKILL.md 和 references/research/cards/）")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--sample", action="store_true", help="抽样并写审计包")
-    g.add_argument("--report", metavar="VERDICTS_JSON", help="由审计 agent 的判定写报告")
-    ap.add_argument("--out", help="--sample：审计包的输出路径（JSON）")
-    ap.add_argument("--packet", help="--report：对应的审计包（默认用 verdicts 同目录里同名的 audit-*.json）")
+    g.add_argument("--report", nargs="+", metavar="VERDICTS_JSON", help="由至少两位审计员的判定（加分歧的裁决）写报告")
+    g.add_argument("--disputes", nargs="+", metavar="VERDICTS_JSON", help="校验各审计员的判定、列出分歧，写裁决包（--out）")
+    ap.add_argument("--adjudicator", help="--report：裁决人的判定文件（审计员有分歧时必须给）")
+    ap.add_argument("--out", help="--sample：审计包的输出路径（JSON）；--disputes：裁决包的输出路径")
+    ap.add_argument("--packet", help="--report / --disputes：对应的审计包（--sample 写的那个 JSON）")
+    ap.add_argument("--since", help="--sample：只抽相对这个提交新增或改了的声明（T4 增量审计）")
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--per-id", type=int, default=2, help="每个作品最多抽几条（默认 2）")
@@ -254,11 +296,13 @@ def main():
         if not a.out:
             ap.error("--sample needs --out <packet.json>")
         files = [f.strip() for f in a.files.split(",") if f.strip()]
-        items, pool = sample(mem, files, a.n, a.seed, a.per_id)
+        since_keys, since = old_claim_keys(mem, files, a.since) if a.since else (None, "")
+        items, pool, by_file = sample(mem, files, a.n, a.seed, a.per_id, since_keys)
         nocard = [i["k"] for i in items if not i["card"].get("found")]
         packet = {"member": mem.slug, "name": mem.name, "team": cfg.get("team", team.name), "date": a.date,
                   "files": files, "n": len(items), "seed": a.seed, "per_id": a.per_id, "pool": pool,
-                  "brief": BRIEF, "items": items}
+                  "pool_by_file": by_file, **({"since": since} if since else {}),
+                  "packet_id": av.packet_id(items), "brief": BRIEF, "items": items}
         out = Path(a.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(packet, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -266,29 +310,40 @@ def main():
             for i in items:
                 print(f"{i['k']:>3}. {i['file']}:{i['line']} [{i['cite']['id']} pp. {i['cite']['pages']}] "
                       f"({i['card'].get('read_level') or 'no card'}) {i['claim'][:140]}")
-        print(f"✅ packet: {out} · {len(items)} claims (pool {pool}) from {', '.join(files)} · seed {a.seed}"
+        print(f"✅ packet: {out} · {len(items)} claims (pool {pool}"
+              + (f", new or changed since {since}: " + ", ".join(f"{f} {c}" for f, c in by_file.items()) if since else "")
+              + f") from {', '.join(files)} · seed {a.seed} · packet_id {packet['packet_id']}"
               + (f" · ⚠ {len(nocard)} item(s) cite a work without a card: k = {nocard}" if nocard else ""))
-        print("Next: give ONE fresh agent only this packet path (it reads packet['brief'] and packet['items']) and have it write"
-              f" the verdicts JSON; then: python3 scripts/audit_claims.py {sk} --report <verdicts.json> --packet {out}")
+        if not items:
+            print("❌ nothing to sample" + (f": no page-cited claim is new or changed since {since}" if since else ""))
+            sys.exit(2)
+        print("Next: give TWO fresh agents, separately, only this packet path (each reads packet['brief'] and packet['items'])"
+              " and a label each (A, B); neither wrote the skill. Each writes its own verdicts JSON. Then: "
+              f"python3 scripts/audit_claims.py {sk} --disputes <A.json> <B.json> --packet {out} --out <adjudication.json>")
         sys.exit(0)
 
-    vpath = Path(a.report)
-    if not vpath.exists():
-        print(f"❌ no such file: {vpath}", file=sys.stderr)
-        sys.exit(2)
-    ppath = Path(a.packet) if a.packet else vpath.with_name(vpath.name.replace("verdicts", "audit"))
-    if not ppath.exists():
-        print(f"❌ packet not found: {ppath} (give --packet)", file=sys.stderr)
+    ppath = Path(a.packet) if a.packet else None
+    if not ppath or not ppath.exists():
+        print(f"❌ packet not found: {ppath} (give --packet <the packet --sample wrote>)", file=sys.stderr)
         sys.exit(2)
     packet = json.loads(ppath.read_text(encoding="utf-8"))
-    verdicts = json.loads(vpath.read_text(encoding="utf-8"))
     if packet.get("member") != mem.slug:
         print(f"❌ packet is for {packet.get('member')}, not {mem.slug}", file=sys.stderr)
         sys.exit(2)
-    path, counts = write_report(mem, packet, verdicts, a.date)
+    if a.disputes:
+        sys.exit(av.cli_disputes(packet, a.disputes, a.out, "audit_claims.py", str(sk), str(ppath)))
+    try:
+        merged = av.merge(packet, av.load_auditors(a.report, packet), a.adjudicator)
+    except av.VerdictError as e:
+        for x in e.problems:
+            print(f"  ✗ {x}")
+        print(f"❌ verdicts not usable: {len(e.problems)} problem(s); no report written")
+        sys.exit(2)
+    path, counts = write_report(mem, packet, merged, a.date)
     bad = counts["unsupported"]
     print(f"{'❌' if bad else '✅'} {path}: supported {counts['supported']} · partial {counts['partial']} · "
-          f"unsupported {counts['unsupported']} · uncheckable {counts['uncheckable']} (of {packet['n']})")
+          f"unsupported {counts['unsupported']} · uncheckable {counts['uncheckable']} (of {packet['n']}; "
+          f"{len(merged['auditors'])} auditors, {len(merged['disputed'])} adjudicated)")
     sys.exit(1 if bad else 0)
 
 

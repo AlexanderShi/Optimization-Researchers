@@ -14,7 +14,8 @@ chase 分块文件格式（每个 agent 一份，JSON 对象，键是作品ID）
     · 文件里个别坏条目（值不是字符串；ID 不在 works.json / INDEX.md 里）报告并保留整个文件，其余条目照常并入
     · 全部条目都处理干净的分块文件并完后删除
     · 最后（除非 --no-acquire）重跑 scripts/acquire_fulltexts.py <skill目录>，比较 INDEX.md 的 Full text 列与 txt/，
-      列出新有全文的ID
+      列出新有全文的ID；它以退出码 3 结束（有作品被 HTTP 429 限流，记 ratelimited）时照常列出，另列出被限流的作品和
+      它打印的重试命令（retry: …），退出码为 1，不要马上重跑
 
 用法:
     python3 merge_chase.py <skill目录> [--no-acquire] [--dry-run]
@@ -190,10 +191,13 @@ def main():
         # acquire_fulltexts.py writes UTF-8 (it reconfigures stdout); decoding with the locale's code page (cp1252 on a
         # Windows console) raised UnicodeDecodeError in the reader thread and left out.stdout as None (2026-11-20)
         out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        tail = [line for line in out.stdout.strip().splitlines() if line.strip()][-3:]
+        lines = [line for line in out.stdout.strip().splitlines() if line.strip()]
+        # 退出码 3：跑完了，但有作品被 HTTP 429 限流（INDEX.md 记 ratelimited）：照常比较新全文，再列出它们和重试命令
+        limited = out.returncode == 3
+        tail = [line for line in lines if line.lstrip().startswith(("⏳", "retry:"))] if limited else lines[-3:]
         for line in tail:
             print("  " + line)
-        if out.returncode != 0:
+        if out.returncode != 0 and not limited:
             acquire_failed = True
             print("  ✗ acquire_fulltexts.py exit " + str(out.returncode) + ": " + out.stderr.strip()[-800:])
             acquire_note = "acquisition failed"
@@ -208,6 +212,11 @@ def main():
             if pdf_only:
                 print("  pdf without extracted text (scan/garbled; see OCR notes): " + ", ".join(pdf_only))
             acquire_note = f"{len(fresh)} new full texts"
+            if limited:
+                acquire_failed = True
+                n_lim = sum(1 for st in after_idx.values() if st == "ratelimited")
+                acquire_note += (f"; {n_lim} works rate-limited (HTTP 429, INDEX.md: ratelimited): run the retry command "
+                                 f"above later, with no other download running")
 
     n_bad = len(kept_files) + (1 if acquire_failed else 0)
     mark = "❌" if n_bad else "✅"

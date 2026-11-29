@@ -4,8 +4,8 @@ description: |
   Personal derivative-free optimization (DFO) team. Runs five research-craft skills — michael-powell, andrew-conn,
   katya-scheinberg, luis-nunes-vicente, charles-audet — as separate agents that discuss the user's blackbox /
   simulation-based optimization problem, with the user in the loop at every round, and converge on a concrete plan
-  (method, solver, settings, test protocol, fallback). Triggers: "DFO team", "ask the team", "convene the roundtable",
-  "DFO roundtable", "what would the team do", or a DFO / blackbox problem brought to "the team".
+  (method, solver, settings, test protocol, fallback). Triggers: "DFO roundtable", "convene the DFO roundtable",
+  "dfo-roundtable", "DFO 圆桌", or the roundtable chosen when optimization-lead asks about a DFO team question.
   Not for problems with usable gradients unless asked.
 type: roundtable
 ---
@@ -101,7 +101,8 @@ you apply the research methods distilled in this skill file: {ABSOLUTE_PATH_TO_M
 Read it first — at least: Activation Rules, Research Integrity Rules, Roundtable Card,
 Core Research Methods, Stage Workflows. Open files under its references/ only if you need them,
 except: before you propose an experiment or a proof, consult references/technique-catalog.md and
-references/research/08-deep-reading-synthesis.md (§3 variants, §7 technique inventory); for
+references/research/08-deep-reading-synthesis.md (§3 variants, §7 technique inventory, and any increment section
+added after them, whose corrections supersede the earlier sections); for
 katya-scheinberg in student mode, also references/proof-playbook.md.
 If the skill has a "Student Mode" and the user is in student mode, follow it.
 

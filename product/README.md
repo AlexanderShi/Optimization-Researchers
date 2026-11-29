@@ -9,14 +9,19 @@
 | 目录 | 团队 | 内容 | 档位 |
 |------|------|------|------|
 | `dfo-team/` | DFO Team（无导数优化） | Powell、Conn、Scheinberg、Vicente、Audet 五位 + `dfo-roundtable` | 深读档（356 篇全文精读、59 篇部分，1139 条摘录逐字核对；见 `DEEP-READING.md`） |
-| `nonlinear-team/` | **NLP Team**（非线性规划；源目录名保留为 nonlinear-team） | Curtis、Nocedal、Wright、Ye、Wächter、Gill、Toint、Gould、Fletcher、Nesterov、Robinson 十一位 + `nonlinear-roundtable` | 混合档：Curtis 深读档（2026-10-10）、Nocedal 深读档（2026-10-17）；其余九位轻量档（公开来源调研，未做全文深读） |
+| `nonlinear-team/` | **NLP Team**（非线性规划；源目录名保留为 nonlinear-team） | Curtis、Nocedal、Wright、Ye、Wächter、Gill、Toint、Gould、Fletcher、Nesterov、Robinson 十一位 + `nonlinear-roundtable`（由 Nocedal 视角召集） | 混合档：Curtis 深读档（2026-10-10）、Nocedal 深读档（2026-10-17）；其余九位轻量档（公开来源调研，未做全文深读） |
 | [`lp-team/`](lp-team/README.md) | **LP Team**（线性规划引擎） | Qi Huangfu、John J. H. Forrest、Robert E. Bixby 三位 + `lp-roundtable` | 轻量档（公开来源调研，未做全文深读） |
 | [`milp-team/`](milp-team/README.md) | **MILP Team**（混合整数线性规划：求解器里的分支切割、分解、MIP 基准测试） | Ambros M. Gleixner、Marco E. Lübbecke、Tobias Achterberg、Matteo Fischetti 四位，LP Team 的 Forrest、Bixby 作客座 + `milp-roundtable` | 深读档（2026-11-28：343 篇全文精读、8 篇部分，827 条摘录逐字核对；见 `DEEP-READING.md`；T1 的封存题验证做在深读之前，之后没有重跑）；客座 Forrest、Bixby 按 LP Team 的轻量档 |
 | [`minlp-team/`](minlp-team/README.md) | **MINLP Team**（混合整数非线性与全局优化） | Grossmann、Leyffer、Sahinidis、Misener、Burer、Dey 六位 + `minlp-roundtable` | 混合档：Leyffer、Sahinidis、Misener、Burer、Dey 深读档；Grossmann 的深读停在 T3.2（全文已取，还没有卡片），按轻量档检查 |
-| [`optimization-council/`](optimization-council/README.md) | **Optimization Council**（优化理事会：Bertsimas 召集并主持 LP、NLP、DFO、MINLP 四队的跨队讨论；总入口 optimization-lead 另把 MILP 问题分派给 MILP Team） | Dimitris Bertsimas 一位（召集人；技能按九个优化领域分为九个领域文件：LO、IO、RO、CP、SD、ML、DA、HS、AP）+ [`optimization-lead`](optimization-council/optimization-lead/SKILL.md)（总入口：他按领域与阶段门定性，把问题分派给该管的队，再审各队答复）+ `council-roundtable`（跨队讨论）；四队成员作为客座代表团入座，须与四队一并安装 | 深读档：Bertsimas（2026-10-29 深读并写九个领域文件，2026-10-31 写领域图；413 篇全文精读、59 篇部分，1125 条摘录逐字核对，另读 21 项书籍公开部分；见 `DEEP-READING.md`）；客座四队按本队档位（DFO 深读档；NLP 混合档；MINLP 混合档，五位深读；LP 轻量档）。首次会话记录：[`first-session-2026-10-31.md`](optimization-council/first-session-2026-10-31.md)（议题「精确性的代价」，四队十位代表，计划 v2 待你在检查点 4 批准） |
+| [`optimization-council/`](optimization-council/README.md) | **Optimization Council**（优化理事会：Bertsimas 召集并主持 LP、MILP、NLP、DFO、MINLP 五队的跨队讨论；MILP Team 2026-11-29 入座） | Dimitris Bertsimas 一位（召集人；技能按九个优化领域分为九个领域文件：LO、IO、RO、CP、SD、ML、DA、HS、AP）+ [`optimization-lead`](optimization-council/optimization-lead/SKILL.md)（总入口：他按领域与阶段门定性，把问题分派给该管的队，再审各队答复）+ `council-roundtable`（跨队讨论）；五队成员作为客座代表团入座，须与五队一并安装 | 深读档：Bertsimas（2026-10-29 深读并写九个领域文件，2026-10-31 写领域图；413 篇全文精读、59 篇部分，1125 条摘录逐字核对，另读 21 项书籍公开部分；见 `DEEP-READING.md`）；客座五队按本队档位（DFO 深读档；NLP 混合档；MINLP 混合档，五位深读；MILP 深读档；LP 轻量档）。首次会话记录：[`first-session-2026-10-31.md`](optimization-council/first-session-2026-10-31.md)（议题「精确性的代价」，四队十位代表，计划 v2 待你在检查点 4 批准） |
 
 每个团队目录下的 `README.md`、`DEEP-READING.md`、`team.json` 是团队说明与成员清单，
 `python3 scripts/team_status.py product/<team>` 可随时重算进度与覆盖表。
+
+**怎么点名。** 说一个队的名字（「LP Team: …」「MILP Team: …」「NLP team: …」「DFO team: …」「MINLP Team: …」）时，
+总入口 `optimization-lead` 先问一句：交给 Bertsimas 带队（他分派、复核、写一个答案），还是交给这个队的圆桌（成员讨论、
+你逐轮拍板）。直接说「LP roundtable: …」「非线性圆桌：…」就跳过这一问。非线性圆桌由 Nocedal 视角召集：他开场、回应质疑、
+起草方案，其余成员签认或保留意见。
 
 ## 来源与出处层级
 

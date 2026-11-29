@@ -70,10 +70,10 @@ const REQUEST = typeof a.request === 'string' ? a.request.replace(/\s+/g, ' ').t
 if (a.request !== undefined && a.request !== null && typeof a.request !== 'string') log(`team-tighten.js: args.request must be a string (the user's request in their own words), got ${Array.isArray(a.request) ? 'array' : typeof a.request}; ignored`)
 const WHY = REQUEST ? `Why this agent runs: in the session that launched this workflow the user asked: "${REQUEST}". This agent is one step of that work (research-team kit, team-tighten.js, stage T3.7). Do the step below.\n\n` : ''
 
-const REPO = String(a.repo).replace(/\/+$/, '')
+const REPO = String(a.repo).replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const TEAM_REL = String(a.team).replace(/^\.\//, '').replace(/\/+$/, '')
 const TEAM = `${REPO}/${TEAM_REL}`
-const SCR = String(a.scratch).replace(/\/+$/, '')
+const SCR = String(a.scratch).replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const DATE = a.date
 const TARGET = Number(arg('target_words') || 11500)
 // The budget does not count the Answer Standard block (scripts/answer_standard.py writes the same block into every
@@ -88,6 +88,7 @@ function A(prompt, opts) {
 }
 function skillDir(m) { return `${TEAM}/${m.slug}` }
 function backup(m) { return `${SCR}/${m.slug}-SKILL.before-tighten-${DATE}.md` }
+function ledgerBackup(m) { return `${SCR}/${m.slug}-09.before-tighten-${DATE}.md` } // evidence moved to 09 by an earlier step needs a baseline too
 function ledger(m) { return `${skillDir(m)}/references/research/09-evidence-ledger.md` }
 
 const RULES = `House rules (non-negotiable):
@@ -114,13 +115,13 @@ function tightenPrompt(m) {
 
 Your job (TIGHTEN, lossless): bring SKILL.md to at most ~${TARGET} words without losing information or traceability.
 0. Measure: ${WC(SK)}. The first number it prints is the count the budget uses: the words outside the Answer Standard block, which scripts/answer_standard.py writes into every skill and the budget does not count; leave that block, between its two marker lines, exactly as it is. ${a.force ? 'Tighten even if it is already within the target (args.force).' : `If it is already ≤ ${TARGET} words AND every 09-evidence-ledger.md#… link in SKILL.md resolves, change nothing and return skipped=true.`}
-1. Save a copy first: mkdir -p ${SCR} && cp -n ${SK}/SKILL.md ${backup(m)} (keep an existing copy: it is the pre-tighten state).
+1. Save a copy first: mkdir -p ${SCR} && cp -n ${SK}/SKILL.md ${backup(m)} && { [ ! -f ${SK}/references/research/09-evidence-ledger.md ] || cp -n ${SK}/references/research/09-evidence-ledger.md ${ledgerBackup(m)}; } (keep existing copies: they are the pre-tighten state).
 2. Create or extend ${ledger(m)}: the full evidence behind SKILL.md, one section per SKILL.md item, each preceded by an explicit anchor line (<a id="method-1"></a>, then "## Method 1: <name>"; likewise heuristic-N, taste-marks, taste-warnings, anatomy-<short-name>, corrections, card-key). Move there, verbatim, every long evidence list, every per-work case list beyond the strongest few, long say–do tallies, long variant/contradiction explanations and long anatomy table rows. Start the ledger with a short Contents list of its anchors.
 3. In SKILL.md keep, for every core method: One line; Evidence reduced to Stated (the single strongest statement, verbatim with card and page if it is a quote), Practice (the 3–5 strongest cards with pages), Say–do (one line with the counts), Variants/corrections (at most 4 one-line bullets, each keeping its ✗/⚠ mark and card ref); a pointer "(full evidence: references/research/09-evidence-ledger.md#method-N)"; Steps; Applies to stage; Different from standard practice; Limitations. Heuristics and taste items: one or two lines each with at most 3 card refs, plus a ledger pointer. Signature work anatomy: keep the anatomies but at most ~2 lines per row. Research trajectory: keep the table, trim the prose. Keep a short "Corrections from the full texts" list (one line each) near the Honest Boundary so the corrections stay visible.
 4. Do NOT change: ${protectedList(m)}. Do not add new claims.
 5. Every quotation left in SKILL.md stays verbatim. Every card id in SKILL.md exists in 07-paper-cards.md.
 6. Link the ledger from the sources appendix.
-7. Gates: python3 ${REPO}/scripts/quality_check.py ${SK}/SKILL.md → 12/12 (the checker counts method headings, steps, say–do marks, taste items, workflows with checkpoints, anatomies, honest-boundary items, tensions and verifiable ids — keep enough of each); python3 ${REPO}/scripts/check_ledger.py ${SK} --before ${backup(m)} (no --allow: tightening changes neither the frontmatter nor Activation Rules) → lossless (card ids, page references and quotes of the pre-tighten copy all in SKILL.md or the ledger; frontmatter, Activation Rules, Research Integrity Rules${m.student_mode ? ', Student Mode' : ''} byte-identical) and every anchor resolves; python3 ${REPO}/scripts/check_citations.py ${SK} → 0 problems (card citations moved into the ledger still resolve); python3 ${REPO}/scripts/check_links.py ${SK} → 0 broken. Report words before/after (wc -w).
+7. Gates: python3 ${REPO}/scripts/quality_check.py ${SK}/SKILL.md → 12/12 (the checker counts method headings, steps, say–do marks, taste items, workflows with checkpoints, anatomies, honest-boundary items, tensions and verifiable ids — keep enough of each); python3 ${REPO}/scripts/check_ledger.py ${SK} --before ${backup(m)} --before-ledger ${ledgerBackup(m)} (no --allow: tightening changes neither the frontmatter nor Activation Rules) → lossless (card ids, page references and quotes of the pre-tighten copy all in SKILL.md or the ledger; frontmatter, Activation Rules, Research Integrity Rules${m.student_mode ? ', Student Mode' : ''} byte-identical) and every anchor resolves; python3 ${REPO}/scripts/check_citations.py ${SK} → 0 problems (card citations moved into the ledger still resolve); python3 ${REPO}/scripts/check_links.py ${SK} → 0 broken. Report words before/after (wc -w).
 Edit only SKILL.md and 09-evidence-ledger.md.`
 }
 
@@ -130,7 +131,7 @@ function verifyPrompt(m, t) {
 
 SKILL.md has just been tightened (report: ${JSON.stringify(t)}); the pre-tighten copy is ${backup(m)} and the moved material is in ${ledger(m)}. You are a READ-ONLY reviewer: do not edit files.
 Check with scripts, not by eye:
-1. Lossless: python3 ${REPO}/scripts/check_ledger.py ${SK} --before ${backup(m)} (no --allow; every "✗" line it prints is a finding, none is excused by judgement): every card id, page reference and quotation in the pre-tighten copy appears in the new SKILL.md or in the ledger, and every SKILL.md → ledger anchor resolves. Every ✗/⚠ correction still appears somewhere, and each method's corrections are at least mentioned in SKILL.md.
+1. Lossless: python3 ${REPO}/scripts/check_ledger.py ${SK} --before ${backup(m)} --before-ledger ${ledgerBackup(m)} (no --allow; every "✗" line it prints is a finding, none is excused by judgement): every card id, page reference and quotation in the pre-tighten copy appears in the new SKILL.md or in the ledger, and every SKILL.md → ledger anchor resolves. Every ✗/⚠ correction still appears somewhere, and each method's corrections are at least mentioned in SKILL.md.
 2. Frontmatter, Activation Rules, Research Integrity Rules${m.student_mode ? ' and Student Mode' : ''} are byte-identical to the pre-tighten copy (check_ledger.py --before checks this; the equivalent headings in another language count); the method numbering and headings, the Honest Boundary facts and coverage numbers and the Roundtable Card are unchanged in substance, and How to Use changed at most by a pointer (diff them).
 3. python3 ${REPO}/scripts/quality_check.py ${SK}/SKILL.md is 12/12; ${WC(SK)} → first number ≤ ${MAXW}; python3 ${REPO}/scripts/check_links.py ${SK} is clean; every 09-evidence-ledger.md#anchor linked from SKILL.md exists; python3 ${REPO}/scripts/check_citations.py ${SK} reports 0 problems.
 4. Usefulness: read the new SKILL.md end to end. Is each method still executable (steps intact), and is the strongest evidence still visible next to each claim? Is anything important now only in the ledger that should be back in SKILL.md?
@@ -144,7 +145,7 @@ function fixPrompt(m, findings, round) {
 SKILL.md was tightened (evidence moved to ${ledger(m)}; pre-tighten copy at ${backup(m)}). ${round === 1 ? 'A read-only reviewer reported:' : 'After the first fix round some gates still fail:'} ${JSON.stringify(findings)}
 Your job (FIX${round > 1 ? ', round ' + round : ''}): verify each finding, apply the ones you confirm (blockers and majors always); restore anything lost from the pre-tighten copy (into SKILL.md or the ledger); restore protected sections byte for byte. Do not modify the pre-tighten copy.
 Then run every gate and report each in gates (name, command, passed, detail):
-- lossless: python3 ${REPO}/scripts/check_ledger.py ${SK} --before ${backup(m)} (no --allow) → no problems
+- lossless: python3 ${REPO}/scripts/check_ledger.py ${SK} --before ${backup(m)} --before-ledger ${ledgerBackup(m)} (no --allow) → no problems
 - citations: python3 ${REPO}/scripts/check_citations.py ${SK} → 0 problems
 - quality_check: python3 ${REPO}/scripts/quality_check.py ${SK}/SKILL.md → 12/12
 - links: python3 ${REPO}/scripts/check_links.py ${SK} → 0 broken

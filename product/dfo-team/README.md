@@ -35,9 +35,11 @@ Restart Claude Code so it picks up the new skills.
 **Convene the whole team on a problem:**
 
 ```
-> DFO team: I'm calibrating a groundwater simulator, 12 parameters with bounds,
+> DFO roundtable: I'm calibrating a groundwater simulator, 12 parameters with bounds,
   each run takes 20 minutes and sometimes crashes. Budget is ~500 runs.
 ```
+
+Name the roundtable to start it directly. Saying `DFO team: …` instead first asks whether Bertsimas leads (`optimization-lead`, installed with the [Optimization Council](../optimization-council/README.md): he routes the question, reviews the team's answer and writes one answer) or this roundtable takes it.
 
 Each seated member runs as **its own agent** that reads its own skill file; the main session moderates. You chair the discussion — it pauses at four checkpoints:
 
@@ -66,8 +68,8 @@ Cost: one agent call per member per turn — about 3 per round with default seat
 **Other modes:**
 
 ```
-> DFO team, quick: …                        # best-fit 1–2 members, straight to plan
-> DFO team, debate Powell vs Audet: …       # two lenses argue one decision
+> DFO roundtable, quick: …                        # best-fit 1–2 members, straight to plan
+> DFO roundtable, debate Powell vs Audet: …       # two lenses argue one decision
 > Use the Vicente lens on my convergence proof
 > How would Scheinberg handle noise here?   # a single member directly
 ```

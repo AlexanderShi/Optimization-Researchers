@@ -16,6 +16,8 @@
     hosts           只提示（—）：别的团队的 team.json 把本队成员列为 guests 时，列出那些团队与成员（改这些成员后要重跑
                     那几队的 team-layer.js / team-integrate.js）。经 guest_teams 整队入座的不报
     links           check_links.py <team> 0 broken
+    sealed          团队里每个 SKILL.md（成员、圆桌、lead）都没有指向 holdout.md 或 FIDELITY.md 的 Markdown 链接：两者装着封存题，
+                    使用者不该被引去打开（围栏代码块、行内代码和 HTML 注释里写文件名不算；不打开这两个文件本身）
     templates       团队里所有 .md 没有 {{ 和 [TODO
     git             git ls-files <team> 里没有 PDF / PostScript / DjVu / EPUB、txt/，private/ 下只有 README.md
     readme          团队 README 链接每位成员的文件夹（](<slug>/…)），有客座时也链接每位客座（](../<home>/<slug>/…)）
@@ -34,6 +36,8 @@
                     有客座时这些提示里客座的 slug 标 "(guest)"、人数按 seat(s) 计（只有 guest_teams 的理事会照旧）。
                     "card evidence pending" 与普通团队一样只在本队成员全部按深读档查时判 ✗（深读档团队的 T2 还没有卡片时就这样写；
                     有 guest_teams 的理事会照旧一律判 ✗）。跳过只在「成员 + 客座 < 2 且没有 guest_teams」时
+    convener        team.json 有 convener（圆桌的召集人，一位成员的 slug）时：圆桌 SKILL.md 写明召集人（"convener" 与他的 `slug`）。
+                    没有 convener 不报
     lead            team.json 有 lead（可选的团队总入口 skill，如理事会的 optimization-lead）时：<lead>/SKILL.md 存在，
                     frontmatter name = lead；正文链接圆桌、本队每位成员的 skill 和每个 guest 队的文件夹（有客座时还有每位
                     客座的 ../../<home>/<slug>/）。没有 lead 不报
@@ -42,7 +46,8 @@
                     与 references/answer-standard.md 一致，研究者 skill 的三处旧条款带有位置说明（缺了就跑 --apply）
   每位成员
     skill           SKILL.md 存在；quality_check.py 12/12（--skip-quality 跳过）；## Roundtable Card 的 7 项齐全
-    works           深读档：validate_works.py 0 errors；INDEX.md 行数 = 去重后的研究作品数
+    works           深读档：validate_works.py 0 errors；INDEX.md 行数 = 去重后的研究作品数；没有 ratelimited 的行
+                    （获取被 HTTP 429 打断、没查完；重跑 acquire_fulltexts.py 就重试）
     cards           深读档：没有未读行（INDEX 的 Read 列）；07 / 08 / 09 / technique-catalog 都在
     quotes          深读档：verify_card_quotes.py NOT FOUND = 0（本地没有 txt/ 时跳过：PDF 和 txt 不进 git，新容器里要先重跑
                     acquire_fulltexts.py）
@@ -74,6 +79,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import team_status as ts  # noqa: E402
+import check_links as cl  # noqa: E402  prose_lines / LINK_RE / CODE_SPAN_RE：与链接检查同一套正文规则
 import new_team  # noqa: E402  team.json 校验与客座解析（resolve_guests / seated_guests）
 
 CARD_LABELS = ["Lens", "Leads when", "First questions asked", "Default recommendation", "Will push back on",
@@ -81,6 +87,23 @@ CARD_LABELS = ["Lens", "Leads when", "First questions asked", "Default recommend
 BAD_FILES = re.compile(r"\.(pdf|ps|ps\.gz|djvu|epub)$|/txt/|/private/", re.I)
 CITE = re.compile(r"\[([a-z0-9][a-z0-9-]*) ([^\]]+)\]")
 CARD_ID = re.compile(r"\b[A-Z]\d{3,}\b")
+
+
+SEALED_NAMES = {"holdout.md", "fidelity.md"}
+
+
+def sealed_links(team: Path) -> list[str]:
+    """团队里各 SKILL.md 指向封存件（holdout.md、FIDELITY.md）的 Markdown 链接，返回「文件:行」；只看正文和链接目标。"""
+    hits = []
+    for f in sorted(team.rglob("SKILL.md")):
+        if "/private/" in f.as_posix():
+            continue
+        for n, line in enumerate(cl.prose_lines(f.read_text(encoding="utf-8", errors="replace")), 1):
+            for mm in cl.LINK_RE.finditer(cl.CODE_SPAN_RE.sub("", line)):
+                target = mm.group(1).strip().strip("<>").split("#")[0].split("?")[0]
+                if target.replace("\\", "/").rsplit("/", 1)[-1].lower() in SEALED_NAMES:
+                    hits.append(f"{f.relative_to(team).as_posix()}:{n}")
+    return hits
 
 
 class Report:
@@ -456,6 +479,10 @@ def check_member(rep: Report, team: Path, m: dict, deep: bool, skip_quality: boo
         if not st["index_complete"]:
             detail += (f"; INDEX.md has {st['indexed']} research rows, works.json {st['works_distinct_research']} distinct "
                        "(rerun acquire_fulltexts.py)" if st["index_exists"] else "; papers/INDEX.md missing (acquire_fulltexts.py)")
+        if st.get("ratelimited"):  # 获取被 HTTP 429 打断、没查完的行：不算交付完成
+            ok = False
+            detail += (f"; {st['ratelimited']} INDEX.md rows are ratelimited (HTTP 429, lookup not finished): rerun "
+                       "acquire_fulltexts.py, which retries them")
         rep.add(scope, "works", ok, detail)
     miss = [n for n, ok in (("07", st["has_07"]), ("08", st["has_08"]), ("09", st["has_09"]),
                             ("technique-catalog", st["has_catalog"])) if not ok]
@@ -521,6 +548,17 @@ def main():
     check_hosts(rep, team, cfg)
     rc, out = run([sys.executable, str(HERE / "check_links.py"), str(team)])
     rep.add("team", "links", rc == 0, last_line(out))
+    conv = cfg.get("convener")
+    if conv:
+        rtf = team / cfg["roundtable"] / "SKILL.md"
+        rtt = rtf.read_text(encoding="utf-8") if rtf.exists() else ""
+        okc = "convener" in rtt.lower() and f"`{conv}`" in rtt
+        rep.add("team", "convener", okc, f"{cfg['roundtable']} names its convener `{conv}`" if okc else
+                f"team.json names convener {conv}, but {cfg['roundtable']}/SKILL.md has no convener rules naming `{conv}` "
+                "(team-layer.js, T2, keeps them)")
+    sl = sealed_links(team)
+    rep.add("team", "sealed", not sl, f"SKILL.md links to holdout.md / FIDELITY.md (write the name as code, not a link): "
+            f"{', '.join(sl[:8])}" + (" …" if len(sl) > 8 else "") if sl else "no SKILL.md links to holdout.md or FIDELITY.md")
     hits = []
     for f in sorted(team.rglob("*.md")):
         if "/private/" in f.as_posix() and f.name != "README.md":

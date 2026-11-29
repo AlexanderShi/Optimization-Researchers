@@ -45,9 +45,11 @@ Restart Claude Code so it picks up the new skills.
 **Convene the whole team on a problem:**
 
 ```
-> Nonlinear Team: our interior-point NLP solver (filter line search, LDLᵀ with inertia correction) fails on 30 of our 400
+> Nonlinear roundtable: our interior-point NLP solver (filter line search, LDLᵀ with inertia correction) fails on 30 of our 400
   regression models, mostly in restoration, and calls 2 feasible ones infeasible. Two engineers, six months; defaults must not change.
 ```
+
+Name the roundtable to start it directly. Saying `Nonlinear Team: …` instead first asks whether Bertsimas leads (`optimization-lead`, installed with the [Optimization Council](../optimization-council/README.md): he routes the question, reviews the team's answer and writes one answer) or this roundtable takes it. The Nocedal lens convenes this roundtable: it opens the discussion, answers the challenges to its framing and drafts the plan; the other seated members sign off or dissent, and you still decide at every checkpoint.
 
 Each seated member runs as **its own agent** that reads its own skill file; the main session moderates. You chair the discussion — it pauses at four checkpoints:
 
@@ -64,20 +66,20 @@ Each seated member runs as **its own agent** that reads its own skill file; the 
 |-----|--------|
 | `go` | Accept the default and continue |
 | `@Gould …` / `@all …` | Ask one member, or every seated member |
-| `add Toint` / `drop Ye` | Change who is seated |
+| `add Toint` / `drop Ye` | Change who is seated (the convener, Nocedal, always sits) |
 | `pursue 2` / `round` | Pick the disagreement / run another round |
 | `plan` / `autopilot` | Go to the plan now / run to the draft plan without stopping |
 | `stop` | End the roundtable |
 
 Surnames match without diacritics (`@Waechter` or `@Wachter` = Wächter). Anything else you type is passed to the seated members as new information. At the end the moderator offers to save the transcript as a markdown file.
 
-Cost: one agent call per member per turn — about 3 per round with default seating. Runtimes without subagents fall back to a single-model simulation, and the moderator says so.
+Cost: one agent call per member per turn — about 4 per round with default seating (the convener and 3 members). Runtimes without subagents fall back to a single-model simulation, and the moderator says so.
 
 **Other modes:**
 
 ```
-> Nonlinear Team, quick: …                                            # best-fit 1–2 members, straight to plan
-> Nonlinear Team, debate Fletcher vs Nocedal: filter or adaptive penalty for our SQP?   # two lenses argue one decision
+> Nonlinear roundtable, quick: …                                            # best-fit 1–2 members, straight to plan
+> Nonlinear roundtable, debate Fletcher vs Nocedal: filter or adaptive penalty for our SQP?   # two lenses argue one decision
 > Use the Wächter lens on my failing run's iteration log and our restoration-phase options
 > Use the Robinson lens on our SQP convergence proof: which hypotheses can the running code check?
 > How would Gould handle a KKT factorization that takes most of each iteration?   # a single member directly

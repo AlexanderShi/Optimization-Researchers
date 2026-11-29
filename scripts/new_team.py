@@ -374,6 +374,10 @@ def load_config(path: Path) -> tuple[dict | None, list[str]]:
             errs.append(f"lead {lead!r} 不能当文件夹名（只用字母、数字、- _ .）")
         elif lead == cfg.get("roundtable") or lead in {m.get("slug") for m in cfg.get("members") or [] if isinstance(m, dict)}:
             errs.append(f"lead {lead!r} 与 roundtable 或某位成员的 slug 同名")
+    convener = cfg.get("convener")  # 可选：圆桌的召集人，一位成员的 slug（如 nonlinear-team 的 jorge-nocedal）；team_check 查圆桌里有召集人
+    if convener is not None and (not isinstance(convener, str) or convener not in
+                                 {m.get("slug") for m in cfg.get("members") or [] if isinstance(m, dict)}):
+        errs.append(f"convener {convener!r} 不是本队成员的 slug")
     members = cfg.get("members")
     if not isinstance(members, list) or not members:
         errs.append("members 必须是非空列表")

@@ -4,8 +4,7 @@ description: |
   Personal research team for {{FIELD}}. Runs the research-craft skills of {{SEATED_LIST}} as separate agents
   that discuss the user's [TODO: the kind of problem the team takes, in one phrase, from the members' "Leads when" fields; team-layer.js (T2)],
   with the user in the loop at every round, and converge on a concrete plan ([TODO: the parts a plan in this field must name, e.g. approach, tool, settings, test protocol, fallback; team-layer.js (T2)]).
-  Triggers: "{{TEAM_TITLE}}", "ask the team", "convene the roundtable", "{{ROUNDTABLE_SLUG}}", "what would the team do",
-  or a problem in this field brought to "the team".
+  Triggers: "{{TEAM_TITLE}}", "{{TEAM_TITLE}} roundtable", "convene the {{TEAM_TITLE}} roundtable", "{{ROUNDTABLE_SLUG}}".
   [TODO: one "Not for …" sentence naming the requests the team should not take; team-layer.js (T2). Keep the whole description under 1024 characters.]
 type: roundtable
 ---
@@ -114,7 +113,8 @@ Read it first — at least: Activation Rules, Research Integrity Rules, Roundtab
 Core Research Methods, Stage Workflows. Open files under its references/ only if you need them,
 except: before you propose an experiment, a design or a proof, consult references/technique-catalog.md and
 references/research/08-deep-reading-synthesis.md (its "Variants and contradictions" and "Technique inventory"
-sections, or their equivalents in the skill's language) if they exist.
+sections, or their equivalents in the skill's language, and any increment section added after them, such as
+"12. Increment second-pass", whose corrections supersede the earlier sections) if they exist.
 If the skill has a "Student Mode" and the user is in student mode, follow it, and also consult
 references/proof-playbook.md if it exists.
 

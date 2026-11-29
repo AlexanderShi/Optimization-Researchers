@@ -2,7 +2,7 @@
  "schema": 1,
  "team": "optimization-council",
  "title": "Optimization Council",
- "field": "cross-team optimization council convened and led by Dimitris Bertsimas (MIT): operations research and optimization across linear, integer and mixed-integer, robust and adaptive, convex/conic/moment, stochastic and dynamic, and data-driven optimization, machine learning and statistics under a modern optimization lens, and analytics applications. His research-craft skill is partitioned by optimization domain (the codes in team.json \"domains\": LO, IO, RO, CP, SD, ML, DA, HS, AP), each domain mapped to the repository teams it engages; research notes and paper cards tag findings with these codes. The council seats the members of the repository's four teams as guest delegations (team.json \"guest_teams\": LP Team product/lp-team, NLP Team product/nonlinear-team, DFO Team product/dfo-team, MINLP Team product/minlp-team), and Bertsimas convenes and leads their cross-team discussion. Not represented as voices of their own: stochastic programming as a separate tradition, approximate dynamic programming and reinforcement learning, statistical learning theory, and constraint programming",
+ "field": "cross-team optimization council convened and led by Dimitris Bertsimas (MIT): operations research and optimization across linear, integer and mixed-integer, robust and adaptive, convex/conic/moment, stochastic and dynamic, and data-driven optimization, machine learning and statistics under a modern optimization lens, and analytics applications. His research-craft skill is partitioned by optimization domain (the codes in team.json \"domains\": LO, IO, RO, CP, SD, ML, DA, HS, AP), each domain mapped to the repository teams it engages; research notes and paper cards tag findings with these codes. The council seats the members of the repository's five teams as guest delegations (team.json \"guest_teams\": LP Team product/lp-team, NLP Team product/nonlinear-team, DFO Team product/dfo-team, MINLP Team product/minlp-team, MILP Team product/milp-team), and Bertsimas convenes and leads their cross-team discussion. Not represented as voices of their own: stochastic programming as a separate tradition, approximate dynamic programming and reinforcement learning, statistical learning theory, and constraint programming",
  "language": "English",
  "created": "2026-10-28",
  "roundtable": "council-roundtable",
@@ -11,7 +11,8 @@
   "lp-team",
   "nonlinear-team",
   "dfo-team",
-  "minlp-team"
+  "minlp-team",
+  "milp-team"
  ],
  "domains": [
   {
@@ -29,7 +30,8 @@
    "scope": "formulations and their strength, cutting planes and relaxations, algebraic and geometric methods, approximation algorithms, robust discrete optimization",
    "teams": [
     "minlp-team",
-    "lp-team"
+    "lp-team",
+    "milp-team"
    ]
   },
   {
@@ -75,7 +77,8 @@
     "lp-team",
     "nonlinear-team",
     "dfo-team",
-    "minlp-team"
+    "minlp-team",
+    "milp-team"
    ]
   },
   {
@@ -94,7 +97,8 @@
     "lp-team",
     "nonlinear-team",
     "dfo-team",
-    "minlp-team"
+    "minlp-team",
+    "milp-team"
    ]
   }
  ],
