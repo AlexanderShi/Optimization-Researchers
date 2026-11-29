@@ -1,5 +1,42 @@
 # 蒸馏记录
 
+## 2026-11-29 (29) · 框架评审：Codex Astra 只读审查 18 条，逐条核对后落地十五条，MILP Team 入座理事会，点名改为先问
+
+- 用户请求：「Codex 用Astra improve以下我现有的skills框架」；范围选「两部分都看」（skill 结构和 team-kit），方式选「先只审不改」。核对后用户的四个决定：
+  - 抽审至少两位审计员，另加一位裁决人（只裁分歧）；
+  - 点名一个队时让用户选交给 Bertsimas 还是该队圆桌，nonlinear 圆桌由 Nocedal 主持（「照样问，圆桌由 Nocedal 主持」）；
+  - 给 MILP Team 在理事会设席；
+  - 第四点（P2）交给 Codex Astra 修，用收窄改法；范围「四组全做」，P6、P13、P18 暂缓。
+- 评审（只读）：Codex CLI，模型 gpt-6.2-astra，`model_reasoning_effort=xhigh`，`-s read-only`，在 029932d 的 `git archive` 导出上跑（去掉 8 份 MILP 成员的 `holdout.md` 和 `FIDELITY.md`），约 15 分钟，输入 883 万 token（缓存 866 万）、输出 2.3 万；报告 18 条。六个核对员（Claude 子 agent）每人三条，打开引用的行、重跑所说的行为：12 条成立，6 条部分成立，没有一条是错的；P2 举的例子本身不成立（复数变了），但核对员找到更大的漏洞（带免责字样的整行都被放行）。
+- 分支 `framework-review`（worktree `Optimization-Researchers-framework-review`），基于 029932d。
+- 第一组 · 质量门的漏洞：
+  - P1 封存件：T1 的 validate 不再写 `see [FIDELITY.md](FIDELITY.md)`，改成代码写法加「不要打开」；T2 的 house rules 加封存件与「SKILL.md 标为不打开的文件」两条；`team_check.py` 新增 `sealed` 一项（各 SKILL.md 没有指向 holdout.md、FIDELITY.md 的 Markdown 链接）；selftest 的封存规则检查加上 T2，另查生成器和模板里没有这种链接。
+  - P2（Codex Astra 改，`-s workspace-write`，另开 worktree `Optimization-Researchers-codex-p2`，约 16 分钟，输入 588 万、输出 3 万）：`check_ledger.py` 的 `activation-disclaimer` 只放行首次激活行引号里的文字，`activation-numbers` 只放行引号里的数字，节内其余文字逐字比较；T2 不再写 Activation Rules，只报告缺哪一行，由操作者补上并记进 ledger。Codex 用 11 个合并提交、126 组前后对比做历史验收：两组由通过变失败（bb7e997 的 Fischetti、1e2cdd5 的 Sahinidis），都是改了引号以外的文字，正是收窄后该拦的。Bertsimas 的免责声明用斜体、没有引号，两个放行项对他都不生效。Codex 有一次在整个 worktree 上跑了 `git diff --check`（只报改动行的空白问题；封存文件没有改动），我们无法确认 git 那次扫描没有读到封存文件；输出没有用到。
+  - P3 抽审：新模块 `scripts/audit_verdicts.py`（`audit_claims.py` 与 `distill_audit.py` 共用）；`--report A B [--adjudicator C]`，`--disputes A B --out <裁决包>`；少于两份判定、缺判、重复、值不对、标签相同、`packet_id` 不符、分歧没有裁决一律退出码 2、报告不写。审计包加 `packet_id`。`claim-audit.md`、`distill-gates.md`、DISTILL.md、RUNBOOK、TEAM-KIT、playbook、项目入口 skill 和 T3.6、T4 的 next 一起改。2026-11-29 之前的报告照旧，不补记成两审一裁。
+  - P7 无损检查：`check_ledger.py --before-ledger`；T3.6、T3.7、T4 改 SKILL.md 之前同时备份 09。复现：从 Sahinidis 的 09 删一条只在账本里的引文、标题留着，旧检查通过，新检查失败。
+- 第二组 · 流程健壮性（子 agent 做，我核对并接线；约 48 万 token）：
+  - P4、P8 `team-read.js`：结束状态分 failed / pending / complete / already_complete，只有后两种才印「All batches … have cards」；带 `batches` 重跑时也先盘点磁盘（齐全的跳过，只有卡片的报出、不重读，除非 `overwrite: true`），也查缺 txt。`team-harvest.js`：身份没确认的成员不下载。
+  - P9：下载一律一个进程按成员依次跑（playbook、harvest 的 next、TEAM-KIT 共约九处原来教并行）；重试后仍 429 的作品记 `ratelimited`（不是 no-oa），退出码 3、打印 `retry:` 命令，下次普通运行自动重试；`chase_chunks.py`、`merge_chase.py`、`plan_reading_batches.py`、`team_status.py`、`team_check.py`、`team-chase.js`、`team-increment.js` 跟着认这个状态。
+  - P14：九个 workflow 和 `make_args.mjs` 把 Windows 路径的反斜杠换成正斜杠再写进 Bash 命令。
+  - P16：pdftotext 回退也写 `[[page N]]`，不再多算一页；`fetch_fulltexts.py` 同。P17：`answer_standard.py` 遇到不存在的路径退出码 2。
+- 第三组 · 入口与路由：
+  - 点名一个队（LP / MILP / NLP 或 Nonlinear / DFO / MINLP Team，及中文队名）由 `optimization-lead` 认领，先问交给 Bertsimas 带队还是该队圆桌；说「<Team> roundtable」「<Team> 圆桌」直接进圆桌。五个队的圆桌去掉共用的 "ask the team"、"convene the roundtable"、"what would the team do"；`dfo-team`、`nlp-team` 只认自己的名字。圆桌模板的触发词同改。
+  - 新脚本 `scripts/check_triggers.py`：main 上查出 6 处同一触发词被两到五个 skill 认领（"DFO team"、"nonlinear team"、"ask the team" 等），本分支 0 处；selftest 跑它。
+  - nonlinear 圆桌的召集人：Jorge Nocedal 视角（`team.json` 的 `"convener"`；`new_team.py` 校验，`team_check.py` 的 convener 一项核对，T2 的 house rules 保留）。召集人每场都坐、先开场、回应对他框定的质疑、起草方案，主持人查草稿是否中立，其余成员签认或保留意见。
+  - P11 MILP 设席（子 agent 写，约 46 万 token；另一个零上下文 agent 只读核对）：理事会 `guest_teams` 加 milp-team（IO、DA、AP 三个领域），四位成员进 Team 表，座位表新增四行、改三行，FL1 加 Gleixner 与 Fischetti 一方（卡片证据），另记一条与 Fischetti–Monaci 的卡片交流；分歧线仍是 6 条上限。`optimization-lead`、Bertsimas 的 description、理事会 README / DEEP-READING、product README 中英两份、MILP README 一起改。Bertsimas 的领域图和九个领域文件没有 MILP 的 §6 会合点（留作后续）。
+  - P15：`team_status.py --cards` 报每位入座者 Roundtable Card 的词数；理事会 30 张、12,575 词、25 张超过 350 词。lead 的 description 从 1,075 字符降到 961。卡片本身没有压缩。
+- 第四组：P12 `build_card_index.py` 按读卡轮次给同一作品的卡片排序，重生成五份 07（Fischetti、Sahinidis、Misener、Burer、Nocedal）；圆桌模板、六张圆桌和 T3.8 简报都写上「08 增量一节的更正取代前面各节」。P10 `audit_claims.py --since <提交>`：Sahinidis 按 bb7e997 只从 419 条新增或改动的声明里抽（全池 1,785 条）。
+- 理事会一侧的核对（零上下文 agent，只读、不开封存件与 MILP 成员标为关闭的文件，约 27 万 token）：FL1 的 MILP 一方与新记的交流逐条对开放文件，多数成立；1 条与 Fischetti 自己的台账矛盾（「他那一方没有卡片」：台账 :1528 用 H006 pp. 11, 14 和 S045 摘要），5 条部分成立（MIPLIB 2017 的速度比只是新库的理由；两张 Roundtable Card 对 Bixby 版本对的反对只是推断的 likely disagreements；判定实验 (c) 不能说「照 MIPLIB 2017 的做法」；分解一行的挑战者 Achterberg 要写明依据），理事会 README 一句旧路由。七处按核对员给的原文改，另改 README 两句；改后 `check_citations.py --roundtable` 205 处、0 问题。
+- 写 MILP 席位的 agent 早先一次在 `product/` 上的宽 grep 印出了几份 MILP `FIDELITY.md`、`holdout.md` 和关闭的卡片批次文件里匹配到的「milp-team / MILP Team」字样（没有上下文）；它说没有打开这些文件、没有用到，之后的搜索都改成只查指名的开放文件。
+- 闸门（worktree 里没有 git 忽略的 txt/，各成员的摘录核对跳过；卡片没改）：
+  - `team_check.py`：dfo 40 项、lp 12 项、milp 35 项、minlp 41 项、nonlinear 32 项、理事会 17 项，均 0 失败
+  - `check_citations.py --roundtable` 六队 0 问题；`check_links.py .` 500 个文件 0 断链；`answer_standard.py --check product teams` 39/39，`--check --installed` 78/78
+  - `distill_check.py` dfo-team、nlp-team 0 ✗（⚠ 数与 main 相同）；`check_triggers.py` 40 个 skill、232 个触发短语，无撞车
+  - `PYTHONUTF8=1 bash scripts/workflows/selftest.sh product/dfo-team`：全部通过（新加第 5–8 部分：放行项、旧台账基线、两审一裁与 --since、读卡状态 / 429 / 页标 / 路径）。不设 PYTHONUTF8 时 Windows 控制台按 cp1252 输出，有 8 项失败，main 上同样如此
+- 暂缓：P6（宽松摘录匹配）、P13（版本词解析）、P18（`root_readme` 选项）。未做：Bertsimas 领域图与九个领域文件里的 MILP §6 会合点；压缩超长的 Roundtable Card（只加了报告）。
+- 成本：Codex 两次（评审 883 万输入 / 2.3 万输出，P2 588 万 / 3 万，ChatGPT Plus 额度）；Claude 子 agent：第二组约 48 万、MILP 席位约 46 万、席位核对约 27 万；评审后的六个核对员和主会话没有计数。
+- 模型：Claude Opus 5.5（主会话与子 agent）；Codex gpt-6.2-astra（xhigh）
+
 ## 2026-11-28 (28) · Sahinidis 第二轮深读：补搜（T3.3）、第四轮读卡、T4 增量、声明抽审与 MINLP T3.8 重跑
 
 - 用户请求：对 Nick Sahinidis 做更彻底的蒸馏（由会话「优化 Optimization Researchers 技能」转来）。报了三档：A 只取已定位的来源（约 500–800 万 token），B 再补搜一轮并读学位论文（+15–30 篇全文、35–50 张卡，约 1,200–1,600 万），C 再加读更多学位论文并全量重新综合（约 2,000–2,600 万）；用户选「B: chase + theses (Recommended)」和「Full B now, in stages」，ScienceDirect 挡住的 9 篇选「Yes, send me the list」（自己手动下载）。补搜被每周用量上限截断后，用户说「Try again」（经发起会话转来），续跑。分支 `sahinidis-deeper`（worktree `../Optimization-Researchers-sahinidis-deeper`），从 main（bb7e997）开出。未推送
