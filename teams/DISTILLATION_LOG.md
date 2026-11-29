@@ -1,5 +1,43 @@
 # 蒸馏记录
 
+## 2026-11-29 (30) · 框架评审后续：复核 Astra 的 P2 改动，Astra 再修十四个文件；Fischetti、Bertsimas 的首次激活行手工迁移
+
+- 用户请求：「Review the changes Astra makes」，然后「Astra看一下这个有什么问题」，最后「修 让Astra来改」。接在 (29) 之后，同一分支 `framework-review`。
+- 主会话复核 P2 落地后的样子（读代码，在成员文件副本上跑新旧检查器）：收窄本身成立，漏洞堵上了；另有三处会让真实运行失败或给操作者错的提示：
+  - T3.6、T4 写给写手的提示仍按旧规则说话；
+  - Fischetti 的覆盖数字在闭引号之后，以后的 T4 过不了；
+  - T2 叫操作者把手改记进成员的 09，而 30 位成员里 13 位没有 09。
+- Astra 只读复核（Codex CLI，gpt-6.2-astra，xhigh，`-s read-only`，约 10 分钟，输入 295 万 token（缓存 283 万）、输出 2.5 万）：在只含开放文件的导出上跑（kit、各 skill 的 SKILL.md、team.json、09；没有卡片、调研笔记、holdout.md、FIDELITY.md、private/）。它先独立复核，再逐条判主会话的结论。它的新发现，主会话逐条核对后采纳：
+  - T3.6 修复员最后的闸门只跑 `check_ledger.py <成员>`，不带改前副本（main 上就是这样）：复核员拦下的越界修改，最后的闸门放行；`from: "fix"` 连复核都跳过；
+  - `~ allowed` 行截到 160 字符，长的免责声明行看不出改了什么；
+  - 隔天续跑 T3.6 时，旧 SKILL 备份会退回找最新一份，旧 09 备份不会，检查器只提示一句就不比旧账本（(29) 加 `--before-ledger` 时留下的）；
+  - T2 核查员报的缺行进不了 `next`；
+  - 九处文档里的检查命令没带 `--before-ledger`；两份 workflows README 还写自检分四部分。
+  - 它纠正主会话的三处：逐字含圆桌指令的是 4 人不是 3 人（漏了 Huangfu）；Bertsimas 和 Fischetti 一样会被卡；带千位分隔符的数只在标点结构变了时才失败。
+- Astra 修复（`-s workspace-write`，约 16 分钟，输入 822 万 token（缓存 808 万）、输出 3.3 万）：在一份单独的副本里改（`Optimization-Researchers-codex-fix`，自带一次性 git 仓库；`product/` 只留 68 个开放文件，封存和关闭的材料不在磁盘上，也不在它的历史里）。十四个文件，+289 / −105。主会话逐个文件看过差异后原样并入：
+  - `team-synthesize.js`：复核员和修复员（含 `from: "fix"`）用同一条完整命令（`--before`、`--before-ledger`、`--allow`），命令可以照抄，解释放在后面；续跑时 09 备份取选中的那份 SKILL 备份的日期戳；备份一步只在 SKILL 备份还不存在时成对保存（原来同一天重跑，会把这次新写的 09 当成旧账本）；提示写明覆盖说明放在引号里，认不出唯一一对引号就整节不动并报告；免责声明不做论文出处核对，修复员不许去掉它的引号。
+  - `team-increment.js`：提示写明只更新引号里已有的数值。
+  - `team-base-skills.js`：T1 规定首次激活条目的格式（可识别的引导语、冒号、唯一一对引号），闸门加 `check_ledger.py --report-activation`。
+  - `team-layer.js`：按含义判断有没有圆桌指令，读卡员返回它认定的原行；结构核查员返回缺行名单；两者都报缺才叫人补写，不一致的列为人工核对；手改记进本日志。
+  - `check_ledger.py`：新增 `--report-activation`；`~ allowed` 显示差异附近的文字；引号里带千位分隔符或小数点的数算一个数；引文按文件提取，不再跨 SKILL 和 09 拼出假引文。
+  - `research-skill-template.md` 第 44 行去掉第二对「」；selftest 第 5 块换成固定夹具，新增 14 条断言；playbook、两份 workflows README、TEAM-KIT 同步；RUNBOOK §6 加一条：受保护分节的手改记进本日志。
+- 受保护分节的手改（按 RUNBOOK §6 的新规则记在这里；用户同意后由 Astra 改，各一行，2026-11-29）：
+  - matteo-fischetti · Activation Rules · 理由：覆盖数字原在闭引号之后，收窄后的 T3.6、T4 更新不了。把「The record behind it …」一句原样挪进引号，别的不动。
+    - 改前：`- Say once, on first activation: "The following is distilled from Fischetti's public work, not Fischetti's own advice." Do not repeat it. The record behind it (2026-11-28): of 202 indexed works, 130 read in full and 1 in part, 56 from abstracts and 11 from metadata only, 4 skipped; mostly author preprints, not journal printings. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+    - 改后：`- Say once, on first activation: "The following is distilled from Fischetti's public work, not Fischetti's own advice. The record behind it (2026-11-28): of 202 indexed works, 130 read in full and 1 in part, 56 from abstracts and 11 from metadata only, 4 skipped; mostly author preprints, not journal printings." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+  - dimitris-bertsimas · Activation Rules · 理由：免责声明只有斜体、没有引号，两个放行项都认不出。给原句加一对直引号，文字不变。
+    - 改前：`- State once, at first activation: *This is distilled from Bertsimas's public work, not Bertsimas's own advice: of the 751 works indexed under his name, 413 were read in full and 59 in part (1988–2026), 63 at abstract and 56 at metadata level, 160 skipped; plus his homepage essay, the 2014 oral history, students' theses and critiques; his eight books only through their open parts (the 1997 preface, publisher pages and his own, four contents lists, an errata sheet, four reviews), never their bodies.* In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+    - 改后：`- State once, at first activation: *"This is distilled from Bertsimas's public work, not Bertsimas's own advice: of the 751 works indexed under his name, 413 were read in full and 59 in part (1988–2026), 63 at abstract and 56 at metadata level, 160 skipped; plus his homepage essay, the 2014 oral history, students' theses and critiques; his eight books only through their open parts (the 1997 preface, publisher pages and his own, four contents lists, an errata sheet, four reviews), never their bodies."* In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+- 闸门（并入后在完整 worktree 上跑；worktree 里没有 git 忽略的 txt/，各成员的摘录核对照旧跳过）：
+  - `team_check.py` 六队 0 失败（项数同 (29)）；`check_citations.py` 六队 0 问题；`check_links.py .` 500 个文件 0 断链；`answer_standard.py --check product teams` 39/39，`--check --installed` 78/78；`distill_check.py` dfo-team、nlp-team 0 ✗；`check_triggers.py` 无撞车
+  - 两位迁移成员：`quality_check.py` 全部通过；`check_ledger.py --report-activation` 认出引文，引号外没有数字；30 位成员全部认得出
+  - `PYTHONUTF8=1 bash scripts/workflows/selftest.sh product/dfo-team`：113 项全部通过（原 99 项加新 14 项）
+  - 主会话另在真实成员文件的副本上跑了 10 个改动用例（闭引号后加字、换引号、多一条首次激活行、改圆桌行、引号外改数字、引号里改措辞都被拒；引号里加字、数变成 1,001、Fischetti 和 Bertsimas 的覆盖数加一都通过），全部符合预期
+- 没做、没验证的：T2、T3.6、T4 没有当 workflow 真跑过，结论来自读代码、检查器和预演；`FIRST_ACTIVATION_RE` 没收紧（「首次激活学生模式」一类的规则行仍可能被当成候选行，现有 30 人不受影响）；`answer_standard.py` 不认中文的首次激活条目，不查它的位置句（没改）；T4 能改引号里的任何数字（含年份），通过只说明数字以外的文字没变。两位迁移成员装在 `~/.claude/skills` 的副本还是旧的。
+- 运行教训：让外部模型改文件时，给它一份只含开放文件、自带一次性仓库的副本，比在完整 worktree 里靠规则约束可靠（(29) 里它有一次对整棵树跑了 `git diff --check`）。请它复核时让它先独立看、再读别人的结论：这次它纠正了三处，还找出一个漏掉的缺口。
+- 成本：Codex 两次（见上，ChatGPT Plus 额度）；主会话没有计数。
+- 模型：Claude Fable 5.2（主会话）；Codex gpt-6.2-astra（xhigh）
+
 ## 2026-11-29 (29) · 框架评审：Codex Astra 只读审查 18 条，逐条核对后落地十五条，MILP Team 入座理事会，点名改为先问
 
 - 用户请求：「Codex 用Astra improve以下我现有的skills框架」；范围选「两部分都看」（skill 结构和 team-kit），方式选「先只审不改」。核对后用户的四个决定：
