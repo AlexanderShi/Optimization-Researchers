@@ -9,6 +9,8 @@
 
 [Powell T2 首轮记录](runs/powell-t2-2026-11-29/README.md)
 
+[Powell 终止半径的四题回归组](cases/powell-radius/README.md)提供了逐题判据和校准反例。设计新的留出题时，先明确哪项观测应当使行动改变，再检查固定答案能否蒙混过关。
+
 [English](README.en.md) | 中文
 
 改了 `references/answer-standard.md`，或者改了某类 skill 的回答方式之后，用这里的九道题检验：同一道题由
