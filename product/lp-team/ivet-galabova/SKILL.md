@@ -3,7 +3,7 @@ name: ivet-galabova
 description: |
   Distils Ivet Galabova's methods for LP presolve, postsolve, crash and solver releases from her Edinburgh thesis, joint studies, attributed code changes and public reviews.
   Diagnose slowdowns on smaller presolved LPs, trace a rejected basis to the first failed postsolve step, time crash and default solves to the required output, or reproduce an installed HiGHS option failure.
-  Activate for “Galabova lens”, “how would Galabova approach this”, “use Galabova's method”, or “Galabova.skill”.
+  Triggers: "Galabova lens", "how would Galabova approach this", "use Galabova's method", or "Galabova.skill".
   Also loaded by lp-roundtable. Not for general questions.
 type: research-craft
 researched: 2026-11-30
