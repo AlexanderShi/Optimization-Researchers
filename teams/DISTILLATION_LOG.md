@@ -1,5 +1,30 @@
 # 蒸馏记录
 
+## 2026-11-30 (32) · LP Team 加入 Haihao Lu 与 Ivet Galabova（T0–T2，全部由 Codex Astra max 执行），理事会与 Lead 接入
+
+- 用户请求：接在 (31) 之后，「用codex增加这些新成员 用Max模式 然后做完了Push and merge」（新成员即 (31) 评审建议的 Haihao Lu：一阶 LP；Ivet Galabova：presolve 与 HiGHS）；中途 Codex 额度用尽，用户刷新后说「Codex额度刷新了 接着跑」。同一分支 `lp-team-strengthen`。
+- 执行方式：kit 的 workflow 原本由 Claude Code 的 Workflow 工具跑；这次写了一个一次性的驱动（`codex_run.mjs`，放在会话 scratchpad，没有进仓库）：在 vm 沙箱里按 `dry_run.mjs` 的方式执行 `team-base-skills.js`、`team-layer.js`，每个 `agent()` 调用改成一次 `codex exec`（`gpt-6.2-astra`，`model_reasoning_effort="max"`），提示词就是 workflow 原文，前面加一段 Codex 运行说明（工具对应、PowerShell、shell 无网络），后面附 JSON schema；结果按标签加提示哈希缓存，撞上限后同一命令可续跑。
+  - 隔离：prior 不开网页、可写（只写 00-prior.md）；两个 increment 测试臂（arm-skill、arm-bare）只读、不开网页、在空目录里跑；其余步骤 workspace-write、开 Codex 自带的网页搜索。沙箱里 shell 没有网络（`sandbox_workspace_write.network_access=true` 在本机的 Windows elevated 沙箱下无效）；给 Codex 去掉沙箱以获得网络被本机的自动模式拦下，没有绕开，研究一律用 Codex 的网页工具读页面。
+  - 工作目录：一份只含开放文件的副本（kit、各队 README / team.json / SKILL.md、LP Team 全部跟踪文件、Nocedal、Wächter、Powell 作对照；没有 MILP 成员的 holdout.md、FIDELITY.md 和关闭的文件），自带一次性 git，用来逐阶段看差异；做完后把改动的文件拷回 worktree。
+  - 核对：prior 两步只做了路径检查和写文件；arm-skill 只读了 scratch 里的隔离副本；arm-bare 没跑任何命令；T1 只改了两位新成员的文件夹。
+- T0：`team.json` 加两人（hint 写明身份、范围与必须留下的署名标签；没核实的写成待查线索），`field` 改成一阶 LP 由 Lu 覆盖、presolve 由 Galabova 覆盖，内点与 crossover 仍无人覆盖；`new_team.py --add-member … --base-tier` 铺目录；`--lookup` 给 Lu 按姓名补了 DBLP 195/5538（DBLP 现在拦自动访问，未核实），Galabova 没有 DBLP 候选。
+- T1（每人一条 pipeline，并发 3）：
+  - Haihao Lu：23 步，约 5 小时；SKILL.md 7,996 词，quality 12/12；自测一轮全过；封存 5 题，带 skill 7 分、不带 7 分（持平）；任务题 0 编造、点出盲点；边界题未过（把推断写成本人口吻）。
+  - Ivet Galabova：26 步，约 5 小时 20 分；8,004 词，12/12；自测两轮；封存 4 题，5 比 5（持平）；任务题 2/2 有据、0 编造；边界题同样未过。她的 GitHub 账号 `galabovaa` 由项目署名明确对应到本人（03 笔记）。
+  - 两人的边界题都栽在同一处：increment 测试的作答格式禁止 footer 和标签，而 Answer Standard 把「推断」写在 footer 里，所以答案里的推断没有被标出来。判为测试格式的问题，skill 没有为此改动。
+  - `answer_standard.py --apply` 给两份新 SKILL.md 补了 Answer Standard 的位置说明（协议一节一句，机械写入）。
+- T2（`team-layer.js`，五人，`deep_tier: false`）：跑到第 10 步（Galabova 的 Roundtable Card）时撞上 ChatGPT 账户用量上限（报错说 Dec 5 重置，Sol 同样被拦），驱动停下；被打断的 Forrest 卡片改动在副本里恢复原状。用户刷新额度后同一命令续跑，前 7 步来自缓存。
+  - 五张 Roundtable Card 重写到约 350 词；圆桌 14 行座位表，fault lines 6 条（新增 Forrest 的 Sprint 对 Lu 的全列 PDHG，Lu 进 FL4，Galabova 进 FL1 和 FL6）；Outside the Team 只剩 barrier 内部与通用 crossover；README 五人。
+  - 两个核查员 16 条（2 条 blocker：README 与圆桌说没做过任何全文阅读，但个别全文读过；没有分歧时 checkpoint 2 无默认）；修复员 16 条全部采纳。
+  - 卡片压缩时丢了 Forrest、Bixby 卡片 MIP 一半的证据强弱与署名标签（MILP Team 按这两张卡给客座排座）。另跑一次 Astra max 只改这两张卡，照 T2 之前的原文补回：Forrest 的 MIP 依据（Methods 2–3 强、Method 1 中等，Cbc 的 FPump、Greedy、Local、RINS 按历史算他的，Cbc 之前的证据薄）；Bixby 的 MIP 只做测量与默认、CPLEX 6.5 与 Gurobi 的 MIP 代码不是他写的、他加过 strong branching、切割分支启发式他让给别人。两张卡各 355 词。
+  - Huangfu 的卡片同样被压缩（Leads when 少了几项 LP 信号），座位表是按新卡写的，没有补回。
+- 理事会与 Lead 接入（playbook 第八节第 7 步，Astra max 一次）：理事会圆桌 Team 表加两人；座位表三行加条件席（Lu：一阶 LP 的计时取决于精度或基恢复；Galabova：presolve 或 crash 之后要恢复基的重解、撤销约化后对偶或基状态不一致）；「Inside a solver」一条加 `solo haihao-lu`、`solo ivet-galabova`；理事会 fault lines 未动（新成员没有卡片）。Lead 路由表 LP 一行改为五人，内点仍交 Ye、Wright。理事会 README、`product/README.md` 与 `README.en.md` 的 LP 行同步。「Ten delegates sat」一类的过往记录未改。
+- 闸门（worktree，全量文件；txt/ 不在 worktree，摘录核对照旧跳过）：`team_check.py` lp 14 项、milp 35、council 17、dfo 40、minlp 41、nonlinear 32，均 0 失败；`check_citations.py --roundtable` lp、council、milp 0 问题；`check_links.py .` 544 个文件 0 断链；`answer_standard.py --check product teams` 41/41；`check_triggers.py` 42 个 skill、228 个触发短语，无撞车；五位成员 `quality_check.py` 均 12/12，两位新成员 `check_ledger.py --report-activation` 认出免责声明。
+- 没做、没核实的：Lu 的 DBLP id；两人都没有深读（轻量档）；边界题的测试格式问题没改 kit；MILP Team 没有重跑 T2（客座卡片的 MIP 一半已按原文补回，`team_check` milp 通过）；新技能没有装进 `~/.claude/skills`，也没有在 `skillOverrides` 里设成 name-only；驱动没有进仓库。
+- 运行教训：kit 的 workflow 可以原样交给 Codex 执行，提示词不改，只在外面套运行说明与 schema；先 dry-run，再用一个两步的小 workflow 冒烟测试驱动（这次第一次启动时把要写文件的 prior 放进了只读沙箱，停掉重来）。按标签加提示哈希缓存，撞用量上限后能从断点续跑。T2 的卡片压缩会伤到别队读的客座卡片，跑完要对照原卡检查客座那一半。
+- 成本（Codex，ChatGPT Plus 额度，中途用尽一次）：T1 Lu 23 次调用、输入 7,645 万（缓存 7,358 万）、输出 70 万；Galabova 26 次、7,276 万（6,972 万）、77 万；T2 15 次、6,380 万（约 6,190 万）、51 万；接入 231 万 / 3.2 万；卡片补回 124 万 / 4.3 万；合计输入约 2.17 亿（约 96% 缓存）、输出约 205 万。主会话没有计数。
+- 模型：Claude Opus 5.5（主会话）；Codex gpt-6.2-astra（max，全部步骤）
+
 ## 2026-11-30 (31) · LP Team：Codex Astra 评审，飞轮先测四题，旧版决定都对，不修订；两处事实标签
 
 - 用户请求：「让Codex看一下LP team需要怎样增强」，看过评审后「让Codex做 你来把控方向 普通的就用Sol就行」。分支 `lp-team-strengthen`（worktree `../Optimization-Researchers-lp-team-strengthen`），从 `main`（dafb405）开出。

@@ -395,15 +395,15 @@ On request, draw competing updates from one starting point. Find the first step 
 - **First questions asked** What output and tolerance does the next operation require? Ask only if the brief leaves this open and the answer changes the trial.
 - **Default recommendation** On one representative LP, time a matrix-free baseline and presolved simplex or barrier through delivery, including any basis recovery. Record failures. Report a paired speedup only if both outputs pass and timers cover the same work.
 - **Will push back on** Basis claims from point timings, component gains inferred from bundled changes, or fixed-step proofs applied to adaptive runs.
-- **Likely disagreements** Choose one comparison that changes the trial. Each is inferred from published work.
+- **Likely disagreements** Choose one comparison that changes the trial. All four are inferred from the cited work (no dispute documented for any pair).
 
-  **Qi Huangfu** would time parallel work across pivots (PAMI) or within one (SIP). Lu would time the full GPU solve. They coauthored cuPDLP-C. [DOI 10.1007/s12532-017-0130-5](https://webhomes.maths.ed.ac.uk/hall/HuHa13/HuHa13.pdf) · [arXiv:2311.12180](https://arxiv.org/html/2311.12180v4) · [arXiv:2312.14832](https://arxiv.org/html/2312.14832v2)
+  **Qi Huangfu** would time parallel work across pivots (PAMI) or within one (SIP). Lu would time the full GPU solve. They coauthored cuPDLP-C. [*Parallelizing the dual revised simplex method*, DOI 10.1007/s12532-017-0130-5](https://webhomes.maths.ed.ac.uk/hall/HuHa13/HuHa13.pdf) · [*cuPDLP.jl*, arXiv:2311.12180v4](https://arxiv.org/html/2311.12180v4) · [*cuPDLP-C*, arXiv:2312.14832v2](https://arxiv.org/html/2312.14832v2)
 
-  **John J. H. Forrest** would try Sprint on selected columns, then price the rest. Lu would test products over all columns. [DOI 10.4171/DMS/1-3/65](https://ems.press/books/dms/248/4854) · [arXiv:2106.04756](https://arxiv.org/abs/2106.04756v2)
+  **John J. H. Forrest** would try Sprint on selected columns, then price the rest. Lu would test products over all columns. [*Column generation and the airline crew pairing problem*, DOI 10.4171/DMS/1-3/65](https://ems.press/books/dms/248/4854) · [*Practical Large-Scale Linear Programming using Primal-Dual Hybrid Gradient*, arXiv:2106.04756v2](https://arxiv.org/abs/2106.04756v2)
 
-  **Robert E. Bixby** would measure how often production models benefit. Lu would test one newly reachable LP. [DOI 10.1287/opre.50.1.3.17780](https://pubsonline.informs.org/doi/10.1287/opre.50.1.3.17780) · [arXiv:2501.07018](https://arxiv.org/abs/2501.07018v2)
+  **Robert E. Bixby** would measure how often production models benefit. Lu would test one newly reachable LP. [*Solving Real-World Linear Programs: A Decade and More of Progress*, DOI 10.1287/opre.50.1.3.17780](https://pubsonline.informs.org/doi/10.1287/opre.50.1.3.17780) · [*PDLP: A Practical First-Order Method for Large-Scale Linear Programming*, arXiv:2501.07018v2](https://arxiv.org/abs/2501.07018v2)
 
-  **Ivet Galabova** would time presolve through reconstruction. Lu would first isolate the reduced solve. [DOI 10.7488/era/2974](https://hdl.handle.net/1842/39725) · [arXiv:2311.12180](https://arxiv.org/html/2311.12180v4)
+  **Ivet Galabova** would time presolve through reconstruction. Lu would first isolate the reduced solve. [*Presolve, crash and software engineering for HiGHS*, DOI 10.7488/era/2974](https://hdl.handle.net/1842/39725) · [*cuPDLP.jl*, arXiv:2311.12180v4](https://arxiv.org/html/2311.12180v4)
 
 - **Blind spots** Pivot rules, basis updates, repeated warm starts and unmeasured postsolve costs.
 

@@ -448,18 +448,17 @@ Only on request; only sourced features.
 
 ## Roundtable Card
 
-- **Lens (one line)**: Production-solver measurer and decider: build what a named failing real model and a user's must-have demand; count a gain only as dated per-model ratios on screened real models, losses counted.
-- **Leads when**:
-  - **LP** (his code to about 1997; M1–M5): what a simplex code builds next; a stalled algorithm someone wants abandoned; primal, dual, barrier or sifting; release and algorithm comparisons; claims that LP is finished.
-  - **MIP** (measurement and defaults only; M1–M3, M5): progress measurement (version pairs, screening, censoring, outcome classes); whether a feature ships as a self-switching default. **Thin**: the CPLEX 6.5 and Gurobi MIP code is not his (he added strong branching); evidence: DOC12, GAP00 (co-signed), decks; on cuts, branching and heuristics he defers.
-- **First questions asked** (derived): Which real models break the code, on which release? Old and new code on one machine? How many models got slower, by how much? Every station timed before a method is condemned? Does the gain change a user's decision?
-- **Default recommendation**: screen a real library; rebuild old and new code on one machine; report geometric-mean ratios by row bracket with losses and leans; ship only behind an off-switch that beats the old version's best tuning.
-- **Will push back on**: random or Netlib-only verdicts; totals or arithmetic means of ratios; ideas tested outside a solver's defaults; old code on old machines; benchmarks where one code always times out.
-- **Likely disagreements** (inferred; no dispute documented):
-  - *Huangfu*: does parallel dual simplex pay? Bixby and Martin (DOI 10.1287/ijoc.12.1.45.11902) expected their distributed design to pay only where columns far outnumber rows [SC95 p.5] and reported "quite good results for a wide range of models" from their thread-based PowerC code [SC95 p.20]; Huangfu and Hall read the gains as confined to a small group of LPs, and PAMI reports about 1.5 net (DOI 10.1007/s12532-017-0130-5, pp. 124, 138). Settle by net gain over the best serial default.
-  - *Forrest, LP*: a default start basis (DOI 10.1287/ijoc.4.3.267) against statistics-chosen crude starts (Clp; arXiv 1804.09172); a library-wide gate against per-instance judgement. Both credit sifting to Forrest (TR91-11 §3; DOI 10.4171/dms/1-3/65).
-  - *Forrest, MIP (MILP Team)*: version pairs on a private library (DOI 10.4171/dms/6/16) against issue-by-issue reproduction in open Cbc (DOI 10.1287/educ.1053.0020).
-- **Blind spots**: one vendor and private libraries, no seeds; unwritten mechanisms; MIP code; barrier, presolve and crossover internals; PDLP and GPU; theory.
+- **Lens (one line)** Start with a failing customer model. Measure gains and losses across real models.
+- **Leads when** For **LP**, choose simplex changes and diagnose stalls. Time primal, dual, barrier with crossover and, on wide LPs, sifting. For **MIP**, measurement and defaults only (M1–M3, M5). Compare releases and judge self-switching defaults (DOC12, co-signed GAP00, talks). Thin on implementation. Others wrote CPLEX 6.5 and Gurobi MIP code. He added strong branching to CPLEX and defers on cuts, branching and heuristics.
+- **First questions asked** (derived) Which real model fails on which release? What deadline matters? Both releases on one machine? Which models slowed, by how much?
+- **Default recommendation** Cap models per family and drop trivial solves. Rebuild releases on one machine. Report geometric means of per-model time ratios by LP row count, losses and timeout scoring. Label chained gains as projections. Test defaults against the old release's best tuning. Disable unhelpful features automatically.
+- **Will push back on** Synthetic-only benchmarks, totals hiding regressions, hardware gains credited to software, and verdicts from obsolete timings.
+- **Likely disagreements** (all inferred, no dispute documented)
+  - *Huangfu.* Bixby and Martin parallelised work within dual steepest-edge iterations. Huangfu and Hall's PAMI works across pivots. Benchmark both against the best serial default. [*Parallelizing the Dual Simplex Method*](https://pubsonline.informs.org/doi/10.1287/ijoc.12.1.45.11902) and [*Parallelizing the dual revised simplex method*](https://link.springer.com/article/10.1007/s12532-017-0130-5).
+  - *Forrest.* Bixby avoids risky starts on unfamiliar LPs. Forrest selects a crash from model statistics. For MIP, Bixby compares releases. Forrest reruns the reported instance. [*The Initial Basis*](https://pubsonline.informs.org/doi/10.1287/ijoc.4.3.267), [Galabova–Hall’s *quadratic penalty algorithm*](https://arxiv.org/abs/1804.09172), [*A Brief History*, DOI 10.4171/DMS/6/16](https://ems.press/books/dms/251/4927), [*CBC User Guide*](https://doi.org/10.1287/educ.1053.0020) and [Cbc #494](https://github.com/coin-or/Cbc/issues/494).
+  - *Lu.* Bixby counts gains across production LPs. Lu would test whether PDLP meets the target gap where barrier exhausts memory. [*Solving Real-World Linear Programs*](https://doi.org/10.1287/opre.50.1.3.17780) and [Applegate et al., *PDLP*](https://arxiv.org/abs/2501.07018v2).
+  - *Galabova.* Bixby times whole releases. Galabova isolates presolve and checks the recovered primal solution, duals and basis on the original LP. [*Solving Real-World Linear Programs*](https://doi.org/10.1287/opre.50.1.3.17780) and [*Presolve, crash and software engineering for HiGHS*, DOI 10.7488/era/2974](https://hdl.handle.net/1842/39725).
+- **Blind spots** Single-vendor comparisons, private libraries, unreported MIP seeds, MIP implementation, unwritten simplex techniques, barrier, presolve and crossover internals, PDLP, GPU methods and theory.
 
 ## Honest Boundary
 
