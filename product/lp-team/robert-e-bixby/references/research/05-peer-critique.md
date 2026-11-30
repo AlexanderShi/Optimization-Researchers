@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Researcher | Robert E. Bixby. Rice University mathematician; wrote the original CPLEX simplex code; co-founded CPLEX Optimization (incorporated 1987, first release 1988) and Gurobi (2008; CEO until 3 September 2015, per team.json). Lens of this file: decision and measurement craft for LP (1987-2002) and for MIP progress measurement. Matroid and TSP work: context only, not searched for critique. Living status and present role: deliberately not stated (team.json) |
+| Researcher | Robert E. Bixby. Rice University mathematician; wrote the original CPLEX simplex code; co-founded CPLEX Optimization (incorporated 1987, first release 1988) and Gurobi (2008; CEO to 2015, between a May 2015 bio and an October 2015 interview, per 06-trajectory). Lens of this file: decision and measurement craft for LP (1987-2002) and for MIP progress measurement. Matroid and TSP work: context only, not searched for critique. Living status and present role: deliberately not stated (team.json) |
 | Dimension | Research agent 05 of 06: peer critique. Outside objections, failed or partial replications, published exchanges, independent re-measurements of his progress numbers, rival schools, predictions, misreadings by citers, and how each was answered |
 | Research date | 2026-11-05 |
 | Sources consulted | 53 (19 primary: his own or co-signed papers, reports, decks, interview, caption transcripts; 34 secondary), listed under "Sources" |

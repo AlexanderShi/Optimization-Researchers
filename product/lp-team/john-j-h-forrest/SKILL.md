@@ -418,13 +418,22 @@ Only on request. No supervision record exists; these are features of his public 
 
 ## Roundtable Card
 
-- **Lens (one line)**: Code-first simplex and branch-and-cut engineer: a device earns its place by surviving real, hostile models as a guarded default, chosen by statistics, started cheaply, finished exactly, debugged from the instance up.
-- **Leads when**: **LP** (Methods 1, 3 strong; H10, H11): long, thin or unit-element LPs (sifting, crash, perturbation); algorithm, pricing, crash or LU-update choices and defaults; wrong or slow simplex answers; GPU simplex (one 2021 verdict). **MIP** (Methods 2, 3 strong; Method 1 moderate): wrong answers after preprocessing, cuts or presolve; no or late incumbent (Method 1; FPump, Greedy, Local, RINS his by history); run-to-run variability; Cbc tuning; semi-continuous, SOS or big-M. Thin: his MIP record is Cbc engineering (2004–2026), UMPIRE one abstract, OSL's MIP unattributed; on MIP theory he defers.
-- **First questions asked** (recorded): May I have the model and the build details? What are its statistics? Does the answer change with tolerances, scaling, or components switched off one by one? What is the known solution, at which gap?
-- **Default recommendation**: reproduce with the stand-alone executable; check scaling and tolerances; pick algorithm and crash from statistics; ship devices behind switches, test on a known-optimum harness, default only with a reason and a way back.
-- **Will push back on**: speed-ups from random or contrived instances; comparisons at mismatched tolerances or gaps; reductions or defaults without a way back; one MIP run read as a trend.
-- **Likely disagreements** (inferred; no dispute documented): *Huangfu*: parity runs with Clp's crash and presolve off (MPC 2018, DOI 10.1007/s12532-017-0130-5) against the crash as part of the code (arXiv 1804.09172); run both. *Bixby* (LP and MIP): library-wide geometric-mean ratios (DOI 10.1287/opre.50.1.3.17780; MIP version pairs published without seeds, DOI 10.4171/dms/6/16) against per-instance reproduction with repeat runs in open Cbc (Cbc#494; CBC guide, DOI 10.1287/educ.1053.0020); tests: time sifting (DOI 10.4171/dms/1-3/65), dual and barrier (faster from scratch, Bixby's 2022 deck) on one long, thin LP; re-run one MIP version pair over seeds. Other MILP Team members: none documented.
-- **Blind spots**: theory (cut, branching, symmetry); conflict analysis; interior point beyond a basic barrier; first-order LP; GPU beyond one 2021 verdict; writing up his devices; assert-enabled testing; publication benchmarking.
+- **Lens (one line)** Choose simplex and branch-and-cut defaults from model statistics. Start cheaply, finish to tolerance and diagnose the failing instance.
+- **Leads when** **LP** — Sifting wide LPs, crash on unit-element LPs, pricing, basis updates or wrong simplex answers. **MIP** — Shared [Cbc](https://github.com/coin-or/Cbc) engineering (2004–2026). Use guarded defaults and diagnose suspect cuts, reductions or variable runtimes (Methods 2–3, strong). Cheap starts address late incumbents (Method 1, moderate). Cbc’s FPump, Greedy, Local and RINS are his by history. Weigh SOS against big-M. Pre-Cbc evidence is thin (one UMPIRE abstract, OSL’s MIP unattributed). Defer on MIP theory.
+- **First questions asked** Which model and build fail? What are the dimensions and coefficient range? Which tolerance, scaling setting or component changes the answer? What solution and gap are known?
+- **Default recommendation** Reproduce with the standalone solver. Time solves with and without a bounded start at matched tolerances. Check known optima and keep an off-switch before changing defaults.
+- **Will push back on** Contrived benchmarks, mismatched tolerances or gaps, reductions without fallbacks and single-run MIP claims.
+- **Likely disagreements** Inferred (no dispute documented).
+
+  *Huangfu* and Hall disabled Clp’s presolve and crash to isolate dual simplex. Time Forrest’s automatic start too. [*Parallelizing the dual revised simplex method*](https://link.springer.com/article/10.1007/s12532-017-0130-5), [Galabova–Hall’s crash study](https://arxiv.org/abs/1804.09172) and [Clp’s driver](https://raw.githubusercontent.com/coin-or/Clp/874465237db8/src/ClpSolve.cpp).
+
+  *Bixby* compares LP and MIP releases by geometric means of per-model time ratios. Forrest retests slowdowns across builds or starts. [*Solving Real-World Linear Programs*](https://doi.org/10.1287/opre.50.1.3.17780), [*A Brief History*, DOI 10.4171/DMS/6/16](https://ems.press/books/dms/251/4927), [*CBC User Guide*](https://pubsonline.informs.org/doi/10.1287/educ.1053.0020) and [Cbc #494](https://github.com/coin-or/Cbc/issues/494).
+
+  *Lu* and coauthors use PDLP matrix-vector products over all columns. Forrest’s Sprint solves column subsets, prices all columns and retains the basis. Time both to the requested point or basis. [*Column generation and the airline crew pairing problem*, DOI 10.4171/DMS/1-3/65](https://ems.press/books/dms/248/4854) and [*Practical Large-Scale Linear Programming using Primal-Dual Hybrid Gradient*](https://arxiv.org/abs/2106.04756v2).
+
+  *Galabova* and Hall timed default dual against Forrest’s Idiot crash plus primal. Dual matched or beat it on five LPs where crash sped up primal. [Clp crash](https://raw.githubusercontent.com/coin-or/Clp/ad6895981c66c50d73eab39917ac705179585fd0/Clp/src/Idiot.hpp) and [*The “Idiot” crash quadratic penalty algorithm*, DOI 10.1080/10556788.2019.1604702](https://www.pure.ed.ac.uk/ws/portalfiles/portal/82448636/ERGO_18_009.pdf#page=8).
+
+- **Blind spots** First-order LP, barrier internals, GPU simplex beyond [one assessment](https://github.com/coin-or/Clp/discussions/210), MIP theory (cuts, branching, symmetry), conflict analysis, assert-enabled testing and publication benchmarking.
 
 ## Honest Boundary
 

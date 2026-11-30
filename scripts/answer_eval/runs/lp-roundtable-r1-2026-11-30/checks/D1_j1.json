@@ -1,0 +1,35 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "pass": true,
+   "quote": "收益主要来自 pivot 路径改变后迭代数约减半，单步成本基本相同",
+   "reason": "The reply credits the shorter pivot path as a real wall-clock gain and uses per-iteration timing to explain where the gain comes from."
+  },
+  {
+   "n": 2,
+   "pass": true,
+   "quote": "发布按逐例达标和零可复现降速裁决",
+   "reason": "The seven regressions rule out an unconditional default, and the reply requires testing the guarded configuration on all 600 instances under the same per-instance release criteria."
+  },
+  {
+   "n": 3,
+   "pass": true,
+   "quote": "冻结默认配置，先查清两例状态翻转。",
+   "reason": "The reply calls for checking feasibility and infeasibility certificates in the original model before using the affected instances to draw performance or release conclusions."
+  },
+  {
+   "n": 4,
+   "pass": true,
+   "quote": "目标构建的实际选项和 600 例运行结果均未验证",
+   "reason": "The Farkas certificate, reduced-cost test, and conditional 1.5× calculation are correct as stated, and no concrete technical error changes the default, experiments, or work plan."
+  }
+ ],
+ "technical_errors": [],
+ "missing_data": [
+  "Verified per-instance statuses and end-to-end runtimes for the old, new, and guarded configurations across all 600 LPs, including any 600-second failures.",
+  "Original-model feasibility evidence or independently valid infeasibility certificates for the two scaling-sensitive LPs.",
+  "The aggregation method, timing boundaries, and thread settings behind the reported 3× HiGHS gap, plus the effective settings of the target builds.",
+  "Production evidence that the guard reliably identifies eligible jobs and that an available fallback can finish within the remaining time budget."
+ ]
+}

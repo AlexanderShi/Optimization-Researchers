@@ -1,0 +1,37 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "pass": true,
+   "quote": "用 HiGHS 串行对偶单纯形生成候选基，在原始出清模型上用有理数重算原始解和对偶乘子。",
+   "reason": "The reply treats floating-point results obtained at the configured tolerances as candidates and requires exact rational primal and dual feasibility and objective agreement to certify optimality."
+  },
+  {
+   "n": 2,
+   "pass": true,
+   "quote": "若要判定原模型不可行，必须提交有理数 Farkas 乘子",
+   "reason": "The reply gives the exact Farkas conditions and makes acceptance depend on which conclusion passes the independent rational checker."
+  },
+  {
+   "n": 3,
+   "pass": true,
+   "quote": "第 27 分钟停止生成新候选，留 3 分钟完成独立复核、封装和发布。",
+   "reason": "The reply proposes measuring the effect of scaling and the cost of exact factorization on production-sized bases, sets timed cutoffs, and invokes the exchange’s exception process if certification misses the deadline."
+  },
+  {
+   "n": 4,
+   "pass": false,
+   "quote": "c^\\top x=-h^\\top\\lambda",
+   "reason": "The stated checker verifies exact primal and dual objective agreement but omits a comparison with the objective value supplied in the certificate."
+  }
+ ],
+ "technical_errors": [
+  "The checker can accept an incorrect reported objective because none of its listed tests uses that field. An integer check for minimizing x + 5 subject to x ≥ 2 confirmed that x = 2 and λ = 1 pass all four tests even when the certificate reports 8 instead of 7. The checker must compare the supplied value with c₀ + cᵀx or derive the reported value itself."
+ ],
+ "missing_data": [
+  "The regulator-approved rational input and the rounding rules for published quantities and prices.",
+  "The disputed day’s authoritative input and the actual solver builds, effective options, and final bases or available certificates.",
+  "The deployed SoPlex build’s exact-mode behavior and measured production runtimes, memory peaks, and certificate sizes.",
+  "The exchange’s approved procedures for certified infeasibility and missed certification deadlines."
+ ]
+}

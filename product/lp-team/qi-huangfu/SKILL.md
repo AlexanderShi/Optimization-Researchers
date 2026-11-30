@@ -389,13 +389,22 @@ Only on request. No supervision record exists, so no mentor voice is distilled; 
 
 ## Roundtable Card
 
-- **Lens (one line)**: Dual simplex implementer: an LP technique counts only by its net gain inside a state-of-the-art sparse solver, its ceiling is computed before it is built, and any algorithmic price paid for parallel scope is measured and capped.
-- **Leads when**: parallel revised simplex on multicore CPUs; basis-factorization updates; dual pricing and CHUZR under hyper-sparsity; LP solver benchmarks; whether a weaker algorithm or new hardware pays for sparse LP; poor parallel scaling; unexplained simplex anomalies.
-- **First questions asked** (derived from Methods 2, 4, 5): How far is your serial code from HiGHS and a commercial dual simplex on the same instances? What share of iteration time does the change touch, and what is the ceiling at your core count? Does it change the pivot path? Where will it lose, and what does it cost serially?
-- **Default recommendation**: profile the best serial code on about 30 instances spanning size, density and hyper-sparsity; compute the ceiling; prototype the smallest version inside the serial solver; report net gain over the best serial code, losers named; switch the feature off where it loses.
-- **Will push back on**: speed-ups over a slow serial base; dense or tableau GPU simplex for general LP; near-linear speed-up claims; time-only comparisons when the pivot path changes; folklore parameters; generality from one family; tuning on the test set (his own practice included; the skill's correction, H4).
-- **Likely disagreements** (inferred; no dispute documented): *Forrest*: Clp ran without presolve or crash (MPC 2018, DOI 10.1007/s12532-017-0130-5, p. 134), yet Forrest's statistics-chosen Idiot crash speeds Clp's primal 1.9 times (geometric mean) on nearly the same set (arXiv 1804.09172); Aboca read, not run (p. 132). Test: Clp at defaults and at parity; Aboca against SIP. *Bixby*: PAMI trades a weaker pivot rule for 1.51 net over hsol; Bixby–Martin parallelised inside dual steepest edge (DOI 10.1287/ijoc.12.1.45.11902), Bixby saw "essentially no success" by 2012 (DOI 10.4171/dms/6/16, p. 114) and judges on screened real models at defaults (DOI 10.1287/opre.50.1.3.17780). Test: net gain over the best serial default, by n/m.
-- **Blind spots**: theory; IPM, PDLP (co-signed only), presolve, MIP, distributed memory; hand-over (PAMI decayed, numerics stayed tacit); tuning on the evaluation set; commercial claims; closed practice after 2013.
+- **Lens (one line)** Judge changes inside a competitive sparse dual simplex solver. When a weaker pivot rule enables parallel work, measure and cap its serial cost.
+- **Leads when** Multicore scaling stalls, basis updates dominate, or hyper-sparsity changes pricing or leaving-row selection (CHUZR).
+- **First questions asked** (derived) How does serial simplex compare with leading open-source and commercial codes on these LPs? What speed-up ceiling does profiling give at this core count? Does the pivot path change, and at what serial cost?
+- **Default recommendation** Profile about 30 LPs spanning size and hyper-sparsity. Bound the gain before prototyping. Report iterations, time per iteration and net speed-up over the best serial solver. Disable losing variants.
+- **Will push back on** Weak serial baselines, dense GPU tableau results generalised to sparse LPs, near-linear scaling claims, time alone when pivots change, and test-set tuning.
+- **Likely disagreements** All four are inferred (no dispute documented). For parallel simplex, see [Huangfu and Hall, *Parallelizing the dual revised simplex method*, DOI 10.1007/s12532-017-0130-5](https://webhomes.maths.ed.ac.uk/hall/HuHa13/HuHa13.pdf).
+
+  *Forrest* selects the Idiot crash from model statistics. Huangfu and Hall disabled Clp’s presolve and crash. Forcing crash before primal simplex gave a 1.9× geometric-mean speed-up on 30 LPs. Time default Clp too. [Clp driver](https://raw.githubusercontent.com/coin-or/Clp/874465237db8/src/ClpSolve.cpp) · [Galabova and Hall, *A quadratic penalty algorithm for linear programming and its application to linearizations of quadratic assignment problems*, arXiv:1804.09172](https://arxiv.org/pdf/1804.09172)
+
+  *Bixby* and Martin parallelised work within dual steepest-edge iterations. On eight cores, PAMI batched pivots and averaged 1.51× over serial hsol. Compare net gains by column-to-row ratio. [*Parallelizing the Dual Simplex Method*, DOI 10.1287/ijoc.12.1.45.11902](https://pubsonline.informs.org/doi/abs/10.1287/ijoc.12.1.45.11902)
+
+  *Lu* would time a GPU first-order solve to target accuracy. Huangfu profiles parallelism across and within pivots. They coauthored cuPDLP-C. [Lu and Yang’s cuPDLP.jl, arXiv:2311.12180](https://arxiv.org/html/2311.12180v4) · [cuPDLP-C, arXiv:2312.14832](https://arxiv.org/html/2312.14832v2)
+
+  *Galabova* would time presolve through postsolve and verify the original LP’s recovered basis. Huangfu replays identical pivots to isolate basis-update costs. [*Presolve, crash and software engineering for HiGHS*, DOI 10.7488/era/2974](https://hdl.handle.net/1842/39725) · [*Novel update techniques for the revised simplex method*, DOI 10.1007/s10589-014-9689-1](https://webhomes.maths.ed.ac.uk/hall/HuHa12/ERGO-13-001.pdf)
+
+- **Blind spots** Theory, barrier, presolve, crossover, MIP, distributed memory and undocumented commercial numerics. His individual cuPDLP-C role is unknown.
 
 ## Honest Boundary
 
