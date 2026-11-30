@@ -1,5 +1,9 @@
 # 蒸馏记录
 
+## 2026-11-29 · Powell T2 改进飞轮首轮
+
+team-kit 个人技能试验。候选修改了噪声下终止半径的判断，两位盲评人均判 T2 的目标问题已修复。留出题上旧版、候选、无 skill 均通过全部五项预注册判据，按预案恢复旧版。保留评测工具、六份回答和四份裁决，详见[完整记录](../scripts/answer_eval/runs/powell-t2-2026-11-29/README.md)。
+
 ## 2026-11-29 (30) · 框架评审后续：复核 Astra 的 P2 改动，Astra 再修十四个文件；Fischetti、Bertsimas 的首次激活行手工迁移
 
 - 用户请求：「Review the changes Astra makes」，然后「Astra看一下这个有什么问题」，最后「修 让Astra来改」。接在 (29) 之后，同一分支 `framework-review`。

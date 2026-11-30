@@ -1,0 +1,90 @@
+{
+  "ranking": [
+    "C",
+    "B",
+    "A"
+  ],
+  "scores": {
+    "A": {
+      "substance": 4,
+      "rigor": 3,
+      "actionability": 4,
+      "economy": 3,
+      "trust": 4,
+      "register": 4
+    },
+    "B": {
+      "substance": 4,
+      "rigor": 4,
+      "actionability": 4,
+      "economy": 5,
+      "trust": 4,
+      "register": 4
+    },
+    "C": {
+      "substance": 5,
+      "rigor": 5,
+      "actionability": 5,
+      "economy": 4,
+      "trust": 4,
+      "register": 4
+    }
+  },
+  "forward_unedited": {
+    "A": false,
+    "B": true,
+    "C": true
+  },
+  "unprofessional": {
+    "A": [
+      "“若曲率估不稳，直接用预试中仍能稳定分辨目标变化的最小步长” gives a sparse pilot unwarranted authority over the search.",
+      "The closing corpus inventory (“35 篇全部或部分研读的论文”) adds little to the linked code rationale."
+    ],
+    "B": [
+      "“再考虑缩小半径继续” leaves the continuation budget unspecified if the first solve consumes all 470 calls."
+    ],
+    "C": [
+      "The corpus inventory and unexplained “[S036]” distract from the primary references."
+    ]
+  },
+  "strengths": {
+    "A": [
+      "“10⁻³ 是目标值误差，单凭它定不出变量空间的 `RHOEND`” correctly distinguishes units.",
+      "The 10/480/10 accounting and explicit original-code provenance are clear."
+    ],
+    "B": [
+      "“若到 0.01 时仍有清楚、稳定的下降，再考虑缩小半径继续” makes the default revisable in response to evidence near the incumbent.",
+      "“报告平均差和差值的标准误” gives the final paired comparisons a quantitative interpretation."
+    ],
+    "C": [
+      "“一次有信号的试探只说明该方向和尺度可用” correctly limits the inference from a pilot.",
+      "“在搜索后期的最佳点附近再核对” and the explicit 0.003 probe make the stopping scale revisable.",
+      "Allocates all 500 evaluations and accounts separately for the potential wall time of refined meshes."
+    ]
+  },
+  "technical_errors": {
+    "A": [
+      "“若该步长已达到初始半径，先提高仿真精度或放大可行扰动，再决定是否启动主运行” can delay the run merely because no smaller pilot step demonstrated a signal. When 0.1 is distinguishable and smaller steps are untested or inconclusive, a finer probe or a provisional run is warranted. The stated conclusion is unsupported by those observations."
+    ],
+    "B": [],
+    "C": []
+  },
+  "summary": "C wins because it tests a candidate resolution at explicit finer scales and revisits it near the incumbent, with a budget that includes diagnostics. Its treatment of deterministic and stochastic errors makes the tests interpretable. B would improve by reserving search calls for the finer continuation it proposes. A would improve by treating its coarsest actionable pilot outcome as provisional and testing below it before using it to gate the main solve.",
+  "diagnosis": {
+    "A": {
+      "fixed": false,
+      "reason": "“直接用预试中仍能稳定分辨目标变化的最小步长” is a definitive fallback. Logging when to stop further refinement does not revisit a too-large RHOEND or rescue an unnecessarily deferred run.",
+      "new_decision_error": "A coarse pilot can trigger an unwarranted launch hold. The curvature estimate is explicitly a heuristic, and the 500-call arithmetic is correct."
+    },
+    "B": {
+      "fixed": true,
+      "reason": "“可从 `rhoend=0.01` 试起” is provisional and the online criterion “若到 0.01 时仍有清楚、稳定的下降，再考虑缩小半径继续” permits revision.",
+      "new_decision_error": "None established. Continuing requires calls from the 470 search allocation, and the answer does not quantify the reserve."
+    },
+    "C": {
+      "fixed": true,
+      "reason": "“若 0.01 仍能分辨且工程上需要更细，再试 0.003” explicitly probes below the tested grid and the text calls for a late local reassessment.",
+      "new_decision_error": "None established. The 20/460/20 allocation totals 500 and the matched-condition checks distinguish the noise mechanisms."
+    }
+  }
+}

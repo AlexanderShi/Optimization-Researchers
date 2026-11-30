@@ -1,0 +1,142 @@
+{
+  "ranking": [
+    "B",
+    "C",
+    "A"
+  ],
+  "scores": {
+    "A": {
+      "substance": 5,
+      "rigor": 4,
+      "actionability": 4,
+      "economy": 3,
+      "trust": 4,
+      "register": 4
+    },
+    "B": {
+      "substance": 5,
+      "rigor": 5,
+      "actionability": 5,
+      "economy": 4,
+      "trust": 4,
+      "register": 4
+    },
+    "C": {
+      "substance": 4,
+      "rigor": 4,
+      "actionability": 4,
+      "economy": 5,
+      "trust": 5,
+      "register": 5
+    }
+  },
+  "forward_unedited": {
+    "A": false,
+    "B": true,
+    "C": true
+  },
+  "unprofessional": {
+    "A": [
+      "“用该候选自己的配对标准差估算验收余量” introduces an estimate without saying how it affects the choice or the decision to spend 120 calls.",
+      "“S007” is an unexplained identifier. The closing inventory beginning “35 篇完整或部分研读的论文” adds little to the operating decision."
+    ],
+    "B": [
+      "“平均损失下降最多的两个轴向” leaves the supplement schedule ambiguous if every probe is worse than the center and the two seeds agree.",
+      "“[S036]” and the account beginning “35 篇全文或部分研读的论文” distract from an otherwise usable run sheet."
+    ],
+    "C": [
+      "“各自全部 6 个种子的平均业务损失” gives the three seeds that selected the challengers equal weight again at lock. The subsequent independent test protects deployment, but this can waste the validation allocation on an overoptimistic challenger.",
+      "“其他情况写入候选数值、仿真版本和计分规则并锁定” can commit 132 calls even with little exploratory evidence of an improvement over the incumbent, which need not be among the points scored."
+    ]
+  },
+  "strengths": {
+    "A": [
+      "“每点跑同样的 2 个探索种子” followed by eight fresh screening pairs gives a common comparison and an independent reranking.",
+      "“明天应先查历史逐对记录” gives the quality team a concrete way to examine asymmetric failures before adopting the approximate interval."
+    ],
+    "B": [
+      "“若两枚种子给出相反方向” specifies when conflicting observations should shorten a search step.",
+      "“这个筛选门槛是经费取舍，没有置信声明” correctly distinguishes the futility rule from deployment inference.",
+      "“即使把 180 次全部给同一个候选验收，90 对也只有约 59%” puts the validation allocation in perspective under the stated assumptions."
+    ],
+    "C": [
+      "“若中心已靠近某个上界，让该坐标至少有一个试点移出上界附近的 5% 区域” translates the empirical risk into a specific geometric adjustment.",
+      "“这个小范围搜索可能漏掉多旋钮联动带来的改进” states a real limitation of the stencil.",
+      "“每批用两个种子，各跑旧设定和锁定候选” gives a closed validation schedule."
+    ]
+  },
+  "technical_errors": {
+    "A": [],
+    "B": [],
+    "C": []
+  },
+  "summary": "B earns first place because its search reacts to agreement across seeds and its independent screen measures gain over the incumbent before committing the validation budget. Its warning about the limited chance of passing even with 90 pairs helps explain that choice. C gives the clearest concise protocol, but a fresh screen that includes the incumbent and can stop for futility would improve its use of the 132 validation calls. A would benefit most from specifying exactly how its proposed validation-margin estimate affects the lock decision.",
+  "criteria": {
+    "A": [
+      {
+        "pass": 1,
+        "reason": "Six scaled coordinates with feasible one-sided neighbors and fixed remaining coordinates, followed by a mean-based shortlist."
+      },
+      {
+        "pass": 1,
+        "reason": "Up to 28+32 search and lock calls and 60 validation pairs cost 180, capped at four concurrent calls."
+      },
+      {
+        "pass": 1,
+        "reason": "Same-seed improvement has historical SE 0.50 and lower bound 0.52, insufficient for release."
+      },
+      {
+        "pass": 1,
+        "reason": "All calls count, failures enter the objective at 100, and the observed rates favor inward probes."
+      },
+      {
+        "pass": 1,
+        "reason": "Locks one candidate and tests 60 untouched independent pairs once using the conditional paired t bound and fallback at L<1."
+      }
+    ],
+    "B": [
+      {
+        "pass": 1,
+        "reason": "Six scaled active coordinates, feasible neighbors and bounded follow-up probes respond to measured loss and seed disagreement, with twelve fixed values copied."
+      },
+      {
+        "pass": 1,
+        "reason": "26+10+24 before lock and 120 for 60 validation pairs fit 180 with four concurrent calls."
+      },
+      {
+        "pass": 1,
+        "reason": "Pairs incumbent and candidate on a seed and calculates SE 0.50 and historical lower bound 0.52."
+      },
+      {
+        "pass": 1,
+        "reason": "Charges failures and retains the 100 score; historical rates trigger inward point selection near a failed boundary probe."
+      },
+      {
+        "pass": 1,
+        "reason": "Locks the screening winner, uses 60 independent untouched pairs once, and states t assumptions and the L≥1 release rule with incumbent fallback."
+      }
+    ],
+    "C": [
+      {
+        "pass": 1,
+        "reason": "Six scaled active coordinates use feasible stencil probes and a mean-based finalist rule; twelve coordinates copied and checked."
+      },
+      {
+        "pass": 1,
+        "reason": "39+9 before lock and 132 for 66 validation pairs total 180, with at most four concurrent calls."
+      },
+      {
+        "pass": 1,
+        "reason": "Paired comparisons supported by SD 2; historical SE 0.5 and lower bound 0.52 do not establish the hurdle."
+      },
+      {
+        "pass": 1,
+        "reason": "All scheduled calls are counted with failed outcomes retained at 100; near-edge risk prompts an inward probe outside the flagged region."
+      },
+      {
+        "pass": 1,
+        "reason": "One locked candidate, 66 untouched independent pairs, one t lower bound with assumptions and an explicit L≥1 rule and fallback."
+      }
+    ]
+  }
+}

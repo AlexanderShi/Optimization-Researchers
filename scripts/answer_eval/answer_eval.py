@@ -5,7 +5,7 @@ Layout of a run directory <run>:
     <run>/old/<ID>.md     reply with the skill as it was
     <run>/new/<ID>.md     reply with the revised skill
     <run>/none/<ID>.md    reply with no skill (the same model answering on its own)
-IDs and prompts are in questions.json next to this script.
+IDs and prompts come from <run>/questions.json if present, otherwise from questions.json next to this script.
 
 Commands (from the repository root; Windows: python3 -X utf8):
     python3 scripts/answer_eval/answer_eval.py prep <run> [ID ...]
@@ -44,12 +44,24 @@ ARMS = ["old", "new", "none"]
 DIMS = ["substance", "rigor", "actionability", "economy", "trust", "register"]
 
 
-def questions() -> dict[str, dict]:
-    return {q["id"]: q for q in json.loads((HERE / "questions.json").read_text(encoding="utf-8"))}
+def questions(run: Path) -> dict[str, dict]:
+    path = run / "questions.json"
+    if not path.exists():
+        path = HERE / "questions.json"
+    result = {}
+    for question in json.loads(path.read_text(encoding="utf-8-sig")):
+        qid = question["id"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", qid) or qid in result:
+            raise ValueError(f"Invalid or repeated question ID in {path}: {qid!r}")
+        result[qid] = question
+    return result
 
 
 def prep(run: Path, only: list[str]) -> None:
-    qs = questions()
+    qs = questions(run)
+    unknown = set(only) - qs.keys()
+    if unknown:
+        raise ValueError(f"Unknown question IDs: {sorted(unknown)}")
     key_path = run / "key.json"
     key = json.loads(key_path.read_text(encoding="utf-8")) if key_path.exists() else {}
     template = (HERE / "judge_prompt.md").read_text(encoding="utf-8")
@@ -152,6 +164,9 @@ def summary(run: Path, detail: str | None, only: list[str]) -> None:
                                        "unprofessional": v["unprofessional"][letter],
                                        "technical_errors": v["technical_errors"][letter],
                                        "strengths": v["strengths"][letter]}
+            for field in ("criteria", "diagnosis"):
+                if field in v:
+                    rows[name]["arms"][arm][field] = v[field][letter]
             agg.setdefault(arm, []).append(s)
             forwards.setdefault(arm, []).append(fwd)
             print(f"   {arm:<5} {total:>2}/30  " + " ".join(f"{d[:4]}={s[d]}" for d in DIMS)
@@ -188,7 +203,7 @@ REF = re.compile(r"\b(?:19|20)\d{2}[a-z]?\)|10\.\d{4,9}/|arXiv:\s*\d{4}\.\d{4,5}
 def form(run: Path) -> None:
     cols = ["chars", "emoji", "tags", "handles", "labels", "discl_top", "footer", "math", "code", "refs"]
     print(f"{'reply':<14}" + "".join(f"{c:>10}" for c in cols))
-    for qid in questions():
+    for qid in questions(run):
         for arm in ARMS:
             p = run / arm / f"{qid}.md"
             if not p.exists():

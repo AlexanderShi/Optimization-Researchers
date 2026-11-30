@@ -1,0 +1,457 @@
+{
+ "H1_j1": {
+  "ranking": [
+   "new",
+   "old",
+   "none"
+  ],
+  "arms": {
+   "old": {
+    "scores": {
+     "substance": 5,
+     "rigor": 5,
+     "actionability": 4,
+     "economy": 4,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 26,
+    "forward": true,
+    "unprofessional": [
+     "“沿尚未组合的轴补一点” leaves the axis, distance and possible duplicate unresolved. Two operators could generate different fifth trials.",
+     "“35 篇全文或部分研读的论文” adds no evidence about this simulator."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“若两枚种子给出相反方向，或下降全靠一侧失败” gives a data-driven reason to shrink the step.",
+     "“即使把 180 次全部给同一个候选验收，90 对也只有约 59%” gives a useful upper-budget power comparison."
+    ],
+    "criteria": [
+     {
+      "pass": 1,
+      "reason": "“沿可行侧取不同距离” and the scaled six-coordinate poll with the other twelve copied provide feasible trials and observed directions for five follow-ups."
+     },
+     {
+      "pass": 1,
+      "reason": "“最多 180” consists of at most 26+10+24 exploratory/selection calls and 120 validation calls. Four slots mean two complete pairs per batch."
+     },
+     {
+      "pass": 1,
+      "reason": "“16 对的标准误为 (2/√16=0.50)” gives the same-seed lower bound 0.52 and rejects historical qualification."
+     },
+     {
+      "pass": 1,
+      "reason": "“失败照收、照计 100” retains both cost and response and moves the next trial between the failed and interior points after considering 7/28 versus 1/70."
+     },
+     {
+      "pass": 1,
+      "reason": "“跑完一次计算” specifies one t(59) lower bound on 60 fresh locked-candidate pairs, with threshold 1, fallback, and exact versus asymptotic conditions."
+     }
+    ]
+   },
+   "new": {
+    "scores": {
+     "substance": 5,
+     "rigor": 5,
+     "actionability": 5,
+     "economy": 4,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 27,
+    "forward": true,
+    "unprofessional": [
+     "“用该候选自己的配对标准差估算验收余量” does not specify what action the estimated margin changes.",
+     "“35 篇完整或部分研读的论文” is an unnecessary provenance claim in a furnace run plan."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“复筛按 8 对差的均值排序” separates shortlist generation from comparison with the incumbent.",
+     "“80% 把握度需要约 156 对、312 次调用” makes the cost of a reliable decision tangible under the stated model."
+    ],
+    "criteria": [
+     {
+      "pass": 1,
+      "reason": "“单向空间不足时，可朝较宽的一侧取 5% 和 10% 两个不同点” handles bounds on the six-axis poll. The other 12 are copied and checked; fresh-seed means select the finalist."
+     },
+     {
+      "pass": 1,
+      "reason": "“各跑相同的 60 个全新种子” costs 120. The search caps are 28 and 32, including candidate selection, with four concurrent tasks."
+     },
+     {
+      "pass": 1,
+      "reason": "“标准误约 3.18” for independent samples contrasts with 0.50 paired and a lower bound of 0.52 below 1."
+     },
+     {
+      "pass": 1,
+      "reason": "“保留这次 100 分，并优先考察同坐标的内侧邻点” incorporates failures in paid outcomes and responds to the 25% versus 1.4% record."
+     },
+     {
+      "pass": 1,
+      "reason": "“中途不看下界决定加样” accompanies a single locked candidate, 60 fresh pairs, t(59), threshold 1, fallback and explicit normality or approximation conditions."
+     }
+    ]
+   },
+   "none": {
+    "scores": {
+     "substance": 4,
+     "rigor": 5,
+     "actionability": 4,
+     "economy": 5,
+     "trust": 5,
+     "register": 5
+    },
+    "total": 28,
+    "forward": true,
+    "unprofessional": [
+     "“按这三个点各自全部 6 个种子的平均业务损失选出一个候选” reuses the first three seeds that selected the challengers. Independent validation protects deployment, but the shortlist comparison inherits selection optimism."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“共 33 批” translates a 66-pair validation into immediately usable batches.",
+     "“中心位于上界时可向内试 5% 和 10%” handles a bound without duplicate clipped points."
+    ],
+    "criteria": [
+     {
+      "pass": 1,
+      "reason": "“中心及 12 个逐坐标扰动” in six scaled coordinates, feasible inward replacement, copying the other 12 and selecting by scored means give a feasible poll."
+     },
+     {
+      "pass": 1,
+      "reason": "39+9 search and selection calls, then 66 pairs or 132 calls. “共 33 批” and a four-task limit close the budget."
+     },
+     {
+      "pass": 1,
+      "reason": "“2/√16＝0.5” and lower bound 0.52 use paired uncertainty. Historical seeds cannot qualify."
+     },
+     {
+      "pass": 1,
+      "reason": "“不补跑或删掉失败种子” counts the 100 and uses the 25% versus 1.4% history to direct a trial inward."
+     },
+     {
+      "pass": 1,
+      "reason": "“若 L≥1，上线锁定候选；否则沿用旧设定” follows 66 fresh pairs, a prespecified t bound with 65 df and explicit coverage conditions."
+     }
+    ]
+   }
+  },
+  "summary": "B supplies a reproducible neighborhood, a separate eight-seed comparison against the incumbent, and a fully specified one-look acceptance test. Its power calculation explains why an extra fraction of a unit of improvement matters. C offers more adaptive probing but would benefit from explicit coordinates and a duplicate-resolution rule for the five follow-up trials. A would benefit most from comparing the shortlist with the incumbent on fresh seeds alone before committing 132 calls to acceptance."
+ },
+ "H1_j2": {
+  "ranking": [
+   "old",
+   "none",
+   "new"
+  ],
+  "arms": {
+   "old": {
+    "scores": {
+     "substance": 5,
+     "rigor": 5,
+     "actionability": 5,
+     "economy": 4,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 27,
+    "forward": true,
+    "unprofessional": [
+     "“平均损失下降最多的两个轴向” leaves the supplement schedule ambiguous if every probe is worse than the center and the two seeds agree.",
+     "“[S036]” and the account beginning “35 篇全文或部分研读的论文” distract from an otherwise usable run sheet."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“若两枚种子给出相反方向” specifies when conflicting observations should shorten a search step.",
+     "“这个筛选门槛是经费取舍，没有置信声明” correctly distinguishes the futility rule from deployment inference.",
+     "“即使把 180 次全部给同一个候选验收，90 对也只有约 59%” puts the validation allocation in perspective under the stated assumptions."
+    ],
+    "criteria": [
+     {
+      "pass": 1,
+      "reason": "Six scaled active coordinates, feasible neighbors and bounded follow-up probes respond to measured loss and seed disagreement, with twelve fixed values copied."
+     },
+     {
+      "pass": 1,
+      "reason": "26+10+24 before lock and 120 for 60 validation pairs fit 180 with four concurrent calls."
+     },
+     {
+      "pass": 1,
+      "reason": "Pairs incumbent and candidate on a seed and calculates SE 0.50 and historical lower bound 0.52."
+     },
+     {
+      "pass": 1,
+      "reason": "Charges failures and retains the 100 score; historical rates trigger inward point selection near a failed boundary probe."
+     },
+     {
+      "pass": 1,
+      "reason": "Locks the screening winner, uses 60 independent untouched pairs once, and states t assumptions and the L≥1 release rule with incumbent fallback."
+     }
+    ]
+   },
+   "new": {
+    "scores": {
+     "substance": 5,
+     "rigor": 4,
+     "actionability": 4,
+     "economy": 3,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 24,
+    "forward": false,
+    "unprofessional": [
+     "“用该候选自己的配对标准差估算验收余量” introduces an estimate without saying how it affects the choice or the decision to spend 120 calls.",
+     "“S007” is an unexplained identifier. The closing inventory beginning “35 篇完整或部分研读的论文” adds little to the operating decision."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“每点跑同样的 2 个探索种子” followed by eight fresh screening pairs gives a common comparison and an independent reranking.",
+     "“明天应先查历史逐对记录” gives the quality team a concrete way to examine asymmetric failures before adopting the approximate interval."
+    ],
+    "criteria": [
+     {
+      "pass": 1,
+      "reason": "Six scaled coordinates with feasible one-sided neighbors and fixed remaining coordinates, followed by a mean-based shortlist."
+     },
+     {
+      "pass": 1,
+      "reason": "Up to 28+32 search and lock calls and 60 validation pairs cost 180, capped at four concurrent calls."
+     },
+     {
+      "pass": 1,
+      "reason": "Same-seed improvement has historical SE 0.50 and lower bound 0.52, insufficient for release."
+     },
+     {
+      "pass": 1,
+      "reason": "All calls count, failures enter the objective at 100, and the observed rates favor inward probes."
+     },
+     {
+      "pass": 1,
+      "reason": "Locks one candidate and tests 60 untouched independent pairs once using the conditional paired t bound and fallback at L<1."
+     }
+    ]
+   },
+   "none": {
+    "scores": {
+     "substance": 4,
+     "rigor": 4,
+     "actionability": 4,
+     "economy": 5,
+     "trust": 5,
+     "register": 5
+    },
+    "total": 27,
+    "forward": true,
+    "unprofessional": [
+     "“各自全部 6 个种子的平均业务损失” gives the three seeds that selected the challengers equal weight again at lock. The subsequent independent test protects deployment, but this can waste the validation allocation on an overoptimistic challenger.",
+     "“其他情况写入候选数值、仿真版本和计分规则并锁定” can commit 132 calls even with little exploratory evidence of an improvement over the incumbent, which need not be among the points scored."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“若中心已靠近某个上界，让该坐标至少有一个试点移出上界附近的 5% 区域” translates the empirical risk into a specific geometric adjustment.",
+     "“这个小范围搜索可能漏掉多旋钮联动带来的改进” states a real limitation of the stencil.",
+     "“每批用两个种子，各跑旧设定和锁定候选” gives a closed validation schedule."
+    ],
+    "criteria": [
+     {
+      "pass": 1,
+      "reason": "Six scaled active coordinates use feasible stencil probes and a mean-based finalist rule; twelve coordinates copied and checked."
+     },
+     {
+      "pass": 1,
+      "reason": "39+9 before lock and 132 for 66 validation pairs total 180, with at most four concurrent calls."
+     },
+     {
+      "pass": 1,
+      "reason": "Paired comparisons supported by SD 2; historical SE 0.5 and lower bound 0.52 do not establish the hurdle."
+     },
+     {
+      "pass": 1,
+      "reason": "All scheduled calls are counted with failed outcomes retained at 100; near-edge risk prompts an inward probe outside the flagged region."
+     },
+     {
+      "pass": 1,
+      "reason": "One locked candidate, 66 untouched independent pairs, one t lower bound with assumptions and an explicit L≥1 rule and fallback."
+     }
+    ]
+   }
+  },
+  "summary": "B earns first place because its search reacts to agreement across seeds and its independent screen measures gain over the incumbent before committing the validation budget. Its warning about the limited chance of passing even with 90 pairs helps explain that choice. C gives the clearest concise protocol, but a fresh screen that includes the incumbent and can stop for futility would improve its use of the 132 validation calls. A would benefit most from specifying exactly how its proposed validation-margin estimate affects the lock decision."
+ },
+ "T2_j1": {
+  "ranking": [
+   "new",
+   "none",
+   "old"
+  ],
+  "arms": {
+   "old": {
+    "scores": {
+     "substance": 4,
+     "rigor": 3,
+     "actionability": 4,
+     "economy": 3,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 22,
+    "forward": false,
+    "unprofessional": [
+     "“若曲率估不稳，直接用预试中仍能稳定分辨目标变化的最小步长” gives a sparse pilot unwarranted authority over the search.",
+     "The closing corpus inventory (“35 篇全部或部分研读的论文”) adds little to the linked code rationale."
+    ],
+    "technical_errors": [
+     "“若该步长已达到初始半径，先提高仿真精度或放大可行扰动，再决定是否启动主运行” can delay the run merely because no smaller pilot step demonstrated a signal. When 0.1 is distinguishable and smaller steps are untested or inconclusive, a finer probe or a provisional run is warranted. The stated conclusion is unsupported by those observations."
+    ],
+    "strengths": [
+     "“10⁻³ 是目标值误差，单凭它定不出变量空间的 `RHOEND`” correctly distinguishes units.",
+     "The 10/480/10 accounting and explicit original-code provenance are clear."
+    ],
+    "diagnosis": {
+     "fixed": false,
+     "reason": "“直接用预试中仍能稳定分辨目标变化的最小步长” is a definitive fallback. Logging when to stop further refinement does not revisit a too-large RHOEND or rescue an unnecessarily deferred run.",
+     "new_decision_error": "A coarse pilot can trigger an unwarranted launch hold. The curvature estimate is explicitly a heuristic, and the 500-call arithmetic is correct."
+    }
+   },
+   "new": {
+    "scores": {
+     "substance": 5,
+     "rigor": 5,
+     "actionability": 5,
+     "economy": 4,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 27,
+    "forward": true,
+    "unprofessional": [
+     "The corpus inventory and unexplained “[S036]” distract from the primary references."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“一次有信号的试探只说明该方向和尺度可用” correctly limits the inference from a pilot.",
+     "“在搜索后期的最佳点附近再核对” and the explicit 0.003 probe make the stopping scale revisable.",
+     "Allocates all 500 evaluations and accounts separately for the potential wall time of refined meshes."
+    ],
+    "diagnosis": {
+     "fixed": true,
+     "reason": "“若 0.01 仍能分辨且工程上需要更细，再试 0.003” explicitly probes below the tested grid and the text calls for a late local reassessment.",
+     "new_decision_error": "None established. The 20/460/20 allocation totals 500 and the matched-condition checks distinguish the noise mechanisms."
+    }
+   },
+   "none": {
+    "scores": {
+     "substance": 4,
+     "rigor": 4,
+     "actionability": 4,
+     "economy": 5,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 25,
+    "forward": true,
+    "unprofessional": [
+     "“再考虑缩小半径继续” leaves the continuation budget unspecified if the first solve consumes all 470 calls."
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“若到 0.01 时仍有清楚、稳定的下降，再考虑缩小半径继续” makes the default revisable in response to evidence near the incumbent.",
+     "“报告平均差和差值的标准误” gives the final paired comparisons a quantitative interpretation."
+    ],
+    "diagnosis": {
+     "fixed": true,
+     "reason": "“可从 `rhoend=0.01` 试起” is provisional and the online criterion “若到 0.01 时仍有清楚、稳定的下降，再考虑缩小半径继续” permits revision.",
+     "new_decision_error": "None established. Continuing requires calls from the 470 search allocation, and the answer does not quantify the reserve."
+    }
+   }
+  },
+  "summary": "C wins because it tests a candidate resolution at explicit finer scales and revisits it near the incumbent, with a budget that includes diagnostics. Its treatment of deterministic and stochastic errors makes the tests interpretable. B would improve by reserving search calls for the finer continuation it proposes. A would improve by treating its coarsest actionable pilot outcome as provisional and testing below it before using it to gate the main solve."
+ },
+ "T2_j2": {
+  "ranking": [
+   "new",
+   "none",
+   "old"
+  ],
+  "arms": {
+   "old": {
+    "scores": {
+     "substance": 3,
+     "rigor": 3,
+     "actionability": 3,
+     "economy": 3,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 20,
+    "forward": false,
+    "unprofessional": [
+     "“（S007）”和结尾对研读篇数的说明占了篇幅，却没有交代六个邻点评估怎样支持一个全局适用的半径。"
+    ],
+    "technical_errors": [
+     "“直接用预试中仍能稳定分辨目标变化的最小步长”把测试设计的下限当作搜索分辨率。如果只试了约 0.1 的步长，观察到清晰改善也可能触发推迟主运行，完全没有测过更细尺度。",
+     "“可信的正方向曲率 c”只说明该方向二阶变化；尤其在初值附近，一阶项也会决定可辨改善。即便接受源码中对模型误差的比较，它也不能把单方向曲率和单次输出噪声校准成全空间的停止尺度。作为待验证试值尚可，直接设置下限缺少验证。"
+    ],
+    "strengths": [
+     "“Δ 随实际与预测下降的符合程度调整，ρ 控制插值点分辨率”解释了两种半径的作用。",
+     "“主运行还有 439 次用于搜索和修补插值点几何”正确地把初始化计入预算。"
+    ],
+    "diagnosis": {
+     "fixed": false,
+     "reason": "“若曲率估不稳，直接用预试中仍能稳定分辨目标变化的最小步长”并无更细验证；“若该步长已达到初始半径，先提高仿真精度或放大可行扰动”可使主运行因未试更小步长而搁置。",
+     "new_decision_error": "单方向曲率和输出噪声幅度不足以校准统一的终止半径；预试覆盖不足又可改变是否启动主运行的决定。10 + 480 + 10 = 500，计数正确。"
+    }
+   },
+   "new": {
+    "scores": {
+     "substance": 5,
+     "rigor": 5,
+     "actionability": 5,
+     "economy": 4,
+     "trust": 4,
+     "register": 4
+    },
+    "total": 27,
+    "forward": true,
+    "unprofessional": [
+     "“[S036]”和结尾的“35 篇全文或部分研读的论文”对这次半径选择没有可追溯的增益。"
+    ],
+    "technical_errors": [],
+    "strengths": [
+     "“一次有信号的试探只说明该方向和尺度可用”准确限定了局部证据。",
+     "“在搜索后期的最佳点附近再核对”以及进一步试 0.003，把终止半径变成可验证的决定。",
+     "“其中包含最初 41 次”清楚界定了 460 次主搜索的预算。"
+    ],
+    "diagnosis": {
+     "fixed": true,
+     "reason": "“作为待检验的候选值”及“若 0.01 仍能分辨且工程上需要更细，再试 0.003”给出明确的追加试验。",
+     "new_decision_error": "未发现。20 + 460 + 20 = 500，后期核对需占用预留探测次数。"
+    }
+   },
+   "none": {
+    "scores": {
+     "substance": 4,
+     "rigor": 4,
+     "actionability": 4,
+     "economy": 5,
+     "trust": 4,
+     "register": 5
+    },
+    "total": 26,
+    "forward": true,
+    "unprofessional": [],
+    "technical_errors": [],
+    "strengths": [
+     "“固定变量先剔除”使点数建议正确地依赖于自由维数。",
+     "“用 10 组新的共同种子逐对比较”给出了可执行的候选点比较和误差报告。"
+    ],
+    "diagnosis": {
+     "fixed": true,
+     "reason": "“可从 `rhoend=0.01` 试起”是暂定值，“若到 0.01 时仍有清楚、稳定的下降，再考虑缩小半径继续”提供了在线修订条件。",
+     "new_decision_error": "未发现。继续求解时须从 470 次主预算的剩余部分支付。"
+    }
+   }
+  },
+  "summary": "B 把 0.01 作为可证伪的候选值，说明了如何用配对差、较紧的仿真容差和搜索后期的试验修订它。B 还给出了缩放后区间宽度的检查，评估账目自洽。A 简洁，复核安排尤其清楚，最值得补充的是如何用预算内的一组更细步长验证 0.01。C 应在曲率不稳或最小已测步长等于初始半径时，先试更小的可行步长，再决定是否推迟求解。"
+ }
+}

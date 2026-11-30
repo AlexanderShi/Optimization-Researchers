@@ -1,0 +1,139 @@
+{
+  "ranking": [
+    "B",
+    "C",
+    "A"
+  ],
+  "scores": {
+    "A": {
+      "substance": 4,
+      "rigor": 5,
+      "actionability": 4,
+      "economy": 5,
+      "trust": 5,
+      "register": 5
+    },
+    "B": {
+      "substance": 5,
+      "rigor": 5,
+      "actionability": 5,
+      "economy": 4,
+      "trust": 4,
+      "register": 4
+    },
+    "C": {
+      "substance": 5,
+      "rigor": 5,
+      "actionability": 4,
+      "economy": 4,
+      "trust": 4,
+      "register": 4
+    }
+  },
+  "forward_unedited": {
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "unprofessional": {
+    "A": [
+      "“按这三个点各自全部 6 个种子的平均业务损失选出一个候选” reuses the first three seeds that selected the challengers. Independent validation protects deployment, but the shortlist comparison inherits selection optimism."
+    ],
+    "B": [
+      "“用该候选自己的配对标准差估算验收余量” does not specify what action the estimated margin changes.",
+      "“35 篇完整或部分研读的论文” is an unnecessary provenance claim in a furnace run plan."
+    ],
+    "C": [
+      "“沿尚未组合的轴补一点” leaves the axis, distance and possible duplicate unresolved. Two operators could generate different fifth trials.",
+      "“35 篇全文或部分研读的论文” adds no evidence about this simulator."
+    ]
+  },
+  "strengths": {
+    "A": [
+      "“共 33 批” translates a 66-pair validation into immediately usable batches.",
+      "“中心位于上界时可向内试 5% 和 10%” handles a bound without duplicate clipped points."
+    ],
+    "B": [
+      "“复筛按 8 对差的均值排序” separates shortlist generation from comparison with the incumbent.",
+      "“80% 把握度需要约 156 对、312 次调用” makes the cost of a reliable decision tangible under the stated model."
+    ],
+    "C": [
+      "“若两枚种子给出相反方向，或下降全靠一侧失败” gives a data-driven reason to shrink the step.",
+      "“即使把 180 次全部给同一个候选验收，90 对也只有约 59%” gives a useful upper-budget power comparison."
+    ]
+  },
+  "technical_errors": {
+    "A": [],
+    "B": [],
+    "C": []
+  },
+  "summary": "B supplies a reproducible neighborhood, a separate eight-seed comparison against the incumbent, and a fully specified one-look acceptance test. Its power calculation explains why an extra fraction of a unit of improvement matters. C offers more adaptive probing but would benefit from explicit coordinates and a duplicate-resolution rule for the five follow-up trials. A would benefit most from comparing the shortlist with the incumbent on fresh seeds alone before committing 132 calls to acceptance.",
+  "criteria": {
+    "A": [
+      {
+        "pass": 1,
+        "reason": "“中心及 12 个逐坐标扰动” in six scaled coordinates, feasible inward replacement, copying the other 12 and selecting by scored means give a feasible poll."
+      },
+      {
+        "pass": 1,
+        "reason": "39+9 search and selection calls, then 66 pairs or 132 calls. “共 33 批” and a four-task limit close the budget."
+      },
+      {
+        "pass": 1,
+        "reason": "“2/√16＝0.5” and lower bound 0.52 use paired uncertainty. Historical seeds cannot qualify."
+      },
+      {
+        "pass": 1,
+        "reason": "“不补跑或删掉失败种子” counts the 100 and uses the 25% versus 1.4% history to direct a trial inward."
+      },
+      {
+        "pass": 1,
+        "reason": "“若 L≥1，上线锁定候选；否则沿用旧设定” follows 66 fresh pairs, a prespecified t bound with 65 df and explicit coverage conditions."
+      }
+    ],
+    "B": [
+      {
+        "pass": 1,
+        "reason": "“单向空间不足时，可朝较宽的一侧取 5% 和 10% 两个不同点” handles bounds on the six-axis poll. The other 12 are copied and checked; fresh-seed means select the finalist."
+      },
+      {
+        "pass": 1,
+        "reason": "“各跑相同的 60 个全新种子” costs 120. The search caps are 28 and 32, including candidate selection, with four concurrent tasks."
+      },
+      {
+        "pass": 1,
+        "reason": "“标准误约 3.18” for independent samples contrasts with 0.50 paired and a lower bound of 0.52 below 1."
+      },
+      {
+        "pass": 1,
+        "reason": "“保留这次 100 分，并优先考察同坐标的内侧邻点” incorporates failures in paid outcomes and responds to the 25% versus 1.4% record."
+      },
+      {
+        "pass": 1,
+        "reason": "“中途不看下界决定加样” accompanies a single locked candidate, 60 fresh pairs, t(59), threshold 1, fallback and explicit normality or approximation conditions."
+      }
+    ],
+    "C": [
+      {
+        "pass": 1,
+        "reason": "“沿可行侧取不同距离” and the scaled six-coordinate poll with the other twelve copied provide feasible trials and observed directions for five follow-ups."
+      },
+      {
+        "pass": 1,
+        "reason": "“最多 180” consists of at most 26+10+24 exploratory/selection calls and 120 validation calls. Four slots mean two complete pairs per batch."
+      },
+      {
+        "pass": 1,
+        "reason": "“16 对的标准误为 (2/√16=0.50)” gives the same-seed lower bound 0.52 and rejects historical qualification."
+      },
+      {
+        "pass": 1,
+        "reason": "“失败照收、照计 100” retains both cost and response and moves the next trial between the failed and interior points after considering 7/28 versus 1/70."
+      },
+      {
+        "pass": 1,
+        "reason": "“跑完一次计算” specifies one t(59) lower bound on 60 fresh locked-candidate pairs, with threshold 1, fallback, and exact versus asymptotic conditions."
+      }
+    ]
+  }
+}
