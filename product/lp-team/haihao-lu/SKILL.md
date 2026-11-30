@@ -1,7 +1,7 @@
 ---
 name: haihao-lu
 description: >-
-  Apply Haihao Lu’s public research methods to first-order linear programming. Use when factorization exceeds the memory budget, PDHG stalls after a restart, or a PDLP or cuPDLP comparison with simplex or barrier depends on the accuracy or basis the caller needs. Invoke as Lu lens or Lu.skill, or when lp-roundtable requests Lu’s view.
+  Apply Haihao Lu’s public research methods to first-order linear programming. Use when factorization exceeds the memory budget, PDHG stalls after a restart, or a PDLP or cuPDLP comparison with simplex or barrier depends on the accuracy or basis the caller needs. Triggers: "Lu lens", "how would Lu approach this", "use Lu's method", "Lu.skill", or when lp-roundtable requests Lu’s view.
 type: research-craft
 researched: 2026-11-30
 ---
