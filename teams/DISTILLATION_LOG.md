@@ -1,5 +1,23 @@
 # 蒸馏记录
 
+## 2026-11-30 (31) · LP Team：Codex Astra 评审，飞轮先测四题，旧版决定都对，不修订；两处事实标签
+
+- 用户请求：「让Codex看一下LP team需要怎样增强」，看过评审后「让Codex做 你来把控方向 普通的就用Sol就行」。分支 `lp-team-strengthen`（worktree `../Optimization-Researchers-lp-team-strengthen`），从 `main`（dafb405）开出。
+- 评审（只读）：Codex CLI 0.167，`gpt-6.2-astra`，xhigh，`-s read-only`，在只含开放文件的白名单导出上跑（kit、LP Team 全部跟踪文件、`teams/`、各队 README / team.json / SKILL.md、Nocedal 一位深读成员作对照；没有 `holdout.md`、`FIDELITY.md`、`private/`），约 10 分钟，输入 290 万 token（缓存 274 万）、输出 1.5 万。五条建议：(1) 圆桌的对比与切换规则（按迭代比折算会打掉定价规则的真实收益，用户约束不是发布闸门）；(2) 给 LP 圆桌加盲评题；(3) 按用户要的解（近似解、可复用基、精确证书）分派，exact LP 指向 Gleixner；(4) 深读一次一人，Forrest 优先；(5) 语料层保留，改两处标签。它先独立评审，再判主会话的六条初步观察（五条成立，一条部分成立）。主会话逐条核对：前提成立，(1) 说过头（模板本有逐例时间比、变慢计数和状态翻转先停计时），Bixby 卸任日期一条出处行号不对。
+- 飞轮（按 `scripts/answer_eval/README.md` 第一节）：改之前先用开发题检验旧版。四道题，旧版作答都是 `gpt-6.2-sol`（high），只读，单模型模拟（不能另起成员 agent），没有网络，每题一份：
+  - D1 定价规则能否设默认、D2 同一大 LP 的两种用法、D3 有理数精确核对：检查清单在作答前写好，各两位 `gpt-6.2-sol` 评审按清单判定，目标三项 6/6 通过。
+  - H1 由独立出题者（`gpt-6.2-astra`，xhigh）封存，主会话只拿到哈希；旧版两位评审都是 3/4，扣在第 1 项（选对了默认值，但没明说少换基就是构基的目的、省 14%），属说理不全，不是决策错误。旧版没有可修的失误，H1 随后转为开发题、主会话读过，今后只作公开回归题。
+  - 结论：评审的 (1)、(3) 预测的决策错误在实测里没有出现，本轮不修订 skill。评审记下的技术错误都不改变决定（D2 没讲日更使旧基奇异时的基修复；D3 的检查器没比对证书里报的目标值）。D2 题面把 IPX 的失败说成 Cholesky 填充，与 IPX 的基预条件迭代法不符，是出题错误，重用前要改。
+  - 记录：`scripts/answer_eval/runs/lp-roundtable-r1-2026-11-30/`（题目、清单、H1 与评分键及哈希、四份旧版回答、八份评审结果）。没有候选版，所以没有 `new/`、`none/` 两组和三方六维评分。
+- 两处事实标签（`gpt-6.2-sol`，medium，在自带一次性仓库的副本里改，沙箱拒绝它提交，主会话看过差异后用补丁并入）：
+  - `product/lp-team/team.json` Huangfu 的 hint：「implemented PAMI in the FICO Xpress simplex solver」改成「implemented the techniques underlying PAMI …」（MPC 2018 摘要原话，见 `teams/lp-team/05-failure-modes.md` F3）。
+  - Bixby 卸任 CEO：`team.json` 的「CEO until 3 September 2015」改成「CEO to 2015」并写明 2015 年 5 月到 10 月的区间、9 月 3 日只见于未注日期的搜索摘要、未核实；`05-peer-critique.md` 第 5 行、`06-trajectory.md` 时间表同步。另外三处（SKILL.md:474、06:397、RESOURCES.md:125）本来就标了未核实，没动。
+- 闸门：`team_check.py` lp 12 项 0 失败（1 项跳过）、milp 35 项 0 失败（4 项跳过）；`check_links.py product/lp-team` 31 个文件 0 断链；`answer_standard.py --check product/lp-team` 4/4；team.json 解析通过。
+- 没做：评审的 (3) 新成员（Haihao Lu 做一阶 LP、Ivet Galabova 做 presolve，开放来源未核实）和 (4) Forrest 深读，等用户定；`scripts/answer_eval/README.en.md` 还没有中文版第一节（改进飞轮）的英文，本轮也没加。本轮结论只适用于 `gpt-6.2-sol` 单模型模拟；在 Claude Code 里按成员分 agent 运行没有测。
+- 运行教训：评审读文本推出的「协议缺陷」要先用开发题实测再改，这次四题都没复现；出独立留出题时让出题者只交哈希，旧版没失误时题目可转为公开回归题。
+- 成本：Codex（ChatGPT Plus 额度）：评审 Astra 290 万 / 1.5 万；出题 Astra 32 万 / 0.8 万；作答、评审与标签 Sol 合计约 668 万 / 4.8 万（大部分是缓存）。主会话没有计数。
+- 模型：Claude Opus 5.5（主会话）；Codex gpt-6.2-astra（xhigh，评审与出题）、gpt-6.2-sol（high 作答与评审，medium 改标签）
+
 ## 2026-11-29 · Powell T2 改进飞轮首轮
 
 team-kit 个人技能试验。候选修改了噪声下终止半径的判断，两位盲评人均判 T2 的目标问题已修复。留出题上旧版、候选、无 skill 均通过全部五项预注册判据，按预案恢复旧版。保留评测工具、六份回答和四份裁决，详见[完整记录](../scripts/answer_eval/runs/powell-t2-2026-11-29/README.md)。

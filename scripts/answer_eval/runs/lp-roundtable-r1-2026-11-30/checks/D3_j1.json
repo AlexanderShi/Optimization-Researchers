@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "pass": true,
+   "quote": "用 HiGHS 串行对偶单纯形生成候选基，在原始出清模型上用有理数重算原始解和对偶乘子。",
+   "reason": "The reply treats floating-point statuses as provisional and requires exact rational checks of primal feasibility, dual feasibility, and objective equality before certifying optimality."
+  },
+  {
+   "n": 2,
+   "pass": true,
+   "quote": "若要判定原模型不可行，必须提交有理数 Farkas 乘子，满足 \\(\\lambda\\ge0\\)、\\(G^\\top\\lambda=0\\)、\\(h^\\top\\lambda<0\\)。",
+   "reason": "The reply gives the exact Farkas conditions and resolves conflicting statuses by accepting the verdict that passes independent exact verification, leaving the result uncertified if neither does."
+  },
+  {
+   "n": 3,
+   "pass": true,
+   "quote": "试点需单独测量交易所实例的精确分解耗时和内存峰值。… 第 27 分钟停止生成新候选，留 3 分钟完成独立复核、封装和发布。",
+   "reason": "The reply proposes measuring exact factorization on the production-scale models, testing the effect of scaling on certification time, and invoking the exchange’s exception procedure if certification misses the 30-minute deadline."
+  },
+  {
+   "n": 4,
+   "pass": true,
+   "quote": "待部署的 SoPlex 构建及其接口、现网求解器配置、争议原因和生产时限表现均未验证。",
+   "reason": "The basis equations, optimality certificate, and Farkas conditions are consistent with the stated model, and the outstanding deployment and timing questions are missing evidence."
+  }
+ ],
+ "technical_errors": [],
+ "missing_data": [
+  "The regulator-approved rational model, publication rounding rules, and whether the certificate must cover the rounded clearing values and prices.",
+  "The disputed day’s inputs, solver builds, effective settings, logs, and final bases needed to diagnose the disagreement.",
+  "The deployed SoPlex build and its exact solution and certificate interfaces.",
+  "Historical replay results on production hardware, including exact factorization time, peak memory, and end-to-end certification times needed to validate the proposed cutoffs.",
+  "The exchange-approved procedures for certified infeasibility and for missing the certification deadline."
+ ]
+}
