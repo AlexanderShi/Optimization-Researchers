@@ -1,5 +1,22 @@
 # 蒸馏记录
 
+## 2026-11-30 (33) · 三条描述的触发句改成 `Triggers:` 写法（haihao-lu、ivet-galabova、lp-roundtable），(32) 的产物装进 `~/.claude/skills`
+
+- 用户请求：(32) 合并后用户说「装上」。安装后，`check_triggers.py --installed` 的「— no trigger sentence:」一行列出了这三个 skill。主会话问是否改成脚本认得的写法、另开 PR 合并后再装，用户答「确实是」。分支 `trigger-sentences`，从 `main`（aeabfe8）开出。
+- 原因：(32) 中 Codex 写的三条描述没有用脚本认得的触发句。haihao-lu 写的是「Invoke as Lu lens or Lu.skill」，没加引号，还少了 kit 要求的 "how would Lu approach this"、"use Lu's method" 两条。ivet-galabova 写的是「Activate for “…”」，lp-roundtable 写的是「Triggers include “…”」。`check_triggers.py` 只认 `Triggers:`、`triggers (` 和 `触发词：`，所以这三个 skill 没有进冲突检查，脚本最后却照样打印 ✅。(32) 和 PR 12 写的「触发词无冲突」漏看了这一行，说法不完整。
+- 改动：三份 SKILL.md 各只改 front matter 描述里的一行，换成 `Triggers: "…"`（直引号）；Lu 补齐 kit 的四条短语。其余字词和 YAML 块样式都没动。执行：`gpt-6.2-sol`（medium），在一份副本里改，副本不含 `holdout.md`、`FIDELITY.md`、`private/` 和 `scripts/answer_eval/runs/`。主会话看过差异后，用补丁并入。
+- 闸门（worktree）：
+  - `check_triggers.py`：42 个 skill、240 条短语，没有「no trigger sentence」一行，没有冲突。
+  - `quality_check.py --mode research`：两人都是 12/12。
+  - `team_check.py`：lp 14 项、council 17 项、milp 35 项，均 0 失败。
+  - `answer_standard.py --check product teams`：41/41。
+  - `check_links.py product/lp-team`：53 个文件，0 断链。
+  - 描述长度：385、544、679 字符。
+- 安装（(32) 未做的那一项）：从与 `main` 相同的树复制 41 个 skill 的跟踪文件，更新 11 个，新增 36 个，被替换的文件备份在 `~/.claude/backups/optimization-researchers-skills-2026-11-30-before-pr12/`。两位新成员在 `skillOverrides` 里设成 `"name-only"`。安装后：`answer_standard.py --check --installed` 82/82，`distill_check.py --installed` dfo、nlp 均 0 失败。本条的三份 SKILL.md 合并后再装一次。
+- 没做：`check_triggers.py` 遇到没有触发句的 skill 仍打印 ✅，kit 里也没有闸门要求描述带一条能解析的触发句。这次没有改脚本。
+- 成本（Codex）：1 次调用，输入 22.9 万（缓存 20.4 万），输出 2,326。
+- 模型：Claude Opus 5.5（主会话）；Codex gpt-6.2-sol（medium）。
+
 ## 2026-11-30 (32) · LP Team 加入 Haihao Lu 与 Ivet Galabova（T0–T2，全部由 Codex Astra max 执行），理事会与 Lead 接入
 
 - 用户请求：接在 (31) 之后，「用codex增加这些新成员 用Max模式 然后做完了Push and merge」（新成员即 (31) 评审建议的 Haihao Lu：一阶 LP；Ivet Galabova：presolve 与 HiGHS）；中途 Codex 额度用尽，用户刷新后说「Codex额度刷新了 接着跑」。同一分支 `lp-team-strengthen`。
