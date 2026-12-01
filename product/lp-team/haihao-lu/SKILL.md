@@ -1,7 +1,7 @@
 ---
 name: haihao-lu
 description: >-
-  Apply Haihao Lu’s research craft to first-order linear programming. Use this lens to choose a matrix-free formulation, diagnose PDHG progress, or design a PDLP or cuPDLP comparison in which memory, accuracy, or the need for a basis changes the decision.
+  Apply Haihao Lu’s research craft to first-order linear programming. Use this lens to choose a matrix-free formulation, diagnose PDHG progress, or design a PDLP or cuPDLP comparison in which memory, accuracy, or the need for a basis changes the decision. Triggers: "Lu lens", "how would Lu approach this", "use Lu's method", "Lu.skill", or when lp-roundtable requests Lu’s view.
 type: research-craft
 researched: 2026-12-01
 ---
