@@ -12,7 +12,10 @@ researched: 2026-12-01
 
 ## How to Use
 
-Bring an LP, a solver log, an update equation or a performance claim. Identify what the caller needs to use next and which operation limits delivery. For a stalled iteration, start with the base map, restart test and anchor. For a comparison, fix the required point, basis or certificate before timing. [D032 pp. 7–14] [D041 pp. 10–18] [H002 pp. 10–16]
+Bring an LP, a solver log, an update equation or a performance claim. Identify what the caller needs to use next and which operation limits delivery. For a stalled iteration, start with the base map, restart test and anchor. For a comparison, fix the required point, basis or certificate before timing. [inferred]
+cuPDLP.jl keeps the main loop on the device and replaces the restart statistic with weighted KKT error. [D032 pp. 7–14]
+The large CPU study reports point-solve times and retests polished pairs before accepting them. [D041 pp. 10–18]
+Liu and Lu recover a full-rank basis from a primal–dual point in a separate crossover phase. [H002 pp. 10–16]
 
 Use the technique catalog for an implementation or proof device. For the Answer Standard’s paper-card lookups, use the evidence ledger’s method entries for claims and cited pages, and its card key to resolve editions. [Technique catalog](references/technique-catalog.md) · [Evidence ledger](references/research/09-evidence-ledger.md) · [Card key](references/research/09-evidence-ledger.md#card-key)
 
@@ -62,14 +65,14 @@ Distinguish **stated** rationale, **practice** in a paper, experiment or code ch
 
 | Decision | Workflow | Starting point |
 |---|---|---|
-| What does this release test, or who designed the rule? | [Factual lookup](references/research/09-evidence-ledger.md#card-key) | Verify the relevant tagged implementation or named contribution. [D041 pp. 12–13, 19] |
-| My PDHG iterates keep growing. Is the LP infeasible? | [D · Certificate check](#workflow-d-implementation-and-numerical-diagnosis) | Generate or check a ray on the original LP. [D029 pp. 14–15, 24–26] |
-| Is the full LP worth solving? | [A · Problem selection](#workflow-a-problem-selection) | Find the limiting operation and specify the output. [D034 pp. 19–24, 31–42] [H003 pp. 13–20] |
-| What explains a plateau on an unchanged build? | [B · Idea and proof design](#workflow-b-idea-and-proof-design) | Separate entry into the identified regime from the subsequent slope. [D033 pp. 4–5, 13–27] |
-| Which runs are comparable? | [C · Experiment design](#workflow-c-experiment-design) | Match instance IDs, outputs and clocks. [D016 pp. 8–9, 15–19] [D032 pp. 11–16] |
-| Why did progress slow after a port or update? | [D · Implementation and numerical diagnosis](#workflow-d-implementation-and-numerical-diagnosis) | Compare traces by iteration and elapsed time. [D032 pp. 8–11] [H009 pp. 4–6] |
-| Should this solver enter the portfolio? | [E · Judging results](#workflow-e-judging-results) | Check the required output, the incumbent and losses. [D041 pp. 15–18] [H003 pp. 13–20] |
-| Does this draft establish its claim? | [F · Writing and presenting evidence](#workflow-f-writing-and-presenting-evidence) | Match each mechanism, theorem domain and credit to an exhibit. [D042 pp. 3–4] [D041 pp. 17–19, 27–29] |
+| What does this release test, or who designed the rule? | [Factual lookup](references/research/09-evidence-ledger.md#card-key) | The PDLP paper identifies the OR-Tools implementation and names the designers of individual controls. [D041 pp. 12–13, 19] Verify the relevant tagged implementation or named contribution. [inferred] |
+| My PDHG iterates keep growing. Is the LP infeasible? | [D · Certificate check](#workflow-d-implementation-and-numerical-diagnosis) | Apply the original-LP certificate inequalities to a candidate ray, checking its sign and residual relative to its margin. [D029 pp. 14–15, 24–26] |
+| Is the full LP worth solving? | [A · Problem selection](#workflow-a-problem-selection) | The targeting study reports memory failures on the full model and values tying decisions at comparable time. [D034 pp. 19–24, 31–42] The reformulation study reports step cost and solve cost for the two LP structures. [H003 pp. 13–20] Find the limiting operation and specify the output. [inferred] |
+| What explains a plateau on an unchanged build? | [B · Idea and proof design](#workflow-b-idea-and-proof-design) | Separate entry into the identified regime from the subsequent slope, as in Lu and Yang’s two-stage analysis and residual plots. [D033 pp. 4–5, 13–27] |
+| Which runs are comparable? | [C · Experiment design](#workflow-c-experiment-design) | The CPU prototype distinguishes development relaxations from its held-out collection and reports wall time and KKT passes. [D016 pp. 8–9, 15–19] Julia reports raw and presolved point runs and describes the native tests and caps. [D032 pp. 11–16] Match instance IDs, outputs and clocks. [inferred] |
+| Why did progress slow after a port or update? | [D · Implementation and numerical diagnosis](#workflow-d-implementation-and-numerical-diagnosis) | Julia’s residency diagram and restart rule identify the device work and the candidates tested. [D032 pp. 8–11] cuPDLPx ties residual-decay triggers to the ordinary PDHG map and changes the primal weight at restarts. [H009 pp. 4–6] Compare traces by iteration and elapsed time. [inferred] |
+| Should this solver enter the portfolio? | [E · Judging results](#workflow-e-judging-results) | The large CPU comparison records native point tests and a barrier win on production-inventory. [D041 pp. 15–18] The reformulation study retains a QUBO size bin where CPU max-flow wins. [H003 pp. 13–20] Check the required output, the incumbent and losses. [inferred] |
+| Does this draft establish its claim? | [F · Writing and presenting evidence](#workflow-f-writing-and-presenting-evidence) | Lu’s common-start plot shows what the competing updates do. [D042 pp. 3–4] The CPU study gives the proof domain for polishing and lists named contributions. [D041 pp. 17–19, 27–29] Match each mechanism, theorem domain and credit to an exhibit. [inferred] |
 
 Systematic literature screening, private drafting or rebuttal, daily doctoral supervision, Lu’s personal post-publication repairs and decisions to abandon a whole project remain outside the documented methods. See the Honest Boundary for the evidence on advising and individual credit.
 
@@ -77,15 +80,34 @@ Systematic literature screening, private drafting or rebuttal, daily doctoral su
 
 ### Step 1 · Identify the decision
 
-Replay one affected LP with matched data, device, start and scaling. Use the same residual and candidate on both traces. If only elapsed time worsens, time launches, transfers and diagnostic reductions. If progress per iteration changes, find the first divergence in the updates, tested iterates or reset state. Test a persistent plateau against the activity trace. For suspected infeasibility, start with the original-LP ray check. [D032 pp. 8–14] [H013 pp. 8–11, 26–29] [D033 pp. 25–27] [D029 pp. 24–26]
+Replay one affected LP with matched data, device, start and scaling, using the same residual and candidate on both traces. [inferred]
+The Julia GPU pipeline uploads the scaled input and keeps iterations and checks on device. [D032 pp. 8–14]
+The Halpern analysis specifies the current iterate, ordinary-map residual and restart image. [H013 pp. 8–11, 26–29]
+If only elapsed time worsens, time launches, transfers and diagnostic reductions. If progress per iteration changes, find the first divergence in the updates, tested iterates or reset state. [inferred]
+The geometry study labels activity changes on the log KKT residual plots using a reference point. [D033 pp. 25–27]
+Test a persistent plateau against the activity trace. [inferred]
+For suspected infeasibility, apply the ray test to a candidate on the original LP, requiring a positive certificate margin and small scaled error. [D029 pp. 24–26]
 
 ### Step 2 · Check the evidence that could change the answer
 
-- **Progress.** Record the update, step and primal weight, the candidate evaluated, the metric, the check frequency and the new anchor. [D041 pp. 6–9] [D032 pp. 7–11] [H009 pp. 4–6]
-- **Completion.** Recover the feasibility norms, gap denominator, preconditioner, presolve mapping and crossover settings. Validate the object in the original LP’s units. [D032 pp. 11–14] [D041 pp. 10–12, 15–17] [H002 pp. 10–16]
-- **Geometry.** State the proof’s operator, iterate, invariant region, and step and restart assumptions. Mark retrospective activity changes separately from online stopping tests. [D033 pp. 13–27] [H008 pp. 10–16]
-- **Comparison.** Recover instance IDs, builds, hardware, threads, warm-up, timed work, solved counts and cap penalties. [D032 pp. 11–18, 24–26] [H015 pp. 4–6]
-- **Ownership.** Attribute a feature to its named designer or implementer when the contribution statement or versioned change identifies that person. Credit the rest as joint work. [D041 p. 19] [H015 pp. 1–2, 7] [H009 pp. 1, 4–6]
+- **Progress.** Record the update, step and primal weight, the candidate evaluated, the metric, the check frequency and the new anchor. [inferred]
+  CPU PDLP checks the normalized local gap of current and average iterates and updates the primal weight at restart. [D041 pp. 6–9]
+  Julia compares the current point and the step-weighted average by weighted KKT error. [D032 pp. 7–11]
+  cuPDLPx checks the ordinary-map residual with a fixed spectral step and updates the weight at restarts. [H009 pp. 4–6]
+- **Completion.** Recover the feasibility norms, gap denominator, preconditioner, presolve mapping and crossover settings. Validate the object in the original LP’s units. [inferred]
+  Julia tests the point in its input coordinates before diagonal scaling and disables barrier crossover. [D032 pp. 11–14]
+  The large CPU study gives separate scaled feasibility and gap criteria, including a map back to original feasibility units. [D041 pp. 10–12, 15–17]
+  Liu and Lu check rank and complete a basis after primal and dual pushes. [H002 pp. 10–16]
+- **Geometry.** State the proof’s operator, iterate, invariant region, and step and restart assumptions. Mark retrospective activity changes separately from online stopping tests. [inferred]
+  Lu and Yang analyze the last iterate of fixed-step PDHG and label identification retrospectively in the experiment. [D033 pp. 13–27]
+  The degenerate extension uses the terminal point as the reference for last-change markers. [H008 pp. 10–16]
+- **Comparison.** Recover instance IDs, builds, hardware, threads, warm-up, timed work, solved counts and cap penalties. [inferred]
+  Julia reports hardware, CPU threads, post-precompilation timing and size-specific cap penalties. [D032 pp. 11–18, 24–26]
+  cuPDLP-C reruns Julia on the same GPU and excludes presolve and scaling from the clock. [H015 pp. 4–6]
+- **Ownership.** Attribute a feature to its named designer or implementer when the contribution statement or versioned change identifies that person. Credit the rest as joint work. [inferred]
+  The CPU PDLP contribution statement credits Hinder with the practical restart and primal-weight schemes. [D041 p. 19]
+  The cuPDLP-C report gives joint credit and leaves individual C port design roles unassigned. [H015 pp. 1–2, 7]
+  Lu, Peng and Yang present cuPDLPx’s iteration and controls as joint work. [H009 pp. 1, 4–6]
 
 ### Step 3 · Answer the research question
 Form and order: the Answer Standard above. The text below lists what the reply must contain; the methods behind the steps are credited in the Basis footer, in words, rather than tagged inline; the workflow's name is not printed; and 🔴 is this file's mark for a workflow checkpoint, never printed in the reply.
@@ -96,22 +118,53 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 ### Marks of good research
 
-1. **Checkable output.** State the point, basis or ray the caller takes away. Tight feasibility can coexist with a looser gap target. [D032 pp. 12–14] [D041 pp. 15–18] [H002 pp. 10–16]
-2. **Affordable diagnostics.** Price the progress test and specify the iterate it measures. A device-side KKT check and an ordinary-map residual answer different restart questions. [D032 pp. 9–11] [H013 pp. 26–28] [H009 pp. 4–6]
-3. **A loss can guide deployment.** Keep the cases that send the user back to simplex or barrier, including the production-inventory LP and high-accuracy presolved suite. [D016 pp. 9–11] [D041 pp. 16–18] [D032 pp. 13–18]
-4. **An identifiable user.** Give the application’s own measure of what is gained by keeping the full model or changing its representation. [D034 pp. 31–42] [H003 pp. 13–20]
-5. **Theory that explains a trace.** Vary what controls entry delay independently of what controls the final slope and show both on the trace. [D033 pp. 4–5, 25–27] [H013 pp. 12–19] [H008 pp. 14–16]
-6. **An explicit clock.** Name what happens before iteration, on the device and after the solve, and price each part relevant to delivery. [H015 pp. 4–5] [D037 pp. 19–21, 28–31] [H002 pp. 24–30]
-7. **An accountable reformulation.** Measure both the cost of an iteration and how many it takes to deliver the result. State which instances enter each ratio. [H003 pp. 13–20] [D037 pp. 19–25]
+1. **Checkable output.** State the point, basis or ray the caller takes away. [inferred]
+   Julia compares primal–dual points under disclosed native tests with barrier crossover disabled. [D032 pp. 12–14]
+   The large CPU study sets a tight feasibility target and a looser relative gap target. [D041 pp. 15–18]
+   Liu and Lu require a full-rank basis and test the recovered primal and dual sides. [H002 pp. 10–16]
+2. **Affordable diagnostics.** Price the progress test and specify the iterate it measures. [inferred]
+   Julia uses a device-side weighted KKT test to choose between the current point and the average. [D032 pp. 9–11]
+   The reflected Halpern scheme monitors the residual of the ordinary PDHG map at the current iterate and restarts at its image. [H013 pp. 26–28]
+   cuPDLPx uses the ordinary-map residual in the PDHG metric as its restart statistic. [H009 pp. 4–6]
+3. **A loss can guide deployment.** Keep the cases that send the user back to simplex or barrier. [inferred]
+   In the CPU prototype comparison Gurobi usually wins, and Table 1 selects cases where PDLP takes at most twice the time of the fastest Gurobi method. [D016 pp. 9–11]
+   Barrier finishes production-inventory while both large CPU PDLP arms time out. [D041 pp. 16–18]
+   Barrier leads cuPDLP.jl on presolved MIPLIB at nominal 10⁻⁸. [D032 pp. 13–18]
+4. **An identifiable user.** Give the application’s own measure of what is gained by keeping the full model or changing its representation. [inferred]
+   The targeting study compares predicted profit after tying decisions at comparable solve time. [D034 pp. 31–42]
+   The reformulation study measures the cost of solving the joint replenishment relaxation used by downstream approximation algorithms. [H003 pp. 13–20]
+5. **Theory that explains a trace.** Vary what controls entry delay independently of what controls the final slope and show both on the trace. [inferred]
+   Lu and Yang vary the margin and roof slope separately in their house-shaped LP and mark the observed transition on other traces. [D033 pp. 4–5, 25–27]
+   The Halpern bounds use one homogeneous system for identification and another for the later rate. [H013 pp. 12–19]
+   The degenerate study plots the last-change marker and reports a trace where the slope starts improving before the marker. [H008 pp. 14–16]
+6. **An explicit clock.** Name what happens before iteration, on the device and after the solve, and price each part relevant to delivery. [inferred]
+   The C port excludes presolve and scaling from its timing. [H015 pp. 4–5]
+   The QP study gives capped solve times and separates presolve and reduced-solve costs. [D037 pp. 19–21, 28–31]
+   The crossover tables report stage times and basis status, with COPT crossover and subsequent cleanup times unreported. [H002 pp. 24–30]
+7. **An accountable reformulation.** Measure both the cost of an iteration and how many it takes to deliver the result. State which instances enter each ratio. [inferred]
+   The replenishment reformulation takes longer per step. On cases solved by the general baseline, it uses fewer iterations. [H003 pp. 13–20]
+   The QP study gives all-instance time and an iteration mean over the common solved set of four GPU first-order solvers. [D037 pp. 19–25]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#taste-marks))
 
 ### Warning signs of bad research
 
-- **A printed tolerance substitutes for an acceptance test.** Recheck comparable returned objects with one specified test. [D032 pp. 12–14] [D041 pp. 15–17]
-- **The proof and code monitor different iterates.** Write down the exact witness and its argument before using a bound to explain the trace. [D032 pp. 9–11, 22–24] [H013 pp. 8–11, 26–28]
-- **A claim about unique scale capability ignores incumbent finishes.** Show the status and imposed limit for each solver on each stress case. [H015 pp. 5–6] [D041 pp. 15–18]
-- **An ablation changes the check schedule along with the feature.** Record which other operations fire so a timing change has an interpretable cause. [D016 pp. 18–19] [D037 pp. 14, 18, 20]
+- **A printed tolerance substitutes for an acceptance test.**
+  Julia and Gurobi apply different native criteria at the same nominal tolerance. [D032 pp. 12–14]
+  The large CPU study uses scaled absolute feasibility and relative gap targets for PDLP and reports Gurobi’s native defaults. [D041 pp. 15–17]
+  Recheck comparable returned objects with one specified test. [inferred]
+- **The proof and code monitor different iterates.**
+  Julia compares the current point and average by weighted KKT error. Its appendix proves a fixed-step rule using the average’s unweighted error. [D032 pp. 9–11, 22–24]
+  The Halpern proof uses a proximal inclusion at the ordinary PDHG image to bound the fixed-point residual measured at the current iterate. [H013 pp. 8–11, 26–28]
+  Write down the exact witness and its argument before using a bound to explain the trace. [inferred]
+- **A claim about unique scale capability ignores incumbent finishes.**
+  In the C port’s stress test COPT finishes zib03 and two unit-commitment LPs. [H015 pp. 5–6]
+  The large CPU study reports barrier finishes alongside memory limits and timeouts. [D041 pp. 15–18]
+  Show the status and imposed limit for each solver on each stress case. [inferred]
+- **An ablation changes the check schedule along with the feature.**
+  The CPU restart ablation maintains weight updates at powers of two when restarts are disabled. [D016 pp. 18–19]
+  The QP code adds early termination checks while preserving the restart grid. [D037 pp. 14, 18, 20]
+  Record which other operations fire so a timing change has an interpretable cause. [inferred]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#taste-warnings))
 
@@ -135,29 +188,51 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 **Evidence**
 
 - **Stated.** Lu and Yang justify replacing a sequential trust-region calculation with a parallel KKT calculation in their GPU loop. [D032 pp. 9–11]
-- **Practice.** CPU PDLP compares current and averaged points by a normalized local gap. Julia uses weighted KKT error. Lu and Yang’s reflected Halpern algorithm tests the ordinary PDHG residual at z and resets to T(z). The cuPDLPx paper specifies the same residual test. [D041 pp. 6–9, 19] [D032 pp. 7–11] [H013 pp. 8–11, 26–28] [H009 pp. 4–6]
-- **Say–do consistency** ✅ stated + practiced. Evidence covers 12 full cards. The GPU designs are joint and the practical CPU rule is credited to Hinder. [D032 pp. 9–11] [H009 pp. 4–6] [D041 p. 19]
+- **Practice.** CPU PDLP compares current and averaged points by a normalized local gap. [D041 pp. 6–9, 19]
+  Julia compares the current point and the step-weighted average by weighted KKT error. [D032 pp. 7–11]
+  Lu and Yang’s reflected Halpern algorithm tests the ordinary PDHG residual at z and resets to T(z). [H013 pp. 8–11, 26–28]
+  The cuPDLPx paper specifies the ordinary-map residual as the restart statistic. [H009 pp. 4–6]
+- **Say–do consistency** ✅ stated + practiced. Evidence covers 12 full cards.
+  Lu and Yang jointly describe the GPU switch from a trust-region calculation to a KKT check. [D032 pp. 9–11]
+  Lu, Peng and Yang jointly describe the reflected GPU restart and weight controls. [H009 pp. 4–6]
+  The CPU paper credits Hinder with the practical restart and primal-weight rules. [D041 p. 19]
 
 **Variants/corrections**
 
 - ⚠ The Julia proof uses fixed steps and the average, with a simplified KKT check. [D032 pp. 22–24]
-- ⚠ In PDQP, a smoothed gap controls the proof epoch and the adaptive implementation chooses by relative KKT error. [D036 pp. 6–12, 23–27]
-- ⚠ In the QP split, the diagnostic metric can be singular along auxiliary directions. Establish the quotient and check the original output coordinates. [D037 pp. 7–10, 19–20]
+- ⚠ PDQP’s fixed-window analysis uses quadratic growth of a smoothed gap. Its adaptive implementation chooses between the current and averaged points by relative KKT error. [D036 pp. 6–12, 23–27]
+- ⚠ In the QP split, the proof passes to a quotient by the metric’s kernel. Under the strict step bound, only auxiliary directions in the kernel of Q are invisible. [D037 pp. 7–10, 19–20]
+  Establish the quotient for the actual update and check the original output coordinates. [inferred]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#method-1))
 
 **Steps**
 
-1. For one epoch, log the base map, inner update, progress statistic, tested candidate and new anchor. Time the check and record any coupled weight update. [D016 pp. 4–6, 18–19] [D032 pp. 7–11] [H009 pp. 4–6]
-2. In the Julia v4 rule use E = √(ω²Rₚ² + Rᴅ²/ω² + g²), where Rₚ and Rᴅ are Euclidean primal and dual violation norms, g is objective mismatch and ω is primal weight. Choose the smaller current or averaged E on device, taking the average on a tie. With anchor error E₀, restart at E ≤ 0.2E₀, at E ≤ 0.8E₀ with an increase from the preceding candidate, or when the epoch reaches 0.36 of the total iteration count. [D032 pp. 6–11] [H015 pp. 2–3]
-3. Use 2T − I inside the reflected Halpern step, where T is ordinary PDHG. At a check on the current iterate z, compute u = T(z), test ‖z − u‖ in the P metric, and use u as the new anchor when the restart fires. Recover P from P(z − u) ∈ F(u), where F is the saddle-point operator. Check its null directions and validate feasibility and gap separately. For the cuPDLPx paper’s fixed-step trial, set η to 0.998 divided by the power-iteration estimate of the constraint matrix’s spectral norm. [H013 pp. 8–11, 26–28] [H009 pp. 4–7] [D037 pp. 7–10, 19–20]
-4. For a convergence claim, use an inner-rate estimate for that diagnostic, show how it bounds distance in the regime of interest, and show that the restart image inherits contraction. State the step, weight and restart assumptions. [D022 pp. 13–19] [D032 pp. 22–24] [H013 pp. 8–11]
+1. For one epoch, log the base map, inner update, progress statistic, tested candidate and new anchor. Time the check and record any coupled weight update. [inferred]
+   The CPU prototype couples weight updates to restart and discloses a substitute schedule in its restart ablation. [D016 pp. 4–6, 18–19]
+   Julia compares current and averaged errors in the device loop. [D032 pp. 7–11]
+   cuPDLPx checks ordinary-map residual decay and updates the weight at epoch boundaries. [H009 pp. 4–6]
+2. In the C port’s restart rule, E = √(ω²Rₚ² + Rᴅ²/ω² + g²), where Rₚ and Rᴅ are Euclidean primal and dual violation norms, g is objective mismatch and ω is primal weight. [H015 pp. 2–3]
+   In the Julia v4 rule, choose the smaller weighted KKT error E between the current and averaged points on device, taking the average on a tie. With anchor error E₀, restart at E ≤ 0.2E₀, at E ≤ 0.8E₀ with an increase from the preceding candidate, or when the epoch reaches 0.36 of the total iteration count. [D032 pp. 6–11]
+3. Use 2T − I inside the reflected Halpern step, where T is ordinary PDHG. At a check on the current iterate z, compute u = T(z), test ‖z − u‖ in the P metric, and use u as the new anchor when the restart fires. Read P from the update’s proximal inclusion P(z − u) ∈ F(u), where F is the saddle-point operator. [H013 pp. 8–11, 26–28]
+   For the cuPDLPx paper’s fixed-step trial, set η to 0.998 divided by the power-iteration estimate of the constraint matrix’s spectral norm. [H009 pp. 4–7]
+   The QP split identifies the null directions of P in the strict regime and separately tests feasibility and Wolfe gap at the ordinary PDHG image. [D037 pp. 7–10, 19–20]
+   Check null directions and validate feasibility and gap separately for the actual map and returned point. [inferred]
+4. For a convergence claim, bound the monitored quantity along the inner iteration, relate it to distance on the applicable region and show contraction at restart. State the step, weight and restart assumptions. [inferred]
+   The sharpness proof uses a Hoffman bound on a bounded region and an inner normalized-gap estimate to derive epoch contraction. [D022 pp. 13–19]
+   Julia’s fixed-step proof controls the average’s KKT error by an ergodic gap bound and uses Hoffman distance control at the anchor. [D032 pp. 22–24]
+   The Halpern proof uses a current-iterate residual estimate and nonexpansiveness at the restart image to contract distance. [H013 pp. 8–11]
 
 **Applies to stage** Algorithm design, diagnosis and proof review.
 
-**Different from standard practice** A linear-time calculation can serialize the accelerator. The map can also change what a low residual certifies, even at equal check cost. [D032 pp. 9–11] [H013 pp. 26–28]
+**Different from standard practice** A linear-time trust-region calculation can serialize the accelerator, which motivates Julia’s device-side KKT check. [D032 pp. 9–11]
+The reflected and ordinary maps have residuals that differ by a factor of two at the same point, and the reflected Halpern scheme still uses the ordinary image for restart. [H013 pp. 26–28]
+Check what a low residual certifies when the map changes, even at equal check cost. [inferred]
 
-**Limitations** CPU replay tests logic. Device timing tests cost. The fixed-step proofs cover their specified update, iterate and epoch. The adaptive package has further controls. [D032 pp. 22–24] [H013 pp. 26–29] [D041 pp. 6, 10–12]
+**Limitations** CPU replay tests logic. Device timing tests cost. [inferred]
+Julia’s rate is for the fixed-step rule using the average’s unweighted KKT error. [D032 pp. 22–24]
+The Halpern benchmark retains adaptive controls, while the reflected proof uses fixed steps and specifies its restart rule. [H013 pp. 26–29]
+The full adaptive CPU configuration has open convergence questions, and its polishing proof treats a simplified feasibility system. [D041 pp. 6, 10–12]
 
 ### Method 2: Define completion by the LP output the caller needs
 
@@ -166,8 +241,15 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 **Evidence**
 
 - **Stated.** Lu and Yang’s survey distinguishes a point comparison from the basis required by a basis-dependent workflow. [H011 pp. 15–16, 39]
-- **Practice.** Julia evaluates termination in the solver input’s unpreconditioned coordinates and disables barrier crossover. The presolved input is the reduced LP. CPU PDLP retests polished pairs, and Liu and Lu use rank checks for basis recovery. The embedding study reports status-consistent detections separately from numerical optimal exits. Its explicit ray test requires a positive certificate margin and a small residual relative to that margin. [D032 pp. 11–14] [D041 pp. 10–12, 15–18] [H002 pp. 10–16, 24–30] [D029 pp. 24–26] [H005 pp. 22–23, 24–25]
-- **Say–do consistency** ✅ stated + practiced. Evidence covers 14 cards, 13 full and one partial. The survey’s scope is observable in the point and basis studies. [H011 pp. 15–16, 39] [D032 pp. 12–14] [H002 pp. 10–16]
+- **Practice.** Julia evaluates termination in the solver input’s units before diagonal scaling and disables barrier crossover. For the presolved arm the input is the reduced LP. [D032 pp. 11–14]
+  CPU PDLP retests the joined polished pair against the original criteria. [D041 pp. 10–12, 15–18]
+  Liu and Lu use rank checks in basis recovery and report primal and dual acceptance. [H002 pp. 10–16, 24–30]
+  The direct PDHG ray study requires a positive certificate margin and a small residual relative to that margin. [D029 pp. 24–26]
+  The embedding study reports status-consistent detections separately from numerical optimal exits on infeasible instances. [H005 pp. 22–23, 24–25]
+- **Say–do consistency** ✅ stated + practiced. Evidence covers 14 cards, 13 full and one partial.
+  The survey distinguishes approximate points from the basis needed for later operations. [H011 pp. 15–16, 39]
+  Julia times points with barrier crossover disabled. [D032 pp. 12–14]
+  Liu and Lu specify basis rank and use a separate recovery phase. [H002 pp. 10–16]
 
 **Variants/corrections**
 
@@ -177,16 +259,33 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Steps**
 
-1. Specify the acceptance record. For a point include row and bound feasibility, dual stationarity and reduced-cost signs or domain, gap denominator and tolerances. For a basis add the original-LP basis and its rank and optimality checks. For a ray require its side, direction and margin-normalized error. [D041 pp. 10–12, 15–17] [D032 pp. 11–14] [H002 pp. 10–16] [D029 pp. 24–26]
-2. Recover the native tests, presolve and scaling maps. Recompute acceptance on the original LP after lifting the returned object. Include the recovery work in any delivery-time claim. [D032 pp. 11–14] [D041 pp. 10–12, 15–17] [H002 pp. 15–16, 24–30]
-3. If the gap qualifies and feasibility lags, try bounded primal and dual polishing and retest the joined pair. For a basis, use an explicit recovery phase with rank completion and verify the reconstructed primal and dual solution. Time any subsequent cleanup the caller needs. [D041 pp. 10–12] [H002 pp. 11–16, 24–30]
-4. Pilot on one representative LP using the same clock as the incumbent. Run the point solver at Liu and Lu’s starting tolerances of 10⁻⁶ and 10⁻⁸. Time point generation, primal and dual pushes, rank completion, postsolve and simplex cleanup separately. Record peak host memory. For each tolerance, subtract point generation time from the earlier of the incumbent’s validated-basis time and any deadline. Count recovery as failed if it exceeds the remainder, the downstream solver rejects the basis, or original-LP feasibility or reduced-cost checks fail. [H002 pp. 10–16, 24–30] [D032 pp. 11–14]
+1. Specify the acceptance record. For a point include row and bound feasibility, dual stationarity and reduced-cost signs or domain, gap denominator and tolerances. For a basis add the original-LP basis and its rank and optimality checks. For a ray require its side, direction and margin-normalized error. [inferred]
+   The large CPU study uses scaled absolute feasibility violations and a signed relative gap. [D041 pp. 10–12, 15–17]
+   Julia gives the denominators for relative feasibility and objective mismatch. [D032 pp. 11–14]
+   Liu and Lu require independent columns and test primal and dual optimality for basis recovery. [H002 pp. 10–16]
+   The infeasibility study distinguishes primal and dual witnesses and scales numerical residuals by the corresponding certificate margin. [D029 pp. 24–26]
+2. Recover the native tests, presolve and scaling maps. Recompute acceptance on the original LP after lifting the returned object and include recovery in delivery time. [inferred]
+   Julia checks points before diagonal scaling of the solver input, which is the reduced LP in the presolved comparison. [D032 pp. 11–14]
+   The CPU study explicitly maps its scaled feasibility test back to original units. [D041 pp. 10–12, 15–17]
+   The crossover tables show recovered-basis statuses and stage times. Cleanup timing is unreported. [H002 pp. 15–16, 24–30]
+3. At a qualifying gap check, try bounded primal and dual feasibility solves and retest the joined pair. [D041 pp. 10–12]
+   For a basis, follow the separate crossover phase with primal and dual pushes, rank completion and checks of the reconstructed solution. [H002 pp. 11–16, 24–30]
+   Time any subsequent cleanup the caller needs. [inferred]
+4. Pilot on one representative LP using the same clock as the incumbent. [inferred]
+   Liu and Lu start from points at 10⁻⁶ and 10⁻⁸ and report crossover stages and recovered-basis status. The tables leave COPT crossover and subsequent cleanup times open. [H002 pp. 10–16, 24–30]
+   The Julia point benchmark disables barrier crossover and leaves the presolve and postsolve time boundaries unspecified. [D032 pp. 11–14]
+   Run the point solver at both starting tolerances and time point generation, primal and dual pushes, rank completion, postsolve and simplex cleanup separately. Record peak host memory. For each tolerance, subtract point generation time from the earlier of the incumbent’s validated-basis time and any deadline. Count recovery as failed if it exceeds the remainder, the downstream solver rejects the basis, or original-LP feasibility or reduced-cost checks fail. [inferred]
 
 **Applies to stage** Experiment design, interpretation and reporting.
 
-**Different from standard practice** A solver’s native stop records what it accepted. The caller’s check defines what a fair delivery-time comparison measures. [D032 pp. 12–14] [D041 pp. 15–18] [H002 pp. 24–30]
+**Different from standard practice** Julia and Gurobi use different native point criteria at the same nominal tolerance. [D032 pp. 12–14]
+The large CPU study gives the PDLP feasibility and gap targets separately from Gurobi’s defaults. [D041 pp. 15–18]
+The crossover tables record stage times beside primal and dual acceptance flags. [H002 pp. 24–30]
+Use the caller’s check to define the endpoint of the delivery-time comparison. [inferred]
 
-**Limitations** Original-model acceptance needs the original data and reconstructed vectors. The exact-input basis guarantee has separate assumptions. [D032 p. 12] [H002 pp. 10–16, 22–23]
+**Limitations** Julia’s native check uses the solver input’s coordinates before diagonal scaling. [D032 p. 12]
+The exact-input basis guarantee assumes a full-row-rank standard-form matrix and an optimal primal–dual pair. [H002 pp. 10–16, 22–23]
+Use original data and reconstructed vectors for original-model acceptance. [inferred]
 
 ### Method 3: Separate the time to identify variables from the rate after identification
 
@@ -195,28 +294,44 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 **Evidence**
 
 - **Stated.** Lu asks which instance geometry explains PDHG trajectories beyond global Hoffman conditioning. [D042 pp. 5, 13]
-- **Practice.** Lu and Yang vary the margin and roof slope independently, then prove separate entry and tail bounds for ordinary and restarted Halpern PDHG. The later degenerate analysis gives a broader proof of persistent identification with weak statuses unresolved. [D033 pp. 4–5, 13–27] [H013 pp. 12–19] [H008 pp. 10–16] [H011 pp. 31–33]
-- **Say–do consistency** ✅ stated + practiced. Evidence covers six cards, five full and one partial. The individual statement is Lu’s and the LP proofs are joint. [D042 p. 13] [D033 pp. 13–27] [H008 pp. 10–16]
+- **Practice.** Lu and Yang vary the margin and roof slope independently and prove entry and tail bounds for ordinary fixed-step PDHG. [D033 pp. 4–5, 13–27]
+  Lu and Yang’s restarted Halpern analysis derives separate identification and local convergence bounds. [H013 pp. 12–19]
+  The degenerate extension proves persistent identification of strict statuses and permits weakly active multipliers to change. [H008 pp. 10–16]
+  The survey relates the two phases of vanilla PDHG to the margin to degeneracy and sharpness of the reduced system. [H011 pp. 31–33]
+- **Say–do consistency** ✅ stated + practiced. Evidence covers six cards, five full and one partial.
+  Lu’s tutorial asks which geometric quantity of the LP governs PDHG convergence. [D042 p. 13]
+  Lu and Yang jointly derive the entry and tail bounds in the LP analysis. [D033 pp. 13–27]
+  Díaz, Izquierdo Lehmann, Lu and Yang jointly extend the result to degenerate primal–dual problems. [H008 pp. 10–16]
 
 **Variants/corrections**
 
-- ⚠ An affine branch of the crossover trace can recur before final identification. Describe the rate on that branch and check when it applies. [H002 pp. 6–10, 20–23]
-- ⚠ The conic local theorem establishes retention and a tail rate for sufficiently close starts. Entry time is separate. [H007 pp. 16–21, 33–34]
+- ⚠ The crossover’s toy trace revisits a partition before settling. The affine rate applies on steps where the projection agrees with the affine branch. [H002 pp. 6–10, 20–23]
+- ⚠ The conic local theorem establishes retention and a tail rate for sufficiently close starts. The time needed to enter that neighborhood remains open. [H007 pp. 16–21, 33–34]
 - ⚠ In the degenerate extension, the enlarged comparison set serves the proof. The solver retains its original residual and updates. [H008 pp. 10–13, 36–42]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#method-3))
 
 **Steps**
 
-1. Plot log KKT residual against iteration. Use a high-accuracy reference point to label positive primal coordinates and zero coordinates with strictly positive reduced costs. Scan backward for the last change, mark the transition and estimate the subsequent slope on the same trace. Label the diagnostic retrospective. [D033 pp. 13–14, 25–27] [H008 pp. 14–16]
+1. Plot log KKT residual against iteration. As in the geometry study, use a high-accuracy reference point to label positive primal coordinates and zero coordinates with strictly positive reduced costs. Scan backward for the last change and mark the transition. [D033 pp. 13–14, 25–27]
+   The degenerate study uses the terminal point for its last-change markers and reports that the slope can start improving before the marker. [H008 pp. 14–16]
+   Label the diagnostic retrospective and estimate the subsequent slope on the same trace. [inferred]
 2. Reproduce the house-shaped dual LP in equation (5), with 0 ≤ δ ≤ κ < 1 and κ > 0. With κ fixed, smaller positive δ prolongs entry and δ = 0 removes the plateau. With δ fixed, smaller κ slows eventual linear convergence in this example. [D033 pp. 4–5]
-3. For a proof, specify the approach-system error bound and the margin protecting the strict signs. Bound movement or rule out a late crossing to justify staying within the required neighborhood. Drop the identified zero columns for the tail analysis, then derive the rate with the error bound for the reduced KKT system. Report which weakly active coordinates can still change. [D033 pp. 13–24] [H013 pp. 12–19] [H008 pp. 10–13, 30–42]
+3. For a proof, specify the approach-system error bound and the margin protecting the strict signs. In the fixed-step PDHG argument, a first-crossing bound and small steps control entry. Dropping the identified zero columns gives the reduced KKT system whose error bound controls the tail. [D033 pp. 13–24]
+   In the Halpern proof, a small residual puts iterates near a relaxed solution set and a crossing argument controls movement across restart epochs before the second error bound sets the local rate. [H013 pp. 12–19]
+   The degenerate extension proves retention in a sign-stable region and leaves weakly active multipliers free to change. [H008 pp. 10–13, 30–42]
+   Justify retention for the actual update and report which weakly active coordinates can still change. [inferred]
 
 **Applies to stage** Idea generation, proof design and trace interpretation.
 
-**Different from standard practice** Fit two predictions to two observations. A single global slope mixes the time to enter the regime with the rate inside it. [D033 pp. 4–6, 25–27] [H011 pp. 31–33]
+**Different from standard practice** The house-shaped LP changes entry delay and the eventual slope separately, and the residual plots mark the observed transition. [D033 pp. 4–6, 25–27]
+The survey exhibits distinct stage lengths and eventual slopes, including a trace without a visible linear regime. [H011 pp. 31–33]
+Fit two predictions to the two observations when the trace shows both phases. [inferred]
 
-**Limitations** The reference point and geometric constants may be unavailable during a solve. An online trigger would need its own observable test, and a basis requires further recovery. [D033 pp. 25–28] [H008 pp. 14–16] [H002 pp. 10–16]
+**Limitations** The geometry study labels identification using the reference limit and its bounds use geometry at that limit. [D033 pp. 25–28]
+The degenerate experiment uses its terminal point as an offline proxy for the limit. [H008 pp. 14–16]
+A recovered basis needs independent columns, obtained in a separate crossover phase if the input is a nonbasic optimal point. [H002 pp. 10–16]
+Treat unavailable reference geometry as a limit on online use and validate a separate observable trigger before switching the solver. [inferred]
 
 ### Method 4: Choose a formulation by the operation that limits the whole LP solve
 
@@ -224,29 +339,52 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Evidence**
 
-- **Stated.** Lu and Yang identify factor storage and limited parallelism as motivations to design around sparse products, and measure those operations. [H011 pp. 4–7]
-- **Practice.** Lu and Yang keep the data resident for sparse products. The CPU collaboration credits Lu’s prototype and diagonal preconditioner. Lu, Simester and Zhu price decision aggregation at comparable solve time. Dentes and Lu compare the cost of products and projections on two LP structures. The C team compares both GPU builds on one device. [D032 pp. 8–10, 13–18] [D041 pp. 12–19] [D034 pp. 19–24, 31–42] [H003 pp. 10–20] [H015 pp. 4–6]
-- **Say–do consistency** ✅ stated + practiced. Evidence covers 14 cards, 13 full and one partial. The cohorts support workload-specific choices. [H011 pp. 4–7, 16–19] [D034 pp. 31–42] [H003 pp. 13–20]
+- **Stated.** Lu and Yang identify factor storage and limited parallelism as motivations for sparse products. Their kernel comparison measures time and allocations for sparse products and factorizations. [H011 pp. 4–7]
+- **Practice.** Lu and Yang keep the scaled LP and working vectors resident for sparse products. [D032 pp. 8–10, 13–18]
+  The CPU collaboration credits Lu with the prototype and diagonal preconditioner. [D041 pp. 12–19]
+  Lu, Simester and Zhu price decision aggregation at comparable solve time. [D034 pp. 19–24, 31–42]
+  Dentes and Lu report iteration costs for two LP structures and identify segmented simplex projection as the expensive replenishment operation. [H003 pp. 10–20]
+  The C port compares the C and Julia builds on one device. [H015 pp. 4–6]
+- **Say–do consistency** ✅ stated + practiced. Evidence covers 14 cards, 13 full and one partial.
+  The survey measures kernel memory and shows distinct regimes on raw and presolved problems. [H011 pp. 4–7, 16–19]
+  The targeting comparison finds a dual-simplex win on the volume-only model and a PDLP finish on the full model where Gurobi runs out of memory. [D034 pp. 31–42]
+  The LP reformulation study shows different balances of projection cost and iteration count for its two applications. [H003 pp. 13–20]
 
 **Variants/corrections**
 
-- ⚠ Box-cone embedding can preserve sparse products while adding scalar projection solves. Price those solves. [H005 pp. 7–14, 27–29]
+- ⚠ Box-cone embedding preserves the sparse products while adding two scalar projection solves, which account for a reported share of profiled time. [H005 pp. 7–14, 27–29]
+  Price those solves on the intended workload. [inferred]
 - ⚠ An explicit QP split replaces a coupled quadratic prox. Diagonal curvature gets a distinct elementwise route. [D037 pp. 4–7, 15–21, 28–31]
-- ⚠ A projected replenishment step costs more per iteration on the matched cases. Fewer steps pay for it, with the comparison restricted to cases where the general solver converges. [H003 pp. 15–20]
+- ⚠ The replenishment reformulation spends more time per step and less on the solve. The iteration-count comparison uses cases where the general solver converges. [H003 pp. 15–20]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#method-4))
 
 **Steps**
 
-1. Obtain the sparse LP, incumbent log, memory limit and required output. Locate factor storage, basis work, sparse products, projection or transfers on the critical path. If a restriction changes the application, measure its objective cost separately on the same data. [H011 pp. 4–7] [D032 pp. 8–10, 13–18] [D034 pp. 19–24, 31–42]
-2. Write one iteration of each representation. Keep native bounds when clipping is cheap. Test absorbing a block when you can derive an inexpensive joint projection. Count products, launches, projection work, retained state and any exact recurrence that avoids recomputation. Verify the lifted result. [D041 pp. 5–6, 12–13] [H003 pp. 10–18] [D037 pp. 15–18, 29] [D014 pp. 4–5, 9–12]
-3. Time setup, iteration and recovery through the same acceptance test against a presolved incumbent. Report work per step, steps, peak memory and statuses, with any paired subset next to the reported ratio. Retain the best incumbent row. [D041 pp. 13–18] [H003 pp. 13–20] [D037 pp. 19–25, 28–31]
+1. Obtain the sparse LP, incumbent log, memory limit and required output. Locate factor storage, basis work, sparse products, projection or transfers on the critical path. Measure the objective cost of a restriction separately on the same data if it changes the application. [inferred]
+   The GPU survey compares allocations and times for factors and sparse products on the same LP matrices. [H011 pp. 4–7]
+   Julia specifies which work remains resident and reports kernel-launch overhead in its benchmarks. [D032 pp. 8–10, 13–18]
+   The targeting study ties decisions on the same customers and policy constraints to measure lost predicted profit at comparable time. [D034 pp. 19–24, 31–42]
+2. Write one iteration of each representation. Keep native bounds when clipping is cheap and try absorbing a block when its joint projection is inexpensive. Count products, launches, projection work, carried state and recurrences that avoid recomputation. Verify the lifted result. [inferred]
+   CPU PDLP keeps variable bounds in a separable clip while computing a sparse product in each direction. [D041 pp. 5–6, 12–13]
+   The LP reformulations use signed-edge operations or segmented simplex projections and can reconstruct eliminated quantities. [H003 pp. 10–18]
+   The QP split maintains Qw and shares an extrapolated input to two products, giving two sparse-product launches per ordinary nondiagonal iteration. [D037 pp. 15–18, 29]
+   The stochastic Frank–Wolfe variant maintains an exact derivative-weighted aggregate from cached predictions and a single-row correction. [D014 pp. 4–5, 9–12]
+3. Time setup, iteration and recovery through the same acceptance test against a presolved incumbent. Report work per step, steps, peak memory and statuses, with the paired subset beside the ratio and the best incumbent row retained. [inferred]
+   The large CPU comparison reports PDLP KKT passes and peak memory and distinguishes memory exhaustion, timeouts and errors. [D041 pp. 13–18]
+   The replenishment comparison prints overall solve results and restricts its iteration comparison to instances where the general solver converges. [H003 pp. 13–20]
+   The QP study distinguishes all-instance capped times from common-solve iteration means and gives presolve-inclusive results separately. [D037 pp. 19–25, 28–31]
 
 **Applies to stage** Selection, formulation, implementation and portfolio decisions.
 
-**Different from standard practice** A formulation can trade sparse products for projection or aggregation work. Measure that exchange and the resulting iteration count before selecting the solver. [D034 pp. 19–24, 31–42] [H003 pp. 10–20]
+**Different from standard practice** The targeting experiment compares full individual decisions and tied group decisions by predicted profit at similar solve time. [D034 pp. 19–24, 31–42]
+In replenishment, segmented simplex projections make the reformulated step slower. On the common solved cases, the reformulation takes many fewer steps. [H003 pp. 10–20]
+Measure per-step work and the iteration count before committing to a formulation. [inferred]
 
-**Limitations** One LP can establish storage and operation counts on its build. Portfolio claims require application cohorts, target hardware and measured recovery costs. [D032 pp. 11–18] [D041 pp. 15–18] [H002 pp. 24–30]
+**Limitations** One LP can establish storage and operation counts on its build. Require application cohorts, target hardware and measured recovery costs for a portfolio claim. [inferred]
+Julia reports point benchmarks on named machines with raw and presolved inputs. [D032 pp. 11–18]
+The large CPU study reports memory, KKT passes and solve outcomes for its hardware and polishing configurations. [D041 pp. 15–18]
+The crossover appendix reports basis status and stage times with two starting tolerances and leaves cleanup timing unreported. [H002 pp. 24–30]
 
 ## Stage Workflows
 
@@ -256,11 +394,21 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Steps**
 
-1. Name the deliverable and identify what breaks when the full LP is divided or decisions are tied. On matched data, estimate the objective cost of that restriction at a comparable time. [D034 pp. 19–24, 31–42] [D041 pp. 15–18]
-2. On one representative LP, measure factor memory and compare it with resident matrix and working-vector storage. Derive a cheap projection for any promising structured block and count the work of one step. [H011 pp. 4–7] [D032 pp. 8–10] [H003 pp. 10–18]
-3. Start with a matrix-free baseline and a strong presolved incumbent. Time both through validation of the required object. [D032 pp. 11–18] [D041 pp. 15–18] [H002 pp. 15–16, 24–30]
+1. Name the deliverable and identify what breaks when the full LP is divided or decisions are tied. On matched data, estimate the objective cost of the restriction at comparable time. [inferred]
+   The targeting study holds policy constraints fixed while tying decisions for a share of ZIP codes and comparing predicted profit at similar solve time. [D034 pp. 19–24, 31–42]
+   The large CPU study defines point delivery by separate feasibility and gap targets and reports whether each full model finishes. [D041 pp. 15–18]
+2. On one representative LP, measure factor memory against resident matrix and working-vector storage. Derive a projection for any promising structured block and count the work of one step. [inferred]
+   The GPU survey compares additional allocations for sparse products and factorizations on MIPLIB relaxations. [H011 pp. 4–7]
+   The Julia pipeline keeps the scaled LP and its working vectors on the device during the sparse-product loop. [D032 pp. 8–10]
+   The reformulation study derives signed-edge kernels and segmented simplex projections and reports QUBO peak device memory. [H003 pp. 10–18]
+3. Start with a matrix-free baseline and a strong presolved incumbent. Time both through validation of the required object. [inferred]
+   The Julia point benchmark includes raw and presolved solver arms under native tests. [D032 pp. 11–18]
+   The CPU study compares matrix-free PDLP with simplex and barrier on rescaled models. [D041 pp. 15–18]
+   The crossover appendix reports stage times and basis status at two starting accuracies. [H002 pp. 15–16, 24–30]
 
-**🔴 Checkpoint** Keep the incumbent if it meets the delivery requirement and the trial shows no scale or application advantage for the candidate. [D041 pp. 16–18] [D034 pp. 31–42]
+**🔴 Checkpoint** Keep the incumbent if it meets the delivery requirement and the trial shows no scale or application advantage for the candidate. [inferred]
+The large CPU study retains the barrier win on production-inventory. [D041 pp. 16–18]
+The targeting study retains a dual-simplex win on the model with only volume constraints. [D034 pp. 31–42]
 
 **Output** Limiting operation, deliverable and one deciding trial.
 
@@ -272,11 +420,21 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Steps**
 
-1. Write the implemented map and its proximal inclusion. Locate the residual witness at the projected point and identify what the metric’s null space hides. [H018 pp. 3–5] [H013 pp. 8–11] [D037 pp. 7–10]
-2. Plot a retrospective activity marker with the residual. Reproduce the two-parameter LP and vary the entry margin and tail geometry separately. [D033 pp. 4–5, 25–27] [H008 pp. 14–16]
-3. State the domain of each error bound and prove containment or a last-crossing bound before using the local rate. Check the iterate, step and restart assumptions against the logged experiment. [D033 pp. 13–24] [H007 pp. 16–21] [H008 pp. 36–42] [D032 pp. 22–24]
+1. Write the implemented map and its proximal inclusion. Locate the residual witness at the projected point and identify what the metric’s null space hides. [inferred]
+   The unified proof derives a proximal inclusion with a method-specific matrix P from each update. [H018 pp. 3–5]
+   In the Halpern proof, P(z − T(z)) is a witness at the ordinary PDHG point T(z). [H013 pp. 8–11]
+   The QP split makes auxiliary kernel directions invisible in the strict step regime. [D037 pp. 7–10]
+2. Plot a retrospective activity marker with the residual. Reproduce the two-parameter house-shaped LP and vary the entry margin and tail geometry separately, as in the fixed-step geometry study. [D033 pp. 4–5, 25–27]
+   The degenerate study also places a last-change marker on its residual curves using the terminal point. [H008 pp. 14–16]
+3. State the domain of each error bound and prove containment or a last-crossing bound before using the local rate. Check the iterate, step and restart assumptions against the logged experiment. [inferred]
+   The fixed-step PDHG proof uses small steps and a first-crossing argument before restricting to the reduced KKT system. [D033 pp. 13–24]
+   The conic analysis proves retention and a rate for sufficiently close starts. [H007 pp. 16–21]
+   The degenerate proof uses a comparison set that agrees locally with the solution set and rules out a late crossing. [H008 pp. 36–42]
+   Julia’s proof covers a fixed-step restart measured at the average iterate. [D032 pp. 22–24]
 
-**🔴 Checkpoint** Rework a figure that cannot distinguish the phases. Rework a proof if the measured quantity is outside the theorem’s iterate or metric. [D033 pp. 4–5, 25–27] [H013 pp. 8–11, 26–28]
+**🔴 Checkpoint** Rework a figure that cannot distinguish the phases. Rework a proof if the measured quantity is outside the theorem’s iterate or metric. [inferred]
+The geometry paper separates the phases in a two-parameter example and labels identification on empirical residual curves. [D033 pp. 4–5, 25–27]
+The Halpern analysis controls the ordinary-map residual in the specified PDHG metric at the current iterate. [H013 pp. 8–11, 26–28]
 
 **Output** A reproducible LP, two predictions and the theorem’s domain.
 
@@ -288,11 +446,21 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Steps**
 
-1. Publish admission rules and pair IDs across arms. Choose settings on a development collection, then freeze them before the separate evaluation. Record both native tests and the acceptance test used for the comparison. [D016 pp. 8–9, 15–17] [D032 pp. 11–14]
-2. Log builds, device, threads, memory, input preparation, warm-up, crossover, clock boundaries and caps. For matrix-free arms, count KKT passes as products in both directions, including search work. Compare factorization methods by wall time. [D016 pp. 5, 8–9, 16–19] [D032 pp. 11–18] [H015 pp. 4–5]
-3. List every update controlled by a removed event. Give weight updates a disclosed independent schedule in a restart ablation or keep the restart grid fixed while varying termination checks. In a coupled design, cross the switches and record event counts and time to acceptance. [D016 pp. 18–19] [D036 pp. 23–25] [D037 pp. 14, 18, 20]
+1. Publish admission rules and pair IDs across arms. Choose settings on a development collection, then freeze them before the separate evaluation. Record native tests and the comparison’s acceptance test. [inferred]
+   The CPU prototype discloses size and status filters for its development collection and holds out the LP Benchmark. [D016 pp. 8–9, 15–17]
+   Julia discloses instance filters, raw and reduced inputs, and differences between native point criteria. [D032 pp. 11–14]
+2. Log builds, device, threads, memory, input preparation, warm-up, crossover, clock boundaries and caps. For matrix-free arms, count search work and products in both directions. Compare factorization methods by wall time. [inferred]
+   The CPU prototype defines KKT passes using the constraint operator and its transpose, includes inner CG products for indirect SCS and times direct SCS. [D016 pp. 5, 8–9, 16–19]
+   Julia gives GPU and CPU hardware, thread counts, post-precompilation timing, crossover settings and caps. [D032 pp. 11–18]
+   The C port times the C and Julia builds on one GPU and excludes presolve and scaling. [H015 pp. 4–5]
+3. List every update controlled by a removed event. Give weight updates a disclosed independent schedule in a restart ablation, or hold the restart grid fixed while varying termination checks. Cross coupled switches and record event counts and time to acceptance. [inferred]
+   The CPU restart ablation updates primal weights at powers of two with restart disabled. [D016 pp. 18–19]
+   The PDQP study crosses restart and momentum and reports solved counts and capped iteration means. [D036 pp. 23–25]
+   The split QP implementation adds early termination checks while retaining its 100-iteration restart grid. [D037 pp. 14, 18, 20]
 
-**🔴 Checkpoint** Pair speedups only for matched LPs, deliverables and clocks. A changed check cadence needs its own comparison arm when it could move the result. [H015 pp. 4–5] [D037 pp. 14, 18–21]
+**🔴 Checkpoint** Pair speedups only for matched LPs, deliverables and clocks. Give changed check cadence its own arm when it could move the result. [inferred]
+The C and Julia port comparison includes a same-device arm with no presolve for either solver. [H015 pp. 4–5]
+The split QP implementation schedules early output checks separately from restarts and states the benchmark’s native-test and timing conventions. [D037 pp. 14, 18–21]
 
 **Output** A run sheet with statuses, times, event counts and inclusion rules.
 
@@ -304,16 +472,30 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Steps**
 
-1. Warm both builds on the destination device. Time upload, kernel work, step search and restart checks. Replay one epoch with residual, restart image and weight changes on the same axes. [D032 pp. 8–11] [H015 pp. 4–5] [H009 pp. 4–7]
-2. After changing the operator, derive the tested residual and replay fixed and adaptive step variants to the same acceptance target. Use the fixed-step proof only with its stated update and step bound. [H013 pp. 5–11, 26–29] [H009 pp. 4–6] [D037 pp. 7–10]
-3. For a divergent trace, evaluate successive differences, normalized iterates and normalized averages at the same checkpoints. For a rate argument, derive the displacement of the actual map and its translated recurrence. Verify where the projection branches match the feasible comparison problem before using its sharpness. [D029 pp. 10–24, 24–26] [H013 pp. 19–26]
+1. Warm both builds on the destination device. Time upload, kernel work, step search and restart checks, and replay an epoch with residual, restart image and weight changes on the same axes. [inferred]
+   Julia separates host scaling and upload from the device-resident iteration and restart checks. [D032 pp. 8–11]
+   The C port reruns the Julia predecessor on the destination GPU. [H015 pp. 4–5]
+   cuPDLPx removes sequential step search by fixing the spectral step and changes the primal weight at restarts. [H009 pp. 4–7]
+2. After changing the operator, derive the tested residual and replay fixed and adaptive step variants to the same acceptance target. Apply a fixed-step proof within its stated update and step bound. [inferred]
+   The Halpern analysis bounds the ordinary-map residual under fixed steps. Its practical relative-KKT comparison retains adaptive heuristics. [H013 pp. 5–11, 26–29]
+   cuPDLPx fixes its step to remove sequential search and cites occasional instability with the adaptive step under reflection. [H009 pp. 4–6]
+   The split QP proof defines the residual in the metric of its new map and states its fixed-parameter step conditions. [D037 pp. 7–10]
+3. Compare successive differences, normalized iterates and normalized averages at the same checkpoints, applying the same ray error test as in the direct PDHG study. [D029 pp. 10–24, 24–26]
+   The Halpern infeasibility proof derives the displacement of the map, subtracts the drift and matches the projection branches to the auxiliary feasible LP before using sharpness. [H013 pp. 19–26]
+   For a new map, derive its own displacement and translated recurrence and verify the branch identity. [inferred]
 
 **🔴 Checkpoint**
 
-- If progress per iteration matches but wall time worsens, isolate the timed overhead. If the iteration changes, identify the first differing step, statistic or anchor. [D032 pp. 8–11] [H009 pp. 4–6]
-- Lift each candidate through scaling and presolve. For min cᵀx with Ax = b and x ≥ 0, let ε be the ray tolerance and let v₊ be the componentwise positive part. [D029 pp. 14–15, 24–25]
-  - For primal infeasibility require bᵀy < 0, scale to bᵀy = −1 and test ‖(−Aᵀy)₊‖∞ ≤ ε. [D029 pp. 14–15, 24–25]
-  - For dual infeasibility require cᵀd < 0, scale to cᵀd = −1 and test max(‖Ad‖∞, ‖(−d)₊‖∞) ≤ ε. Derive the corresponding row and recession-cone tests for other LP forms. A run that reaches its cap without a passing object has unresolved feasibility. [D029 pp. 14–15, 24–26] [H005 pp. 22–25]
+- If progress per iteration matches but wall time worsens, isolate the timed overhead. If the iteration changes, identify the first differing step, statistic or anchor. [inferred]
+  The Julia pipeline locates upload, kernels and restart checks on the host or device. [D032 pp. 8–11]
+  The cuPDLPx design specifies an ordinary-map test, decay triggers and an epoch-level weight update. [H009 pp. 4–6]
+- The direct PDHG study derives certificates for min cᵀx with Ax = b and x ≥ 0, and its numerical tests compare residuals to the certificate margin. [D029 pp. 14–15, 24–25]
+  Lift each candidate through scaling and presolve before testing. In the equality form, let ε be the ray tolerance and v₊ the componentwise positive part. [inferred]
+  - In the equality form a primal infeasibility certificate has bᵀy < 0 and Aᵀy ≥ 0. [D029 pp. 14–15, 24–25]
+    Require bᵀy < 0, scale to bᵀy = −1 and test ‖(−Aᵀy)₊‖∞ ≤ ε. [inferred]
+  - In the equality form a dual infeasibility direction satisfies cᵀd < 0, Ad = 0 and d ≥ 0. The direct ray study normalizes numerical violations by the corresponding margin. [D029 pp. 14–15, 24–26]
+    The embedding study tests candidate rays from the ordinary PDHG point and projected-anchor displacement against positive-denominator certificate ratios for the original LP. [H005 pp. 22–25]
+    Require cᵀd < 0, scale to cᵀd = −1 and test max(‖Ad‖∞, ‖(−d)₊‖∞) ≤ ε. Derive the row and recession-cone tests for other LP forms. Leave feasibility unresolved when a run reaches its cap without a passing object. [inferred]
 
 **Output** Paired traces for a port. For approximate infeasibility, return the passing ray, its side, error and tolerance.
 
@@ -325,11 +507,20 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Steps**
 
-1. Recheck points, bases or rays after reconstruction. Record the first passing time for the agreed object beside native status. Use the two-tolerance pilot when the solver choice depends on basis recovery. [D032 pp. 11–14] [H002 pp. 24–30] [H005 pp. 22–25] · [Method 2](#method-2-define-completion-by-the-lp-output-the-caller-needs)
-2. Read solved counts beside time. For the Julia study’s SGM10, substitute the size-specific cap for each unfinished run, add 10 s to each time, take the geometric mean and subtract 10 s. Put common-solve work counts and their denominator next to the all-instance timing. [D032 pp. 11–18, 24–26] [D037 pp. 19–25]
-3. Inspect a limiting row. Identify exhausted memory, time limit, missed accuracy or numerical error from its recorded status and residuals. Repeat the comparison for any accuracy or presolve choice that could change the winner. [D041 pp. 15–18] [D032 pp. 13–18]
+1. Recheck points, bases or rays after reconstruction. Record the first passing time for the agreed object beside native status. Use the two-tolerance pilot when the solver choice depends on basis recovery. [inferred]
+   Julia evaluates point tests in the solver input’s coordinates before diagonal scaling. [D032 pp. 11–14]
+   The crossover appendix records basis status and stage times for each of two starting tolerances. [H002 pp. 24–30]
+   The embedding study evaluates point and ray candidates in original units and reports detections separately from numerical optimal exits. [H005 pp. 22–25] · [Method 2](#method-2-define-completion-by-the-lp-output-the-caller-needs)
+2. Julia’s tables pair solved counts with shifted geometric means using a 10 s shift and charge unfinished runs their size-specific caps. [D032 pp. 11–18, 24–26]
+   The QP study reports all-instance times and restricts iteration means to the four GPU first-order solvers’ common solved set. [D037 pp. 19–25]
+   To compute SGM10, substitute the applicable cap for each unfinished run, add 10 s to each time, take the geometric mean and subtract 10 s. Put common-solve work counts and their denominator next to all-instance timing in the new trial. [inferred]
+3. Inspect a limiting row and identify exhausted memory, time limit, missed accuracy or numerical error from its status and residuals. Repeat the comparison for any accuracy or presolve choice that could change the winner. [inferred]
+   The large CPU tables distinguish timeouts, memory failures and errors and report PDLP residuals. [D041 pp. 15–18]
+   Julia reports separate raw and presolved comparisons at moderate and tight accuracy, with barrier ahead on presolved MIPLIB at nominal 10⁻⁸. [D032 pp. 13–18]
 
-**🔴 Checkpoint** Narrow the result to the demonstrated accuracy, presolve setting and output. Compare basis delivery times only when both routes recover a passing basis. [D032 pp. 12–18] [H002 pp. 24–30]
+**🔴 Checkpoint** Narrow the result to demonstrated accuracy, presolve setting and output. Compare basis delivery times only when both routes recover a passing basis. [inferred]
+Julia’s results are point comparisons under native tests with barrier crossover disabled. [D032 pp. 12–18]
+The crossover tables report recovered-basis statuses and time the prototype’s stages, with COPT crossover timing unreported. [H002 pp. 24–30]
 
 **Output** Winning regime, losing regime and remaining delivery cost.
 
@@ -341,11 +532,22 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 **Steps**
 
-1. Draw competing updates from one starting point or vary two parameters that predict different traces. State the feature the exhibit should explain. [D042 pp. 3–4] [D033 pp. 4–5] [H013 pp. 6–7]
-2. Put the cohort, native and common tests, clock and cap treatment beside the table. Specify the matched subset and retain a limiting row. [D032 pp. 11–18, 24–26] [H003 pp. 13–20] [D041 pp. 15–18]
-3. Print the implemented map and the theorem’s controlled quantity. Attribute parts of a joint method through named contributions. [D032 pp. 9–11, 22–24] [D037 pp. 4–18] [D041 pp. 19, 27–29]
+1. Draw competing updates from one starting point or vary two parameters that predict different traces. State the feature the exhibit should explain. [inferred]
+   Lu’s tutorial plots descent–ascent, proximal point and PDHG from one start. [D042 pp. 3–4]
+   The geometry paper varies the margin and slope in the same toy LP. [D033 pp. 4–5]
+   The Halpern paper uses a toy projection to show where Halpern and ordinary averaging diverge. [H013 pp. 6–7]
+2. Put the cohort, native and common tests, clock and cap treatment beside the table. Specify the matched subset and retain a limiting row. [inferred]
+   Julia gives admission rules, native point tests and capped means, and identifies joint finishes in its ratio plots. [D032 pp. 11–18, 24–26]
+   The replenishment study restricts the iteration comparison to cases where the general solver converges. [H003 pp. 13–20]
+   The large CPU study keeps per-instance status and barrier or simplex finishes in its reported results. [D041 pp. 15–18]
+3. Print the implemented map and the theorem’s controlled quantity. Attribute parts of a joint method through named contributions. [inferred]
+   The Julia paper specifies a device restart rule and proves a simpler fixed-step rule in Appendix A. [D032 pp. 9–11, 22–24]
+   The QP split states the operator, the metric residual bound and the production iteration separately. [D037 pp. 4–18]
+   The large CPU study names individual contributions and specifies the fixed-parameter feasibility scheme used in the polishing proof. [D041 pp. 19, 27–29]
 
-**🔴 Checkpoint** Rewrite a component claim when the experiments measured a bundle. Qualify any basis claim until a basis is verified and timed. [H009 pp. 6–10] [H002 pp. 24–30]
+**🔴 Checkpoint** Rewrite a component claim when the experiments measured a bundle. Qualify any basis claim until a basis is verified and timed. [inferred]
+The matched Julia runs in the cuPDLPx study change several controls together. [H009 pp. 6–10]
+The crossover appendix reports basis status and prototype stage times and leaves the cleanup time unreported. [H002 pp. 24–30]
 
 **Output** An exhibit, its supported conclusion and its credit line.
 
@@ -353,24 +555,69 @@ Give the decision, mechanism, smallest discriminating test and stopping conditio
 
 ## Research Heuristics
 
-1. **Derive the diagnostic metric from the actual update.** Locate its witness and null directions. If reflection destabilizes the step search, use the fixed-step trial in Method 1 and log weight changes separately. [H018 pp. 3–5] [D037 pp. 7–10] [H009 pp. 4–6] ([full evidence](references/research/09-evidence-ledger.md#heuristic-1))
-2. **Budget the two feasibility solves.** At a qualifying gap check on the 100, 200, 400, … schedule, try primal then dual feasibility from the averaged sides, up to k/8 iterations each after k main iterations. Accept only after the original checks pass. [D041 pp. 10–12] [H011 pp. 15–16, 39] ([full evidence](references/research/09-evidence-ledger.md#heuristic-2))
-3. **Price a replacement on identical hardware.** Rerun the predecessor on the destination device. For a new projection, record step cost and total steps on the same LPs as well as time and memory. [H015 pp. 4–5] [H003 pp. 13–20] ([full evidence](references/research/09-evidence-ledger.md#heuristic-3))
-4. **Derive the moving-frame iteration before borrowing feasible sharpness.** Establish the actual drift and the matching projection branches, then check competing ray estimates in original coordinates and compare their first passing iterations. [D029 pp. 10–13, 16–26] [H013 pp. 19–26] ([full evidence](references/research/09-evidence-ledger.md#heuristic-4))
-5. **Maintain the transformed state by an exact recurrence.** State what the next step consumes, reuse an already formed product, compare with direct recomputation on identical steps and charge initialization, memory and refresh. [D014 pp. 4–5, 9–12] [D037 pp. 6, 17–18, 29] ([full evidence](references/research/09-evidence-ledger.md#heuristic-5))
-6. **Print the rule that selected a favorable subset.** Put the matched or selected subset beside all-instance status and timing. Preserve the same denominator for compared methods. [D016 pp. 9–11] [H003 pp. 13–20] [D037 pp. 19–25] ([full evidence](references/research/09-evidence-ledger.md#heuristic-6))
-7. **Check what else changes when removing an update.** Draw the event dependencies and isolate schedules. For static diagonal scaling, compare neither transform, each alone and their composition at equal budget. [D016 pp. 18–21] [D036 pp. 23–25] [D037 pp. 14, 18, 20] ([full evidence](references/research/09-evidence-ledger.md#heuristic-7))
-8. **Distinguish a deployable tuning rule from hindsight.** Choose one setting on development data, test it on fresh LPs and label an instance-by-instance best setting as an oracle. [D016 pp. 15–17] [H003 p. 30] ([full evidence](references/research/09-evidence-ledger.md#heuristic-8))
-9. **Cost the auxiliary optimization in a curvature argument.** Verify convexity of Lh − f and derive the reference step for h plus a linear term. Count the gradient and reference minimization in the same iteration. [D007 pp. 4–11, 19–23] [H022 pp. 76–78, 90–94] [D008 pp. 14–18] ([full evidence](references/research/09-evidence-ledger.md#heuristic-9))
-10. **Draw updates from a common start.** Plot descent–ascent, proximal point and PDHG on min over x ≥ 0, max over y of (x − 3)y. Use the first step where they diverge to explain the mechanism. [D042 pp. 3–4] [H013 pp. 6–7] ([full evidence](references/research/09-evidence-ledger.md#heuristic-10))
+1. **Derive the diagnostic metric from the actual update.** Locate its witness and null directions. If reflection destabilizes the step search, use the fixed-step trial in Method 1 and log weight changes separately. [inferred]
+   The unified splitting proof derives each P from the update’s proximal inclusion. [H018 pp. 3–5]
+   The QP analysis uses a quotient by the metric kernel and identifies the auxiliary null directions under the strict step bound. [D037 pp. 7–10]
+   cuPDLPx replaces the adaptive step after occasional instability with reflection and retains an epoch-level primal-weight rule. [H009 pp. 4–6] ([full evidence](references/research/09-evidence-ledger.md#heuristic-1))
+2. **Budget the two feasibility solves.** At a qualifying gap check on the 100, 200, 400, … schedule, try primal feasibility from the averaged primal point, then dual feasibility from the averaged dual point if the primal solve succeeds. Allow up to k/8 iterations for each after k main iterations. Accept only after the original checks pass. [D041 pp. 10–12]
+   The survey describes point benchmarks and identifies basis recovery as a separate need. [H011 pp. 15–16, 39] ([full evidence](references/research/09-evidence-ledger.md#heuristic-2))
+3. **Price a replacement on identical hardware.** Rerun the predecessor on the destination device, as in the same-device C and Julia comparison without presolve. [H015 pp. 4–5]
+   The reformulation study reports step cost and iteration count alongside time, peak device memory and coverage. [H003 pp. 13–20]
+   For a new projection, record both step cost and total steps on the same LPs as well as time and memory. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-3))
+4. **Derive the moving-frame iteration before borrowing feasible sharpness.**
+   The direct PDHG study derives a drift-subtracted feasible iteration and compares three ray estimates by scaled certificate error along the same trajectory. [D029 pp. 10–13, 16–26]
+   The Halpern proof matches the projection branches after subtracting drift and uses auxiliary sharpness to bound displacement error. [H013 pp. 19–26]
+   Establish the actual drift and branch match for the new map. Then check competing ray estimates in original coordinates and compare their first passing iterations. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-4))
+5. **Maintain the transformed state by an exact recurrence.**
+   The stochastic Frank–Wolfe update maintains its derivative aggregate by correcting one cached prediction and charges initialization separately. [D014 pp. 4–5, 9–12]
+   The split QP update maintains Qw by reusing the extrapolated product Q(2x⁺ − x), which is already formed for the step, and counts sparse-product launches. [D037 pp. 6, 17–18, 29]
+   State what the next step consumes. Compare the recurrence with direct recomputation on identical steps and charge initialization, memory and refresh. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-5))
+6. **Print the rule that selected a favorable subset.**
+   The CPU prototype selects Table 1’s PDLP–Gurobi rows by a time ratio and reports counts and times for PDLP and direct SCS on all 383 MIPLIB relaxations. [D016 pp. 9–11]
+   The replenishment study reports coverage and restricts iteration comparisons to cases where cuPDLPx converges. [H003 pp. 13–20]
+   The QP study reports capped all-instance time and a separate common-solve iteration mean for the four GPU first-order solvers. [D037 pp. 19–25]
+   Put each matched subset beside all-instance status and timing, and use the same denominator for methods within a comparison. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-6))
+7. **Check what else changes when removing an update.**
+   The CPU study maintains weight updates without restarts and ablates Ruiz, Pock–Chambolle and their combination against no scaling at the same budget. [D016 pp. 18–21]
+   The PDQP study crosses momentum and restart in four arms with a common iteration cap. [D036 pp. 23–25]
+   The split QP implementation holds the restart grid fixed while adding early output checks. [D037 pp. 14, 18, 20]
+   Draw the event dependencies and isolate the schedules that could move the result. For static diagonal scaling, compare neither transform, each alone and their composition at equal budget. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-7))
+8. **Distinguish a deployable tuning rule from hindsight.**
+   The CPU comparison gives Malitsky–Pock results for a shared setting and a best setting per instance. [D016 pp. 15–17]
+   The reformulation study tunes restart and weight parameters on instances disjoint from the timing set. [H003 p. 30]
+   Choose a setting on development data and test it on fresh LPs. Label an instance-by-instance best setting as an oracle. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-8))
+9. **Cost the auxiliary optimization in a curvature argument.**
+   In relative smoothness, verify convexity of Lh − f and solve the linear-plus-h reference subproblem. The D-optimal design comparison counts both the dense gradient and reference update. [D007 pp. 4–11, 19–23]
+   The dissertation derives a scalar reference step on the simplex and counts the inverse recomputation in the per-iteration cost. [H022 pp. 76–78, 90–94]
+   Relative continuity gives a radial reference from a squared subgradient envelope and reduces its unconstrained linearized step to a scalar root. [D008 pp. 14–18]
+   Count the gradient and reference minimization in the same iteration for the proposed reference. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-9))
+10. **Draw updates from a common start.** Lu’s tutorial draws common-start trajectories to explain PDHG’s extrapolation. [D042 pp. 3–4]
+    The Halpern paper uses a separate bilinear example to show how orthant projection can separate Halpern iterates from averages of ordinary PDHG. [H013 pp. 6–7]
+    Plot descent–ascent, proximal point and PDHG on min over x ≥ 0, max over y of (x − 3)y. Use the first step where the updates diverge to explain the mechanism. [inferred] ([full evidence](references/research/09-evidence-ledger.md#heuristic-10))
 
 ## Common Misreadings
 
-1. **Matching tolerance settings guarantee matching accuracy.** Julia and Gurobi use distinct native tests. The large CPU study targeted scaled absolute 10⁻⁸ feasibility and 1% relative gap with Gurobi defaults. Recheck both outputs under one criterion. [D032 pp. 12–14] [D041 pp. 15–17]
-2. **All the CPU enhancements were Lu’s.** The seven-author collaboration credits Lu with the prototype and preconditioning, and Lu and O’Donoghue jointly with choosing PDHG. Hinder devised the practical restart and primal-weight rules and proposed polishing. Schudy designed and implemented the adaptive step scheme. Díaz implemented the team’s step-size choice and evaluated it against Malitsky–Pock. Applegate and Schudy designed the polishing implementation. Google ships the C++ code in OR-Tools. [D016 pp. 1–3] [D041 pp. 1–2, 12–13, 19]
-3. **Two cohorts of 383 LPs give a paired speedup.** The CPU and GPU studies apply different size and admission rules. Join the releases by instance ID and recover the settings before computing a ratio. [D016 pp. 8–9, 15–16] [D032 pp. 11–14, 24–26]
-4. **Identified coordinates give a simplex warm start.** The corresponding submatrix can be rectangular or singular. Require an actual rank-checked basis and time its recovery. [D033 pp. 13–14, 20–24] [H002 pp. 10–16, 24–30]
-5. **A cuPDLPx package speedup identifies a controller gain or a lasting ranking.** The matched Julia tests compare joint algorithmic changes and native stopping tests. The C and Julia study also changes implementation. An isolated controller effect requires its own arm. [H009 pp. 4–10] [H015 pp. 4–5]
+1. **Matching tolerance settings guarantee matching accuracy.**
+   Julia and Gurobi use distinct native tests at the same nominal tolerance. [D032 pp. 12–14]
+   The large CPU study targets scaled absolute 10⁻⁸ feasibility and 1% relative gap for PDLP and uses Gurobi defaults. [D041 pp. 15–17]
+   Recheck both outputs under one criterion. [inferred]
+2. **All the CPU enhancements were Lu’s.**
+   The 2021 CPU prototype paper is joint work by seven authors. [D016 pp. 1–3]
+   The contribution statement credits Lu with the prototype and preconditioning and credits Lu and O’Donoghue jointly with choosing PDHG. Hinder devised the practical restart and primal-weight rules and proposed polishing. Schudy designed the adaptive step scheme. Díaz implemented and evaluated the team’s step-size choice. Applegate and Schudy designed the polishing implementation. Google ships the C++ code in OR-Tools. [D041 pp. 1–2, 12–13, 19]
+   The prototype study reports the evaluation against Malitsky–Pock with both a shared setting and a best setting per instance. [D016 pp. 16–17]
+3. **Two cohorts of 383 LPs give a paired speedup.**
+   The CPU development relaxations are filtered to 100,000–10 million nonzeros and exclude cases tagged unstable, infeasible or with indicators. [D016 pp. 8–9, 15–16]
+   The GPU study includes a bin above 10 million and excludes cases with an optimal zero vector. [D032 pp. 11–14, 24–26]
+   Join the releases by instance ID and recover the settings before computing a paired ratio. [inferred]
+4. **Identified coordinates give a simplex warm start.**
+   The geometry analysis leaves the double-zero coordinates in the reduced system after identification. [D033 pp. 13–14, 20–24]
+   Liu and Lu’s PDHG partition permits a rectangular or rank-deficient block. [H002 pp. 4–6]
+   Liu and Lu’s crossover checks rank and completes a basis with independent tight columns, then reports stage times and basis status. [H002 pp. 10–16, 24–30]
+   Require an actual rank-checked basis and time its recovery. [inferred]
+5. **A cuPDLPx package speedup identifies a controller gain or a lasting ranking.**
+   The matched Julia comparisons in the cuPDLPx paper evaluate algorithmic changes as a bundle. The C-versus-Julia comparison also changes implementation. [H009 pp. 4–10]
+   The earlier C port measures an implementation change as a bundle on one GPU. [H015 pp. 4–5]
+   Give an isolated controller effect its own comparison arm. [inferred]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#misreadings))
 
@@ -382,9 +629,9 @@ These are the smallest public exhibits that support the choices. The order in wh
 
 | Dimension | Evidence |
 |---|---|
-| Origin and choice | Lu’s Google internship prototype preceded the seven-author project. Lu and O’Donoghue proposed PDHG. Sparse products offered a path to LPs with expensive factors. [D041 p. 19] [D016 pp. 1–3] |
-| Deciding exhibit | With the one-hour target at 10⁻⁸, 334/383 solved for PDLP and 156/383 for SCS 2.1.3. Table 12 isolates the diagonal preconditioner under the separate ablation budget. [D016 pp. 8–11, 16, 21] |
-| Scope and reception | The ablation tracks the tested choices on eligible LPs. NeurIPS 2021 is the proceedings record. **Methods 1 and 4.** [D016 pp. 1, 8–11, 16–21] |
+| Origin and choice | Lu built the initial prototype and proposed PDHG jointly with O’Donoghue. [D041 p. 19] The conference paper motivates sparse products for LPs where factors are expensive. [D016 pp. 1–3] |
+| Deciding exhibit | With the one-hour target at 10⁻⁸, 334/383 solved for PDLP and 156/383 for SCS 2.1.3. The separate scaling ablation compares neither transform, each alone and their composition at the ablation budget. [D016 pp. 8–11, 16, 21] |
+| Scope and reception | The ablation tracks the tested choices on the eligible LPs. NeurIPS 2021 is the proceedings record. [D016 pp. 1, 8–11, 16–21] **Methods 1 and 4.** |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anatomy-pdlp-2021))
 
@@ -394,7 +641,7 @@ These are the smallest public exhibits that support the choices. The order in wh
 |---|---|
 | Origin and choice | Four contrasting traces motivate Lu and Yang’s two-stage analysis. A global Hoffman bound left their different delays unexplained. [D033 pp. 2–5] |
 | Deciding exhibit | Equation (5) separates margin and roof slope. Theorems 2–3 derive entry and tail bounds. The empirical transition is labeled using a reference point. [D033 pp. 4–5, 13–27] |
-| Scope and reception | Fixed-step standard-form PDHG. The journal record is *Mathematical Programming* (2025 volume). **Method 3.** [D033 pp. 1, 10–14, 28] |
+| Scope and reception | The result concerns fixed-step standard-form PDHG. The journal record is *Mathematical Programming* (2025 volume). [D033 pp. 1, 10–14, 28] **Method 3.** |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anatomy-geometry))
 
@@ -404,7 +651,7 @@ These are the smallest public exhibits that support the choices. The order in wh
 |---|---|
 | Origin and choice | Lu and Yang kept the LP and vectors on device, replacing the sequential trust-region calculation with weighted KKT error. [D032 pp. 1–3, 8–11] |
 | Deciding exhibit | Presolved MIPLIB at nominal 10⁻⁸ gives 373/383 and 22.13 s SGM10 for Julia, versus 383/383 and 5.03 s for barrier with crossover off. [D032 pp. 11–16] |
-| Scope and reception | This tests point delivery under native criteria. Appendix A proves a specified fixed-step average-iterate scheme. The work appeared in *Operations Research* (2025). **Methods 1, 2 and 4.** [D032 pp. 1, 12–14, 22–24] |
+| Scope and reception | This tests point delivery under native criteria. Appendix A proves a specified fixed-step average-iterate scheme. The work appeared in *Operations Research* (2025). [D032 pp. 1, 12–14, 22–24] **Methods 1, 2 and 4.** |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anatomy-cupdlp-jl))
 
@@ -412,9 +659,9 @@ These are the smallest public exhibits that support the choices. The order in wh
 
 | Dimension | Evidence |
 |---|---|
-| Origin and choice | The Halpern analysis with Yang and the HPR-LP precedent motivate reflection. Lu, Peng and Yang use a fixed spectral step, ordinary-map residual and epoch-level weight control. [H013 pp. 26–29] [H009 pp. 2–6, 10–11] |
+| Origin and choice | Lu and Yang analyze reflection in restarted Halpern PDHG, drawing on the HPR-LP precedent. [H013 pp. 26–29] Lu, Peng and Yang carry the reflected update into cuPDLPx with a fixed spectral step, ordinary-map residual and epoch-level weight control. [H009 pp. 2–6, 10–11] |
 | Deciding exhibit | On presolved MIPLIB at 10⁻⁸, the C build solved 380/383 at 6.28 s cap-penalized SGM10. The earlier Julia build solved 373/383 at 22.42 s. [H009 pp. 6–9] |
-| Scope and reception | The matched Julia builds test algorithm changes as a package. The C comparison also changes implementation. Standalone controller gain and review outcome remain open. **Method 1.** [H009 pp. 6–10] |
+| Scope and reception | The matched Julia builds test algorithm changes as a package. The C comparison also changes implementation. The isolated controller gain is unresolved in these experiments. [H009 pp. 6–10] The review outcome remains unverified. **Method 1.** |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anatomy-cupdlpx))
 
@@ -422,9 +669,9 @@ These are the smallest public exhibits that support the choices. The order in wh
 
 | Dimension | Evidence |
 |---|---|
-| Origin and choice | The same seven authors extend the CPU line to threaded Google OR-Tools and separate gap from feasibility. Hinder proposed polishing and ran the final experiments. [D041 pp. 1–3, 10–13, 19] |
+| Origin and choice | The seven-author PDLP team extends the CPU line to threaded Google OR-Tools and separates gap from feasibility. Hinder proposed polishing and ran the final experiments. [D041 pp. 1–3, 10–13, 19] |
 | Deciding exhibit | With the study’s targets and a 144-hour cap, eight of eleven LPs finish with polishing and two without. Barrier finishes the production-inventory LP in 5.8 hours while both PDLP arms time out. [D041 pp. 15–18] |
-| Scope and reception | The practical result concerns rescaled models and native point tests. The polishing proof uses a feasible nonnegative equality system at fixed parameters. The work appeared in *Mathematical Programming Computation* (2026). **Methods 2 and 4.** [D041 pp. 15–18, 27–29] |
+| Scope and reception | The practical result concerns rescaled models and native point tests. The primal polishing proof assumes a feasible nonnegative equality system and fixed parameters. The work appeared in *Mathematical Programming Computation* (2026). [D041 pp. 15–18, 27–29] **Methods 2 and 4.** |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anatomy-pdlp-2026))
 
@@ -434,7 +681,7 @@ These are the smallest public exhibits that support the choices. The order in wh
 |---|---|
 | Origin and choice | Liu and Lu use the drift component of a fixed affine PDHG branch to design feasible directions for moving from an optimal point to a basis. [H002 pp. 1–4, 8–13] |
 | Deciding exhibit | Shrink primal support with null-space pushes and ratio tests. Push within the dual optimal face until the tight columns have full row rank, then use independent tight columns to complete the basis. The guarantee assumes a full-row-rank matrix in standard form and an exact primal–dual optimal pair. [H002 pp. 10–13, 22–23] |
-| Scope and reception | Without auxiliary LPs, the prototype found 95/100 primal–dual optimal vertices from 10⁻⁸ starting points and 76/100 from 10⁻⁶ starting points. Cleanup time was unreported. **Methods 2 and 3.** [H002 pp. 15–16, 24–30] |
+| Scope and reception | Without auxiliary LPs, the prototype found 95/100 primal–dual optimal vertices from 10⁻⁸ starting points and 76/100 from 10⁻⁶ starting points. Cleanup time was unreported. [H002 pp. 15–16, 24–30] **Methods 2 and 3.** |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anatomy-crossover))
 
@@ -443,8 +690,8 @@ These are the smallest public exhibits that support the choices. The order in wh
 | Dimension | Evidence |
 |---|---|
 | Origin and choice | Dentes and Lu absorb row structure into projections. A signed edge representation serves the QUBO relaxation and segmented simplex projections serve joint replenishment. [H003 pp. 1–5, 10–18] |
-| Deciding exhibit | Replenishment spends more time per iteration and less on the solve. The paired iteration counts include cases where the general solver converges. [H003 pp. 15–20] |
-| Scope and reception | Separate evidence for the fixed-weight proof and the generated test families. The smallest QUBO group favors CPU max-flow. **Methods 1 and 4.** [H003 pp. 5–7, 13–20, 23–29] |
+| Deciding exhibit | Replenishment spends more time per iteration and less on the solve. The iteration count comparison is restricted to cases where the general solver converges. [H003 pp. 15–20] |
+| Scope and reception | The proof holds the primal weight fixed. The computational tests use generated families, with the smallest QUBO group favoring CPU max-flow. [H003 pp. 5–7, 13–20, 23–29] **Methods 1 and 4.** |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anatomy-reformulation))
 
@@ -452,11 +699,11 @@ These are the smallest public exhibits that support the choices. The order in wh
 
 | Mistake | Evidence and replacement |
 |---|---|
-| Time a port on different hardware | Rerun both builds on one warmed device and match presolve, tolerance and timers. [H015 pp. 4–5] [H009 pp. 6–9] |
-| Merge distinct inventory experiments | Carry the model and tolerance with the claim. Lu’s tutorial documents a primal simplex win. The later CPU cohort has a separate barrier win. [D042 pp. 12–13] [D041 pp. 15–18] |
-| Copy an undated restart default | Pin the release and recover its actual rule. Report historical run settings as unverified if the record gives only paper or schema values. [D016 pp. 4–6, 19] [D041 pp. 6–9] |
-| Assign maintainers’ decisions by byline | Read the named contribution or versioned change. The PDLP contribution record and joint C and reflected solver papers support different levels of individual credit. [D041 p. 19] [H015 pp. 1–2, 7] [H009 pp. 1, 4–6] |
-| Turn retrospective identification into an online switch | Log persistent activity and residual separately. Define and test a switch that can be evaluated before the reference point is known. [D033 pp. 25–27] [H008 pp. 14–16] |
+| Time a port on different hardware | The C port reruns the Julia predecessor on the destination GPU with presolve off for both builds. [H015 pp. 4–5] The cuPDLPx study times C and precompiled Julia on the same named GPU and reports distinct raw and presolved settings. [H009 pp. 6–9] Rerun both builds on one warmed device and match presolve, tolerance and timers. [inferred] |
+| Merge distinct inventory experiments | Lu’s tutorial documents a primal simplex win on its robust production-inventory LP. [D042 pp. 12–13] The later CPU cohort reports a barrier win on production-inventory under its own targets. [D041 pp. 15–18] Carry the model and tolerance with each claim. [inferred] |
+| Copy an undated restart default | The conference paper prints 0.9 and 0.1 for sufficient and necessary decay. The settings used in the timed runs remain unconfirmed. [D016 pp. 4–6, 19] The later CPU paper specifies thresholds of 0.1 for sufficient decay, 0.9 for necessary decay and 0.5 for epoch length, and normally checks restarts every 64 iterations. [D041 pp. 6–9] Pin the release and recover its actual rule. Mark historical settings as unverified when only paper or schema values are available. [inferred] |
+| Assign maintainers’ decisions by byline | The CPU PDLP contribution statement identifies who devised its practical restart and weight controls. [D041 p. 19] The C port’s report gives a joint byline and leaves individual design roles unassigned. [H015 pp. 1–2, 7] The reflected solver’s byline and control descriptions give joint credit. [H009 pp. 1, 4–6] Check a named contribution or versioned change for individual credit. [inferred] |
+| Turn retrospective identification into an online switch | The geometry experiment scans backward for the last activity change relative to a high-accuracy endpoint. [D033 pp. 25–27] The degenerate extension also uses a terminal reference for its identification markers. [H008 pp. 14–16] Log persistent activity and residual separately. Validate a switch that can be evaluated without the reference point. [inferred] |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#anti-patterns))
 
@@ -464,58 +711,99 @@ These are the smallest public exhibits that support the choices. The order in wh
 
 | Period | Change in practice |
 |---|---|
-| 2016–19 | Growth-based restarts and relative geometry began with a measurable progress test or tractable reference step. The thesis also priced the dense gradient and learner search. [D006 pp. 8–14] [D007 pp. 19–23] [H022 pp. 17–20, 76–78, 90–94, 123–131, 158–160] |
-| 2018–23 | The Google prototype moved first-order methods into LP production research. Joint work pursued sharpness, stochastic access and rays while the Julia solver tested practical accuracy. [D041 p. 19] [D016 pp. 1–3, 8–11] [D022 pp. 13–19] [D015 pp. 2–5] [D029 pp. 10–18] |
-| 2023–25 | GPU residency changed the diagnostic. The Julia solver and the C/CUDA collaboration with Cardinal Operations and universities exposed different implementation costs. Geometry and restarted Halpern theory informed the reflected solver. [D032 pp. 7–14] [H015 pp. 1–6] [D033 pp. 13–27] [H013 pp. 8–19, 26–29] [H009 pp. 4–9] |
+| 2016–19 | The growth-based restart measures the candidate’s objective gap above a fixed lower bound relative to the anchor’s gap. [D006 pp. 8–14] The relative-smoothness study prices the reference step and dense gradient for D-optimal design. [D007 pp. 19–23] The thesis prices the dense gradient in D-optimal design and counts boosting’s learner search in full-search equivalents. [H022 pp. 17–20, 76–78, 90–94, 123–131, 158–160] |
+| 2018–23 | The Google project grew out of Lu’s initial prototype. [D041 p. 19] The seven-author CPU study tests the Julia prototype against SCS and reports selected Gurobi comparisons. [D016 pp. 1–3, 8–11] Joint restart theory derives epoch contraction from sharpness. [D022 pp. 13–19] Stochastic work compares the cost of sampled access with full operator evaluations. [D015 pp. 2–5] The ray analysis relates PDHG displacement to infeasibility certificates. [D029 pp. 10–18] The Julia GPU study tests practical point accuracy with raw and presolved inputs. [D032 pp. 11–14] |
+| 2023–25 | The device-resident Julia implementation replaces the normalized-gap diagnostic with weighted KKT error. [D032 pp. 7–14] The Cardinal Operations and university collaboration tests the C/CUDA port against Julia on the same GPU. [H015 pp. 1–6] The fixed-step geometry analysis separates identification from the tail. [D033 pp. 13–27] The Halpern work derives two-stage bounds and analyzes reflection in the anchored step. [H013 pp. 8–19, 26–29] cuPDLPx implements reflection with a residual-based restart and an epoch-level weight controller. [H009 pp. 4–9] |
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#trajectory))
 
 ### Latest
 
-- **CPU production and basis recovery.** The journal PDLP study increased memory and thread count after out-of-memory runs. The crossover collaboration defines and times basis recovery as a separate task. [D041 pp. 13–18] [H002 pp. 10–16, 24–30]
-- **Theory and extensions.** The degenerate analysis formalizes retention with weak activity. The homogeneous embedding delivers checked LP points or rays. The QP split replaces a coupled prox, and the November reformulations price projection work explicitly. [H008 pp. 10–16, 36–42] [H005 pp. 7–14, 22–25] [D037 pp. 4–10, 15–25] [H003 pp. 13–20]
+- **CPU production and basis recovery.** The journal PDLP study switches to a larger-memory machine and more PDLP threads after out-of-memory runs. [D041 pp. 13–18]
+  The crossover collaboration treats basis recovery as a separate task and reports status and times by stage. [H002 pp. 10–16, 24–30]
+- **Theory and extensions.** The degenerate analysis proves retention for strict statuses while leaving weak activity free to vary. [H008 pp. 10–16, 36–42]
+  The homogeneous embedding uses separate tests to check LP points or rays in the original model. [H005 pp. 7–14, 22–25]
+  The QP split replaces a coupled quadratic prox with explicit block updates. [D037 pp. 4–10, 15–25]
+  Dentes and Lu’s LP reformulation study reports step cost and iteration count, including the more expensive projected step for replenishment. [H003 pp. 13–20]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#latest))
 
 ## Academic Lineage
 
-Robert M. Freund supervised Lu’s 2019 MIT PhD. Lu, Freund and Yurii Nesterov coauthored the relative-smoothness work. Miles Lubin supervised Lu’s Google LP work and built the experimental framework. David Applegate later led the project. Jinwen Yang and Zedong Peng coauthored the reflected GPU solver with Lu. [H022 pp. 1, 17–20] [D007 p. 1] [D041 p. 19] [H009 p. 1]
+Robert M. Freund supervised Lu’s 2019 MIT PhD. [H022 pp. 1, 17–20]
+Lu, Freund and Yurii Nesterov coauthored the relative-smoothness work. [D007 p. 1]
+Lu’s thesis acknowledges Miles Lubin’s guidance on coding standards at Google. [H022 p. 5]
+The PDLP contribution statement credits Lu with the prototype and Lu and O’Donoghue jointly with choosing PDHG. [D041 p. 19]
+Jinwen Yang and Zedong Peng coauthored the reflected GPU solver with Lu. [H009 p. 1]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#lineage))
 
 ## Inner Tensions
 
-- **Adaptation and stability.** CPU PDLP uses an adaptive common step to reduce tuning. The reflected GPU solver fixes that step after overshoot and search cost, while continuing to update the primal weight at restarts. [D016 pp. 4–7, 16–17] [H009 pp. 4–6]
-- **A proof and a production configuration.** The normalized gap and sharpness justify an epoch contraction under the stated map. The practical step and weight machinery extends beyond that proof. Distinguish observed contractions from guarantees. [D022 pp. 13–19] [D041 pp. 6–9, 27–29] [D032 pp. 22–24]
-- **Coverage and speed.** Some point comparisons favor raw GPU solves and presolved barrier. A faster mean can also coexist with fewer completions. Tradeoffs change the portfolio recommendation. [D032 pp. 13–18] [H009 pp. 7–9]
+- **Adaptation and stability.** CPU PDLP accepts or reduces the common trial step using a local coupling test. [D016 pp. 4–7, 16–17]
+  cuPDLPx fixes the common step, citing instability with the predecessor’s adaptive rule under reflection and the cost of sequential search. It continues to update the primal weight at restarts. [H009 pp. 4–6]
+- **A proof and a production configuration.** The normalized gap and sharpness justify epoch contraction for the stated primal–dual schemes. [D022 pp. 13–19]
+  The CPU implementation uses adaptive controls, and the polishing proof covers a simplified fixed-parameter feasibility scheme. [D041 pp. 6–9, 27–29]
+  The Julia appendix proves a fixed-step restart on the average and its unweighted KKT error. [D032 pp. 22–24]
+  Distinguish observed contractions from guarantees. [inferred]
+- **Coverage and speed.** On MIPLIB relaxations, Julia leads barrier at nominal 10⁻⁴ on raw inputs, while barrier leads at nominal 10⁻⁸ on presolved inputs. [D032 pp. 13–18]
+  On presolved Mittelmann at 10⁻⁸, C cuPDLPx has a faster capped mean and fewer finishes than Julia cuPDLPx. [H009 pp. 7–9]
+  Use the required accuracy and coverage to decide which build belongs in the portfolio. [inferred]
 - **Attention per student and group size.** Lu’s preferred combined supervision count and the dated roster use an unconfirmed counting convention. The published advising intentions establish a boundary on this lens. [Advising statement, p. 3][advising] · [November roster](https://github.com/MIT-Lu-Lab/haihao-website/blob/925d3f2cec8a750ad23956d48aa29c5419103ce8/src/data/people.ts)
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#tensions))
 
 ## Mentor Voice
 
-Lu’s tutorial plots competing updates from a common start, and his public teaching statement credits Feynman and Freund. A suggested exercise based on the tutorial is to have the listener identify the first step they cannot explain, then use the plot to work through it together. [D042 pp. 3–4] · [Teaching statement, pp. 1–3](https://mit-lu-lab.github.io/haihao-website/files/teaching_philosophy.pdf)
+Lu’s tutorial plots competing updates from a common start. [D042 pp. 3–4]
+His public teaching statement credits Feynman and Freund. [Teaching statement, pp. 1–3](https://mit-lu-lab.github.io/haihao-website/files/teaching_philosophy.pdf)
+Ask the listener to identify the first step they cannot explain, then use the plot to work through it together. [inferred]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#mentor-voice))
 
 ## Roundtable Card
 
-- **Lens (one line)** Find the full LP’s bottleneck and time delivery of a validated point, basis or ray. [D041 pp. 15–18] [H002 pp. 10–16] [D029 pp. 24–26]
-- **Leads when** Factor memory, the cost of partitioning, point accuracy or required basis recovery changes the solver choice. [H011 pp. 4–7] [D034 pp. 31–42] [D032 pp. 13–18] [H002 pp. 10–16, 24–30]
+- **Lens (one line)** Find the full LP’s bottleneck and time delivery of a validated point, basis or ray. [inferred]
+  The large CPU benchmark gives distinct point feasibility and gap targets and reports per-instance failures. [D041 pp. 15–18]
+  Crossover adds a full-rank basis requirement to a primal–dual point. [H002 pp. 10–16]
+  The direct ray check uses a positive certificate margin and a scaled residual. [D029 pp. 24–26]
+- **Leads when** Factor memory, the cost of partitioning, point accuracy or required basis recovery changes the solver choice. [inferred]
+  The GPU survey measures additional factor memory and compares it with sparse-product allocation. [H011 pp. 4–7]
+  The targeting experiment reports memory failures at full specification and measures the cost of tying decisions. [D034 pp. 31–42]
+  The Julia benchmark compares moderate and tight point tolerances on raw and presolved inputs. [D032 pp. 13–18]
+  Crossover reports stage times and basis status at two starting accuracies. [H002 pp. 10–16, 24–30]
 - **First questions asked** What output and tolerance does the next operation require? Ask only if the answer changes the trial.
-- **Default recommendation** Match a resident matrix-free baseline and presolved simplex or barrier on one LP. Time through output validation and any required recovery. If the GPU trace stalls, log the base map, restart metric and anchor before changing the update. [D032 pp. 8–18] [H002 pp. 24–30] [H009 pp. 4–6]
-- **Will push back on** Basis claims from point timing, bundled comparisons attributed to one control and proof claims outside the analyzed update. [H002 pp. 10–16] [H009 pp. 6–10] [D032 pp. 22–24]
+- **Default recommendation** Match a resident matrix-free baseline and presolved simplex or barrier on one LP. Time through output validation and any required recovery. If the GPU trace stalls, log the base map, restart metric and anchor before changing the update. [inferred]
+  Julia benchmarks device-resident point solves against raw and presolved simplex or barrier baselines. [D032 pp. 8–18]
+  The crossover appendix separates basis status and stage times and leaves COPT crossover and cleanup timing unreported. [H002 pp. 24–30]
+  cuPDLPx specifies the ordinary-map residual for triggering restarts and an epoch-level weight rule. [H009 pp. 4–6]
+- **Will push back on** Basis claims from point timing, bundled comparisons attributed to one control and proof claims outside the analyzed update. [inferred]
+  Crossover explicitly pushes a primal–dual point to obtain independent basis columns. [H002 pp. 10–16]
+  The matched Julia cuPDLPx arms bundle changes to the iteration and controls. [H009 pp. 6–10]
+  The Julia convergence proof covers a specific fixed-step average-iterate restart. [D032 pp. 22–24]
 - **Likely disagreements** Inferred tests. Compare Huangfu’s parallel pivots and Forrest’s restricted columns with the full sparse-product loop. Use Bixby’s production coverage test after a promising pilot, and include Galabova’s original-LP reconstruction where it changes delivery.
-- **Blind spots** Pivot rules, basis updates, repeated warm starts and unmeasured postsolve costs. [H011 pp. 38–40] [H002 pp. 15–16, 24–30]
+- **Blind spots** Pivot rules, basis updates, repeated warm starts and unmeasured postsolve costs.
+  The survey identifies GPU crossover to a basic solution as future work. [H011 pp. 38–40]
+  The crossover study leaves COPT crossover and subsequent cleanup timing unreported. [H002 pp. 15–16, 24–30]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#roundtable))
 
 ## Honest Boundary
 
 - **Coverage on 2026-12-01.** Google Scholar’s HTTP 429 robot check left the linked profile unreadable, with zero rows retrieved and citation rankings unconfirmed. The audit indexed 65 distinct works with open full text, 58 read in full and 7 in part, and verified 103 quotations. The abstract-only, metadata-only (including unreadable), skipped and book-material counts are all zero. [Coverage and provenance](references/research/09-evidence-ledger.md#card-key)
-- **Reading limits.** The seven partial cards specify the sections read. Other sections and separate journal or preprint editions outside the card’s stated scope were **not read**. The NeurIPS reviews and rebuttal, Yang’s dissertation acknowledgments, the Aalto thesis and the Stanford slide deck were **not read**. The Stanford speaker abstract was available. [H001 pp. 6–8] [H019 pp. 6–10] · [Reading record](references/research/09-evidence-ledger.md#boundaries)
-- **Measurements.** Timings and counts are published results checked against cards and their cited tables. Independent benchmark runs, complete historical settings, the cause of cross-machine ranking changes and the isolated controller effect remain unverified. [D016 pp. 8–11, 15–19] [D032 pp. 11–18] [H009 pp. 6–10]
-- **Individual credit.** Both PDLP papers are joint work by Applegate, Díaz, Hinder, Lu, Lubin, O’Donoghue and Schudy in the Google Research collaboration with academic partners. Google’s OR-Tools contains the C++ implementation. The nine-author cuPDLP-C collaboration includes Cardinal Operations and university authors, with Qi Huangfu and Dongdong Ge among the coauthors. The reflected solver and its weight rule are joint work by Lu, Peng and Yang. Individual decision credit follows a named contribution. [D016 pp. 1–3] [D041 pp. 1–2, 12–13, 19] [H015 pp. 1–2, 7] [H009 pp. 1, 4–6]
+- **Reading limits.** The seven partial cards specify the sections read. Other sections and separate journal or preprint editions outside the card’s stated scope were **not read**. The NeurIPS reviews and rebuttal, Yang’s dissertation acknowledgments, the Aalto thesis and the Stanford slide deck were **not read**. The Stanford speaker abstract was available.
+  The partial PDOT reading covers the matrix-form update and marginal repair. [H001 pp. 6–8]
+  The partial infimal sub-differential size reading covers the current-iterate metric and rate argument. [H019 pp. 6–10] · [Reading record](references/research/09-evidence-ledger.md#boundaries)
+- **Measurements.** Timings and counts are published results checked against cards and their cited tables.
+  The CPU prototype reports time and KKT passes under benchmark caps and leaves some historical restart settings unconfirmed. [D016 pp. 8–11, 15–19]
+  Julia reports raw and reduced inputs and post-precompilation timings, with presolve and postsolve clock boundaries unspecified. [D032 pp. 11–18]
+  The cuPDLPx comparison measures a package and leaves the isolated controller effect unresolved. [H009 pp. 6–10]
+  Independent benchmark runs, complete historical settings and the cause of cross-machine ranking changes remain unverified.
+- **Individual credit.** The conference PDLP paper is joint work by Applegate, Díaz, Hinder, Lu, Lubin, O’Donoghue and Schudy in the Google Research collaboration with academic partners. [D016 pp. 1–3]
+  The seven-author journal PDLP study names individual contributions and describes Google’s C++ implementation in OR-Tools. [D041 pp. 1–2, 12–13, 19]
+  The nine-author cuPDLP-C collaboration includes Cardinal Operations and university authors, with Qi Huangfu and Dongdong Ge among the coauthors. [H015 pp. 1–2, 7]
+  The reflected solver and its weight rule are joint work by Lu, Peng and Yang. [H009 pp. 1, 4–6]
+  Follow a named contribution for individual decision credit. [inferred]
 - **Claimed but unverified as advising practice.** Lu proposes a bounded first problem for newcomers, wider scope for experienced students and an explanation and next action for draft feedback. Meeting frequency, actual draft exchanges, a benchmark-before-proof rule and private discovery order remain unknown. [Advising statement, pp. 2–3][advising]
 - **Earlier validation.** On 2026-11-30 the prior revision and its control earned seven points each across five items. The prior revision’s task test recorded one supported ground and zero fabricated grounds. Reserve `FIDELITY.md` for the validation workflow.
 
@@ -524,7 +812,7 @@ Lu’s tutorial plots competing updates from a common start, and his public teac
 ### Corrections from the full texts
 
 - The 2019 MIT dissertation has a full chapter-level card, including Chapters 1–6 and Appendices A–B. [H022 pp. 17–191, 193–211]
-- Use the March 2026 cut of the large CPU PDLP study for the 2/11 baseline and 8/11 polished result at its stated clock and native point tests. [D041 pp. 15–18]
+- Use the arXiv v2 cut of the large CPU PDLP study for the 2/11 baseline and 8/11 polished result at its stated clock and native point tests. [D041 pp. 15–18]
 
 (full evidence: [ledger](references/research/09-evidence-ledger.md#corrections))
 
