@@ -1,0 +1,242 @@
+[
+  {
+    "id": "D014",
+    "year": "2021",
+    "title": "Generalized Stochastic Frank–Wolfe Algorithm with Stochastic 'Substitute' Gradient for Structured Convex Optimization",
+    "read_level": "full",
+    "contribution": "Lu and Freund obtain a deterministic-style accuracy exponent for structured stochastic Frank–Wolfe by maintaining a substitute gradient with an exact coordinate mirror-descent interpretation (pp. 4–8, 9–18).",
+    "problem_entry": "Close the accuracy-exponent gap in both sample-gradient and linear-oracle calls for finite-sum loss with linear predictions (pp. 1–2, 5–8).",
+    "key_idea": "Maintain predictions and the associated gradient aggregate by one sampled row while averaging regularized linear-oracle outputs (Algorithm 1, pp. 3–5).",
+    "assumptions": "Finite-sum linear prediction, smooth strictly convex scalar losses, bounded convex regularizer domain and attainable linear-plus-regularizer oracle. The geometric rate uses relative coordinate smoothness obtained from strong convexity of the regularizer (pp. 1–3, 5, 16–18).",
+    "proof_devices": [
+      "Use conjugate inverse gradients and the scalar mirror-step optimality condition to couple primal predictions and dual coordinates under the same draws (Proposition 2.1 and Lemma 2.1, pp. 9–12).",
+      "Maintain the aggregate with one row correction in O(p) work outside the linear oracle after O(np) initialization (Algorithm 1, pp. 4–5).",
+      "Combine the bounded prediction radius, Tseng's Bregman three-point inequality and an exact saddle expansion with linear weights to telescope the expected gap (Theorem 3.1, pp. 12–16, 25).",
+      "Use relative coordinate smoothness, separable Bregman differences and monotone dual ascent with geometric weights to control an averaged primal and last dual iterate (Theorem 3.2, pp. 17–20, 25–26)."
+    ],
+    "experiments": "Four of ten ℓ1-constrained LIBSVM logistic instances shown. GSFW, SCGS, SFW, SVRF and SCGM compared by sample gradients and linear-oracle calls. At 10⁻⁵, deterministic FW uses fewer oracles on all four and fewer sample gradients on gisette (pp. 21–24).",
+    "positioning": "Randomizes Bach's primal–dual equivalence and relates it to stochastic dual coordinate ascent for regularizers with and without strong convexity (pp. 6–10, 26–27).",
+    "writing": "Develops intuition from the gradient's row decomposition, puts the n factor next to the accuracy exponent and carries both work measures into the figures (pp. 4–8, 22–24).",
+    "limits_future": "The guarantee needs finite-sum linear prediction and a cheap generalized linear oracle. Sample size changes the ranking, stronger convergence uses stronger curvature, and accelerated dual updates may lack a natural primal interpretation (pp. 7, 14, 16–21).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The costly operation is a full empirical gradient. A linear prediction cache replaces it with one row correction while keeping the linear oracle.",
+        "pages": "pp. 3–6"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The dual coordinate update can run independently of the primal average kept for a certificate. The experimental best-observed objective and the theorem's primal–dual gap provide different information about solution accuracy.",
+        "pages": "pp. 5, 10, 14, 18, 22–24"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Cache the transformed state",
+        "evidence": "The loss derivative of a cached scalar prediction supplies a single row correction to the exact aggregate. Conjugacy gives that cache an exact dual trajectory.",
+        "pages": "pp. 4–5, 9–12"
+      }
+    ],
+    "transferable": [
+      "Cache scalar predictions and maintain the aggregate by a derivative difference times one data row. Budget the full initialization, sample update and linear oracle separately (pp. 4–5).",
+      "Verify a proposed stochastic update by deriving the scalar dual mirror condition and checking both representations on the same index draws (pp. 10–12).",
+      "At a fixed accuracy, report both work counts and retain failures. Declare the source of the reference objective (pp. 22–24)."
+    ],
+    "coauthors": "Robert M. Freund (joint work, p. 1).",
+    "quotes": [
+      {
+        "text": "Note that the computations in Algorithm 1 are minimally affected by the dimension n.",
+        "page": 5
+      },
+      {
+        "text": "GSFW does not necessarily dominate (nor is it dominated by) these other methods",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "D015",
+    "year": "2021",
+    "title": "Nearly Optimal Linear Convergence of Stochastic Primal-Dual Methods for Linear Programming",
+    "read_level": "full",
+    "contribution": "Lu and Yang combine variance reduction and fixed-length restarts to obtain high-probability linear convergence on standard-form LPs and develop a constant-cost non-snapshot coordinate implementation (pp. 8–17, 23–25, 34–35).",
+    "problem_entry": "Replace full LP matrix products with cheap stochastic work while retaining high-accuracy convergence despite drift beyond a bounded sharp region (pp. 1–5).",
+    "key_idea": "Restart loopless variance-reduced extragradient from the average of its extrapolated points and prove contraction by containing each restart with high probability (pp. 8–17).",
+    "assumptions": "Solvable composite convex–concave problem with an unbiased mean-square Lipschitz oracle. Standard LP has a Hoffman sharpness bound on bounded regions. Unconstrained consistent bilinear problems have global singular-value sharpness (pp. 2, 5, 8, 15).",
+    "proof_devices": [
+      "Use a two-state Lyapunov function to bound expected drift and the localized gap of an averaged extragradient block (Lemma 1–3, pp. 9–12).",
+      "Embed a random-centered gap ball in an anchor-centered ball. Apply Markov and condition on the sequence of localization and contraction events (Theorems 2–3, pp. 10–17).",
+      "Build a two-block bilinear hard example with a tridiagonal Gram matrix and a geometric solution tail outside the exact-and-sampled gradient span (Theorem 4, pp. 18–21).",
+      "Choose squared-entry sampling and implement timestamped lazy affine and clipped updates with geometric sums for averages between full snapshots (Oracle IV and Appendix A.3, pp. 23–25, 34–35)."
+    ],
+    "experiments": "Three generated 1,000-by-1,000 games and six MIPLIB 2017 root LPs compare Oracle-II RsEGM, sEGM, REGM and, for games, EG-Car+19. Metrics are gap or KKT residual against gradient-equivalent work. Oracle IV has no numerical comparison in §6 (pp. 25–28).",
+    "positioning": "Combines Alacaoglu–Malitsky variance reduction with Applegate et al. restart and sharpness, and scopes the SPDHG comparison to its proved global regime (pp. 5–9, 28–29, 35–36).",
+    "writing": "Puts per-step cost, iteration complexity and total flops in adjacent columns, including full snapshots and separate geometry-dependent rows (pp. 2–4, 21–25).",
+    "limits_future": "The proved LP schedule uses sharpness, starting distance and confidence inputs. Near-optimality is log-factor and class-specific. Coordinate implementation and wall-clock benefits are not measured in §6 (pp. 10–11, 15–21, 25–28, 34–36).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "The restart anchor is the averaged extragradient point after a fixed budget. The normalized gap is a proof device for contraction and is not evaluated to trigger the restart.",
+        "pages": "pp. 8–17"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "The LP plots distinguish onset and eventual slope. The authors compare those visually without a variable-identification event or a local active-set theorem.",
+        "pages": "pp. 26–28"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "The authors price replacement of full matrix products by row/column or entry work and keep full snapshot costs in the total flop comparison.",
+        "pages": "pp. 2–4, 21–25, 34–35"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Control drift before applying a local error bound",
+        "evidence": "Intersect progress with a bound on anchor displacement, compare the random gap ball with a fixed one, then budget failure over restarts to keep LP sharpness valid.",
+        "pages": "pp. 12–17"
+      }
+    ],
+    "transferable": [
+      "Check the sharpness hypothesis on an explicit ray before adopting a global stochastic rate (pp. 8, 15, 33–34).",
+      "Translate the most common unsampled step into an affine recurrence, derive its clipped closed form and accumulate its geometric sum only when refreshing state (pp. 34–35).",
+      "Record when each LP trace first settles into linear convergence and its later slope. Keep gradient-equivalent work and wall-clock results distinct (pp. 26–28)."
+    ],
+    "coauthors": "Jinwen Yang (joint work, p. 1). The authors credit Warren Schudy with proposing and discussing the efficient coordinate-oracle update (p. 27).",
+    "quotes": [
+      {
+        "text": "The key is to show that the iterates stay in a bounded region with a high probability, thus we can utilize the sharpness condition of LP.",
+        "page": 15
+      },
+      {
+        "text": "REGM has competitive performance with linear convergence, but RsEGM enables earlier triggers of linear convergence and a faster eventual rate in general.",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "id": "D016",
+    "year": "2021",
+    "title": "Practical Large-Scale Linear Programming using Primal-dual Hybrid Gradient",
+    "read_level": "full",
+    "contribution": "The seven-author PDLP team combines matrix-free PDHG with adaptive steps, normalized-gap restarts, primal-weight updates, diagonal scaling and presolve, and measures the result at LP accuracy (pp. 1–2, 4–11, 16–25).",
+    "problem_entry": "Address first-order tailing-off at traditional LP accuracy and seek a method whose core operations fit problems that stress factorization (pp. 1–3, 8–11).",
+    "key_idea": "Retain sparse products and cheap projections while combining adaptive step size, gap-triggered restarts, weight updates at restarts and diagonal preprocessing (pp. 3–7).",
+    "assumptions": "Mixed equality and inequality LP with finite or infinite box bounds and coordinatewise projections. The tests use primal–dual solvable instances and the MIPLIB development set restricts nonzeros and numerical tags (pp. 3, 8, 15–16).",
+    "proof_devices": [
+      "Reparameterize the PDHG step by a common step and primal weight, then backtrack against the local weighted coupling inequality (pp. 3–5).",
+      "Compare current and step-weighted average normalized gaps and control the maximum restart-block length. Smooth the displacement ratio in log space (pp. 4–6).",
+      "Use a change of scale and induction on scaled projections to prove initialization equivariance in the simplified case (Appendix A, p. 15).",
+      "Compose Ruiz and Pock–Chambolle diagonal scaling and reconstruct reduced costs by projection before applying Eq. (6) to the tested LP (pp. 3, 7–8, 21)."
+    ],
+    "experiments": "Single-threaded GCP and Xeon tests on 383 MIPLIB relaxations, 56 held-out LPs, Netlib and PageRank. One-hour SCS 2.1.3 comparison at 10⁻⁸ yields 334 versus 156 MIPLIB solves and 106.4 versus 675.3 s shifted means. Gurobi 9.0.1 usually wins. Separate ablations and memory-scaling cases disclose limits and losses (pp. 8–11, 16–28).",
+    "positioning": "Builds on Chambolle–Pock and LP sharpness, imports conventional presolve and equilibration, compares practical restart and step rules to proof-driven variants, and frames a solver portfolio role (pp. 2–7, 9–11, 16–21).",
+    "writing": "Pairs cumulative progress with separate ablations, states the selected-case rule in Table 1, and releases run settings with the costs and exceptions (pp. 9–11, 16–30).",
+    "limits_future": "The adaptive step and weight combination lacks a convergence proof. Some comparisons use reduced LPs and solver-native accuracy. Exact PageRank run limits are unconfirmed because Appendix G.6 and Table 2 disagree (pp. 4, 7–11, 28).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "This is the CPU precedent. Compare current and averaged candidates with the normalized gap, check every 40 iterations and use a long-block safeguard to keep updating the weight.",
+        "pages": "pp. 4–6"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The team specifies three numerical point tests and reconstructs reduced costs. The common presolved inputs and disabled barrier crossover define the scope of the comparison.",
+        "pages": "pp. 7–9, 11, 28"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Use matrix products and a sparse PageRank reformulation, then show factor storage, time and the competing matrix-free result on the same family.",
+        "pages": "pp. 2–3, 9–11, 22"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Preserve dependent updates in an ablation",
+        "evidence": "With restart disabled, the team still updates primal weights at powers of two, where artificial restarts would have triggered. This avoids turning off two linked controls in the same arm.",
+        "pages": "p. 19"
+      }
+    ],
+    "transferable": [
+      "In a restart ablation, preserve the primal-weight updates on a disclosed independent clock and compare no restart, a proof-oriented rule and the final implementation (pp. 18–19).",
+      "Check both accuracy targets with the same absolute and relative tolerances, charge inner matrix products, and report solved counts beside cap-imputed shifted means (pp. 8–9, 24–28).",
+      "For a PageRank-style dense rank-one term, use the normalization equality to reduce its product to a constant before assembling the constraint matrix (Appendix D, p. 22).",
+      "Report which runs used a per-instance hindsight policy and include the globally tuned comparator at the same budget (Appendix C.1, pp. 16–17)."
+    ],
+    "coauthors": "David L. Applegate, Mateo Díaz, Oliver Hinder, Miles Lubin, Brendan O’Donoghue and Warren Schudy. This is joint work by the seven authors with Google Research, academic and DeepMind affiliations. The tested software is the Google Research FirstOrderLp.jl prototype (pp. 1, 8).",
+    "quotes": [
+      {
+        "text": "The algorithm as a whole has no convergence guarantee, although some individual enhancements do",
+        "page": 4
+      },
+      {
+        "text": "Although, for most instances, Gurobi outperforms PDLP, we found problems for which PDLP exhibits moderate to significant gains.",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "D017",
+    "year": "2021",
+    "title": "Regularized Online Allocation Problems: Fairness and Beyond",
+    "read_level": "full",
+    "contribution": "Balseiro, Lu and Mirrokni preserve hard budgets while optimizing a concave aggregate regularizer via online dual descent with optimal-order square-root regret under the stated stochastic model (pp. 4–8).",
+    "problem_entry": "Accommodate delivery fairness and other cumulative objectives in stochastic online allocation while competing with the hindsight optimum under hard budgets (pp. 1–5).",
+    "key_idea": "Dualize average consumption, use prices to score each request and the ideal consumption, and update from their difference while a separate budget check determines the implemented action (pp. 5–7).",
+    "assumptions": "Unknown i.i.d. finite-support requests, nonnegative consumption, compact convex actions with a zero action, budgets proportional to horizon, and boundedness and Lipschitz conditions for the regret proof (pp. 4, 7).",
+    "proof_devices": [
+      "Separate conjugates give a dual upper bound and unbiased proposed-versus-ideal consumption subgradient. A remaining-resource check and void action preserve hard feasibility (Proposition 1 and Algorithm 1, pp. 5–7).",
+      "Use budget weights and slack variables to compress the max–min price-domain projection to a QP of linear constraint count (Proposition 2 and §3, pp. 6–7).",
+      "Pair complementary slackness up to resource depletion with online descent and a conjugate comparison. Balance the step-size terms in Theorem 1 (pp. 7–8)."
+    ],
+    "experiments": "Twelve-advertiser display allocation from a fitted model compares fairness weights including zero across horizons, with a CVXPY QP, dual upper-bound regret proxy, 100 trials and 95% regions. Weight 0.01 roughly doubles minimum fill at about 4% reward cost (pp. 8–9).",
+    "positioning": "Extends Balseiro et al.'s dual descent to nonseparable rewards, classifies hard and soft budgeting models, and changes the stopping analysis to allow negative prices (pp. 2–4, 7).",
+    "writing": "Derives the knob and the changed dual domain from concrete operational regularizers and reports the price of fairness in the underlying reward units (pp. 1–2, 5–9).",
+    "limits_future": "The theorem covers the specified i.i.d. model and horizon-scaled budgets. The experiment uses a dual regret bound and one fairness application. Nonstationary and adversarial arrivals are future work (pp. 4, 7–9).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "This online convex allocation analog uses conjugacy to avoid periodically solving a growing history problem. The dual projection becomes the computational object to simplify.",
+        "pages": "pp. 2–4, 6–7"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The deployable object is a sequence of budget-feasible actions, and the evaluation separately reports payoffs and a dual-based regret estimate.",
+        "pages": "pp. 4, 6–8"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Separate the feasibility filter from the learning signal",
+        "evidence": "Use the proposed action in the unbiased subgradient, even when the budget rule requires the implemented action to be zero. Complementary slackness handles the depletion time in the proof outline.",
+        "pages": "pp. 6–8"
+      }
+    ],
+    "transferable": [
+      "Use a separate remaining-capacity check and record both the unconstrained-by-budget proposal and the actual accepted action. Only the latter updates inventory (Algorithm 1, pp. 6–7).",
+      "For max–min prices, scale each coordinate by its resource budget and represent the sum of negative parts with one slack per resource before calling a QP (derived from Proposition 2 and §3, pp. 6–7).",
+      "Sweep objective weights including zero and show confidence regions in the original two outcome metrics. Declare the direction of any offline proxy (pp. 6, 8–9)."
+    ],
+    "coauthors": "Santiago R. Balseiro and Vahab S. Mirrokni (joint work). The author line marks equal contribution for Balseiro and Lu (p. 1).",
+    "quotes": [
+      {
+        "text": "utilizing the complementary slackness condition to control the performance up to the stopping time.",
+        "page": 3
+      },
+      {
+        "text": "we can double the max-min fairness while sacrificing only about 4% of the reward",
+        "page": 8
+      }
+    ]
+  }
+]

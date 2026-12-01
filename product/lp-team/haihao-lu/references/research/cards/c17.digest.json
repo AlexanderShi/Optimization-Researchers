@@ -1,0 +1,108 @@
+[
+  {
+    "id": "D043",
+    "year": "2026",
+    "title": "Fair Property Tax: Reducing Regressivity in Machine-Learning Valuation",
+    "read_level": "full",
+    "contribution": "Acevedo Villena, Lu, Wagner and Sparer derive two slope-guided LightGBM losses and report lower measured regressivity at moderate penalties with essentially unchanged price-scale accuracy in the Cook County study (pp. 1–2, 10–12, 21–27).",
+    "problem_entry": "Ordinary LightGBM improves price-scale fit over a linear research model while steepening the regressive valuation-ratio trend, motivating a loss change within the assessor's existing learner (pp. 2, 7–10).",
+    "key_idea": "Direct squares the covariance of log-ratio error with log price, and the Jensen upper bound yields Surrogate weights 1 + ρ times squared centered log price, adding a dispersion cost for the individual covariance contributions (pp. 10–12).",
+    "assumptions": "Verified sales with positive prices proxy latent value and supply the log-price target for a fixed tree learner. The slope requires nonzero log-price variance, the population identity requires a finite second moment and the exact paths use a fixed linear prediction space (pp. 5, 10, 12–13, 32–36).",
+    "proof_devices": [
+      "Jensen bound and variance decomposition of the sale-level covariance contributions (pp. 11–12).",
+      "Rank-one Direct curvature and exact gradient with a diagonal Hessian supplied to LightGBM, plus a centered-label and feature-subsampling parity audit at ρ = 0 (pp. 11, 36–37).",
+      "Law of total variance to expose residual–outcome association in a Bayes predictor (pp. 32–33).",
+      "Projected normal equations for Direct's scalar covariance shrinkage and Surrogate's weighted projection, with residual orthogonality giving a second-order squared-error cost (pp. 33–36)."
+    ],
+    "experiments": "Seven chronological validation folds, 38,290 held-out and 26,641 forward sales, 82 positive penalties per objective, and native, custom-origin, linear and post-hoc comparators. At the Surrogate Nash choice, |PRB| falls 48.6% and 39.4% and log RMSE rises 3.1% and 1.7%, respectively. Later cost-limit breaches and external-county losses are reported. LightGBM release, hardware and thread counts are unspecified (pp. 13–25, 36–40, 53–56).",
+    "positioning": "Credits the existing assessment slope and earlier residual–outcome correction, and contrasts the fixed-learner objective experiment with the K-segment model of Candogan, Han and Lu (pp. 3–4).",
+    "writing": "Uses a baseline accuracy–ratio conflict to motivate the objectives, labels diagnostic reference ranges and follows full penalty paths with matched development slopes and sensitivity to valuation level (pp. 1–10, 15–25, 48–51).",
+    "limits_future": "The public CCAO integration is separate from the Python research study. Persistent low-price overvaluation, proxy and sales-sample limitations, a retrospective external filter and stored-prediction uncertainty qualify the findings. Future work includes testing the Direct option within the office's workflow (pp. 4, 25–27, 37, 48–51, 54–56, 60).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The mechanism is the log-ratio slope. Assessor-facing ratio and dispersion measures, shape checks, and development cost limits are tested separately on later sales.",
+        "pages": "pp. 6–7, 10–12, 18–23"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Compare at a matched correction target",
+        "evidence": "Match fitted Direct and Surrogate models and an affine post-hoc comparator on the development slope, compare their later errors, and record unattained targets beyond common support.",
+        "pages": "pp. 22–23, 47–50"
+      }
+    ],
+    "transferable": [
+      "Derive a cheap post-hoc baseline from a fixed-space proof, calibrate it on out-of-fold predictions at each target and compare it with retraining on later data (pp. 33–35, 47–50).",
+      "Check both a cross-fitted nonlinear-gap statistic and an equal-count binned ratio profile to catch a deepening local trough when the global diagnostic improves (pp. 16, 18, 32, 44–46)."
+    ],
+    "coauthors": "Nicolas Acevedo Villena (MIT), Michael Wagner and Timothy Sparer (Cook County Assessor’s Office), jointly with Haihao Lu (MIT Sloan, p. 1).",
+    "quotes": [
+      {
+        "text": "The training objectives do not optimize the full suite of evaluation measures.",
+        "page": 7
+      },
+      {
+        "text": "Raw ρ is not intrinsically portable across training samples.",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "H002",
+    "year": "2026",
+    "title": "A New Crossover Algorithm for LP Inspired by the Spiral Dynamic of PDHG",
+    "read_level": "full",
+    "contribution": "Liu and Lu derive a rotation-plus-drift representation for a fixed affine branch of PDHG and turn its null-space rays into directions for randomized optimal-basis recovery (arXiv v2, pp. 8–13, 20–23).",
+    "problem_entry": "The winding PDHG trajectory lacks a geometric explanation, and the first-order point it returns can require crossover for a caller that consumes an optimal basis (pp. 1–2, 10–11).",
+    "key_idea": "Damped rotation approaches a least-squares center while orthogonal drift advances the gap on the center ray. Use perturbed null-space directions in primal and dual optimal-face pushes, then complete the basis by rank (pp. 8–13).",
+    "assumptions": "Standard-form LP and a fixed common step below the reciprocal spectral norm for the phase model, a full-row-rank constraint matrix and exact primal–dual optimal input for the crossover theorem, and shifted slacks for general bounds in the prototype (pp. 4–6, 10–15, 23).",
+    "proof_devices": [
+      "SVD reduction of the affine PDHG map to damped two-by-two modes and identity on null spaces, with kernel projections removing stationary modes from the rotation (pp. 8–9, 20–21).",
+      "Least-squares normal equations for the center and orthogonal kernel projections for the drift, giving gap decrease along the center ray (pp. 8–9, 21–23).",
+      "Complementary slackness preserves optimality on the restricted face, while random OLS residual directions and ratio tests drive primal nullity down and dual rank up (pp. 11–13, 22–23).",
+      "Direct QR for the experimental OLS solves, followed by two LU decompositions for rank completion using the residual block (pp. 12–16)."
+    ],
+    "experiments": "100 selected NETLIB LPs, COPT 7.2 CPU cuPDLP-C starts, COPT crossover support comparator, and staged Julia crossover timings on an 8-core Apple M2 with unspecified thread count. Primal–dual optimal vertices number 95 at 10⁻⁸ and 76 at 10⁻⁶. Auxiliary LPs reduce OLS work but give 93 optimal or near-optimal vertices, five timeouts and two failures at 10⁻⁸ (pp. 15–16, 24–30).",
+    "positioning": "Extends the PDHG trajectory analysis beyond eventual nondegenerate behavior at the level of an affine phase and adapts Megiddo's optimal-face crossover framework, drawing on Ge et al. for auxiliary LPs (pp. 3–5, 11–14).",
+    "writing": "Shows a four-phase toy trajectory with a revisited partition, proves a closed form and uses the feasible-side center identity to explain the crossover directions before the algorithm (pp. 6–13).",
+    "limits_future": "The exact-input guarantee differs from finite-tolerance basis statuses. The v2 projection-branch condition needs checking even when endpoint labels agree, as shown by the one-step rational example in the card. OLS reuse, warm starts, GPU OLS and a matrix-free variant are future work (pp. 5–6, 8, 13–17, 20, 23).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Recovers a nonsingular optimal basis from a point and reports primal and dual acceptance at two input tolerances, with cleanup left as a separate cost.",
+        "pages": "pp. 10–13, 16, 24–30"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Transient phase labels can recur before final identification. Within-phase rotation is controlled by the singular values, while boundary events change the partition.",
+        "pages": "pp. 6–10, 20–21"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Turn a solver's drift into a feasible search direction",
+        "evidence": "Start at a feasible-side spiral center and perturb the cost or right-hand side to excite a null-space ray, then fix the bounds reached by the largest feasible step.",
+        "pages": "pp. 8–9, 11–13, 22–23"
+      }
+    ],
+    "transferable": [
+      "Project a continuous random cost onto the null space of the positively supported columns, choose the sign and hit a bound with a ratio test while preserving optimality on the restricted face (pp. 11–13, 22–23).",
+      "Complete the primal support from dual-tight columns by eliminating the existing support first, then selecting missing pivots in the leftover block (pp. 12–13)."
+    ],
+    "coauthors": "Tianhao Liu (Shanghai Jiao Tong University), jointly with Haihao Lu (MIT Sloan, p. 1).",
+    "quotes": [
+      {
+        "text": "The orthogonality between rotation and forward movement allows us to analyze their effects independently.",
+        "page": 7
+      },
+      {
+        "text": "Currently, all the OLS problems are solved independently from scratch.",
+        "page": 15
+      }
+    ]
+  }
+]

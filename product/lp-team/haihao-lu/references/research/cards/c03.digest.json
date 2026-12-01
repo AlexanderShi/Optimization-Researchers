@@ -1,0 +1,200 @@
+[
+  {
+    "id": "D006",
+    "year": "2018",
+    "title": "New Computational Guarantees for Solving Convex Optimization Problems with First Order Methods, Via a Function Growth Condition Measure",
+    "read_level": "full",
+    "contribution": "Freund and Lu use a structural objective floor and a growth bound to separate cold-start work from final-accuracy work in projected subgradient, smoothing and accelerated-gradient methods (pp. 2–5, 9–10, 17–18, 22–26).",
+    "problem_entry": "Generalize Renegar's transformed conic result to convex problems with a strict lower bound, targeting the standard subgradient guarantee's quadratic dependence on starting distance (pp. 1–5, 6–7, 9–10).",
+    "key_idea": "Track the ratio of the gap above a fixed floor to the corresponding gap at the outer anchor, then restart from the successful candidate while keeping the base first-order update (pp. 8–9, 17–18, 22–23).",
+    "assumptions": "Convex minimization over a closed convex set with an attained optimum, Euclidean projection and known strict objective floor. The relevant branches assume finite growth constant for analysis, Lipschitz objective or gradient, and explicit approximation and curvature bounds for smoothing (pp. 2–7, 16–17, 22, 25–26).",
+    "proof_devices": [
+      "Substitute the growth bound for distance in the base subgradient estimate, then count early geometric contractions and the tighter ending phase separately (Propositions 3.1–3.8, pp. 10–14).",
+      "For known optimum value, analyze the standard Polyak step by grouping best-objective iterates at geometric hitting times (Theorem 3.2, pp. 14–16).",
+      "Bound the smoothed accelerated iterate against a sublevel set containing the original optimizers and then add the smoothing bias (Proposition 3.9, pp. 18–19).",
+      "Reuse the same coarse-cycle and fine-accuracy counting lemma for simultaneous smoothing and single-track acceleration (Propositions 3.12–3.14, pp. 20–24, 26–27)."
+    ],
+    "experiments": "none",
+    "positioning": "Builds on Renegar's conic restart ideas, compares per-iteration projection with scalar root finding in his lifted general method, and relates the growth constant to weak sharp minima (pp. 3, 5, 8, 15–18, 28).",
+    "writing": "Draws the shifted distance lower estimator before stating the algorithms and prints a ratio of iteration guarantees to identify the cold-start regime (Fig. 1 and Eq. (10), pp. 3–4, 9–10).",
+    "limits_future": "Finite growth is needed for the bound and can fail. The target depends on the optimal value. The conversion to starting distance in Eq. (22) fails for a general constrained minimizer, as checked with a constrained quadratic (pp. 2–4, 22–23).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "The monitored state is the next anchor candidate, and the restart statistic is the objective gap above a fixed structural floor.",
+        "pages": "pp. 8–9, 17–18, 22–23"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "The cold-start and final-accuracy costs are separate terms, with phases defined by progress in objective value.",
+        "pages": "pp. 9–14, 18–24"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Run a coarse restart track beside the target-accuracy track",
+        "evidence": "Algorithms 3 and 4 use a common outer anchor for coarse and target-accuracy subgradient or smoothing tracks and count both tracks' work.",
+        "pages": "pp. 8–14, 17–22"
+      }
+    ],
+    "transferable": [
+      "Set the coarse smoothing level from the observed gap at the anchor and multiply it by the target relative tolerance for the fine track. Run both from the same point and test restart on the original objective (pp. 17–19).",
+      "Count both projected subgradient updates or both accelerated iterations each time the inner loop advances. Include work on iterates discarded at restart (pp. 8–9, 18, 22)."
+    ],
+    "coauthors": "Robert M. Freund (joint work, p. 1).",
+    "quotes": [
+      {
+        "text": "It is best to think of this lower bound as a structural lower bound that is easily connected to known properties of the function f(·).",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "D007",
+    "year": "2018",
+    "title": "Relatively Smooth Convex Optimization by First-order Methods, and Applications",
+    "read_level": "full",
+    "contribution": "Lu, Freund and Nesterov use relative curvature to analyze primal gradient and dual averaging, and show how a log-barrier reference gives a tractable step and an iteration guarantee for D-optimal design (pp. 4–6, 10–11, 14–20).",
+    "problem_entry": "Uniform gradient Lipschitz constants can fail or remain enormous after sublevel restriction, as shown by a scalar log barrier plus a quadratic and by log-determinant design (pp. 1–3, 9–10).",
+    "key_idea": "Bound the linearization error relative to a Bregman divergence generated by a reference function that keeps the linear-plus-reference update tractable (pp. 4–6, 10–11, 14–16).",
+    "assumptions": "Smooth convex objective on the relevant interior of a finite-dimensional convex feasible set, differentiable convex reference with solvable linearized step, and positive relative strong convexity for geometric decay. D-optimal design uses a full-row-rank matrix and simplex weights (pp. 1, 4–6, 9–11, 14–16, 19).",
+    "proof_devices": [
+      "Convexity of Lh − f, Hessian domination or gradient monotonicity to certify relative smoothness (Proposition 1.1, pp. 4–5).",
+      "Bregman three-point property and a weighted telescope for primal gradient, plus a running lower-model potential for dual averaging (pp. 14–17).",
+      "Orthogonal projector and Schur product to bound the D-optimal Hessian by X⁻², with a scalar multiplier for the log-barrier step (pp. 10–11).",
+      "Interior convex combination of the optimum and the start to bound the comparator's barrier divergence and objective bias (pp. 19–20)."
+    ],
+    "experiments": "none",
+    "positioning": "Credits the shared primal gradient structure of NoLips and PGA-B, gives a symmetry-independent step and analysis, and adds relative strong convexity and dual averaging (pp. 3–4, 14–17).",
+    "writing": "Shows motivating curvature failures and constructs the reference and update first, then returns to D-optimal design to apply the general theorem and price the dense operations (pp. 3, 7–14, 19–21).",
+    "limits_future": "Frank–Wolfe has the better total dense-arithmetic bound in the comparison. The authors leave relative acceleration, conjugate duality and the choice of reference open (pp. 18–21, 23).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The geometry choice changes the expensive kernel. The D-optimal example prices the scalar prox and dense gradient against a rank-one Frank–Wolfe update. This is also the evidence behind Research Heuristic 9.",
+        "pages": "pp. 6, 10–11, 19–23"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "To debug an unnecessarily loose curvature bound for a radial reference, recenter h and recompute L while keeping the same scalar subproblem. In Remark 2.3, recentering reduces the worked quartic's L from approximately 17.544 to 4 (p. 9).",
+      "To extend the primal proof to a nonsmooth composite term, put the same subgradient of P into the model and the reference divergence. It cancels in the algorithm and supplies the three-point proof at the new iterate (pp. 18, 21–23)."
+    ],
+    "coauthors": "Robert M. Freund and Yurii Nesterov (joint work, p. 1).",
+    "quotes": [
+      {
+        "text": "If we choose Lh(·) = f(·), the Hessian of the gap function is 0, but solving the subproblem (9) is as hard as solving the original problem (1).",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "D008",
+    "year": "2019",
+    "title": "'Relative Continuity' for Non-Lipschitz Nonsmooth Convex Optimization Using Stochastic (or Deterministic) Mirror Descent",
+    "read_level": "full",
+    "contribution": "Lu proves deterministic and stochastic mirror descent bounds using relative control of squared subgradient size and constructs explicit references for regularized SVM and ellipsoid intersection (pp. 6–14, 14–20).",
+    "problem_entry": "Use the unbounded subgradients in regularized hinge loss and a maximum of convex quadratics to test the uniform-Lipschitz assumption in mirror descent (pp. 1–4, 17–19).",
+    "key_idea": "Bound squared subgradient size or its conditional second moment by 2Dₕ(y,x)/‖y−x‖² times a constant and keep the ordinary mirror descent update (pp. 4–9).",
+    "assumptions": "Possibly nonsmooth convex objective on a possibly unbounded convex set, differentiable convex reference with a solvable linearized subproblem, conditionally unbiased stochastic subgradients with a relative moment bound, and positive relative strong convexity for the O(1/k) rate (pp. 3–5, 8, 12–14).",
+    "proof_devices": [
+      "Convert the relative norm bound to a norm-free one-step inequality with the dual-norm and arithmetic–geometric mean inequalities (Propositions 3.1 and 3.3, pp. 6–9).",
+      "Combine Tseng's three-point inequality, conditional expectation, telescoping and Jensen's inequality, then change the averaging weights under relative strong convexity (pp. 9–14).",
+      "Use a termwise radial Bregman lower bound to match a polynomial envelope on squared oracle size, then reduce the unconstrained prox to a monotone scalar equation (pp. 14–16)."
+    ],
+    "experiments": "none",
+    "positioning": "Nonsmooth companion to the joint relative-smoothness paper that reduces to the standard condition with a quadratic reference and specializes its guarantees to compare with Nedić and Lee (pp. 1–2, 6, 8, 11–13).",
+    "writing": "Separates the norm-based sufficient condition a practitioner can verify from the norm-free property actually used in proofs, then verifies it on the original motivating examples (pp. 6–7, 14–20).",
+    "limits_future": "Relative continuity and relative strong convexity can be difficult to establish with the same reference. For ellipsoid intersection, translating an additive objective gap into feasibility requires sufficient negative margin (pp. 12–14, 18–20).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The reference balances the oracle bound with the cost of the linearization subproblem. The radial scalar step allows the SVM example to use the original domain.",
+        "pages": "pp. 14–18"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The ellipsoid application needs nonpositive maximum violation, so the objective-gap tolerance must be translated into an actual feasibility test.",
+        "pages": "pp. 19–20"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Build a mirror map from a squared oracle envelope",
+        "evidence": "Choose the radial reference term by term from a polynomial moment bound, certify it by a Bregman lower bound, and retain a scalar update.",
+        "pages": "pp. 14–16, 18–19"
+      }
+    ],
+    "transferable": [
+      "For a finite-sum oracle, bound each sampled subgradient before averaging its squared norm. In SVM, the first and second empirical feature-norm moments become the cubic and quadratic reference coefficients (p. 18).",
+      "Use a known feasible value and the optimality conditions to produce two independent radius bounds for a projected baseline. Take their minimum as the radius used in the baseline analysis (pp. 17–18, 20)."
+    ],
+    "coauthors": "None (sole author, p. 1). Freund advised on drafts and positioning, and Nesterov suggested the ellipsoid example (pp. 19–20).",
+    "quotes": [
+      {
+        "text": "However, we use the definition (12) because it leads to easy verification of M-relative continuity in practical instances as is shown in Section 5.",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "D009",
+    "year": "2020",
+    "title": "Accelerating Gradient Boosting Machines",
+    "read_level": "full",
+    "contribution": "Lu, Karimireddy, Ponomareva and Mirrokni use a second, error-corrected learner fit for momentum to establish an O(M⁻²) empirical-loss guarantee and compare train and test loss at matched tree budgets (pp. 3–8, 11–18).",
+    "problem_entry": "Start from boosting as functional gradient descent and identify amplification of weak-learner fitting error when its prediction is reused in the momentum step (pp. 1–4, 12).",
+    "key_idea": "Fit the primary direction to the current pseudo-residual and fit the momentum direction to that residual plus a weighted previous fitting error (pp. 4–5).",
+    "assumptions": "Smooth convex training loss over the linear span of scalable base learners, positive minimal cosine angle Θ, step at most 1/σ and momentum at most Θ⁴/(4+Θ²). The fixed-length restart theorem also assumes strong convexity (pp. 2, 4–6).",
+    "proof_devices": [
+      "Exact-gradient auxiliary momentum and a telescoping error identity that leaves one weighted fitting remainder (pp. 5–6, 12–13).",
+      "Use the cosine angle to bound best-fit error and obtain sufficient descent from the mixed prediction vector (pp. 13–14).",
+      "Use a Lyapunov inequality plus geometric bounds on accumulated fitting errors to make every cumulative error sum nonpositive (pp. 15–18)."
+    ],
+    "experiments": "Compare CART GBM and AGBM on six LIBSVM data sets using training and test loss per tree, and include the one-fit VAGBM failure trace. Tuned runs use five 80/20 splits, fivefold tuning on training data, depth three, η=0.1 and nominal 30/50/100-tree budgets. Housing loses on mean test loss at every budget and diabetes loses at 100. Hardware, threads, library versions and timings are unreported (pp. 6–8, 11, 18–19).",
+    "positioning": "Combines Friedman's functional-gradient view, Nesterov momentum and Lu–Mazumder learner geometry, and tests the existing one-fit accelerated approach associated with Biau and Fouillen (pp. 1–3, 5, 7, 11–12).",
+    "writing": "Derives exact-fit acceleration as a prelude to the weak-learner correction, sketches the potential argument in the body and shows the one-fit failure before discussing held-out performance (pp. 3–8, 12–18).",
+    "limits_future": "The theory controls empirical loss and leaves generalization and accelerated second-order boosting open. The experimental momentum search extends past the theorem's cap, and substituting the printed schedule in the potential bound gives four times the prefactor stated in Theorem 4.1 (pp. 5–8, 11, 17–18).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Restarted boosting offers a fixed length from strong convexity or a trigger from an increase in training loss. The theorem is stated for the fixed-length option.",
+        "pages": "p. 6"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The evaluation aligns tree fits as the work unit and displays held-out loss alongside training loss.",
+        "pages": "pp. 7–8, 11"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Feed the last fitting error into momentum",
+        "evidence": "Use a separate corrected target for momentum so that the discrepancy between exact and fitted momentum telescopes to one current, scaled fitting remainder.",
+        "pages": "pp. 4–5, 12–17"
+      }
+    ],
+    "transferable": [
+      "In a matched-budget tuning trial, keep the training folds separate from the held-out split and record the extra search budget granted to a method with another parameter (pp. 8, 11).",
+      "Run the uncorrected update at a large and a smaller step and retain the full loss trace. The housing trial shows that an initially good slope can precede a plateau or divergence (p. 7, Fig. 2)."
+    ],
+    "coauthors": "Sai Praneeth Karimireddy (equal contribution with Lu), Natalia Ponomareva and Vahab Mirrokni (p. 1).",
+    "quotes": [
+      {
+        "text": "Using error-correction helps to correct the error from the past steps, ensuring that the error remains controlled.",
+        "page": 4
+      },
+      {
+        "text": "On test, all algorithms eventually overfit.",
+        "page": 7
+      }
+    ]
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "D029",
+    "year": "2024",
+    "title": "Infeasibility Detection with Primal-dual Hybrid Gradient for Large-scale Linear Programming",
+    "read_level": "full",
+    "contribution": "Applegate, Díaz, Lu and Lubin prove that fixed-step PDHG yields primal and dual infeasibility certificates from its displacement and give conditions under which competing ray estimates reach the target at different rates (arXiv v1 pp. 4–5, 13–26).",
+    "problem_entry": "The solver must return a certificate when the saddle point does not exist, so the authors ask whether one PDHG trajectory can provide it without an auxiliary feasibility run (pp. 1–3).",
+    "key_idea": "Periodically test successive differences, the current point divided by k and the running average scaled by 2/(k+1) for a Farkas ray (pp. 4, 13–15, 24–25).",
+    "assumptions": "Proof in standard form Ax = b, x ≥ 0 with fixed ητ‖A‖₂² < 1 and arbitrary feasibility status. The tail rate uses strict complementarity in a shifted feasible LP, while tests use Ax ≥ b and variable bounds (pp. 7–9, 13, 16, 18, 24–25).",
+    "proof_devices": [
+      "Schur complement for the PDHG resolvent metric M and firm nonexpansiveness (pp. 8–9).",
+      "Exact drifting comparison orbit and polyhedral displacement-range closure yield O(1/k) normalized bounds (pp. 10–13).",
+      "Scale the normal-cone inclusion by 1/k and use support and inner products to obtain strict Farkas signs (pp. 14–15).",
+      "Shift the LP in moving coordinates, identify the auxiliary active set, then use the SVD of retained columns to split the affine difference iteration into contracting 2×2 modes (pp. 16–24).",
+      "Margin-normalized infinity-norm certificate tests for the implementation's bounds form (pp. 24–25)."
+    ],
+    "experiments": "Netlib primal-infeasible LPs, three candidate sequences on the same runs, scaled certificate error over iterations and the last activity change, with differences taking at least twice as many iterations as normalized points to reach 10⁻⁸ on bgdbg1 and chemcom. Hardware and threads unspecified (pp. 24–26).",
+    "positioning": "Extends ADMM displacement-based certificate work and equality-only PDHG results to LP, and adapts feasible-case identification through a shifted auxiliary LP (pp. 5–6, 9–10, 16–18).",
+    "writing": "Use a two-parameter toy LP and a 2×2 status table to state the four behaviors before separating operator theory from LP certificate arguments (pp. 2–6, 10, 13–19).",
+    "limits_future": "Fixed-operator analysis leaves variable steps and feasible/infeasible restart integration open, alongside generalizing the shifted-LP argument and pricing a PDHG homogeneous embedding (pp. 26–27).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Define a usable ray by positivity and scaled certificate error, and measure when it is first attained.",
+        "pages": "pp. 24–26"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "After the shifted LP's support stabilizes, the differences show a geometric tail in ray error.",
+        "pages": "pp. 16–22, 25–26"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Subtract the drift to recover a feasible iteration",
+        "evidence": "An exact comparison orbit and a coordinate-dependent shift turn the diverging PDHG trajectory into convergence in moving coordinates.",
+        "pages": "pp. 10–12, 16–18"
+      }
+    ],
+    "transferable": [
+      "Compare the first passing checkpoint for both difference and normalized-iterate candidates using a margin-normalized residual, and log the final support change (pp. 24–26).",
+      "Subtract the predicted drift after the projection regime stabilizes and prove exact equality with an auxiliary feasible iteration (pp. 16–18)."
+    ],
+    "coauthors": "Joint work by David Applegate, Mateo Díaz, Haihao Lu and Miles Lubin, with Lu listed at Chicago Booth and Google Research (p. 1).",
+    "quotes": [
+      {
+        "text": "Do the PDHG iterates encode information about infeasibility?",
+        "page": 2
+      },
+      {
+        "text": "This suggests that solvers may benefit from checking infeasibility with both the normalized iterates (2b) and difference of iterates (2a).",
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "D030",
+    "year": "2024",
+    "title": "MPAX: Mathematical Programming in JAX",
+    "read_level": "full",
+    "contribution": "Lu, Peng and Yang implement reflected Halpern PDHG for LP and accelerated PDHG for convex QP in JAX, and test compilation, batching, sharding and learning integration in arXiv v3 (pp. 1–8, 9–16).",
+    "problem_entry": "A host solver interrupts device-resident learning with transfers, serialized calls and a missing backward path through the optimizer (pp. 1–2).",
+    "key_idea": "Reuse factorization-free cuPDLPx and PDQP updates inside compiled JAX control flow so they can be batched, sharded and composed into a differentiable pipeline (pp. 2–8).",
+    "assumptions": "Continuous LP and convex QP with two-sided row and variable bounds, dense or sparse input and same-shape batches, with dense multi-device scaling demonstrated on the knapsack LP (pp. 3–5, 7–8, 10–13).",
+    "proof_devices": [
+      "Different restart states in the reflected Halpern LP loop and momentum-accelerated QP loop, with convergence guarantees referred to the source papers (pp. 4–5).",
+      "Ruiz and Pock–Chambolle scaling, separate termination and ray checks, and optional feasibility-only polishing (pp. 6, 20).",
+      "JIT control flow and elementwise fusion, vmap over identical shapes and row-sharding of A and Aᵀ with compiled collectives (pp. 6–8, 11).",
+      "Unrolled QP differentiation and custom surrogate decision-loss derivatives for the LP layer (p. 8)."
+    ],
+    "experiments": "Xeon, NVIDIA and TPU fixed-work times on dense knapsack and sparse dlr1, storm batches against Gurobi 13.0.0 on 16 threads, 1–4 H100 dense scaling, and Warcraft epoch time/regret against Gurobi, OSQP 0.6.7 and SCS 3.2.7. H100 LP/QP benchmarks report capped SGM10 and counts, with cuPDLPx winning LP runtime and PDQP.jl finishing one more tight QPLIB case (pp. 9–16).",
+    "positioning": "Places compiled JAX between dedicated GPU LP/QP codes and framework-native libraries, with core updates inherited from cuPDLPx and PDQP and polishing from the joint PDLP paper (pp. 2–6, 17–19).",
+    "writing": "Introduces four capabilities as promises, explains the mechanism for each and gives each a separate experiment before the single-instance comparison (pp. 2, 6–16).",
+    "limits_future": "Sparse sharding, broader mathematical programs and specialized ML modules remain open. The dense knapsack objective convention and initialization are unconfirmed from Eq. (7) and the setup descriptions (pp. 8–12, 16, 20).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "The LP restart takes the ordinary PDHG point and the QP restart uses the weighted average, with upstream criteria implemented in compiled control flow.",
+        "pages": "pp. 4–7"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Give feasibility its own polishing tolerance and check downstream regret alongside solve tolerance and epoch time.",
+        "pages": "pp. 6, 13–15, 20"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Host transfers motivate the port. Batch timing, dense multi-device scaling and single-instance timing measure specific performance regimes.",
+        "pages": "pp. 1–2, 6–7, 10–16"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Measure the break-even batch size",
+        "evidence": "With one scenario family and a fixed baseline thread policy, storm changes from a Gurobi win at batch one to an MPAX win at batch 100 and above in the measured sweep.",
+        "pages": "pp. 10–11"
+      }
+    ],
+    "transferable": [
+      "Fix the iteration cap and solver settings in a dense/sparse hardware sweep and record backend lowering when interpreting the timings (pp. 9–10).",
+      "Measure solve throughput from batch one upward with a fixed baseline thread policy, then validate the chosen tolerance with epoch time and downstream regret (pp. 10–15)."
+    ],
+    "coauthors": "Joint work by Haihao Lu, Zedong Peng and Jinwen Yang. The v3 byline lists Lu and Peng at MIT Sloan and Yang at the University of Chicago (p. 1).",
+    "quotes": [
+      {
+        "text": "Small perturbations may cause optimal bases to change abruptly, making the solution mapping non-differentiable.",
+        "page": 8
+      },
+      {
+        "text": "Because both JAX and Julia rely on just-in-time compilation, we exclude compilation time and report only execution time to ensure a fair comparison.",
+        "page": 15
+      }
+    ]
+  },
+  {
+    "id": "D031",
+    "year": "2024",
+    "title": "On the Linear Convergence of Extra-gradient Methods for Nonconvex-nonconcave Minimax Problems",
+    "read_level": "full",
+    "contribution": "Hajizadeh, Lu and Grimmer give a damped two-gradient method and state a global linear rate to the unique stationary point of a positive-interaction-dominant smooth minimax game under explicit parameter conditions (arXiv v2 pp. 8–11).",
+    "problem_entry": "Bilinear cycling exposes simultaneous descent–ascent and a proximal step is costly, motivating an explicit approximation to a contracting implicit method (pp. 1–2).",
+    "key_idea": "Use predictor distance s and an independently damped correction λs from the original point, and compare its one-step error against the proximal-point contraction margin (pp. 8–14).",
+    "assumptions": "Unconstrained, globally C² and β-smooth weakly convex–weakly concave objective, both interaction-dominance inequalities with α(s) > 0 and 0 < s < 1/ρ, and the joint s and λ conditions of Eq. (11) (pp. 4–7, 9–11).",
+    "proof_devices": [
+      "Schur-complement and inverse identities link interaction dominance to curvature of the saddle envelope, transferring uniqueness of stationarity (pp. 5–7).",
+      "Match the second-order terms of a predictor–corrector and a damped resolvent, then add the stated λs³β³ defect to proximal-point shrinkage. The v2 remainder step uses a higher derivative than Assumption 1.1 provides (pp. 5, 8–14).",
+      "Use the exact 2×2 rotation/scaling blocks of a coupled quadratic to show that a positive interaction threshold is necessary for convergence on that family (pp. 14–16)."
+    ],
+    "experiments": "Quartic trajectories compare λ = 0.01 with λ = 1 and show cycling for the undamped run. The numerical predictor step is unconfirmed because Remark 2's printed value and interval conflict. Hardware and timings unspecified (pp. 10, 12).",
+    "positioning": "Extends Grimmer et al.'s damped proximal-point result and Mokhtari et al.'s explicit approximation perspective, comparing oracle cost and assumptions with PL, weak Minty and negative-comonotone results (pp. 2–4, 11, 17).",
+    "writing": "Introduces the cheap update and its local resolvent match first, then tests the stated rate with parameter remarks, a cycling foil and an exact block example (pp. 8–16).",
+    "limits_future": "Cite Theorem 1's positive-dominance stationary-point claim, since §5 uses broader wording. The necessity example concerns one quadratic family, nonsmooth objectives are outside scope and the strong convex–concave specialization has a weaker rate than the best cited bound (pp. 5–7, 9–11, 14–16).",
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Bound the error from replacing an implicit step",
+        "evidence": "Express the allowable explicit-step defect in the implicit contraction's norm and test the conditions on a quadratic with an exact norm multiplier.",
+        "pages": "pp. 8–16"
+      }
+    ],
+    "transferable": [
+      "Compute the admissible interval for predictor s before tuning the damping λ, using both interaction inequalities and the smoothness bound (pp. 5, 9–11).",
+      "Write the exact update matrix of a coupled quadratic and test the convergence condition directly with its block norm multiplier (pp. 14–16)."
+    ],
+    "coauthors": "Joint work by Saeed Hajizadeh, Haihao Lu and Benjamin Grimmer, with Lu listed at Chicago Booth (p. 1).",
+    "quotes": [
+      {
+        "text": "Damped EGM is a generalization of traditional EGM, where the step-size of the two steps can be chosen differently.",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "D042",
+    "year": "2024",
+    "title": "First-Order Methods for Linear Programming",
+    "read_level": "full",
+    "contribution": "Lu's single-author tutorial connects the kernels, rates and certificate logic of PDHG with joint PDLP solver evidence, application regimes and open geometry, basis and warm-start questions (pp. 1–13).",
+    "problem_entry": "Factor fill and limited parallelism motivate looking for a first-order update that uses the sparse LP matrix and simple projections at the required accuracy (pp. 1–4, 7–9).",
+    "key_idea": "Dualize the difficult constraints, extrapolate the new primal point in the dual update and restart on the epoch average using normalized-gap sharpness (pp. 3–7).",
+    "assumptions": "Standard-form LP and equal rescaled steps for exposition, feasible bounded LP and spectral limits for convergence with sharpness added for the linear rates, and a separate infeasibility case. Practical PDLP adds inequalities and box bounds (pp. 2–8).",
+    "proof_devices": [
+      "Block Pₛ resolvent metric links explicit PDHG to preconditioned PPM and separates average-gap, last-gap and sharp LP rates (pp. 3–5).",
+      "Normalized local gap controls distance on a bounded region and prices the restart period, with a lower bound for span-respecting methods (pp. 5–7).",
+      "Fixed-map displacement gives two solver ray candidates. The tutorial prints a Euclidean definition while the original result uses the operator metric (pp. 7–8, D029 arXiv pp. 8–9).",
+      "PaPILO or Glop presolve, Ruiz and Pock–Chambolle scaling, adaptive gap restarts, heuristic step search and primal-weight updates (pp. 8–9).",
+      "PageRank normalization turns the dense damping product into a constant right-hand side (p. 12)."
+    ],
+    "experiments": "Julia PDLP KKT-pass ablations and one-hour solved fractions versus PDHG, enhanced extragradient and direct/iterative SCS on MIPLIB relaxations, Mittelmann and Netlib at 10⁻⁴ and 10⁻⁸. Application tables include marketing OOMs, a PageRank size ladder with one-thread barrier without crossover, a large PageRank loss to SCS and an inventory loss to primal simplex (pp. 9–13).",
+    "positioning": "Contrasts LP solver families by their factorization, projection and structural needs, framing Chambolle–Pock PDHG and joint PDLP as a sparse-product approach for broad LP use (pp. 1–4, 8–9, 14–16).",
+    "writing": "Draw competing update trajectories from a common start, then connect the metric identity and enhancements to three contrasting case studies and specific open questions (pp. 3–4, 8–13).",
+    "limits_future": "Global Hoffman bounds leave numerical behavior unexplained, and extending the methods, producing a basis and exploiting MIP warm starts are open in the tutorial. The reported case studies motivate a portfolio when factorization fits (pp. 9–13).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "The CPU tutorial describes the normalized-gap trigger at an epoch average and labels its half-gap threshold a simplified illustration.",
+        "pages": "pp. 5–7, 9"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Separates infeasibility certificates from points and poses basis recovery for branch-and-bound as a separate output problem.",
+        "pages": "pp. 7–8, 12–13"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Lu asks for instance geometry that explains observed PDHG behavior beyond global Hoffman conditioning.",
+        "pages": "pp. 5, 13"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Removes a dense PageRank term through normalization and compares the application regimes where factor memory limits the incumbent and where primal simplex wins.",
+        "pages": "pp. 10–13"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Use a normalization equation to pull a rank-one term into the right-hand side before building a sparse matrix (p. 12).",
+      "Pair KKT-pass ablations with solved-fraction wall times, and report memory failures, time limits and incumbent wins separately (pp. 9–13)."
+    ],
+    "coauthors": "Sole-authored by Haihao Lu (p. 1). PDLP and theoretical results are credited to the corresponding joint papers. The C++ implementation is part of Google OR-Tools (pp. 2, 5–10, 14).",
+    "quotes": [
+      {
+        "text": "For this instance, Gurobi primal simplex outperforms PDLP.",
+        "page": 13
+      },
+      {
+        "text": "what is the fundamental geometric quantity of the LP instance that drives the convergence of PDHG (or more generally, FOMs)?",
+        "page": 13
+      }
+    ]
+  }
+]

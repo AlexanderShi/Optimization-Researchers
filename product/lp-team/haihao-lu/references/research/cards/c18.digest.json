@@ -1,0 +1,197 @@
+[
+  {
+    "id": "H003",
+    "year": "2026",
+    "title": "Reformulation Techniques for PDLP with Applications to QUBO and Joint Replenishment",
+    "read_level": "full",
+    "contribution": "Dentes and Lu absorb projectable constraints into PDHG and report paired iteration savings and lower measured peak device memory against cuPDLPx on the original QUBO and joint replenishment formulations (pp. 1–2, 14–20).",
+    "problem_entry": "Equivalent formulations can change both sparse-product cost and sharpness, while solving the joint replenishment relaxation already limits downstream approximation algorithms (pp. 1–2, 15).",
+    "key_idea": "Put selected rows into primal or dual projections, pricing free max-selection auxiliaries into independent dual simplices before eliminating the auxiliaries (pp. 3–5).",
+    "assumptions": "Feasible bounded LPs with projectable polyhedral blocks, with signed box coupling for the QUBO roof dual and upper-triangular simplex blocks for joint replenishment. The QUBO rate assumes integral weights, n ≥ 5 and no isolated nodes (pp. 3–5, 9–12, 15–17, 23).",
+    "proof_devices": [
+      "QUBO signed edge-list gather and scatter with degree/edge scaling and coupling norm at most one, contrasted with joint replenishment's tensor duplication AᵀA = 2I and segmented simplex projections (pp. 10–14, 15–18).",
+      "Firm nonexpansiveness in the proximal metric, followed by reflection and Halpern iteration. The fixed-weight 1/e residual trigger yields an epoch cap of ⌈e/α⌉ (pp. 5–7, 29–30).",
+      "Half-integral vertex values via signed tight-row graphs and two-nonzero determinant blocks. Vertex margin over diameter bounds distance to the optimal face, and the proximal inclusion turns the gap bound at T(v) into a fixed-point sharpness bound (pp. 23–29)."
+    ],
+    "experiments": "Generated QUBO (2,282) and joint replenishment (363) on H100 80 GB versus cuPDLPx, Gurobi on 16 cores or a 64-core node, and CPU SimpleMaxFlow on QUBO. Five-minute caps and bucketed shifted means give 6.4–9.6× and 6.1–28.9× solve-time advantages over cuPDLPx. CPU max-flow wins the smallest QUBO bucket and PRIA pays more per step (pp. 14–20).",
+    "positioning": "Carries Lu and Yang’s restarted Halpern analysis and the cuPDLPx lineage to the Glover–Woolsey QUBO linearization and the natural LP relaxation used by Levi, Roundy and Shmoys. The acknowledgments credit Yang and Rothberg with input on the case studies (pp. 5–7, 9–10, 15, 20, 22).",
+    "writing": "Table 2 compares formulation-dependent constants and the theory tables name the norms and residuals. The numerical tables decompose elapsed time into step cost and step count, exposing PRIA’s slower steps (pp. 8–9, 13–15, 18–20).",
+    "limits_future": "The proofs hold the primal weight fixed, and the JRP linear rate leaves sharpness unspecified. The explicit QUBO bound assumes integral inputs, and the benchmark describes continuous weight draws. The authors suggest presolve detection and wider classes of projected sets. The positive-edge multiplier pair in extracted (28) conflicts with (26), so the card follows (26) and (29) (pp. 7, 11–14, 17–20).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Use the P-norm fixed-point residual for restarting and use the plain PDHG point for re-anchoring and gap evaluation.",
+        "pages": "pp. 5–7, 12, 17"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Recover eliminated quantities and check the original-scale duality gap on the two complete splits.",
+        "pages": "pp. 8–9, 12, 17"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Price kernel, projection and iteration counts separately. The joint replenishment projection raises step time while the new formulation lowers the number of steps.",
+        "pages": "pp. 13–20"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Bound sharpness by a vertex-value lattice",
+        "evidence": "Obtain a positive margin from integrality and a common denominator on both value polytopes, carry it through normalization and convert the projected gap bound to a proximal residual bound.",
+        "pages": "pp. 23–29"
+      }
+    ],
+    "transferable": [
+      "Derive the projected-point error bound and then lift it to a bound on reflected iterates using the proximal inclusion and a triangle inequality (pp. 27–28).",
+      "Report iteration count, per-step and solve time, memory and coverage together, with any paired subset rule next to the table (pp. 14–15, 18–20).",
+      "List analytic step bounds with the tuned constants and tune on instances disjoint from the benchmark (p. 30)."
+    ],
+    "coauthors": "Joint work by Jacob Dentes and Haihao Lu, both at MIT Sloan (p. 1).",
+    "quotes": [
+      {
+        "text": "The rule (16) runs without α, which enters only the bounds.",
+        "page": 7
+      },
+      {
+        "text": "The two channels of Section 4.1 therefore act in opposite directions on the JRP, and the running-time advantage comes through the iteration count.",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "H004",
+    "year": "2026",
+    "title": "PDFP: GPU-Accelerated Feasibility Pump via PDHG",
+    "read_level": "full",
+    "contribution": "Liu, Lu and Mazumder develop a matrix-free ℓ₁ projector with an accelerated linear rate for a single projection and combine it with guarded rounding and concurrent trajectories to obtain earlier MILP incumbents (pp. 1–3, 8–17, 19–20).",
+    "problem_entry": "The linearized ℓ₁ projector enlarges every sparse product for interior general-integer targets, while CPU propagation becomes a larger share of time once projections run on GPU (pp. 2, 5–8, 11).",
+    "key_idea": "Dualize the distance into a clipped vector with the original sparse matrix, then batch already-integral fixings and fall back to sequential propagation on contradiction (pp. 8, 11–14).",
+    "assumptions": "MILP with equality and inequality rows, box bounds and binary and general-integer coordinates. Projection theory fixes target, weights and admissible steps on a nonempty relaxation. Guard exactness assumes exact arithmetic, exact greatest-fixed-point propagation and an initially propagated box (pp. 1, 5, 8–10, 13–14).",
+    "proof_devices": [
+      "ℓ₁ support-function dualization with one A product and one Aᵀ product plus O(n) box work. Adjust distance weights by the column scaling and use ∥K∥₂² = 1 + ∥A∥₂² (pp. 8–9).",
+      "Robinson’s local upper-Lipschitz bound for a polyhedral inverse map, extended on bounded sets and carried to the P-residual by the proximal inclusion, enables the fixed-frequency Halpern rate (pp. 9–11).",
+      "Tarski greatest-fixed-box closure and a monotone containment induction prove guard exactness for a reordered sequential CPR pass. Discounted costs decide whether to attempt a batch (pp. 12–15).",
+      "GPU-resident warm starts, a geometric tolerance schedule, hashed cycle detection and two seeded trajectories overlapped on one GPU (pp. 16–17)."
+    ],
+    "experiments": "Four seeds on each of 142 large SCIP 10.0.3 presolved MIPLIB models, H100 80 GB and a CPU thread per Julia pump process, common 10⁻⁶ incumbent check and 1,800 s cap. Concurrent PDFP solves 424/568 at 113.4 s SGM10 versus FP 2.0 with cuPDLPx 0.3.0 at 381/133.6 s and cuOpt 25.10.1 at 401/195.0 s. Single-process PDFP trails FP 2.0 on mixed-integer SGM10 despite higher coverage (pp. 17–20).",
+    "positioning": "Builds on Fischetti and Salvagnin’s FP 2.0, Scylla’s progressive accuracy and Lu and Yang’s restarted Halpern theory. Compares guarded batching to cuOpt’s bulk propagation and uses its own direct dual-box projection (pp. 3–5, 7–10, 12–16).",
+    "writing": "A three-binary counterexample motivates fallback, then exact propagation assumptions support an if-and-only-if guard theorem. The parameter table credits the source of borrowed settings (pp. 11–14, 17).",
+    "limits_future": "The convergence guarantee applies to one projection and the guard theorem recovers a sequential rounding under idealized assumptions. The projector, tolerance schedule, stage count, batching and mid-projection checks differ across tested variants, so the performance is evidence for whole configurations (pp. 9–11, 13–14, 16–20).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Adapt the PDHG operator to the dual box and retain the fixed-point residual for epoch restarts, with separate LP tests at the projected point.",
+        "pages": "pp. 7–11"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The caller needs an integer-feasible point. An intermediate projection can finish a run when its rounding passes the incumbent check in the earlier PDLP configuration.",
+        "pages": "pp. 16, 18–19"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Remove distance-linearization rows from the matrix products and account for the CPU rounder once projection is cheap on GPU.",
+        "pages": "pp. 2, 8, 11, 16–17"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Guard batched propagation with exact closure",
+        "evidence": "Nonempty closure of the joint fixing proves that a reordered sequential pass makes the same batch assignments. Empty closure triggers the original sequential pass.",
+        "pages": "pp. 11–14"
+      },
+      {
+        "pattern": "Race seeded trajectories during CPU rounding",
+        "evidence": "Pair independently seeded processes on one GPU and accept the first feasible output. CPU rounding can leave enough device capacity for a second projector to advance.",
+        "pages": "pp. 16–20"
+      }
+    ],
+    "transferable": [
+      "Track accepted-batch, rejected-batch and sequential costs separately, and periodically retry batching after a run of skips (p. 15).",
+      "Keep projector state on GPU and transfer only targets and candidate points between projection and rounding (p. 16).",
+      "Use a common incumbent validator and capped times across seeds, and match stages, tolerance and rounding when isolating a projector change (pp. 17–20)."
+    ],
+    "coauthors": "Joint work by Ruofeng Liu, Haihao Lu and Rahul Mazumder, all at MIT (p. 1).",
+    "quotes": [
+      {
+        "text": "With little contention, the time to a solution is approximately the minimum of the two independent run times.",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "H005",
+    "year": "2026",
+    "title": "H-PDLP: GPU-Accelerated Linear Programming via Generalized PDHG and Homogeneous Self-Dual Embedding",
+    "read_level": "full",
+    "contribution": "Lu and Tang use a box-cone homogeneous self-dual embedding and generalized PDHG to recover LP solutions or certificates on GPU and publish a status-known benchmark of 334 MIPLIB-derived LPs (pp. 1–3, 7–14, 19–25).",
+    "problem_entry": "Large-scale infeasible and unbounded LPs need usable certificates, while direct PDHG recovers them asymptotically and Netlib offers only relatively small infeasible instances (pp. 1–3, 19).",
+    "key_idea": "Represent scaled variable and row boxes as cones, eliminate explicit bound slacks and recover a normalized solution or certificate from a compact skew-symmetric conic system (pp. 7–10).",
+    "assumptions": "Two-sided row and variable bounds may have infinite endpoints. Box-cone closure preserves recession slices, while the exact operator requires µσ < 1 and ησ∥A∥₂² < 1 at fixed positive steps (pp. 5, 8, 11, 14–16).",
+    "proof_devices": [
+      "Cancel the lower-left block of Q + P to solve dual then primal. Moreau decomposition and conditional clipping reduce both cone updates to safeguarded scalar Newton with known slope floors (pp. 10–14).",
+      "Conic pairing and skew-symmetry prove τκ = 0 and recover either an optimal point or a strict Farkas or recession certificate on the corresponding branch (pp. 7–10).",
+      "Initialize at P⁻¹h and test the proximal inequality at T(z) + z⋆ to preserve a positive lower bound on the pairing with a conclusive HSD solution (pp. 14–15).",
+      "Hoffman bound for the HSD polyhedral system at the projected step gives global fixed-point sharpness. Combine it with O(1/t) reflected Halpern residual decay and fixed epochs (pp. 15–16).",
+      "Reuse T(z) for the restart residual, rescale homogeneous anchors and gate primal-weight control near the certificate branch. Check projected point and displacement certificates separately in original units (pp. 17–19, 22–23)."
+    ],
+    "experiments": "Raw and PSLP 0.0.8 runs on 334 MIPLIB Infeas, 29 Netlib, 383 MIPLIB and 49 Mittelmann LPs, with 16 EPYC cores for CPU solvers or H100 80 GB plus one core for GPU solvers. At 10⁻⁸ H-PDLP detects 326/334 raw and 334/334 with PSLP, with native optimal exits tracked separately. It trails cuPDLPx 0.3.0 on presolved Mittelmann at 10⁻⁸ and costs more per step in matched solves (pp. 19–29).",
+    "positioning": "Adapts interior-point HSD and O’Donoghue’s complementarity box cone with a PDHG proximal metric and Lu and Yang’s acceleration. Uses earlier PDHG displacement theory as motivation for extra certificate candidates (pp. 2–4, 7, 10–11, 22, 29–32).",
+    "writing": "Connects four opening obstacles to formulation, projection, initialization and benchmark choices. Separates exact-step guarantees from practical controls and shows missed detections, competing solvers’ wins and profiling costs (pp. 2–3, 7–17, 24–29).",
+    "limits_future": "Nonzero HSD limits can have τ = κ = 0. The exact fixed-step guarantee uses a special anchor and fixed-frequency restart analysis, while the implementation uses finite Newton tolerances and adaptive rules. The two-stage extension remains a proposed analysis (pp. 10, 13–19, 22).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Measure the P-residual with the existing map evaluation and re-anchor on the projected step, with original-scale outcome checks.",
+        "pages": "pp. 11, 17–18, 22–23"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Require positive-denominator verified rays for a certificate and split numerical optimal exits from status-consistent detections.",
+        "pages": "pp. 22–25"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Use box cones to avoid explicit bound slacks and preserve the original sparse products. Profile the extra scalar projections against iteration count and memory.",
+        "pages": "pp. 7–14, 24, 27–29"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Preserve a positive pairing to avoid a trivial fixed point",
+        "evidence": "Construct an initialization from the bound boxes with positive pairing to a conclusive solution and prove that the exact operator, reflected iteration and re-anchoring preserve the bound.",
+        "pages": "pp. 14–16"
+      },
+      {
+        "pattern": "Build status-known LPs beyond presolve",
+        "evidence": "Generate infeasible sibling relaxations by complementary branch bounds and unbounded relaxations by removing rows or bounds. Screen with two presolvers, keep the natural unbounded roots and verify the distributed MPS files.",
+        "pages": "pp. 19–21"
+      }
+    ],
+    "transferable": [
+      "Check the zero-scale slice of a homogeneous formulation against the recession cones before interpreting any ray (pp. 5, 7–8).",
+      "Check certificate residuals against positive outcome denominators and report detection counts beside the timing means (pp. 22–25).",
+      "Measure Newton count quantiles and time fractions together, and state which runs enter the matched iteration analysis (pp. 27–28)."
+    ],
+    "coauthors": "Joint work by Haihao Lu and Bo Tang, both at MIT Sloan (p. 1).",
+    "quotes": [
+      {
+        "text": "A candidate is accepted only if its denominator is positive and the corresponding inequality holds.",
+        "page": 23
+      },
+      {
+        "text": "Tightening ε to 10−8 reduces these counts to 3 and 0, respectively, while the certificate tolerances remain fixed.",
+        "page": 25
+      }
+    ]
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "id": "H021",
+    "year": "2014",
+    "title": "Renormalized Dispersion Relations of 𝛽-Fermi-Pasta-Ulam Chains in Equilibrium and Nonequilibrium States",
+    "read_level": "partial",
+    "contribution": "Distinguishes trivial and nontrivial resonant contributions to the β-FPU dispersion shift and tests the predictions across equilibrium and driven steady states (pp. 1–4, 8).",
+    "problem_entry": "Ask whether a frequency–wavenumber relation persists in driven, damped turbulence (pp. 1–2).",
+    "key_idea": "Keep both types of resonant quartet in an effective Hamiltonian and test its averaged frequencies against spectral peaks (pp. 2–4).",
+    "assumptions": "The weak-nonlinearity expansion uses a periodic nearest-neighbor β-FPU chain with zero modes removed. Driven tests use Langevin end baths or drive low Fourier modes and damp high ones (pp. 2–3, 5–6).",
+    "proof_devices": [
+      "Cancel secular terms in the multiple-scale expansion to isolate resonant quartets. Dropping the nontrivial quartets recovers the first-order random-phase prediction after averaging (pp. 2–4)."
+    ],
+    "experiments": "Equilibrium and bath sweeps at N = 256 and Fourier-driven runs compare spectral peaks with Zwanzig–Mori, energy-ratio and random-phase curves. A β = 0 control isolates nonlinearity. The strong-damping prediction misses the peak. Hardware and threads are unreported (Figs. 1–4, pp. 4–7).",
+    "positioning": "Explains the differing accuracy of published Zwanzig–Mori and random-phase formulas by identifying the resonance terms each retains (pp. 1, 3–4).",
+    "writing": "Progresses from the equilibrium derivation to two different forcing mechanisms and shows the failed peak prediction in the strong-damping panel (pp. 2–7).",
+    "limits_future": "The expansion assumes weak nonlinearity. Under strong Fourier damping, the averaged predictions track the spectral centroid qualitatively. Proposed extensions cover near-Gaussian mode statistics and driven purely quartic chains (pp. 3, 6–8).",
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Stress-test a reduced model under a regime change",
+        "evidence": "Test the equilibrium formulas with two forms of driving and expose the peak prediction failure by varying Fourier damping",
+        "pages": "pp. 4–8"
+      }
+    ],
+    "transferable": [
+      "D5 · Hold the baths fixed and set β = 0 to test whether the forcing alone accounts for the shift seen in the nonlinear run (Fig. 2, p. 5).",
+      "D4 · Check spatial constancy of time-averaged bond flux before treating a driven trajectory as steady state (Appendix C, p. 9)."
+    ],
+    "coauthors": "Joint work with Shi-xiao W. Jiang, Douglas Zhou and David Cai. The byline gives Hai-hao Lu (p. 1).",
+    "quotes": [
+      {
+        "text": "Our results show that the contribution of the nontrivial resonance remains significant to the renormalization, in particular, in strongly nonlinear regimes.",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "H020",
+    "year": "2016",
+    "title": "Stochastic Linearization of Turbulent Dynamics of Dispersive Waves in Equilibrium and Non-equilibrium State",
+    "read_level": "partial",
+    "contribution": "Uses a renormalized linear stochastic model to explain long-time β-FPU momentum correlations and test which modes carry the energy flux (pp. 2, 5–8).",
+    "problem_entry": "Identify the heat carriers in strongly nonlinear turbulence and explain their motion (p. 2).",
+    "key_idea": "Give each renormalized mode a Langevin equation and compare its predicted correlations and flux with full-chain simulations (pp. 5–7).",
+    "assumptions": "Nearest-neighbor β-FPU chains use periodic equilibrium or fixed ends with Langevin reservoirs. The equilibrium closure uses a Markovian approximation, a large-chain limit and small-wavenumber damping γₖ ∼ Dkᵅ (pp. 3, 6).",
+    "proof_devices": [
+      "Zwanzig–Mori projection and Markovian closure give a correlation integral. Moving-frame asymptotics yield group-velocity peaks, power-law decay and a near-peak Gaussian profile (eqs. 6–8, p. 6)."
+    ],
+    "experiments": "At β = 100, map kinetic energy at N = 256 and compare bare and renormalized spectra, low and high mode correlations, and modeled and direct flux at N = 8,192. Hardware and threads are unreported (Figs. 1–4, pp. 4–7).",
+    "positioning": "Builds on prior quartet-resonance and Zwanzig–Mori results and uses the renormalized waves to explain correlation and transport observables (pp. 2–3, 6–7, 10).",
+    "writing": "Introduces three observable correlation features before deriving them, then checks a separate flux prediction under driving (pp. 5–7).",
+    "limits_future": "The onsite φ⁴ example shifts dominance to short waves. The 2-D example checks dispersion and leaves long-time dynamics as a prediction (pp. 6, 11–12).",
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Stress-test a reduced model under a regime change",
+        "evidence": "Check correlation and flux in the driven chain and change the Hamiltonian to test the closure where bare dispersion vanishes or the slowest relaxing modes shift",
+        "pages": "pp. 6–9, 11–12"
+      }
+    ],
+    "transferable": [
+      "D4 · Estimate the modal relaxation exponent from Fourier-mode autocorrelation, then check it against decay of the aggregate correlation peak (p. 6).",
+      "D5 · Compare summed modal flux with flux measured directly from the nonlinear dynamics, then inspect the modal breakdown to identify the carriers (Fig. 4, p. 7)."
+    ],
+    "coauthors": "Joint work with Shixiao W. Jiang, Douglas Zhou and David Cai (p. 2).",
+    "quotes": [
+      {
+        "text": "In addition, we have shown that the total energy flux is nearly saturated by long-wavelength renormalized waves, which constitute the energy carriers in the system.",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "H019",
+    "year": "2022",
+    "title": "On the Infimal Sub-differential Size of Primal-Dual Hybrid Gradient Method and Beyond",
+    "read_level": "partial",
+    "contribution": "Introduces a monotone current-iterate diagnostic for fixed-step PDHG and proves sublinear and error-bound linear convergence rates for it (pp. 6–12).",
+    "problem_entry": "The primal–dual gap can be infinite and distance to the solution set requires that set. Seek a finite PDHG current-iterate metric (pp. 1–2).",
+    "key_idea": "Define IDS as the squared distance from zero to the saddle subdifferential in the inverse PDHG metric. It decays monotonically and gives an O(1/√k) gap bound against bounded comparators at the current iterate (pp. 6–10).",
+    "assumptions": "A solvable bilinearly coupled convex–concave saddle problem, including standard-form LP, with proximable terms and a fixed step 0 < s < 1/‖A‖₂. Linear convergence uses metric subregularity along the trajectory (pp. 2–3, 8–12).",
+    "proof_devices": [
+      "Write Pₛ(zᵏ − zᵏ⁺¹) ∈ F(zᵏ⁺¹). Monotonicity gives a squared-distance telescope and O(1/k) IDS. A metric error bound makes blocks contract (pp. 8–12).",
+      "Evaluate IDS via an accelerated projected-gradient quadratic subproblem when the subdifferential admits cheap projections (Algorithm 2, pp. 15–16)."
+    ],
+    "experiments": "Three selected convergent MIPLIB root relaxations at s = 1/(2‖A‖₂) compare IDS with squared KKT residual per iteration. IDS decays while KKT residual oscillates, and the projection averages 12.6–15.0 inner steps. Timings, hardware and threads are unreported (§6.2, pp. 16–17).",
+    "positioning": "Situates IDS alongside tangent residuals for smooth-plus-set objectives and fixed-point displacement measures, then distinguishes the current-iterate result from the standard ergodic result (pp. 2, 4–5, 10).",
+    "writing": "Motivates the metric visually by contrasting elliptical and circular trajectories in one bilinear saddle problem before stating monotonicity (Fig. 1 and Proposition 1, pp. 7–8).",
+    "limits_future": "The analysis extends to PPM, ADMM and linearized ADMM. The empirical comparison uses fixed-step traces and a high-accuracy inner projection. The authors leave IDS-based steps and preconditioning for future work (pp. 16–17, 22).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Selects a current-iterate progress statistic from PDHG’s own metric and tests it against KKT fluctuations on fixed-step LP runs",
+        "pages": "pp. 6–9, 15–17"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Derive the proof metric from the update",
+        "evidence": "Read the metric from the implicit update, then use its inverse on the subgradient residual and transfer the descent proof to other splittings",
+        "pages": "pp. 8–9, 17"
+      }
+    ],
+    "transferable": [
+      "D4 · Rearrange the update to exhibit an explicit element of F at the new iterate, then use it as a witness when bounding the smallest residual (pp. 8–10).",
+      "D5 · Plot squared residuals on the same iteration axis and log the inner iterations required to evaluate the new diagnostic (pp. 16–17)."
+    ],
+    "coauthors": "Joint work with Jinwen Yang (p. 1).",
+    "quotes": [
+      {
+        "text": "Is there an evaluatable and monotonically decaying progress metric for analyzing PDHG?",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "H016",
+    "year": "2023",
+    "title": "Achieving Fairness and Accuracy in Regressive Property Taxation",
+    "read_level": "partial",
+    "contribution": "Adds a smoothed, segmented LightGBM valuation model and two price-sensitive measures for evaluating regressivity in Cook County (pp. 1–4, 13–14).",
+    "problem_entry": "Cook County’s 2022 reassessment model exhibits regressivity by sale price. Seek a minimal change to training and prediction (pp. 1–2, 5, 10).",
+    "key_idea": "Refit LightGBM by prior assessment quantile, then blend segment predictions near cutoffs. Evaluate directional cross-group differences and tail-weighted deviations in assessed value divided by sale price (pp. 2–7).",
+    "assumptions": "A supervised valuation problem with property covariates, past assessments available at prediction time, and actual sale prices available for training and fairness evaluation. Model segmentation uses prior assessments and audit bins use observed sale prices (pp. 3–5, 8, 11).",
+    "proof_devices": [
+      "Soften cutoff effects using a shifted sigmoid between neighboring models or normalized exponential weights based on distance to segment midpoints or intervals (pp. 5–7)."
+    ],
+    "experiments": "Cook County’s 2013–2021 sale records and 2022 assessment data compare the original LightGBM pipeline with hard and smoothed K = 3 and K = 5 by R² and two fairness metrics. Both K = 3 score smoothers lose test R² to hard segmentation (Table 2). Version, hardware and threads are unreported (§4, pp. 8–13).",
+    "positioning": "Adapts cross-pair fairness ideas to directed valuation errors and uses Pareto comparisons across the resulting regression models (pp. 2–4, 13).",
+    "writing": "Shows the cutoff discontinuity and blending weights visually before comparing accuracy and regressivity on distinct axes (pp. 5–7, 10–13).",
+    "limits_future": "The paper tunes smoothing to test-set R² and bases the main fairness comparison on the 2022 application. It calls for across-year validation and robustness checks such as bootstrapping (pp. 9, 13–14).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Treats an error profile across the price distribution as part of the deliverable’s evaluation, alongside aggregate accuracy",
+        "pages": "pp. 3–4, 9–13"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "D2 · Use a prediction-time variable to assign segments and reserve the true outcome for audits. Compare hard boundaries with an explicit blend (pp. 3–8).",
+      "D5 · Plot global fit against each directional error measure and show where the chosen smoother sits on the empirical Pareto frontier (pp. 10–13)."
+    ],
+    "coauthors": "Joint work with Ozan Candogan and Feiyu Han (p. 1).",
+    "quotes": [
+      {
+        "text": "These parameters are tuned to achieve the best R2 for the test set.",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "H017",
+    "year": "2023",
+    "title": "On the Convergence of L-shaped Algorithms for Two-Stage Stochastic Programming",
+    "read_level": "partial",
+    "contribution": "Bounds inner, outer and sample work for an inexact regularized L-shaped algorithm and tests a practical step-size proxy on large two-stage LPs (pp. 3–4, 10–24).",
+    "problem_entry": "A deterministic equivalent can be too large to build, and exact recourse expectations and subgradients can be too costly to compute. Ask what accuracy and work remain possible with estimates (pp. 1–3).",
+    "key_idea": "Freeze a scenario batch per outer step, regularize a cutting-plane master, and accept a new center when sampled objective decrease achieves a fraction of predicted decrease. Otherwise add cuts at the trial point (Algorithm 1, pp. 7–9).",
+    "assumptions": "Two-stage stochastic LP with fixed recourse and bounded nonempty first-stage region. The rate uses uniform value error and subgradient bounds with a bundle retaining the latest two cut types. Finite scenario support yields sharpness and the sample bound uses uniform sub-Gaussian tails (pp. 6, 9–10, 17–20).",
+    "proof_devices": [
+      "Use the true and bundle proximal gaps to count serious and null steps. To reach O(ε̄) error, constant and f*-dependent steps take O(ε̄⁻³) and O(ε̄⁻²) inner steps. Sharpness gives O(ε̄⁻¹) and O(log(1/ε̄)) (Table 1, pp. 4, 10–18)."
+    ],
+    "experiments": "Seven stochastic LPs, StochasticPrograms.jl and Gurobi deterministic-equivalent baselines, 12 CPU hours and 10 GB. Score the best of the last 50 iterates on fresh 1,000-scenario batches across ten seeds with 95% intervals. Both baselines finish 2/7. Versions, CPU model and threads are unreported (§4, pp. 20–24).",
+    "positioning": "Interprets regularized L-shaped as a proximal bundle method and extends the Díaz–Grimmer exact-oracle proof to uniform inexactness (pp. 3–5, 14).",
+    "writing": "Table 1 separates serious and total iteration work from the attainable gap, and Table 3 records baseline failures and the practical rule’s loss on Storm (pp. 4, 22–24).",
+    "limits_future": "The fixed-error guarantee reaches an O(ε̄) objective neighborhood. The Polyak-type rule uses the optimal value, while the previous-bundle proxy is heuristic and fares worse than the constant rule on Storm (pp. 9–10, 14–17, 23–24).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Avoids forming the scenario-wide LP by moving recourse work into a sampled oracle and keeping the master in first-stage variables",
+        "pages": "pp. 3, 6–9, 21–24"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "D4 · Keep the batch fixed while comparing predicted and observed reductions within the inner loop, and retain both an oracle cut and a proximal aggregate cut after a rejection (pp. 7–10).",
+      "D5 · Disclose how the iterate and step size were chosen when a fresh scenario batch scores the final candidates, and report sampling uncertainty for both objective estimates (pp. 22–24)."
+    ],
+    "coauthors": "Joint work with John R. Birge and Baoyu Zhou (p. 1).",
+    "quotes": [
+      {
+        "text": "While we do not have theoretical support for this algorithm, the numerical study in Section 4 demonstrates this proposed method’s superior behavior.",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "H018",
+    "year": "2023",
+    "title": "On a Unified and Simplified Proof for the Ergodic Convergence Rates of PPM, PDHG and ADMM",
+    "read_level": "partial",
+    "contribution": "Obtains one O(1/k) ergodic gap argument for PPM, PDHG and ADMM by deriving a common implicit update with method-specific metrics (pp. 1, 3–6).",
+    "problem_entry": "The separate PDHG and ADMM proofs obscure the connection between their extrapolation and cyclic steps. Seek a single proof that explains the connection and admits approximate updates (pp. 1–2, 6).",
+    "key_idea": "Express all three updates as P(zᵏ − zᵏ⁺¹) ∈ F(zᵏ⁺¹), using a different matrix P for each algorithm. Prove the average-iterate gap once (pp. 3–5).",
+    "assumptions": "The saddle objective is lower semicontinuous convex in the primal variables and upper semicontinuous concave in the dual variables. The metric matrix P is positive semidefinite. PDHG uses bilinear coupling and η‖A‖₂ ≤ 1, and ADMM comes from an equality-constrained split convex problem with a possibly singular P (pp. 1–5).",
+    "proof_devices": [
+      "Use the saddle subgradient inequality and polarization in the P-seminorm to telescope squared distances to a comparator, then use convexity–concavity to pass to the average (Theorem 1, p. 5)."
+    ],
+    "experiments": "none",
+    "positioning": "Connects Rockafellar PPM, Chambolle–Pock PDHG and the ADMM/Douglas–Rachford viewpoint, building on earlier proximal interpretations and equivalence results (pp. 1–4).",
+    "writing": "States the common inclusion first, derives each metric in a lemma, and then proves one theorem. The acknowledgment identifies a teachable proof as the motivation (pp. 3–5, 9).",
+    "limits_future": "The result controls an ergodic gap. Linearized updates need a quadratic upper-bound condition, and the bounded-region inexact version adds diameter times the mean step error to the gap bound (pp. 5–9).",
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Derive the proof metric from the update",
+        "evidence": "Derive a positive semidefinite metric from each update’s optimality conditions, then reuse a single telescoping lemma across solvers",
+        "pages": "pp. 3–5"
+      }
+    ],
+    "transferable": [
+      "D4 · Extract P from the first-order conditions and verify P ⪰ 0 before applying the shared telescope, including when P is singular (pp. 3–5).",
+      "D8 · For an approximate proximal solve on a bounded region, budget the sum of first-order errors when selecting inner tolerances to preserve O(1/k) for the average (pp. 8–9)."
+    ],
+    "coauthors": "Joint work with Jinwen Yang (p. 1).",
+    "quotes": [
+      {
+        "text": "they share very similar update rules (i.e., (5)) with a different choice of the matrix P.",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "H001",
+    "year": "—",
+    "title": "PDOT: a Practical Primal-Dual Algorithm and a GPU-Based Solver for Optimal Transport",
+    "read_level": "partial",
+    "contribution": "Specializes restarted PDHG to optimal transport with dense GPU-friendly operations, bounds post-identification work and benchmarks feasible transport plans (pp. 3, 6–12, 15–20).",
+    "problem_entry": "Seek accurate unregularized transport plans when factorization is costly and decreasing Sinkhorn’s penalty slows or destabilizes it (pp. 1–3).",
+    "key_idea": "Compute Ax as row and column sums and Aᵀy by broadcasting dual potentials. Project and check KKT conditions in matrix form, then round the marginals (pp. 6–8).",
+    "assumptions": "An m × n nonnegative transport plan and cost matrix, probability-vector marginals and totally unimodular constraints. Identification uses convergent anchors and equal steps η ≤ 1/(2√(m+n)). The global work bound adds rational data (pp. 1, 6, 8–12).",
+    "proof_devices": [
+      "A positive slack and mass margin gives identification. Inverse submatrix bounds from total unimodularity give local sharpness and O((m+n)³ᐟ²) restart length at fixed β (Theorem 1 and Lemma 3, pp. 8–11).",
+      "Scale rational inputs to integers for the global bound. Round with marginal clipping and a rank-one repair bounded in ℓ₁ (Algorithm 3 and Theorem 2, pp. 7–8, 12–14)."
+    ],
+    "experiments": "4,050 DOTmark LPs compare PDOT and stabilized Sinkhorn on H100 PCIe 80 GB (CUDA 12.3, Julia 1.9.2) with Gurobi 11.0 barrier (crossover off) and network simplex on an 8-thread Xeon Gold 6248R. Report rounded-plan gap and SGM10 with a 3,600 s cap. Both Gurobi methods exhaust memory at 128² and Table 3 reports 318/450 solves at Sinkhorn’s smallest penalty (pp. 16–20).",
+    "positioning": "Takes restarted PDHG from PDLP and cuPDLP, borrows Altschuler et al.’s rounding, and positions the result against Sinkhorn and network simplex (pp. 2–8, 20).",
+    "writing": "Starts with a four-criterion algorithm comparison, then plots gap against time and describes where the small-instance simplex accuracy advantage persists (Table 1, pp. 2–3 and Fig. 2 discussion, pp. 17–19).",
+    "limits_future": "The theory uses fixed-step average restarts and the measured solver uses adaptive rules. Dense storage costs O(mn). At 32², network simplex reaches its default accuracy at comparable time. Rounding’s inclusion in the solve timer is unconfirmed (pp. 6–8, 15–19).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "The adaptive solver selects the current or average candidate by KKT error and uses three restart triggers",
+        "pages": "pp. 6–9, 15–16"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Rounds every transport plan to satisfy marginals before scoring the gap",
+        "pages": "pp. 7–8, 17"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Bounds identification in terms of data precision and the local rate through total unimodularity",
+        "pages": "pp. 8–14"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Replaces explicit constraint storage and products with reductions and broadcasts",
+        "pages": "pp. 6–7"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "D2 · Derive matrix-form A and Aᵀ actions and reuse the reductions for the residual (pp. 6–7).",
+      "D5 · Apply the same marginal repair before scoring each plan. State native stopping tests, what the solve timer covers and how capped runs enter the mean (pp. 7–8, 17–19)."
+    ],
+    "coauthors": "Joint work with Jinwen Yang (p. 1).",
+    "quotes": [
+      {
+        "text": "Is there a practical algorithm for large-scale OT problems that can achieve high-accuracy solutions and be efficiently implemented on GPUs?",
+        "page": 3
+      }
+    ]
+  }
+]

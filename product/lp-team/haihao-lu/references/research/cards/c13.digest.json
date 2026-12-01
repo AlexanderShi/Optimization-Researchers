@@ -1,0 +1,108 @@
+[
+  {
+    "id": "D034",
+    "year": "2025",
+    "title": "Optimizing Scalable Targeted Marketing Policies with Constraints",
+    "read_level": "full",
+    "contribution": "Lu, Simester and Zhu adapt restarted PDHG to a box-constrained targeting LP, benchmark it on retailer data, and measure the predicted profit value of retaining household-level decisions (pp. 1, 19–26, 27–42, 51–55).",
+    "problem_entry": "The decisions and pairwise similarity rows of individual targeting can outgrow factorization even when the estimated treatment responses are already available (pp. 2–8, 18–20).",
+    "key_idea": "Project onto the native probability box, dualize the other rows, and restart the sparse-product PDHG iteration at its epoch average when the normalized gap contracts (pp. 19–23, 25–26, 50–51).",
+    "assumptions": "A bounded probability LP with IJ variables, I targeting rows, segment volume bounds and potentially quadratic-in-K similarity rows. The error bound assumes a finite primal optimum and applies on bounded primal-dual regions (pp. 11–20, 51–55).",
+    "proof_devices": [
+      "Two sparse matrix–vector products and separate box and orthant projections give the step count for comparison with basis and barrier factorization. Theorem 1's shared cubic bound and its barrier proof's cubic dimension differ (pp. 20–24).",
+      "Polyhedral feasibility error bound and exact ℓ₁ penalty with coefficient above the objective Lipschitz constant divided by the feasibility error-bound constant (pp. 52–53, Lemmas 1–2).",
+      "Split a large-radius normalized saddle gap into primal exact-penalty and polyhedral dual errors, then use monotonicity for smaller radii. The box minimum in (3) exposes a sign inconsistency in (4) and (A6) (pp. 20, 51–55, Theorem 3).",
+      "Reuse the restarted-PDHG contraction at the epoch average to give an O(log(1/ε)) distance-to-solution iteration bound with problem-dependent constants (pp. 25–26, 50–51, 55, Theorem 2)."
+    ],
+    "experiments": "On retailer data, compare PDLP and three Gurobi methods with a four-day cap across customer, segment and row-family sweeps on Google Cloud with 8/16/32 cores and 64/128/256 GB. At 256 GB the 2,065,758-household, 229-segment case takes 265,660 s and all three baselines run out of memory. Dual simplex wins the volume-only case. With matched constraints and about 700 s, individual decisions gain $3.01 in predicted profit per 100 households. Solver builds, thread settings and exact tolerances are unspecified (pp. 22, 27–42, 59–60).",
+    "positioning": "Moves predict-then-optimize marketing research toward constrained optimization, treats fairness as in-process similarity, and extends Applegate and coauthors' restarted PDHG from one-sided to native box projection (pp. 6–11, 19–26).",
+    "writing": "Introduce the business rules before the LP, show one-loop and two-loop average paths from a common bilinear start, then distinguish common-LP solve times from the value of an expanded policy space (pp. 2–6, 21–24, 31–42).",
+    "limits_future": "The fitted-policy comparison uses one retailer, one set of constraint parameters and reused estimation data. The authors leave prediction error and prediction–decision alignment under constraints open (pp. 29 n. 16, 38–44).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Identify factorization as the scale bottleneck, test sparse products at full specification and value the loss from tying customer decisions at nearly matched solve time. Include the volume-only dual-simplex win.",
+        "pages": "pp. 19–24, 31–42"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Measure the normalized gap at the epoch average used for restart and adapt the error bound to the implemented box projection.",
+        "pages": "pp. 21–26, 50–55"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Prove sharpness with native box bounds",
+        "evidence": "Use an exact primal penalty and the polyhedral dual objective to bound distances on the two sides of the saddle gap, then transfer the error bound to smaller radii by monotonicity.",
+        "pages": "pp. 25–26, 51–55"
+      }
+    ],
+    "transferable": [
+      "Cross customer-fraction sweeps within segments with a fixed-population segmentation sweep. Split the model by row family and record memory and time failures separately (pp. 29–34, 59–60).",
+      "Keep the constraints and customers fixed, tie decision variables for a random share of groups, and compare predicted objectives at roughly equal solver time (pp. 36–42).",
+      "To adapt a restart analysis without adding bound rows, bound feasibility distance from a piecewise-linear violation measure, choose an exact penalty, and split the large-radius gap into primal and dual objective errors (pp. 25–26, 51–55)."
+    ],
+    "coauthors": "Duncan Simester and Yuting Zhu (joint work, p. 1).",
+    "quotes": [
+      {
+        "text": "reduce the number of decision variables, by requiring that some customers receive the same marketing actions.",
+        "page": 36
+      }
+    ]
+  },
+  {
+    "id": "D035",
+    "year": "2025",
+    "title": "Regularized Online Allocation Problems: Fairness and Beyond",
+    "read_level": "full",
+    "contribution": "Balseiro, Lu and Mirrokni derive a dual-mirror policy for hard-budget online allocation with a concave aggregate regularizer, and analyze it under unknown i.i.d. and adversarial input (pp. 1–3, 12–26).",
+    "problem_entry": "Keep each decision feasible as requests arrive while scoring a nonseparable horizon-wide outcome such as minimum fill or maximum load in addition to cumulative reward (pp. 1–6, 9–12).",
+    "key_idea": "Price one arriving request and a target consumption separately, accept the priced action only within remaining stock, and update prices by mirror descent on target minus implemented consumption (pp. 12–18).",
+    "assumptions": "Finite horizon with positive proportional budgets, bounded observable nonnegative reward and consumption, a zero-consumption void action, a concave Lipschitz regularizer with a bounded target selection, and a strongly convex mirror reference for the general bound. Actions can be integral and the functions nonlinear (pp. 9–18, 22–26).",
+    "proof_devices": [
+      "Weak duality after introducing an average-consumption variable, positive-orthant recession of the finite-conjugate domain, negative-price mass bound, and remaining-budget invariant (pp. 12–16, 33).",
+      "Capacity rescaling and two-coordinate exchange for a separable Bregman projection reduce the max-min subset rows to sorted prefixes. Negative entropy turns the separate load-balancing projection into radial rescaling (pp. 18–23, 33–36).",
+      "Bounded optional stopping and Jensen's inequality up to first near-depletion, followed by a mirror regret bound against a supporting price plus a one-coordinate surcharge that cancels the unserved tail (pp. 22–23, 36–40, 45–46).",
+      "A supergradient at zero converts the adversarial condition to a per-request comparison against hindsight. The separate max-min proof uses bounded negative prices and radial attainability of the capacity vector (pp. 24–26, 40–45)."
+    ],
+    "experiments": "Run the same policy on simulated display requests for 12 advertisers over five fairness weights including zero and horizons up to 10,000. Solve the projection QP via CVXPY and use a dual upper bound for hindsight regret. Across 100 trials, λ=0.01 roughly doubles minimum fill for about 4% lower click reward. Hardware, timing, adversarial simulations and solver versions are unspecified (pp. 26–28).",
+    "positioning": "Extends the same team's unregularized dual descent and i.i.d.-only ICML regularization paper. Classifies related work by hard versus soft limits, arrival information and data dependence of the guarantee (pp. 5–9, 36–37).",
+    "writing": "Present concrete regularizers, draw the dual geometry, derive updates example by example, and display horizon scaling separately from the reward–fairness tradeoff (pp. 1–4, 11–15, 18–21, 27–28).",
+    "limits_future": "The general max-min competitive guarantee requires common per-request attainability up to scaling. Tight regularized adversarial ratios and nonstationary models remain open. The simulation tests one fitted i.i.d. model. The preprint has inconsistencies in a conjugate offset and the supporting-price extremum (pp. 13, 20, 22–28, 34–35, 38–42).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Dualize the horizon-wide coupling so the policy solves a priced request and a resource-dimensional mirror update. Choose mirror geometry after deriving the projection domain.",
+        "pages": "pp. 5–6, 12–21"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Define the output as a sequence of feasible actions under hard budgets and measure reward and minimum fill. Use a dual upper bound for the hindsight comparison.",
+        "pages": "pp. 9–10, 16, 26–28"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Choose mirror coordinates to preserve projection order",
+        "evidence": "Scale prices by capacity and use a separable Bregman reference in those coordinates. A two-coordinate exchange lemma lets the max-min projection use sorted prefixes.",
+        "pages": "pp. 19–20, eqs. (8)–(9)"
+      }
+    ],
+    "transferable": [
+      "Compute a weak-duality upper bound on offline reward for each regularization weight. Report both the resulting regret proxy and the original outcome tradeoff across the weight grid (pp. 12–13, 26–28).",
+      "Prove the update is valid up to near-depletion, then compare mirror descent to a supporting price plus a one-coordinate charge that pays for the unserved tail (pp. 23, 37–42).",
+      "Rescale by capacity before projecting prices for a symmetric regularizer. Try a separable reference and check whether the sorted-prefix constraint reduction or entropy rescaling applies (pp. 18–21, 33–35)."
+    ],
+    "coauthors": "Santiago R. Balseiro and Vahab Mirrokni (joint work, p. 1).",
+    "quotes": [
+      {
+        "text": "adapt the algorithm to the structure of the dual feasible region and, in many cases, obtain dual updates in closed form.",
+        "page": 28
+      }
+    ]
+  }
+]

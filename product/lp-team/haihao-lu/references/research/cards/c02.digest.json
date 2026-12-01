@@ -1,0 +1,106 @@
+[
+  {
+    "id": "D004",
+    "year": "2018",
+    "title": "Approximate Leave-One-Out for High-Dimensional Non-Differentiable Learning Problems",
+    "read_level": "full",
+    "contribution": "Derives primal, dual and proximal approximations for one-deletion prediction from a full-data fit, proves their agreement in the smooth setting, and tests the nonsmooth formulas against exact leave-one-out (pp. 4–18, 27–35).",
+    "problem_entry": "Risk tuning near the high-dimensional regime can be biased by coarse splitting, while exact leave-one-out requires n refits at each regularization value (pp. 1–4).",
+    "key_idea": "Linearize a dual projection, take a primal Newton step, or linearize a proximal fixed point at the full-data solution, using the formulation with the tractable local derivative (pp. 6–15).",
+    "assumptions": "Convex losses and penalties with optional closed convex constraints, plus model-specific local rank, uniqueness and interior subgradient or proximal conditions at kinks (pp. 1, 9–15, 40–47).",
+    "proof_devices": [
+      "Virtual deleted observation and scalar zero-dual-residual equation, with a projection Jacobian from the active face (pp. 6–8).",
+      "Rank-one inverse downdate and a shared leverage diagonal (pp. 8–9, 12–13).",
+      "Kernel smoothing, blow-up of curvature at kinks, and a Woodbury or block-inverse limit (pp. 9–11, 39–45).",
+      "Affine proximal map for a shared quadratic surrogate, inverse Fenchel Hessians and matched proximal Jacobians (pp. 15–18, 36–38).",
+      "Singular-vector Hessian blocks and removal of divergent-curvature directions (pp. 21–22, 49–56).",
+      "ADMM split with an ℓ1-ball projection so the ℓ∞ dual solve produces explicit structural zeros (pp. 34–35)."
+    ],
+    "experiments": "Risk paths against exact LOOCV on seven Gaussian-design cases, stress and intercept cases, and three real datasets, with full-path timings against a single fit and exact LOOCV and weak-regularization losses reported (pp. 27–35).",
+    "positioning": "Recovers Rad and Maleki's smooth formula and inherits its bound under its regularity assumptions, with additional nonsmooth and constrained cases (pp. 2–3, 9, 15–18, 59).",
+    "writing": "Shows a five-fold risk bias first, derives the dual rule for ordinary LASSO, and gives a guide to choosing the representation by the derivative it exposes (pp. 2, 6–8, 15).",
+    "limits_future": "The smooth bound needs extra regularity. Nonsmooth accuracy is assessed empirically, with leverage instability at weak regularization and improved small-λ formulas proposed (pp. 18, 27–35). The extracted proximal formula has ambiguous E indexing (pp. 5, 14, 48).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Select the convex-learning representation by the cost of the local sensitivity calculation and the active-face information the fit can provide.",
+        "pages": "pp. 4, 6–15, 32–35"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Prove agreement on a common surrogate",
+        "evidence": "Primal, dual and proximal local recipes solve the same quadratic deletion surrogate exactly in the smooth case, which lets the authors reuse the prior regularity-dependent accuracy bound.",
+        "pages": "pp. 15–18, 36–38"
+      }
+    ],
+    "transferable": [
+      "Restore a deleted dual coordinate using a virtual response with zero residual and solve the local scalar root (pp. 6–7).",
+      "Expose the relevant quantity in a split variable and use a projection that creates the structural zeros needed by the sensitivity calculation (pp. 34–35).",
+      "Use a singular-vector basis to expose the Hessian blocks and remove divergent blocks in an inverse limit (pp. 21–22, 49–56)."
+    ],
+    "coauthors": "Shuaiwen Wang, Wenda Zhou, Arian Maleki, and Vahab Mirrokni (p. 1)",
+    "quotes": [
+      {
+        "text": "However, the computation of LOOCV requires training the model n times, which is unaffordable for large datasets.",
+        "page": 2
+      },
+      {
+        "text": "We would like to emphasize that this trick occurs at the optimization stage, and does not change our ALO algorithm itself.",
+        "page": 35
+      }
+    ]
+  },
+  {
+    "id": "D005",
+    "year": "2018",
+    "title": "Near-Optimal Online Knapsack Strategy for Real-Time Bidding in Internet Advertising",
+    "read_level": "full",
+    "contribution": "Derives a budget-feasible second-price bidding rule from the offline knapsack LP's shadow price and tests its one-shot learned version in logged-auction replay (pp. 5–11, 14–18).",
+    "problem_entry": "A bidder with known ad values and a hard budget has milliseconds to act before the clearing price is known (pp. 1–5).",
+    "key_idea": "Bidding value divided by a learned dual price implements the offline value-to-price threshold, and capping the bid by remaining budget enforces feasibility (pp. 6–11).",
+    "assumptions": "A second-price mechanism and single budget, distinct ratios for the one-item rounding proof, and independent uniform weeks, stable market prices, complete training prices and a large budget for the stated online bound (pp. 5–11).",
+    "proof_devices": [
+      "One-resource LP dual and complementary slackness yield a value-to-price cutoff (pp. 5–6, 21).",
+      "Bracketing the budget on either side of the one fractional boundary item gives an additive loss bound (pp. 6–8).",
+      "The auction implements the hidden-price comparison and the capped bid gives a budget invariant (pp. 8, 10–11).",
+      "Zero-value padding intended to recover the sampling law for Agrawal, Wang and Ye's one-shot LP result, with a gap in the literal uniform-sample claim (pp. 9–11)."
+    ],
+    "experiments": "Five iPinYou advertisers, same-week 70/30 split and 100 won-auction replays at three budget fractions, reporting 99.5%–100.0% of the hindsight benchmark's predicted value and actual-click ratios down to 99.2% (pp. 12–18).",
+    "positioning": "Uses fractional knapsack for the offline price and adapts Agrawal, Wang and Ye's one-shot online LP argument to a setting with weekly seasonality and prices hidden before bidding (pp. 3–4, 6, 9–11, 17).",
+    "writing": "Uses the auction flowchart to establish who sees which data and then presents the retrospective rule before its deployable bid in both the offline and online analyses (pp. 2, 5–11).",
+    "limits_future": "Two-item enumeration exposes a gap in the padding argument for the reported 1−6ε bound (pp. 9–10). Training prices can be censored, drift motivates refitting, and the replay tests same-week won auctions (pp. 9, 11–16).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Reduce the computation at bid time to a scalar dual-price rule that uses only values and remaining budget under the auction's payment mechanism.",
+        "pages": "pp. 2, 5–11"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Make a hidden threshold comparison executable",
+        "evidence": "A ratio cutoff needing the clearing price becomes a bid based on known value, because the second-price mechanism carries out the price comparison and charges the clearing price.",
+        "pages": "pp. 5–8, 11"
+      }
+    ],
+    "transferable": [
+      "Use a one-row LP dual price offline and clip the induced scalar policy at the remaining budget online (pp. 6–8, 10–11).",
+      "Charge the rounding loss to the one fractional boundary item and compare that bound to campaign scale (pp. 6–8).",
+      "Use a hindsight price solely as a benchmark on the same test pool and budgets, preserving the training price for replay (pp. 15–18)."
+    ],
+    "coauthors": "Jonathan Amar and Nicholas Renegar (p. 1)",
+    "quotes": [
+      {
+        "text": "Therefore because of the second price auction format we find that a linear form of bidding wins the exact set of ads as the dual threshold strategy, and pays the same price.",
+        "page": 8
+      },
+      {
+        "text": "In practice we might only have a censored sample of this information (where the paying price must have been at least as high as our bid for ads we did not win).",
+        "page": 9
+      }
+    ]
+  }
+]

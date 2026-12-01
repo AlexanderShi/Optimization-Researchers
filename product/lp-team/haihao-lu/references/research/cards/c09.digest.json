@@ -1,0 +1,139 @@
+[
+  {
+    "id": "D026",
+    "year": "2024",
+    "title": "A Field Guide for Pacing Budget and ROS Constraints",
+    "read_level": "full",
+    "contribution": "Balseiro and coauthors show that combining budget and return-on-spend bids by their minimum gives sublinear regret and constraint error and avoids the linear worst-case losses of sequential pacing (pp. 7–12, 27–29).",
+    "problem_entry": "Separate budget and ROS services react to the same auction, so the paper asks how little coordination can approach centralized pacing (pp. 1–4).",
+    "key_idea": "Maintain separate exponential dual updates on the realized outcome, bid the smaller of the two single-constraint bids, and cap it at the remaining budget (pp. 6–7).",
+    "assumptions": "Single value maximizer with bounded i.i.d. auction tuples and B = ρT, with truthful auctions, distinct Lipschitz single crossings, bounded gradient second moments and local strong monotonicity for the regret theorem (pp. 5, 8–10).",
+    "proof_devices": [
+      "Time-separable Lagrangian and complementary slackness identify the population optimum from the smaller slack crossing (pp. 6, 8–9).",
+      "Log-dual ODE, discrete Gronwall and Doob's stopped-martingale maximal inequality bound entry time and probability of missing the binding branch (pp. 9–10, 19–23).",
+      "Local negative-entropy Bregman Lyapunov function bounds escape, and weak duality with mirror-descent regret bounds the cost on the identified branch (pp. 23–26).",
+      "Exponentiated cumulative slack gives pathwise ROS and budget-endurance bounds under the payment and initialization conditions, while two budgets on one deterministic landscape produce the sequential lower bound (pp. 27–29)."
+    ],
+    "experiments": "On 10,000 semi-synthetic campaigns with 144 periods and 10 runs per policy, centralized, minimum and sequential bidding yield 0.81, 0.86 and 0.30 of total benchmark value within 15% ROS error, and show 62%, 49% and 11% strict ROS compliance. Step-size tuning uses the same cohort, and hardware and threads are unspecified (pp. 10–12, 30–33).",
+    "positioning": "Builds on Aggarwal, Badanidiyuru and Mehta's uniform bids and Feng, Padmanabhan and Wang's joint policy, and distinguishes Lucier and coauthors' minimum rule by bids and individual regret versus liquid welfare (pp. 3–6, 17–18).",
+    "writing": "Wiring diagrams introduce the comparison, a theorem table previews the guarantees, and a campaign trace links sequential failure to opposed dual reactions (pp. 3–4, 12, 32).",
+    "limits_future": "Theorem 2 gives O(√T log T) pathwise ROS error, and its endurance proof uses a positive initial budget multiplier despite the zero in Algorithm 1. The authors treat distinct crossings as a proof simplification and leave multi-bidder regret under strong assumptions open (pp. 3–5, 7, 9–10, 27–28).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Campaign value counts toward the comparison only within the declared ROS cutoff, with coverage reported alongside value and the budget enforced throughout.",
+        "pages": "pp. 7–8, 10–12"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "The auction proof separates time to identify the binding service from cumulative regret while that branch remains active.",
+        "pages": "pp. 8–10, 19–26"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Combine control outputs by minimum",
+        "evidence": "The population benchmark uses the smaller scalar slack crossing, and the online policy takes the minimum of two independently computed bids whose updates use realized outcomes.",
+        "pages": "pp. 6–10, 19"
+      }
+    ],
+    "transferable": [
+      "Run centralized, sequential and minimum rules on the same replay or fitted bid landscapes. Pick a ROS cutoff before inspecting the value comparison, and show the complete cutoff curve alongside it (pp. 10–12, 30–33).",
+      "Charge branch identification and rare escapes separately in a finite-horizon proof. A bounded per-round reward makes an O(T⁻¹ᐟ²) failure probability cost only O(√T) in expectation (pp. 23–26)."
+    ],
+    "coauthors": "Santiago R. Balseiro, Kshipra Bhawalkar, Zhe Feng, Vahab Mirrokni, Balasubramanian Sivan, Di Wang (p. 1).",
+    "quotes": [
+      {
+        "text": "These two opposing feedback loops generate unstable dynamics and one constraint ends up being violated.",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "D027",
+    "year": "2024",
+    "title": "A J-symmetric Quasi-newton Method for Minimax Problems",
+    "read_level": "full",
+    "contribution": "Asl, Lu and Yang derive a rank-two saddle-structured quasi-Newton update, prove local Q-superlinearity and give a dogleg trust-region variant with merit stationarity and a conditional R-superlinear rate (pp. 6–9, 11–19, 25–29).",
+    "problem_entry": "Smooth saddle Jacobians have signed block symmetry that generic Broyden ignores, while Newton needs fresh derivatives and linear solves (pp. 1–3).",
+    "key_idea": "Project the previous signed-gradient Jacobian estimate in Frobenius norm onto J-symmetry and the secant equation, then update its inverse by two rank-one inverse formulas (pp. 6–9).",
+    "assumptions": "Smooth unconstrained minimax, with a nonsingular root and nearby iterate and model for the local rate, and extended-level-set Lipschitz bounds, uniformly bounded inverse Jacobians at the roots and uniformly independent normalized trial directions for trust region (pp. 2, 11, 19, 40).",
+    "proof_devices": [
+      "KKT equations for the least-change fit and two Sherman–Woodbury rank-one inverse updates (pp. 6–9, 39).",
+      "Orthogonal projector decomposition, bounded deterioration and Banach perturbation, then directional-error telescoping into the Dennis–Moré condition (pp. 11–16, 39).",
+      "Dogleg merit model uses the true merit gradient and BᵀB, actual/predicted decrease, rejected trial differences and randomized damping of matrix updates (pp. 16–18).",
+      "Finite-window contraction of damped projectors bounds B, and Cauchy sufficient decrease plus a trust-radius argument yields vanishing merit gradient (pp. 19–25, 40)."
+    ],
+    "experiments": "Quadratics, MIPLIB bilinear games and analytic centers, and a two-dimensional nonconvex–nonconcave example compare extragradient, good Broyden and three J-symmetric variants. Line search reaches ‖F‖ ≤ 10⁻⁴ by 2,000 iterations on 12/12 in both tables, and the paper reports trust-region failures, slow line search and numerical instability. Wall time, hardware and threads are unspecified (pp. 29–35).",
+    "positioning": "Recovers Powell symmetric Broyden at zero dual dimension and good Broyden when symmetry is removed, and reuses Grimmer, Lu, Worah and Mirrokni's nonconvex test problem (pp. 10, 33–35, 37).",
+    "writing": "Derives a single structural invariant first, then links rate statements to separate variants and uses a nonconvex stress test to distinguish merit stationarity from zero residual (pp. 3, 6–11, 19, 33–35).",
+    "limits_future": "Global convergence here concerns the merit gradient, the R-rate assumes saddle-root convergence and vanishing trial steps, and line search has empirical support. In arXiv v2 the damped update can violate the exact secant identity invoked in the R-rate proof (pp. 9, 18–21, 28–29, 35).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "On a smooth saddle system, a structure-preserving inverse update exchanges a fresh Newton linear solve for rank-two updates and matrix–vector products. The reported comparisons measure iterations.",
+        "pages": "pp. 6–9, 16–18, 29–35"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Preserve Jacobian structure in the secant fit",
+        "evidence": "Signed symmetry and the secant equation are linear constraints in the minimum-change fit. Its rank-two solution preserves the saddle structure and admits a low-rank inverse update.",
+        "pages": "pp. 6–10"
+      }
+    ],
+    "transferable": [
+      "Record the curvature representation and the number of signed-gradient and Jacobian-vector evaluations separately when comparing the unit-step, backtracking and trust-region variants. The latter two can spend different amounts of work in one plotted iteration (pp. 9, 16–18, 29–33).",
+      "On a two-dimensional stress case, vary coupling strength and run several common starts. Record the terminal point, residual and merit gradient so that a nonzero-residual stationary point can be distinguished from a root or a limit cycle (pp. 19, 33–35)."
+    ],
+    "coauthors": "Azam Asl, Jinwen Yang (p. 1).",
+    "quotes": [
+      {
+        "text": "Unfortunately, we do not have theoretical guarantees on this line search scheme, but numerical experiments in Section 5 showcases the benefits of the line-search scheme over other schemes.",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "D028",
+    "year": "2024",
+    "title": "Auto-bidding and Auctions in Online Advertising: A Survey",
+    "read_level": "full",
+    "contribution": "Aggarwal and coauthors unify autobidding models with a hybrid bidder objective and a dual LP bid formula, then organize results on learning, equilibrium, welfare and auction design by their assumptions (pp. 3–17, 21–22).",
+    "problem_entry": "Delegating per-query bids after an advertiser sets a budget or return target changes both the bidder's problem and the platform's equilibrium and auction-design questions (pp. 1–5).",
+    "key_idea": "Use a hybrid objective and shared budget/RoS rows to unify bidder models, then price those rows to derive a per-query bid in a truthful auction (pp. 3–7).",
+    "assumptions": "The offline LP assumes fixed opponents and known per-query prices with allocations in [0,1], while the survey distinguishes finite heterogeneous auctions from Bayesian expected constraints and sorts online guarantees by input and feedback models (pp. 2–9).",
+    "proof_devices": [
+      "Rewrite the dual constraint as a per-query threshold, with complementary slackness determining the offline allocation away from ties and optimal shared duals implementing it under truthfulness (pp. 5–7).",
+      "The online literature updates shared duals using outcome feedback, with nonlinear rules and separate regret rates for first-price feedback models (pp. 7–9).",
+      "The cited equilibrium existence proofs smooth discontinuous auctions and pass to the limit with fractional allocation of tied impressions (p. 11)."
+    ],
+    "experiments": "Section 6.3 summarizes Deng and coauthors' synthetic welfare/profit comparison of FPA, GSP and VCG under uniform and increasingly granular bid scaling. The ranking persists across the reported settings, but GSP welfare and profit move in opposite directions as scaling becomes finer. Hardware, threads, runtimes and failures are unspecified (pp. 21–22).",
+    "positioning": "Extends Aggarwal, Badanidiyuru and Mehta's LP to hybrid objectives, separates equilibrium existence, complexity and dynamics, and indexes cited bounds by deviation set, feasible benchmark and information assumptions (pp. 5–6, 10–17).",
+    "writing": "Agent and auctioneer question lists lead into shared notation, then separate tables align market models and public/private information assumptions (pp. 4–5, 15–16).",
+    "limits_future": "Open issues include the price of anarchy as a function of bidder count and strategic target choices across channels (pp. 13, 18–22). The arXiv LP example inverts the RoS target convention and the budget update adds a subgradient of its minimization objective (pp. 3, 6–8).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Prices from the offline LP reduce per-query decisions to scalar thresholds when the auction is truthful. The online section reviews how earlier work learns the shared prices.",
+        "pages": "pp. 5–9"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "To compare two bidding guarantee statements, align both the censoring of observed competitor bids and the comparator used for regret. The first-price results in §3.3 separate full, one-sided and bandit feedback (pp. 8–9).",
+      "For an equilibrium calculation, add a tied-price discrete example and write down the fractional tie rule. Smoothing and taking a limit can otherwise hide what makes the final allocation feasible (pp. 10–11)."
+    ],
+    "coauthors": "Gagan Aggarwal, Ashwinkumar Badanidiyuru, Santiago R. Balseiro, Kshipra Bhawalkar, Yuan Deng, Zhe Feng, Gagan Goel, Christopher Liaw, Mohammad Mahdian, Jieming Mao, Aranyak Mehta, Vahab Mirrokni, Renato Paes Leme, Andrés Perlroth, Georgios Piliouras, Jon Schneider, Ariel Schvartzman, Balasubramanian Sivan, Kelly Spendlove, Yifeng Teng, Di Wang, Hanrui Zhang, Mingfei Zhao, Wennan Zhu, Song Zuo (p. 1).",
+    "quotes": [
+      {
+        "text": "We note that the relationship between these solution concepts could be complicated, and sometimes depends on the format of the auction.",
+        "page": 10
+      }
+    ]
+  }
+]

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "D001",
+    "year": "2017",
+    "title": "Depth Creates No Bad Local Minima",
+    "read_level": "full",
+    "contribution": "Lu and Kawaguchi use an equal-loss representative to relate local minima of deep linear least squares to a rank-constrained shallow model and prove that the deep minima are global (pp. 2–3, 7–9).",
+    "problem_entry": "Isolate depth from activation nonlinearity and ask whether the nonconvexity caused by multiplying weights creates poor local optima (pp. 1–2).",
+    "key_idea": "Move to an equal-loss local minimum whose product attains the narrowest layer's rank cap, lift nearby shallow perturbations, and use the shallow landscape result (pp. 2–7).",
+    "assumptions": "Arbitrary-depth feedforward linear maps and squared Frobenius loss, with full row rank of X and Y for the deep theorems, full row rank of X for the shallow theorem, and a rank cap set by minimum layer width (pp. 2–3).",
+    "proof_devices": [
+      "Equal-loss rank repair by least-squares normal-equation nullspace completion and a determinant polynomial along a segment (Theorem 3.2, pp. 5–6).",
+      "Pseudoinverse lift and rank inequality across the narrow layer produce a maximal-rank product (Lemma 3.4 and Theorem 3.3, pp. 6–7).",
+      "Fixed-rank product perturbation lift by singular-subspace continuity, two-factor rescaling and adjacent-pair induction (Lemmas 3.1–3.3 and Theorem 3.1, pp. 3–5).",
+      "SVD reduction to diagonal target, eigenspace projectors and rank-preserving rotation toward a larger unused singular value (pp. 7–9)."
+    ],
+    "experiments": "none",
+    "positioning": "Directly revisits the local-minimum result of Kawaguchi (2016) and removes the distinct-eigenvalue assumption of Baldi and Kawaguchi, using Wedin for subspace perturbation (pp. 2–4).",
+    "writing": "Poses the depth-only question, previews how the perturbations work, and states transfer, shallow landscape and corollary as separate theorems (pp. 1–7).",
+    "limits_future": "The proved result concerns the stated linear squared-loss model, and the conclusion makes other losses conditional on the equal-loss rank-repair property while discussing matrix completion as an application (pp. 2–3, 5–7 and 9).",
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Check which local changes survive reformulation",
+        "evidence": "The rank cap describes the attainable shallow fits, and a separate lift of nearby feasible perturbations at an equal-loss maximal-rank representative transfers local optimality.",
+        "pages": "pp. 2, 4–7"
+      }
+    ],
+    "transferable": [
+      "Group repeated singular values into subspaces and align their bases before lifting a perturbation (pp. 3–5).",
+      "Find a full-rank point in the affine minimizer set and use the determinant polynomial along the segment to move arbitrarily little at equal loss (pp. 5–6).",
+      "Test a rank allocation by rotating a selected direction toward a better unselected one along a feasible path (pp. 8–9)."
+    ],
+    "coauthors": "Kenji Kawaguchi (p. 1).",
+    "quotes": [
+      {
+        "text": "In other words, deep parameterization creates a non-convex loss surface even without nonlinearity.",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "D002",
+    "year": "2018",
+    "title": "Accelerating Greedy Coordinate Descent Methods",
+    "read_level": "full",
+    "contribution": "Lu, Freund and Mirrokni establish expected acceleration for semi-greedy coordinate descent and give a conditional rate and empirical tests for its fully greedy counterpart (pp. 5–15).",
+    "problem_entry": "Greedy coordinate updates perform well in practice, while established acceleration theory concerns randomized choices, so the authors ask which choices acceleration can make greedy (pp. 1–3).",
+    "key_idea": "Use a Lipschitz-scaled greedy coordinate for the descent update and a uniform coordinate for the momentum update, and separately test using the greedy coordinate for both (pp. 4–8 and 10–11).",
+    "assumptions": "Unconstrained differentiable convex objective with known positive coordinate smoothness constants, with known strong convexity in the diagonal metric for the linear-rate theorem and Gram or design sparsity structure for the implementations (pp. 3–4, 9 and 17–18).",
+    "proof_devices": [
+      "Maximum-versus-mean scaled partial derivative and coordinate smoothness compare greedy descent with an auxiliary full step in metric nL (Lemma 2.2, pp. 6–7).",
+      "Bregman three-point identity and uniform-coordinate expected squared-distance identity give a telescoping potential and an expected O(1/k²) bound (Lemmas 2.1–2.4, pp. 6–8).",
+      "Strong convexity and a weighted squared-distance identity give contraction by 1 − √µ/(n + √µ) (Theorem 3.1 and Appendix A.1, pp. 9 and 15–17).",
+      "Lyapunov decomposition isolates the momentum term the greedy choice may fail to control and motivates the cumulative gradient-alignment condition for AGCD (pp. 10–12)."
+    ],
+    "experiments": "Dense synthetic least squares and LIBSVM logistic regression compare ASCD, ARCD and AGCD by gap versus seconds and, on madelon, iterations and an additional GCD baseline, showing smaller gains by seconds than iterations and an ASCD–ARCD tie on the main logistic examples with µ set to zero (pp. 12–15 and 17–20).",
+    "positioning": "Uses Nesterov-style coordinate acceleration, Tseng's three-point identity and a Lyapunov explanation, and identifies concurrent matching pursuit as equivalent to ASCD for orthogonal directions (pp. 2–4, 6, 10–11 and 22).",
+    "writing": "Introduces the proved and empirical variants separately, identifies the potential term that blocks the standard proof, and places a finite-trace test after the conditional theorem (pp. 1–2 and 10–15).",
+    "limits_future": "The AGCD guarantee requires a trajectory condition involving x*, and the five reported alignment-ratio estimates after iteration 5000 show finite-trace behavior under the tested settings (pp. 11–15).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Cost the gradient used for greedy selection on dense and sparse designs, and check whether improved per-iteration progress survives in wall time.",
+        "pages": "pp. 17–19"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Turn a failed proof step into a measured condition",
+        "evidence": "The uncontrolled momentum alignment term becomes a sufficient cumulative inequality, then a ratio measured over finite traces from five data sets.",
+        "pages": "pp. 10–15"
+      }
+    ],
+    "transferable": [
+      "Use one update framework to compare random, mixed and greedy coordinate rules under shared step geometry (pp. 4–5).",
+      "Use a fictitious full update for the proof and establish the exact expectation identity that substitutes the implemented sampled update (pp. 6–8).",
+      "Generate condition-number-controlled least-squares instances by rescaling a random design's singular values, and show both wall time and iterations on a common loss-gap scale (pp. 12–13 and 18–19)."
+    ],
+    "coauthors": "Robert M. Freund and Vahab Mirrokni (p. 1).",
+    "quotes": [
+      {
+        "text": "That is why in ASCD we use the greedy coordinate to perform the x-update",
+        "page": 11
+      },
+      {
+        "text": "one iteration of AGCD or ASCD can be more expensive than an iteration of ARCD.",
+        "page": 19
+      }
+    ]
+  },
+  {
+    "id": "D003",
+    "year": "2018",
+    "title": "Approximate Leave-one-out for Fast Parameter Tuning in High Dimensions",
+    "read_level": "full",
+    "contribution": "Wang, Zhou, Lu, Maleki and Mirrokni derive primal and dual approximations to leave-one-out risk from a full-data fit, prove smooth-surrogate equivalence, and test nonsmooth applications (pp. 3–13 and 34–36).",
+    "problem_entry": "Folding the data can change high-dimensional fits, while exact leave-one-out takes n fits at each tuning value, motivating a cheaper estimate for smooth and nonsmooth models (pp. 1–3).",
+    "key_idea": "Use a delete-one Newton step in the primal or a zero-multiplier virtual observation and a linearized proximal map in the dual, with a smoothing limit for primal kinks (pp. 3–9).",
+    "assumptions": "Convex penalized regression with smooth conjugate curvature for equivalence, model-specific invertibility, and uniqueness, coercivity and strict kink subgradients for the kernel-smoothing limits, plus row rank on kink observations for nonsmooth loss (pp. 3–11, 17 and 21–25).",
+    "proof_devices": [
+      "Virtual observation with vanishing held-out dual multiplier and a local projection Jacobian for LASSO (pp. 4–5).",
+      "Rank-one Hessian downdate and shared diagonal leverage for smooth leave-one-out corrections (p. 6).",
+      "Inverse conjugate Hessians and matching affine proximal maps prove exact agreement on a single quadratic surrogate (pp. 8–9 and 17–19).",
+      "Divergent curvature and block inversion isolate the smooth active block, and a scaled ratio limit handles the kink observation's vanishing numerator and denominator (pp. 7–8 and 23–26).",
+      "SVD coordinates isolate the nuclear-norm Hessian blocks, with the zero-by-zero block disappearing in the inverse limit (pp. 10–11 and 31–33)."
+    ],
+    "experiments": "Matched risk curves against LOOCV on simulated and real data and full-path timings on correlated-design LASSO show 0.56 s for a full fit path, 0.77 s for ALO and 437.9 s for LOOCV at n = p = 800, with deviations reported for small λ (pp. 12–13 and 34–36).",
+    "positioning": "Recovers Rad and Maleki's smooth ALO formula, extends the construction to common nonsmooth models and compares the risk target and design assumptions with alternative parameter-tuning approaches (pp. 2, 6 and 15).",
+    "writing": "Uses a risk curve to motivate the high-dimensional bias problem, derives the dual idea on ordinary LASSO, and expands to general operators and paired risk and cost evidence (pp. 1–5 and 12–13).",
+    "limits_future": "The proved primal–dual equivalence is on smooth quadratic surrogates, and nonsmooth approximations require model-dependent invertibility and can deviate for dense small-λ fits even when the selected tuning value agrees (pp. 7–9, 12 and 36).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Check the tuning value the caller uses as well as pointwise risk error, as illustrated by the colon data.",
+        "pages": "pp. 12 and 36"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Replace repeated fits by a shared sensitivity calculation and use whichever formulation exposes a tractable Hessian or projection Jacobian.",
+        "pages": "pp. 3–8, 12 and 35"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Check which local changes survive reformulation",
+        "evidence": "Matching conjugate curvature and the affine proximal map establishes that the two smooth approximations solve the same local quadratic deletion problem.",
+        "pages": "pp. 8–9 and 17–19"
+      }
+    ],
+    "transferable": [
+      "Use a virtual response to restore the deleted coordinate while preserving optimality, then differentiate the fixed-dimensional projection (p. 4).",
+      "Keep the leverage ratio intact before taking the limit at a kink, and use only the blocks that survive in the inverse (pp. 7–8 and 23–26).",
+      "Validate a tuning shortcut on matched λ paths by reporting refit times, risk-curve deviations and the chosen setting (pp. 12–13 and 35–36)."
+    ],
+    "coauthors": "Shuaiwen Wang and Wenda Zhou (marked as equal contributors), Arian Maleki and Vahab Mirrokni (p. 1).",
+    "quotes": [
+      {
+        "text": "they are exact solutions to a surrogate leave-i-out problem.",
+        "page": 8
+      },
+      {
+        "text": "the performance may deteriorate for very small values of λ",
+        "page": 12
+      }
+    ]
+  }
+]

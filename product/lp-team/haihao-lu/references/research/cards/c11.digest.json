@@ -1,0 +1,119 @@
+[
+  {
+    "id": "H013",
+    "year": "2024",
+    "title": "Restarted Halpern PDHG for Linear Programming",
+    "read_level": "full",
+    "contribution": "Lu and Yang give a restarted Halpern PDHG method with accelerated identification, local LP convergence and infeasibility certificate recovery, and benchmark its reflected version in a Julia GPU solver (pp. 1–3, 12–29).",
+    "problem_entry": "Factorization limits scale, and the gap bound for averaged PDHG leaves open the residual bound at the average needed by trajectory and certificate analysis (pp. 1–3, 11–12, 19–20).",
+    "key_idea": "Anchor each Halpern epoch, restart at one ordinary PDHG image when the current-point residual drops sufficiently, and optionally reflect the inner operator (pp. 5–9, 26–27).",
+    "assumptions": "Nonnegative equality-form LP, free dual variables, fixed equal steps at most 1/(2‖A‖₂), bounded feasible LP for the solution analysis, and separate margin partitions at the limit solution or the infimal displacement vector (pp. 5–6, 9, 12–14, 19–21).",
+    "proof_devices": [
+      "KKT inclusion at T(z), bounded-set sharpness, nonexpansiveness and the O(1/k) Halpern current-point residual bound combine to give an epoch contraction (pp. 8–11, Proposition 2, Lemmas 2–3, Theorems 1–2).",
+      "Two translated homogeneous error bounds, a nondegeneracy margin and a no-crossing contradiction split identification from local linear convergence (pp. 12–19, Propositions 3–4, Theorems 3–4).",
+      "Displacement-based branch identification and bounded iterates in a translated frame allow a sharpness argument on a feasible auxiliary LP and a geometric certificate-error bound (pp. 19–26, Lemmas 6–10, Theorem 5).",
+      "Firm nonexpansiveness gives a nonexpansive reflected map with twice the ordinary residual, halving the sufficient fixed feasible epoch bound before rounding (pp. 26–28, Corollary 1, Theorem 6)."
+    ],
+    "experiments": "HPDLP and cuPDLP.jl on an H100-PCIe-80GB with Julia 1.9.2 and CUDA 12.3, on 383 MIPLIB 2017 root relaxations with common relative KKT tests and 1 h/5 h caps. At 10⁻⁴, reflected rHPDHG solves 379 versus 377 for cuPDLP.jl at 8.58 versus 11.41 s SGM10, and is slower in the large bin. At 10⁻⁸ both solve 363 at 24.79 versus 31.47 s (pp. 28–29, Tables 1–3).",
+    "positioning": "Extends Applegate and coauthors' restarts and infeasibility work and Lu and Yang's vanilla-PDHG geometry, imports Halpern residual bounds, and credits HPR-LP as inspiration for reflection (pp. 2–5, 10, 19–20, 26, 30–33).",
+    "writing": "State two questions from one missing residual bound, prove iterate equality for an affine map, then restore the orthant projection in a small trajectory example (pp. 2–3, 6–7).",
+    "limits_future": "The certificate theorem uses a geometry-dependent fixed epoch length, and the GPU tests use heuristic adaptive steps and primal weights and report feasible solution times against cuPDLP.jl (pp. 9, 19–21, 26–29).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Use a last-iterate PDHG residual for the restart, keep T as the restart image after reflection, and use relative KKT error for final termination.",
+        "pages": "pp. 6, 8–9, 26–28"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Time to identify strictly nondegenerate coordinates and the tail rate depend on different homogeneous error bounds.",
+        "pages": "pp. 12–19"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Track displacement error for an infeasibility certificate and use relative KKT error for the feasible point in the benchmark.",
+        "pages": "pp. 19–21, 25–29"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Subtract infimal displacement before applying sharpness",
+        "evidence": "After projection-branch identification, remove the accumulated drift, prove a bounded auxiliary trajectory and transfer its error bound to the certificate residual.",
+        "pages": "pp. 20–26"
+      }
+    ],
+    "transferable": [
+      "Cache the ordinary PDHG image during the residual check and reuse it in the next update or restart. Verify that the restart image preserves residual contraction (pp. 6, 8–11, 27).",
+      "Use test cases that vary positive primal and reduced-cost margins separately and log identification separately from the tail (pp. 12–14, 17–19).",
+      "Prove equality of the old and new iterations on an affine map, then add one projection in a drawable example (pp. 6–7).",
+      "For a firmly nonexpansive map, apply an inner bound to its reflection and convert the residual to ordinary-map units (pp. 26–27).",
+      "Check candidate rays against the original Farkas conditions and keep a separate trace of displacement estimates (pp. 19–21, 25–26).",
+      "Compare the Halpern variants at matched restart and KKT tests, and report counts and capped shifted means by size and accuracy (pp. 26–29)."
+    ],
+    "coauthors": "Jinwen Yang (p. 1).",
+    "quotes": [
+      {
+        "text": "The next outer loop is initiated at the point of one single PDHG step from the last iterate of the previous outer loop.",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "H014",
+    "year": "2024",
+    "title": "The Power of Linear Programming in Sponsored Listings Ranking: Evidence from a Large-Scale Field Experiment",
+    "read_level": "full",
+    "contribution": "Lu, Zhang and Zhu formulate relevance-constrained ranking as an assignment LP with a scalar dual search, then test the resulting integral ranking policy against the production score in a large randomized field experiment (pp. 1, 13–24).",
+    "problem_entry": "An interleaved sponsored listing must balance total revenue and relevance under 0.1 s while reusing the incumbent candidate and prediction stages (pp. 2–4, 8–15).",
+    "key_idea": "Set a floor relative to the request's maximum relevance, dualize that row, bisect a scalar multiplier with top-m responses and, for an expectation constraint, sample between the bracketing integral lists (pp. 13–20).",
+    "assumptions": "Bounded item-slot assignment with separable, descending position weights and supplied PTR and revenue coefficients. The mixing proof assumes distinct relevant score crossings and bisection tolerance below their minimum separation (pp. 10–15, 18–20).",
+    "proof_devices": [
+      "Assignment integrality and separable coefficients make the Lagrangian subproblem a top-m selection, with relevance slack as a dual subgradient (pp. 15–17, 20).",
+      "A separated breakpoint leaves a tie at the display cutoff or an interior swap. The expected assignment from mixing integral responses to hit the relevance floor satisfies the LP KKT conditions (pp. 18–20, 39–42, Theorem 1).",
+      "Solve a historical coupled LP for inventory and revenue prices and put the resulting coefficients into each request's objective (pp. 42–47, Appendix A.5)."
+    ],
+    "experiments": "The 19-day consumer-randomized desktop trial (32.1M consumers, 329M impressions) compares LP90 and LP95 with the tuned production score. LP90 raises revenue 1.80% (p=0.03), and LP95 raises GMV 2.96% (p<0.001) with a 0.81% revenue estimate (p=0.32). On a Dell R640, the 50-slot, 500-candidate synthetic case at λ=0.95 takes 0.011 versus 0.343 s for Gurobi 10.0 concurrent solve time. On the separate 963M-nonzero offline LP, four-thread OR-Tools PDLP and Gurobi 9.0 barrier average 27,458 and 56,236 s. Primal simplex times out in four of five runs, and dual simplex fails the correctness check (pp. 21–24, 36–38, 46–47).",
+    "positioning": "Benchmarks Marketplace A's incumbent, cites Ge and colleagues for its weight calibration, and adapts constrained-ranking and ad-allocation ideas to low-latency listings with position effects (pp. 5–7, 10–14, 20–21).",
+    "writing": "Define the revenue streams before formalizing the policy. Report outcomes by treatment and use a fixed-candidate replay to distinguish item selection from ordering of common items (pp. 8–14, 23–29).",
+    "limits_future": "One marketplace's desktop trial gives short-run sponsored-listing outcomes. The treated-list-price mechanism is conditional and the permanence checks are within a short window. The authors propose joint PTR and position-weight estimation, keyword ranking and longer field studies (pp. 21–23, 25–26, 29–30, 50–53).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Recover a fast per-request sorting routine by dualizing one constraint and move coupled planning work to a historical LP whose prices enter future requests.",
+        "pages": "pp. 15–20, 36–38, 42–47"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Deliver an integral ranked list under a latency budget, enforce the production relevance floor in expectation and evaluate business outcomes per consumer.",
+        "pages": "pp. 18–24"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Mix adjacent integral responses at a binding dual breakpoint",
+        "evidence": "Find the two Lagrangian-maximizing lists bracketing a separated crossing and mix them by relevance slack so their expected assignment is an LP optimum.",
+        "pages": "pp. 18–20, 39–42"
+      }
+    ],
+    "transferable": [
+      "Hold candidate selection, rate estimates and position weights fixed across ranking-policy tests (pp. 11–13, 27).",
+      "Use the historic distribution of relevance relative to each request's attainable maximum to choose treatment floors (pp. 14, 21, 38–39).",
+      "Compute mixing probabilities from bracket slacks once both discrete responses maximize the same Lagrangian at a binding price (pp. 18–20, 39–42).",
+      "Test latency across problem sizes and binding-floor levels, comparing solve and build time and reporting the discrete objective gap to the MIP optimum (pp. 15–17, 36–38).",
+      "Assign policy persistently at user level and quantify inclusion separately from ordering among shared items (pp. 21–24, 26–29).",
+      "Estimate cross-request constraint prices offline, then track aggregate slacks on fresh arrivals after using the prices in the request objective (pp. 42–47)."
+    ],
+    "coauthors": "Luyang Zhang and Yuting Zhu. The title page declares equal contributions (p. 1).",
+    "quotes": [
+      {
+        "text": "Instead, it is acceptable for the constraint to hold in expectation, allowing for higher overall revenue.",
+        "page": 18
+      }
+    ]
+  }
+]

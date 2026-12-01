@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H022",
+    "year": "2019",
+    "title": "Large-Scale Optimization Methods for Data-Science Applications",
+    "read_level": "full",
+    "contribution": "The dissertation develops growth-based first-order guarantees, tractable reference geometries for smooth and nonsmooth convex minimization, and boosting algorithms that reduce weak-learner search or control its approximation error (pp. 17–20, 21–122, 123–191).",
+    "problem_entry": "The chapters enter through cold-start sensitivity, unbounded objective or gradient variation, expensive exhaustive learner searches, and weak-fit error amplified by momentum (pp. 17–24, 63–67, 95–97, 123–131, 161–164).",
+    "key_idea": "Drive restarts by a computable bound gap, design reference geometry with an affordable update, and change boosting’s learner oracle by sampling before selection or correcting the momentum residual (pp. 31–54, 68–78, 102–107, 115–122, 126–135, 167–175).",
+    "assumptions": "Attained convex minima and a known strict lower bound with finite growth for meaningful restart bounds, relative curvature or continuity with tractable reference updates, and boosting loss smoothness and learner geometry for the corresponding rate (pp. 22–29, 66–78, 98–107, 115–122, 124–126, 142–156, 164–172, 183–184).",
+    "proof_devices": [
+      "Distance-to-solution bound from the strict lower bound, block progress-or-accuracy argument and geometric restart count, including two smoothing levels (pp. 22–25, 30–61).",
+      "Common recession cone and a convex chord to bound growth outside a level set (pp. 25–26, 193–195).",
+      "Hessian domination via a scaled orthogonal projector and the Hadamard product, coupled to a scalar multiplier update (pp. 68–71, 76–78).",
+      "Bregman three-point inequality and weighted telescoping, plus an interior comparator for boundary optima (pp. 83–92).",
+      "Arithmetic–geometric mean to absorb the subgradient term, conditional expectation and weighted Bregman telescoping, and a radial scalar root from a polynomial second-moment bound (pp. 103–117, 120–122).",
+      "Pathwise coefficient-space equivalence, winner rank combinatorics, quotient by ker(B), minimal cosine angle and a reciprocal-gap argument (pp. 132–157).",
+      "Ideal-momentum telescoping identity, accumulated potential-error control by a geometric recursion, and strong-convexity gap halving at fixed restart periods (pp. 173–184)."
+    ],
+    "experiments": "Dense D-optimal design is compared analytically to Frank–Wolfe by total operations. RGBM reports loss by full-search equivalents on four LIBSVM datasets and AGBM reports loss by fitted trees on six datasets, including VAGBM divergence, two tuned test-loss wins for VAGBM over AGBM, and tree-count tradeoffs (pp. 90–94, 128–130, 158–160, 185–189).",
+    "positioning": "Extends Renegar’s restart ideas and Tseng’s Bregman analysis, distinguishes its assumptions from NoLips and Nedić–Lee, and turns Friedman boosting and Nesterov momentum into claims testable in prediction space (pp. 24–33, 66–69, 83–88, 97–114, 123–131, 161–170, 184–185).",
+    "writing": "Chapters expose an expensive operation or failed assumption with an application, then use a specific figure, cost table or exact-fit warm-up to motivate the method before the proof (pp. 17–20, 23–26, 63–72, 90–97, 128–131, 167–173).",
+    "limits_future": "Bounds require the specified geometry and oracle assumptions. Open directions include accelerated relative smoothness, conjugate duality, reference selection, infinite learner dictionaries, accelerated second-order boosting and generalization guarantees (pp. 23–26, 89–90, 112–113, 132, 164–172, 190–191, 200–201).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "The strict lower-bound ratio restarts convex minimization at a current candidate. For boosting, the fixed-period restart is proved and a loss-increase trigger is also described.",
+        "pages": "pp. 31–40, 44–54, 183–184"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The prediction ensemble is the output. Held-out loss and fitted-tree counts assess what the downstream user gets for the training work.",
+        "pages": "pp. 165–169, 185–191"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "The growth analysis prices a cold-start phase by coarse level reductions and prices target accuracy separately, with an accuracy term independent of initial distance.",
+        "pages": "pp. 33–40, 46–57"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The D-optimal design comparison exposes dense inverse work after solving the reference subproblem, and RGBM changes and measures the dominant learner search.",
+        "pages": "pp. 76–78, 92–94, 126–130, 158–160"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Correct fitting error before applying momentum",
+        "evidence": "AGBM fits the raw residual and the error-corrected residual separately. A momentum identity and geometric recursion control accumulated error. The one-fit baseline can stall or diverge on housing.",
+        "pages": "pp. 169–182, 184–187"
+      }
+    ],
+    "transferable": [
+      "Pair Hessian domination with a scalar reference update and price the remaining gradient kernel against the incumbent’s rank-one update (pp. 76–78, 90–94).",
+      "Turn a polynomial conditional second-moment bound into a radial mirror reference with a scalar root update (pp. 115–121).",
+      "Count subsets to derive the selected rank distribution and compare randomized greedy search with exhaustive search by full-search equivalents (pp. 137–142, 150–154, 158–160).",
+      "Fit separate descent and corrected-momentum targets, log the carried error and compare to one-fit momentum at a matched fitted-learner budget (pp. 169–175, 184–189)."
+    ],
+    "coauthors": "Haihao Lu is the sole thesis author and Robert M. Freund is the supervisor (p. 1). Underlying papers: Chapter 2 with Freund (p. 205 [36]), Chapter 3 with Freund and Yurii Nesterov (p. 207 [61]), Chapter 4 solo (p. 207 [62]), Chapter 5 with Rahul Mazumder (p. 208 [66]), Chapter 6 with Sai Praneeth Karimireddy, Natalia Ponomareva and Vahab Mirrokni (p. 207 [64]). The mapping is stated on p. 17.",
+    "quotes": [
+      {
+        "text": "Therefore the total bound on operations of the Frank-Wolfe method (shown in the last column of Table 3.1) is superior.",
+        "page": 93
+      },
+      {
+        "text": "Secondly, and more crucially, the update to the momentum model h is decoupled from the update to the f sequence.",
+        "page": 170
+      }
+    ]
+  }
+]

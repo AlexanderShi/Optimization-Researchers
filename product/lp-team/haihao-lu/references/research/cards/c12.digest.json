@@ -1,0 +1,105 @@
+[
+  {
+    "id": "D032",
+    "year": "2025",
+    "title": "cuPDLP.jl: A GPU Implementation of Restarted Primal-Dual Hybrid Gradient for Linear Programming in Julia",
+    "read_level": "full",
+    "contribution": "Lu and Yang port restarted PDHG to a device-resident Julia LP solver, replace the restart statistic with a GPU-friendly KKT error, and test point solves against CPU PDLP and Gurobi (pp. 2–3, 8–18).",
+    "problem_entry": "Factorization fill and sequential sparse linear solves motivate recasting the GPU question around sparse matrix–vector products (pp. 1–3).",
+    "key_idea": "Keep the PDLP update and adaptation framework, run the iteration on-device, and use weighted KKT error in place of the normalized-gap trust-region calculation for choosing the restart candidate and epoch end (pp. 3, 5–11).",
+    "assumptions": "The solver accepts sparse LPs with equality and inequality rows and general variable bounds with device-resident state, and Appendix A assumes standard form with an optimal solution and fixed equal steps s ≤ 1/(2‖A‖₂) (pp. 3, 5, 8–10, 22–23).",
+    "proof_devices": [
+      "CSR and deterministic cuSPARSE SpMV with one-dimensional custom vector kernels inside a device-resident loop (pp. 8–10, Fig. 2).",
+      "Current versus weighted-average selection by weighted KKT residual, with 0.2 sufficient decay, 0.8 necessary decay plus a local increase, or a 0.36 fraction-of-total-iterations trigger (pp. 6–11, Eq. 5).",
+      "Nonexpansive PDHG metric, ergodic gap bound, and Hoffman error bound combine to force uniform-length epochs and geometric contraction of the KKT error for an average-only, fixed-step scheme (pp. 22–24, Alg. 3, Prop. 1, Thm. 1)."
+    ],
+    "experiments": "On 383 size-stratified MIPLIB root LPs and 49 Mittelmann LPs at nominal 10⁻⁴ and 10⁻⁸, cuPDLP.jl (H100 80 GB, CUDA 12.3) faces FirstOrderLp.jl, OR-Tools master (1/4/16 threads), and Gurobi 11.0 simplex and barrier (16 threads, crossover off) on a Xeon Gold 6248R. Reported solved counts, capped SGM10, and time curves show presolved high-accuracy barrier leading on both suites (pp. 11–18, Tables 2–12).",
+    "positioning": "The joint Julia port builds on Chambolle–Pock and the seven-author Applegate et al. PDLP and uses Google's OR-Tools CPU implementation as a baseline, with GPU SCS as a separate broader-conic comparator (pp. 2–5, 12, 18–19, 24).",
+    "writing": "A direct hardware question leads to a cost table and a CPU/GPU dataflow diagram, with a separate algorithm listing in the appendix for the theorem (pp. 2–3, 9, 22–24).",
+    "limits_future": "The benchmarks time point delivery on a resident GPU solve under native stopping rules, the theorem covers fixed-step averaging, and the authors suggest QP and MIP primal heuristics as extensions (pp. 3, 8–12, 14–18, 22–24).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Replace a serial trust-region computation with a device-side KKT progress test for both candidate choice and restart, then prove a rate for a specified fixed-step version.",
+        "pages": "pp. 7, 9–11, 22–24"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Check PDHG points in the solver input's unscaled units, disable barrier crossover, and state that native stopping rules differ.",
+        "pages": "pp. 12–14"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Dualize rows to expose sparse products and cheap projections, then test the resident iteration against factorization-based and CPU baselines by instance size.",
+        "pages": "pp. 1–5, 8–10, 13–18"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Log current and averaged candidates and measure the cost and effect of the restart statistic on the target device (pp. 7, 9–11).",
+      "In a point comparison, check objective gap and both feasibility residuals in common units and record native tolerances, crossover, and the timed work (pp. 11–13).",
+      "Stratify by nonzeros and CPU thread count and publish time-capped counts and means beside ratios computed on jointly solved pairs (pp. 11–16, 24–26).",
+      "For a restart proxy, bound it by an ergodic estimate in one direction and bound solution distance by the proxy in the other, then prove a uniform epoch bound (pp. 22–24)."
+    ],
+    "coauthors": "Jinwen Yang (p. 1).",
+    "quotes": [
+      {
+        "text": "KKT error can be evaluated very efficiently on GPU.",
+        "page": 10
+      },
+      {
+        "text": "The termination criteria are checked for the original LP instance",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "D033",
+    "year": "2025",
+    "title": "On the Geometry and Refined Rate of Primal-dual Hybrid Gradient for Linear Programming",
+    "read_level": "full",
+    "contribution": "Lu and Yang derive a finite nondegenerate-coordinate identification bound and a local linear tail bound for fixed-step PDHG using homogeneous-system error bounds defined at the limit (pp. 13–24).",
+    "problem_entry": "Four MIPLIB traces with distinct initial delays and eventual slopes expose how little a global KKT Hoffman bound says about the observed trajectory (pp. 2–5, Fig. 1).",
+    "key_idea": "Split the same PDHG trajectory at identification, use the positive margin and a first homogeneous error bound for entrance, then use reduced-system sharpness for the tail (pp. 13–24).",
+    "assumptions": "Feasible and bounded standard-form LP, equal fixed steps s ≤ 1/(2‖A‖₂), and a partition at the converging optimum with degenerate coordinates allowed (pp. 3, 10–14, 28).",
+    "proof_devices": [
+      "PDHG metric nonexpansiveness and norm equivalence, normalized-gap bound, and subspace–cone sharpness estimate (pp. 9–12, Lemmas 1–2, Props. 1–3).",
+      "Translate the relaxed KKT system to a cone, use the last-iterate O(1/√k) residual and the αₗ₁ error bound to control steps and distance, and exclude a late crossing by projection geometry (pp. 14–20, Lemmas 3–6, Fig. 3).",
+      "Within the margin ball, positive reduced costs force exact zero coordinates via projected updates and positive primal margins preserve B₁ (pp. 13–16, 20, Thm. 2).",
+      "Drop identified columns, translate the reduced KKT system to a homogeneous cone, and use its error bound and a block contraction to obtain the αₗ₂-dependent tail (pp. 20–24, 33–35, Thm. 3, Lemmas 7–9)."
+    ],
+    "experiments": "House-shaped LP plus 50 MIPLIB 2017 root LPs screened at 10⁻¹⁰ in 300,000 preconditioned PDHG steps, with log KKT traces, backward identification at a 10⁻⁸ reference point, reported R² = 0.712 for log-scale identification analysis, and three Gaussian perturbations checked for feasibility with Gurobi (pp. 4–5, 25–27, Figs. 2, 4–6).",
+    "positioning": "Refines the global sharpness and last-iterate bounds using Peña's homogeneous-system results and relaxes the strict-complementarity premise familiar from partial-smoothness identification (pp. 4–14, 32).",
+    "writing": "Contrasting real traces and an independently parameterized two-dimensional LP establish the empirical predictions before the proof, which uses a figure at the first-crossing argument (pp. 2–6, 17–19).",
+    "limits_future": "Degenerate B₂ coordinates can remain unidentified and the empirical transition uses a retrospective endpoint, with restarted and infeasible cases, other primal–dual methods, and general nonsmooth identification left open (pp. 13–14, 20–22, 26–28).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "The separate identification and local rate bounds are tested through a two-parameter LP and a retrospective mark on empirical traces.",
+        "pages": "pp. 4–5, 13–24, 25–27"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Vary margin and roof slope independently on a toy dual LP and include the exactly degenerate setting (pp. 4–5, Eq. 5 and Fig. 2).",
+      "Translate the active constraints to a cone and combine a bound on consecutive steps with first-crossing geometry to quantify entry into the identification neighborhood (pp. 14–20).",
+      "Label from a high-accuracy reference point, scan the trace backwards for the last change in identifiable coordinates, and plot that mark on the same axes as the residual (pp. 25–27).",
+      "Compare the original trace with a lightly perturbed, feasibility-checked LP and disclose the admission filter for cohort results (pp. 25–27)."
+    ],
+    "coauthors": "Jinwen Yang (p. 1).",
+    "quotes": [
+      {
+        "text": "a local sharpness constant controls the linear convergence rate.",
+        "page": 6
+      },
+      {
+        "text": "Then we go backward from the last iteration to find the first moment when either N or B1 changes.",
+        "page": 26
+      }
+    ]
+  }
+]
