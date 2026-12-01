@@ -1,0 +1,167 @@
+[
+  {
+    "id": "H006",
+    "year": "2026",
+    "title": "PDNQP: A GPU-based Factorization-free Method for Large-scale Nonconvex Quadratic Programming",
+    "read_level": "full",
+    "contribution": "Chen and Lu use residual-form proximal subproblems and restarted accelerated PDHG to build a GPU solver for stationary points of sparse nonconvex QPs (pp. 5–8, 15–16).",
+    "problem_entry": "Enter through sparse factorization memory and parallelization costs, then price how the changing penalty affects the inner operator (pp. 1–3, 5–6).",
+    "key_idea": "Lift residuals into variables so row penalties enter diagonal Hessian blocks and the unscaled sparse constraint operator can be reused across convex subproblems (pp. 5–8, 15–16).",
+    "assumptions": "Symmetric possibly indefinite Hessian, affine equality and inequality rows and box bounds. The base proof assumes feasibility, a lower-bounded objective, proximal positive definiteness, positive bounded penalties and QPALM's inexactness conditions (pp. 4–8).",
+    "proof_devices": [
+      "Eliminate the explicit residuals to recover exactly the proximal ALM subproblem and transfer QPALM's base convergence. The lifted Hessian is positive definite on the equality null space (pp. 5–8).",
+      "Use the exact inner KKT inclusion to isolate the proximal residual in the outer stationarity inclusion (pp. 5–6).",
+      "Safeguard diagonal accelerated PDHG steps by a quadratic-and-coupling acceptance inequality. Compare current and averaged candidates and rebuild steps at restart (pp. 13–15, eqs. (27)–(31)).",
+      "Reuse GPU sparse structures, capture repeated inner work in CUDA graphs, and coordinate outer penalty and center updates on the CPU (pp. 11–16)."
+    ],
+    "experiments": "107 CUTEst QPs at 1e-4 and 1e-6 and 30 frozen synthetic million-variable QPs at 1e-4. QPALM 1.2.6, Ipopt 3.14.19 and Knitro 16.0.0 use Xeon 8481C, while PDNQP and MadNLP 0.9.2/MadNLPGPU 0.8.0 use H100 80 GB. Common unscaled KKT test, native tolerance retries and 3600 s failure charge in SGM10. PDNQP reports 107/107 successes at 4.4 s and 101/107 at 44.3 s (including three infeasibility classifications at each tolerance), then 27/30 externally accepted points versus zero for each baseline. QPALM and MadNLPGPU have lower SGM10 at 1e-6 (pp. 16–18, 23–27).",
+    "positioning": "Combine QPALM's outer framework with PDQP's accelerated inner method, extending the PDLP/cuPDLP sparse-kernel precedent to indefinite objectives and first-order stationarity (pp. 2–4, 7–8).",
+    "writing": "Put the compact and lifted equations side by side, separate base convergence from the practical pseudocode, and present the accuracy-dependent speed loss alongside coverage (pp. 5–10, 13, 17–19).",
+    "limits_future": "First-order stationarity can give different objectives at matched tolerance. Strong coupling and tighter accuracy reduce gains, and the paper's first-accepted-call clock omits earlier retries (pp. 17–19, 23, 25–27).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "For a nonconvex QP the limiting work is inner linear algebra. Residual lifting moves penalties into diagonal terms and enables GPU sparse-structure reuse.",
+        "pages": "pp. 2, 5–8, 15–16"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Accept a stationary point by fixed external unscaled feasibility and projected-stationarity tests, and report attained objectives beside statuses.",
+        "pages": "pp. 16–18, 23–27"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Tie inner accuracy to the outer residual",
+        "evidence": "Multiply both inner tolerances by a factor in [0.3, 0.95], tightening faster as the proximal residual grows relative to outer projected stationarity.",
+        "pages": "p. 11, eq. (18)"
+      }
+    ],
+    "transferable": [
+      "Compare the weighted Gram matrix and the lifted sparse representation, including added vector storage (pp. 5–8).",
+      "Rebuild slacks and residuals from the retained primal point and new penalties before warm-starting (p. 13, eq. (21)).",
+      "Freeze starts and scenario seeds, then report success by coupling regime and expose the accepted-call clock and retry rule (pp. 17–18, 21–23, 26–27).",
+      "Record achieved objectives beside a fixed external stationarity test for all accepted points (pp. 17, 23–27).",
+      "Log row-penalty updates with inner iterations and products to test whether slower penalty growth pays for cheaper inner solves (pp. 9–11, 14–15)."
+    ],
+    "coauthors": "Zixi Chen. Joint with Haihao Lu (p. 1).",
+    "quotes": [
+      {
+        "text": "The key benefit of this formulation is that the constraint operator B and right-hand side h are independent of the outer iteration k.",
+        "page": 7
+      },
+      {
+        "text": "The external acceptance tolerances remain fixed throughout this calibration process.",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "H007",
+    "year": "2026",
+    "title": "On the Local Linear Convergence of Operator Splitting Methods for Conic Programming",
+    "read_level": "full",
+    "contribution": "Ding, Lu and Yang connect strictly complementary cone geometry to local last-iterate rates for PDHG and ADMM, with acceleration by fixed-length Halpern restarts (pp. 3–8, 12–21).",
+    "problem_entry": "Enter through conic splitting's observed fast local regime and the difficulty of verifying competing error-bound conditions directly (pp. 2–4).",
+    "key_idea": "Derive uniform primal and dual augmented-Lagrangian growth from quadratic facial violation and strict complementarity, then use its local equivalence with a smoothed-gap growth condition and saddle-map metric subregularity (pp. 3–8, 12–16).",
+    "assumptions": "Finite-dimensional closed convex cone, strictly complementary reference optimum and quadratic facial violation on both corresponding faces. The rates use a close start and retention, PDHG step below the inverse operator norm, and surjectivity for the ADMM analysis (pp. 1–2, 5–11, 17–21, 33–34).",
+    "proof_devices": [
+      "Use bounded linear regularity and uniform comparison of the exposing inner products to turn nonnegative complementarity and affine violations into squared distance to the solution set (pp. 6–8).",
+      "Split the smoothed gap using Fenchel duality. Center at a nearest optimum and use a minimum-norm residual for one direction, and Moreau proximal calculus and convex growth for the other (pp. 12–16).",
+      "Use nonexpansiveness in the PDHG metric and the Douglas–Rachford state for ADMM to retain iterates in the local neighborhood (pp. 18–21, 33–34).",
+      "Convert last-iterate difference estimates into block contractions. Halpern improves the local iteration dependence from quadratic to linear in the ratio of the splitting metric's top eigenvalue to the subregularity modulus (pp. 19–21).",
+      "In the composite extension use the affine support deficit and an inverse subdifferential fiber, with extrapolation of a nearby subgradient to make the bound uniform (pp. 22–29)."
+    ],
+    "experiments": "none",
+    "positioning": "Cover the SDP results of Kang, Jiang and Yang for ADMM and of Jiang for PDHG, connect Fercoq's smoothed gap to metric subregularity, and extend the LP Halpern and unified-operator analyses (pp. 2–4, 12–13, 18–21, 31–32).",
+    "writing": "Pair an informal theorem with a diagram of sufficient conditions and local equivalences, then probe the two input hypotheses with separate SDP and power-cone examples (pp. 3–4, 16–17).",
+    "limits_future": "The rate is local and the fixed epoch needs a local modulus. Exceptional power-cone faces can fail the facial bound, and verifying further cones is future work (pp. 10–11, 16–21).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Quantify the local slope from cone geometry and subregularity, with local retention keeping a sufficiently close start in that regime.",
+        "pages": "pp. 5–8, 16–21, 33–34"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "A fixed Halpern restart length is sized using the residual estimate and the local modulus for the analyzed operator.",
+        "pages": "pp. 19–21"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Make the error bound uniform over nearby optima",
+        "evidence": "Compare nearby exposing vectors to a reference in the same face so that the projected nearest optimum can serve as the center with shared growth constants.",
+        "pages": "pp. 7–8, 13–16"
+      }
+    ],
+    "transferable": [
+      "For a product cone check facial violation blockwise and take the largest squared-distance constant (pp. 9–11).",
+      "Express the augmented-Lagrangian gap as a sum of nonnegative residual terms and bound distance to their joint zero set by bounded linear regularity (pp. 6–8, 23–25).",
+      "Test local error bounds with a sequence approaching the reference pair. Compare residual and distance exponents and use two optima if the hypothesis depends on the reference (pp. 16–17).",
+      "Handle the ADMM seminorm by proving retention in the Douglas–Rachford state and bounding reconstruction of both variables (pp. 18–21, 33–34)."
+    ],
+    "coauthors": "Lijun Ding and Jinwen Yang. Joint with Haihao Lu (p. 1).",
+    "quotes": [
+      {
+        "text": "The main result of this section shows that, locally around a reference optimal solution, these three viewpoints are equivalent, provided the quadratic growth constants are uniform over nearby optimal reference points.",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "H008",
+    "year": "2026",
+    "title": "Active set identification and rapid convergence for degenerate primal-dual problems",
+    "read_level": "full",
+    "contribution": "Díaz, Izquierdo Lehmann, Lu and Yang derive finite identification of nondegenerate statuses and a faster local rate for primal–dual methods that can converge to degenerate solutions (pp. 10–13).",
+    "problem_entry": "A two-variable degenerate QP shows the fast second phase despite the failure of strict complementarity assumed in much of the prior identification theory (pp. 1–4, 20–21).",
+    "key_idea": "Identify the union defined by strictly slack constraints, their zero multipliers and positive strongly active multipliers, then distinguish the stability radius, reduced-system approach modulus and post-identification modulus (pp. 3, 10–13).",
+    "assumptions": "Convex functional inequalities with attained primal–dual optima, metric subregularity on a solution-set tube, metric convergence, Lipschitz margins, projected dual ascent and last-iterate residual and movement estimates. The PDHG and ADMM examples use affine constraints, and extragradient assumes Lagrangian smoothness (pp. 6–10, 13, 23–29).",
+    "proof_devices": [
+      "Protect strict signs by a Lipschitz-scaled margin and sum nonpositive projected dual increments until slack-index multipliers reach zero (pp. 10–11, 30–35).",
+      "Use an enlarged solution set that agrees locally with the original and combine small steps with star nonexpansiveness to rule out a last crossing between separated halfspaces (pp. 11–12, 36–41).",
+      "Project to the closure in the metric range and use approximate lifts for the semidefinite ADMM metric (pp. 23–29, 36–38).",
+      "Turn the sublinear residual estimate into block contractions and substitute the restricted modulus after identification (pp. 8, 12–13, 21–23)."
+    ],
+    "experiments": "Selected MIPLIB 2017 LP relaxations and Maros–Mészáros convex QPs with PDHG, ADMM and extragradient, and convex QPLIB QCQPs with extragradient. Apple M1 with 16 GB RAM, KKT stop at 1e-8, identification at 1e-10 using the terminal reference, and main cap 1e6. QRECIPE shows slow PDHG and extragradient at the cited 1e5 horizon. The QCQP traces can begin speeding up before the identification marker (pp. 13–16).",
+    "positioning": "Generalize Lu and Yang's LP/PDHG phase analysis through a projected-dual template and metric subregularity, with a separate weak-metric verification for ADMM (pp. 4–5, 7–10, 23–29).",
+    "writing": "Open with a degenerate toy QP, state the two phase terms separately in the theorem, and use a low-dimensional LP to illustrate separation of the moduli (pp. 1–4, 12–14, 20–21, 42–44).",
+    "limits_future": "Weakly active status can still vary. The numerical identification reference is the terminal point. The exact entry prefactor is unconfirmed because the small-step proof uses a factor gamma that the displayed bound omits. The precise lower figure 0.037 for the reduced modulus is unconfirmed by the appendix's 0.036 numerical result (pp. 10–15, 36–38, 42–44).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Distinguish the approach and exact multiplier-zeroing phase from the later restricted-modulus slope, including when the limiting solution is degenerate.",
+        "pages": "pp. 10–16"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Bound approach with a reduced solution set",
+        "evidence": "Remove the reference-slack inequalities only from the comparison system, prove local agreement with the original solution set and retain the original residual and iterates.",
+        "pages": "pp. 11–13, 36–42"
+      }
+    ],
+    "transferable": [
+      "Track primal slack and positive multiplier margins separately before applying the projected multiplier zeroing argument (pp. 10–11, 30–35).",
+      "Use the closure of the metric-range image and an approximate feasible lift in a singular-metric proof (pp. 36–38).",
+      "Plot last-iterate KKT and a separate persistent-set marker with distinct tolerances, keeping stalls and slope changes before identification visible (pp. 14–16)."
+    ],
+    "coauthors": "Mateo Díaz, Pedro Izquierdo Lehmann and Jinwen Yang. Joint with Haihao Lu (p. 1).",
+    "quotes": [
+      {
+        "text": "What problem and algorithmic properties enable nonasymptotic, finite-time identification and subsequent linear convergence without requiring strict complementarity?",
+        "page": 2
+      },
+      {
+        "text": "Making this radius explicit is the starting point for nonasymptotic rates.",
+        "page": 11
+      }
+    ]
+  }
+]

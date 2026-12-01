@@ -1,0 +1,164 @@
+[
+  {
+    "id": "D024",
+    "year": "2023",
+    "title": "The Best of Many Worlds: Dual Mirror Descent for Online Allocation Problems",
+    "read_level": "full",
+    "contribution": "One dual mirror-descent policy gives order-optimal i.i.d. regret and a tight, scarcity-dependent adversarial guarantee under the paper's general model, with further bounds for nonstationary arrivals (pp. 14–25).",
+    "problem_entry": "Find one low-latency online allocation policy for unknown request laws with irrevocable shared budgets and a full-information comparator (pp. 2–6, 8–9).",
+    "key_idea": "Price only shared resources, gate each proposed action by actual remaining stock and update prices from the ungated consumption relative to target (pp. 10–12).",
+    "assumptions": "Finite known horizon, positive proportional budgets, bounded nonnegative data, a void action, a priced oracle and an ℓ₁-strongly convex reference on the analyzed domain. The online LP case has linear per-request blocks (pp. 8, 13–14, 25–26).",
+    "proof_devices": [
+      "Weak-duality hindsight bound and Danskin subgradient for the unfiltered proposal (pp. 10–11, 41).",
+      "Bounded optional stopping and a realized one-coordinate comparator cancel the unserved tail in the i.i.d. argument (pp. 14–17).",
+      "Pointwise primal comparison to the offline action gives the consumption-to-target competitive factor (pp. 18–19, 44–45).",
+      "Separable mirror-price box invariant and telescoped price increments bound early depletion on each path (pp. 19–20, 46–47).",
+      "Total-variation replacement and a lagged or block-frozen multiplier comparison charge mixing error and iterate drift (pp. 20–25, 51–57).",
+      "Bregman three-point identity telescopes the mirror-descent regret, with a scaled-simplex variant reducing dimension dependence (pp. 42–44, 59–60)."
+    ],
+    "experiments": "Synthetic i.i.d. LPs compare OGD, MWU and projected MWU over T, m and d, and simulated publisher matching varies AR(1) correlation at fixed step scaling. Report dual-bound regret proxies with 95% intervals and the harm from autocorrelation (pp. 60–64).",
+    "positioning": "Extends the team's preliminary stochastic method and replaces periodic LP solves, matching general lower bounds while retaining weaker adversarial ratios on structured examples (pp. 5–8, 17–19, 26–27, 31–32).",
+    "writing": "Lead with a latency constraint, organize by input model and reuse a named three-step proof across the guarantees (pp. 2–6, 14–16, 44–45, 51–57).",
+    "limits_future": "Oracle cost, dimension dependence and structured competitive-ratio losses bound the claim. The simulation's void-action treatment is unspecified. Future directions strengthen reward–consumption or expected-dual assumptions (pp. 17–18, 26–27, 31–36, 60).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "In an online model, dualizing the shared inventory turns a horizon-wide computation into one priced request and a small dual update. The measured outcome is online reward, with a different computational bottleneck from a batch LP solve.",
+        "pages": "pp. 3, 10–12, 25–26, 31–32"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Price the resource that triggers stopping",
+        "evidence": "The proof picks a comparator supported on the first nearly exhausted resource. The complementary-slackness term for that comparator pays for the missed tail in both the i.i.d. and adversarial arguments.",
+        "pages": "pp. 14–16, 44–45"
+      }
+    ],
+    "transferable": [
+      "Set the per-period target to budget divided by horizon. Log proposed consumption, realized inventory and the prices separately to distinguish an oracle effect from the budget gate (pp. 4, 8, 11–12).",
+      "For dependent input, bound price drift over one mixing lag before replacing a conditional expectation by its stationary value (pp. 23–24, 51–54).",
+      "Report the step-size grid for each resource-dimension sweep. The LP experiment uses s/√(Tm) for OGD and s/√T for both MWU variants, with s drawn from the same four values (pp. 61–62)."
+    ],
+    "coauthors": "Santiago Balseiro and Vahab Mirrokni (p. 1)",
+    "quotes": [
+      {
+        "text": "Our algorithms have a natural self-correcting feature that prevents them from depleting resources too early.",
+        "page": 4
+      },
+      {
+        "text": "A salient feature of our regret bound is its independence from the cardinality of the action space X.",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "D025",
+    "year": "2023",
+    "title": "The Landscape of the Proximal Point Method for Nonconvex–nonconcave Minimax Optimization",
+    "read_level": "full",
+    "contribution": "Saddle-envelope calculus explains when exact damped proximal point converges globally or locally in nonconvex–nonconcave minimax problems and supplies examples and a growth bound for failure regimes (pp. 7–24).",
+    "problem_entry": "Explain why an exact proximal iteration can converge locally, cycle or converge globally as bilinear interaction varies in a nonconvex–nonconcave game (pp. 2–5).",
+    "key_idea": "Damped PPM on the objective is explicit gradient descent–ascent on its saddle envelope. The envelope has the same stationary points and its curvature includes positive cross-block terms (pp. 7–11).",
+    "assumptions": "Unconstrained twice-differentiable, weakly convex–weakly concave objective with η>ρ. Two-sided dominance gives the global result, and the weak-interaction result adds Hessian regularity and a controlled initialization (pp. 4, 7, 10–19).",
+    "proof_devices": [
+      "Signed-gradient identity and matching stationary points turn damped PPM into GDA (p. 8).",
+      "Quadratic surrogate, strong-monotonicity error estimate and Schur inversion of the signed saddle Jacobian expose curvature supplied by coupling (pp. 8–12).",
+      "Strong-monotonicity contraction and a two-step-size GDA reduction cover two-sided and one-sided interaction dominance, respectively (pp. 6, 13–15, 29).",
+      "Frozen-opponent local initialization and an inner region whose proximal images stay in an outer certified ball (pp. 15–19).",
+      "Scaled-rotation quadratic with exact radial multiplier to test the dominance boundary and damping (pp. 19–20).",
+      "Difference of regularized best-response values bounds one-step gap change, with a quadratic attaining equality (pp. 20–24)."
+    ],
+    "experiments": "A quartic two-variable coupling sweep compares exact PPM, extragradient, GDA and alternating GDA with visible cycles. No performance timings or machine settings are stated (pp. 2–3, 27–28).",
+    "positioning": "Extends Attouch–Wets envelope calculus beyond convex–concave settings, builds on Rockafellar and imports Lin–Jin–Jordan for one-sided dominance (pp. 2, 5–8, 13–15).",
+    "writing": "Expose the three trajectories first, organize the analysis by regime and return to a quadratic with an exact stability boundary (pp. 2–4, 19–22).",
+    "limits_future": "Exact proximal steps and simultaneous stationarity, with local basin and boundedness hypotheses. Moderate coupling can produce failure, motivating tractable direct minimization of the regularized gap (pp. 3–5, 13–22).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "A one-parameter example and curvature conditions explain three coupling regimes for exact proximal point on unconstrained minimax problems.",
+        "pages": "pp. 2–4, 10–20"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Analyze an implicit step through its envelope",
+        "evidence": "Rewrite the damped resolvent as an explicit signed-gradient step preserving stationarity. Use the Schur complements of the regularized Hessian at the proximal point to test curvature and inherit explicit-method rates.",
+        "pages": "pp. 8–15"
+      }
+    ],
+    "transferable": [
+      "For a local envelope proof, certify the original curvature on a region that contains the proximal images of every point in the region where the outer iterates are analyzed (pp. 17–19).",
+      "When using the one-sided result, report the original gradient at the proximal point z⁺ₜ and record the iterates of the block assumed bounded (pp. 13–15).",
+      "A fixed-point merit function can diagnose failure even without descent. Bound its increase per unit of squared step and check when the coefficient changes sign (pp. 20–24)."
+    ],
+    "coauthors": "Benjamin Grimmer, Pratik Worah and Vahab Mirrokni (p. 1)",
+    "quotes": [
+      {
+        "text": "The stationary points of Lη are exactly the same as those of L.",
+        "page": 8
+      },
+      {
+        "text": "Hence our interaction dominance boundary is tight.",
+        "page": 20
+      }
+    ]
+  },
+  {
+    "id": "H015",
+    "year": "2023",
+    "title": "cuPDLP-C: A Strengthened Implementation of cuPDLP for Linear Programming by C language",
+    "read_level": "full",
+    "contribution": "The nine-author report documents a C/CUDA port of restarted GPU PDHG and measures its performance on standard LP benchmarks and selected very large models (pp. 1–6).",
+    "problem_entry": "Test how much a C/CUDA implementation and stronger hardware extend a matrix-vector LP solver beyond the Julia-era evidence (pp. 1–2, 4–6).",
+    "key_idea": "Port restarted PDHG to C/CUDA, retaining the sparse products, projections and GPU-oriented restart statistic, then rerun the Julia predecessor on the H100 (pp. 2–4).",
+    "assumptions": "Equality and inequality rows, finite or infinite box bounds, and sparse K and Kᵀ products. The stress group includes matrices with tens of millions of rows and columns (pp. 2–3, 5–6).",
+    "proof_devices": [
+      "Projected PDHG primal and extrapolated dual steps with explicit recovery of the bound multiplier (pp. 2–3).",
+      "Current/averaged KKT-norm candidate comparison and three restart conditions, using a GPU-friendly replacement for the trust-region subproblem (p. 3).",
+      "Primal and dual Euclidean feasibility checks and an objective-mismatch check scaled by the two objective magnitudes (p. 2)."
+    ],
+    "experiments": "383 MIPLIB relaxations, 49 Mittelmann LPs and selected huge models, with COPT on Ryzen/512 GB and cuPDLP on H100/80 GB. SGM10 excludes presolve and scaling, with cap penalties, aggregate COPT wins and selected large GPU wins (pp. 2, 4–6, 9–16).",
+    "positioning": "Joint C/CUDA follow-up to Lu and Yang's Julia GPU work, distinguishing Google's OR-Tools PDLP and using COPT as a direct CPU benchmark (pp. 1–3, 6–8).",
+    "writing": "Lead with a port and hardware question, then show benchmark aggregates, selected large cases and per-instance tables (pp. 2, 4–6, 9–16).",
+    "limits_future": "The clocks exclude preprocessing and measure approximate points, hardware differs across solver classes, and no peak-memory or basis-recovery experiment is reported. The paper points to GPU nonlinear solvers (pp. 2–6).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "The joint C report retains the Julia GPU substitute for the CPU trust-region statistic and spells out the current/average candidate rule and thresholds.",
+        "pages": "p. 3"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Explicit residual and gap tests define the approximate point. The standard-set timer omits presolve and scaling, and the COPT and C arms can have different nominal tolerances.",
+        "pages": "pp. 2, 4–6"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "The size-boundary suite tests sparse products on full models where factorization may dominate. It preserves COPT finishes for zib03 and unit commitment alongside the other results.",
+        "pages": "pp. 1–2, 4–6"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Compare a new solver build to its predecessor on the same GPU, at the same tolerance and presolve setting. Report the solved count beside the shifted mean (pp. 4–5).",
+      "Record primal and dual residuals, the objective-gap denominator and any output requirements before timing. Document precisely where scaling and presolving lie relative to the timer (pp. 2, 4–5).",
+      "For each large instance, list rows, columns, nonzeros and completion status. Preserve barrier completions even when the first-order solver is much faster on that row (pp. 5–6, Table 2)."
+    ],
+    "coauthors": "Jinwen Yang, Haodong Hu, Qi Huangfu, Jinsong Liu, Tianhao Liu, Yinyu Ye, Chuwen Zhang and Dongdong Ge (p. 1)",
+    "quotes": [
+      {
+        "text": "checking restart criteria requires computing a trust region subproblem, which is not friendly for GPU.",
+        "page": 3
+      },
+      {
+        "text": "For fair comparisons, we exclude the running time needed for different presolving and scaling techniques.",
+        "page": 4
+      }
+    ]
+  }
+]

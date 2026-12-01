@@ -1,0 +1,153 @@
+[
+  {
+    "id": "D036",
+    "year": "2026",
+    "title": "A Practical and Optimal First-Order Method for Large-Scale Convex Quadratic Programming",
+    "read_level": "full",
+    "contribution": "Lu and Yang develop matrix-free restarted accelerated PDHG for convex QP, link its linear rate to KKT sharpness, match the main rate terms with span-respecting lower bounds, and test the PDQP.jl prototype (pp. 3–8, 12–23, 26–32).",
+    "problem_entry": "Factorization storage and indirect ADMM inner work limit scaling, and the unconstrained quadratic limit exposes the suboptimal rate of plain restarted PDHG (pp. 1–4).",
+    "key_idea": "Use accelerated PDHG within each fixed window, restart from the running primal–dual average and derive contraction from quadratic growth of the smoothed gap (pp. 3–12).",
+    "assumptions": "Convex QP with Ax ≤ b, Q positive semidefinite and a nonempty saddle set, with local growth on the controlled iterate ball and nonzero ‖A‖ in the displayed steps. Matrix products with A, Aᵀ and Q dominate the iteration (pp. 2–3, 6–8, 12, 28).",
+    "proof_devices": [
+      "Synchronized step and acceleration ratios give a telescoping inner-window gap bound with separate ‖Q‖/K² and ‖A‖/K terms (pp. 8–11, Lemmas 1–3).",
+      "A geometric sum of anchor displacements keeps the iterates within the growth ball while quadratic growth converts the smoothed-gap bound to e⁻¹ distance contraction (pp. 7–8, 11–12).",
+      "Projection-form complementarity, a piecewise-affine KKT error bound and a primal–dual decomposition of the smoothed gap give the growth constant γξ²/(4ξ+2‖Q‖+3/ξ) (pp. 12–19).",
+      "Bilinear equality saddle and hard unconstrained quadratic block give separate span-respecting lower bounds for coupling and curvature (pp. 20–23).",
+      "PDQP.jl scales the joint saddle matrix, selects the current or averaged point by relative KKT error and adapts restarts, step size and primal weight (pp. 23, 26–27)."
+    ],
+    "experiments": "Four restart × momentum arms on 134 Maros–Mészáros QPs use relative KKT error and a 200,000-iteration cap. Solver tests add 33 convex QPLIB, the combined 50-case size subset and 63 synthetic QPs, with SCS direct/indirect/GPU, OSQP and Gurobi 11.0 barrier on H100 80 GB with CUDA 12.3 or Xeon 6248R with 160 GB, with thread counts unspecified. SGM10 timing caps nonsolves at 3,600 s. At 10⁻⁶ Gurobi leads Maros–Mészáros (132/134 at 1.25 s vs 122/134 at 31.26 s), while GPU PDQP leads the synthetic set (63/63 at 5.31 s vs Gurobi's 60/63 at 21.90 s) (pp. 23–31, Tables 1–8).",
+    "positioning": "Combines the earlier Applegate–Hinder–Lu–Lubin restart analysis and the jointly authored PDLP solver line with Chen–Lan–Ouyang acceleration and Fercoq's smoothed gap. The C++ PDLP implementation described ships in Google OR-Tools (pp. 3–8, 32–35).",
+    "writing": "Places a quadratic counterexample before the algorithm, then moves from inner-loop decay to the error bound and separate hard examples, and from component tests to prototype comparisons (pp. 2–4, 7–12, 20–31).",
+    "limits_future": "The lower-bound match is for span-respecting methods and leaves the upper-bound norm-ratio term, which can be reduced by scaling. Convergence of the adaptive prototype restart and step rules remains open, the largest instances are synthetic, and the authors anticipate a C/C++ implementation (pp. 20–23, 26–32).",
+    "method_links": [
+      {"method": "Method 1", "relation": "variant", "note": "Smoothed-gap growth justifies a fixed window in the proof, while the prototype chooses a QP restart point by current versus averaged relative KKT error.", "pages": "pp. 6–12, 23–27"},
+      {"method": "Method 2", "relation": "evidence", "note": "Applies a gap check to OSQP's returned solution and tightens feasibility on failure. Whether timing includes rejected re-solves is unspecified.", "pages": "p. 28"},
+      {"method": "Method 4", "relation": "evidence", "note": "Matrix-free products address the factor-storage bottleneck, with distinct results on the standard sets and the large synthetic set.", "pages": "pp. 2–4, 28–31"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Pair each rate term with a hard endpoint", "evidence": "Build a bilinear instance for coupling and embed a hard strongly convex quadratic in a gradient-isolated block for the curvature term.", "pages": "pp. 20–23"}
+    ],
+    "transferable": [
+      "Run matched momentum × restart arms with the same scaling, initial point, tolerance and cap, and show the adaptive trace beside the fixed-frequency grid (pp. 23–25).",
+      "For a local restart proof, sum contracting anchor displacements to justify the region where the error bound applies (pp. 7–8, 12).",
+      "Check an independent gap when the native solver stops on feasibility and record all retry times for the benchmark clock (p. 28)."
+    ],
+    "coauthors": "Jinwen Yang (p. 1)",
+    "quotes": [
+      {"text": "Furthermore, we connect the linear rate with a sharpness constant of the KKT system of QP, which is a standard quantity to measure the hardness of a continuous optimization problem.", "page": 1},
+      {"text": "Along the linear subspace, the problem is essentially an LP, and restarted PDHG achieves the optimal rate.", "page": 3}
+    ]
+  },
+  {
+    "id": "D037",
+    "year": "2026",
+    "title": "cuPDQPx: A GPU-Accelerated Restarted Halpern PDHG for Large-Scale Convex Quadratic Programming",
+    "read_level": "full",
+    "contribution": "Lu, Peng and Yang extend reflected Halpern PDHG to convex QPs with row and variable bounds, an explicit auxiliary-variable split, fixed-parameter residual guarantees and two CUDA execution paths (pp. 1–3, 6–10, 15–18, 25).",
+    "problem_entry": "A nondiagonal quadratic turns direct PDHG's primal box projection into a coupled quadratic solve, with a linear system in the free-variable case (pp. 1–2, 4–5).",
+    "key_idea": "Represent the quadratic as a maximization over w and equip w with a Q-seminorm proximal term, combine explicit boxed updates with reflected Halpern, and restart from the unreflected PDHG point (pp. 6–9).",
+    "assumptions": "Q is positive semidefinite, possibly singular, with row and variable box bounds. Fixed-parameter theorems assume a KKT point and a spectral step-size bound, strict for the linear restart result. Diagonal curvature permits a distinct elementwise path (pp. 3, 6–10, 15–19).",
+    "proof_devices": [
+      "A generalized Schur complement of the block proximal metric and monotonicity of the saddle operator give firm nonexpansiveness (pp. 6–7).",
+      "Pass to the Hilbert quotient by ker P for the Halpern O(1/k) bound in the P-seminorm, with only auxiliary null directions invisible under the strict spectral condition (pp. 8–9).",
+      "Robinson's error bound on the bounded projected iterates gives a residual-to-distance inequality, and nonexpansiveness carries the e⁻¹ decrease to the next anchor (pp. 9–10).",
+      "Diagonal scaling, power-iteration step selection and log-damped movements adapt primal and quadratic weights between windows. The diagonal path eliminates w and can suspend unproductive primal-weight changes (pp. 11–18).",
+      "Cache Qw, stack [A;Q] on the shared extrapolated vector, use CSR/cuSPARSE, and fuse vector kernels and graph iteration batches (pp. 17–18, 29)."
+    ],
+    "experiments": "Maros–Mészáros 134, convex QPLIB 33 and synthetic QP 63 use H100 SXM 80 GB with CUDA 13.3 and a 16-core Xeon 8462Y+ host. Baselines are Gurobi barrier 13.0.3, Clarabel 0.11.1, CuClarabel 50dff3ec, SCS 3.3.1, HPR-QP-C 0.1.0, PDHCG 0.3.1 and PDQP.jl 135035a. Native 10⁻⁴/10⁻⁸ tests, all-instance SGM10 with 3,600 s failure charge, common-solve iteration counts and SpMV counts are reported. Gurobi leads the standard sets. cuPDQPx solves all 63 synthetic cases at both targets (0.40/0.91 s). PSLP improves total QPLIB time and hurts total synthetic time (pp. 19–25, 28–31, Tables 2–14).",
+    "positioning": "Builds on the joint PDLP and cuPDLPx lines and compares against PDQP's acceleration and linearization, PDHCG's inexact primal solve and HPR-QP's dual splitting (pp. 1–8, 26–27).",
+    "writing": "Shows the expensive direct proximal subproblem before introducing the split, gives fixed-parameter results before practical weight rules, and defines timing and iteration denominators before the tables (pp. 4–18, 19–21, 28–31).",
+    "limits_future": "The convergence theorems use fixed parameters and a specific restart rule. The adaptive package changes weights and checks periodically. Native tolerances leave achieved accuracy across solvers unconfirmed. Experiments use feasible, bounded instances, and infeasibility detection and more robust weight updates remain future work (pp. 8–10, 12–14, 20, 25).",
+    "method_links": [
+      {"method": "Method 1", "relation": "evidence", "note": "The metric residual covers the quadratic auxiliary and resets the Halpern anchor to the ordinary PDHG point. Weight updates occur between windows.", "pages": "pp. 8–13"},
+      {"method": "Method 2", "relation": "evidence", "note": "Checks feasibility and the Wolfe gap at the returned PDHG point in original units and preserves the restart cadence when adding early termination checks.", "pages": "pp. 3, 14, 18–20"},
+      {"method": "Method 4", "relation": "evidence", "note": "An explicit split removes the coupled quadratic proximal solve, and diagonal curvature permits an elementwise path. Work counts and results are stratified by Q structure.", "pages": "pp. 4, 6–7, 15–18, 28–31"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Cache the auxiliary in the operator's image", "evidence": "Apply Q to the explicit recurrence for w and reuse Q times the extrapolated primal vector from the stacked product.", "pages": "pp. 6, 18, 29"}
+    ],
+    "transferable": [
+      "For a semidefinite metric, show the map descends to a quotient and verify its invisible directions omit the returned primal and dual coordinates (pp. 7–10).",
+      "Hold the restart grid fixed when testing more frequent output checks (pp. 14, 18, 20).",
+      "Report common-solve inner effort beside all-instance times and price presolve in the total clock (pp. 20–21, 25, 28–31)."
+    ],
+    "coauthors": "Zedong Peng and Jinwen Yang (p. 1)",
+    "quotes": [
+      {"text": "Theorem 2 applies within each restart window, where the parameters and anchor remain fixed and k counts iterations from the anchor.", "page": 9},
+      {"text": "Between consecutive termination checks, a batch of iterations is captured and executed as a CUDA graph.", "page": 18}
+    ]
+  },
+  {
+    "id": "D038",
+    "year": "2026",
+    "title": "End-to-End Learning of Correlated Operating Reserve Requirements in Security-Constrained Economic Dispatch",
+    "read_level": "full",
+    "contribution": "Shen, Chao, Lu and Jaillet profile the coverage radius of a learned ellipsoid and use dispatch LP duals to train its shape, reporting a 4.8% cost reduction against Sample Covariance in coupled dispatch (pp. 5–11, 14–16).",
+    "problem_entry": "Reserve geometry must address correlated renewable forecast errors, but statistical covariance alone misses the marginal dispatch cost of reserve allocation (pp. 1–5, 14–15, 22–23).",
+    "key_idea": "Profile radius as the smallest population gauge-score quantile meeting coverage, use the dual-priced shape derivative plus the quantile-sensitivity correction in training, and calibrate the deployed radius on a held-out split (pp. 5–10).",
+    "assumptions": "Compact convex gauge set containing zero inside, convex robust dispatch with fixed additive support-function rows, local Slater, smooth support terms and quantile regularity. The experiment uses a 10-zone LP and 15-dimensional ellipsoidal errors. Theorem 5 assumes i.i.d. tuning and a unique continuous dual optimizer for fixed-bandwidth consistency. Conformal coverage assumes conditional exchangeability (pp. 4–9, 12–14, 20–22).",
+    "proof_devices": [
+      "Nested uncertainty sets make value monotone in radius, giving quantile profiling (pp. 4–5, 20).",
+      "Local Slater bounds the multipliers and Danskin/Clarke turns the optimum dual prices into the support-function sensitivity (pp. 5–6, 20).",
+      "Implicit quantile differentiation gives a kernel-weighted score gradient, with a finite-grid law of large numbers and Slutsky's theorem for the plug-in estimator (pp. 6–9, 20–22).",
+      "Randomized ranks give the coverage proof for the order statistic used in Appendix C, which differs by one from the literal rule in eq. (8) (pp. 7, 11, 21).",
+      "The two transfer signs share an ellipsoidal support term. Sum both transfer prices with the reserve price to backpropagate a static step from one LP solve (pp. 9–10, 14, 20)."
+    ],
+    "experiments": "IEEE 118-bus synthetic VAR(1) dispatch with 35,040 hours and chronological 60/20/10/10 splits uses HiGHS for Sample Covariance, Independent, Static and Contextual shapes. At the shared 0.95 target, coupled Static costs $95,683/hr and 977 MW vs Sample Covariance at $100,496/hr and 1,572 MW, with 0.970 test inclusion and a 24-hour block bootstrap CI [0.948, 0.987]. Contextual costs more than Static and has one seed. The decoupled sweep reports 0.989 Static inclusion at target 0.99. Versions, hardware and timing are unspecified (pp. 11–15, 22–23, Tables 2–4).",
+    "positioning": "Connects robust dispatch, decision-focused uncertainty sets and split conformal prediction, obtaining the task derivative from the value-function envelope of the inner LP (pp. 2–3, 5–8, 17–18).",
+    "writing": "Introduces gauge, support and dispatch value in order, distinguishes four radii by their uses, and gives static theory and the coupled study precedence over the contextual heuristic and decoupled diagnostic (pp. 4–11, 14–16, 22–23).",
+    "limits_future": "The VAR(1) experiment can violate the exchangeability and i.i.d. assumptions, and the contextual approximation lacks a formal error bound. Eq. (8) selects rank 3329 at the study's ncal=3504 and τ=0.95, while Algorithm 2 and Appendix C use 3330. The implemented rank is unconfirmed. The authors discuss distribution shift, dependent-data calibration and multi-period dispatch (pp. 7–11, 12, 15–16, 21–23).",
+    "method_links": [
+      {"method": "Method 2", "relation": "variant", "note": "The consumer needs a dispatch and a reserve set, so the comparison pairs cost and reserves with held-out inclusion at the calibrated target.", "pages": "pp. 12–16, 22–23"},
+      {"method": "Method 4", "relation": "variant", "note": "The support-function rows give the static training step its task derivative from the multipliers of a single LP solve.", "pages": "pp. 5–10, 12–15"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Profile the reliability target before differentiating cost", "evidence": "Eliminate the radius by monotonicity, use both the multiplier-weighted shape effect and quantile derivative, then calibrate the selected shape on held-out data.", "pages": "pp. 5–10, 20–22"}
+    ],
+    "transferable": [
+      "Check the full gradient by perturbing shape, recalculating the smoothed quantile and re-solving the same LP (pp. 5–9).",
+      "Fix the transfer stress test using the baseline's most expensive reserve rows, and report which transfer prices vanish after reshaping (pp. 14–15).",
+      "Derive the conformal order statistic from the empirical-CDF inequality and test it against the rank proof (pp. 7, 11, 21)."
+    ],
+    "coauthors": "Owen Shen, Hung-po Chao and Patrick Jaillet (p. 1)",
+    "quotes": [
+      {"text": "The Lagrange dual decomposes so that only support function terms depend on (θ, ρ).", "page": 6},
+      {"text": "Operationally, training determines the shape, while calibration fixes the final deployed radius.", "page": 7}
+    ]
+  },
+  {
+    "id": "D039",
+    "year": "2026",
+    "title": "FlashFolio: A GPU-Accelerated Solver for Portfolio Optimization",
+    "read_level": "full",
+    "contribution": "Jiang, Lu, Peng and Yang report a GPU JAX solver benchmark for single-period and time-coupled convex portfolio optimization, with lower reported solve times than MOSEK on the tested configurations (pp. 1–3, 5–8).",
+    "problem_entry": "Growth in the number of tradable assets and rebalancing dates makes a model with risk, spreads and impact costly to solve under a trading-latency budget (pp. 1–3).",
+    "key_idea": "Compare a GPU portfolio solver and a conic baseline on market-shaped instances that retain factor risk and nonlinear adjacent-period trading costs (pp. 1–6).",
+    "assumptions": "The convex models use linear exposure bounds, an ℓ₁ gross-market-value cap, factor-plus-diagonal covariance, absolute spread costs and market impact with exponent d∈(1,2]. The dynamic model fixes endpoints, keeps alpha and risk inputs fixed through time for the benchmark and varies trading costs (pp. 2–5).",
+    "proof_devices": [
+      "JAX 0.7.2 implementation initialized at the initial portfolio, with fixed-point residual termination. The comparison builds conic models for MOSEK in JuMP (p. 6).",
+      "Convergence proof n/a. The report leaves the solver update and kernel design unspecified (pp. 1–2, 5–6, 8)."
+    ],
+    "experiments": "Twenty-one market-shaped instances per penalty configuration and T=10 for the multi-period case, with JAX 0.7.2 on H100 SXM 80 GB/CUDA 12.4 versus MOSEK 11.0.27 on dual Xeon 8462Y+ using 16 cores and 128 GB. The comparison uses native 10⁻⁸ fixed-point and conic KKT tests, a 360 s cap, SGM1 solve time and counts accepted SLOW PROGRESS solutions. Both solve all single-period cases, with reported ratios 2.4–12.9×. The 48× multi-period cell has 21/21 FlashFolio and 16/21 MOSEK completions (pp. 3–7, Table 1).",
+    "positioning": "Extends mean–variance and optimal-execution formulations into a portfolio solver benchmark against the MOSEK conic reformulation (pp. 1–2, 5–6, 8).",
+    "writing": "Presents the models before the data recipe, labels the future-return alpha as a benchmark signal, and tabulates counts and solve times by risk and trading penalty (pp. 1–7).",
+    "limits_future": "Different native stopping rules leave equal achieved accuracy unconfirmed. The timing protocol leaves the treatment of unsolved runs in the SGM, the quality threshold for SLOW PROGRESS and inclusion of model build or compilation time unspecified. The alpha is synthetic (pp. 3–6, 7–8).",
+    "method_links": [
+      {"method": "Method 2", "relation": "variant", "note": "The report discloses distinct stopping tests and counts slow-progress results. It leaves common feasibility and objective accuracy unconfirmed.", "pages": "pp. 6–7"},
+      {"method": "Method 4", "relation": "variant", "note": "The GPU portfolio implementation is measured against a CPU conic stack for the same application model. The contribution of individual formulation changes or kernels remains unresolved.", "pages": "pp. 1–6"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Build solver benchmarks with synthetic task signals", "evidence": "Use volatility-scaled synthetic alpha with market-shaped risk and transaction costs so the experiment examines solver mechanics under controlled inputs.", "pages": "pp. 3–5"}
+    ],
+    "transferable": [
+      "Reuse matched dates and penalty settings across one-period and time-coupled tests (pp. 3–7).",
+      "Attach solve counts to ratios and report a common-solve time ratio and an explicit failure charge when counts differ (pp. 6–7).",
+      "Define a common portfolio acceptance check and use it for every native solver status counted as solved (pp. 6–7)."
+    ],
+    "coauthors": "Yilun Jiang, Zedong Peng and Jinwen Yang (p. 1)",
+    "quotes": [
+      {"text": "This construction keeps the alpha and risk inputs fixed across periods while allowing trading costs to vary over time.", "page": 5},
+      {"text": "FlashFolio terminates when its fixed-point residual falls below a prescribed tolerance ϵ.", "page": 6}
+    ]
+  }
+]

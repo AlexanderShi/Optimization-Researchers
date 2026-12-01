@@ -15,18 +15,18 @@ Field: linear programming solver engineering, centred on the revised simplex met
 
 | Member | Lens · known for | Status |
 |--------|------------------|--------|
-| [Qi Huangfu](qi-huangfu/SKILL.md) | Judge changes inside a competitive sparse dual simplex solver. When a weaker pivot rule enables parallel work, measure and cap its serial cost.<br>Huangfu wrote hsol, which became the simplex core of HiGHS. With J. A. J. Hall he developed PAMI for parallel work across pivots, SIP for work within a pivot, and three basis-update variants. [hsol](https://raw.githubusercontent.com/mattmilten/h2gmp/d1472d1/README.md) · [HiGHS](https://github.com/ERGO-Code/HiGHS) · [Parallel simplex](https://webhomes.maths.ed.ac.uk/hall/HuHa13/) · [Basis updates](https://www.research.ed.ac.uk/en/publications/novel-update-techniques-for-the-revised-simplex-method/) | T1 base skill · base tier done |
-| [John J. H. Forrest](john-j-h-forrest/SKILL.md) | Choose simplex and branch-and-cut defaults from model statistics. Start cheaply, finish to tolerance and diagnose the failing instance.<br>Forrest coauthored the Forrest–Tomlin basis update and Forrest–Goldfarb steepest-edge pricing. He wrote the Clp simplex core, Abc/Aboca and CoinFactorization, and co-developed Cbc. [Basis update](https://link.springer.com/article/10.1007/BF01584548) · [Steepest-edge pricing](https://link.springer.com/article/10.1007/BF01581089) · [Clp](https://raw.githubusercontent.com/coin-or/Clp/874465237db8/src/ClpSimplex.hpp) · [Abc](https://raw.githubusercontent.com/coin-or/Clp/874465237db8/src/AbcSimplex.hpp) · [CoinFactorization](https://raw.githubusercontent.com/coin-or/CoinUtils/231b801/src/CoinFactorization.hpp) · [Cbc](https://github.com/coin-or/Cbc) | T1 base skill · base tier done |
-| [Robert E. Bixby](robert-e-bixby/SKILL.md) | Start with a failing customer model. Measure gains and losses across real models.<br>Bixby wrote the original CPLEX simplex code, co-founded CPLEX Optimization and Gurobi, and measured LP and MIP progress across solver releases. His technical work at Gurobi was testing. [Optima interview, pp. 3–5](https://mathopt.zib.de/Optima-Issues/optima101.pdf) · [Founder biography](https://www.gurobi.com/resources/webinar-events/ask-the-experts-geek-out-on-mip-with-gurobis-rd-leaders) · [LP benchmarks](https://pubsonline.informs.org/doi/10.1287/opre.50.1.3.17780) · [LP and MIP progress](https://ems.press/books/dms/251/4927) | T1 base skill · base tier done |
-| [Haihao Lu](haihao-lu/SKILL.md) | Locate the full LP’s bottleneck and time delivery of a usable point, basis or ray.<br>Lu supplied the initial PDLP code and, with Brendan O’Donoghue, proposed using primal-dual hybrid gradient (PDHG) as its base algorithm. He coauthored cuPDLP.jl with Jinwen Yang, cuPDLP-C with Cardinal Operations and university collaborators, and cuPDLPx with Zedong Peng and Yang. [PDLP contributions](https://arxiv.org/html/2501.07018v2) · [cuPDLP.jl](https://arxiv.org/html/2311.12180v4) · [cuPDLP-C](https://arxiv.org/html/2312.14832v2) · [cuPDLPx](https://arxiv.org/html/2507.14051v4) | T1 base skill · base tier done |
-| [Ivet Galabova](ivet-galabova/SKILL.md) | Trace a reduction or start back to the primal, dual and basis information the caller needs. Time the complete route against their usual solver.<br>Galabova developed early LP presolve and postsolve for HiGHS, analysed Forrest’s Clp crash with Julian Hall, and helped test the binaries shipped with HiGHS. [Edinburgh thesis](https://era.ed.ac.uk/items/2b1d8a95-e422-44a4-b141-2fae99f87330/full) · [Galabova–Hall crash study](https://www.research.ed.ac.uk/en/publications/the-idiot-crash-quadratic-penalty-algorithm-for-linear-programmin/) · [Binary tests](https://github.com/ERGO-Code/HiGHS/pull/3112) | T1 base skill · base tier done |
+| [Qi Huangfu](qi-huangfu/SKILL.md) | Judge changes inside a competitive sparse dual simplex solver. When a weaker pivot rule enables parallel work, measure and cap its serial cost.<br>Huangfu wrote hsol, which became the simplex core of HiGHS. With J. A. J. Hall he developed PAMI for parallel work across pivots, SIP for work within a pivot, and three basis-update variants. [hsol](https://raw.githubusercontent.com/mattmilten/h2gmp/d1472d1/README.md) · [HiGHS](https://github.com/ERGO-Code/HiGHS) · [Parallel simplex](https://webhomes.maths.ed.ac.uk/hall/HuHa13/) · [Basis updates](https://www.research.ed.ac.uk/en/publications/novel-update-techniques-for-the-revised-simplex-method/) | In progress · T1 base skill |
+| [John J. H. Forrest](john-j-h-forrest/SKILL.md) | Choose simplex and branch-and-cut defaults from model statistics. Start cheaply, finish to tolerance and diagnose the failing instance.<br>Forrest coauthored the Forrest–Tomlin basis update and Forrest–Goldfarb steepest-edge pricing. He wrote the Clp simplex core, Abc/Aboca and CoinFactorization, and co-developed Cbc. [Basis update](https://link.springer.com/article/10.1007/BF01584548) · [Steepest-edge pricing](https://link.springer.com/article/10.1007/BF01581089) · [Clp](https://raw.githubusercontent.com/coin-or/Clp/874465237db8/src/ClpSimplex.hpp) · [Abc](https://raw.githubusercontent.com/coin-or/Clp/874465237db8/src/AbcSimplex.hpp) · [CoinFactorization](https://raw.githubusercontent.com/coin-or/CoinUtils/231b801/src/CoinFactorization.hpp) · [Cbc](https://github.com/coin-or/Cbc) | In progress · T1 base skill |
+| [Robert E. Bixby](robert-e-bixby/SKILL.md) | Start with a failing customer model. Measure gains and losses across real models.<br>Bixby wrote the original CPLEX simplex code and co-founded CPLEX Optimization and Gurobi. He benchmarked LP and CPLEX MIP releases and reported the Gurobi team’s release measurements. His technical work at Gurobi was testing. [Optima interview, pp. 3–5](https://mathopt.zib.de/Optima-Issues/optima101.pdf) · [Founder biography](https://www.gurobi.com/resources/webinar-events/ask-the-experts-geek-out-on-mip-with-gurobis-rd-leaders) · [LP benchmarks](https://pubsonline.informs.org/doi/10.1287/opre.50.1.3.17780) · [MIP release measurements, pp. 116, 118](https://ems.press/content/book-chapter-files/27357?nt=1) | In progress · T1 base skill |
+| [Haihao Lu](haihao-lu/SKILL.md) | Find the full LP’s bottleneck and time delivery of a validated point, basis or ray. [inferred]<br>Lu supplied the initial PDLP code and, with Brendan O’Donoghue, proposed using primal-dual hybrid gradient (PDHG) as its base algorithm. He coauthored cuPDLP.jl with Jinwen Yang, cuPDLP-C with Cardinal Operations and university collaborators, and cuPDLPx with Zedong Peng and Yang. [PDLP contributions](https://arxiv.org/html/2501.07018v2) · [cuPDLP.jl](https://arxiv.org/html/2311.12180v4) · [cuPDLP-C](https://arxiv.org/html/2312.14832v2) · [cuPDLPx](https://arxiv.org/html/2507.14051v4) [haihao-lu card D041 p. 19] [haihao-lu card D032 p. 1] [haihao-lu card H015 p. 1] [haihao-lu card H009 p. 1] | T3.6 synthesized · deep reading ready |
+| [Ivet Galabova](ivet-galabova/SKILL.md) | Trace a reduction or start back to the primal, dual and basis information the caller needs. Time the complete route against their usual solver.<br>Galabova developed early LP presolve and postsolve for HiGHS, analysed Forrest’s Clp crash with Julian Hall, and helped test the binaries shipped with HiGHS. [Edinburgh thesis](https://era.ed.ac.uk/items/2b1d8a95-e422-44a4-b141-2fae99f87330/full) · [Galabova–Hall crash study](https://www.research.ed.ac.uk/en/publications/the-idiot-crash-quadratic-penalty-algorithm-for-linear-programmin/) · [Binary tests](https://github.com/ERGO-Code/HiGHS/pull/3112) | In progress · T1 base skill |
 | [lp-roundtable](lp-roundtable/SKILL.md) | Seats the members whose methods fit the problem and returns a plan with their sign-offs and dissents. | roundtable |
 
 Each lens is the opening line of the member’s Roundtable Card. On 30 November 2026, `python scripts/team_status.py product/lp-team` reported notes 01–06 complete and 12/12 member checks passed for all five. Student mode is disabled for every member. [Team status script](../../scripts/team_status.py) · [Team manifest](team.json)
 
 ## Install (Claude Code)
 
-From the repository root, install the tracked files for all five members and the roundtable as sibling skills. Both commands copy the versions in your working tree and include only the top-level `README.md` from each `references/sources/private/` directory. [Claude Code skill locations](https://code.claude.com/docs/en/skills)
+From the repository root, install the tracked files for all five members and the roundtable as sibling skills. Both commands copy tracked files from your working tree. [Claude Code skill locations](https://code.claude.com/docs/en/skills)
 
 ```bash
 (
@@ -108,45 +108,58 @@ The moderator relays other input to all seated members on the next turn. After a
 
 `quick` seats one or two members and skips cross-examination unless requested. `debate` seats the named pair. `solo Lu` hands off to one member. Use `exit` or `end roundtable` to return to normal mode.
 
+**Technique catalogs.** Lu’s skill links to his catalog of proof devices, design moves, experiment and evaluation protocols, and writing moves. Entries point to the paper cards and pages. Huangfu, Forrest, Bixby and Galabova are at T1 base skill, with catalogs pending deep reading. [Lu’s technique catalog](haihao-lu/references/technique-catalog.md)
+
+```text
+> Use the Lu lens and its proof-device catalog to check where this local error bound applies.
+> Use the Lu lens and its experiment protocols to compare these solver runs at a common tolerance.
+```
+
 ## Resources
 
-Each member folder follows this layout. The tree includes the locations reserved for deep reading.
+Every member folder includes `SKILL.md`, the base research notes 01–06 in `references/research/`, and a public-source tracker at `references/sources/RESOURCES.md`.
 
-```
-<researcher>/
-├── SKILL.md                             # the member skill, linked to its research notes
+Lu’s member folder also contains these deep-reading resources.
+
+```text
+haihao-lu/
 └── references/
-    ├── technique-catalog.md             # transferable devices from the papers, each with card pages
+    ├── technique-catalog.md
     ├── research/
-    │   ├── 01- … 06-*.md                # six research notes (publications, stated method, process
-    │   │                                #   evidence, mentorship, critique, trajectory)
-    │   ├── cards/<batch>.md             # paper cards: D1–D8, method links, verified quotes, page refs
-    │   ├── cards/<batch>.digest.json    # the same cards, machine-readable
-    │   ├── 07-paper-cards.md            # card index: one row per work, read level, methods linked
-    │   ├── 08-deep-reading-synthesis.md # patterns, promotions and corrections drawn from all cards
-    │   └── 09-evidence-ledger.md        # full evidence behind each SKILL.md item
+    │   ├── cards/
+    │   │   ├── <batch>.md
+    │   │   └── <batch>.digest.json
+    │   ├── 07-paper-cards.md
+    │   ├── 08-deep-reading-synthesis.md
+    │   └── 09-evidence-ledger.md
     └── sources/
-        ├── RESOURCES.md                 # tracker: every source, verified ✅ or lead ⚠️, where it was used
         ├── publications/
-        │   ├── works.json               # audited publication list
-        │   └── scholar.md               # the same list, readable, with audit notes
-        ├── papers/
-        │   ├── INDEX.md                 # every work: full-text status, role, read level
-        │   ├── abstracts.json           # published abstracts
-        │   ├── *.pdf                    # open full texts (git-ignored)
-        │   └── txt/                     # extracted text with [[page N]] markers (git-ignored)
-        ├── talks/                       # transcripts, slides, lecture notes
-        ├── essays/                      # methodology writings, surveys
-        ├── software/                    # notes on the researcher's software and code
-        └── private/                     # git-ignored; only its README is tracked
+        │   ├── works.json
+        │   └── scholar.md
+        └── papers/
+            ├── INDEX.md
+            ├── abstracts.json
+            ├── *.pdf                 # git-ignored
+            └── txt/                  # extracted text, git-ignored
 ```
 
-The deep-reading files shown here are absent for all five members. These include the technique catalog, paper cards, notes 07–09, the audited publication list and the contents of `papers/`. At base tier, each skill cites notes 01–06, and `references/sources/RESOURCES.md` tracks the underlying sources. Forrest and Bixby also have preliminary publication and abstract lists. Huangfu and Bixby have public talk transcripts or excerpts in `talks/`. Only the instructions in `private/README.md` are tracked there. [Deep-reading status](DEEP-READING.md)
+[Publication audit](haihao-lu/references/sources/publications/scholar.md) · [Full-text index](haihao-lu/references/sources/papers/INDEX.md) · [Card index](haihao-lu/references/research/07-paper-cards.md) · [Deep-reading synthesis](haihao-lu/references/research/08-deep-reading-synthesis.md) · [Evidence ledger](haihao-lu/references/research/09-evidence-ledger.md)
 
 To add a public source, put it in the corresponding member folder and record where it was used in that member’s `RESOURCES.md`. If it changes a method, update the research note and `SKILL.md`. The team manifest and kit describe how to add a member or start the deep tier. [Team manifest](team.json) · [Research-team playbook](../../references/research-team-playbook.md)
 
 ## Honest Boundary
 
 - The lenses simulate methods drawn from public work. Only the researchers can speak for their own views.
-- The five members completed base-tier research in October and November 2026. Notes 01–06 record selected works read in full. The systematic T3 reading pass has not run. Each skill’s Honest Boundary and resource tracker identify gaps. [Huangfu’s process notes](qi-huangfu/references/research/03-process-evidence.md) · [Forrest’s publication notes](john-j-h-forrest/references/research/01-publications.md)
+- The team began with base-tier research in October and November 2026. Lu’s indexed corpus was read in full or in part as of 2026-12-01. Huangfu, Forrest, Bixby and Galabova are in progress at T1 base skill. [Deep-reading record](DEEP-READING.md)
+
+| Researcher | Works indexed | Read in full / in part | Abstract or metadata only (incl. unreadable) | Skipped (not the author's, or not research) |
+|---|---|---|---|---|
+| Huangfu | 0 | 0 / 0 | 0 | 0 |
+| Forrest | 0 | 0 / 0 | 0 | 0 |
+| Bixby | 0 | 0 / 0 | 0 | 0 |
+| Lu | 65 | 58 / 7 | 0 | 0 |
+| Galabova | 0 | 0 / 0 | 0 | 0 |
+
+Google Scholar’s HTTP 429 robot check prevented reading Lu’s profile. Coverage reflects the audited fallback bibliography. Lu’s dissertation was carded in full, and coverage of book material is not recorded. Each skill’s Honest Boundary lists its gaps, and `RESOURCES.md` marks unverified leads. [haihao-lu card H022 pp. 17–191, 193–211] [Publication audit](haihao-lu/references/sources/publications/scholar.md)
+
 - Treat each recommendation as a hypothesis to test on your LP.

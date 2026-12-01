@@ -189,7 +189,7 @@ SKILL.md (use the section names the skill already has, in its language):
 - Research trajectory, inner tensions, Roundtable Card: update where the full-text trajectory changes the picture; the Roundtable Card stays short.
 - Activation statement and Honest Boundary: replace any "no full texts were read" wording with the exact coverage numbers (this member's row of python3 ${REPO}/scripts/team_status.py ${TEAM} --coverage) and the remaining gaps (works without an open text, books whose bodies were not read, ...). Keep a short "Corrections from the full texts" list (one line each) near the Honest Boundary so the corrections stay visible. ${DISCLAIMER_RULE} Research Integrity Rules${m.student_mode ? ' and Student Mode' : ''} stay byte-identical.
 - Sources appendix: one line pointing to 07, 08, 09, INDEX.md and the technique catalog, not a list of every paper.
-- Frontmatter: set "researched:" to ${DATE}; keep the description under ~300 words and far below 1024 characters; no keyword lists.
+- Frontmatter: set "researched:" to ${DATE}; keep the description under ~300 words and far below 1024 characters; keep its trigger sentence (Triggers: "…", the form scripts/check_triggers.py reads) word for word, since routing and the trigger-collision check depend on it; no other keyword lists.
 - Research integrity rules${m.student_mode ? ' and Student Mode' : ''} stay untouched. Except for the skill’s own quoted first-activation disclaimer, every quotation in SKILL.md, the ledger or a reference file is copied from a card that copied it verbatim.
 Also:
 - Create or update ${SK}/references/technique-catalog.md: the transferable techniques (proof devices, design moves, experiment/evaluation protocols, writing moves), grouped, each with a one-line "how to use it" and card ids with pages; link it from SKILL.md (How to Use or the sources appendix).${m.student_mode ? `
@@ -214,7 +214,7 @@ function lenses(m) {
 1. Diff SKILL.md against ${backupDescription(m)}: was any existing method, evidence line, integrity rule${m.student_mode ? ', student-mode rule' : ''} or honest-boundary gap deleted rather than corrected? Were contradictions marked as such?
 2. Every promoted or new method: ≥3 distinct cards, all four checks genuinely met, steps that differ from standard practice. Count core methods (must be 3–7).
 3. New heuristics / taste items / anti-patterns: ≥2 card ids each.
-4. Frontmatter description: count characters (must be < 1024; target ≈300 words at most) and check there is no keyword stuffing; "researched:" is ${DATE}.
+4. Frontmatter description: count characters (must be < 1024; target ≈300 words at most) and check there is no keyword stuffing; its Triggers: "…" sentence is still there word for word (python3 scripts/check_triggers.py must not list this member under "no trigger sentence"); "researched:" is ${DATE}.
 5. Honest Boundary and activation statement: do the coverage numbers match this member's row of python3 ${REPO}/scripts/team_status.py ${TEAM} --coverage? Are the remaining gaps stated?
 6. Word budget: ${WC(SK)} → first number ≤ ${MAXW} (target ${BUDGET}; the Answer Standard block is not counted); the ledger exists; every 09-evidence-ledger.md#anchor in SKILL.md resolves (python3 ${REPO}/scripts/check_ledger.py ${SK}); python3 ${REPO}/scripts/check_links.py ${SK} is clean.
 6b. Deletion detector: ${ledgerGate(m)}

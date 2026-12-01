@@ -1,0 +1,234 @@
+[
+  {
+    "id": "H009",
+    "year": "2025",
+    "title": "cuPDLPx: A Further Enhanced GPU-Based First-Order Solver for Linear Programming",
+    "read_level": "full",
+    "contribution": "Lu, Peng and Yang implement reflected restarted Halpern PDHG with a fixed spectral step and a PID primal-weight update in GPU Julia and C builds (pp. 2–7).",
+    "problem_entry": "High-accuracy performance of the original GPU cuPDLP and reported gains from HPR-LP motivate changing the inner iteration while retaining sparse products (pp. 1–3).",
+    "key_idea": "Replace the running average with a reflected Halpern anchor, restart on fixed-point residual decay, and balance the two blocks at restart (pp. 4–6).",
+    "assumptions": "Possibly infinite variable and row intervals, sparse A and Aᵀ, a PDHG metric set by the step and primal weight, and a spectral-norm estimate from power iteration (pp. 2–5).",
+    "proof_devices": [
+      "Reflected Halpern update and anchor replacement with a P-norm fixed-point residual and three decay/stall/age tests (pp. 4–5).",
+      "Fixed spectral step from power iteration and epoch-level PID on weighted displacement ratios (pp. 5–6).",
+      "A and Aᵀ products and box projections, with CUDA.jl or low-level CUDA libraries (pp. 3–4, 6–7)."
+    ],
+    "experiments": "H100-SXM-80GB, CUDA 12.4, 383 MIPLIB relaxations plus 49 Mittelmann LPs, two tolerances and presolve settings, capped SGM10 and solved counts versus cuPDLP.jl, cuPDLP-C v0.4.1, HPR-LP v0.1.0 and Gurobi 12.0.4 GPU PDLP (pp. 6–9).",
+    "positioning": "Credits the original seven-author PDLP work, the Julia cuPDLP and COPT cuPDLP-C collaborations, Lu and Yang’s Halpern analysis, and Chen et al.’s competing HPR-LP (pp. 2–4, 10–11).",
+    "writing": "Names each change, gives its rule and rationale, and makes the hard-instance rule explicit beside the overall comparison (pp. 4–6, 9).",
+    "limits_future": "Bundled algorithm comparisons leave individual effects unresolved. The paper measures first-order point solves and reports coverage and timing reversals by bin and build (pp. 7–10).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "The Halpern update moves the anchor at restart, the P-norm residual measures one base PDHG step, and a fixed spectral step removes sequential search after reflection.",
+        "pages": "pp. 4–6"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "The LP point must pass original-instance feasibility, stationarity, reduced-cost and gap tests. Cross-solver comparisons disclose Gurobi’s alternative feasibility thresholds and both nominal tolerances.",
+        "pages": "p. 7"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Learn scaling from observed primal–dual progress",
+        "evidence": "Epoch displacements supply a signed log imbalance for a scalar PID update of the PDHG metric at restart.",
+        "pages": "pp. 5–6"
+      }
+    ],
+    "transferable": [
+      "Replay one restart epoch and log each projected update, the P-norm residual, the reset branch and the change in log weight against elapsed time (pp. 4–6).",
+      "Separate the change of algorithm from the implementation-language comparison. Stratify by presolve and accuracy, then retain the overall counts beside the selected hard cases (pp. 6–9)."
+    ],
+    "coauthors": "Joint work by Haihao Lu, Zedong Peng and Jinwen Yang. The byline places Lu and Peng at MIT Sloan and Yang at the University of Chicago (p. 1).",
+    "quotes": [
+      {
+        "text": "modeling the update as a control problem and introducing a PID controller to dynamically regulate the primal weight.",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "H010",
+    "year": "2025",
+    "title": "Enhanced PDHG for Linear Programming with Online Preconditioning",
+    "read_level": "full",
+    "contribution": "Lu and Zhang learn two diagonal PDHG preconditioners from online Lagrangian feedback and evaluate the update on vanilla PDHG and cuPDLP.jl (pp. 3–8).",
+    "problem_entry": "Turn the changing behavior of primal and dual updates into an online scaling rule whose cost fits an LP solver on GPUs (pp. 1–3).",
+    "key_idea": "Use signed one-step Lagrangian losses, projected diagonal online gradient updates and optional normalization and scheduled refreshes (pp. 3–5).",
+    "assumptions": "Standard-form equality LP with nonnegative variables, diagonal candidate scales and existing PDLP scaling/step logic. The fixed-step convergence condition is for vanilla PDHG (pp. 2–4, 8).",
+    "proof_devices": [
+      "Differentiate the projected primal step and extrapolated dual step, then take the diagonal of the resulting rank-one gradients (p. 3).",
+      "Carry the learned diagonal state across restart and optionally normalize by squared residual norms (pp. 4–5).",
+      "Refresh every 20 steps in two ablation arms to amortize two vector products and two optional norms (pp. 4–5, 7)."
+    ],
+    "experiments": "Netlib and 383 MIPLIB relaxations on an A100 cluster at 10⁻⁴. Vanilla traces and a 2×2 cuPDLP.jl ablation report solve counts, matched-solve means, and per-instance regressions, with per-instance learning-rate selection (pp. 5–7).",
+    "positioning": "Adapts online scaled gradient and hypergradient loss from smooth minimization to PDHG, on top of Ruiz/Pock–Chambolle and PDLP/cuPDLP practice (pp. 1–4, 8–9).",
+    "writing": "Works from loss derivation to one-step pseudocode to phase-sorted traces and an ablation table (pp. 3–7).",
+    "limits_future": "The observed results use learning rates selected per LP. Tuning-free selection and a convergence proof are open (pp. 7–8).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "The scaling intervention can change the length of the flat phase or the subsequent empirical slope. The plots measure these separately and include mutual cap hits. They leave coordinate identification unmeasured.",
+        "pages": "pp. 5–6, Fig. 1"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The paper retains the LP and prices the operations added by a changing metric. Diagonal feedback preserves sparse products and scheduling the norm reductions changes actual runtime.",
+        "pages": "pp. 3–5, 7"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Learn scaling from observed primal–dual progress",
+        "evidence": "Use signed one-step changes of the saddle objective as feedback to learn a diagonal metric after static preprocessing. Rate normalization and refresh frequency expose the cost of collecting this feedback.",
+        "pages": "pp. 3–5, 7"
+      }
+    ],
+    "transferable": [
+      "Plot the same residual on identical initial states with learning disabled and with each learning rate. Mark the transition to linear decay, its slope and each cap hit (pp. 5–6).",
+      "Pair common-solve runtime means with the full solved count, loss count and the rule that selects high-iteration instances (pp. 5–7, Tables 1–3).",
+      "For a proposed GPU preconditioner, compare saved iterations against added vector products and norm reductions before increasing the refresh frequency (pp. 4–5, 7)."
+    ],
+    "coauthors": "Joint work by Haihao Lu and Wanyu Zhang. The byline identifies Lu at MIT Sloan. The acknowledgements identify Zhang’s undergraduate research and Lu’s supervisory role (pp. 1, 8).",
+    "quotes": [
+      {
+        "text": "This technical report is part of the second author’s undergraduate research conducted under the supervision of the first author.",
+        "page": 8
+      },
+      {
+        "text": "the current results rely on per-instance tuning of the online learning rate, and its theoretical convergence guarantees remain an open question.",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "H011",
+    "year": "2025",
+    "title": "An Overview of GPU-based First-Order Methods for Linear Programming and Extensions",
+    "read_level": "full",
+    "contribution": "Lu and Yang synthesize the GPU kernel case for PDHG, the design and benchmark evidence for PDLP variants, their rate and certificate arguments, and extensions beyond LP (pp. 2–39).",
+    "problem_entry": "Start from CPU factorization and device-memory bottlenecks and ask which LP updates keep most of the full solve in cheap, parallel kernels (pp. 2, 4–8).",
+    "key_idea": "Dualize the row constraints so extrapolated PDHG uses sparse products and box projections, then match stopping and restart choices to each solver’s iterate and hardware (pp. 8–14).",
+    "assumptions": "The implementations accept general LPs with variable bounds and equalities or inequalities. The proof starts from standard form with equal fixed steps below the reciprocal matrix norm, treating infeasibility separately (pp. 8, 12, 22–25, 34–36).",
+    "proof_devices": [
+      "Preconditioned proximal-point inclusion and telescoping for averaged and last-iterate sublinear rates (pp. 24–27).",
+      "Firm nonexpansiveness, reflection and Halpern anchoring, then a sharpness-driven epoch argument and a span-respecting lower bound (pp. 27–31).",
+      "Two-stage identification and a homogeneous local system, plus the infimal-displacement certificate construction (pp. 31–36)."
+    ],
+    "experiments": "383 selected MIPLIB relaxations. Kernel time/storage and precompiled GPU Julia versus OR-Tools CPU PDLP and 16-thread Gurobi 11.0 simplex/barrier on H100-PCIe-80GB and Xeon Gold 6248R. Coverage, capped SGM10 and solved-time profiles retain presolved high-accuracy barrier wins (pp. 5–6, 15–20).",
+    "positioning": "Distinguishes earlier FOM projections and solves, the Chambolle–Pock operator, joint PDLP and cuPDLP implementations, and the cited Hoffman, Halpern and geometry results. Industry measurements remain third-party reports (pp. 7–11, 20–21, 23–36).",
+    "writing": "Use a common bilinear toy, a color-coded activity trace and a rate table to connect design choices, visible dynamics and theorem hypotheses (pp. 8–11, 23).",
+    "limits_future": "High accuracy, cheap factors, sensitive weights and crossover limit current deployment. Provable adaptive steps, changing diagonals, FOM-specific presolve and GPU crossover are open questions (pp. 21–22, 38–39).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "The survey connects the CPU trust-region gap, Julia KKT error and MPAX fixed-point residual to their iterate and device. The Halpern theory specifies the contraction tested at restart.",
+        "pages": "pp. 13–14, 23–24, 29–31"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "The performance section fixes a point-only comparison, names the differing native stopping tests and distinguishes practical need for crossover and a basis. The theory gives separate acceptance conditions for rays.",
+        "pages": "pp. 15–16, 22, 34–36, 39"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Four residual traces show different first-stage durations and final slopes, including a run with no observed linear stage within the plot horizon. This is survey evidence about the previously reported two-stage analysis.",
+        "pages": "pp. 31–33, Fig. 8"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "The kernel study measures sparse products and factors separately and links the memory and sequential-work limits to a factorization-free solver design. The full solve tables retain CPU barrier wins.",
+        "pages": "pp. 4–7, 16–19"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "On the same sparse matrices, plot GPU/CPU time ratios against nonzeros for each candidate kernel and record additional memory. Measure the share of the complete iteration that can benefit before selecting a design (pp. 5–6).",
+      "For a proof about a restart, state the residual, norm, candidate and epoch reset. Track the exact one-step relationship from the monitored residual to the returned KKT error (pp. 23–24, 27–30).",
+      "Report the solved-count curve and both time-capped and coverage metrics, identify absolute versus relative tolerances, and include a workload stratum where the incumbent leads (pp. 15–20)."
+    ],
+    "coauthors": "Joint survey by Haihao Lu and Jinwen Yang. The byline places Lu at MIT Sloan and Yang at the University of Chicago (p. 1).",
+    "quotes": [
+      {
+        "text": "the majority of computational time should be concentrated in components that are highly parallelizable",
+        "page": 6
+      },
+      {
+        "text": "the rate is optimal only on a constructed worst-case instance.",
+        "page": 31
+      }
+    ]
+  },
+  {
+    "id": "H012",
+    "year": "2025",
+    "title": "New Understandings and Computation on Augmented Lagrangian Methods for Low-Rank Semidefinite Programming",
+    "read_level": "full",
+    "contribution": "Ding, Lu and Yang prove local rank and growth inheritance and linear convergence for inner factored gradient descent, then build the rank-adaptive GPU SDP solver ALORA (pp. 11–15, 20–30).",
+    "problem_entry": "Ask whether a low-rank SDP’s regularity survives its penalized subproblems and makes inexpensive factored inner solves reliable (pp. 1–3).",
+    "key_idea": "Combine local structural inheritance with a spectral correction that grows a thin factor when the full convex slack shows a missing descent direction (pp. 11–15, 26–27).",
+    "assumptions": "Equality-form SDP with PSD variable and low-rank unique primal optimum. Dual Slater, attained duality and strict complementarity for rank inheritance. Local dual and lifted initialization, correct factor rank and controlled steps for GD (pp. 6–11, 18–23).",
+    "proof_devices": [
+      "Dual proximal nonexpansiveness and KKT residual bounds, including a Slater trace bound (pp. 8–10).",
+      "Weyl and Davis–Kahan perturbation, rank-sum equality, and injective constraint map on the exposed face (pp. 11–15, 36–37).",
+      "Quadratic growth from slack and image residuals, then rotation-aligned descent and invariant local neighborhood (pp. 14–15, 20–23).",
+      "Negative-eigenvector rank correction via a small PSD problem and a factor append, using SpMM and GEMM kernels (pp. 26–27)."
+    ],
+    "experiments": "A100-80GB-PCIe and CUDA 12.4, relative KKT threshold 10⁻⁵. DIMACS10 MaxCut and synthetic Gaussian matrix completion give solve times and rank-one initialization losses. The maximum reported MaxCut dimension is 23,947,347 (pp. 27–29).",
+    "positioning": "Extends primal simplicity and proximal ALM analysis to penalized subproblems and adapts Burer–Monteiro and prior spectral updates to ALORA (pp. 2–6, 8, 26–27).",
+    "writing": "Organizes the paper around two questions, follows local results with targeted counterexamples, and explains why a common initialization neighborhood matters for sequential subproblems (pp. 2–3, 15–18, 21, 24–26).",
+    "limits_future": "Rank and growth can fail outside the dual neighborhood, and exact dual optimality can coexist with spurious factor minima from some starts. The local proof covers inner GD, with end-to-end ALORA evidence from two SDP classes (pp. 15–18, 20–30).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "For the adjacent SDP, factor stationarity and equality feasibility can coexist with a dual slack violation. Acceptance is checked on the original SDP using residual, minimum slack eigenvalue and objective gap.",
+        "pages": "pp. 24–27"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The adjacent SDP’s limiting operation and storage change by replacing the full PSD variable with a thin factor. The implementation spends its work on sparse/dense matrix products and pays for a small PSD solve only in the selected correction subspace.",
+        "pages": "pp. 2, 26–29"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Use the convex slack to expand the factor",
+        "evidence": "A negative eigenvalue of the lifted augmented-Lagrangian gradient shows how to extend a stationary low-rank solve. ALORA chooses several such directions and a small PSD matrix to size the correction.",
+        "pages": "pp. 24–27"
+      },
+      {
+        "pattern": "Test dual locality and primal initialization separately",
+        "evidence": "Counterexample families isolate rank and growth lost through the dual variable and a spurious inner minimum that persists with a strictly complementary optimum when the factor starts far away.",
+        "pages": "pp. 15–18, 24–26"
+      }
+    ],
+    "transferable": [
+      "Use the smallest positive slack eigenvalue and the smallest singular value of the constraint map restricted to the exposed face as separate diagnostic quantities in a rank-stability argument (pp. 11–15, 36–37).",
+      "Align to the nearest optimal factor before proving contraction. Test whether the local basin and rate can be chosen uniformly over the changing outer dual variable (pp. 20–23).",
+      "At a stopped factor solve, check the minimum eigenvalue of the lifted gradient. If sufficiently negative, solve for a PSD correction on several negative eigendirections and append its factor (pp. 24–27).",
+      "Benchmark rank adaptation by deliberately starting at rank one under the same original-problem KKT test and publish the added seconds (pp. 27–29)."
+    ],
+    "coauthors": "Joint work by Lijun Ding, Haihao Lu and Jinwen Yang. The byline places Ding at UC San Diego, Lu at MIT Sloan and Yang at the University of Chicago (p. 1).",
+    "quotes": [
+      {
+        "text": "the initialization condition does not tighten with each iteration.",
+        "page": 21
+      },
+      {
+        "text": "if the minimum eigenvalue is sufficiently negative, ALORA solves a small-scale semidefinite subproblem to determine the appropriate “step size” in the directions of negative curvature.",
+        "page": 26
+      }
+    ]
+  }
+]

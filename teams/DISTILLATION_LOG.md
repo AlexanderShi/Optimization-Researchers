@@ -1,5 +1,64 @@
 # 蒸馏记录
 
+## 2026-12-01 (34) · Haihao Lu 深读档（T3.1–T3.8，Codex Sol max，后半段 ultra）；两轮声明抽审；kit 两处修复（混合档 T3.8 的 fault line、T3.6 的触发句）
+
+- 用户请求：「继续用Codex 强化Haihao Lu 思考深度Max」。主会话说明 Codex 的沙箱 shell 没有网络，用户问「为什么不能用Claude指导Codex跑？」，随后定下「试试看这次这么做吧 Codex用Sol 6.2 Max来做」，并同意下载 Lu 的开放全文。之后又说了三句：「保持标准速度就好」（不用 Fast）；第一轮抽审后选「Fix all」；T3.7 跑到一半说「可以把codex ultra code模式打开来跑这个」。分支 `lu-deep`（worktree `../Optimization-Researchers-lu-deep`），从 `main`（396f5b4）开出。
+- 执行方式：分工是主会话联网取数、Codex 做全部判断。
+  - 驱动：一次性驱动 `codex_run2.mjs`，在会话 scratchpad 里，没有进仓库。它在 (32) 的 `codex_run.mjs` 上加了一个取数循环：Codex 把要取的东西写进 `requests.txt`（GET / STATUS / SPARQL / DOWNLOAD 四种），以 `NEED-FETCH` 结束这一轮；主会话用 `netfetch.py` 去取，再续上同一个 Codex 线程。
+  - `netfetch.py` 的约束：UA 用 curl，不带邮箱等个人标识；每个主机间隔 1 秒，arXiv 3 秒；下载只保留以 `%PDF` / `%!PS` 开头、落在允许目录里的文件。
+  - 驱动还有一个 `--note-file` 选项，在每条提示词前加一段注明「来自主会话、不是用户原话」的说明。T3.7 用了它。
+  - 工作副本：`lu-deep` 的 git archive，去掉 `FIDELITY.md`、`private/` 和 `scripts/answer_eval/runs/`。`holdout.md` 保留，因为 T3.6、T3.7、T3.8 的提示词要打开它，才知道哪些不能写进去；主会话没有打开过它。
+  - Effort：T3.1–T3.6、引用修复、第一轮抽审用 `gpt-6.2-sol` max。T3.7、第二轮抽审和 T3.8 用 ultra，本机模型表的说明是 "Maximum reasoning with automatic task delegation"，委派出去的子 agent 用 xhigh。先跑过一次小测试，确认 `codex exec` 在 ultra 下能正常工作。
+- T3.1 收集作品（2 次调用）：65 件作品，来自 DBLP 195/5538（55 条）、主页和 CV。
+  - Google Scholar 两次都被 robot check 挡住（HTTP 429），记作「读不到」，不是「没有」。Scholar id `DnRJBwUAAAAJ` 取自他主页上的链接；`team.json` 补了主页地址和这个 id。
+  - `validate` 0 错 1 警告：D017 与 D035 是会议版和期刊版，分开索引。
+- T3.2–T3.3 全文：`acquire_fulltexts.py` 在主会话里跑，拿到 62/65；补搜又找到 3 件（Chicago Booth 页面、MIT DSpace 学位论文、PMLR），共 65/65 有文本。PDF 约 106 MB，PDF 和 `txt/` 都被 git 忽略。
+- T3.4–T3.5 读卡：22 批（core 20、supplement 1、book 1），65 张卡。
+  - 58 件全读，含学位论文。7 件主页补充件按 supplement 略读：两篇 2014–2016 年的物理论文、一篇财产税论文、四篇 arXiv 预印本。
+  - 103 条摘录全部逐字对上，第 2 轮没有可读的。
+- T3.6 汇总（7 次调用）：写出 07–10 和技术目录；SKILL.md 6,961 → 7,923 词。
+  - 方法：四个核心方法全部保留，没有降级。新增四条启发式，分别挂在已有方法下：去掉一个更新时先查还连带改了什么；先推出移动坐标系下的迭代，再借用可行问题的锐度；诊断量从实际更新推出，并检查它看不到的方向；用精确递推维护变换后的状态。五项候选被拒（08「Rejected updates」）。
+  - 手工改动一：修复员两轮后 `check_citations` 仍报 15 处。原因是笔记 02–05 里的 GPU 型号 H100、B200 被当成卡片 ID（H、B 正是补充件和书的 ID 字母）。按汇总 agent 在 01、06、08、09 里的写法，把这 15 处改成行内代码，之后 0 problems。
+  - 修复员通过取数循环从他主页的 GitHub 仓库下了两份 PDF（advising / teaching philosophy），只在副本的 scratch 里，没有提交。
+- 第一轮声明抽审（seed 1，池 353 条；审计员 A、B 用 Sol max，C 裁决 k=13）：4 supported、16 partial、0 unsupported。其他深读成员是 0–5/20。
+  - 两个原因：一是引用堆在句末，353 条里有 194 条（55%）的被审文本里还夹着别的卡片的引用，审计员只拿到被抽中的那一张卡；二是工作流步骤写的比卡片报告的更多。
+- 引用位置修复（用户「Fix all」；Codex Sol max，1 次调用）：只改 SKILL.md。拆分 98 句，移动 334 处引用，收窄 25 句，101 段建议标为 `[inferred]`，4 处换成更贴切的卡片。
+  - `check_ledger --before`（不加 `--allow`）无损，受保护各节逐字节不变。被审文本里夹着别的引用的，从 194/353 降到 0/357。字数到了 12,113。
+- T3.7 精简：
+  - 先用 max 开跑（13:44）。用户要求换 ultra 时，精简 agent 已在 13:56:01 跑完（12,113 → 10,374 词，用量 154 万输入），复核 agent 刚开始；主会话停掉这一次，按修复后的提交恢复 SKILL.md 和 09。
+  - ultra 重跑（13:57–14:14，3 次调用）：12,113 → 10,407，修复后 10,493 词；09 从 9,614 增到 13,352 词（wc -w）。复核 5 条，0 blocker；无损（不加 `--allow`）；引用配对仍是 0/289。
+- 第二轮声明抽审（seed 2，池 289 条）：A（ultra）19 supported、1 partial；B（ultra）20/20 supported。
+  - 对照：A、B 的推理 token 只有约 2,100 和 430，第一轮在 max 下是 12,700–14,500。所以加了审计员 D，用第一轮的设置（max）审同一个包，结果 20/20 supported。从 16 降到 1 是文本改了，不是审计员变松了。
+  - 裁决人 C（ultra）判 k=7 为 partial：卡片把简化可行性证明放在附录 C（pp. 27–29），引用只写了 pp. 6, 10–12。手工改动二：引用补上 27–29，措辞不动。
+  - 报告：19 supported、1 partial、0 unsupported（三位审计员、一处裁决），追记写进 `10-claim-audit.md`。
+- T3.8 LP Team：
+  - 第一次（7 次调用）把圆桌六条 fault line 全改成了 open questions，连不涉及 Lu 的三条也改了，`team_check` 报 0 条 fault line。
+  - 原因在 kit：T3.8 提示词只给客座写了「没有卡片的一方保留笔记证据，不因此删 fault line」，本队还没深读的成员没写。`team_check.py` 的混合档规则、playbook 和 MINLP 的先例（7647ec7）都要求同样对待本队成员。kit 修复 d5701aa：整合、复核、修复三处提示词都写明，只有已深读成员那一方必须引卡片。
+  - 圆桌按提交版恢复后重跑（4 次调用；status 和 docs 来自缓存）：六条全部保留。Lu 在 FL4–FL6 的一方引他的卡片（D041、D016、D032、H002），其余四人照旧引轻量档的来源；新增按 fault line 列的论文表；诚实边界写明哪几方靠卡片、哪几方靠笔记。
+  - 两次运行都改写了圆桌 Research Integrity 第 3 条：private 文件夹一律不读，去掉了「README.md 除外」。这是照工作流的隐私规则写的，比原来更严，予以保留。
+- 理事会：没有跑 T3.8。T3.8 不读 `guest_teams`，理事会的 T3.8 拿不到 LP 成员；Lu 不在理事会的任何 fault line 里；LP 的覆盖情况理事会只链接到 LP Team 的 DEEP-READING。Team 表里 Lu 的那一行，LP 圆桌没改，理事会也不改。`team_check` council 0 失败。
+- 触发句：T3.6 重写描述时删掉了 PR 13 加上的 `Triggers: "…"` 一句，因为 T3.6 的提示词写着「no keyword lists」，`check_triggers` 随即报「no trigger sentence: haihao-lu」。
+  - 手工改动三：按 main 的原文补回这一句。
+  - kit 修复 448ee8d：T3.6 的描述编辑要逐字保留触发句，复核员用 `check_triggers.py` 检查。
+- 闸门（worktree；txt/ 和 PDF 从副本拷了过来，仍被 git 忽略）：
+  - `quality_check.py --mode research`：五人都是 12/12。
+  - Lu 的 `check_ledger.py` 44 个锚点全部能解析；`verify_card_quotes.py` 103/103 逐字对上。
+  - `check_citations.py product/lp-team`：0 问题。
+  - `team_check.py`：lp 21 项、council 17、milp 35、minlp 41、nonlinear 32、dfo 40，均 0 失败。
+  - `check_links.py product`：466 个文件，0 断链。
+  - `answer_standard.py --check product teams`：41/41。
+  - `check_triggers.py`：42 个 skill、240 条短语，每条只属于一个 skill。
+  - `team_status.py --coverage` 与 README、DEEP-READING 一致。
+  - `selftest.sh`：改动前后都是同样 8 项失败（三个脚本的 `--help`，五项客座解析），与这次的改动无关，没有查。
+- 没做、没核实的：
+  - Google Scholar 资料仍读不到；7 张 supplement 卡只读了一部分。
+  - ultra 比 max 多耗多少额度，没有找到说明；用量只按每次调用报告的 token 记。
+  - Lu 的 Roundtable Card 被引用修复改成了每项后面跟证据行，Lens 一行也标了 `[inferred]`。`team_check` 接受这个格式，没有另改。
+  - 技能没有重新装进 `~/.claude/skills`；分支没有推送。
+- 成本（Codex，按每次调用报告的 usage 累加）：58 次调用，另有 ultra 小测试 1 次、被停掉的复核 1 次（这两次没有用量记录）。输入约 1.76 亿（缓存约 1.67 亿），输出约 155 万。
+  - 分阶段（输入 / 输出）：T3.1 2,293 万 / 18.7 万；T3.3 303 万 / 2.7 万；T3.5 7,020 万 / 69.9 万；T3.6 4,106 万 / 35.6 万；第一轮抽审 159 万 / 3.9 万；引用修复 740 万 / 5.5 万；T3.7 max（停掉）154 万 / 2.8 万；T3.7 ultra 555 万 / 3.1 万；第二轮抽审 216 万 / 2.1 万；T3.8 第一次 1,222 万 / 6.5 万；T3.8 重跑 833 万 / 4.4 万。
+- 模型：Claude Opus 5.5（主会话）；Codex `gpt-6.2-sol`，effort max 与 ultra，标准速度。
+
 ## 2026-11-30 (33) · 三条描述的触发句改成 `Triggers:` 写法（haihao-lu、ivet-galabova、lp-roundtable），(32) 的产物装进 `~/.claude/skills`
 
 - 用户请求：(32) 合并后用户说「装上」。安装后，`check_triggers.py --installed` 的「— no trigger sentence:」一行列出了这三个 skill。主会话问是否改成脚本认得的写法、另开 PR 合并后再装，用户答「确实是」。分支 `trigger-sentences`，从 `main`（aeabfe8）开出。

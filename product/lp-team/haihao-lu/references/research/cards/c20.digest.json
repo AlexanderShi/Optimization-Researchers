@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D020",
+    "year": "—",
+    "title": "Analysis of Dual-Based PID Controllers through Convolutional Mirror Descent",
+    "read_level": "full",
+    "contribution": "The authors express dual-based PID feedback as convolutional mirror descent, analyze the filtered update in adversarial online convex optimization, and derive O(√T) expected allocation regret under the stated i.i.d. assumptions (pp. 12–26).",
+    "problem_entry": "Quantify the cost of using inexpensive PID price feedback when decisions are irrevocable and the horizon-wide resource budget makes future requests compete with current ones (pp. 1–3, 8, 24).",
+    "key_idea": "Use the pacing error as the loss subgradient whenever the request maximizer is played, encode P/I/D as fixed convolution weights, and integrate the nonlinear response to choose the mirror function (pp. 9–14, 36).",
+    "assumptions": "Time-separable requests with shared positive budgets. CMD permits adversarial convex losses with bounded raw and filtered subgradients, nonnegative inverse column sums and a strongly convex mirror function. The allocation result adds bounded i.i.d. requests with a zero action and an attained oracle, fixed positive resource per round, separable curvature on a price box and admissible gains with real roots for full PID. Tests use linear rewards and consumption on a five-coordinate capped simplex with ten resources (pp. 8–9, 12–16, 21, 24–27).",
+    "proof_devices": [
+      "Request separation by Lagrangian prices and a separate affordability gate, with an exponentially weighted accumulator and previous-error state for the additive controller (pp. 7–10, 14, 39).",
+      "Danskin subgradient and separable Bregman response map identify the controller with CMD (Proposition 1, pp. 13–14, 36).",
+      "Inverse Toeplitz column sums cancel the comparator and leave a weighted Bregman telescope plus an iterate-increment term (Theorem 1 and Lemmas 2–3, pp. 15–18, 37–38).",
+      "Strong convexity, Lipschitz conjugate gradient and the Bregman projection inequality bound one-step drift by the filtered gradient (Lemma 1, pp. 16, 36–37).",
+      "Reciprocal formal Z-transform and real-root expansions, including the repeated-root case, control sign and absolute mass for the full PID inverse filter (Lemma 4 and Corollary 4, pp. 18–24).",
+      "No-allocation comparator bounds consumption at high prices. Discounted recurrence and telescoping of the derivative term bound the excursion and recover strong curvature on a box (Lemma 5 and Appendix B, pp. 25–26, 39–41).",
+      "Prior dual-mirror-descent reduction bounds allocation regret by an additive exhaustion term plus the maximum of dual regrets over zero and one price vector per resource (Theorem 2 and eq. 21, pp. 24–26)."
+    ],
+    "experiments": "On 200 synthetic online LP paths per setting (20 instance draws × 10 paths, T = 1,000), compare P/PI/PD/PID by mean pathwise reward divided by offline LP optimum, with selected 95% intervals. Table 1 gives best PI 0.949 at s = 10 and best P 0.919 at s = 1, although p. 28 associates P's 0.919 with s = 10. Pure D peaks at 0.554. Solver version, hardware, threads and timings are unreported (pp. 27–31).",
+    "positioning": "Extends Balseiro–Lu–Mirrokni dual mirror descent using control-theoretic feedback, Polyak-style momentum and optimistic mirror descent, then reuses the earlier reduction from dual regret to allocation regret (pp. 4–7, 14, 24–26).",
+    "writing": "Move from one auction budget and the feedback diagram to an equivalence and a general proof, distinguish those new steps from the reused reduction, and report pure P's stronger bound alongside PI's empirical robustness to oversizing the step (pp. 1–6, 28–31).",
+    "limits_future": "The stated allocation guarantee uses η = Θ(T⁻¹ᐟ²) and i.i.d. requests with linearly growing budgets. The proof's closing line reverses the exponent (p. 26). Complex-root PID and nonstationary allocation remain open in the paper, as does strict stochastic improvement from momentum. The description of Gaussian reward generation leaves agreement with bounded nonnegative rewards unconfirmed (pp. 21, 24–27, 30–31).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The deliverable is a feasible allocation sequence. Check affordability before delivery and measure realized reward against the offline optimum under the same hard budget.",
+        "pages": "pp. 8–9, 24, 27–29"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Dualize the horizon-wide budget block to use a request-local oracle and a cheap update in resource space in place of repeated auxiliary LP solves.",
+        "pages": "pp. 3, 7–10, 14"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Analyze a feedback rule through its inverse filter",
+        "evidence": "Identify the control error with a subgradient and express feedback as a causal convolution. Invert the filter to separate a weighted mirror-descent proof from the iterate drift introduced by using old gradients.",
+        "pages": "pp. 13–18, 36–38"
+      }
+    ],
+    "transferable": [
+      "Recover the inverse kernel by reciprocal coefficient matching, then check the signs and positive variation of its partial sums and the lag moment of the original weights (pp. 15–19).",
+      "Keep the budget gate in the prototype, log its activations and check the subgradient identity on rounds where the chosen request maximizer is affordable (pp. 9, 14).",
+      "Draw instance scales separately from request paths and compare each feasible run with its own offline LP solution (pp. 27–29)."
+    ],
+    "coauthors": "Joint work with Santiago R. Balseiro, Vahab Mirrokni and Balasubramanian Sivan (p. 1).",
+    "quotes": [
+      {
+        "text": "PID controllers can be interpreted as linear filters and, thus, can be naturally analyzed using the theory of linear-time-invariant systems.",
+        "page": 5
+      },
+      {
+        "text": "We remark, however, that our strongest theoretical bound is provided for the case of a pure P controller.",
+        "page": 6
+      }
+    ]
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "D018",
+    "year": "2022",
+    "title": "An O(sʳ)-Resolution ODE Framework for Understanding Discrete-Time Algorithms and Applications to the Linear Convergence of Minimax Problems",
+    "read_level": "full",
+    "contribution": "Lu constructs step-size-dependent ODEs by Taylor matching, proves a residual-relative transfer of linear convergence, and uses the first correction to explain and redesign minimax updates (pp. 8–15, 20–29).",
+    "problem_entry": "GDA, proximal point and extragradient share gradient flow. Their different radial behaviors on a bilinear saddle motivate a finer ODE and a condition for transferring its decay to the iteration (pp. 1–5).",
+    "key_idea": "Match the time-s flow through degree r+1, where the order-s Jacobian–vector term controls damping and the order-s² term separates proximal-point and extragradient frequencies (pp. 8–15).",
+    "assumptions": "Smooth one-step g with g(z,0)=z, unconstrained minimax and target F=0, with Corollary 2(ii) requiring fifth-order differentiability, bounded derivatives through order four, and ρ(s) at least proportional to s for small s (pp. 2–3, 8–9, 22–23).",
+    "proof_devices": [
+      "Triangular Taylor coefficient recursion for the modified vector field and SVD into two-dimensional singular modes (pp. 8–14).",
+      "Squared signed-gradient energy and cancellation of skew blocks to expose the coupling terms' contribution to decay (pp. 16–18).",
+      "Properness bounds the one-step defect by c s^{r+2} e(z) with energy e²/2, then Lipschitz control lets the decay absorb the defect (pp. 20–25).",
+      "Residual sum–difference identity and averaged Jacobians turn the continuous-time decay into a discrete descent proof, with a curvature-relative bound for the fast cases and a matrix norm bound for general convex–concave EGM (pp. 26–29, 34–48)."
+    ],
+    "experiments": "Figures 1 and 3 compare trajectories from (1,1) on a strongly convex–concave quadratic and a bilinear saddle at s=0.1 and 0.3, showing divergence, damping and frequency shifts. Hardware and timings are unspecified (pp. 4–5, 13–15).",
+    "positioning": "Systematizes Shi and coauthors' high-resolution ODE construction and revisits linear rates for PPM and EGM following Rockafellar, Tseng and Nemirovski (pp. 3, 5–7, 18–19).",
+    "writing": "Uses the bilinear trace as a puzzle and again as a check on the ODE hierarchy, then gives the common residual proof structure before separating the fast and slow discrete arguments (pp. 4–5, 10, 13–15, 28–29).",
+    "limits_future": "Transfer requires proper energy and a small step, and the fast direct EGM result uses a convex–concave quadratic. Constraints, randomness, sublinear rates and exact all-order embedding remain future work or conjecture (pp. 10–12, 20–23, 26–29).",
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Match ODE resolution to the observed dynamics",
+        "evidence": "The first step-size term explains the sign of damping on the bilinear saddle. The next explains the frequency difference between PPM and EGM.",
+        "pages": "pp. 4, 11–15"
+      },
+      {
+        "pattern": "Make the one-step defect shrink with the residual",
+        "evidence": "Properness makes the error proportional to the energy amplitude, so the one-step ODE decay can dominate the error down to a fixed point.",
+        "pages": "pp. 20–25"
+      }
+    ],
+    "transferable": [
+      "On a bilinear saddle, rotate to singular-vector coordinates and calculate the radial exponent and angular frequency before interpreting a trajectory (pp. 13–15).",
+      "For an implicit update, insert its power series into the defining equation and solve the coefficients in increasing order (pp. 11–12, 33–34).",
+      "Compare a curvature-relative bound for the omitted terms with a global norm bound to see which estimates restrict the permissible step (pp. 26–29)."
+    ],
+    "coauthors": "None. Haihao Lu is the sole author (p. 1).",
+    "quotes": [
+      {
+        "text": "We call this new algorithm Jacobian method (JM) as it utilizes the Jacobian of F(z).",
+        "page": 15
+      }
+    ]
+  },
+  {
+    "id": "D019",
+    "year": "2022",
+    "title": "Frank-Wolfe Methods with an Unbounded Feasible Region and Applications to Structured Learning",
+    "read_level": "full",
+    "contribution": "Wang, Lu and Mazumder combine subspace gradient descent and a bounded-slice Frank–Wolfe oracle to obtain sublinear and conditional linear rates and efficient structured-learning implementations (pp. 2, 4–7, 11–12, 17–19).",
+    "problem_entry": "The feasible regions of generalized lasso and generalized nuclear-norm constraints have lineality that can make the usual full-space Frank–Wolfe linear oracle unbounded (pp. 1–4).",
+    "key_idea": "Take a projected-gradient step in the free subspace, then a Frank–Wolfe or away move in the bounded orthogonal slice using the new gradient (pp. 4–6).",
+    "assumptions": "Smooth convex minimization over T⊕S with T a subspace, S a bounded orthogonal slice and bounded projected sublevel diameter, with uAFW's linear rate additionally using a bounded polyhedral slice, bounded sublevel set, extended-set smoothness and strong convexity (pp. 2, 6–7, 11–12).",
+    "proof_devices": [
+      "Thin QR and cumulative sums reduce the trend-filtering oracle to choosing one signed coordinate in O(nr). Pseudoinverse projectors and nuclear–spectral norm duality reduce the matrix oracle to one leading singular pair (pp. 17–19).",
+      "Directional smoothness and bounded-slice curvature absorb the residual cross term into a scalar O(1/k) objective recurrence (pp. 6–10).",
+      "Orthogonal coordinate reduction and partial minimization with Danskin's theorem let the proof treat the slice gap and free gradient separately, while the facial-distance bound and drop-step count give contraction at least half the time (pp. 11–16, 25–28).",
+      "Orthogonal decomposition of the first-order bound gives a two-part point certificate using the oracle gap plus a projected-gradient penalty (pp. 7, 10–12)."
+    ],
+    "experiments": "Synthetic trend filtering compares uFW/uAFW traces and times uFW against MOSEK, SCS and APFA on 4 CPUs with 8 GB each. Matrix completion uses 4 CPUs with 20 GB each and reports time, objective gap and feasibility against SCS, including failures and a caption/body discrepancy over SCS's timing tolerance (pp. 20–24).",
+    "positioning": "Extends Lacoste-Julien and Jaggi's away-step design using facial distance, and compares the cost of its bounded-slice oracle with the extra ball constraint in Gonçalves, Melo and Monteiro's APFA (pp. 3, 5, 11, 21, 30–31).",
+    "writing": "Starts with two structured-learning problems, returns to their explicit oracles, and explains negative reference gaps through reported feasibility violations (pp. 1–3, 17–19, 23–24).",
+    "limits_future": "The linear theorem requires polyhedral geometry and strong convexity, and the synthetic timings use solver-specific acceptance tests. The split is suggested for total variation, group fused lasso and convex clustering (pp. 11–12, 19–24).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The structured-learning analogue designs the formulation around the recurring kernel. Removing the constraint kernel from the oracle gives a coordinate search or a leading singular pair. The APFA baseline calls MOSEK for its ball-constrained oracle.",
+        "pages": "pp. 17–21, 23"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "A feasible iterate needs a bounded-slice gap and a free-direction gradient check. The SCS comparison reports objective quality alongside actual feasibility.",
+        "pages": "pp. 7, 10–12, 23–24"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "At the post-subspace iterate, reuse the bounded-slice oracle gap and projected gradient to bound the objective error when a valid sublevel diameter or strong-convexity constant is available (pp. 7, 10–12).",
+      "For a split convergence proof, insert the exact slice optimum, bound partial gradient error by the slice gap and charge each vertex deletion to an earlier addition (pp. 13–16, 25–28).",
+      "Print feasibility next to the objective gap and keep timing and status rows when a reference solver fails (pp. 20–24)."
+    ],
+    "coauthors": "Haoyue Wang and Rahul Mazumder. Algorithm and experiments are joint work with Haihao Lu (p. 1).",
+    "quotes": [
+      {
+        "text": "The cost of computing the linear oracle above is O(nr).",
+        "page": 18
+      },
+      {
+        "text": "Finally, we note that MOSEK, SCS and uFW/uAFW are three different types of algorithms, each using different termination criteria.",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "D021",
+    "year": "2022",
+    "title": "Limiting Behaviors of Nonconvex-nonconcave Minimax Optimization via Continuous-time Systems",
+    "read_level": "full",
+    "contribution": "Grimmer, Lu, Worah and Mirrokni use order-s ODEs to study local attraction for three minimax updates and classify observed parameter-induced changes as supercritical or subcritical Hopf bifurcations in toy models (pp. 5–12).",
+    "problem_entry": "A common start on a simple CIFAR GAN gives divergence for simultaneous GDA, cycling for alternating GDA and near-stationary behavior for EGM. All three share the same gradient-flow limit (pp. 1–5).",
+    "key_idea": "Use the first step-size correction and an algorithm-specific metric to study local attraction, then examine an eigenpair crossing and a first Lyapunov coefficient as the problem parameter varies (pp. 5–12).",
+    "assumptions": "Smooth unconstrained nonconvex–nonconcave minimax with a signed gradient, local analysis at a stationary point, and a small-step deterministic transfer with defect O(s³‖F‖) obtained under fifth-order differentiability and bounded derivatives (pp. 1–2, 5–9, 18).",
+    "proof_devices": [
+      "Taylor expansion of the sequential update retains the asymmetric AGDA correction, and a bilinear ellipsoid motivates its cross-term metric (pp. 5–8, 14).",
+      "Symmetrize the Jacobian in the chosen metric and compare its quadratic form with the local cubic remainder. A positive eigenvector witnesses initial norm growth (pp. 6–8, 15–17).",
+      "Use the order-s negative margin of Appendix B.6 for order-s² contraction over a step and absorb the order-s³ residual-relative error. The extracted theorem display has a conflicting sign (pp. 7–9, 18).",
+      "Reduce a critical conjugate pair to a planar rotation and evaluate the first Lyapunov coefficient from derivatives to distinguish attracting and repelling cycles (pp. 9–12, 20–22)."
+    ],
+    "experiments": "CIFAR-10 GAN phase portraits compare GDA, AGDA and EGM at fixed initialization and step, vary batch size and regularization, and precede full-gradient toy GAN and polynomial examples with both ODE and observed thresholds (pp. 2, 4–5, 10–12, 14–15).",
+    "positioning": "Applies Lu's and Shi and coauthors' high-resolution perspective, substituting local distance energy for Lu's global residual conditions and using standard Hopf theory for the transitions (pp. 3–4, 7, 9–10, 13–14).",
+    "writing": "Opens with three contrasting trajectories, returns to a regularization sweep and reports the difference between the ODE-predicted and observed EGM threshold (pp. 2–5, 9–12).",
+    "limits_future": "Contraction is local and metric-specific, the semidefinite boundary is unresolved by the test, and the paper leaves the general center-manifold reduction undeveloped while suggesting higher ODE resolution for threshold accuracy (pp. 7–12).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Alternating updates motivate a different contraction metric from the simultaneous updates. The bilinear trajectory supplies the geometry for choosing it.",
+        "pages": "pp. 6–8, 17"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Match ODE resolution to the observed dynamics",
+        "evidence": "The shared flow hides the distinction among the updates, while the order-s correction separates their local stability tests and leaves a measurable threshold error.",
+        "pages": "pp. 2, 5–8, 11–12"
+      },
+      {
+        "pattern": "Make the one-step defect shrink with the residual",
+        "evidence": "The proof bounds the one-step defect by the current residual and compares its resulting order-s³ distance-relative contribution with order-s² contraction.",
+        "pages": "pp. 8–9, 18"
+      }
+    ],
+    "transferable": [
+      "To falsify contraction in a proposed metric, initialize near a stationary point in a positive eigendirection of the symmetrized Jacobian (pp. 7–8, 15–16).",
+      "Measure both the ODE and discrete thresholds and use two starts to probe whether a repelling cycle limits the observed basin (pp. 11–12).",
+      "Vary batch size and penalty separately and retain a full-gradient example so the effect of sampling on the trajectory can be distinguished from a change in stability (pp. 4–5, 10–12, 14–15)."
+    ],
+    "coauthors": "Benjamin Grimmer, Pratik Worah and Vahab S. Mirrokni. The study is joint work with Haihao Lu (p. 1).",
+    "quotes": [
+      {
+        "text": "AGDA may linearly attract in the P-norm but fail to monotonically decrease the Euclidean norm.",
+        "page": 8
+      },
+      {
+        "text": "Higher fidelity ODEs could be used following closer to the discrete-time iteration, reducing this difference in when the bifurcation occurs.",
+        "page": 12
+      }
+    ]
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "D010",
+    "year": "2020",
+    "title": "Contextual Reserve Price Optimization in Auctions via Mixed Integer Programming",
+    "read_level": "full",
+    "contribution": "Models discontinuous auction revenue with an exact MIP, proves local ideality and a growing coupled relaxation gap, and compares fitting methods by held-out revenue (pp. 4–9).",
+    "problem_entry": "A fast linear reserve must be set from context before bids arrive, and even a small empirical average of auction payoffs has jumps and several local maxima (p. 2).",
+    "key_idea": "Encode three seller-revenue branches per impression and link reserves through a shared coefficient vector, with an LP relaxation for larger fits (pp. 4–6).",
+    "assumptions": "Contextual second-price auction records with ordered nonnegative bids, an explicit coefficient box and per-impression reserve bounds, with all records coupled through the same coefficients (pp. 2, 4–6).",
+    "proof_devices": [
+      "Densest-k-subgraph reduction using repeated all-ones impressions, edge rows and coefficient thresholding (pp. 4, 12).",
+      "Closure of the discontinuous graph with a dominated extra reward value at the top bid (pp. 4–5, 12–13).",
+      "One-hot branch constraints, Balas convex-hull lifting and Fourier–Motzkin elimination to prove single-record ideality (pp. 5, 13–14).",
+      "Nearly parallel unit feature rows with diverging coefficients (pp. 5, 14).",
+      "Disjoint true reward regions with a shared point in the coupled LP relaxation, giving a gap proportional to sample size (pp. 6, 14–15)."
+    ],
+    "experiments": "Julia/JuMP and Gurobi 8.1.1 compare CP, LP, root-only MIP, capped MIP, DC and GA with a perfect-information upper bound on four synthetic settings and eBay splits, reporting realized revenue, gap closed and failed-sale or weak-baseline cases (pp. 6–9).",
+    "positioning": "Continues Mohri and Medina's direct contextual reserve setting, using MIP to encode jumps handled by their continuous DC surrogate (pp. 3–4).",
+    "writing": "Starts with one payoff graph and a small jagged aggregate, then states hardness, exact modeling, relaxation quality and empirical yield as separate claims (pp. 2–6).",
+    "limits_future": "Ideality is per impression and the fixed-intercept gap construction gives a relaxed mean of at least 1/2 under the displayed normalization. The eBay time caps grow with training size, and kernel and tree models are future work (pp. 5–6, 8–9, 14–15).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Choose between LP, root-only MIP and capped full MIP by the fitting budget and resulting held-out revenue.",
+        "pages": "pp. 2–3, 6–9"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Score the usable pricing policy by realized revenue and report LP and perfect-information bounds separately.",
+        "pages": "pp. 6–9"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Test local ideality after coupling",
+        "evidence": "The record-specific formulation is ideal, while coupling many records through one coefficient vector yields a relaxation gap proportional to record count.",
+        "pages": "pp. 5–6, 13–15"
+      }
+    ],
+    "transferable": [
+      "Compare plain LP, root-only MIP and time-capped full MIP using the returned policies' actual discontinuous objective (pp. 6–9).",
+      "Vary the gap between the top two bids separately from noise and cross-buyer correlation (pp. 7–8)."
+    ],
+    "coauthors": "Joey Huchette, Hossein Esfandiari and Vahab Mirrokni with Haihao Lu (joint work, p. 1)",
+    "quotes": [
+      {
+        "text": "Unfortunately, the composition of ideal formulations will, in general, fail to be ideal.",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "D011",
+    "year": "2020",
+    "title": "Dual Mirror Descent for Online Allocation Problems",
+    "read_level": "full",
+    "contribution": "Decomposes a resource-coupled online allocation into local decisions with mirror-updated prices, hard feasibility and worst-case regret of order √T (pp. 7–12).",
+    "problem_entry": "Requests arrive sequentially under hard capacity constraints and an unknown law, and performance is measured against an allocator with hindsight (pp. 1–2, 5–6).",
+    "key_idea": "Price each request with the current dual state, gate the executed action by remaining capacity and mirror-update the price from planned consumption relative to the per-period target (pp. 7–8).",
+    "assumptions": "Unknown i.i.d. finite-support requests, bounded concave nonnegative rewards, nonnegative linear consumption, a bounded convex action set including zero, positive per-period capacity and a separable strongly convex mirror function on the invariant box (pp. 5–6, 9–10).",
+    "proof_devices": [
+      "Lagrangian weak duality and per-request decomposition of a hindsight upper bound (pp. 7, 20).",
+      "Void-action comparison, monotone mirror derivative and smooth conjugate bound the update in a dual box (pp. 9–11, 20–21).",
+      "Telescoping mirror derivatives to bound lost rounds after near-exhaustion (pp. 11, 21).",
+      "Bregman three-point inequality, bounded optional stopping, comparator zero and convex averaging convert dual progress to cumulative primal revenue (pp. 11–12, 21–24).",
+      "Add the reward cap for the tail and balance the ηT and 1/η terms (pp. 10–12, 25)."
+    ],
+    "experiments": "Entropy matching with 12 advertisers, a fitted click-rate generator, 50×50 trials and 99.7% intervals compares projected dual subgradient regret to a scaled 100,000-sample offline objective as horizon changes (pp. 16–17).",
+    "positioning": "Extends lightweight dual updating to concave revenues with feasibility in each realization and no input estimate of the benchmark, and locates logarithmic regret in more restrictive regimes (pp. 4–5, 10–11).",
+    "writing": "Names the depletion and primal-revenue obligations up front, proves them in separate propositions, and derives a bid from a hindsight knapsack in the first application (pp. 2–3, 11–13).",
+    "limits_future": "The √T result uses proportional capacity growth and stationary finite-support arrivals. The authors propose stronger or nonstationary inputs, and the multiplicative example has a generator-sign discrepancy in the extract (pp. 8–11, 17).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The time-coupled allocation yields a per-request price and local response, with the large offline solve used for the numerical comparison.",
+        "pages": "pp. 2, 4, 7–8, 16–17"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Check hard capacity on the action that executes and benchmark cumulative primal revenue against hindsight while using planned consumption for the price update.",
+        "pages": "pp. 6–8, 14–17"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Use the ungated response for the dual update",
+        "evidence": "Algorithm 1 enforces the capacity with a void-action gate and derives its conditional stochastic subgradient from consumption before that gate.",
+        "pages": "pp. 7–8, 11–12"
+      },
+      {
+        "pattern": "Make a hidden threshold comparison executable",
+        "evidence": "A paced bid, capped at the remaining balance, lets the second-price auction compare with the unobserved competing bid.",
+        "pages": "pp. 12–13"
+      }
+    ],
+    "transferable": [
+      "Bound the opportunity-cost-adjusted return below by the void action, then derive the dual drift above a price ceiling (pp. 20–21).",
+      "Log planned and realized consumption separately when random assignments spend the capacity and record the first near-exhaustion time (pp. 14–17)."
+    ],
+    "coauthors": "Santiago Balseiro and Vahab Mirrokni with Haihao Lu (joint work, arXiv v4 title page, p. 1)",
+    "quotes": [
+      {
+        "text": "When a request consumes more (less) resources than the target, the corresponding dual variable is increased (decreased).",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "D012",
+    "year": "2020",
+    "title": "Ordered SGD: A New Stochastic Optimization Framework for Empirical Risk Minimization",
+    "read_level": "full",
+    "contribution": "Backpropagates batch top-q losses, derives the expected rank-weighted objective and its guarantees, and compares test error and epoch cost (pp. 2–7, 11–17).",
+    "problem_entry": "The empirical mean can suppress a small informative cluster, so the study asks whether repeatedly favoring high-loss observations improves the fitted model (pp. 1–3).",
+    "key_idea": "Evaluate a uniform batch of size s and differentiate its top q losses, yielding a stochastic subgradient of an ordered empirical objective with rank inclusion probabilities (pp. 2–4, 11).",
+    "assumptions": "Uniform batches without replacement and deterministic ties, fixed s and q with Lipschitz convex or weakly convex losses for the optimization theorem, and i.i.d. data, a fixed parameter class and bounded loss differences for generalization (pp. 2–5, 11–13).",
+    "proof_devices": [
+      "Hypergeometric count of batches in which a rank is retained, giving the expected subgradient (pp. 3, 11).",
+      "Beta-tail limit for the rescaled selection weights (pp. 3–4, 11–12).",
+      "Convex subgradient bound and Moreau-envelope stationarity at a step-size-weighted random iterate (pp. 4, 12).",
+      "Telescoping sorted-loss differences, a maximum inclusion weight, McDiarmid concentration and Rademacher symmetrization (pp. 5, 13–15)."
+    ],
+    "experiments": "Matched PyTorch comparisons with SGD and Adam across seven datasets use 10-seed test summaries and epoch timing including selection, with reported timing losses, a high-rate NaN case and an augmented CIFAR-10 ordered-Adam loss (pp. 5–8, 15–21).",
+    "positioning": "Separates deliberate changes to the learning objective from importance sampling for the empirical mean, compares with average top-k loss and cites random-then-greedy boosting (pp. 1–3, 8).",
+    "writing": "Uses imbalanced sketches before introducing the rank law, then shows test error against the ordinary mean training loss alongside complete epoch timings (pp. 2–4, 6–7).",
+    "limits_future": "The fixed-q proof and weak-convexity premise leave the adaptive schedule and ReLU trials outside the stated guarantees. One baseline-favoring trial selects learning rate on test error, and other stochastic bases are proposed (pp. 4–5, 8, 15–16).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Reduce backward computation by selecting high-loss observations after the same forward batch, then measure the complete epoch and the test error.",
+        "pages": "pp. 2, 5–7, 15, 17, 21"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Derive rank weights from the sampling rule",
+        "evidence": "A hypergeometric inclusion formula yields the ordered objective. Its q=1 case is the same rank law used for the boosting winner (D013 pp. 12–13).",
+        "pages": "pp. 3, 8, 11"
+      }
+    ],
+    "transferable": [
+      "Enumerate small batches to verify each rank's selection probability and the q=s and q=1 limits (pp. 2–3, 5, 11).",
+      "Compare fixed q and a preset accuracy-triggered schedule with q=s and inspect the early and late training traces separately (pp. 5, 7, 16)."
+    ],
+    "coauthors": "Kenji Kawaguchi with Haihao Lu (equal contribution, p. 1)",
+    "quotes": [
+      {
+        "text": "With smaller q, the output model becomes more sensitive to smaller sub-clusters.",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "D013",
+    "year": "2020",
+    "title": "Randomized Gradient Boosting Machine",
+    "read_level": "full",
+    "contribution": "Recasts subsampled boosting as coordinate descent, derives rates from the minimal cosine angle, and evaluates learner-search budgets on four datasets (pp. 8–27, 32).",
+    "problem_entry": "Finding the best weak learner can dominate a boosting iteration, and practice uses feature subsampling and fixed steps with limited guidance on how to choose them (pp. 1–5).",
+    "key_idea": "Sample learner columns or groups, choose the best residual fit within the sample, and use its equivalent coordinate step in coefficient space (pp. 3–5, 8–10).",
+    "assumptions": "Finite normalized prediction dictionary, disjoint groups for grouped selection and smooth scalar losses, with prediction-space strong convexity for the linear rate or convexity and a bounded prediction level set for the sublinear proof (pp. 3–5, 8, 15–16, 21, 24–26).",
+    "proof_devices": [
+      "Shared sampled sets and normalized residual fit to identify the same coordinate and update path (pp. 9–10).",
+      "Winner rank counts, ordered and grouped norm identities and a conditional squared-magnitude bound (pp. 11–15, 22).",
+      "Kernel quotient distance, norm duality and minimax representation of the minimal cosine angle (pp. 16–18).",
+      "Scalar smooth descent and prediction-space curvature transferred to the quotient to obtain geometric contraction (pp. 21–24).",
+      "Bounded quotient level set, squared-gap recurrence and reciprocal telescoping for O(1/M) expected gap (pp. 24–26)."
+    ],
+    "experiments": "Stump RGBM versus full-search GBM on four LIBSVM datasets with 80/20 splits, five feature counts and one Intel Xeon CPU with 10 GB RAM, plotting training gap and test loss over time and reporting colon-cancer's train–test divergence (pp. 26–27, 32).",
+    "positioning": "Formalizes a column-subsampling heuristic, relates full boosting to greedy coordinate descent and compares its angle constant with LS-Boost and Telgarsky's rates (pp. 4–7, 9–10, 21–22).",
+    "writing": "Shows time and iteration views before the proof and builds intuition for the angle with a planar dictionary and worked bases, then converts the step rate into a full-scan rate (pp. 5–6, 17–21).",
+    "limits_future": "Empirical-risk rates use a finite dictionary and the experiments use stumps. The paper leaves generalization, the Cheung–Cucker connection and larger or richer learner search open (pp. 8–9, 17, 22, 26–28).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Represent learner fitting as coordinate search and choose how many groups to inspect by loss reduction per unit work.",
+        "pages": "pp. 3–6, 9–10, 21, 26–27, 32"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Derive rank weights from the sampling rule",
+        "evidence": "The probability of each winning rank gives an expected magnitude norm and the resulting geometry-dependent convergence constant.",
+        "pages": "pp. 11–18, 21–24"
+      }
+    ],
+    "transferable": [
+      "For an overcomplete dictionary, use distance to the equivalence class of identical predictions and relate it to prediction movement by Eq. (15) (pp. 16–18).",
+      "For equally priced groups, raise the per-step factor to p/t to compare convergence per full scan before checking against wall time (pp. 21, 27)."
+    ],
+    "coauthors": "Rahul Mazumder with Haihao Lu (joint work, p. 1)",
+    "quotes": [
+      {
+        "text": "The quantity ΘF measures the “density” of the weak-learners in the prediction space.",
+        "page": 17
+      }
+    ]
+  }
+]

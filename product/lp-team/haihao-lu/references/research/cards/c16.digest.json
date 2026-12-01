@@ -1,0 +1,118 @@
+[
+  {
+    "id": "D040",
+    "year": "2026",
+    "title": "On the Sparsity of Optimal Linear Decision Rules for a Class of Robust Optimization Problems with Box Uncertainty Sets",
+    "read_level": "full",
+    "contribution": "Lu and Sturt prove a linear-in-horizon support bound for optimal box-robust production-inventory rules and develop a compact robust counterpart with a dual active-set search (pp. 3–5, 8–20).",
+    "problem_entry": "Ben-Tal et al.'s tractable affine policies still produce long-horizon LPs with quadratic parameter counts, and empirical support restrictions leave their effect on optimality unresolved (pp. 2–5).",
+    "key_idea": "Prove sparse optimal support, share identical one-period worst-case auxiliaries on a trial support, and expand that support using violations of the lifted full dual (pp. 8–20).",
+    "assumptions": "Continuous production with period and season caps, delayed arrivals and box demand, a feasible finite policy optimum, nondegenerate demand intervals and positive costs for Theorem 1, and zero lead times for Proposition 1 and the experiments (pp. 6–10, 15, 20–21).",
+    "proof_devices": [
+      "Pointed epigraph and box-corner ties: nonnegative decisions rule out lineality, and tied maximizing endpoints provide coefficient equalities at an extreme point (pp. 10–11, 30–31).",
+      "Disjoint row elimination and rank count: difference nested tight arrival equations, eliminate one coordinate per homogeneous row and bound the total support by twice the number of remaining general equations (pp. 12, 32–36).",
+      "Box duality and tuple sharing: share one multiplier pair per distinct coefficient tuple, and bound the number of inventory tuples by counting changes in the restricted arrival prefixes (pp. 14–17, 45–47).",
+      "Dual lift and reduced-cost-style pricing: split each grouped value by its rows' multiplier proportions, check omitted equalities, sample violated indices, and delete zero coefficients after objective improvement (pp. 17–20, 47–53).",
+      "Extension by elimination or dualization: remove overlapping auxiliary newsvendor cost coefficients or dualize the single uncertainty-budget coupling before applying the box argument (pp. 24–26, 37–45)."
+    ],
+    "experiments": "On seasonal T-by-E inventory instances (M3 Max, all threads, 128 GB), restricted Gurobi dual simplex plus support search beats full Gurobi barrier by over 32× at the 1% target for T=240 and E=5 under different feasibility endpoints. The appendix reports 1,000-second caps and a HiGHS PDLP loss to barrier. Solver versions and exact thread count are unspecified (pp. 20–23, 54–57).",
+    "positioning": "Uses the Ben-Tal et al. inventory testbed to explain earlier empirical sparsity successes, relates support discovery to column generation, and prices the full counterpart against multiple LP methods (pp. 2–5, 20–23, 29, 54–57).",
+    "writing": "States the sequence from support theorem to compact LP to support search in the introduction, checks the bound against simple regimes, and uses a three-lemma roadmap before the detailed e-companion proof (pp. 3–5, 8–12, 32–36).",
+    "limits_future": "The bound gives existence and the algorithm searches for instance-dependent support. Extensions require separate structure arguments, sparsity with large k in the budget set remains open, and GPU active-set experiments are future work (pp. 4–5, 17–20, 24–27, 56).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "The tuple count and the full-counterpart solver comparisons identify formulation size as the bottleneck the compact LP addresses.",
+        "pages": "pp. 14–23, 45–46, 54–57"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The active-set endpoint is a feasible policy evaluated against an offline optimum, while barrier is timed to its native gap and can return a near-feasible point.",
+        "pages": "pp. 18, 21–23"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Difference cumulative rows to bound support",
+        "evidence": "Adjacent differencing of tight inventory prefixes makes homogeneous rows with disjoint supports, and the newsvendor extension recovers these rows after eliminating auxiliary cost coefficients.",
+        "pages": "pp. 12, 35–36, 39–40"
+      }
+    ],
+    "transferable": [
+      "At a fixed trial support, compare the full and compressed restricted LPs, then verify the omitted dual equalities with the lifted solution (pp. 14–19, 47–50).",
+      "Log the active support size and the distinct tuple count alongside the feasible objective trace at each restricted solve (pp. 15–20, 22–23)."
+    ],
+    "coauthors": "Bradley Sturt. The theorem, reformulation, active-set algorithm and experiments are joint (pp. 1, 3–5).",
+    "quotes": [
+      {
+        "text": "imposing sparsity constraints onto linear decision rules can have a side effect of inducing redundancy in the constraints of the robust counterpart.",
+        "page": 4
+      },
+      {
+        "text": "such a reformulation generally requires careful exploration of the problem structures.",
+        "page": 24
+      }
+    ]
+  },
+  {
+    "id": "D041",
+    "year": "2026",
+    "title": "PDLP: A Practical First-Order Method for Large-Scale Linear Programming",
+    "read_level": "full",
+    "contribution": "The seven-author PDLP collaboration adds bounded primal and dual feasibility polishing and multithreaded OR-Tools C++ to restarted PDHG, reporting eight completions with polishing and two without on eleven very large LPs (pp. 1–3, 10–19).",
+    "problem_entry": "Factorization memory and simplex iteration counts limit classical solvers at scale, while the Irish Electricity example shows why first-order objective estimates need tight feasibility checks (pp. 1–3).",
+    "key_idea": "Use diagonally scaled, adaptively restarted PDHG with sparse products, then warm-start separate feasibility solves once the restart average has a qualifying gap and retest the assembled point (pp. 5–12).",
+    "assumptions": "Two-sided row and variable bounds define separable primal and dual domains. The polishing proof treats a feasible nonnegative equality system at fixed step and restart frequency with dual zero at restarts (pp. 5–6, 27–29).",
+    "proof_devices": [
+      "Box clipping by completing the square and the Moreau identity for the dual support function (pp. 5–6, 26–27).",
+      "Local increment bound for step rejection and weighted normalized-gap restart candidates (pp. 6–9).",
+      "Diagonal Ruiz and Pock–Chambolle scaling, plus independent Eigen shards balanced by nonzero counts for SpMV (pp. 9–13).",
+      "Bounded primal and dual feasibility attempts, with a final original-problem termination check (pp. 10–12).",
+      "Hoffman error bound and geometric sum of epoch movements for fixed-step primal polishing. The displayed (17)–(19) estimates retain a factor of two relative to (16) in the extract (pp. 27–29).",
+      "Infeasibility rays from three iterate sequences, with objective-normalized certificate tests (pp. 10, 29, 31)."
+    ],
+    "experiments": "On eleven scaled 125M–6.338B-nonzero LPs under a 144-hour cap, OR-Tools 9.10 PDLP with 16 or 32 threads reaches eight completions with polishing versus two without at 10⁻⁸ feasibility and 1% gap, while Gurobi 11.0.2 barrier completes three. The study reports inventory and supply-chain wins for barrier, plus Mittelmann and Netlib failures under separate appendix comparisons with Gurobi 12.0.3 (pp. 13–18, 30–38).",
+    "positioning": "Builds on Chambolle–Pock PDHG and the team's sharpness and certificate analyses. Leaves prior SCS comparisons and ablations in the conference paper and benchmarks this CPU release against classical Gurobi methods (pp. 2–4, 8–10, 14–16).",
+    "writing": "Opens with a failed accuracy example, delineates new work from the conference paper, pairs the polishing diagram with budgeted pseudocode, and states individual contributions and solver failures (pp. 1–3, 10–12, 17–19).",
+    "limits_future": "The production combination lacks a convergence proof, hard conditioning can defeat high-accuracy first-order solves, and the paper flags synchronization, memory bandwidth and unreliable infeasibility detection for further work (pp. 6, 10, 15, 17–18, 31, 37).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "The CPU team tests current and averaged candidates by normalized gap and schedules the check to limit overhead. Hinder devised the practical restart and weight rules.",
+        "pages": "pp. 6–9, 19"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Separate feasibility and gap tests, a bounded polishing routine with final retest, and an explicit original-unit tolerance mapping specify delivery of the point.",
+        "pages": "pp. 10–12, 15–18"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "The team benchmarks sparse-product PDHG under memory limits and keeps the incumbent's wins. The contribution statement credits Lu with the diagonal preconditioner.",
+        "pages": "pp. 9–13, 15–19, 30"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "For a matched polishing on/off comparison, log trigger iterations, individual feasibility outcomes, KKT passes and the last residuals on failures (pp. 12, 16–18, 30).",
+      "Hold the shard count fixed for a thread-count sweep on a fixed iteration budget, then measure time to delivery under fixed stopping tests (pp. 12–13, 15–17).",
+      "Test ray thresholds on known feasible and known infeasible instances and report false declarations alongside the final certificate residual and objective (pp. 29, 31, 35–38)."
+    ],
+    "coauthors": "David Applegate, Mateo Díaz, Oliver Hinder, Miles Lubin, Brendan O’Donoghue and Warren Schudy. Joint Google Research collaboration with academic partners and Google OR-Tools code. The author statement credits Lu with the prototype, choosing PDHG with O’Donoghue, preconditioning design and implementation, contributions to restart and infeasibility theory, and the inventory benchmark implementation. Hinder proposed polishing. Applegate and Schudy designed its implementation (pp. 1–2, 12–13, 19).",
+    "quotes": [
+      {
+        "text": "The algorithm as a whole does not have convergence guarantees.",
+        "page": 6
+      },
+      {
+        "text": "The algorithm is deterministic given a fixed number of shards.",
+        "page": 13
+      }
+    ]
+  }
+]
