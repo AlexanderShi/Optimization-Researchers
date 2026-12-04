@@ -41,8 +41,8 @@
 | 28 | D027 | 2011 | Hybrid Solving Techniques | Hybrid Optimization: The Ten Years of CPAIOR (Springer Optimization and Its Applications 45), Springer: 169-190 | 0 | chapter | — | no-oa |  | supplement | abstract |
 | 29 | D029 | 2013 | Parallelizing the Constraint Integer Programming Solver SCIP | Proceedings of the Institute of Statistical Mathematics (統計数理) 61(1): 47-78 | — | journal | url | txt | 32 | supplement | carded |
 | 30 | D030 | 2014 | Multi-Row Presolve Reductions in Mixed Integer Programming | Proceedings of the Twenty-Sixth RAMP Symposium, Hosei University, Tokyo, October 16-17, 2014: 181-196 | — | conference | url | txt | 16 | core | carded |
-| 31 | D031 | 2013 | LP relaxation modification and cut selection in a MIP solver | US Patent 8,463,729 B2 (application US 12/628,837, filed 2009-12-01; granted 2013-06-11); assignee International Business Machines Corp. | — | patent | manual | txt | 16 | core | — |
-| 32 | D032 | 2013 | Deterministic parallelization through atomic task computation | US Patent 8,601,486 B2 (application US 13/149,226, filed 2011-05-31; granted 2013-12-03); assignee International Business Machines Corp. | — | patent | manual | txt | 13 | core | — |
+| 31 | D031 | 2013 | LP relaxation modification and cut selection in a MIP solver | US Patent 8,463,729 B2 (application US 12/628,837, filed 2009-12-01; granted 2013-06-11); assignee International Business Machines Corp. | — | patent | manual | txt | 16 | core | carded |
+| 32 | D032 | 2013 | Deterministic parallelization through atomic task computation | US Patent 8,601,486 B2 (application US 13/149,226, filed 2011-05-31; granted 2013-12-03); assignee International Business Machines Corp. | — | patent | manual | txt | 13 | core | carded |
 | 33 | R001 | 2002 | Branching on History Information | ZIB-Report 02-32, Zuse Institute Berlin | — | report | manual | txt | 16 | core | carded |
 | 34 | R002 | 2004 | Branching rules revisited | ZIB-Report 04-13, Zuse Institute Berlin | — | report | manual | txt | 60 | core | carded |
 | 35 | R003 | 2004 | SCIP - a framework to integrate Constraint and Mixed Integer Programming | ZIB-Report 04-19, Zuse Institute Berlin | — | report | manual | txt | 29 | core | carded |
@@ -66,18 +66,18 @@
 | 53 | R021 | 2016 | Presolve Reductions in Mixed Integer Programming | ZIB-Report 16-44, Zuse Institute Berlin | — | report | manual | txt | 70 | core | carded |
 | 54 | R022 | 2020 | Solving Previously Unsolved MIP Instances with ParaSCIP on Supercomputers by using up to 80,000 Cores | ZIB-Report 20-16, Zuse Institute Berlin | — | report | manual | txt | 25 | supplement | carded |
 | 55 | D036 | 2000 | Arboreszenz-Flüsse in Graphen: polyedrische Untersuchungen | Diplomarbeit (diploma thesis), Technische Universität Berlin | — | thesis | — | no-oa |  | supplement | metadata |
-| 56 | T001 | 2026 | Conflict Analysis and Restarts in Mixed Integer Programming | Scheduling seminar (online seminar series), recorded seminar talk | — | talk | auto-captions | txt | 61 min | core | — |
-| 57 | T002 | 2023 | Subject to: Tobias Achterberg | Subject to (video podcast interview) | — | interview | auto-captions | txt | 85 min | core | — |
-| 58 | T003 | 2020 | Ask the Experts: Geek Out On MIP with Gurobi's R&D Leaders | Gurobi webinar (panel of Gurobi R&D leaders answering user questions) | — | talk | auto-captions | txt | 73 min | core | — |
-| 59 | T004 | 2019 | What's New in Gurobi 9.0 (in English) | Gurobi release webinar | — | talk | auto-captions | txt | 57 min | core | — |
-| 60 | T005 | 2020 | Recent Developments in the Gurobi Optimizer 9.1 | Gurobi release webinar | — | talk | auto-captions | txt | 125 min | core | — |
-| 61 | T006 | 2021 | Webinar: What's New in 9.5 | Gurobi release webinar | — | talk | auto-captions | txt | 95 min | core | — |
-| 62 | T007 | 2022 | What's New in Gurobi 10.0 | Gurobi release webinar | — | talk | auto-captions | txt | 60 min | core | — |
-| 63 | T008 | 2023 | What's New in Gurobi 11.0 | Gurobi release webinar | — | talk | auto-captions | txt | 46 min | core | — |
-| 64 | T009 | 2025 | What's New in Gurobi 13.0 | Gurobi release webinar | — | talk | auto-captions | txt | 48 min | core | — |
-| 65 | H001 | 2022 | Combinatorial Algorithms Used Inside a MIP Solver | SEA 2022 invited talk, Heidelberg, 26 July 2022 (slides) | — | talk | manual | txt | 65 | core | — |
-| 66 | H002 | 2017 | Solving Mixed Integer Programs in Practice | CPAIOR 2017 Master Class, Padova, 5 June 2017 (slides) | — | talk | manual | txt | 81 | core | — |
-| 67 | H003 | 2025 | From Infeasibility to Feasibility - Improvement Heuristics to Find First Feasibles for MIPs | MIP Workshop 2025, University of Minnesota, Minneapolis, 4 June 2025 (slides) | — | talk | manual | txt | 28 | core | — |
-| 68 | H004 | 2022 | SCIP Origins | 'Let's SCIP it!' workshop celebrating 20 years of SCIP, ZIB, 4 November 2022 (slides) | — | talk | manual | txt | 21 | core | — |
+| 56 | T001 | 2026 | Conflict Analysis and Restarts in Mixed Integer Programming | Scheduling seminar (online seminar series), recorded seminar talk | — | talk | auto-captions | txt | 61 min | core | carded |
+| 57 | T002 | 2023 | Subject to: Tobias Achterberg | Subject to (video podcast interview) | — | interview | auto-captions | txt | 85 min | core | carded |
+| 58 | T003 | 2020 | Ask the Experts: Geek Out On MIP with Gurobi's R&D Leaders | Gurobi webinar (panel of Gurobi R&D leaders answering user questions) | — | talk | auto-captions | txt | 73 min | core | carded |
+| 59 | T004 | 2019 | What's New in Gurobi 9.0 (in English) | Gurobi release webinar | — | talk | auto-captions | txt | 57 min | core | carded |
+| 60 | T005 | 2020 | Recent Developments in the Gurobi Optimizer 9.1 | Gurobi release webinar | — | talk | auto-captions | txt | 125 min | core | carded |
+| 61 | T006 | 2021 | Webinar: What's New in 9.5 | Gurobi release webinar | — | talk | auto-captions | txt | 95 min | core | carded |
+| 62 | T007 | 2022 | What's New in Gurobi 10.0 | Gurobi release webinar | — | talk | auto-captions | txt | 60 min | core | carded |
+| 63 | T008 | 2023 | What's New in Gurobi 11.0 | Gurobi release webinar | — | talk | auto-captions | txt | 46 min | core | carded |
+| 64 | T009 | 2025 | What's New in Gurobi 13.0 | Gurobi release webinar | — | talk | auto-captions | txt | 48 min | core | carded |
+| 65 | H001 | 2022 | Combinatorial Algorithms Used Inside a MIP Solver | SEA 2022 invited talk, Heidelberg, 26 July 2022 (slides) | — | talk | manual | txt | 65 | core | carded |
+| 66 | H002 | 2017 | Solving Mixed Integer Programs in Practice | CPAIOR 2017 Master Class, Padova, 5 June 2017 (slides) | — | talk | manual | txt | 81 | core | carded |
+| 67 | H003 | 2025 | From Infeasibility to Feasibility - Improvement Heuristics to Find First Feasibles for MIPs | MIP Workshop 2025, University of Minnesota, Minneapolis, 4 June 2025 (slides) | — | talk | manual | txt | 28 | core | carded |
+| 68 | H004 | 2022 | SCIP Origins | 'Let's SCIP it!' workshop celebrating 20 years of SCIP, ZIB, 4 November 2022 (slides) | — | talk | manual | txt | 21 | core | carded |
 
 68 rows = 59 works + 9 talks (T001–T009) · txt 51 · pdf 0 · no-oa 17

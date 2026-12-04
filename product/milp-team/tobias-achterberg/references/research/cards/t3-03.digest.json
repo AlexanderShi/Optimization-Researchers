@@ -1,0 +1,182 @@
+[
+  {
+    "id": "T006",
+    "year": "2021",
+    "title": "Webinar: What's New in 9.5",
+    "read_level": "full",
+    "contribution": "Achterberg reports Gurobi 9.5's SOS reformulation choices, nonconvex feasible-solution heuristic, LP warm-start conversion and deterministic stopping interface (4:16–17:05, 17:24–21:08, 24:46–29:03).",
+    "problem_entry": "Stated. The SOS example is one of many small team changes behind the MILP release gain. He motivates replacing branching-only treatment with an encoding the relaxation can see, where bounds permit it (4:16–4:32, 9:01–9:48).\n\nStated. A nonconvex quadratic equality in continuous variables can leave the relaxation point away from the equality surface. Continuous branching can drive domains small enough for tolerance feasibility, but can delay the first incumbent until very deep nodes (12:28–13:47).\n\nStated. Users requested LP warm starts with presolve. He also motivates work-based stops with nominally identical runs where an incumbent arrives on opposite sides of the time limit (17:10–17:44, 24:46–26:24).",
+    "key_idea": "Team. Offer encodings with different sizes and post-branching behavior, then select in presolve. For nonconvex quadratics, fix and propagate discrete variables before a continuous NLP heuristic. For LP warm starts, transport primal and dual vectors through presolve and reconstruct a basis on the reduced model (7:22–10:23, 13:47–14:45, 19:45–21:08).\n\nStated. The 10 s example puts the same improvement at 9.9 s and 10.1 s on two wall-clock runs, then replaces a time cutoff with a fixed-work cutoff for reproducible results (25:22–27:12).",
+    "assumptions": "SOS1 permits at most one nonzero and is illustrated with indicators. SOS2 permits at most two nonzeros, adjacent in the ordered set, and is illustrated with piecewise-linear constraints. Entries may be continuous, integer or binary. Bound-based encodings require finite, sufficiently small bounds. Large finite bounds can cause numerical trouble. Equal LP relaxation values can still leave encodings with different branching behavior (4:32–5:36, 6:24–9:18).\n\nThe NLP heuristic targets the continuous quadratic subproblem remaining after fixing integers in nonconvex MIQCP. Achterberg distinguishes convergence from global optimality and says convergence can fail. Global optimization still requires branching (12:46–14:27, 14:45–15:31).\n\nThe work-based stopping claim is scoped to identical model data, parameters and machine, including parallel execution. Work units per second vary across hardware, instances and algorithms. Parallel memory-limit termination can vary across runs (26:24–28:50, 30:59–31:17).",
+    "proof_devices": [
+      "Team · SOS encodings (5:36–10:23). Native branching handles an LP violating the SOS condition by zero fixings in alternative children. The caption garbles the detailed split. The SOS1 multiple-choice encoding adds a binary z_j for each member, the two bound inequalities l_j z_j ≤ x_j ≤ u_j z_j and one row Σz_j ≤ 1. The automatic path through 9.1 used this encoding if all relevant bounds were small enough, controlled by two parameters whose names and thresholds are not read in the captions. Version 9.5 adds incremental (linear size), binary Gray code and zigzag integer code (logarithmic size). The 1,024-member illustration needs on the order of ten added variables for a logarithmic encoding. Encoding setting −1 (default) may pick an encoding or retain the SOS for native handling.",
+      "Team · NLP heuristic (13:47–15:48). Apply a simple fix-and-propagate scheme to all integer variables, then call a continuous nonlinear interior-point solver on the remaining problem. The solver uses a parallel, direct, sparse LDLᵀ system solver, has quadratic local convergence as stated, and has heuristics to help convergence from arbitrary starts. The caption gives neither the fix order nor budgets or tolerances.",
+      "Team · LP warm starts (17:24–21:08). Use primal/dual vectors (PStart/DStart) or an explicit basis (VBasis/CBasis). After a solve, the internally retained basis can warm-start a modified LP. LPWarmStart=1 reproduces the old behavior when a start exists, bypassing presolve and preferring a supplied basis over vectors. Setting 0 ignores start information. Setting 2 takes the supplied vectors through presolve. If given a basis alone, run simplex with a zero-iteration limit before presolve to compute the original-model vectors, then crush the vectors into the presolved model and use a crossover-like step to build its starting basis.",
+      "Team · norm constraints (21:20–24:46). Offers 0, 1, 2 and infinity norms. He gives 10⁻³ as an internal zero-norm threshold and 10⁻⁶ as an example of the ambiguity in counting nonzeros. He flags the lower-bound-on-count direction as numerically troublesome. The general 2-norm equality is nonconvex and he gives NonConvex=2 for that case. Presolve can retain just y ≥ ‖x‖₂ when usage such as minimizing y makes that sufficient, preserving convexity.",
+      "Team · stopping controls (24:46–31:17). Report Work and accept WorkLimit. Calibrate an approximate unit of one second on the team's test hardware, with algorithm- and class-specific conversion in practice. The 9.5 hard memory limit (MemLimit) raises out-of-memory if an allocation exceeds the cap (example 1.5 GB). Set it in the master environment before start because allocation and free events must all be counted from the beginning.",
+      "Team · pool and IIS (31:17–38:22). PoolSearchMode 1 or 2 can continue populating the pool after proven optimality. A variable with PoolIgnore=1 is left out of identity checks. Discard candidates differing only in ignored coordinates, for example auxiliary indicator binaries. IIS force flags on bounds and constraints have default −1 (let the IIS algorithm decide), 0 (exclude) or 1 (include). Excluding an essential element can leave a feasible remainder. Forced members can make the reported subsystem reducible. For an initially feasible base model extended by a scenario, he suggests forcing the base elements in and inspecting the additions.",
+      "Team · callback placement (38:22–41:41). Accept user solutions from MIP and MIPSOL as well as MIPNODE, so a lazy-constraint callback can immediately submit a repaired solution in place of buffering it for a later node callback. NoRel now calls the callback when it finds a solution, enabling lazy constraints. A proceed call can end NoRel and move to the root LP. A phase query distinguishes NoRel, the regular tree and the improvement phase. The release also exposes open-scenario count and IIS progress, including lower and upper bounds on constraint/bound counts and the estimated final IIS size.",
+      "Team · tuning controls (43:51–46:22). Search parameter combinations on a set of instances. TuneMetric adds minimization of maximum runtime to the prior average-runtime target. The tuner can stop on an acceptable time or MIP gap. His examples are 5 s average time and a 5% gap for time-limited cases. These are examples.",
+      "Team · interfaces (41:57–43:51, 46:22–47:58). Adds Python 3.10 support. NumPy and SciPy are optional dependencies for the matrix API, and indexing one element of an MVar now returns a Var, replacing the previous length-one MVar result. The Universal 2 Mac port, experimental in 9.1.2, replaces the old separate Mac 64-bit port in 9.5 and dispatches x86-64 or Apple Silicon instructions via the operating system. He gives macOS 10.14 as the floor.",
+      "Jaczynski · platform and instrumentation (48:09–1:17:55, 1:19:28–1:24:42). Explains queued and load-balanced compute nodes behind the manager, account and deployment changes, per-node job limits, and live log, objective and gap charts. Demonstrates the TSP app and a separate submitted solve. These are platform examples."
+    ],
+    "experiments": "Team · vendor measurements on internal test sets, unverified. The release comparison reports concurrent LP +14% overall and +55% on harder models, other LP algorithms roughly +20% and +40–50%, MILP +15% and +27%, convex quadratic classes about +30% and +70–80%, and nonconvex quadratic speedups of 3× and over 7×. The SOS encoding change reports 6% overall on the SOS set and 14% for SOS models taking over 10 s. The captions omit the SOS model and affected counts, aggregation rule, general release-table harder-subset definition, hardware, thread count and per-model losses (0:55–2:43, 10:23–10:42).\n\nTeam · vendor historical comparison, unverified. The MILP claim is over 70× since 1.1 under the team's historical time-limit metric. He says the ratio is sensitive to time limits. The nonconvex chart gives about 9× from 9.0 to 9.1 and another roughly 8–9× to 9.5, almost 80× from 9.0 on that internal set and metric. The nonconvex set has roughly 400–500 models, versus more than 5,000 MILPs. These chart ratios use a separate comparison from the release-table figures (2:43–3:58, 11:33–12:28).\n\nTeam · vendor heuristic on/off report on internal nonconvex tests, unverified. He reports 19% speedup overall and 41% on harder models for time to optimality, almost 2× faster to first feasible overall and a larger gain on harder models, with failure to find any feasible solution falling from 79 to 60. He says 9.5 with the heuristic can find incumbents already at the root when 9.1 failed to find one, and that the project took nearly a year. The caption does not give a precise first-feasible ratio for the hard subset, the heuristic affected count, the benchmark hardware or per-instance losses (15:48–17:05).\n\nStated · log illustration on Achterberg's machine. aflow30a is shown with 3,255 nodes, 1.18 s and 0.96 work units. Machine specification and thread count are not read in the caption (27:12–28:06).",
+    "positioning": "Stated. He credits the literature for alternative SOS encodings, mentioning a 2018 paper whose author names are garbled. He compares the new interior-point code to a basic Ipopt implementation, describes Ipopt's broader general-NLP scope, and says Gurobi will add refinements. The talk supplies his comparison. The cited work and code are not read here (7:22–8:26, 15:15–15:48).",
+    "writing": "Achterberg starts with release and historical scorecards, drills into two engine examples, then explains interface changes with concrete examples before handing the platform portion to Jaczynski. Examples include the 9.9/10.1 s cutoff, one actual work-unit log, and an initially feasible base model after scenario modifications. He distinguishes the incumbent objective from the proof objective and spells out when interface promises have exceptions (0:00–0:55, 4:16–4:32, 11:01–11:33, 15:48–17:24, 25:38–27:46, 36:13–38:22, 48:09).",
+    "limits_future": "Stated. Small nonconvex set and sensitivity to the chosen historical metric qualify the large ratios. Nearly a year for the new heuristic and a 19% reported time-to-optimality speedup is assessed in light of its much better first-feasible result. He expects further interior-point improvements and leaves additional attributes undiscussed (3:23–3:58, 11:58–12:28, 15:15–16:49, 41:41–41:57).\n\nQ&A (1:24:42–1:34:45). Jaczynski answers cloud licensing, deployment and cluster job balancing. Achterberg describes one-solve threading via pthreads on Linux and operating-system facilities on Windows, shared memory and the challenge of deterministic results. He describes a distributed MIP option for one solve across machines, with one compute server and nine workers as an example. The GitLab CI question is left for follow-up by the platform respondent. Speaker unclear for brief interjections where captions merge the turns (1:28:55–1:31:34, 1:31:50–1:34:45).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Stated team evidence. Automatic SOS reformulation is conditioned on bounds and may retain native SOS handling. Supports Research Taste mark 2 and research heuristic 7. The talk gives the SOS-set gain only.",
+        "pages": "7:07–10:42"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Stated team evidence. Internal work units anchor stopping and the NLP heuristic is evaluated on first feasible as well as proof time. Supports research heuristic 8 and Research Taste marks 3 and 7.",
+        "pages": "15:48–17:05, 24:46–29:14"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Stated team evidence. The webinar gives an on/off heuristic comparison and harder subsets, but the release-level comparison bundles changes and the private-set captions omit several protocol details. Supports the Honest Boundary on vendor benchmarks and Research Taste's timing criterion.",
+        "pages": "0:55–3:58, 10:23–10:42, 15:48–17:05"
+      },
+      {
+        "method": "Method 6",
+        "relation": "variant",
+        "note": "Stated team evidence. A continuous interior-point approach enters MIP behind a fix-and-propagate interface and is tested on getting feasible solutions. The talk compares it to an Ipopt skeleton, with no account of separate import tests.",
+        "pages": "13:47–17:05"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Carry a warm start across presolve through primal/dual vectors",
+        "evidence": "Team account. Convert basis-only input by a zero-pivot simplex call, crush the resulting vectors, then derive the reduced basis with crossover. Candidate for the playbook.",
+        "pages": "19:45–21:08"
+      },
+      {
+        "pattern": "Separate reproducible interruption from elapsed-time service targets",
+        "evidence": "Team account. Calibrate deterministic work against user-side elapsed time by hardware and model family and keep the wall-clock and memory interruption cases explicit.",
+        "pages": "24:46–31:17"
+      }
+    ],
+    "transferable": [
+      "D1 · Trace slow first incumbents to where relaxation points sit relative to equality feasibility (12:28–13:47).",
+      "D2 · Branch on each encoding's added variables in a trial before choosing by size and root LP value (7:57–9:01).",
+      "D3 · Gate big-M encodings on usable bounds and keep a native path for other instances (7:07–7:22, 9:01–10:23).",
+      "D4 · When reduction lacks a basis map, convert to mappable start vectors and reconstruct the basis on the reduced problem (19:45–21:08).",
+      "D5 · Benchmark an incumbent heuristic with time to first feasible, models left without a witness, and time to optimality (15:48–17:05).",
+      "D6 · Scope the comparison to the part of a reference implementation your target problem class needs (15:15–15:48).",
+      "D7 · Explain a stopping contract with a near-cutoff incumbent and a run-log example (25:38–28:06).",
+      "D8 · Test stopping modes under parallel execution and state the configuration on which reproducibility is claimed (26:24–27:12, 30:59–31:17, 1:30:22–1:31:05).",
+      "Regression-test LPWarmStart=2 with vector starts and basis-only starts against LPWarmStart=0. Compare the original-model solution and basis after presolve and crossover (17:24–21:08).",
+      "Exercise a lazy-constraint callback that rejects and repairs an incumbent during NoRel. Verify that the replacement can be submitted in the same callback and that proceeding hands control to the root LP (38:22–40:23)."
+    ],
+    "coauthors": "Michel Jaczynski (platform co-presenter, 48:09–1:24:42; both return for Q&A).",
+    "quotes": [
+      {
+        "text": "we are not able to crush a basis through our pre-solve",
+        "t": "20:22"
+      },
+      {
+        "text": "two runs will always have the same result",
+        "t": "27:12"
+      }
+    ]
+  },
+  {
+    "id": "T007",
+    "year": "2022",
+    "title": "What's New in Gurobi 10.0",
+    "read_level": "full",
+    "contribution": "Achterberg reports Gurobi 10.0's shared concurrent-LP preprocessing, cheaper strong-branching probes, QUBO construction heuristic, bound-tightening gates and caller-thread constraints on branching callbacks (7:07–15:28, 17:16–23:40, 57:43–58:42).",
+    "problem_entry": "Stated. The concurrent LP jobs duplicated model copies and repeated similar preprocessing on one multicore CPU. The team identifies memory and interference with the main solver as costs of doing that in parallel (7:07–10:24).\n\nStated. Strong branching needs trial LPs for fractional candidates. Cut the work per candidate or run fewer probes so the rule can afford to use strong branching more often (12:51–13:47, 15:10–15:28).\n\nStated. QUBO neighborhood search can struggle when good solutions are far apart, especially if original constraints became penalties. Bounds can also be loose where nonconvex envelopes or big-M constraints depend on them. The release pairs QUBO improvement search with a construction heuristic and targets tightening where it can strengthen the relaxation (18:47–19:50, 21:32–23:40).",
+    "key_idea": "Team. Push duplication in the LP race back to the solver kernels and share earlier transformations. Use candidate look-ahead, symmetry skips, then fast propagation before trial dual simplex to reduce strong-branching expense and capture integer implications (9:24–11:08, 13:31–15:28).\n\nTeam. Use a rank-two relaxation to construct a QUBO start, and solve min/max LPs for selected bounds where the gain can tighten envelopes or big-M coefficients. He illustrates the latter with a polytope enclosing a nonlinear curve (18:24–19:50, 21:32–23:40).",
+    "assumptions": "The network simplex path requires an LP identified as a minimum-cost flow and a user parameter setting enabling the path. Strong branching as described evaluates fractional candidates. The argument for skipping symmetry-equivalent candidates invokes completed LP trials. The actual trials can be cut short (4:00–4:58, 12:51–14:55).\n\nQUBO here has binary variables and zero explicit constraints, so every binary point is feasible in QUBO space. Penalized models can still have widely separated good points. Quadratic products with a binary factor permit linearization. A choice of factors arises for binary–binary terms, and the talk distinguishes convex quadratic constraints from nonconvex bilinear relaxation (16:34–17:45, 18:11–19:50, 20:15–22:43, 54:48–55:22).\n\nOBBT is emphasized for nonconvex MIQCP, where envelope strength depends on variable bounds. In MILP, the stated filter looks for variables influencing big-M coefficients, especially variable upper bounds and ReLU formulations (21:32–23:40).",
+    "proof_devices": [
+      "Team · LP network and presolve (2:56–6:52). Parallelize primal crossover pushes and adjust the barrier solution before pushing. Extend some MIP presolve sparsification to LP and handle uncrushing of dual solutions and bases. Aggregate=2 is more aggressive for LP. For a detected minimum-cost flow LP, primal network simplex maintains a spanning tree as the basis. Each pivot exchanges one entering and one leaving edge, with no general factorization or linear-system solve, and a combinatorial initial tree can serve as a crash basis. He says cycling is precluded in this implementation. Dual network simplex was left unimplemented because the team lacked a simple no-cycling mechanism.",
+      "Team · concurrent LP pipeline (7:07–11:08). In 9.5 each algorithm had its own copy and independently could dualize, presolve, symmetry-fold, presolve the folded model again, then solve. Postprocessing reverses the transformations, with crossover on unfolding and recovery of the original basis and solution. Barrier and simplex differ on whether to dualize and on preferred presolve choices. In 10.0 the shared transformations run sequentially and only the solver kernels race at the end. Keep one copy of the intermediate models and tune common preprocessing for both. The transcript gives no exact memory saving or per-kernel thread allocation.",
+      "Team · strong branching (12:51–15:28). Run a bounded number of dual simplex pivots per up/down trial and compare objective progress in both directions. Scan candidates in order and stop after a run without a new best (his illustration is a list of 100 and a stop after 10 nonimproving candidates). Skip candidates symmetric to one already tried, then propagate implied-bound tables, clique tables and SOS constraints before each trial LP. Cheaper probes allow retuning the call frequency upward. The candidate ordering rule, pivot budget, actual look-ahead default, symmetry-maintenance algorithm and retuned call frequency are not spoken.",
+      "Team · other MILP changes (11:08–12:37). Mentions symmetry improvements, deactivating inactive cuts in diving-node LPs and dynamic reactivation when useful, more aggressive subnet solves, new presolve reductions, merging cliques through more aggressive variable-upper-bound use, and OBBT. The wording around reactivation is ambiguous in the captions and its trigger and cut storage scheme are not given.",
+      "Team · convex quadratic changes (15:40–17:16, 54:17–55:22). Improve perspective strengthening and work limits for heuristics, move selected quadratic objective terms into constraints where cutting can help, lift binary coefficients in quadratic rows, and remove common variables from quadratic terms in presolve. For binary–binary products, choose a subset of variables covering all products to guide linearization. In the Q&A he describes one binary choice per original variable, a row requiring at least one chosen endpoint per two-variable product, and minimization of the number selected. The optimization budget for the cover is not spoken.",
+      "Team · QUBO and nonconvex MIQCP (17:16–21:18). Version 9.5 had tabu-based improvement from a starting/current solution on unconstrained binaries. Version 10.0 adds a construction heuristic from a published rank-two relaxation. The release also uses bipartite structure in product-term graphs to choose linearization or a bilinear reformulation, and revises termination and adds multistart in the NLP interior-point heuristic to obtain feasible solutions. The transcript gives no rank-two rounding scheme, multistart count or exact stopping criteria.",
+      "Team · OBBT (21:32–23:40). For selected x, minimize and maximize x over the LP relaxation and use the resulting lower and upper bounds. The tighter box strengthens the McCormick envelopes in the nonconvex case. MILP targets variables with bounds that determine big-M coefficients in variable-upper-bound rows. ReLU models are a stated use case. The caption gives no number of OBBT passes, LP limits, screening thresholds or rounding safeguards.",
+      "Team · stopping, model transformations and diagnostics (30:12–32:04, 39:27–40:06). A new soft memory limit can stop gracefully, retain access to the best solution, and permit adjusting the limit and resuming. He separates exact general constraints such as max or absolute value from nonlinear functions such as the newly supported logistic function, dispatched as an automatic piecewise-linear approximation in this release. He previews a diagnostics tool that tries to isolate a submodel retaining numerical problems, drawing an analogy with IIS.",
+      "Team · API and ReLU example (32:28–37:44, 43:38–47:40). Matrix objects gain arbitrary dimensions, broadcasting and multi-row additions. In the example a 4×3 matrix times a 3×6 variable matrix against a 4×6 right-hand side creates 24 rows. The trained predictor interface takes the optimization model, fitted pipeline, and input/output variables, then generates the auxiliary variables and rows. He explains the ReLU binary for a neuron as deciding which output regime applies, with the weight-vector product forming its input expression.",
+      "Jaczynski · platform (24:36–29:54). Discusses job and node dashboards with 24-hour, 7-day and 30-day windows, CPU/memory and running/queued jobs, then licensing that extends from containers to Linux, Windows and Mac machines. This is the co-presenter's platform segment."
+    ],
+    "experiments": "Team · vendor internal release comparison, unverified. Gurobi 10.0 vs 9.5 reports 10% faster concurrent LP overall and 25% on the harder LP models, defined as taking at least 100 s in either version. For MILP he reports 13% overall and 24% on harder models. He describes quadratic gains as larger without giving exact release-table numbers aloud here. The captions do not give set sizes, shifts, releases' thread counts or methodology for the individual MILP changes (1:51–2:56, 11:08–12:37).\n\nTeam · vendor internal network-set and concurrency results, unverified. A network simplex pivot is reported as about 5× faster than general primal simplex. On the network set primal network simplex is reported as 36× faster than general primal simplex and almost 4× faster than general dual simplex. The duplicate concurrent work could slow the main solver 30–60% on a single multicore CPU depending on machine, CPU and model size. The new layout can exceed the overall 10% concurrent-LP gain on large models and uses less memory. Counts, cap, pivot metric details and specific hardware are not read in the captions (5:41–6:37, 9:39–11:08).\n\nTeam · vendor internal quadratic tests, unverified. New QUBO heuristics are said to improve time to a good solution and proof time, with no rates spoken. OBBT is credited with 14% overall and 33% on nonconvex MIQCP models taking more than 100 s, and modest average MILP benefit with a large ReLU-class gain. The separate historical nonconvex chart reports 75× vs 9.0 under the team's historical time-limit metric (captioned as part 10), and 10 models solvable by some compared version still unsolved by 10.0. The transcript does not spell out the historical metric formula, the OBBT comparison configuration, model counts or hardware for those tests (19:50–20:15, 22:43–24:23).\n\nTeam · vendor neural-network comparison, unverified. Older internal cluster, 10,000 s cap, multiple model sets shown on a slide. Some models are excluded, including those neither solver can solve within the cap. The log–log scatter compares 9.5 with 10.0 beta. A few runs are slower on the beta and many 9.5 timeouts are solved on the beta. The orange subset is reported at 80× geometric speedup. The caption renders its label as CCL, with the exact set identity unconfirmed. He says charging timeouts at 10,000 s understates the speedup and expects similar final-version results. The plot's apparent two-second example is spoken tentatively. Model counts, other exclusions, hardware model, thread count, seeds, metric shift and precise subset names are not read in the captions (47:40–50:21).",
+    "positioning": "Stated. He identifies strong-branching look-ahead as used by other solvers and rank-two QUBO construction as published work. The reference author names are partly garbled. He describes OBBT as familiar in MINLP and acknowledges earlier trained-model-to-MIP packages (13:31–14:16, 18:24–18:47, 21:18–21:46, 43:05–43:38).\n\nQ&A, stated. Asked about LocalSolver and large CVRPs, he prefers to identify structure inside an ordinary MIP and choose internal algorithms. The team has no plan for a dedicated modeling language for that application (53:12–54:17).",
+    "writing": "He opens with a version scorecard, uses the spanning tree as the picture for an LP basis, then draws the duplicated 9.5 path before showing 10.0's shared path. He distinguishes construction and improvement heuristics and walks the audience through the benchmark scatter axes, diagonal, censored cases and setbacks. The runtime estimates he reads by eye are qualified (1:51–2:56, 4:43–5:41, 7:07–11:08, 17:31–18:34, 48:59–50:21).",
+    "limits_future": "Stated. Dual network simplex is expected to be faster, but implementation and no-cycling questions remain. The shared concurrent path requires tuning that serves barrier and simplex, and the claimed neural-network improvement was measured on the beta (6:23–7:07, 10:24–11:08, 48:59–49:39).\n\nQ&A (51:52–58:42). Achterberg distinguishes ReLU neural-network MIPs from predictors that can yield simpler LP/QP cases (51:52–52:52). He gives the previously unpublished description of the binary-factor cover (54:17–55:22). He gives no firm commitment on Gaussian process regression and invites Robert to answer. He says the first package omitted graph neural networks as too complex and further support depends in part on uptake (56:13–57:27).\n\nQ&A, stated team design (57:43–58:42). Preassigned variable branching priorities are supported, with the highest-priority candidate preferred. He rules out user branching callbacks in the design described: the decision point may occur at every node on a worker thread, while the API contract permits only thread 0 to invoke callbacks, especially for Python and Java. Brief Q&A prompts without a clear identity are speaker unclear.",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Stated team evidence. Detect minimum-cost-flow structure behind the LP interface and target OBBT where bound changes tighten big-Ms. The CVRP answer gives his personal product-design preference. Supports Research Taste mark 2 and research heuristic 7. No unaffected-set measurement is reported for these components.",
+        "pages": "4:00–4:43, 21:32–23:40, 53:12–54:17"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Stated team evidence. Shared preprocessing removes duplicated cost and memory pressure. Strong branching trades fewer trial LPs for greater frequency. QUBO results distinguish finding good incumbents and proving optimality. Supports research heuristic 8 and Research Taste marks 1 and 7.",
+        "pages": "9:24–11:08, 12:51–15:28, 19:50–20:15"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Team description of look-ahead and retuned call frequency echoes controlling strong-branching cost. No incumbent-nesting comparison or parameter sweep is shown, and the ten nonimprovements are an illustration.",
+        "pages": "13:31–15:28"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Stated team evidence. The harder-model table and discussion of censored cases complement the skill's bracket method. The ReLU experiment is a release-to-beta comparison, so it does not isolate OBBT. Supports Research Taste marks 1 and 3 and the Honest Boundary on closed code and vendor sets.",
+        "pages": "1:51–2:56, 11:08–11:38, 47:40–50:21"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Stated team evidence. Explains adapting network simplex down to a spanning-tree basis and exchanging edges, importing rank-two QUBO construction and using MINLP-style OBBT with an MILP-specific target filter. No individual author roles or separate import tests are given.",
+        "pages": "4:00–7:07, 18:24–19:50, 21:18–23:40"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Share model transformations ahead of a concurrent solver race",
+        "evidence": "Team account. Materialize a common transformed problem, preserve the inverse maps, then run algorithm-specific kernels concurrently. Check the compromise in preprocessing for each kernel.",
+        "pages": "7:07–11:08"
+      },
+      {
+        "pattern": "Use structural redundancy to reduce strong-branching probes",
+        "evidence": "Team account. Combine early stopping on consecutive nonimprovements, symmetry pruning and cheap propagation before the LP solves, then reevaluate call frequency.",
+        "pages": "13:31–15:28"
+      }
+    ],
+    "transferable": [
+      "D1 · Profile the work competing solver threads repeat before adding parallel workers (9:24–10:24).",
+      "D2 · Pair a QUBO neighborhood improvement heuristic with a constructor when penalties separate good points (17:31–19:50).",
+      "D3 · Target bound-tightening LPs to variables whose bounds determine weak envelopes or big-M coefficients (21:32–23:40).",
+      "D4 · Compare strong branching with cheap implication propagation before each child LP and with redundant symmetric candidates skipped. Measure probe count and cost before retuning frequency (13:31–15:28).",
+      "D5 · Read both sides of a version-comparison scatter and report censorship, exclusions, the exact build and failures (48:26–50:21).",
+      "D6 · When borrowing a specialized solver, name its structural detector and the pivot data structure it can exploit (4:00–6:52).",
+      "D7 · Diagram the data transformations and their inverses before describing what becomes shared in the new implementation (7:07–11:08).",
+      "D8 · Check which worker owns the decision point against which thread can call user code before designing a callback (57:43–58:42).",
+      "Benchmark strong branching with propagation, symmetry skips and look-ahead toggled in the same release. Use full child-LP solves on a sample to check the symmetry equivalence behind the skip rule (12:51–15:28).",
+      "For reproducible network-simplex comparisons, log per-pivot work and whole-solve time against general primal and dual simplex on the same detected instances (4:00–6:37)."
+    ],
+    "coauthors": "Michel Jaczynski (platform co-presenter, 24:36–29:54); Kathleen (marketing host, 0:00–0:32, 50:43–51:33, 58:42–59:13); David Torres Sanchez and Robert Luther are named as online Q&A support (0:48–1:19).",
+    "quotes": [
+      {
+        "text": "we should just do it only once",
+        "t": "9:39"
+      },
+      {
+        "text": "only thread 0 is allowed to call the Callback",
+        "t": "58:42"
+      }
+    ]
+  }
+]
