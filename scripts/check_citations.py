@@ -38,7 +38,8 @@ fault line 的卡片 ID）。本脚本把这些变成确定性检查：引用必
 不查 read_level 和页数（索引的 Pages 是另一个文件的）。
 认得的版本词：TR、v<数字>、arXiv、preprint、report、manual、draft、precursor、substitute。
 
-扫描的文件（成员）：SKILL.md；references/*.md（technique-catalog、proof-playbook、open-problems、reading-path）；
+扫描的文件（成员）：SKILL.md；references/*.md（technique-catalog、proof-playbook、open-problems、reading-path、
+solver-developer-playbook（求解器开发手册，2026-12 起，格式见 references/developer-playbook-template.md））；
 references/research/0[1-9]-*.md（不含 cards/：卡片本身是证据，不是引用）；references/domains/*.md（按优化领域分的
 领域文件，有的成员才有）。团队目录时还查圆桌 SKILL.md 的 [<slug> card …] 引用；team.json 有 guest_teams（理事会）时，
 别队成员的 slug 到 product/<guest 队>/ 里解析；有 guests（客座：别队的单个成员）时，客座的 slug 到 product/<home>/<slug>/
@@ -109,7 +110,8 @@ INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 METHOD_HEAD_RE = re.compile(r"^###\s+(?:Method|方法)\s*(\d+)\b.*$", re.I | re.M)
 SAYDO_RE = re.compile(r"say[–\-]?do|言行一致", re.I)
 MEMBER_FILES = ["SKILL.md", "references/technique-catalog.md", "references/proof-playbook.md",
-                "references/open-problems.md", "references/reading-path.md"]
+                "references/open-problems.md", "references/reading-path.md",
+                "references/solver-developer-playbook.md"]
 
 
 def page_numbers(spec: str) -> list[int]:
