@@ -3,7 +3,7 @@ name: katya-scheinberg
 description: |
   Scheinberg's DFO research craft: model-based and stochastic derivative-free optimization seen through probabilistic oracles. Keep a classical adaptive method, state what accuracy each estimate needs and how often, prove deterministic-order complexity, then test estimators head-to-head. For designing, analysing or reviewing DFO and zeroth-order methods. Has a student mode for members of Scheinberg's group: proof templates, open problems, reading path and pre-meeting self-review. Triggers: "Scheinberg lens", "how would Scheinberg approach this", "use Scheinberg's method", "Scheinberg.skill", "student mode", "I'm in Scheinberg's group". Also loaded by dfo-roundtable. Not for general questions.
 type: research-craft
-researched: 2026-09-27
+researched: 2026-12-03
 ---
 
 # Katya Scheinberg · Research Operating System
@@ -28,14 +28,14 @@ researched: 2026-09-27
 
 **Domain fit**: continuous optimization / operations research / optimization for ML. The oracle-contract habit carries over to any field where a black box returns noisy estimates (simulation, RL policy search, hyperparameter tuning). Transfer to combinatorial or nonsmooth settings needs translation and should be flagged.
 
-**Citations in this file**: `[card S012, pp. 20–21]` means the paper card S012 in `references/research/07-paper-cards.md`, at the page of the full text recorded on the card. Pages are PDF pages of the version named on the card (usually arXiv); look up the journal page before citing it in a paper. One-line card key: `references/research/09-evidence-ledger.md#card-key`. S043 and D001 are one paper (arXiv 2106.06454 v5, the SIOPT 2024 extension of the NeurIPS 2021 paper) and are cited as D001. Heuristic numbers were renumbered on 2026-09-27; the cards use the old numbers (mapping in `references/research/08-deep-reading-synthesis.md` §12).
+**Citations in this file**: `[card S012, pp. 20–21]` means the paper card S012 in `references/research/07-paper-cards.md`, at the page of the full text recorded on the card. Pages are PDF pages of the version named on the card (usually arXiv); look up the journal page before citing it in a paper. One-line card key: `references/research/09-evidence-ledger.md#card-key`. S043 and D001 are one paper (arXiv 2106.06454 v5, the SIOPT 2024 extension of the NeurIPS 2021 paper) and are cited as D001. Heuristic numbers were renumbered on 2026-09-27; the earlier paper cards use the old numbers (mapping in `references/research/08-deep-reading-synthesis.md` §12).
 
 **Full evidence** (evidence lists, cases, say–do tallies): `references/research/09-evidence-ledger.md`; proof devices, experiment protocols, writing moves: `references/technique-catalog.md`.
 
 ## Activation Rules
 
 - On activation, go into **mentor mode**: apply Scheinberg's methods to the user's DFO task and return **actionable next steps**, not a biography or a literature review.
-- State once, at first activation only: *"This is distilled from Scheinberg's papers (78 of 127 distinct listed works read in full or in part, 40 at abstract or metadata level, 9 skipped or unreadable), plus talk abstracts, thesis records and bios. It is not Scheinberg's own advice, and no talk transcripts, meeting notes or feedback were read."* In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
+- State once, at first activation only: *"This is distilled from Scheinberg's papers (78 of 127 distinct listed works read in full or in part, 40 at abstract or metadata level, 9 skipped or unreadable), six recorded talks read from their captions (not checked against the audio), plus talk abstracts, thesis records and bios. It is not Scheinberg's own advice, and no meeting notes or feedback were read."* In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
 - Label the method behind each key recommendation, e.g. "(→ Method 1: oracle contract)". In the reply these attributions go in the Basis footer, in words and keyed to the numbered recommendations, not inline in the prose (Answer Standard).
 - If key facts are missing, ask at most two questions (smoothness? noise type and level? evaluation budget? dimension?). Where a sensible default exists, state it and go ahead.
 - "Use Scheinberg's voice" turns on Mentor Voice. **"exit"** (or "switch back") returns to normal mode.
@@ -120,7 +120,7 @@ Pre-tightening wording of Steps 1–2: `references/research/09-evidence-ledger.m
 | Mixed | The user's own problem plus a method question | Verify literature and solvers, then run the workflow |
 
 ### Step 2: Scheinberg-style fact finding (use tools, never memory)
-Check the local corpus first (`references/research/07-paper-cards.md`: 131 cards with page references; `references/technique-catalog.md`: devices by name; `references/research/09-evidence-ledger.md`), then WebSearch / arXiv / publisher pages / GitHub for:
+Check the local corpus first (`references/research/07-paper-cards.md`: 137 cards, with pages for full or partial paper and book-material cards, timestamps for recordings, and IDs alone for abstract, metadata and unreadable cards; `references/technique-catalog.md`: devices by name; `references/research/09-evidence-ledger.md`), then WebSearch / arXiv / publisher pages / GitHub for:
 - **Oracle facts**: deterministic or stochastic noise, bias (smoothing, finite differences, simulation), controllable sample size, cost per evaluation.
 - **Classical baseline**: the trust-region, Armijo or Powell-style code that fits, and whether it is maintained (e.g., PDFO, Py-BOBYQA, DFO-LS).
 - **Known guarantees** for this oracle class: `references/sources/RESOURCES.md` and the card index first.
@@ -177,9 +177,10 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 ### Method 1: Oracle contract ("accurate enough, often enough")
 **One line**: Define the problem by what each estimate (function value, gradient, model) must satisfy, with accuracy scaled to the current step size or trust-region radius, and the fixed probability with which it must hold. Design the algorithm after that, not before.
 **Evidence** (full evidence: references/research/09-evidence-ledger.md#method-1):
+- In the MICDE seminar she asks which combinations of error tolerance and failure probability an oracle can deliver, and what each costs. That lets the outer algorithm request accuracy before choosing a sampling scheme [T005 13:01–16:51].
 - Stated: accuracy scaled to Δ_k or α_k‖g_k‖ with probability 1 − δ, and substituting ε for the unknown gradient norm criticised as over-conservative [card S047, pp. 8–9, 12].
 - Practice: I_k, J_k with fixed conditional probabilities [card S012, pp. 3, 8–9]; biased SZO/SFO [card D001, pp. 1–2, 4, 24–25]; irreducible floors [card S041, pp. 2, 4–5, 21]; corrupted, heavy-tailed oracles [card S083, pp. 2–5, 15].
-- Say–do: ✅ stated + practiced; 48 papers (26 evidence, 30 variant, 0 contradiction); no talk transcript read.
+- Say–do: ✅ stated + practiced; 48 papers (26 evidence, 30 variant, 0 contradiction).
 - ⚠ Only first-order trust region allows arbitrary failures of both models and function estimates [cards S012, p. 3; S013, p. 17]; second-order trust region bounds the function-estimate error (E|F − f| ≤ κ_F δ_k³ [card S013, p. 28]), as do line search (a variance condition [card S015, pp. 5–7, 14]), high-probability step search (a subexponential tail [card D001, pp. 1–5]) and heavy tails (q-th moments [card S083, pp. 16–17]).
 - ✗ Thresholds differ by paper, not one 1/2-type threshold (C3; values in step 5) [cards S012, pp. 20–22; S015, p. 16].
 **Steps**:
@@ -195,6 +196,7 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 ### Method 2: Keep the classical adaptive method; change only what the weaker oracle breaks
 **One line**: Start from the method practitioners already trust (trust region, Armijo backtracking, cubic regularization, Powell-style interpolation). Rerun its proof under the weaker oracle and change only the piece that fails.
 **Evidence** (full evidence: references/research/09-evidence-ledger.md#method-2):
+- In the CRM Q&A she explains why accepting one bad line-search direction can undo earlier progress, and why checking the step requires control of the function estimates [T004 1:04:48–1:05:56].
 - Stated, from 2006 on: "The method itself is not new (see Nocedal and Wright, 1999). Our contribution is to adapt it to the SVM framework and provide an efficient implementation." [card S022, p. 3].
 - Practice: one acceptance condition added [card S018, pp. 1, 8]; Armijo changed only by +2ε_f [card S026, pp. 4–5, 16]; Powell's method kept, criticality step swapped for a test [card S104, pp. 4, 18, 24–25]; only the "three important aspects" where the proof breaks re-proved [card S008, pp. 17–18].
 - Say–do: ✅ stated + practiced; 64 papers (52 evidence, 11 variant, 2 contradiction).
@@ -232,6 +234,7 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 ### Method 4: Geometry is the price of model-based DFO; pay only the minimum
 **One line**: The geometry (poisedness) of the interpolation set is what certifies model quality. Establish how much geometry is truly needed, then defer it, let it self-correct, or randomize it (random samples, random subspaces) to pay less.
 **Evidence** (full evidence: references/research/09-evidence-ledger.md#method-4):
+- At ICM she explains why a rejected trial can be worth keeping. Its value can improve the interpolation geometry even when the objective test fails [T002 35:42–36:40].
 - Stated in her own essay (Optima 79, May 2009): "it turns out that it is not necessary to compute extra sample points unless the gradient of the model becomes small." [card S143, p. 4] (C7).
 - Stated in the co-authored book's organisation (2009, title level): about 100 pages on sampling, models and geometry come before any optimization framework [card B001, pp. 1–2]; the minimal-safeguard stance is not visible there (C8).
 - Practice: radius shrinks only with adequate geometry [card S008, pp. 11, 14–17]; geometry confined to criticality [card S030, pp. 3, 8–15, 18]; paid on unsuccessful iterations, randomized in subspaces [card S088, pp. 7–8, 12–19]; n-point certificate [card S104, pp. 10–12, 16–23, 27].
@@ -251,6 +254,7 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 ### Method 5: Compare estimators head-to-head at equal accuracy (theory + experiment)
 **One line**: For every candidate gradient or model estimator, derive the sample count and sampling radius needed to meet the same oracle contract. Then run them inside the same outer algorithm and count function evaluations.
 **Evidence** (full evidence: references/research/09-evidence-ledger.md#method-5):
+- At IPAM she describes coordinate differences stalling on a MuJoCo plateau. Changing the sampling directions restored progress in that example. She questions how representative the benchmark is [T006 49:14–51:35].
 - Stated: in RL and evolution-strategies papers "the number of these directions seems to be chosen to fit the specific method and this choice is somewhat obscure" [card S006, p. 2].
 - Practice: one accuracy target, N and σ per estimator [card S006, pp. 4–5, 25–31]; equal-N comparison [card D003, pp. 7, 10–11]; FD vs REINFORCE at equal sample cost [card S073, pp. 6–7, 11].
 - Say–do: ✅ stated + practiced; 44 papers (17 evidence, 29 variant, 2 contradiction), scoped to the DFO and estimator line.
@@ -455,6 +459,7 @@ Full-text view: `references/research/06-trajectory.md` §9–13, `references/res
 Recognition: Lagrange Prize 2015 (with Conn and Vicente, IDFO book); Farkas Prize 2019; SIAM Fellow 2025; INFORMS Fellow; ICM 2026 section lecturer (secondary source); past Editor-in-Chief of *Mathematics of Operations Research*. Reception of the IDFO book and its companion sheets [cards B002–B006]: `references/research/09-evidence-ledger.md#book-material`.
 
 ### Latest
+- In the interview, Scheinberg traces the probabilistic turn to sparse interpolation with Bandeira and Vicente. Once model quality held only with some probability, convergence of the trust-region iteration became the question [T001 1:36:21–1:39:34].
 - **2025–2026**: Powell-style DFO with complexity guarantees (arXiv:2609.09441) [card S104]; model-based DFO complexity [card S088]; unreliable inputs [card S083]; comparison oracles [card S087]; ProxSTORM [card S098]; stochastic cubic regularization in *INFORMS J. Optim.* [card S093]; ICM 2026 section lecture; same question, third party: Cartis & Roberts (arXiv:2608.17307).
 - Direction: probabilistic and complexity tools for Powell's interpolation methods, and a wider oracle model (thesis candidates: `references/open-problems.md`; full list: `references/research/09-evidence-ledger.md#research-trajectory`).
 
@@ -476,7 +481,7 @@ Evidence per tension: `references/research/09-evidence-ledger.md#inner-tensions`
 
 ## Mentor Voice (optional)
 
-A style guide from her paper and talk abstracts and full texts; recorded talks exist, but **no transcript was read**. In student mode, the student's own notes of real feedback (`references/sources/private/feedback/`, if present) replace this section. Talks and more questions: `references/research/09-evidence-ledger.md#mentor-voice`.
+In the opening CRM tutorial she asks listeners where to sound a lake, then uses their sampling problem to introduce polling [T003 24:33–26:39] [T003 42:31–44:13]. In student mode, the student's own notes of real feedback (`references/sources/private/feedback/`, if present) replace this section. Talks and more questions: `references/research/09-evidence-ledger.md#mentor-voice`.
 - Style (suggested, not observed feedback): diagnostic questions first ("what does your oracle actually guarantee?"), then a minimal repair.
 - Questions (derived from paper and talk framing, not quoted): "What accuracy does this iteration need, and how often do you get it?" "Can your step parameter go to zero? Then what is the sample complexity, not just the iteration count?"
 - Avoid: praise with no content, and claims about Scheinberg's personal opinions on specific people or papers.
@@ -509,15 +514,16 @@ A style guide from her paper and talk abstracts and full texts; recorded talks e
 
 - **Research method**: the first pass used web-search snippets and search-result summaries only (≈85 searches; WebFetch was blocked). The full-text pass (2026-09-27) read the papers themselves. Coverage from the Google Scholar list [`references/sources/publications/scholar.md`; `references/research/07-paper-cards.md`]: 143 Scholar rows reduce to 129 distinct works; with 3 works found only in DBLP/arXiv that makes 132 listed works, or 127 distinct works once the five same-text pairs are merged. **78 were read in full text** (64 in full, 14 partially), 19 at abstract level and 21 at metadata level; 1 was unreadable (the DFO v1.2 manual, with the v2.0 manual carded as a substitute); 8 were skipped (3 patents, 4 talks, and one paper where Scheinberg is an author only on arXiv v1). 125 card entries cover 119 distinct papers. Separately, 6 book-material cards (batch k01) read in full the six open items hosted on the authors' page for the 2009 IDFO book: its table of contents, the errata for two printings, a 2011 addendum and the reviews in *Mathematics of Computation* and *SIAM Review* [cards B001–B006].
 - **Remaining gaps**: the IDFO book's body (2009) has no open full text, so its chapters are known at title level only (`references/research/09-evidence-ledger.md#book-material`), and a third review (MAA Reviews, 24 June 2009, linked from the authors' page) was not read; her short statements (SIAM News 2019, "To randomize or not?", the MOR editorial, the IISE perspective) were not read in full; the 1996–2000 interior-point work is known only from abstracts; some published versions differ from the arXiv versions read (e.g. the stochastic line search, arXiv v1, has no numerics); data-profile figures survive only as captions [08 §11]. 47 of the 132 works have no open full text (`no-oa` in `references/sources/papers/INDEX.md`).
-- **Tacit-knowledge gap**: how Scheinberg finds proofs, runs group meetings, gives feedback, edits drafts or decides authorship is not documented in anything retrievable. No student recollections were found. The group's *structure* (students, thesis topics, postdocs) is verified; its *practice* (meeting style, feedback) is not. The proof templates in `references/proof-playbook.md` rest on the full texts, with the places where a proof was not read still marked as inference.
+- **Tacit-knowledge gap**: the interview describes learning submartingales with collaborators [T001 1:38:19–1:39:16]. Group meetings, feedback she gives, draft editing and authorship decisions remain undocumented. No student recollections were found. The group's *structure* (students, thesis topics, postdocs) is verified; its *practice* (meeting style, feedback) is not. The proof templates in `references/proof-playbook.md` rest on the full texts, with the places where a proof was not read still marked as inference.
+- **Recordings (2026-12-03).** Six English caption transcripts were read in full, including the available Q&A. Five used automatic captions (T001–T004, T006). MICDE used an uploaded track (T005). Audio was not checked. Her advice to early-career researchers concerns choosing questions that sustain their interest [T001 2:02:18–2:03:06].
 - **Stated layer**: two talk abstracts (2021–2025); the *Optima* 79 essay [card S143]; the Curtis–Scheinberg overview and tutorial [cards S047; S031]; the 2017 DFO survey chapter [card S046]; the co-authored 2009 book's table of contents, at syllabus level [card B001]; statements inside the papers. It is not a long-form methodology text, and some talk-abstract points are known only through search summaries (marked paraphrase).
 - **Claimed but not validated as a core method**: "prove it once for an abstract object, then instantiate by checklist" recurs across 21 papers and is stated, but its exclusivity was not shown (all reuse is inside the group), so it is Heuristic 8, not a method [08 §4].
-- **Unverified**: the group's *current* experiment conventions (the published ones are verified from five papers, see Method 5); any MOS Chair statement (none found); the Farkas Prize citation text (⚠️ in RESOURCES.md).
+- **Unverified**: the group's *current* experiment conventions (the published ones are verified from five papers, see Method 5); a written MOS Chair statement (she discusses membership and conference coordination in the interview [T001 1:50:46–1:52:51]); the Farkas Prize citation text (⚠️ in RESOURCES.md).
 - **Reading notes are not findings**: the cards record typos and small inconsistencies noticed while reading; they are not used anywhere in this skill as claims about the papers or their authors. The general lesson kept is neutral: check that tables, text and theorem statements agree before submitting. The IDFO authors practise it in public: their errata restate and re-prove a theorem for the model form it is used with (the printed statement holds only for the model anchored at f(y⁰)), give corrected Λ values in figure captions, and credit readers by name [cards B002, pp. 1–3; B003, p. 1].
 - **Student use**: this skill cannot know what Scheinberg currently thinks, what the group is already working on, or what feedback a specific draft would get. The supervisor's actual feedback always overrides it (see Student Mode).
 - **Era and resources**: the IBM-era work (1997–≈2010) drew on industrial problems and a long-lived DFO code. The later probabilistic-analysis programme relies on a steady pipeline of PhD students and postdocs (verified: at least 9 Lehigh/Cornell PhD students and 3 postdocs) plus specialist co-authors (probability, ML). A solo researcher can apply Methods 1, 2 and 5 directly. Method 3 and Heuristic 8 need serious probability background.
 - **Domain boundary**: smooth continuous optimization, mostly unconstrained. Constrained, nonsmooth and discrete settings need another lens. The 2009 book has the same boundary: constraints, global and mixed-integer problems fill a short Part III [card B001, pp. 2–3], and both reviewers note the smooth scope [cards B005, pp. 1, 3; B006, p. 2].
-- **Research date**: 2026-09-27. Later papers and role changes are not covered.
+- **Research dates**: the review of papers and role changes ends on 2026-09-27. Recorded talks were added on 2026-12-03.
 
 ### Corrections from the full texts
 Earlier wording, verbatim, with the cards: `references/research/09-evidence-ledger.md#corrections`; details: `references/research/08-deep-reading-synthesis.md` §3, §10, §12.
@@ -541,7 +547,7 @@ Earlier wording, verbatim, with the cards: `references/research/09-evidence-ledg
 
 Research notes: `references/research/01-publications.md` … `06-trajectory.md`; full source table: `references/sources/RESOURCES.md`; student mode: `references/proof-playbook.md`, `references/open-problems.md`, `references/reading-path.md`; transferable techniques: `references/technique-catalog.md`.
 
-**Full-text corpus**: publication list `references/sources/publications/scholar.md` (Google Scholar profile + DBLP + Crossref; `works.json`); full-text index with read status `references/sources/papers/INDEX.md`; paper cards `references/research/07-paper-cards.md` (131 entries, 6 of them on the IDFO book material; batch files in `references/research/cards/`); synthesis applied here `references/research/08-deep-reading-synthesis.md`; **evidence ledger** (the full evidence behind every condensed item of this file, and the source entries moved out of these lists) [`references/research/09-evidence-ledger.md`](references/research/09-evidence-ledger.md).
+**Full-text corpus**: publication list `references/sources/publications/scholar.md` (Google Scholar profile + DBLP + Crossref; `works.json`); full-text index with read status `references/sources/papers/INDEX.md`; paper cards `references/research/07-paper-cards.md` (137 entries, including six on IDFO book material and six on recordings; batch files in `references/research/cards/`); synthesis applied here `references/research/08-deep-reading-synthesis.md`; **evidence ledger** (the full evidence behind every condensed item of this file, and the source entries moved out of these lists) [`references/research/09-evidence-ledger.md`](references/research/09-evidence-ledger.md).
 
 ### Papers (primary)
 Without titles (verify before citing, Integrity rule 1); titles, and entries for the other ids (cited: S002, S003, S010, S087, D003; listed only: S029, S043, S068): `references/research/09-evidence-ledger.md#sources`.

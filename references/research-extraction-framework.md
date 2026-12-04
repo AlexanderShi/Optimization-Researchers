@@ -220,7 +220,7 @@ Agent 3（过程证据）的prompt要额外强调：**找行为而不是找言�
 
 ## 十二、全文深读（可选的深度档加强）
 
-搜索摘要只能支撑「他说过什么」；要看清「他实际怎么做」，最终要读论文全文。
+搜索摘要只能支撑「他说过什么」；要看清「他实际怎么做」，最终要读论文全文。反过来，「他说过什么」也值得读原话：本人出声的演讲录像（报告、讲座、panel、播客、访谈）登记为 `T###` 作品，取字幕写成带 `[[t M:SS]]` 时间标记的转写稿，和论文一样写卡片、核对摘录、带时间引用（`[T003 12:34]`）。做法见 `references/paper-reading-card.md` 第五节；团队模式用 `team-increment.js` 的 `find: ["talks"]`。
 
 下面是逐步做法，单个研究Skill可以照着手动做。团队模式里每一步都有保存好的工作流和闸门：`team-harvest.js`（第1步）、`team-chase.js`（第3步）、`team-read.js`（第5步）、`team-synthesize.js` 与 `team-tighten.js`（第8步），参数见 [scripts/workflows/README.md](../scripts/workflows/README.md)；每一步之间的命令、闸门、失败模式和成本见 [research-team-playbook.md](research-team-playbook.md) 第三至六节。批次计划、备份等中间文件放在仓库外的 scratch 目录，下文记作 `$S`（如 `S=${TMPDIR:-/tmp}/<team>-scratch`），和手册、工作流的 `scratch` 参数是同一个目录。
 
@@ -241,8 +241,8 @@ Agent 3（过程证据）的prompt要额外强调：**找行为而不是找言�
    - 找到的摘要写进 `papers/abstracts-chase-*.json`，由 `python3 scripts/merge_chase.py <skill目录>` 并入 `abstracts.json`，它随后重跑第2步（团队模式的 `team-chase.js` 最后自动跑它）。
    - 不用 Sci-Hub，不绕付费墙。
 4. **切批**：`python3 scripts/plan_reading_batches.py <skill目录> --out-dir $S --no-abstract`，以后每来一波新全文再跑一次同样的命令：它写 `$S/batches-<slug>-r<N>.json`，轮次 N 自己定（已有计划和已有卡片批次的最大轮次加 1），`$S` 里其他轮的计划（包括还在读的）自动排除，并打印 N（团队目录也行，一次规划全体成员）。不用 `--out-dir` 时照旧 `--round N --exclude <还在读的轮次的计划> > 文件`。某一轮计划出 0 个全文批次时，跑最后一轮，不带 `--no-abstract`，剩下的作品进摘要、元数据批次。批次 JSON 放在 scratch 目录，不进仓库；`team-read.js` 默认读 `<scratch>/batches-<slug>-r<round>.json`。
-   - 定角色：core / supplement。skip 不由它判断：专利、talk 由第2步按 kind 设定，非本人作品用 `--skip-ids` 或手改 INDEX 的 Role 列。
-   - 按页数切批：core 精读，supplement 略读，book 按章读，abstract 只写摘要级卡片。
+   - 定角色：core / supplement（`T` 行的演讲录像一律 core，进 talk 批次）。skip 不由它判断：专利、不是 `T` 行的 talk 由第2步按 kind 设定，非本人作品用 `--skip-ids` 或手改 INDEX 的 Role 列。
+   - 按页数切批：core 精读，supplement 略读，book 按章读，talk（演讲转写稿，按分钟装箱）整场读，abstract 只写摘要级卡片。
 5. **写卡片**：一批交给一个 agent，按 `references/paper-reading-card.md` 写 `references/research/cards/<批次>.md` 和 `<批次>.digest.json`。`07-paper-cards.md` 做索引：团队模式由 `team-synthesize.js` 从 digest 生成；手动做时每张卡片按 digest 字段、照相邻行的格式写一行。
 6. **核对摘录**：`python3 scripts/verify_card_quotes.py <skill目录>`。全部逐字通过才往下走。
 7. **回填阅读状态**：`python3 scripts/mark_read_from_cards.py <skill目录>`。

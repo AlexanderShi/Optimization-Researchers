@@ -209,6 +209,12 @@ If no row matches, you may be on new ground: stop and bring the failing inequali
 
 ---
 
+## Worked explanations from the recordings
+
+- **For T0 and T13, count geometry repairs.** For affine interpolation, draw the simplex of sample points before and after replacing yⱼ with x. For a general polynomial basis π, use the simplex with vertices π(y) and replace π(yⱼ) with π(x). The new volume divided by the old volume equals |ℓⱼ(x)|, so volume increases exactly when |ℓⱼ(x)| > 1. If each repair increases volume by a factor of at least Λ > 1 and the enclosing ball bounds volume above, the number of consecutive repairs is bounded by a logarithm. The lecture illustrates the argument. Use the paper for the potential and conditions under which repairs can be charged [T002 28:03–29:26] [T002 31:12–32:43] [S088 pp. 12–13].
+- **For T2 and T5, account for a false acceptance.** Cross model quality with the accuracy of the function estimates. For each accuracy event, list the acceptance outcomes the test permits and bound the change in the proof’s potential for each outcome. With a bad gradient and accurate function estimates, the step can succeed and be reliable, succeed and be unreliable, or fail [S015 p. 14]. In Q&A Scheinberg explains why a bad gradient can be particularly damaging in line search. The paper supplies the condition on the function estimates needed in its proof [T005 36:30–41:58] [T004 1:04:48–1:05:56] [S015 pp. 5–7, 14].
+- **For T15, identify where values enter.** In the CRM direct-search example, a ranking suffices to choose an improved point on the mesh. A count of successful polls by objective decrease needs quantitative information. Apply the same audit to the separate function-free framework, whose oracle supplies a pairwise preference [T003 1:07:43–1:09:59] [S087 pp. 5, 11].
+
 ## Common pitfalls checklist (use before showing a proof to your supervisor)
 
 1. Is every probability **conditional on the past** (F_{k−1}, or a half-step filtration when the model and the estimates are drawn separately), and is the required p stated with **the threshold your template actually needs** (1/2 for BSV-type liminf arguments; α, β close to 1 for STORM's ΣΔ² theorem [card S012, pp. 20–22]; 16/17 for the stochastic line search [card S015, p. 16]; 1/2 + r/h(ᾱ) for high-probability step search [card D001, p. 7, Thm 3.6 p. 10]; 1/(m + 1) with asymmetric factors and exact values, plus 4mε_f/h(ε) under noise [card S083, pp. 15, 22])?

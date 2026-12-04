@@ -1,0 +1,147 @@
+[
+  {
+    "id": "T006",
+    "year": "2019",
+    "title": "Recent advances in Derivative-Free Optimization and its connection to reinforcement learning",
+    "read_level": "full",
+    "contribution": "Scheinberg uses her group’s reinforcement-learning experience to explain the trade between reusing samples and rebuilding a well-conditioned stencil. She motivates comparing estimators at matched gradient accuracy and describes changing the stencil only when a run stalls (26:35–28:34, 33:37–35:08, 43:54–45:32, 49:14–51:35).",
+    "problem_entry": "For the physics and materials audience, she first separates the need for global search from the question of derivative access. She contrasts policy gradients, which she calls a gray box, with policy search using Monte Carlo rollouts as function evaluations. Moving from problems with 30–100 variables to reinforcement-learning problems with roughly 1,000 made ill-conditioned interpolation systems a practical concern for her group (0:21–1:18, 3:03–4:41, 7:48–8:33, 33:37–34:36).",
+    "key_idea": "Fit the model for the optimization decision at hand. A trial point can lower the objective or improve the model by showing where its prediction was poor. Reusing that point targets a single new costly evaluation per ordinary iteration in the illustrated trust-region loop. Accuracy should track the step or radius. Coarse models can suffice for large steps, with tighter gradient agreement needed for smaller steps (10:17–11:03, 12:10–15:00, 19:46–22:38).",
+    "assumptions": "She conditions her preference for Powell-style models on expensive evaluations, manageable dimension, and a reasonably smooth underlying function. For richer surrogates, she asks whether there are enough samples to fit the model and whether the resulting subproblem can be solved at worthwhile cost. In the smoothing discussion, she says noisy values can impose a lower limit on the sampling radius and therefore on attainable gradient accuracy (11:14–12:10, 16:51–17:45, 22:59–23:54, 37:40–38:58).",
+    "proof_devices": [
+      "Contrasts feeling a downhill slope in fog with measuring the depth of a lake point by point to explain what derivative access buys (4:41–5:54).",
+      "Puts the inverse norm of the scaled interpolation matrix in the error bound, then shows six-point fits of different quality and a trust-region trajectory whose old points line up. A new trial can bring in information missing from the accumulated sample set (24:42–26:35, 31:04–32:55).",
+      "Explains why introducing a baseline subtraction converts the raw Gaussian estimator into directional finite differences. In the later accuracy comparison, she distinguishes smoothing bias from the sampling error incurred in estimating the smoothed gradient (39:31–41:44, 43:54–45:01)."
+    ],
+    "experiments": "She reports about 11,000 evaluations for coordinate direct search and 69 for model-based trust region on a deliberately chosen two-dimensional example. She says a randomized direct-search version also improves on the coordinate run (15:00–16:31). On controlled smooth functions she compares relative gradient errors as dimension, sampling radius and sample count vary. On noisy Moré–Wild problems she describes strong performance for one-sample trust region and for finite differences or interpolation, with weaker Gaussian-smoothing profiles in those tests (45:47–48:16). On MuJoCo tasks, a colleague’s coordinate finite differences stalled on plateaus. She reports that changing the sampling directions when stalling removed that failure in the experiment and questions how representative the benchmark is (49:14–51:35).",
+    "positioning": "She starts with a deliberately provocative warning about genetic algorithms, recalling a book coauthor’s strong opposition to evolutionary methods and qualifying it by saying problems have changed. She credits Powell for the sample-economical trust-region tradition. She distinguishes the one-direction Gaussian-smoothing analysis from reinforcement-learning runs with many samples that were billed as evolution strategies and asks how their sample counts were chosen (1:33–3:29, 11:30–12:10, 39:19–39:45, 41:44–43:35).",
+    "writing": "She starts by asking where this audience uses optimization and builds from the lake analogy through a step-by-step trust-region diagram, interpolation conditioning, and estimator comparisons. Her repeated questions concern what extra modeling or sampling buys at its cost (0:21–1:18, 4:41–5:54, 12:10–15:00, 16:51–18:33, 22:59–23:54, 37:40–39:45).",
+    "limits_future": "She says practice with fewer than n samples per iteration can work, while the performance of reused points under ill-conditioning remains unresolved in this account. Her closing advice is to give randomization a specific job, illustrated by changing a stalled sampling stencil (44:42–45:32, 50:24–51:35).\nQ&A (interleaved). She says practitioners commonly pick a fixed smoothing radius, but the convergence rationale calls for reducing it as gradient accuracy tightens, subject to the noise floor. She then turns to how many directions smoothing requires (37:40–39:45). The question wording is incomplete and the audience speaker is unclear.",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Stated evidence and Research Taste mark 3. She explains the Powell-style DFO loop as a classical trust region fitted from sampled values and explains why a rejected prediction can still pay for its evaluation.",
+        "pages": "11:30–15:00"
+      },
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Stated evidence and Heuristic 1. She explicitly connects gradient accuracy to the current radius or step length and allows its accuracy event to hold with probability below one.",
+        "pages": "19:46–22:38"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Stated evidence and Research Taste mark 5. The sample geometry and self-correction examples show both the gain from reusing points and when the geometry ceases to support a useful model.",
+        "pages": "24:42–28:34, 31:04–34:36"
+      },
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Stated evidence for Heuristic 3 and Research Taste marks 4 and 6. She makes smoothing and interpolation pay for comparable gradient accuracy, then shows error curves and solver comparisons, including a result local to the MuJoCo setup.",
+        "pages": "41:44–48:16, 49:14–51:35"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Change the sampling stencil when a deterministic run stalls.",
+        "evidence": "Stated and illustrated by a MuJoCo anecdote. Scheinberg traces the failure to flat regions and reports trying different sampling directions when progress stops. The account supports an application-specific use of randomization.",
+        "pages": "49:14–51:35"
+      }
+    ],
+    "transferable": [
+      "D1. Decide whether the basin structure calls for multiple starts or global exploration, then separately ask what derivative information the application exposes (3:03–4:41, 7:48–8:33).",
+      "D2. Reuse a rejected trial point as new model data and choose model accuracy for the scale of the current decision (12:10–15:00, 19:46–22:38).",
+      "D3. Budget for fitting and minimizing a richer surrogate before adopting it and stop tightening the sampling radius when noise dominates (16:51–17:45, 22:59–23:54, 37:40–38:58).",
+      "D4. Illustrate ill-conditioning with two equally sized sample sets whose directional coverage differs (31:04–32:55).",
+      "D5. Compare estimators by relative gradient error and evaluation cost. Inspect stalled trajectories before treating an aggregate benchmark result as evidence against the estimator (45:47–48:16, 49:14–51:35).",
+      "D6. When an estimator migrates to a new community, check which sample counts and step sizes were analyzed and which were chosen empirically (39:19–39:45, 41:44–43:35).",
+      "D7. Explain an evaluation-only oracle with a physical measurement example, then use the same example to motivate sample selection (4:41–5:54, 9:08–11:03).",
+      "D8. Try new sampling directions when a coordinate stencil stalls on a plateau and check whether progress resumes (50:24–51:35)."
+    ],
+    "coauthors": "",
+    "quotes": [
+      {
+        "text": "I don't actually care to approximate the function everywhere and just want to find the minimum",
+        "t": "11:03"
+      },
+      {
+        "text": "this is where randomness helps but you can do randomness in different ways",
+        "t": "50:37"
+      }
+    ]
+  },
+  {
+    "id": "T005",
+    "year": "2022",
+    "title": "Overview of adaptive optimization methods for stochastic oracles",
+    "read_level": "full",
+    "contribution": "Scheinberg proposes specifying an oracle by its attainable accuracy–reliability pairs and their costs. She links that specification to classical adaptive algorithms and answers questions about the damage from bad estimates, saddle escape and when to rebuild a search direction (13:01–16:51, 29:28–36:18, 39:17–45:18, 54:11–57:55).",
+    "problem_entry": "She says the line of work began outside stochastic optimization. She challenges the usual differentiable, unbiased sample-loss setup and argues that a variance bound matters through its effect on step size, work per iteration and robustness. For classification, the finite-sample misclassification rate jumps as points change labels even when the population objective can be smooth (2:16–4:58, 6:02–12:15, 19:56–22:16).",
+    "key_idea": "Specify each oracle by feasible pairs of error tolerance M and failure probability δ and give each feasible pair a cost. The outer algorithm requests that accuracy and reliability, and the implementation may choose how to deliver them. She places line search, trust region and cubic regularization in a common model–step–acceptance loop and changes the acceptance criterion when estimates have an irreducible error floor (13:01–16:51, 29:28–35:18, 53:20–53:37).",
+    "assumptions": "Sample averaging with a variance bound gives one way to deliver a requested pair, via Chebyshev. Finite differences of noisy values give another, with bias and a noise–radius tradeoff that limits attainable accuracy. She calls the joint success requirement above one half a rough summary with extra conditions. For the line-search result discussed near the end, she describes a function-error floor and subexponential control of large errors because a false acceptance can undo progress (12:28–12:55, 17:04–18:52, 22:30–25:28, 49:22–50:37, 51:58–53:37).",
+    "proof_devices": [
+      "Uses a date setup as the model proposing a step and friends checking the date as function estimates. The four cases distinguish a sound decision, rejecting a bad proposal, rejecting a good proposal, and accepting a damaging step (36:30–39:53).",
+      "Pictures the logarithm of the adaptive step parameter as a random walk. Below a threshold it should tend to move upward. Returns to that scale, together with a count of good and bad iterations, yield the iteration bound in her sketch (42:46–45:18)."
+    ],
+    "experiments": "In the sigmoid example she averages analytic sample gradients over 100 samples and compares with finite differences. As the sigmoid steepens, the value estimates stay close and the averaged analytic gradients become much more variable than the finite-difference estimates in the illustration (25:39–28:54). In the results overview she reports deterministic-order iteration complexity for the cases summarized with exact function values and stochastic derivative information, with a constant that worsens as success becomes less likely (45:46–47:27).",
+    "positioning": "She starts from the Bottou–Curtis–Nocedal variance model and asks what its terms imply for allowable steps. She describes lower variance as opening the door to tools such as L-BFGS. She notes that cubic regularization has an optimal rate in the nonconvex comparison she discusses and expresses reservations about its practicality. She also considers exact line search impractical for the stochastic setting of the talk (8:00–10:57, 11:43–12:15, 34:57–36:01, 56:18–57:19).",
+    "writing": "She explains the variance problem, introduces the oracle specification, gives two constructions, then teaches the shared classical algorithm and the stochastic analysis. She invites questions along the way and corrects the exact-oracle slide aloud to zero error and zero failure probability (10:57–11:34, 13:01–25:28, 29:16–36:23, 45:27–46:29).",
+    "limits_future": "She identifies recomputing the model after rejection as a design choice and asks whether there is a smarter update. With irreducible noise, she discusses a stopping neighborhood determined by the available accuracy (32:03–32:30, 41:51–42:24).\nQ&A (interleaved). She distinguishes the algorithm’s required guarantee from the implementation that supplies it and says some analyses allow arbitrary gradient failures while requiring extra control on function estimates. For the line-search direction, she recalls an angle condition with the gradient and explicitly hedges the exact hypotheses (12:28–12:55, 15:42–16:51, 47:35–48:18). She confirms that the cubic method can use a stochastic Hessian and that the analysis then presented uses exact function values (35:29–36:18).\nQ&A (closing). She says she has not studied combining this analysis with noise-driven strict-saddle escape. Whether the two mechanisms can work together may depend on where the oracle noise floor stalls progress relative to the saddle neighborhood (54:11–55:53). On practical line search, she explains carrying the previous step-size parameter forward, asks whether to shrink the step or rebuild the direction on a failed unit step, and says their analysis assumes immediate recomputation for tractability. She floats delayed recomputation while describing its analysis as messier (56:00–57:55).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Stated evidence and Research Taste mark 1. She defines feasible accuracy–reliability pairs, assigns costs to queries and explains why the algorithm must account for unattainable accuracies.",
+        "pages": "13:01–16:51, 23:20–25:28, 49:22–51:55"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Stated evidence for Heuristics 5 and 8 and Research Taste marks 3 and 8. She puts three classical methods in the same loop, identifies the role of the oracle requirement and describes adjusting the acceptance criterion under bias.",
+        "pages": "29:28–35:18, 48:52–49:10, 53:20–53:37"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Stated qualification on the line-search implementation. She attributes immediate direction recomputation to ease of analysis and raises delayed recomputation as an alternative in Q&A.",
+        "pages": "56:53–57:55"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Stated evidence for Research Taste marks 2 and 7, and partial support for Heuristic 4. She explains the step-size random walk, reports deterministic-order iteration complexity and distinguishes expectation from high-probability results. She prices individual oracle requests separately.",
+        "pages": "15:21–15:40, 42:46–45:18, 47:11–47:27, 50:37–50:56"
+      },
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "The sigmoid example illustrates the premise of Heuristic 3. The higher per-iteration cost of finite differences may buy lower variance. She argues for quantifying that tradeoff using step sizes and convergence.",
+        "pages": "25:17–28:54"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "D1. For an expected loss, sketch the sample and population objectives before deciding whether differentiating the sample loss gives a usable oracle (19:56–22:16).",
+      "D2. List feasible accuracy–reliability pairs and their costs before selecting an implementation for each oracle used by the outer loop (13:01–16:51).",
+      "D3. Check how a function-value error propagates through the finite-difference divisor, then put the best attainable accuracy into the convergence statement (23:20–25:05, 41:51–42:24).",
+      "D4. Enumerate the quality of the model and the function estimates separately, and identify which cases lose an iteration and which can increase the objective (36:30–41:58).",
+      "D5. Increase the steepness of a sample loss to test how each gradient estimator responds while tracking the quality of the underlying function estimates (25:39–28:54).",
+      "D6. Evaluate the savings from a noisier estimate against its effect on step length and the usefulness of curvature updates (8:05–12:15).",
+      "D7. Teach the common model–step–acceptance loop first and then show how each method sets its step scale and checks reduction (29:28–35:18).",
+      "D8. When re-estimation makes a proof tractable, record the role of that assumption and identify which bounds would have to change if the model were reused (56:53–57:55)."
+    ],
+    "coauthors": "",
+    "quotes": [
+      {
+        "text": "So basically the assumption will be on the set S0 and S1, which is the set of pairs over which the oracle is implementable.",
+        "t": "15:12"
+      },
+      {
+        "text": "I mean, we are assuming you recompute because it's easier to analyze this way, but we can step back 10 times and then recompute.",
+        "t": "57:47"
+      }
+    ]
+  }
+]

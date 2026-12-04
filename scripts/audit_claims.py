@@ -96,6 +96,18 @@ for or coordinate with them. You see only this packet. Rules:
   with exactly one entry per item, in order. Nothing else."""
 
 
+TALK_RULE = """- A talk (a recording; its id starts with T) is cited by time instead: `cite.times` (M:SS) against the times its card
+  gives from the transcript; "pages" below then means those times.
+"""
+
+
+def brief_for(items: list[dict]) -> str:
+    """审计说明：包里有带时间的演讲引用时才加一条演讲的说法（没有时与以前逐字相同）。"""
+    if not any(i.get("cite", {}).get("times") for i in items):
+        return BRIEF
+    return BRIEF.replace("- Verdicts:", TALK_RULE + "- Verdicts:", 1)
+
+
 def claims_in(text: str, mem: Member, rel: str) -> list[dict]:
     prose = prose_lines(text)
     heads = heading_at(prose)
@@ -107,7 +119,8 @@ def claims_in(text: str, mem: Member, rel: str) -> list[dict]:
             if cid[0] not in mem.letters or DOI_PREFIX_RE.search(line[max(0, m.start() - 24):m.start()]):
                 continue
             spec = m.group("pages") or m.group("zh") or ""
-            if not spec:
+            times = m.group("times") or ""  # 演讲（T 编号）按时间引
+            if not spec and not times:
                 prev = m.end()
                 continue
             clause = line[prev:m.start()].strip(" ;,[(（")
@@ -116,7 +129,8 @@ def claims_in(text: str, mem: Member, rel: str) -> list[dict]:
                 lead = re.sub(r"\s+", " ", line[:m.start()]).strip()
                 clause = (lead[-280:] if len(lead) > 280 else lead).strip(" ;,[(")
             out.append({"file": rel, "line": no, "section": heads[no - 1], "claim": clause,
-                        "cite": {"id": cid, "pages": spec, "tr": bool(re.search(r"\bTR\b", m.group("gap") or ""))},
+                        "cite": {"id": cid, "pages": spec, "tr": bool(re.search(r"\bTR\b", m.group("gap") or "")),
+                                 **({"times": times} if times else {})},
                         "line_text": line.strip()})
             prev = m.end()
     return out
@@ -169,8 +183,15 @@ def card_text(mem: Member, cid: str) -> dict:
 def claim_key(c: dict) -> tuple[str, str, str]:
     """一条声明的身份：规整后的分句 + 卡片 ID + 页码（行号和所在文件不算：原样搬动的声明不是新声明）。"""
     words = re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", c["claim"])).strip().casefold()
-    pages = re.sub(r"\s+", "", c["cite"]["pages"]).replace("–", "-").replace("—", "-")
+    pages = re.sub(r"\s+", "", c["cite"]["pages"] or c["cite"].get("times", "")).replace("–", "-").replace("—", "-")
     return words, c["cite"]["id"], pages
+
+
+def where(cite: dict, tr: bool = True) -> str:
+    """报告里引用的位置：论文 "pp. 3–5"（tr 时读的是报告版写 "TR pp. …"），演讲 "at 12:34"。"""
+    if cite.get("times"):
+        return f"at {cite['times']}"
+    return f"{'TR ' if tr and cite.get('tr') else ''}pp. {cite['pages']}"
 
 
 def old_claim_keys(mem: Member, files: list[str], since: str) -> tuple[set, str]:
@@ -229,7 +250,7 @@ def write_report(mem: Member, packet: dict, merged: dict, date: str) -> tuple[Pa
         # 声明里的 markdown 链接只留文字：锚点在报告文件里不存在，会被 check_links.py 判成断链
         claim = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", it["claim"]).replace("|", "\\|")
         rows.append(f"| {k} | {it['file']}:{it['line']} | {claim[:160]}{'…' if len(claim) > 160 else ''} "
-                    f"| {it['cite']['id']} {'TR ' if it['cite'].get('tr') else ''}pp. {it['cite']['pages']} "
+                    f"| {it['cite']['id']} {where(it['cite'])} "
                     f"| {it['card'].get('read_level') or '?'} | {av.votes_cell(r)} | **{verdict}** | {reason[:220]} |")
     since = (f", only claims new or changed since {packet['since']}: "
              + ", ".join(f"{f} {c}" for f, c in packet.get("pool_by_file", {}).items())) if packet.get("since") else ""
@@ -243,7 +264,7 @@ def write_report(mem: Member, packet: dict, merged: dict, date: str) -> tuple[Pa
             f"- Gate: unsupported must be 0 before delivery; each partial is listed for a human look.\n\n"
             "| k | where | claim (clause before the citation) | cited | card level | auditors | final | reason |\n"
             "|---|---|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
-    acts = [f"- k={k}: {items[k]['file']}:{items[k]['line']} [{items[k]['cite']['id']} pp. {items[k]['cite']['pages']}] — {vs[k]['reason']}"
+    acts = [f"- k={k}: {items[k]['file']}:{items[k]['line']} [{items[k]['cite']['id']} {where(items[k]['cite'], tr=False)}] — {vs[k]['reason']}"
             for k in sorted(items) if vs[k]["verdict"] in ("unsupported", "partial")]
     if acts:
         head += "\n**To act on** (unsupported: correct the claim or the citation; partial: narrow the claim or add the card that supports it):\n\n" + "\n".join(acts) + "\n"
@@ -302,13 +323,13 @@ def main():
         packet = {"member": mem.slug, "name": mem.name, "team": cfg.get("team", team.name), "date": a.date,
                   "files": files, "n": len(items), "seed": a.seed, "per_id": a.per_id, "pool": pool,
                   "pool_by_file": by_file, **({"since": since} if since else {}),
-                  "packet_id": av.packet_id(items), "brief": BRIEF, "items": items}
+                  "packet_id": av.packet_id(items), "brief": brief_for(items), "items": items}
         out = Path(a.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(packet, ensure_ascii=False, indent=1), encoding="utf-8")
         if a.list:
             for i in items:
-                print(f"{i['k']:>3}. {i['file']}:{i['line']} [{i['cite']['id']} pp. {i['cite']['pages']}] "
+                print(f"{i['k']:>3}. {i['file']}:{i['line']} [{i['cite']['id']} {where(i['cite'], tr=False)}] "
                       f"({i['card'].get('read_level') or 'no card'}) {i['claim'][:140]}")
         print(f"✅ packet: {out} · {len(items)} claims (pool {pool}"
               + (f", new or changed since {since}: " + ", ".join(f"{f} {c}" for f, c in by_file.items()) if since else "")

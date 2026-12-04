@@ -158,7 +158,7 @@ function minePrompt(m) {
   return `${ctx(m)}
 
 Your job (MINE): aggregate every card into a synthesis note. Do not edit SKILL.md.
-0. Gate first. Run python3 ${REPO}/scripts/verify_card_quotes.py ${SK}. If any quote is NOT FOUND, STOP: write nothing, and return blocked=true with the count in blocked_reason and 0 / [] / "" in the other fields (synthesis waits until every quote is exact; the team-read Gate or a manual fix comes first). Otherwise run python3 ${REPO}/scripts/mark_read_from_cards.py ${SK} so that INDEX.md's Read column is current.
+0. Gate first. Run python3 ${REPO}/scripts/verify_card_quotes.py ${SK}. If any quote is NOT FOUND or has a TIME problem (a talk quote whose "t" is missing or off; the script then exits 1), STOP: write nothing, and return blocked=true with the count in blocked_reason and 0 / [] / "" in the other fields (synthesis waits until every quote is exact; the team-read Gate or a manual fix comes first). Otherwise run python3 ${REPO}/scripts/mark_read_from_cards.py ${SK} so that INDEX.md's Read column is current.
 1. Load all ${CARDS}/*.digest.json with python. Compute: cards by read level; per "Method N" the number of distinct cards giving evidence / variant / contradiction; all new_pattern_candidates, clustered by meaning (merge synonyms by reading them, not by string match); proof devices and transferable techniques clustered the same way; coauthor frequencies by period; topics by 5-year period.
 2. Open the card .md files behind every candidate cluster with ≥2 cards and every contradiction, and check that the cards really support the claim.
 3. Decide, applying the four-way validation strictly:
@@ -238,7 +238,7 @@ ${round > 1 ? 'After the first fix round some gates still fail.' : FROM > 2 ? 'T
 Your job (FIX${round > 1 ? ', round ' + round : ''}): verify each finding yourself (reviewers can be wrong), then apply every finding you confirm: blockers and majors always, minors when cheap. ${DISCLAIMER_RULE} Keep the first-activation disclaimer quoted; it is the skill’s own statement. Replace an unverifiable source quotation with an exact quote from the text, or remove its quotation marks and mark it as a paraphrase with its page. Failing quotes inside cards: fix them in both the .md card and the .digest.json. Bulk without guidance: cut it or move it to 09-evidence-ledger.md under the matching anchor. Do not delete evidence outright and do not touch the pre-synthesis copy ${backupDescription(m)}.
 Then run every gate and report each in gates (name, command, passed, detail):
 - quality_check: python3 ${REPO}/scripts/quality_check.py ${SK}/SKILL.md → 12/12
-- quotes: python3 ${REPO}/scripts/verify_card_quotes.py ${SK} → all exact
+- quotes: python3 ${REPO}/scripts/verify_card_quotes.py ${SK} → exit 0 (all exact, no TIME problem)
 - ledger: ${ledgerGate(m)} → exit 0 and no "✗" line (anchors resolve and evidence from the matching backups is preserved)
 - citations: python3 ${REPO}/scripts/check_citations.py ${SK} → 0 problems
 - links: python3 ${REPO}/scripts/check_links.py ${SK} → 0 broken

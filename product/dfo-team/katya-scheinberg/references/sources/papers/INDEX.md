@@ -7,6 +7,7 @@
 > Role: `core` (full card) · `contrast` · `supplement` (short card) · `background` (no card) · `skip` (not research: patent, talk, duplicate).
 > Read: `—` not read · `abstract` card from abstract only · `skimmed` short card · `carded` full card (see `../../research/07-paper-cards.md`).
 > PDFs and extracted text are git-ignored (copyright); only this index is committed.
+> Talks (`T###`): recordings where the researcher speaks. Full text `txt` = a caption transcript with `[[t M:SS]]` markers written by `scripts/acquire_talks.py` (git-ignored like the PDFs) · Source `captions` (uploaded track) / `auto-captions` (speech recognition) / `manual` (supplied by hand) · Pages = length in minutes · `no-oa` = no usable caption track (supply a transcript with `acquire_talks.py --file`).
 
 | # | ID | Year | Title | Venue | Cites | Kind | Source | Full text | Pages | Role | Read |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -148,5 +149,11 @@
 | 136 | B004 | 2011 | Derivation of Error Bounds for Quadratic Regression (01/27/2011) — addendum to Introduction to Derivative-Free Optimization | book material | — | book-addendum | manual | txt | 2 | supplement | carded |
 | 137 | B005 | 2010 | Review of Introduction to Derivative-Free Optimization (Mathematics of Computation 79(271), 2010) | book material | — | review | manual | txt | 3 | supplement | carded |
 | 138 | B006 | 2011 | Review of Introduction to Derivative-Free Optimization (SIAM Review 53(2), 2011, book reviews) | book material | — | review | manual | txt | 2 | supplement | carded |
+| 139 | T001 | 2026 | Subject to: Katya Scheinberg | Subject to (video podcast interview) | — | interview | auto-captions | txt | 125 min | core | carded |
+| 140 | T002 | 2026 | On Complexity of Deterministic Model Based Derivative Free Optimization Methods | ICM 2026 invited section lecture | — | talk | auto-captions | txt | 40 min | core | carded |
+| 141 | T003 | 2025 | Introduction to derivative-free and zeroth order optimization I | Aisenstadt Chair lectures, CRM Montreal (21 May 2025) | — | talk | auto-captions | txt | 85 min | core | carded |
+| 142 | T004 | 2025 | A study of stochastic and noisy oracles in unconstrained continuous optimization | Aisenstadt Chair lectures, CRM Montreal (30 May 2025) | — | talk | auto-captions | txt | 69 min | core | carded |
+| 143 | T005 | 2022 | Overview of adaptive optimization methods for stochastic oracles | MICDE Winter 2022 Seminar Series, University of Michigan | — | talk | captions | txt | 59 min | core | carded |
+| 144 | T006 | 2019 | Recent advances in Derivative-Free Optimization and its connection to reinforcement learning | IPAM workshop: Machine Learning for Physics and the Physics of Learning 2019, Workshop I | — | talk | auto-captions | txt | 52 min | core | carded |
 
-132 works + 6 book-material items (B001–B006) · txt 91 · pdf 0 · no-oa 47
+144 rows = 132 works + 6 book-material items (B001–B006) + 6 talks (T001–T006) · txt 97 · pdf 0 · no-oa 47

@@ -59,6 +59,11 @@
 # 6. Old-ledger evidence and the file boundary between SKILL.md and the ledger.
 # 7. Claim audit, disputes, adjudication and --since.
 # 8. Reading status and resume inventory, HTTP 429 handling, page markers and Answer Standard paths.
+# 9. Talks (T### recordings), offline with a fake yt-dlp: download_subtitles.sh's fallback order and new-file detection
+#    (the bug fixed in nuwa v2.0.2); srt_to_transcript.py --timestamps; acquire_talks.py (track choice, no translated
+#    track, --file); acquire_fulltexts.py's talk rows; the t batch; verify_card_quotes.py (bracketed corrections, the time
+#    check); check_citations.py's time citations; check_ledger.py's time units; team_status.py's Talks column;
+#    validate_works.py's T rows; the talk prompts of team-read.js and team-increment.js.
 # Dry runs leave the repo unchanged; the temporary fixture directory is removed on exit.
 # Exit code: the number of failed checks (0 = all passed).
 set -u
@@ -1480,6 +1485,339 @@ python3 -X utf8 scripts/answer_standard.py --check "$TMP/answer-std" > "$TMP/as4
 if [ "$a1 $a2 $a3 $a4" = "2 2 1 0" ] && grep -q '✗ 1' "$TMP/as1.txt" && grep -q '^  ✗ ' "$TMP/as3.txt" && grep -q '跳过 1' "$TMP/as4.txt"; then
   ok "answer_standard.py: a missing path exits 2 (--check, --words), a SKILL.md named without a known type is ✗, a directory scan skips it"
 else bad "answer_standard.py: exits --check missing $a1, --words missing $a2, named file without type $a3, directory scan $a4 (expected 2 2 1 0)"; tail -n 2 "$TMP/as1.txt" "$TMP/as3.txt" | sed 's/^/    /'; fi
+
+echo "9. talks (offline, no tokens): subtitles, transcripts, talk rows, t batches, quotes, time citations, coverage, prompts"
+TK="$TMP/talks"
+mkdir -p "$TK/subs"
+# P9a: download_subtitles.sh with a fake yt-dlp that has only an original-language automatic track (en-orig). An old
+# subtitle already in the output folder must not be taken for the new one (the v2.0.1 script's third attempt did that).
+cat > "$TK/fake-ytdlp" <<'EOF'
+#!/bin/bash
+mode=""; langs=""; out=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --write-subs|--write-auto-subs) mode="$1" ;;
+    --sub-langs) shift; langs="$1" ;;
+    -o) shift; out="$1" ;;
+    --list-subs) echo "fake: en-orig (automatic)"; exit 0 ;;
+  esac
+  shift
+done
+if [ "$mode" = "--write-auto-subs" ] && [[ ",$langs," == *",en-orig,"* ]]; then
+  printf 'WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nhello world\n' > "$out.en-orig.vtt"
+fi
+# FAKE_MANUAL="en,zh-Hans": uploaded tracks in these languages; like yt-dlp, every requested one that exists is written
+if [ "$mode" = "--write-subs" ] && [ -n "${FAKE_MANUAL:-}" ]; then
+  for lg in $(echo "$langs" | tr ',' ' '); do
+    [[ ",$FAKE_MANUAL," == *",$lg,"* ]] && printf 'WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nhi\n' > "$out.$lg.vtt"
+  done
+fi
+exit 0
+EOF
+printf '1\n00:00:00,000 --> 00:00:01,000\nold\n' > "$TK/subs/old-talk.en.srt"
+out=$(YTDLP="bash $TK/fake-ytdlp" bash scripts/download_subtitles.sh "https://example.org/v/1" "$TK/subs" 2>&1); rc=$?
+if [ $rc -eq 0 ] && grep -q 'en-orig.vtt' <<<"$out" && grep -q '原声识别' <<<"$out" && ! grep -q 'old-talk' <<<"$out" \
+   && [ "$(ls "$TK/subs" | wc -l)" -eq 2 ]; then
+  ok "download_subtitles.sh: no uploaded track -> the en-orig automatic track, reported as new; the old file in the folder is not taken for it"
+else bad "download_subtitles.sh (exit $rc): $(tail -2 <<<"$out" | tr '\n' ' ')"; fi
+out=$(YTDLP="bash $TK/fake-ytdlp" bash scripts/download_subtitles.sh "https://example.org/v/2" "$TK/subs2" de 2>&1); rc=$?
+if [ $rc -eq 1 ] && grep -q '未找到' <<<"$out"; then ok "download_subtitles.sh: no track in the languages asked for (de) -> exit 1"
+else bad "download_subtitles.sh with languages de: exit $rc, expected 1"; fi
+out=$(FAKE_MANUAL="en,zh-Hans" YTDLP="bash $TK/fake-ytdlp" bash scripts/download_subtitles.sh "https://example.org/v/3" "$TK/subs3" zh-Hans,en 2>&1); rc=$?
+if [ $rc -eq 0 ] && grep -q 'zh-Hans.vtt' <<<"$out"; then ok "download_subtitles.sh: two uploaded tracks downloaded at once -> the first language asked for (zh-Hans before en)"
+else bad "download_subtitles.sh language order (exit $rc): $(tail -1 <<<"$out")"; fi
+
+r=$(python3 -X utf8 - "$REPO/scripts" "$TK" <<'PY' 2>&1
+import argparse, contextlib, io, json, math, os, subprocess, sys
+from pathlib import Path
+scripts, tk = Path(sys.argv[1]), Path(sys.argv[2])
+sys.path.insert(0, str(scripts))
+probs = []
+def want(cond, msg):
+    if not cond:
+        probs.append(msg)
+def quiet(fn, *a):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+        return fn(*a)
+
+# --- srt_to_transcript: YouTube-style rolling lines, tags, entities, an MM:SS.mmm cue
+import srt_to_transcript as st
+vtt = ("WEBVTT\nKind: captions\nLanguage: en\n\n"
+       "00:00:00.000 --> 00:00:02.000 align:start position:0%\n \nhello<00:00:00.500><c> world</c>\n\n"
+       "00:00:02.000 --> 00:00:02.010 align:start position:0%\nhello world\n \n\n"
+       "00:00:02.010 --> 00:00:05.000 align:start position:0%\nhello world\nthis is &amp; that.\n\n"
+       "01:05.000 --> 01:07.000\nlater words.\n")
+got = st.timestamped(vtt, True)
+want(got == "[[t 0:00]]\nhello world this is & that.\n\n[[t 1:05]]\nlater words.", f"timestamped(): {got!r}")
+want(st.clean_vtt(vtt) == "hello world this is & that.\n\nlater words.", f"clean_vtt(): {st.clean_vtt(vtt)!r}")
+want(st.last_cue_end(vtt) == 67.0, f"last_cue_end(): {st.last_cue_end(vtt)}")
+BOM = chr(0xFEFF)
+got = st.timestamped(BOM + "1\n00:00:00,000 --> 00:00:02,000\nhello there.\n", False)
+want(got == "[[t 0:00]]\nhello there.", f"timestamped() on an SRT with a BOM: {got!r}")
+got = st.timestamped(BOM + "WEBVTT\n\nSTYLE\n::cue { color: red }\n\n00:00:01.000 --> 00:00:02.000\nstyled cue.\n", True)
+want(got == "[[t 0:01]]\nstyled cue.", f"timestamped() on a VTT with a BOM and a STYLE block: {got!r}")
+
+# --- a member with papers and talks
+team = tk / "product" / "demo-team"
+sk = team / "ada-example"
+for d in ("references/sources/publications", "references/sources/papers/txt", "references/research/cards"):
+    (sk / d).mkdir(parents=True, exist_ok=True)
+(team / "team.json").write_text(json.dumps({"team": "demo-team", "roundtable": "demo-roundtable", "language": "en",
+    "members": [{"slug": "ada-example", "name": "Ada Example", "surname": "Example"}]}), encoding="utf-8")
+(sk / "SKILL.md").write_text("---\nname: ada-example\n---\n# Ada Example\n", encoding="utf-8")
+def row(i, title, kind, urls, **kw):
+    return {"id": i, "title": title, "authors": "Ada Example", "venue": "Example venue", "year": 2024, "cites": None,
+            "doi": None, "arxiv": None, "urls": urls, "kind": kind, "dup_of": None, "sources": ["fixture"], **kw}
+works = {"researcher": "Ada Example", "works": [
+    row("S001", "A trust region method for examples", "journal", []),
+    row("S002", "Plenary talk abstract listed on Scholar", "talk", []),
+    row("T001", "Trust regions in practice", "talk", ["https://www.youtube.com/watch?v=AAAAAAAAAAA"]),
+    row("T002", "Ein Vortrag", "interview", ["https://www.youtube.com/watch?v=BBBBBBBBBBB"]),
+    row("T003", "Podcast interview", "interview", [])]}
+wp = sk / "references/sources/publications/works.json"
+wp.write_text(json.dumps(works, indent=1), encoding="utf-8")
+import acquire_fulltexts as q
+(sk / "references/sources/papers/txt" / f"{q.slug(works['works'][0])}.txt").write_text(
+    "[[page 1]]\nWe trust the model only inside a region.\n", encoding="utf-8")
+
+# --- acquire_talks with a fake yt-dlp (run() replaced): T001 has an uploaded-free video with en + en-orig automatic
+# tracks and a machine-translated zh-Hans; T002's speech is German and offers only translated English
+import acquire_talks as at
+T001_VTT = ("WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nthank you for the introduction.\n\n"
+            "00:01:02.000 --> 00:01:05.000\nthe trust region radius tells you how much to believe the model.\n\n"
+            "00:01:30.000 --> 00:01:34.000\nso we use the elle bfgs update in the inner loop.\n\n"
+            "00:02:00.000 --> 00:02:05.000\nany questions?\n")
+META = {"AAAAAAAAAAA": {"id": "AAAAAAAAAAA", "title": "Trust regions in practice - Ada Example", "duration": 125,
+                        "channel": "Example Institute", "upload_date": "20240301", "language": "en", "subtitles": {},
+                        "automatic_captions": {"en": [], "en-orig": [], "zh-Hans": []}},
+        "BBBBBBBBBBB": {"id": "BBBBBBBBBBB", "title": "Ein Vortrag", "duration": 600, "language": "de", "subtitles": {},
+                        "automatic_captions": {"en": [], "de-orig": []}}}
+calls = []
+def fake_run(cmd, timeout=300):
+    calls.append(cmd)
+    url = cmd[-1]
+    if "--version" in cmd:
+        return subprocess.CompletedProcess(cmd, 0, stdout=b"2026.11.23", stderr=b"")
+    vid = url.rsplit("=", 1)[-1]
+    if "-J" in cmd:
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(META[vid]).encode(), stderr=b"")
+    if "--write-auto-subs" in cmd or "--write-subs" in cmd:
+        code = cmd[cmd.index("--sub-langs") + 1]
+        out = cmd[cmd.index("-o") + 1]
+        if vid == "AAAAAAAAAAA" and code == "en-orig" and "--write-auto-subs" in cmd:
+            Path(f"{out}.en-orig.vtt").write_text(T001_VTT, encoding="utf-8")
+        return subprocess.CompletedProcess(cmd, 0, stdout=b"", stderr=b"")
+    return subprocess.CompletedProcess(cmd, 1, stdout=b"", stderr=b"")
+at.run = fake_run
+os.environ["YTDLP"] = "fake-ytdlp"
+want(at.choose_track({"subtitles": {"en": []}, "automatic_captions": {"en-orig": []}}, ["en"]) == ("manual", "en"),
+     "choose_track: an uploaded track must win over automatic captions")
+want(at.choose_track(META["BBBBBBBBBBB"], ["en"]) is None, "choose_track: a German talk's English automatic track is a translation")
+def main(argv):
+    sys.argv = ["acquire_talks.py"] + argv
+    try:
+        quiet(at.main)
+    except SystemExit as e:
+        return e.code
+    return 0
+rc = main([str(sk), "--date", "2026-12-03"])
+want(rc == 0, f"acquire_talks.py exit {rc}, expected 0 (no-captions and no-video are not errors)")
+t1 = sk / "references/sources/papers/txt" / f"{q.slug(works['works'][2])}.txt"
+want(t1.exists(), f"acquire_talks.py did not write {t1.name}")
+text = t1.read_text(encoding="utf-8") if t1.exists() else ""
+for s in ("# Captions: auto (en-orig)", "# Duration: 2:05", "# URL: https://www.youtube.com/watch?v=AAAAAAAAAAA",
+          "[[t 0:01]]", "[[t 1:02]]", "[[t 2:00]]"):
+    want(s in text, f"T001 transcript lacks {s!r}")
+want(not any("zh-Hans" in c for c in calls), "acquire_talks.py asked for the machine-translated zh-Hans track")
+want((sk / "references/sources/talks" / f"{q.slug(works['works'][2])}.en-orig.vtt").exists(), "raw caption file not kept in talks/")
+w = {x["id"]: x for x in json.loads(wp.read_text(encoding="utf-8"))["works"]}
+want(w["T001"].get("talk", {}).get("captions") == "auto" and w["T001"]["talk"].get("duration_s") == 125,
+     f"works.json T001 talk key: {w['T001'].get('talk')}")
+want("talk" not in w["T002"], "T002 (only a translated track) must stay without a transcript")
+srt = tk / "t003.srt"
+# the same words at 5:00 and 10:00; the last cue starts at 12:00 and runs to 16:00 (the length of the talk)
+srt.write_text("1\n00:00:00,000 --> 00:00:03,000\nIn this interview I talk about simplex.\n\n"
+               "2\n00:05:00,000 --> 00:05:04,000\nthe key idea is pricing.\n\n"
+               "3\n00:06:00,000 --> 00:06:04,000\na different remark.\n\n"
+               "4\n00:10:00,000 --> 00:10:04,000\nthe key idea is pricing.\n\n"
+               "5\n00:12:00,000 --> 00:16:00,000\nthanks for listening everyone.\n", encoding="utf-8")
+rc = main([str(sk), "--date", "2026-12-03", "--file", f"T003={srt}"])
+t3 = sk / "references/sources/papers/txt" / f"{q.slug(works['works'][4])}.txt"
+want(rc == 0 and t3.exists() and "# Captions: supplied" in t3.read_text(encoding="utf-8")
+     and "# Duration: 16:00" in t3.read_text(encoding="utf-8"), f"--file T003: exit {rc}")
+want(main([str(sk), "--file", f"S001={srt}"]) == 1, "--file on a non-T row must exit 1")
+marked = tk / "marked.txt"
+marked.write_text("# Duration: 45:00\n[[t 0:00]]\nhello\n\n[[t 40:00]]\nbye\n", encoding="utf-8")
+body, dur, _ = quiet(at.from_file, marked)
+want(dur == 2700 and body.startswith("[[t 0:00]]"), f"from_file on a marked transcript: duration {dur}, expected 2700 from '# Duration'")
+
+# --- acquire_fulltexts: talk rows (no network: any request fails the test)
+def no_net(*a, **k):
+    raise AssertionError("network call")
+q.http_get = no_net
+try:
+    quiet(q.run, sk, wp, 0.0, set(), False)
+except AssertionError as e:
+    probs.append(f"acquire_fulltexts.run made a network call ({e})")
+idx = (sk / "references/sources/papers/INDEX.md").read_text(encoding="utf-8")
+rows = {r["ID"]: r for r in [dict(zip(q.INDEX_HEADER, [c.strip() for c in l.split("|")[1:-1]])) for l in idx.splitlines()
+                              if l.startswith("| ") and not l.startswith("| #")]}
+want(rows.get("T001", {}).get("Pages") == "3 min" and rows["T001"]["Full text"] == "txt" and rows["T001"]["Source"] == "auto-captions",
+     f"INDEX T001: {rows.get('T001')}")
+want(rows.get("T003", {}).get("Pages") == "16 min" and rows["T003"]["Source"] == "manual", f"INDEX T003: {rows.get('T003')}")
+want(rows.get("T002", {}).get("Full text") == "no-oa", f"INDEX T002: {rows.get('T002')}")
+want(rows.get("S002", {}).get("Role") == "skip" and rows.get("T001", {}).get("Role") != "skip", "roles: S002 (a talk listed on Scholar) skip, T rows not")
+want("Talks (`T###`)" in idx and "+ 3 talks" in idx, "INDEX legend / count line for talks missing")
+
+# --- plan_reading_batches: one t batch, T rows core
+import plan_reading_batches as pb
+a = argparse.Namespace(core_ids="", skip_ids="", reread="", core_top=25, recent=2025, core_pages=110, supp_pages=220,
+                       abs_size=30, talk_minutes=180, no_abstract=False)
+res = quiet(pb.plan, sk, a, 1, [])
+tb = [b for b in res["batches"] if b["mode"] == "talk"]
+want(len(tb) == 1 and tb[0]["bid"] == "t01" and [p["id"] for p in tb[0]["papers"]] == ["T001", "T003"]
+     and tb[0]["papers"][0]["minutes"] == 3, f"talk batches: {[(b['bid'], [p['id'] for p in b['papers']]) for b in tb]}")
+want(any(p["id"] == "T002" for b in res["batches"] if b["mode"] == "abstract" for p in b["papers"]), "T002 (no transcript) not in an abstract batch")
+idx2 = {r["ID"]: r for r in pb.read_rows(sk / "references/sources/papers/INDEX.md")[0]}
+want(idx2["T001"]["Role"] == "core", f"T001 role {idx2['T001']['Role']}, expected core")
+
+# --- cards and quotes
+cards = sk / "references/research/cards"
+def card(i, lv, quotes):
+    return {"id": i, "year": "2024", "title": i, "read_level": lv, "contribution": "", "problem_entry": "", "key_idea": "",
+            "assumptions": "", "proof_devices": [], "experiments": "", "positioning": "", "writing": "", "limits_future": "",
+            "method_links": [], "new_pattern_candidates": [], "transferable": [], "coauthors": "", "quotes": quotes}
+good = [card("T001", "full", [{"text": "the trust region radius tells you how much to believe the model", "t": "1:02"},
+                              {"text": "so we use the [L-BFGS] update in the inner loop", "t": "1:31"}]),
+        card("T003", "full", [{"text": "I talk about simplex", "t": "0:00"},
+                              {"text": "the key idea is pricing", "t": "10:00"},          # the second occurrence
+                              {"text": "thanks for listening everyone", "t": "15:00"}])]   # last segment, to the end
+(cards / "t01.digest.json").write_text(json.dumps(good), encoding="utf-8")
+(cards / "t01.md").write_text("Batch intent: talks\n\n### T001 · Trust regions in practice\n\n### T003 · Podcast interview\n", encoding="utf-8")
+(cards / "c01.digest.json").write_text(json.dumps([card("S001", "full", [{"text": "We trust the model only inside a region", "page": 1}])]), encoding="utf-8")
+(cards / "c01.md").write_text("Batch intent: papers\n\n### S001 · A trust region method\n", encoding="utf-8")
+(cards / "a01.digest.json").write_text(json.dumps([card("T002", "metadata", [])]), encoding="utf-8")
+(cards / "a01.md").write_text("Abstract-level cards\n\n### T002 · Ein Vortrag\n", encoding="utf-8")
+def py(*args):
+    r = subprocess.run([sys.executable, "-X", "utf8", *args], capture_output=True, text=True, encoding="utf-8")
+    return r.returncode, r.stdout + r.stderr
+rc, out = py(str(scripts / "verify_card_quotes.py"), str(sk))
+want(rc == 0 and "NOT FOUND 0" in out, f"verify_card_quotes (good cards): exit {rc}: {out.strip()[:200]}")
+t2 = sk / "references/sources/papers/txt" / f"{q.slug(works['works'][3])}.txt"
+t2.write_text("Ein Vortrag ohne Zeitmarken.\n", encoding="utf-8")  # a T row's text without [[t]] markers
+bad = [card("T001", "full", [{"text": "any questions", "t": "0:10"}, {"text": "thank you for the introduction"}]),
+       card("T001", "full", [{"text": "这是一句编造的话", "t": "0:01"}]),                 # not in the captions at all
+       card("T002", "full", [{"text": "ohne Zeitmarken", "t": "0:05"}])]
+(cards / "t02.digest.json").write_text(json.dumps(bad), encoding="utf-8")
+rc, out = py(str(scripts / "verify_card_quotes.py"), str(sk))
+want(rc == 1 and "NOT FOUND 1" in out and "TIME problems 3" in out and "is off" in out and "missing" in out
+     and "no [[t M:SS]] markers" in out,
+     f"verify_card_quotes (an off time, a missing time, an invented non-Latin quote, a T text without markers): exit {rc}: {out.strip()[:400]}")
+(cards / "t02.digest.json").unlink()
+t2.unlink()
+rc, out = py(str(scripts / "mark_read_from_cards.py"), str(sk))
+
+# --- check_citations: time citations
+(sk / "SKILL.md").write_text("---\nname: ada-example\n---\n# Ada Example\n\n"
+    "She trusts the model locally [T001 1:02]; the radius [card T001, 1:02–1:30; S001 p. 1].\n"
+    "Too late [T001 9:00]. A page on a talk [T001 p. 2]. Unread talk [T002 0:30].\n"
+    "Benchmarks ran on a ThinkPad T490 laptop. A made-up recording [T490]. A mistyped talk (T013 at 12:34).\n"
+    "A talk row that duplicates a paper, cited by time [T005 0:30].\n", encoding="utf-8")
+w3 = json.loads(wp.read_text(encoding="utf-8"))
+w3["works"].append(row("T005", "Same as the paper", "talk", [], dup_of="S001"))
+wp.write_text(json.dumps(w3, indent=1), encoding="utf-8")
+rc, out = py(str(scripts / "check_citations.py"), str(sk), "--json")
+try:
+    rep = json.loads(out[out.index("{"):])
+    kinds = {}
+    for m in rep["members"]:
+        for k, v in m["problems"].items():
+            kinds[k] = kinds.get(k, 0) + len(v)
+except (ValueError, KeyError) as e:
+    kinds = {"unparsed": str(e)}
+want(kinds == {"time-range": 1, "page-on-talk": 1, "time-on-unread": 1, "unknown-id": 2, "time-on-paper": 1},
+     f"check_citations problems {kinds}, expected one each of time-range, page-on-talk, time-on-unread, time-on-paper "
+     "and two unknown-id ([T490], and T013 cited with a time; not the bare ThinkPad T490)")
+
+# --- check_ledger: a dropped time is a lost citation
+import check_ledger as cl
+got = cl.citations("x [T001 1:02–1:30; S001 p. 1] and [S001, 10:30] y")
+want(got == {"T001": {"1:02-1:30"}, "S001": {"1"}}, f"check_ledger.citations: {got}")
+
+# --- team_status: the Talks carded column appears only with T rows
+rc, out = py(str(scripts / "team_status.py"), str(team), "--coverage")
+want("Talks carded" in out and "| 2 / 3 |" in out, f"team_status --coverage: {out.strip()[:400]}")
+rc, out = py(str(scripts / "team_status.py"), str(team), "--no-quality")
+want("+ 3 talks" in out, "team_status progress: works cell lacks '+ 3 talks'")
+
+# --- validate_works: T rows
+w2 = json.loads(wp.read_text(encoding="utf-8"))
+w2["works"].append(row("T004", "Wrong kind", "journal", ["https://example.org/t4"]))
+p2 = tk / "bad-works.json"
+p2.write_text(json.dumps(w2), encoding="utf-8")
+rc, out = py(str(scripts / "validate_works.py"), str(wp))
+want(rc == 0, f"validate_works on the fixture: exit {rc}: {out.strip()[-200:]}")
+rc, out = py(str(scripts / "validate_works.py"), str(p2))
+want(rc == 1 and "kind must be talk or interview" in out, f"validate_works (T row of kind journal): exit {rc}")
+
+# --- no talk batch, no "talk" key (plans without talks stay as before); the audit brief names talks only when cited
+res2 = quiet(pb.plan, sk, a, 2, [])
+want("talk" not in res2["summary"]["batches"], f"plan without talk batches has a talk key: {res2['summary']['batches']}")
+import audit_claims as ac
+want(ac.brief_for([{"cite": {"id": "S001", "pages": "1"}}]) == ac.BRIEF
+     and "A talk" in ac.brief_for([{"cite": {"id": "T001", "pages": "", "times": "1:02"}}]), "audit brief: talk rule not conditional")
+
+print("\n".join(probs) or "track choice (uploaded > en-orig > same-language; no translated track); transcripts with "
+      "[[t M:SS]] and a header (BOM, STYLE block); --file (its duration kept); talk INDEX rows (Pages in minutes, captions "
+      "source, legend); a t batch; bracketed caption corrections and the time check (any occurrence, the last segment to "
+      "the end, a T text without markers, no loose match for a non-Latin quote); time citations (range, page on a talk, "
+      "unread, on a paper, a stray T490, a mistyped T id with a time); ledger time units; the Talks carded column; T rows "
+      "in validate_works; no talk key without talk batches; the audit brief's talk rule only for talk citations")
+sys.exit(1 if probs else 0)
+PY
+); rc=$?
+if [ $rc -eq 0 ]; then ok "talk tools: $r"; else bad "talk tools: $(head -1 <<<"$r")"; tail -n +2 <<<"$r" | head -8 | sed 's/^/    /'; fi
+
+# P9c: the talk prompts. team-read.js and team-increment.js carry the same TALK_TEXT; a talk batch's reader gets it in
+# both; find "talks" renders the find_talks.py / acquire_talks.py steps.
+r=$(node -e '
+const fs = require("fs")
+const get = f => { const t = fs.readFileSync(f, "utf8"); const i = t.indexOf("const TALK_TEXT = name => `"); return i < 0 ? "" : t.slice(i, t.indexOf("`", i + 30)) }
+const a = get("scripts/workflows/team-read.js"), b = get("scripts/workflows/team-increment.js")
+process.stdout.write(a && a === b ? "same" : "differ")')
+[ "$r" = "same" ] && ok "TALK_TEXT is the same in team-read.js and team-increment.js" || bad "TALK_TEXT differs between team-read.js and team-increment.js (or is missing)"
+python3 - "$TK" <<'PY'
+import json, sys
+from pathlib import Path
+tk = Path(sys.argv[1])
+a = json.load(open("scripts/workflows/examples/team-increment.args.json", encoding="utf-8"))
+a["find"] = ["talks"]
+for k in ("batch_files", "since", "what"):
+    a.pop(k, None)
+a["members"] = a["members"][:1]
+(tk / "inc.args.json").write_text(json.dumps(a), encoding="utf-8")
+(tk / "inc.answers.json").write_text(json.dumps({
+    "^find:": {"batch_file_ok": True, "batch_file": "$SCRATCH/b.json", "new_ids": ["T001"],
+               "batches": [{"bid": "t3-01", "mode": "talk", "papers": 1}], "problems": [], "searches_used": 0},
+    "^read:": {"cards_written": 1, "unreadable": [], "problems": []}}), encoding="utf-8")
+r = json.load(open("scripts/workflows/examples/team-read.args.json", encoding="utf-8"))
+r["members"] = r["members"][:1]
+for k in ("batches", "batch_files"):
+    r.pop(k, None)
+(tk / "read.args.json").write_text(json.dumps(r), encoding="utf-8")
+(tk / "read.answers.json").write_text(json.dumps({
+    "^plan:": {"file_exists": True, "batches": [{"bid": "t01", "mode": "talk", "papers": 2}], "already_carded": [],
+               "cards_no_digest": [], "problems": []}}), encoding="utf-8")
+PY
+node scripts/workflows/dry_run.mjs scripts/workflows/team-increment.js "$TK/inc.args.json" --answers "$TK/inc.answers.json" --quiet --out "$TK/inc-out" > /dev/null 2>&1; i1=$?
+node scripts/workflows/dry_run.mjs scripts/workflows/team-read.js "$TK/read.args.json" --answers "$TK/read.answers.json" --quiet --out "$TK/read-out" > /dev/null 2>&1; i2=$?
+if [ $i1 -eq 0 ] && [ $i2 -eq 0 ] && grep -q 'find_talks.py' "$TK"/inc-out/*find* && grep -q 'acquire_talks.py' "$TK"/inc-out/*find* \
+   && grep -q 'This is a TALK batch' "$TK"/inc-out/*read* && grep -q 'neither do talks alone' "$TK"/inc-out/*integrate* \
+   && grep -q 'This is a TALK batch' "$TK"/read-out/*read_* && ! grep -q 'This is a TALK batch' "$TK"/inc-out/*verify* \
+   && grep -q 'first-activation disclaimer' "$TK"/inc-out/return.json; then
+  ok "talk prompts: find \"talks\" runs find_talks.py and acquire_talks.py; a t batch's reader gets TALK_TEXT (team-read, team-increment); the integrator is told talks alone never promote; next names the disclaimer hand edit"
+else bad "talk prompts (dry runs exit $i1 / $i2): a step is missing; see $TK/inc-out and $TK/read-out"; fi
 
 echo "self-test: $([ $fail -eq 0 ] && echo "✅ all passed" || echo "❌ $fail failed")"
 exit $fail

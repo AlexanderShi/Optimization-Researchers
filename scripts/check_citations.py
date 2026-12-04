@@ -12,6 +12,10 @@ fault line 的卡片 ID）。本脚本把这些变成确定性检查：引用必
     no-card          作品在 INDEX / works.json 里但没有卡片，却被当证据引用（引了页码，或该行不是 skip）
     page-on-unread   引了页码，但该作品最深的卡片只到 abstract / metadata / unreadable 级（没有全文就没有页码）
     page-range       引用的页码超过 INDEX.md 的 Pages（读的就是那个文件）
+    time-on-unread   演讲（T 行）引了时间，但它最深的卡片只到 abstract / metadata / unreadable 级（没听过就没有时间可引）
+    time-range       引用的时间超过 INDEX.md 里这场演讲的时长（Pages 列写 "48 min"）
+    page-on-talk     演讲（T 行）引了页码：演讲按时间引，[T003 12:34]
+    time-on-paper    T 编号带了时间，但它在 works.json 里 dup_of 到一篇不是演讲的作品（时间没有对象）
     version          版本引用（见下）所引的卡片不存在，或卡片正文里没有提到那个版本
     roundtable       圆桌里 [<slug> card …] 的 slug 不是队员（理事会：也不是 guest_teams 里任何一队的成员；有客座时：
                      也不是 guests 里能解析的客座）；或该引用在那位成员处过不了上面的检查
@@ -42,6 +46,10 @@ references/research/0[1-9]-*.md（不含 cards/：卡片本身是证据，不是
 不跟随链接），在团队目录或成员目录里跑 check_citations.py . 也对）。成员文件里写 [<另一位成员的 slug> card …]（领域文件的跨队一节常这样写）
 时，同样到那位成员处核对（问题类别 cross-member），不算本人的引用；只有 slug 是本队成员、guest 队成员或客座时才这样解析。轻量档成员（没有 cards/）不查卡片 ID，只报 DOI / arXiv 计数。
 不扫描：围栏代码块、front matter、行内代码 `…`（写法示例）、表格单元格之外的页码（| 不能跨）。
+
+演讲录像（T### 行，见 talk_markers.py）按时间引：[T003 12:34]、[T003 12:34–15:10]、[T003 1:02:15]、[card T003, 12:34]；
+时间只在 T 编号后面认（别的字母后面的 10:30 之类照旧不算），带时间的引用计入每个文件的「带页码」数。T 字母只在这位成员的
+works.json 有 T 行时才认；方括号外面、不带时间或页码、对不上任何作品的 T 编号（如 "ThinkPad T490"）不报 unknown-id。
 
 引用写法（ID 规则与 check_ledger.py 相同：一个大写字母 + 3–4 位数字；字母限于 S D H R X B 和这位成员 works.json
 实际用到的，别的字母如 [O102]、[P643 abstract] 这类轻量档自定标签不认；works.json 里 dup_of 指向别行的 ID 按被指向的行算）:
@@ -74,6 +82,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from talk_markers import TIMES, is_talk_id, minutes_of, times_in  # noqa: E402  演讲录像的时间引用
 from check_links import prose_lines  # noqa: E402  front matter / 围栏代码块换成空行，行号不变
 import team_status as ts  # noqa: E402  INDEX.md 解析
 import new_team  # noqa: E402  入座的别队成员与客座（seated_guests）
@@ -85,10 +94,12 @@ DEFAULT_LETTERS = set("SDHRXB")
 PAGES = r"\d{1,3}(?:\s*[-–—]\s*\d{1,4})?(?:\s*,\s*\d{1,3}(?:\s*[-–—]\s*\d{1,4})?)*"
 VERSION_RE = re.compile(r"\b(TR|v\d+(?:\.\d+)*|arXiv|preprint|report|manual|draft|precursor|substitute)\b", re.I)
 # 一条引用：ID，然后（同一段 […] 或同一表格单元格里、不越过 ; 和另一个 ID）可选的页码
+# 演讲（T 编号）还可以带时间（tid 组只在 T 编号时匹配，时间分支用条件组限定在它上面：别的 ID 的解析与以前完全相同）
 CITE_RE = re.compile(
-    r"(?<![A-Za-z0-9_])(?P<id>[A-Z]\d{3,4})(?![0-9])"
+    r"(?<![A-Za-z0-9_])(?P<id>(?:(?P<tid>T)|[A-SU-Z])\d{3,4})(?![0-9])"
     r"(?:(?P<gap>(?:(?![A-Z]\d{3})[^\]\[;|\n]){0,30}?)"
-    r"(?:(?<![A-Za-z])pp?\.?\s*(?P<pages>" + PAGES + r")(?![\d])|第\s*(?P<zh>" + PAGES + r")\s*页))?")
+    r"(?:(?<![A-Za-z])pp?\.?\s*(?P<pages>" + PAGES + r")(?![\d])|第\s*(?P<zh>" + PAGES + r")\s*页"
+    r"|(?(tid)(?P<times>" + TIMES + r")|(?!))))?")
 DOI_PREFIX_RE = re.compile(r"10\.\d{4,9}/[^\s]*$")
 DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\"'<>)\]|,;]+)")
 ARXIV_RE = re.compile(r"(?<![\d.])(\d{4}\.\d{4,5})(?:v\d+)?\b")
@@ -176,6 +187,9 @@ class Member:
         p = (self.index.get(cid) or {}).get("Pages", "")
         return int(p) if p and p.isdigit() else None
 
+    def is_talk(self, cid: str) -> bool:
+        return is_talk_id(cid) and (cid in self.works or cid in self.index or cid in self.cards)
+
     def card_markdown(self, cid: str) -> str:
         """这位成员所有批次里该作品的卡片正文（合并）。"""
         if cid in self._card_md:
@@ -193,21 +207,38 @@ class Member:
         self._card_md[cid] = "\n".join(texts)
         return self._card_md[cid]
 
-    def check_cite(self, cid: str, pages: list[int], version: str) -> tuple[str | None, str]:
-        """(问题类别或 None, 说明)；类别以 '~' 开头表示警告。"""
+    def check_cite(self, cid: str, pages: list[int], version: str, times: list[int] | None = None) -> tuple[str | None, str]:
+        """(问题类别或 None, 说明)；类别以 '~' 开头表示警告。times：演讲引用的时间（秒，每个单元取较晚的时刻）。"""
         orig = cid
         cid = self.canonical(cid)
         via = f" (= {orig}, dup_of)" if cid != orig else ""
         card = self.cards.get(cid)
         row = self.index.get(cid)
+        times = times or []
         if card is None:
             if row is None and cid not in self.works:
                 return "unknown-id", f"{orig}: not in this member's cards, INDEX.md or works.json"
             role = (row or {}).get("Role", "")
-            if not pages and role == "skip":
+            if not pages and not times and role == "skip":
                 return "~skip-mention", f"{orig}: INDEX row is Role=skip (mentioned, no page cited)"
             why = f"Role={role or '?'}, Read={(row or {}).get('Read') or '—'}" if row else "in works.json only, not in INDEX.md"
-            return "no-card", f"{orig}{via}: no paper card ({why})" + (f"; pages cited: {pages}" if pages else "")
+            return "no-card", (f"{orig}{via}: no paper card ({why})" + (f"; pages cited: {pages}" if pages else "")
+                               + (f"; times cited: {', '.join(_hms(t) for t in times)}" if times else ""))
+        if self.is_talk(cid):
+            if pages:
+                return "page-on-talk", (f"{orig}{via}: p. {max(pages)} cited, but {orig} is a talk (recording): cite it by "
+                                        f"time, e.g. [{orig} 12:34], from the [[t M:SS]] markers of its transcript")
+            if times and card["best"] in UNREAD:
+                return "time-on-unread", (f"{orig}{via}: {_hms(max(times))} cited, but its deepest card is {card['best']}-level "
+                                          f"(batch {', '.join(card['batches'])}): the transcript was not read, so no time to cite")
+            mins = minutes_of((row or {}).get("Pages", ""))
+            if times and mins and max(times) > mins * 60:
+                return "time-range", (f"{orig}{via}: {_hms(max(times))} cited, but INDEX.md says the recording is "
+                                      f"{mins} min long")
+            return None, ""
+        if times:  # 只有 T 编号会带时间；走到这里说明它 dup_of 到了一篇不是演讲的作品
+            return "time-on-paper", (f"{orig}{via}: {_hms(max(times))} cited, but {cid} is not a talk: cite the work it "
+                                     f"duplicates by page, or point dup_of at the right recording")
         if version:
             if version.lower() not in self.card_markdown(cid).lower():
                 return "version", (f"{orig}{via}: cited as the '{version}' version, but the card (batch "
@@ -223,20 +254,31 @@ class Member:
         return None, ""
 
 
+def _hms(sec: int) -> str:
+    h, rem = divmod(int(sec), 3600)
+    return f"{h}:{rem // 60:02d}:{rem % 60:02d}" if h else f"{rem // 60}:{rem % 60:02d}"
+
+
+def in_brackets(line: str, pos: int) -> bool:
+    """pos 是否在一对 […] 里面（同一行，左边未闭合的 [）。"""
+    return line.count("[", 0, pos) > line.count("]", 0, pos)
+
+
 def cites_in(line: str, letters: set[str]):
-    """一行里的引用：(match, id, pages, version)。"""
+    """一行里的引用：(match, id, pages, version, times)。times 只有 T 编号（演讲）才有：秒数列表。"""
     for m in CITE_RE.finditer(line):
         cid = m.group("id")
         if cid[0] not in letters or DOI_PREFIX_RE.search(line[max(0, m.start() - 24):m.start()]):
             continue
         spec = m.group("pages") or m.group("zh") or ""
         pages = page_numbers(spec) if spec else []
+        times = times_in(m.group("times")) if m.group("times") else []
         version = ""
         if spec:  # 版本词可以在页码前（S025 TR pp. 3–12）或页码后同一段里（S133 p. 1 (v2.0 manual)）
             tail = re.split(r"[\]\[;|\n]|(?=[A-Z]\d{3})", line[m.end():m.end() + 40], maxsplit=1)[0]
             vm = VERSION_RE.search(m.group("gap") or "") or VERSION_RE.search(tail)
             version = vm.group(1) if vm else ""
-        yield m, cid, pages, version
+        yield m, cid, pages, version, times
 
 
 def scan_text(text: str, mem: Member, rel: str, report: dict, others: dict[str, Member] | None = None,
@@ -265,9 +307,9 @@ def scan_text(text: str, mem: Member, rel: str, report: dict, others: dict[str, 
         o = mem if slug == mem.slug else others.get(slug)
         if o is None or not o.deep:
             return
-        for _, cid, pages, version in cites_in(seg, o.letters):
+        for _, cid, pages, version, times in cites_in(seg, o.letters):
             foreign += 1
-            kind, detail = o.check_cite(cid, pages, version)
+            kind, detail = o.check_cite(cid, pages, version, times)
             if kind and not kind.startswith("~"):
                 report["problems"].setdefault("cross-member", []).append(
                     {"file": rel, "line": no, "section": heads[no - 1], "detail": f"[{slug} card …] {detail}",
@@ -299,12 +341,14 @@ def scan_text(text: str, mem: Member, rel: str, report: dict, others: dict[str, 
                     slug, seg = sm.group("slug"), seg[sm.end():]
                 check_seg(slug, seg, no, line)
             line = line[:rm.start()] + " " * (rm.end() - rm.start()) + line[rm.end():]
-        for m, cid, pages, version in cites_in(line, mem.letters):
+        for m, cid, pages, version, times in cites_in(line, mem.letters):
+            kind, detail = mem.check_cite(cid, pages, version, times)
+            if kind == "unknown-id" and cid[0] == "T" and not pages and not times and not in_brackets(line, m.start()):
+                continue  # 方括号外、不带位置、对不上任何作品的 T 编号（"ThinkPad T490"）不是引用；带时间的照报
             cites += 1
             ids.add(cid)
-            paged += bool(pages)
+            paged += bool(pages or times)
             versioned += bool(version)
-            kind, detail = mem.check_cite(cid, pages, version)
             if kind:
                 entry = {"file": rel, "line": no, "section": heads[no - 1], "detail": detail, "text": line.strip()[:160]}
                 (report["warnings"] if kind.startswith("~") else report["problems"]).setdefault(kind.lstrip("~"), []).append(entry)
@@ -344,7 +388,7 @@ def method_audit(mem: Member, min_ev: int) -> list[dict]:
             block = block[:nxt.start()]
         say = next((ln for ln in block.splitlines() if SAYDO_RE.search(ln)), "")
         mark = "✅" if "✅" in say else ("⚠" if "⚠" in say else "?")
-        cited = {mem.canonical(cid) for ln in blank_code(block).splitlines() for _, cid, _, _ in cites_in(ln, mem.letters)}
+        cited = {mem.canonical(cid) for ln in blank_code(block).splitlines() for _, cid, _, _, _ in cites_in(ln, mem.letters)}
         ev = links.get(n, {})
         n_ev, n_cited = len(ev.get("evidence", ())), len(cited)
         out.append({"method": n, "title": h.group(0).split(":", 1)[-1].strip()[:60], "say_do": mark,
@@ -419,10 +463,10 @@ def check_roundtable(team: Path, cfg: dict, members: dict[str, Member]) -> dict:
                 if not mem.deep:
                     add("~roundtable-bare", no, f"[{slug} card …] but {slug} has no cards (base tier)", line)
                     continue
-                for _, cid, pages, version in cites_in(seg, mem.letters):
+                for _, cid, pages, version, times in cites_in(seg, mem.letters):
                     report["cites"] += 1
-                    report["paged"] += bool(pages)
-                    kind, detail = mem.check_cite(cid, pages, version)
+                    report["paged"] += bool(pages or times)
+                    kind, detail = mem.check_cite(cid, pages, version, times)
                     if kind:
                         add("roundtable" if not kind.startswith("~") else kind, no, f"[{slug} card …] {detail}", line)
         for c in CITE_RE.finditer(line):  # 裸 ID：不在任何 [<slug> card …] 里

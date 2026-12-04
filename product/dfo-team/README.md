@@ -10,7 +10,7 @@ This selection follows the mathematical-optimization tradition of DFO; Bayesian 
 |-------|-----------|-----------|--------|
 | `michael-powell` (Powell.skill) | Michael J. D. Powell | COBYLA, UOBYQA, NEWUOA, BOBYQA, LINCOA; practical model-based DFO | [michael-powell/](michael-powell/) |
 | `andrew-conn` (Conn.skill) | Andrew R. Conn | Trust-region methods; model-based DFO theory; *Introduction to Derivative-Free Optimization* | [andrew-conn/](andrew-conn/) |
-| `katya-scheinberg` (Scheinberg.skill) | Katya Scheinberg | Model-based and stochastic DFO; probabilistic models. Has a **student mode** (proof playbook, open problems, reading path, pre-meeting review) | [katya-scheinberg/](katya-scheinberg/) |
+| `katya-scheinberg` (Scheinberg.skill) | Katya Scheinberg | Model-based and stochastic DFO; probabilistic models. Her recorded seminars and interview now supplement the paper cards. Has a **student mode** (proof playbook, open problems, reading path, pre-meeting review) | [katya-scheinberg/](katya-scheinberg/) |
 | `luis-nunes-vicente` (Vicente.skill) | Luís Nunes Vicente | Direct search; convergence and worst-case complexity | [luis-nunes-vicente/](luis-nunes-vicente/) |
 | `charles-audet` (Audet.skill) | Charles Audet | MADS, NOMAD; blackbox and constrained optimization | [charles-audet/](charles-audet/) |
 | `dfo-roundtable` | — | Convenes the five to discuss your problem and produce a plan | [dfo-roundtable/](dfo-roundtable/) |
@@ -21,10 +21,12 @@ Copy every skill folder into your skills directory. The roundtable finds its mem
 
 ```bash
 # macOS / Linux — global install
+mkdir -p ~/.claude/skills
 for d in product/dfo-team/*/; do cp -r "$d" ~/.claude/skills/; done
 ```
 ```powershell
 # Windows PowerShell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Get-ChildItem product\dfo-team -Directory | ForEach-Object { Copy-Item -Recurse $_.FullName "$HOME\.claude\skills\" }
 ```
 
@@ -76,7 +78,7 @@ Cost: one agent call per member per turn — about 3 per round with default seat
 
 Say "exit" or "end roundtable" to return to normal mode.
 
-**Technique catalogs.** Each skill has a `references/technique-catalog.md`. It lists the proof devices, algorithm-design moves, experiment protocols and writing moves found by reading that researcher's papers in full. Each entry has a one-line "how to use it" and the paper cards, with pages, that it rests on. Powell's, Conn's and Audet's `SKILL.md` steps cite entries by id (e.g. E6, P1); Scheinberg's and Vicente's point to catalog sections. You can also ask for the catalog directly:
+**Technique catalogs.** Each skill has a `references/technique-catalog.md`. It lists proof devices, algorithm-design moves, experiment protocols and writing moves from that member’s work. Each entry explains when to use a device and cites its evidence. Paper citations give pages. Scheinberg’s catalog also links devices to the point where she explains them in a recording, for example [T005 13:01–16:51]. Powell's, Conn's and Audet's `SKILL.md` steps cite entries by id (e.g. E6, P1); Scheinberg's and Vicente's point to catalog sections. You can also ask for the catalog directly:
 
 ```
 > Which of Powell's proof devices fit my interpolation-model argument?
@@ -91,13 +93,13 @@ Each researcher has a folder that keeps track of the resources behind that skill
 <researcher>/
 ├── SKILL.md                             # the research skill (links into the evidence ledger)
 └── references/
-    ├── technique-catalog.md             # transferable devices from the papers, each with card pages
+    ├── technique-catalog.md             # transferable devices with card references
     ├── research/
     │   ├── 01- … 06-*.md                # six research notes (publications, stated method, process
     │   │                                #   evidence, mentorship, critique, trajectory)
-    │   ├── cards/<batch>.md             # paper cards: D1–D8, method links, verified quotes, page refs
+    │   ├── cards/<batch>.md             # reading cards with method links, quotes and pages or talk times
     │   ├── cards/<batch>.digest.json    # the same cards, machine-readable
-    │   ├── 07-paper-cards.md            # card index: one row per work, read level, methods linked
+    │   ├── 07-paper-cards.md            # card index with read levels and links to methods and batches
     │   ├── 08-deep-reading-synthesis.md # patterns, promotions and corrections drawn from all cards
     │   └── 09-evidence-ledger.md        # full evidence behind each SKILL.md item
     └── sources/
@@ -109,13 +111,13 @@ Each researcher has a folder that keeps track of the resources behind that skill
         │   ├── INDEX.md                 # every work: full-text status, role, read level
         │   ├── abstracts.json           # abstracts (arXiv / Crossref)
         │   ├── *.pdf                    # open full texts (git-ignored)
-        │   └── txt/                     # extracted text with [[page N]] markers (git-ignored)
+        │   └── txt/                     # paper pages and time-marked talk transcripts (git-ignored)
         ├── talks/                       # transcripts, slides, lecture notes
         ├── essays/                      # methodology writings, surveys
         └── software/                    # solver notes and links
 ```
 
-`katya-scheinberg/references/` also holds the student-mode files: `proof-playbook.md`, `open-problems.md` and `reading-path.md`. Her git-ignored `sources/private/` folder is never published.
+`katya-scheinberg/references/` also holds the student-mode files: `proof-playbook.md`, `open-problems.md` and `reading-path.md`. Members’ `sources/private/` folders are git-ignored and never read.
 
 To add a resource later, add a row to that researcher's `RESOURCES.md` and drop the file into the matching folder. If the resource changes a method, update the research note and `SKILL.md`. To add a paper's full text, follow "How to extend" in [DEEP-READING.md](DEEP-READING.md).
 
@@ -124,16 +126,17 @@ This team is configured by [team.json](team.json). To build another team like it
 ## Honest Boundary
 
 - These are simulated lenses built from public work, not the researchers' own views.
-- The research started from web search results in 2026-09. On 2026-09-27 it was deepened by reading each researcher's Google Scholar publications in full or in part wherever an open copy exists. Coverage, from each `papers/INDEX.md` (details in [DEEP-READING.md](DEEP-READING.md)):
+- The September 2026 reading covered each member’s publication list. The December 2026 increment added Scheinberg’s public recordings, read from captions without an audio check. The talk column counts carded recordings against indexed recordings. The full coverage table and remaining gaps are in [DEEP-READING.md](DEEP-READING.md).
 
-  | Researcher | Works indexed | Read in full / in part | Abstract or metadata only (incl. unreadable) | Skipped (not the author's, or not research) |
-  |---|---|---|---|---|
-  | Powell | 187 | 34 / 5 | 148 | 0 |
-  | Conn | 183 | 53 / 18 | 67 | 45 |
-  | Scheinberg | 132 | 68 / 14 | 42 | 8 |
-  | Vicente | 124 | 92 / 16 | 16 | 0 |
-  | Audet | 212 | 109 / 6 | 78 | 19 |
+| Researcher | Works indexed | Read in full / in part | Abstract or metadata only (incl. unreadable) | Skipped (not the author's, or not research) | Talks carded |
+|---|---|---|---|---|---|
+| Powell | 187 | 34 / 5 | 148 | 0 | 0 / 0 |
+| Conn | 183 | 53 / 18 | 67 | 45 | 0 / 0 |
+| Scheinberg | 132 | 68 / 14 | 42 | 8 | 6 / 6 |
+| Vicente | 124 | 92 / 16 | 16 | 0 | 0 / 0 |
+| Audet | 212 | 109 / 6 | 78 | 19 | 0 / 0 |
 
-  Powell's 34 full reads include his two interviews and the Royal Society memoir of him (by Buhmann, Fletcher, Iserles and Toint). Works without an open full text are known from their abstract or metadata only. These include most of Powell's pre-1994 papers and the bodies of the major books: *Trust-Region Methods*, *LANCELOT*, *Introduction to Derivative-Free Optimization* and Audet–Hare. What is openly available of two of those books was also read. For *Introduction to Derivative-Free Optimization* that is the table of contents, the errata, the 2011 addendum and two published reviews (Nazareth, Orban). For Audet–Hare it is the 2nd-edition preface and contents. Each skill's Honest Boundary lists its gaps, and `RESOURCES.md` marks unverified leads ⚠️.
+Powell's 34 full reads include his two interviews and the Royal Society memoir of him (by Buhmann, Fletcher, Iserles and Toint). Works without an open full text are known from their abstract or metadata only. These include most of Powell's pre-1994 papers and the bodies of the major books: *Trust-Region Methods*, *LANCELOT*, *Introduction to Derivative-Free Optimization* and Audet–Hare. What is openly available of two of those books was also read. For *Introduction to Derivative-Free Optimization* that is the table of contents, the errata, the 2011 addendum and two published reviews (Nazareth, Orban). For Audet–Hare it is the 2nd-edition preface and contents. Each skill's Honest Boundary lists its gaps, and `RESOURCES.md` marks unverified leads ⚠️.
+
 - Powell (d. 2015) and Conn (d. 2019) are historical lenses; their skills reflect work up to then.
 - Treat every recommendation as a hypothesis to test on your problem.

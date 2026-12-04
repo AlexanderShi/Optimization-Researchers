@@ -4,7 +4,8 @@
 #   bash scripts/team_commit.sh <path> "<message>"
 #
 # Stages <path> (git add), then checks the WHOLE staging area: any PDF, PostScript, DjVu or EPUB file in any folder,
-# any extracted txt/ file, or any file under a private/ folder other than private/README.md stops the commit
+# any extracted txt/ file, any raw caption file (.vtt / .srt) under a talks/ folder (acquire_talks.py keeps them there),
+# or any file under a private/ folder other than private/README.md stops the commit
 # (exit 3; nothing is committed and the offending files are listed). Copyrighted full texts and the user's private
 # material never go into git, whatever .gitignore says (it misses slides and teams outside product/).
 # Nothing staged → exit 0 with a note. Otherwise it commits with <message> and prints the commit line.
@@ -21,7 +22,7 @@ fi
 path=$1 msg=$2
 if [ ! -e "$path" ]; then echo "❌ $path does not exist" >&2; exit 2; fi
 git add -- "$path" || exit 1
-bad=$(git diff --cached --name-only | grep -Ei '\.(pdf|ps|ps\.gz|djvu|epub)$|/txt/|/private/' | grep -v '/private/README\.md$')
+bad=$(git diff --cached --name-only | grep -Ei '\.(pdf|ps|ps\.gz|djvu|epub)$|/txt/|/talks/[^/]*\.(vtt|srt)$|/private/' | grep -v '/private/README\.md$')
 if [ -n "$bad" ]; then
   echo "STOP: these staged files must not be committed (copyrighted full texts or private material):" >&2
   echo "$bad" | sed 's/^/  /' >&2

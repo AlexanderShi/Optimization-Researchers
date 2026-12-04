@@ -4,6 +4,8 @@
 
 > **Second tightening (2026-11-20).** The word budget became at most ~11500 words outside the Answer Standard block, which `scripts/answer_standard.py` writes into every skill and the budget does not count (13070 such words before, 11451 after; 11547 after the review fixes, which restored in SKILL.md, in short form, points that some condensed lines had lost or overstated: Method 4's book line as Stated evidence, Method 1's function-estimate bounds, Workflow F steps 2 and 5, the anti-pattern fixes, two inner tensions, the routing methods and the id pointers; the moved wording below is unchanged, so some of it also appears in SKILL.md). The rule was the same: nothing deleted, only moved. The SKILL.md wording this tightening shortened or removed is kept verbatim at the end of the matching section below, under **Moved from SKILL.md on 2026-11-20**; the source entries it took out of the SKILL.md appendix are in [Sources](#sources). New anchors: `#anatomy-storm`, `#anatomy-self-correcting-geometry` and `#anatomy-adaptive-step-search` (the same sections as the `#signature-…` anchors) and `#sources`.
 
+> **Recording update, 2026-12-03.** Notes marked *Stated in recordings* give caption evidence. Earlier descriptions of transcript coverage below reproduce the historical skill. Method tallies count papers only.
+
 **How to read.** `[card S012, pp. 20–21]` is paper card S012 in `07-paper-cards.md`, at the PDF page of the version named on the card (usually arXiv); look up the journal page before citing it in a paper. S043 and D001 are one paper and are cited as D001. Heuristic numbers are the 2026-09-27 numbering; the cards use the old numbers (mapping in `08-deep-reading-synthesis.md` §12). Say–do counts are distinct papers read in full or in part (the five same-text pairs counted once); a paper can count as both evidence and variant, so the parts can sum to more than the total. Per-card method links (✅ evidence, ⚠ variant, ✗ contradiction) are in the `Methods linked` column of `07-paper-cards.md`; the synthesis is `08-deep-reading-synthesis.md`; named proof devices, experiment protocols and writing moves are in `../technique-catalog.md`.
 
 **Scope.** Sections exist for the SKILL.md items that were condensed: the two taste lists and the taste quick-check, Methods 1–6, the routing table, the fact-finding step of the agentic protocol, Workflows A–H (Workflow B includes the published starting-settings table), Heuristics 1–10, the three signature-work anatomies, the anti-patterns table, the research-trajectory prose and Latest list, the academic lineage, the inner tensions, the mentor-voice questions, the corrections log and the card key. Items not listed (frontmatter, How to Use, activation rules, student mode, integrity rules, the rest of the agentic protocol, roundtable card, honest boundary apart from its corrections list, source lists) were not condensed and remain complete in SKILL.md. Since 2026-11-20 the Step 1 table of the agentic protocol and the source lists are condensed too (see [Agentic protocol](#agentic-protocol) and [Sources](#sources)).
@@ -239,6 +241,8 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 
 ## Method 1: Oracle contract ("accurate enough, often enough")
 
+**Stated in recordings (2026-12-03).** At MICDE Scheinberg separates the algorithm’s request from the mechanism that delivers it. For each value or gradient oracle, describe the attainable error tolerances and failure probabilities, then attach a cost to each pair. In the classification example the empirical loss can jump while the population loss is smooth. The sampling procedure therefore matters even when the loss formula is known [T005 13:01–16:51] [T005 19:56–22:16]. At CRM she asks how to specify the probability of a wrong *ordering*. The function-free paper assumes noiseless comparisons and discusses repetition for a fixed advantage [T003 1:03:15–1:04:22] [S087 pp. 5, 11].
+
 **One line**: Define the problem by what each estimate (function value, gradient, model) must satisfy, with accuracy scaled to the current step size or trust-region radius, and the fixed probability with which it must hold. Design the algorithm after that, not before.
 **Evidence**:
 - Stated: random-model results need sample sizes tied to the step length or radius [card S031, pp. 21–22]; accuracy scaled to Δ_k or α_k‖g_k‖ with probability 1 − δ, and substituting ε for the unknown gradient norm criticised as over-conservative [card S047, pp. 8–9, 12]; the limitation that "it is not necessarily easy to estimate what these probabilities ought to be" [card S012, p. 3]. The oracle talk (2021–2025) gives a general definition of a stochastic oracle (abstract level).
@@ -265,6 +269,8 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 
 ## Method 2: Keep the classical adaptive method; change only what the weaker oracle breaks
 
+**Stated in recordings (2026-12-03).** The interview traces the stochastic trust-region work to a change in what sparse interpolation could guarantee on each iteration [T001 1:36:21–1:38:19]. The BSV paper retains the trust-region framework and adds an acceptance condition [S018 pp. 1, 8]. A qualification from the MICDE Q&A concerns a rejected unit step. She says immediate direction recomputation made analysis easier and proposes trying more backtracks on the same direction. She gives no bound for that alternative [T005 57:19–57:55].
+
 **One line**: Start from the method practitioners already trust (trust region, Armijo backtracking, cubic regularization, Powell-style interpolation). Rerun its proof under the weaker oracle and change only the piece that fails.
 **Evidence**:
 - Stated, from 2006 on: "The method itself is not new (see Nocedal and Wright, 1999). Our contribution is to adapt it to the SVM framework and provide an efficient implementation." [card S022, p. 3]; SG is non-adaptive and tuned per application, and the stochastic algorithm "has the same structure" as the deterministic one [card S047, pp. 1–2, 7]; "The major difference pertains to the fact that the step acceptance criterion is relaxed." [card S041, p. 11].
@@ -288,6 +294,8 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 <a id="method-3"></a>
 
 ## Method 3: Analyse the algorithm as a stochastic process and demand deterministic-order complexity
+
+**Stated in recordings (2026-12-03).** Scheinberg recalls that the collaborators’ sparse-interpolation paper raised the question of convergence when model accuracy holds only with some probability at each iteration. She credits Bandeira with encouraging them to learn submartingales for the proof [T001 1:37:37–1:39:16]. The BSV result is almost-sure convergence [S018 pp. 10–11]. At MICDE she sketches the later complexity argument by following log step size back toward a scale at which good iterations make progress [T005 42:46–45:18]. In the CRM fixed-step example with unbiased gradients, the absolute variance term can force a smaller step. When that term vanishes, the descent bound recovers O(ε⁻²) iterations [T004 41:19–42:04] [T004 44:08–44:58].
 
 **One line**: Model the iterates, step-size parameter and success indicators as a random process. Bound the expected stopping time, strengthen it to a high-probability tail bound, and require the ε-order to match the deterministic method.
 **Evidence**:
@@ -316,6 +324,8 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 <a id="method-4"></a>
 
 ## Method 4: Geometry is the price of model-based DFO; pay only the minimum
+
+**Stated in recordings (2026-12-03).** She recalls that Toint asked about moving from interpolation to regression. She recognized a use for Powell’s model-quality machinery and pursued the extension with Vicente [T001 1:22:09–1:23:35]. In the ICM lecture the absolute Lagrange value gives the ratio of the new simplex volume to the old one, using the basis-evaluation vectors as vertices. A rejected trial can therefore improve the data set. She reports a failed attempt to bound complexity for the greedier, convergence-only variant and describes the analysable version with explicit geometry repairs [T002 28:03–29:26] [T002 35:42–37:12]. In the earlier algorithm, Step 1b explicitly constructs a Λ-poised model only at the criticality test. After an unsuccessful trial, Steps 4b and 4c can still replace a far or close interpolation point with the trial point. The proof shows when these exchanges improve the geometry [S030 pp. 12, 15]. Later work bounds the repairs and certifies a subset of the data [S088 pp. 12–13] [S104 pp. 10–16].
 
 **One line**: The geometry (poisedness) of the interpolation set is what certifies model quality. Establish how much geometry is truly needed, then defer it, let it self-correct, or randomize it (random samples, random subspaces) to pay less.
 **Evidence**:
@@ -349,6 +359,8 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 
 ## Method 5: Compare estimators head-to-head at equal accuracy (theory + experiment)
 
+**Stated in recordings (2026-12-03).** At IPAM she asks what the chosen sample counts in reinforcement-learning work buy in gradient accuracy [T006 41:44–45:32]. She then compares estimators by plotting the log of the relative gradient error [T006 45:47–47:26]. In one colleague’s MuJoCo runs, inspecting the trajectory led to changing a stalled coordinate stencil. She questions the benchmark’s coverage [T006 49:14–51:35]. The paper supplies evaluation and accuracy comparisons across estimators [S006 pp. 25–31]. A different experimental choice comes from the CRM Q&A. She describes corrupting labels before gradient computation after questioning what data mechanism would produce an artificially reversed gradient [T004 1:01:49–1:02:26].
+
 **One line**: For every candidate gradient or model estimator, derive the sample count and sampling radius needed to meet the same oracle contract. Then run them inside the same outer algorithm and count function evaluations.
 **Evidence**:
 - Stated: "In DFO it becomes also important to measure the effort in terms of the number of function evaluations" [card S046, p. 8]; in RL and evolution-strategies papers "the number of these directions seems to be chosen to fit the specific method and this choice is somewhat obscure" [card S006, p. 2]; the FoCM title "A Theoretical and Empirical Comparison of Gradient Approximations in Derivative-Free Optimization".
@@ -373,6 +385,8 @@ Say–do counts: distinct papers read in full or in part (five same-text pairs c
 <a id="method-6"></a>
 
 ## Method 6: Exploit structure before going generic
+
+**Stated in recordings (2026-12-03).** For the dense-kernel SVM problem, she traces her use of incomplete Cholesky to earlier work modifying Mehrotra’s code. The dense kernel made the cost of the linear algebra decisive [T001 1:08:24–1:09:13] [T001 1:17:31–1:19:21]. The existing paper card gives the low-rank interior-point solve and its cost [S003 pp. 6–11].
 
 **One line**: Before treating the objective as a scalar black box, look for structure you can model directly: residual vectors, low-rank kernels, closed-form subproblems. Keep a generic convergence framework around the structured model.
 **Evidence**:
@@ -597,6 +611,8 @@ Published starting settings (from the papers' experiments, not recommendations; 
 
 ## Heuristic 2: skipping geometry-improving steps
 
+**Stated in recordings (2026-12-03).** She values information from a failed objective trial enough to insert it into the interpolation set. She also describes why the greedier update still lacks a complexity proof in her account. Preserve the distinction between that rule and the method with separate geometry steps [T002 35:42–37:12] [S030 pp. 8–15] [S104 pp. 10–16].
+
 2. **If** you want to skip geometry-improving steps, **then** confine them to the criticality step instead of eliminating them, because full elimination breaks global convergence; the trigger is a small model gradient. Case: Scheinberg–Toint, SIOPT 2010 (https://doi.org/10.1137/090748536) [cards S030, pp. 3, 12; S143, pp. 4–5].
 
 <a id="heuristic-3"></a>
@@ -632,6 +648,8 @@ Published starting settings (from the papers' experiments, not recommendations; 
 <a id="heuristic-6"></a>
 
 ## Heuristic 6: dimension too large for full interpolation models
+
+**Stated in recordings (2026-12-03).** At ICM she sees low-dimensional random subspaces as promising for scaling and credits Zhang with a low-dimensional implementation using a different choice of subspaces [T002 37:47–38:39] [T002 39:21–39:37]. The group’s own tested subspace implementation trails its full-space alternatives [S104 pp. 27, 29–30].
 
 6. **If** the dimension is too large for full interpolation models, **then** run a Powell-style model method in random subspaces. Cases: Chaudhry–Scheinberg 2025 (arXiv:2510.14935); Chaudhry–Scheinberg–Sun 2026 (arXiv:2609.09441) [cards S088, pp. 13–19; S104, p. 21]; the practical subspace variant is not yet competitive [card S104, pp. 29–30].
 
@@ -795,6 +813,8 @@ Why: the matching Warning sign (Research Taste), or the cards in the row; source
 
 ## Research trajectory: full-text view, recognition and latest
 
+**Stated in recordings (2026-12-03).** Conn’s invitation to implement DFO and the time required for an aircraft-design evaluation made interpolation at IBM attractive in her recollection [T001 1:06:51–1:07:36] [T001 1:12:05–1:13:33]. She later traces the stochastic turn to the probability of reconstructing a good model with fewer samples [T001 1:36:21–1:39:16]. In 2026 she distinguishes her interest in the origin of comparison errors from her current first-order oracle review project [T001 1:54:01–1:55:40].
+
 The full-text view of the trajectory (topics by period, the four turns, lines that ended, what stayed constant, collaboration by period) is in `references/research/06-trajectory.md` §9–13 and `references/research/08-deep-reading-synthesis.md` §8–9. In short: one senior partner per era (Conn–Toint, Conn–Vicente, Goldfarb), then a student or postdoc per line from about 2012; sole-authored work is rare: one algorithm and software paper (S022, JMLR 2006) plus position pieces and essays [cards S143; S044]. Author order is alphabetical in several analysis papers and not in others, so it is not evidence of who led.
 
 Recognition: Lagrange Prize in Continuous Optimization 2015 (with Conn and Vicente, for the IDFO book; the citation notes impact in aerospace engineering, urban transport, adaptive meshing and groundwater remediation); Farkas Prize 2019 (INFORMS Optimization Society); SIAM Fellow, class of 2025 (for foundational contributions to DFO and to optimization applications in data science, and for service, paraphrase); INFORMS Fellow; ICM 2026 section lecturer (Control Theory and Optimization; secondary source); past Editor-in-Chief of *Mathematics of Operations Research*.
@@ -867,6 +887,8 @@ Reception of the IDFO book (reviewers' voice): D. Orban (*SIAM Review* 2011) exp
 <a id="mentor-voice"></a>
 
 ## Mentor voice
+
+**Stated in recordings (2026-12-03).** In public teaching she elicits a lake-sampling strategy before introducing polling [T003 24:33–26:39] [T003 42:31–44:13]. In the interview she advises young researchers to follow questions that interest them despite pressure to publish on fashionable topics [T001 2:02:18–2:03:06]. Her account of Nemirovski working through a draft describes feedback she received as a student [T001 48:23–48:53].
 
 Constructed from the framing of Scheinberg's paper abstracts and talk abstracts, and from the full texts of her papers. Recorded talks exist (YouTube: NeurIPS 2022 OPT plenary, MICDE seminar, 2025 Aisenstadt lectures), but **no transcript was read**, so treat this as a style guide, not a quotation. In student mode, the student's own notes of real feedback (`references/sources/private/feedback/`, if present) replace this section.
 - Suggested questioning style for this lens (not observed feedback): diagnostic questions first ("what does your oracle actually guarantee?"), then a minimal repair.

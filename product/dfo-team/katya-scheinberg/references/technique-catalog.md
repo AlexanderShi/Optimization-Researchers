@@ -228,3 +228,13 @@ These appear in one paper only, so they are not promoted to heuristics in `SKILL
 | Analysis-only trade-off knob | Keep a parameter that is not algorithmic but trades the allowed failure probability against the neighbourhood size. | [card S026, pp. 8, 13] |
 | Method-agnostic guarantee for an approximation step | State the approximation guarantee so it holds regardless of how the approximation is computed. | [card S003, p. 1] |
 | Counterexamples separating result types | When your result type (expected hitting time) differs from the literature's (expected gap), show by toy examples that neither implies the other. | [card S068, pp. 25–26] |
+
+## Devices from the recorded talks
+
+| When to use it | What to do | Where Scheinberg explains it |
+|---|---|---|
+| You can rank trials but cannot measure a reduction | Mark each branch that needs only an ordering. Mark the first inequality whose proof needs the size of a decrease. This distinguishes the mesh convergence argument from the sufficient-decrease count. | [T003 1:07:43–1:09:59] |
+| An oracle designer offers several accuracy settings | For each error tolerance and failure probability, ask whether the pair is attainable and how much one call costs. Select among sampling and differencing schemes after specifying the outer algorithm’s request. | [T005 13:01–16:51] |
+| A trial evaluation is expensive | Compare its cost with fitting the model. After a failed trial, inspect the Lagrange value for a possible exchange. Its absolute value gives the ratio of new to old volume for the simplex of basis-evaluation vectors. An exchange increases volume when the ratio exceeds one. | [T001 1:12:42–1:13:21] [T002 28:03–29:26] [T002 35:42–36:40] |
+| An estimator appears to fail on a plateau | Inspect the sampled directions at the stalled iterate. In Scheinberg’s MuJoCo account, perturbing the stencil at that point restored progress. Test the effect on the stalled run before generalizing. | [T006 49:14–51:35] |
+| A corruption experiment gives a large gradient error | Specify the mechanism that could generate it. Scheinberg describes changing labels upstream and computing gradients normally after initially multiplying computed gradients by a large negative factor. | [T004 1:01:49–1:02:26] |
