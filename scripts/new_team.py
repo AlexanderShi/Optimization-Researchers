@@ -156,6 +156,7 @@ MARK_START, MARK_END = "<!-- members:start -->", "<!-- members:end -->"
 IGNORED_PROBES = ["references/sources/papers/x.pdf", "references/sources/papers/X.PDF", "references/sources/papers/x.ps",
                   "references/sources/papers/x.ps.gz", "references/sources/papers/x.djvu", "references/sources/talks/x.pdf",
                   "references/sources/essays/x.epub", "references/sources/papers/txt/x.txt",
+                  "references/sources/talks/x.en-orig.vtt", "references/sources/talks/x.en.srt",
                   "references/sources/private/x.md"]
 TRACKED_PROBES = ["references/sources/private/README.md", "references/sources/RESOURCES.md",
                   "references/sources/papers/INDEX.md"]
@@ -163,6 +164,7 @@ TRACKED_PROBES = ["references/sources/private/README.md", "references/sources/RE
 GITIGNORE_RULES = ["**/references/sources/**/*.[pP][dD][fF]", "**/references/sources/**/*.[pP][sS]",
                    "**/references/sources/**/*.[pP][sS].[gG][zZ]", "**/references/sources/**/*.[dD][jJ][vV][uU]",
                    "**/references/sources/**/*.[eE][pP][uU][bB]", "**/references/sources/papers/txt/",
+                   "**/references/sources/talks/*.[vV][tT][tT]", "**/references/sources/talks/*.[sS][rR][tT]",
                    "**/references/sources/private/*", "!**/references/sources/private/README.md"]
 NO_SCHOLAR = "— (no Scholar profile in team.json; list from DBLP/homepage)"
 CARD_DIMS = [f"D{i}" for i in range(1, 9)]

@@ -35,12 +35,16 @@ ID 字母（DFO 团队五份 works.json 实际用到的，product/dfo-team/）:
     R   机构报告系列里对不上 Scholar 行的条目（DFO 里是 DAMTP 报告，其中一份是关于本人的回忆录）
     X   关于本人的外部文献：访谈、口述史
     B   书的开放部分：目录、勘误、增补、书评、前言；team_status.py 只把它计入 Book material 列
+    T   本人出声的录音录像：报告、讲座、panel、播客、录音访谈（kind talk 或 interview，urls 里要有录像链接）；
+        acquire_talks.py 取字幕写转写稿，team_status.py 另计（Talks carded）。T 行的 kind 不是 talk / interview 时报错，
+        urls 里没有 http 链接时警告；"talk" 键（acquire_talks.py 写的字幕种类、时长等）是对象
     新字母用 --extra-id-letters 加（例如 --extra-id-letters PT）。
 
 kind（同上，实际用到的）:
     journal conference chapter book report preprint thesis patent talk other
     errata review book-toc book-addendum essay interview memoir
-    patent / talk 会被 acquire_fulltexts.py 设为 skip；interview / memoir / essay 由 plan_reading_batches.py 设为 core。
+    patent，以及不是 T 行的 talk（Scholar 上登记的报告摘要，没有录像）会被 acquire_fulltexts.py 设为 skip；
+    interview / memoir / essay 和 T 行由 plan_reading_batches.py 设为 core。
 
 用法:
     python3 validate_works.py <works.json|publications目录|Skill目录|团队目录>... [--title-threshold 0.95] [--show N]
@@ -77,6 +81,7 @@ ID_LETTERS = {
     "R": "report series item not matched to a Scholar row",
     "X": "external document about the researcher (interview, oral history)",
     "B": "open part of a book (ToC, errata, addendum, review, front matter)",
+    "T": "recording where the researcher speaks (talk, lecture, panel, podcast, recorded interview)",
 }
 KINDS = {"journal", "conference", "chapter", "book", "report", "preprint", "thesis", "patent", "talk", "other",
          "errata", "review", "book-toc", "book-addendum", "essay", "interview", "memoir"}
@@ -261,6 +266,13 @@ def check_row(w: dict, rep: Report, letters: set[str], kinds: set[str]):
         k = w["kind"]
         if not isinstance(k, str) or k not in kinds:
             rep.err(label, f"kind {k!r} not in: {' '.join(sorted(kinds))} (new kinds: --extra-kinds)")
+    if isinstance(wid, str) and re.fullmatch(r"T\d{3,}", wid):  # 演讲录像
+        if w.get("kind") not in ("talk", "interview"):
+            rep.err(label, f"a T row is a recording: kind must be talk or interview, got {w.get('kind')!r}")
+        if not w.get("dup_of") and not any(isinstance(x, str) and URL_RE.match(x) for x in w.get("urls") or []):
+            rep.warn("T rows without a recording link in urls", label, ids_only=True)
+        if "talk" in w and not isinstance(w["talk"], dict):
+            rep.err(label, f"talk must be an object (written by acquire_talks.py), got {type(w['talk']).__name__}")
 
 
 def validate(path: Path, rep: Report, letters: set[str], kinds: set[str], threshold: float) -> Counter:

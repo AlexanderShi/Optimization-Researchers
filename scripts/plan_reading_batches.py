@@ -7,12 +7,15 @@
 每个批次交给一个深读 agent（写卡片的要求见 references/paper-reading-card.md）。
 
 角色规则:
-    core       被引前 K 篇、SKILL.md 已提到的、近年（>= --recent）、访谈/回忆录/随笔、--core-ids 指定的 → 全文精读
+    core       被引前 K 篇、SKILL.md 已提到的、近年（>= --recent）、访谈/回忆录/随笔、演讲录像（T 行）、--core-ids 指定的 → 全文精读
     supplement 其余有全文的 → 略读（摘要、引言、算法、主定理、实验设置、结论）
     skip       INDEX.md 里已有的 skip 保留（专利、talk 由 acquire_fulltexts.py 按 kind 设定），再加 --skip-ids 指定的（非本人作品等）
 批次类型:
     core / supplement  按页数装箱（core ≤110页且≤5篇，supplement ≤220页且≤8篇）
     book               >150页的书、学位论文、长报告，单独一批，按章读
+    talk               演讲录像（T 行，转写稿带 [[t M:SS]] 标记，INDEX 的 Pages 是分钟数）：按时长装箱（≤--talk-minutes 分钟
+                       且≤4篇，默认 180），批次名 t01、t2-01……；整场读完（见 references/paper-reading-card.md 的演讲卡片一节）。
+                       没有转写稿的 T 行（no-oa）进 abstract 批次，只写元数据级卡片
     abstract           没有全文的，30篇一批，只写摘要级卡片（Full text = ratelimited 的不排：获取脚本被 HTTP 429
                        打断、没查完，先重跑 acquire_fulltexts.py，它会重试）
 
@@ -43,6 +46,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from talk_markers import is_talk_id, minutes_of  # noqa: E402
 
 HEADER = ["#", "ID", "Year", "Title", "Venue", "Cites", "Kind", "Source", "Full text", "Pages", "Role", "Read"]
 
@@ -135,6 +141,8 @@ def plan(skill: Path, a, rnd: int, exclude: list[Path]) -> dict:
         return int(r["Cites"]) if r["Cites"].isdigit() else 0
 
     def pages(r):
+        if is_talk_id(r["ID"]):  # 演讲：Pages 是 "48 min"，按分钟算
+            return minutes_of(r["Pages"]) or 60
         return int(r["Pages"]) if r["Pages"].isdigit() else 30
 
     top = {r["ID"] for r in sorted(rows, key=lambda r: -cites(r))[: a.core_top]}
@@ -147,7 +155,7 @@ def plan(skill: Path, a, rnd: int, exclude: list[Path]) -> dict:
         mentioned = (w.get("doi") and w["doi"].lower() in skill_raw) or (w.get("arxiv") and w["arxiv"] in skill_raw) \
             or (len(norm(r["Title"])) > 25 and norm(r["Title"]) in skill_norm)
         recent = r["Year"].isdigit() and int(r["Year"]) >= a.recent
-        special = w.get("kind") in ("interview", "memoir", "essay") or r["ID"] in core_ids
+        special = w.get("kind") in ("interview", "memoir", "essay") or r["ID"] in core_ids or is_talk_id(r["ID"])
         r["Role"] = "core" if (r["ID"] in top or mentioned or recent or special) else "supplement"
     write_rows(index, rows, pre, post)
 
@@ -162,11 +170,16 @@ def plan(skill: Path, a, rnd: int, exclude: list[Path]) -> dict:
             "id": r["ID"], "year": r["Year"], "title": r["Title"], "venue": r["Venue"], "role": r["Role"], "pages": pages(r),
             "txt": str(txt_files[r["ID"]]) if r["ID"] in txt_files else None, "doi": works.get(r["ID"], {}).get("doi"),
             "arxiv": works.get(r["ID"], {}).get("arxiv"), "authors": works.get(r["ID"], {}).get("authors"),
-            "cites": r["Cites"], "note": works.get(r["ID"], {}).get("note")} for r in group]})
+            "cites": r["Cites"], "note": works.get(r["ID"], {}).get("note"),
+            **({"minutes": pages(r), "url": next(iter(works.get(r["ID"], {}).get("urls") or []), None),
+                "captions": (works.get(r["ID"], {}).get("talk") or {}).get("captions")} if is_talk_id(r["ID"]) else {})}
+            for r in group]})
 
+    talks = [r for r in full if is_talk_id(r["ID"])]  # 演讲录像单独装箱（按分钟），不进 core / supplement / book
+    full_texts = [r for r in full if not is_talk_id(r["ID"])]
     for role, budget, cap in (("core", a.core_pages, 5), ("supplement", a.supp_pages, 8)):
         group, pg = [], 0
-        for r in [r for r in full if r["Role"] == role]:
+        for r in [r for r in full_texts if r["Role"] == role]:
             if pages(r) > 150:
                 emit("book", [r])
                 continue
@@ -177,6 +190,15 @@ def plan(skill: Path, a, rnd: int, exclude: list[Path]) -> dict:
             pg += pages(r)
         if group:
             emit(role, group)
+    group, mins = [], 0
+    for r in talks:
+        if group and (mins + pages(r) > a.talk_minutes or len(group) >= 4):
+            emit("talk", group)
+            group, mins = [], 0
+        group.append(r)
+        mins += pages(r)
+    if group:
+        emit("talk", group)
 
     # ratelimited：获取脚本被 HTTP 429 打断、没查完的作品，也许有开放全文。不排进摘要批次（那会把它们当成读完），
     # 等 acquire_fulltexts.py 重试过再排
@@ -195,6 +217,9 @@ def plan(skill: Path, a, rnd: int, exclude: list[Path]) -> dict:
     summary = {"rows": len(rows), "full_to_read": len(full), "abstract_only": len(rest), "ratelimited": len(limited),
                "skip": sum(1 for r in rows if r["Role"] == "skip"), "round": rnd,
                "batches": {k: sum(1 for b in batches if b["mode"] == k) for k in ("core", "supplement", "book", "abstract")}}
+    if any(b["mode"] == "talk" for b in batches):  # 只在有 talk 批次时多这个键：没有演讲的计划与以前逐字节相同
+        summary["batches"] = {**{k: v for k, v in summary["batches"].items() if k != "abstract"},
+                              "talk": sum(1 for b in batches if b["mode"] == "talk"), "abstract": summary["batches"]["abstract"]}
     return {"summary": summary, "batches": batches}
 
 
@@ -222,6 +247,7 @@ def main():
     ap.add_argument("--core-pages", type=int, default=110)
     ap.add_argument("--supp-pages", type=int, default=220)
     ap.add_argument("--abs-size", type=int, default=30)
+    ap.add_argument("--talk-minutes", type=int, default=180, help="一个 talk 批次的总时长上限（分钟，默认 180）")
     ap.add_argument("--round", type=int, default=None, help="轮次（默认 1；带 --out-dir 时默认下一轮）")
     ap.add_argument("--core-ids", default="")
     ap.add_argument("--skip-ids", default="")
@@ -266,10 +292,10 @@ def main():
         res = plan(skill, a, rnd, excl)
         s = res["summary"]
         b = s["batches"]
-        nfull = b["core"] + b["supplement"] + b["book"]
+        nfull = b["core"] + b["supplement"] + b["book"] + b.get("talk", 0)
         line = (f"{slug}: round {rnd}: {nfull} full-text batch(es) (core {b['core']}, supplement {b['supplement']}, "
-                f"book {b['book']}), {b['abstract']} abstract batch(es); {s['full_to_read']} works with text, "
-                f"{s['abstract_only']} without")
+                f"book {b['book']}" + (f", talk {b['talk']}" if b.get("talk") else "") + f"), {b['abstract']} abstract batch(es); "
+                f"{s['full_to_read']} works with text, {s['abstract_only']} without")
         if excl:
             line += f"; excluded {len(excl)} other plan(s)"
         if s["ratelimited"]:

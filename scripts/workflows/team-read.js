@@ -61,6 +61,9 @@ export const meta = {
  *   (>150 pp) alone, abstract batches of 30; plan_reading_batches.py --out-dir excludes the plans of the other rounds
  *   (in flight or not) that it finds in the scratch folder, so no work is dispatched twice.
  * Cost baseline (worked example product/dfo-team/, 5 members, 795 cards): ~22 agents and ~5.8M tokens per member.
+ * Talk batches (mode "talk", bid t01, t2-01, …; 2026-12): recordings where the member speaks (T### rows, caption
+ *   transcripts with [[t M:SS]] markers from scripts/acquire_talks.py); ≤180 minutes and ≤4 talks a batch. Their
+ *   readers get TALK_TEXT: speaker check, the talk dimensions, times instead of pages, bracketed caption corrections.
  */
 
 const a = (typeof args === 'string' ? JSON.parse(args) : args) || {}
@@ -141,7 +144,7 @@ If team.json has "card_dimensions" (e.g. {"D3": "...", "D4": "...", "D5": "..."}
 }
 
 const RULES = `House rules (non-negotiable):
-- Evidence: every claim carries a page ("p. 7") or section ("§3.2") reference taken from the [[page N]] markers of the extracted text ("abstract" for an abstract). Quotes are copied verbatim, character for character (line breaks collapsed to single spaces), so a script can find them; never put a paraphrase inside quotation marks. If you did not read something, write "not read"; never guess.
+- Evidence: every claim carries a page ("p. 7") or section ("§3.2") reference taken from the [[page N]] markers of the extracted text ("abstract" for an abstract; for a talk, a time "12:34" from the [[t M:SS]] markers of its transcript). Quotes are copied verbatim, character for character (line breaks collapsed to single spaces), so a script can find them; never put a paraphrase inside quotation marks. If you did not read something, write "not read"; never guess.
 - Sources: only public, legitimate material (open access, author-hosted copies, institutional repositories, free proceedings). Never Sci-Hub, LibGen, any paywall circumvention, or scraping behind a login.
 - Privacy: never open, read or quote anything under a references/sources/private/ folder. Never put the user's e-mail address (or any personal address) into a request to an outside service; Crossref needs none, and where a service insists on one (Unpaywall) use nuwa-skill@users.noreply.github.com, the address scripts/acquire_fulltexts.py uses.
 - Scope: edit only the files this step names as its outputs; scratch files go under ${SCR}/. Do not git commit, push, stash, reset or checkout (the operator commits after the stage). Stop a process by its exact PID, never with pkill -f <pattern> (that can kill your own shell).`
@@ -149,15 +152,24 @@ const RULES = `House rules (non-negotiable):
 function cardRules(m) {
   return `Card rules (non-negotiable):
 - Follow ${REPO}/references/paper-reading-card.md: dimensions D1–D8, material roles, the card-file layout and digest fields of its section 四, and the quote rules. That file is written in Chinese; its rules apply as written.
-- Every claim in a card carries a page or section reference from the [[page N]] markers.
-- Quotes: at most 2 per card, copied EXACTLY from the text file (or from abstracts.json for an abstract) so that scripts/verify_card_quotes.py finds them; give the page.
+- Every claim in a card carries a page or section reference from the [[page N]] markers (a talk: a time from the [[t M:SS]] markers).
+- Quotes: at most 2 per card, copied EXACTLY from the text file (or from abstracts.json for an abstract) so that scripts/verify_card_quotes.py finds them; give the page (a talk: the time "t" instead).
 - Link each card to the skill: "Method N" of ${m.slug}/SKILL.md (evidence ✅ / variant ⚠ / contradiction ✗) or "new-pattern candidate: <short name>". In the digest, method_links[].method is always written "Method N" (N = the number in the SKILL.md heading, whatever language the skill is written in) so that scripts can count it.
 - A "transferable technique" is something a PhD student in this field could copy into their own work tomorrow (a proof device, an algorithm- or study-design move, an experiment or evaluation protocol, a writing move). Leave the line out rather than write a platitude.
 - The D1–D8 dimensions were written for mathematical and computational research; team.json "card_dimensions", when present, redefines them for this field. Where a dimension is still meaningless for a work (for example no proofs), write "n/a" instead of forcing it.
 - Card language: write the cards in the language of the texts you read (English texts → English cards) so that notes and verbatim quotes sit side by side; the skill itself follows team.json "language".`
 }
 
-const DIGEST_SHAPE = `{"id","year","title","read_level":"full|partial|abstract|metadata|unreadable","contribution":"one sentence","problem_entry":"how the problem was entered (D1, one line)","key_idea":"(D2, one line)","assumptions":"(D3, one line)","proof_devices":["named devices with pages"],"experiments":"(D5, one line or 'none')","positioning":"(D6, one line)","writing":"(D7, one line)","limits_future":"(D8, one line)","method_links":[{"method":"Method 3","relation":"evidence|variant|contradiction","note":"...","pages":"pp. 4-6"}],"new_pattern_candidates":[{"pattern":"short name","evidence":"...","pages":"..."}],"transferable":["..."],"coauthors":"...","quotes":[{"text":"verbatim","page":7}]}`
+const DIGEST_SHAPE = `{"id","year","title","read_level":"full|partial|abstract|metadata|unreadable","contribution":"one sentence","problem_entry":"how the problem was entered (D1, one line)","key_idea":"(D2, one line)","assumptions":"(D3, one line)","proof_devices":["named devices with pages"],"experiments":"(D5, one line or 'none')","positioning":"(D6, one line)","writing":"(D7, one line)","limits_future":"(D8, one line)","method_links":[{"method":"Method 3","relation":"evidence|variant|contradiction","note":"...","pages":"pp. 4-6"}],"new_pattern_candidates":[{"pattern":"short name","evidence":"...","pages":"..."}],"transferable":["..."],"coauthors":"...","quotes":[{"text":"verbatim","page":7}]}` + ' (a talk: quotes [{"text":"verbatim","t":"12:34"}] and method_links[].pages holds times such as "12:34-15:10")'
+
+// Talk batches (mode "talk"): how to read a recording's caption transcript. team-increment.js carries the same text.
+const TALK_TEXT = name => `- This is a TALK batch: recordings where ${name} speaks (talks, lectures, panels, podcasts, recorded interviews). Each text file is a caption transcript: "# " header lines (title, URL, channel, upload date, the kind of captions, duration, a caveat), then paragraphs that each start with a [[t M:SS]] marker, the time that paragraph starts in the recording. Read the WHOLE transcript, the question-and-answer part included.
+- Speaker check first: from the header, the host's introduction, the self-introduction and what is said, confirm that ${name} is speaking. Captions rarely name speakers: in a panel or an interview attribute a turn to ${name} only where the context makes it clear, and write "speaker unclear" otherwise. If ${name} does not speak, mark the card "unreadable" and add "WRONG-TEXT <id>: <who speaks>" to problems.
+- A talk is the researcher's own voice: it shows what they STATE (aims, reasons, judgements, stories, advice); their papers show what they practise. Write the card for what the talk adds beyond the papers, with the dimensions read this way (team.json "card_dimensions" still wins where it is set): D1 why this problem, as they tell it (motivation, origin story, who or what prompted it); D2 the idea as they explain it to this audience (what they emphasise, the intuition or picture they use); D3 assumptions and limits they admit aloud (where the method fails, what they would not claim); D4 explanation devices (analogies, examples, pictures, proof sketches; digest field proof_devices); D5 results and anecdotes cited in the talk, including failed attempts and numbers they mention (digest field experiments); D6 how they position themselves: views of other methods, communities and people, attributed exactly; D7 how they talk: the structure of the talk, recurring phrases, how they handle questions; D8 open problems, predictions, advice to students or the field, and what they say changed their mind. Answers in the Q&A often show the reasoning better than the prepared part: give them their own line.
+- Locations are times, never pages: every claim carries the time of the nearest [[t M:SS]] marker before it ("12:34", or a range "12:34–15:10"). In the card heading give the event and the URL: "### <ID> · <title> (<event> <year>, <URL>)".
+- Captions: the header's "Captions" line says whether the track was uploaded (made by a person) or is automatic speech recognition. Automatic captions mishear names and technical terms (e.g. "shantanu day" for Santanu Dey, "complexification" for convexification). Copy quotes exactly as the transcript has them; correct a misheard word only inside square brackets ("the [L-BFGS] update"): verify_card_quotes.py skips bracketed text and checks that each quote sits near its time "t". Prefer quotes whose words are clearly right; never present a garbled sentence as their words.
+- Read level: full = the whole transcript; partial = part of it (say which minutes); unreadable = the wrong speaker, or a transcript too garbled to use (add "RECAPTION <id>" to problems: a better caption track or a supplied transcript is needed).
+- Method links as for papers, with the relation judged on what is SAID: a talk that states a method the skill has supports its Stated evidence; a talk that contradicts what the papers show is a contradiction to report, not to resolve.`
 
 function specLine(b, bf) {
   return `Your work list (ids, years, titles, venues, roles, pages, DOIs/arXiv ids, authors, notes and the path of each extracted text file) is batch "${b.bid}" in ${bf}. Print it with:
@@ -171,6 +183,7 @@ function leads(m) {
 }
 
 function modeText(b, m) {
+  if (b.mode === 'talk') return TALK_TEXT(m.name)
   if (b.mode === 'book') {
     return `- This is a book, monograph, thesis or long report (read at chapter level). Read the preface, the table of contents, the introduction of every chapter, and the chapters that carry the author's method (where the method is stated, analysed, applied and evaluated) and the concluding chapter. Write ONE long card with D1–D8 filled at chapter level, plus a "Chapter map" (one line per chapter: what it teaches, pages). Say which chapters you did not read.`
   }
@@ -193,10 +206,10 @@ Before reading, read:
 Batch ${b.bid} (mode ${b.mode}).
 ${specLine(b, bf)}
 
-How to read (the text files have [[page N]] markers; page through long files with the Read tool's offset/limit and locate sections with grep -n; everything you need is in the files, so use no WebSearch in this batch):
+How to read (the text files have [[page N]] markers, a talk transcript [[t M:SS]] markers; page through long files with the Read tool's offset/limit and locate sections with grep -n; everything you need is in the files, so use no WebSearch in this batch):
 ${modeText(b, m)}
 - If a work entry carries a non-empty "note", follow it: it says what the item is, whose voice it is and how to read it. A published review is the reviewer's voice, never the authors'; a table of contents is "title only" (never invent chapter content).
-- Before reading a text, check its first page: the title AND ${authorCheck(m)} among the authors (report series and title matching can yield other people's work). If it is not the work named, mark it "unreadable" and add "WRONG-TEXT <id>: <what the file really is>" to problems.
+- Before reading a text, check its first page: the title AND ${authorCheck(m)} among the authors (report series and title matching can yield other people's work; for a talk, the speaker check above). If it is not the work named, mark it "unreadable" and add "WRONG-TEXT <id>: <what the file really is>" to problems.
 - If a text is garbled (mostly non-words, e.g. a broken font layer) or nearly empty (a scan without a text layer), mark it "unreadable" and add "REOCR <id>" to problems.
 
 Output files (mkdir -p ${CARDS} first):
@@ -272,10 +285,10 @@ Your job (GATE for the reading round just finished). Batch file: ${rd.bf}. Batch
 Readers' reports: ${JSON.stringify(reports)}
 1. Completeness: for every batch above, ${CARDS}/<bid>.md and <bid>.digest.json exist; the digest parses as a JSON array; its ids equal the batch's work ids (compare with the batch file in python); every object has the digest fields of ${REPO}/references/paper-reading-card.md section 四 and a read_level in full|partial|abstract|metadata|unreadable; every id has a "### <ID> ·" heading in the .md. Repair small format problems yourself (a missing field → "" or [], a heading typo). Do NOT write missing cards: list those batch ids in batches_incomplete and the missing or extra work ids in id_mismatches.
 2. Chase output: if any ${SK}/references/sources/papers/abstracts-chase-*.json exists or a reader reported NEW-PDF, run python3 ${REPO}/scripts/merge_chase.py ${SK}. It merges the abstracts into abstracts.json / abstract-sources.json (never overwriting an existing abstract; cleanly merged chunk files are deleted), then reruns acquire_fulltexts.py, which indexes the PDFs the readers saved and lists the ids that now have a full text: put those in new_texts (they are read in the next round, not here). If the acquisition step fails (e.g. no network), rerun with --no-acquire and say so in problems. If it only reports rate-limited works (acquire_fulltexts.py exit 3, "ratelimited" lines and a "retry:" command), do not rerun anything: copy the retry command into problems (the operator runs it later, never in parallel with another download).
-3. Quotes: python3 ${REPO}/scripts/verify_card_quotes.py ${SK}. For every NOT FOUND quote, open the text at the cited page and either replace the quote by the exact text or remove the quotation marks and keep it as a paraphrase with the page, in BOTH the .md card and the .digest.json. Rerun until every quote is exact (quotes_not_found must be 0; if one cannot be fixed, say why in problems).
+3. Quotes: python3 ${REPO}/scripts/verify_card_quotes.py ${SK}. For every NOT FOUND quote, open the text at the cited page (a talk: at the cited time) and either replace the quote by the exact text or remove the quotation marks and keep it as a paraphrase with the page, in BOTH the .md card and the .digest.json. A talk quote can also fail on its time (lines "[TIME …]"): "is off" means the words are right but "t" is not: open the transcript where the checker says the words are, and set "t" to the [[t M:SS]] marker before them (when the words occur more than once, the occurrence the card means); "missing" means no "t" was given: add it the same way; "no [[t M:SS]] markers" means the transcript must be rebuilt with scripts/acquire_talks.py (say so in problems). Rerun until the script exits 0, with no NOT FOUND and no TIME problem (quotes_not_found counts both and must be 0; if one cannot be fixed, say why in problems).
 4. python3 ${REPO}/scripts/mark_read_from_cards.py ${SK} (fills INDEX.md's Read column from read_level).
 5. python3 ${REPO}/scripts/team_status.py ${TEAM} --no-quality; copy this member's row into status_row.
-6. From the readers' problems, collect REOCR ids into reocr, WRONG-TEXT items into wrong_text and NEW-PDF items into new_pdfs (id + url).
+6. From the readers' problems, collect REOCR ids into reocr, WRONG-TEXT items into wrong_text and NEW-PDF items into new_pdfs (id + url). Keep RECAPTION items (a talk transcript too garbled to read) in problems as they are: the operator fetches a better track with scripts/acquire_talks.py --recheck --only <id> or supplies a transcript with --file.
 
 ${RULES}
 Edit only: this round's card files (and quote fixes in earlier cards if the checker flags them), abstracts.json / abstract-sources.json via the merge, and INDEX.md via mark_read_from_cards.py.`
@@ -424,7 +437,7 @@ function verdict(m, rd, g) {
   } else if (g) {
     if (g.batches_incomplete.length) failures.push(`the Gate found incomplete cards in ${g.batches_incomplete.join(', ')}: re-read them with overwrite: true and ${only(g.batches_incomplete)}`)
     if (g.id_mismatches.length) failures.push(`work ids differ between the plan and the cards: ${list(g.id_mismatches)}: add the missing cards or remove the extra ones (or re-read those batches with overwrite: true and only), then python3 scripts/verify_card_quotes.py ${M}`)
-    if (g.quotes_not_found > 0) failures.push(`${g.quotes_not_found} quote(s) NOT FOUND: fix them (the exact text, or a paraphrase without quotation marks) until python3 scripts/verify_card_quotes.py ${M} is all exact`)
+    if (g.quotes_not_found > 0) failures.push(`${g.quotes_not_found} quote(s) NOT FOUND or with a TIME problem: fix them (the exact text, or a paraphrase without quotation marks; a talk quote's "t" from the [[t M:SS]] marker before its words) until python3 scripts/verify_card_quotes.py ${M} exits 0`)
   }
   if (rd.missing_txt.length) pending.push(`text files missing for ${rd.missing_txt.join(', ')}: python3 scripts/acquire_fulltexts.py ${M} restores txt/ (PDFs and txt/ are git-ignored), then rerun team-read with ${only(rd.missing_txt)}`)
   if (rd.cards_no_digest.length) pending.push(`cards present, digest missing: ${rd.cards_no_digest.join(', ')}: write each cards/<bid>.digest.json from its own <bid>.md (no re-reading; every id, title and quote must come from that card), then python3 scripts/verify_card_quotes.py ${M} and python3 scripts/mark_read_from_cards.py ${M}; or re-read them with overwrite: true and ${only(rd.cards_no_digest)} (that overwrites those cards)`)
@@ -489,9 +502,9 @@ const redo = []
 for (const r of members.filter(x => x.gate)) {
   const M = `${TEAM_REL}/${r.slug}`
   const reocr = ids(r.gate.reocr), wrong = ids(r.gate.wrong_text)
-  const again = [...reocr, ...wrong]
+  const again = [...reocr, ...wrong.filter(x => !/^T\d/.test(x))] // a talk in which the member does not speak is set to skip, not re-read
   if (reocr.length) redo.push(`${r.slug}: re-OCR the garbled texts: python3 scripts/acquire_fulltexts.py ${M} --reocr ${reocr.join(',')}`)
-  if (wrong.length) redo.push(`${r.slug}: drop the wrong files (another work): python3 scripts/acquire_fulltexts.py ${M} --drop ${wrong.join(',')} (then look for the right copy with team-chase.js, or leave it to an abstract card)`)
+  if (wrong.length) redo.push(`${r.slug}: drop the wrong files (another work): python3 scripts/acquire_fulltexts.py ${M} --drop ${wrong.join(',')} (then look for the right copy with team-chase.js, or leave it to an abstract card)${wrong.some(x => /^T\d/.test(x)) ? `; a talk (T id) in which ${r.slug} does not speak is not their work: set its Role to skip in INDEX.md (or remove the row) instead of re-reading it` : ''}`)
   // the next round only once this member's round is complete
   if (r.status === 'complete' && (again.length || r.gate.new_texts.length || r.gate.new_pdfs.length)) {
     redo.push(`${r.slug}: plan the next round: python3 scripts/plan_reading_batches.py ${M} --out-dir ${SCR} --no-abstract${again.length ? ` --reread ${again.join(',')}` : ''} (it prints the round N), then team-read.js with round: N`)

@@ -72,6 +72,9 @@ import urllib.request
 from difflib import SequenceMatcher
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from talk_markers import duration_seconds, has_markers, is_talk_id, minutes_label  # noqa: E402
+
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) nuwa-skill/acquire_fulltexts (research skill distillation)"}
 UNPAYWALL_EMAIL = "nuwa-skill@users.noreply.github.com"
 # A reset or dropped connection comes out of getresponse() raw, not wrapped in URLError (Windows: WinError 10054)
@@ -422,6 +425,7 @@ def write_index(path: Path, researcher: str, rows: list[dict], source_note: str 
     # ratelimited 只在有这种行时写进图例和末行计数：没有被限流的索引重跑后一字不变
     limited = (f" · `{RATELIMITED}` = the lookup was cut short by HTTP 429 (rate limit), not finished; "
                "the next run of the script retries it") if counts[RATELIMITED] else ""
+    talks = [r["ID"] for r in rows if is_talk_id(r["ID"])]  # 演讲录像：只在有 T 行时多写一行图例、末行分开计数
     lines = [
         f"# {researcher} · Full-text index",
         "",
@@ -432,6 +436,12 @@ def write_index(path: Path, researcher: str, rows: list[dict], source_note: str 
         "> Role: `core` (full card) · `contrast` · `supplement` (short card) · `background` (no card) · `skip` (not research: patent, talk, duplicate).",
         "> Read: `—` not read · `abstract` card from abstract only · `skimmed` short card · `carded` full card (see `../../research/07-paper-cards.md`).",
         "> PDFs and extracted text are git-ignored (copyright); only this index is committed.",
+    ] + ([
+        "> Talks (`T###`): recordings where the researcher speaks. Full text `txt` = a caption transcript with `[[t M:SS]]` "
+        "markers written by `scripts/acquire_talks.py` (git-ignored like the PDFs) · Source `captions` (uploaded track) / "
+        "`auto-captions` (speech recognition) / `manual` (supplied by hand) · Pages = length in minutes · `no-oa` = no "
+        "usable caption track (supply a transcript with `acquire_talks.py --file`).",
+    ] if talks else []) + [
         "",
         "| " + " | ".join(INDEX_HEADER) + " |",
         "|" + "|".join(["---"] * len(INDEX_HEADER)) + "|",
@@ -448,6 +458,11 @@ def write_index(path: Path, researcher: str, rows: list[dict], source_note: str 
         head = f"{n(len(rows), 'row')} = {n(len(rows) - 1, 'work')} + 1 book-material item ({book[0]})"
     elif book:
         head = f"{n(len(rows), 'row')} = {n(len(rows) - len(book), 'work')} + {len(book)} book-material items ({book[0]}–{book[-1]})"
+    if talks:
+        span = lambda ids: f"{ids[0]}–{ids[-1]}" if len(ids) > 1 else ids[0]  # noqa: E731
+        head = (f"{n(len(rows), 'row')} = {n(len(rows) - len(book) - len(talks), 'work')}"
+                + (f" + {n(len(book), 'book-material item')} ({span(book)})" if book else "")
+                + f" + {n(len(talks), 'talk')} ({span(talks)})")
     lines += ["", f"{head} · txt {counts['txt']} · pdf {counts['pdf']} · no-oa {counts['no-oa']}"
                   + (f" · {RATELIMITED} {counts[RATELIMITED]}" if counts[RATELIMITED] else ""), ""]
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -498,8 +513,9 @@ def run(skill_dir: Path, works_path: Path, delay: float, only: set[str], recheck
         hits = len(RATE_LIMITED_HITS)  # 这篇作品的查找从这里开始；之后新增的 429 都算它的
         used_author_list = False
         status, source, pages = "no-oa", prev.get("Source") or "—", prev.get("Pages") or ""
+        talk = is_talk_id(w["id"])  # T 行：演讲录像，转写稿由 acquire_talks.py 写进 txt/，这里不联网找
         todo = (not only or w["id"] in only)
-        skip_net = (prev.get("Full text") == "no-oa" and not recheck) or w.get("kind") in ("patent", "talk")
+        skip_net = (prev.get("Full text") == "no-oa" and not recheck) or w.get("kind") in ("patent", "talk") or talk
         if w["id"] in drop:  # WRONG-TEXT: the file on disk is another work; forget it, do not re-download it now
             for f in (pdf, txt):
                 if f.exists():
@@ -517,7 +533,19 @@ def run(skill_dir: Path, works_path: Path, delay: float, only: set[str], recheck
             else:
                 print(f"  ⚠️ --reocr {w['id']}: no PDF on disk ({pdf.name}); restore it first (a plain run re-downloads what it can)")
 
-        if txt.exists() or pdf.exists():
+        if talk and txt.exists():
+            # 演讲转写稿：Pages 写时长（"48 min"），每次按文件重算（重取字幕后时长会变）
+            text = txt.read_text(encoding="utf-8", errors="replace")
+            pages = minutes_label(duration_seconds(text)) or pages
+            status = "txt"
+            # Source 跟着 works.json 的 talk.captions 走（换了字幕轨或手给了文字稿之后也对）；没有这个键时才保留旧值
+            cap = (w.get("talk") or {}).get("captions") or ""
+            if cap or source == "—":
+                source = {"manual": "captions", "auto": "auto-captions", "supplied": "manual"}.get(cap, "manual")
+            if not has_markers(text):
+                print(f"  ⚠️ {w['id']}: {txt.name} has no [[t M:SS]] markers; rebuild it with acquire_talks.py "
+                      f"(or add the markers by hand) before reading")
+        elif txt.exists() or pdf.exists():
             if not txt.exists():
                 pages = extract_text(pdf, txt) or ""
             elif not pages:
@@ -585,7 +613,8 @@ def run(skill_dir: Path, works_path: Path, delay: float, only: set[str], recheck
             if a:
                 abstracts[w["id"]] = a
 
-        default_role = "skip" if w.get("kind") in ("patent", "talk") else "supplement"
+        # kind talk 的非 T 行（Scholar 上登记的报告摘要、没有录像）照旧 skip；T 行是录像，要读
+        default_role = "skip" if w.get("kind") == "patent" or (w.get("kind") == "talk" and not talk) else "supplement"
         rows.append({
             "ID": w["id"], "Year": w.get("year") or "—", "Title": w["title"], "Venue": w.get("venue") or "—",
             "Cites": w.get("cites") if w.get("cites") is not None else "—", "Kind": w.get("kind") or "—",

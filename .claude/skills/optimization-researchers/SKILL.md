@@ -5,7 +5,7 @@ description: |
   (1) 封闭语料 → 团队级 skill（DISTILL.md，质量门 G1–G7 由 scripts/distill_check.py + distill_audit.py 执行）；
   (2) team-kit → 逐人研究者 skill 与圆桌（TEAM-KIT.md）。
   触发：「蒸馏 X 加入 DFO team / NLP team」「加研究者」「加成员」「搭一个新团队」「重跑蒸馏」「更新语料」
-  「重新蒸馏 skill」「强化 / 加强 X 的蒸馏」「强化蒸馏技能」「质量门」「抽审」「研究者 skill」「圆桌」，
+  「重新蒸馏 skill」「强化 / 加强 X 的蒸馏」「加上 X 的演讲 / talks」「强化蒸馏技能」「质量门」「抽审」「研究者 skill」「圆桌」，
   以及在本仓库内任何提到 DISTILL、team-kit、product/、teams/ 的扩展请求。
   所需的一切都在本仓库内，不读、不依赖 nuwa-skill / nvwa-skill 仓库。
 ---
@@ -21,6 +21,7 @@ description: |
 | 往语料里加一位研究者 / 一篇文献 / 一条结果 | **语料维护** | `README.md`「语料维护」+ `standards/researcher-extraction.md` + `standards/grounding.md` | `teams/<team>/01-canon.md`、`04-results.md`、`researchers/<name>.md`，`distill_check.py --lint` 0 ✗，然后重跑 DISTILL.md |
 | 某位研究者本人的研究方法 skill（导师模式）、或把他加进圆桌团队 | **team-kit · 加成员** | `TEAM-KIT.md` → `references/research-team-playbook.md` 第八节 | `product/<team>/<member>/` |
 | 「强化 / 加强 X 的蒸馏」（X 是已在 product/ 里的研究者） | **team-kit · 升档** | playbook 第五节（T3.1–T3.8 深读档）或 T4 增量 | 同上，深读档多出 cards/、07–10、technique-catalog |
+| 「加上 X 的演讲 / talks / 访谈录像」（不只读论文） | **team-kit · 演讲增量** | playbook 第八节「演讲录像」+ `references/paper-reading-card.md` 第五节；`team-increment.js` 的 `find: ["talks"]` | `works.json` 的 `T###` 行、`t` 批次卡片（按时间引用 `[T003 12:34]`），并入 SKILL.md；转写稿和原始字幕不进 git |
 | 新领域的研究顾问团（几位研究者 + 圆桌） | **team-kit · 新团队** | `TEAM-KIT.md` → playbook 第一至七节 | `product/<new-team>/`（常配一份 `teams/<new-team>/` 封闭语料 + 团队级 skill） |
 | 「强化蒸馏技能本身」「质量门」「抽审」（改的是流程不是某个团队） | **协议维护** | `standards/distill-gates.md`、`scripts/distill_check.py`、`scripts/distill_audit.py`；kit 侧 `references/claim-audit.md`、`check_citations.py`、`audit_claims.py` | 改脚本/标准后在两队语料上跑一遍，记入 LOG |
 | 「回答不够专业」「回答太像流程 / 太啰嗦」「改回答的写法」（改的是所有 skill 的交付形式，不是某个团队的内容） | **回答标准** | `references/answer-standard.md`（唯一正文）→ `python3 -X utf8 scripts/answer_standard.py --apply` | 每个 SKILL.md 的「Answer Standard / 回答标准」一节；`--check` 0 ✗，`team_check.py`（含 `answer-std`）与 `distill_check.py` 照常；用同一批题对新旧版本各答一遍并盲评，记入 LOG |

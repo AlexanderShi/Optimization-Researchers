@@ -27,7 +27,7 @@
 
 角色记录在 `references/sources/papers/INDEX.md` 的 Role 列（`scripts/fetch_fulltexts.py` 默认被引前20篇为 core，其余 supplement，可手改）。
 
-用 `scripts/acquire_fulltexts.py` 建索引时，core 与 supplement 由 `scripts/plan_reading_batches.py` 写入：被引前25篇、SKILL.md 已提到的、近年的、访谈/回忆录/随笔为 core；其余有全文的为 supplement。skip（不写卡片）不由它判断：专利、talk 由 acquire_fulltexts.py 按 works.json 的 kind 设为 skip；非本人作品用 plan_reading_batches.py --skip-ids 或手改 INDEX 的 Role 列；已有的 skip 会保留。它同时把论文切成阅读批次，一批交给一个深读 agent。
+用 `scripts/acquire_fulltexts.py` 建索引时，core 与 supplement 由 `scripts/plan_reading_batches.py` 写入：被引前25篇、SKILL.md 已提到的、近年的、访谈/回忆录/随笔为 core；其余有全文的为 supplement。skip（不写卡片）不由它判断：专利、不是 `T` 行的 talk（Scholar 上登记的报告摘要，没有录像）由 acquire_fulltexts.py 按 works.json 的 kind 设为 skip；`T` 行（演讲录像）定为 core，进 talk 批次（见第五节）；非本人作品用 plan_reading_batches.py --skip-ids 或手改 INDEX 的 Role 列；已有的 skip 会保留。它同时把论文切成阅读批次，一批交给一个深读 agent。
 
 ---
 
@@ -106,6 +106,7 @@ references/research/
   - `s`：supplement
   - `b`：book，超过150页，按章读
   - `a`：abstract，没有全文，只写摘要级或元数据级卡片
+  - `t`：talk，演讲录像的转写稿（`T` 行），按时长装箱，见第五节
 
   第1轮的批次名形如 `c01`，之后各轮形如 `c2-01`、`a2-03`、`s4-01`……（`--round N` 决定中间的数字）。
   - **增量**（`team-increment.js`，T4）接着已有的轮次编号：成员已有卡片最高到第4轮，增量就是第5轮，批次名形如 `c5-01`、`a5-01`。增量工作流用 `--core-ids` 把新条目定为 core，所以有文本、不到150页的书的开放部分（`B` 条目）落进 `c` 批次，没有文本的落进 `a` 批次。
@@ -118,6 +119,7 @@ references/research/
   - `R`：机构报告系列里对不上 Scholar 条目的报告
   - `X`：关于本人的外部文献：访谈、口述史、回忆录
   - `B`：书的开放部分，见下一条
+  - `T`：本人出声的录音录像：报告、讲座、panel、播客、录音访谈、口述史录音（见第五节）。`X` 仍是关于本人的文字材料
 - **`B` 条目只收合法开放的部分**：出版社或作者公开的目录、前言等前页、样章、勘误、增补，以及能公开读到的已发表书评。书的正文不开放就不读，不用影子图书馆。每条在 `works.json` 里带一个 `note`，写明是什么、是谁的话、怎么读：
   - **书评是书评人的话**，卡片按书评人的视角写（「书评人认为……」），不当作者本人的方法证据；它进同行批评（`05-peer-critique.md`）。
   - **目录只读标题**：可以推断全书结构（先讲什么、什么单独成章、什么没写），推断要标明；不编章节内容。
@@ -165,6 +167,7 @@ references/research/
 ### 摘录规则（硬性）
 
 - `quotes[].text` 必须逐字取自抽取文本 `references/sources/papers/txt/<ID>-*.txt` 或 `abstracts.json`。`page` 用 `[[page N]]` 的页码。
+- 演讲（`T` 行）的摘录写 `{"text", "t": "12:34"}`，取自转写稿，时间用 `[[t M:SS]]` 标记；自动字幕听错的词只在方括号里更正。脚本另查时间（见第五节）。
 - 每写完一批，就跑 `python3 scripts/verify_card_quotes.py <skill目录>`。脚本比较前会统一 Unicode、连字、行末断词、引号、破折号和空白。
 - 报 `NOT FOUND` 的摘录，要么改成原文，要么去掉引号改为转述。
 - **全部通过才进入第三节的汇总。** DFO团队的1,139条摘录全部逐字通过。
@@ -174,8 +177,54 @@ references/research/
 SKILL.md、`09-evidence-ledger.md`、`technique-catalog.md`、学生模式文件和 `08` 里引用卡片的写法，以及 `scripts/check_citations.py` 查什么：
 
 - 写法：`[S012 p. 9]`、`[S012 pp. 3, 8–9]`、`[card S012, pp. 20–21]`、`[cards S023, pp. 17–19; S104, pp. 26–30]`；圆桌里带成员：`[michael-powell card S093 pp. 3–4]`。页码是读的那个文件的 `[[page N]]` 页。
+- 演讲（`T` 行）按时间引：`[T003 12:34]`、`[T003 12:34–15:10]`、`[T003 1:02:15]`、`[card T003, 12:34; S012 p. 9]`；时间不超过 INDEX.md 里的时长（Pages 列写 `48 min`），只引自读过的卡片（full / partial）；演讲引页码算错（`page-on-talk`）。
 - **页码只引自读过全文的卡片**（read_level `full` / `partial`）。摘要级、元数据级、unreadable 的卡片只能引 ID，不能引页。
 - **页码不超过** INDEX.md 的 Pages（读的就是那个文件）。
 - **读的是替代版本**（技术报告版、预印本、后一版手册；索引里那个文件读不了或不是这篇）时写成**版本引用**：`[S025 TR pp. 3–12]`、`[S133 v2.0 p. 1]`、`[S012 arXiv pp. 4–5]`，卡片正文要写明读的是哪个版本（同一个词）。更规范的做法是把替代版本登记成自己的作品行（`R`、`D` 条目）再读。
 - 引用的 ID 必须有卡片。只是说明「哪些行被排除」可以提 Role=skip 的 ID，但不带页码。
 - 每次改动这些文件之后跑 `python3 scripts/check_citations.py <skill目录>`，0 problems 才往下走（`team_check.py` 的交付闸门里也查）。它证明的是「引得到」；「卡片真这么说」靠抽审：`scripts/audit_claims.py`，协议见 [claim-audit.md](claim-audit.md)。
+
+---
+
+## 五、演讲卡片（`T` 行：报告、讲座、panel、播客、录音访谈）
+
+论文给的是他**做**了什么；演讲给的是他**说**了什么：为什么做这个问题、哪条路试过不通、怎么看别的方法和别的人、给学生的建议、对领域的预测，以及被追问时怎么想。很多在论文里找不到。2026-12 起深读档把本人出声的录像当作品读：编号 `T`，有转写稿、卡片、逐字摘录和带时间的引用，和论文一样过闸门。
+
+### 怎么拿到
+
+1. **找候选**：`python3 scripts/find_talks.py <成员目录> --out <scratch>/talks-<slug>.json`（用 yt-dlp 按几种问法搜 YouTube，标出标题里有没有他的姓、是否已登记、是否太短）。YouTube 之外的录像库（Simons、IPAM、Fields、BIRS、ICERM、SLMath、INFORMS / SIAM / ISMP 的大会报告、暑期学校、「Subject to」等访谈节目、口述史项目、本人主页的报告列表）另外找。脚本不判断讲者是谁。
+2. **核对讲者**：标题、视频描述（`yt-dlp -J --skip-download <url>`）、频道或活动页要显示他是讲者、panel 成员或受访者。别人讲他的方法、同名的人、几分钟的片段不登记（片段里有明确表态的除外）。同一场报告传了两次的，登记一条，另一条 `dup_of`。
+3. **登记 `T` 行**：kind `talk`（播客、访谈、口述史用 `interview`），venue 写场合（如 `ICM 2026 invited lecture`），urls 第一项是录像链接，`note` 写这是什么、谁的声音、问答从几分开始。`validate_works.py` 查 kind 和链接。
+4. **取字幕**：`python3 scripts/acquire_talks.py <成员目录> --only <T 编号>`。优先人工上传的字幕，其次原声自动识别（`<语言>-orig`），再次与原声同语言的自动字幕；**机器翻译的字幕不用**（YouTube 给每个视频挂着几十种翻译轨）。它把原始字幕存到 `talks/`，把带 `[[t M:SS]]` 标记的转写稿写到 `papers/txt/<slug>.txt`（与论文同目录、同命名），在这一行写 `"talk"`（字幕种类、语言、时长、视频 ID、频道、上传日期）。没有可用字幕的记 `no-captions`；活动或节目自己发布的文字稿，加上时间标记后用 `--file <ID>=<路径>` 给。
+5. **建索引、切批**：`acquire_fulltexts.py --only <T 编号>`（INDEX 行 Kind `talk`，Source `captions` / `auto-captions` / `manual`，Pages 写时长 `48 min`），`plan_reading_batches.py`（`T` 行定 core，进 `t` 批次，每批 ≤180 分钟、≤4 场；没有转写稿的进摘要批次，只写元数据级卡片）。
+
+原始字幕和转写稿都和 PDF 一样不进 git（`.gitignore` 排除 `talks/*.vtt`、`talks/*.srt` 和 `papers/txt/`）。
+
+### 读法与卡片
+
+- **整场读完**，问答部分在内。转写稿开头的 `# ` 行写着标题、URL、频道、字幕种类、时长和提醒。
+- **先核对讲者**：从主持人的介绍、自我介绍和内容确认是他在讲；panel 和访谈里只在上下文清楚时把一段话算到他名下，不清楚写「讲者不明」。不是他在讲：卡片标 `unreadable`，problems 写 `WRONG-TEXT <ID>`（之后在 INDEX 里把 Role 改成 skip 或删掉这一行）。
+- **维度照 D1–D8，按演讲的含义读**（`team.json` 的 `card_dimensions` 有设定时仍以它为准；digest 字段名不变）：
+
+| 维度 | 演讲里读什么 |
+|------|-------------|
+| D1 问题与切口 | 他自己讲的动机和来历：谁提的、哪个应用逼出来的、什么让他困惑 |
+| D2 核心想法 | 对这群听众怎么讲这个想法：强调什么、用什么直觉或图 |
+| D3 假设与模型 | 当众承认的前提和局限：方法在哪里失效、哪些话不敢说 |
+| D4 讲解手法 | 类比、例子、图、证明梗概（digest 字段 `proof_devices`） |
+| D5 结果与轶事 | 演讲里提到的结果、试过不通的路、随口说的数字（digest 字段 `experiments`） |
+| D6 定位 | 对别的方法、别的群体、别的人的看法，原话归属要准 |
+| D7 表达 | 报告的结构、反复出现的说法、怎么回答提问 |
+| D8 局限与未来 | 开放问题、预测、给学生或领域的建议、他说自己改变过看法的地方 |
+
+  问答单独记一行：被追问时的回答往往比准备好的部分更接近他真实的思路。
+- **位置写时间，不写页码**：每条都带最近的 `[[t M:SS]]` 标记的时间（`12:34` 或 `12:34–15:10`）；卡片标题写场合和 URL：`### T003 · <标题>（<场合> <年份>，<URL>）`；digest 的 `quotes` 写 `{"text", "t"}`，`method_links[].pages` 写时间。
+- **字幕会听错**：转写稿头部的 `Captions` 一行说明是人工上传还是自动识别。自动识别常把人名和术语听错（如把 Santanu Dey 听成 "shantanu day"、convexification 听成 "complexification"）。摘录照转写稿原样抄，听错的词只在方括号里更正（`"the [L-BFGS] update"`）；`verify_card_quotes.py` 跳过方括号里的字，其余部分要逐字找到，并查 `t`：同样的话出现几次就看几处，有一处所在那一段（最后一段到时长为止）前后各放宽 90 秒能包含 `t` 就过。全是非拉丁字母的摘录（如中文字幕）只认逐字匹配。优先选字幕明显没错的句子；不把乱码当他的原话。字幕没对过音频：Skill 的诚实边界要写明这一点。
+- **读到什么程度**：full = 整场；partial = 一部分（写哪几分钟）；unreadable = 讲者不对，或转写稿乱到没法读（problems 写 `RECAPTION <ID>`：要换一条字幕或手给文字稿）。
+
+### 证据的分量
+
+- 演讲是**本人主张**（stated），论文和代码是**实践**（practice）。演讲讲到 Skill 已有的 Method N，算它的 Stated 证据；演讲和论文做法不一致，记为矛盾或言行差异，照实写，不替他调和。
+- **单靠演讲不升级方法**：新的核心方法仍要 ≥3 篇不同作品并过四重验证，其中至少要有论文里的实践；只有演讲支持的说法留在候选池，或写成 Stated 证据、研究品味、建议。
+- 引用照第四节的引用规则：`[T003 12:34]`；`check_citations.py` 查时间不超过时长、卡片读过全文；`check_ledger.py` 精简时查时间没丢；`audit_claims.py` 抽审时也抽带时间的声明。
+

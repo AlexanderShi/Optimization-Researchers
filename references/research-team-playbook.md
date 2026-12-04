@@ -152,7 +152,7 @@ apt-get update && apt-get install -y tesseract-ocr ghostscript     # OCR；ps2pd
 | T3.6 汇总 | `team-synthesize.js` | 卡片 → 07、08、09、`technique-catalog.md`，SKILL.md 保守更新 | 三位质疑者复核（修复员重跑同一删改检测：`check_ledger.py <M> --before <汇总前备份> --before-ledger <同次09备份> --allow frontmatter,activation-disclaimer`，没有 ✗）；12/12；`check_ledger.py <M>`（不带 `--before`：指向账本的锚点都能解析）；字数不超预算 | 6 / 240 万 | 每人一个 |
 | T3.7 精简 | `team-tighten.js`（SKILL.md 仍超预算时才跑） | SKILL.md 精简到约 11.5k 词，长证据移入 `09-evidence-ledger.md` | `check_ledger.py <M> --before <精简前的备份> --before-ledger <同次09备份>`（不加 `--allow`）通过；12/12 | 3 / 70 万 | 每人一个 |
 | T3.8 团队整合 | `team-integrate.js` | 各人的 08 → README 诚实边界、DEEP-READING.md、圆桌 fault lines | `team_check.py <team>` 退出码 0：DEEP-READING 的覆盖表原样是 `team_status.py --coverage`，README 的 5 列摘要原样是 `team_status.py --coverage --short`；`check_links.py` 0；fault line 双方都有卡片证据且卡片 ID 存在；模板闸门没有输出；每人 12/12、摘录、账本、发表全表 | 团队一次，6–7 agent（DFO 用旧版时 4 / 100 万） | 团队一次 |
-| T4 增量 | `team-increment.js`（`find: ["book-parts"]` 或 `["new-papers"]`） | 书的开放部分、新论文 → 新批次卡片（批次名接着轮次，如 `c5-01`），再保守更新 | 与 T3.5–T3.7 相同；删改检测 `check_ledger.py <M> --before <增量前备份> --before-ledger <同次09备份> --allow frontmatter-date,activation-numbers` | 每位书作者 4 / 100 万（旧版实测；现版多一位复核员，一批时每人 5–6 个） | 每人一个 |
+| T4 增量 | `team-increment.js`（`find: ["book-parts"]`、`["new-papers"]` 或 `["talks"]`） | 书的开放部分、新论文、演讲录像 → 新批次卡片（批次名接着轮次，如 `c5-01`、`t5-01`），再保守更新 | 与 T3.5–T3.7 相同；删改检测 `check_ledger.py <M> --before <增量前备份> --before-ledger <同次09备份> --allow frontmatter-date,activation-numbers` | 每位书作者 4 / 100 万（旧版实测；现版多一位复核员，一批时每人 5–6 个） | 每人一个 |
 
 成本列里 T3.1–T3.7 和 T4 是 DFO 的实测（第六节）；T1、T2、T3.8 的 agent 数，以及现版 T4 的数字，按现在的工作流结构估算，DFO 没有单独计量这几步。
 
@@ -399,6 +399,7 @@ DFO 深读档的实测：5 人，Scholar 935 行，421 篇开放全文，795 张
 - **少精读。** 用 `plan_reading_batches.py --core-top 10`（默认 25），让精读的 core 变少；其余有全文的作品走 supplement 略读，每批页数上限是 core 的两倍。`--recent` 定哪一年起的作品一律精读（默认今年减 2），研究者近年很高产时往后挪。读卡占一半以上的成本。
 - **跳过补搜。** 获取脚本没拿到全文的作品直接走摘要批次，30 篇一批，便宜得多。代价是证据变弱，要在诚实边界里写明。
 - **不做书的增量。** 除非成员有核心著作。
+- **少读演讲。** `talk_cap` 调小；演讲的读卡还没有实测成本。转写稿的长度量过：Scheinberg 在 ICM 2026 的 40 分钟报告约 7,000 词，Nocedal 2017 年 Purdue 讲座的转写稿约 9,400 词，与一篇 20–30 页的论文相当。
 - **T1 用 quick 档**（`tier: "quick"`，只跑调研 01–03）。代价是少了学生回忆、同行批评和研究轨迹，要在诚实边界里写明。
 - **不跑 T3.7。** `team-synthesize.js` 已按预算同时写 ledger，SKILL.md 没超预算就不用精简。
 
@@ -407,10 +408,10 @@ DFO 深读档的实测：5 人，Scholar 935 行，421 篇开放全文，795 张
 ## 七、规矩
 
 1. **只用合法的开放获取来源**：arXiv、Unpaywall、作者主页、机构报告、开放仓库。不用 Sci-Hub 等影子图书馆，不绕付费墙。
-2. **受版权保护的文件不进 git。** 任何文件夹里的 PDF、PostScript、DjVu、EPUB，以及抽出的 `txt/`，都只留在本地；`talks/`、`essays/` 里存的幻灯片和文章也一样。`.gitignore` 排除 `product/` 下成员 `references/sources/` 里任何文件夹的 PDF、PostScript、DjVu、EPUB 和 `papers/txt/`，但不管幻灯片等其他格式，不能全靠它：提交一律用 `bash scripts/team_commit.sh <路径> "<说明>"`，它会先查暂存区。提交的只有索引、摘要、卡片和汇总。
+2. **受版权保护的文件不进 git。** 任何文件夹里的 PDF、PostScript、DjVu、EPUB，以及抽出的 `txt/`，都只留在本地；`talks/`、`essays/` 里存的幻灯片和文章也一样。演讲录像（`T` 行）的原始字幕（`talks/*.vtt`、`talks/*.srt`）和带时间标记的转写稿（`papers/txt/T…`）同样只留本地，`.gitignore` 已排除。（2026-12 之前 T1 调研时存进 `talks/` 的转写稿，有的团队提交了，有的没提交；这次没有改动它们，要不要从 git 里撤掉由用户定。）`.gitignore` 排除 `product/` 下成员 `references/sources/` 里任何文件夹的 PDF、PostScript、DjVu、EPUB 和 `papers/txt/`，但不管幻灯片等其他格式，不能全靠它：提交一律用 `bash scripts/team_commit.sh <路径> "<说明>"`，它会先查暂存区。提交的只有索引、摘要、卡片和汇总。
 3. **`private/` 不读。** 只有用户自己放进材料并提出要求时才读，且内容永远不进公开文件。
-4. **摘录逐字**，每条带页码，必须过 `verify_card_quotes.py`。看不懂或没读到的，写「未读」。
-5. **保守更新**，规则见卡片模板第三节：只追加；已有方法只补证据；新的核心方法要 ≥3 篇论文并过四重验证。
+4. **摘录逐字**，每条带页码（演讲带时间），必须过 `verify_card_quotes.py`。看不懂或没读到的，写「未读」。
+5. **保守更新**，规则见卡片模板第三节：只追加；已有方法只补证据；新的核心方法要 ≥3 篇论文并过四重验证。演讲是本人主张，单靠演讲不升级方法（卡片模板第五节）。
 6. **语言。** 成员Skill和卡片用 `team.json` 的 `language`。英语研究者的卡片用英语写，这样摘录才能逐字核对。
    - 团队文件的模板（README、圆桌、DEEP-READING、RESOURCES）是英文的。`team-layer.js` 按 `language` 写团队层，`team-integrate.js` 沿用文件已有的语言；模板里固定的英文段落（圆桌的协议、成员简报等）不一定会被翻译。非英文团队在 T2 之后检查这几个文件的语言是否统一。
    - OCR 默认用英文模型：非英文的扫描件用 `acquire_fulltexts.py --ocr-lang <语言>` 或环境变量 `NUWA_OCR_LANG`，`txt/` 仍逐篇抽查（见第五节）。
@@ -435,9 +436,16 @@ DFO 深读档的实测：5 人，Scholar 935 行，421 篇开放全文，795 张
   4. 用 `plan_reading_batches.py <M> --round <下一轮> --no-abstract --core-ids <ID> > $S/batches-<slug>-<label>.json` 写批次文件。读完的轮次不用 `--exclude`（有全文卡片的作品本来就跳过）；只有别的轮次还在读时才 `--exclude` 它们的计划（文件不在了只会警告）；
   5. 用 `team-increment.js` 的 `batch_files`（`{"<slug>": "<绝对路径>"}`）跑。旧名 `batchFiles`、`maxGrowth` 仍能用，运行开头会记一行日志提醒改名。
 - 书的开放部分：补搜（T3.3）找到的目录、勘误、书评链接记在 `papers/book-leads.json`，`find: ["book-parts"]` 从它开始，只去搜它没覆盖的书。
+- **演讲录像**（报告、讲座、panel、播客、录音访谈，作为 `T###` 条目；读法、维度和引用见卡片模板第五节）：
+  - 让工作流自己找：`find: ["talks"]`。Prepare agent 跑 `find_talks.py` 列候选（YouTube 搜索），再查 YouTube 以外的录像库，逐条核对讲者，登记 `T` 行，跑 `acquire_talks.py` 取字幕、写带 `[[t M:SS]]` 标记的转写稿，再跑 `acquire_fulltexts.py --only` 和 `plan_reading_batches.py`（talk 批次 `t<轮次>-01`…）。`talk_cap`（默认 12）限制每人一次登记多少场，按「访谈、大会和获奖报告、教程、panel、近年的报告」优先。
+  - 手工做：`python3 scripts/find_talks.py $T/$M --out $S/talks-$M.json` → 核对讲者、在 `works.json` 加 `T` 行（带 note）→ `python3 scripts/acquire_talks.py $T/$M --only <T 编号>` → `python3 scripts/acquire_fulltexts.py $T/$M --only <T 编号>` → `plan_reading_batches.py`（同上面「用户手里有合法副本时」第 4 步）→ `team-increment.js` 的 `batch_files`。
+  - yt-dlp 不必装进 PATH：两个脚本依次找环境变量 `YTDLP`、`yt-dlp`、`python3 -m yt_dlp`、`uvx yt-dlp`。
+  - 已经做完深读的成员也可以只补演讲：`find: ["talks"]` 单独跑就行，不动已有的论文卡片。
+  - 第一次给一位成员并入演讲后，SKILL.md 激活规则里首次激活免责声明的引文常还写着「没读过演讲转写稿」。工作流只能改引号里的数字（`--allow activation-numbers`），所以要手改这几个字、保留 Answer Standard 的位置句、跑 `answer_standard.py --check`，并把这处手改记进 `teams/DISTILLATION_LOG.md`；工作流的 `next` 会提醒。
+  - 早期深读的成员（如 DFO 团队，2026-09）本机可能没有 `papers/txt/`：先跑一次 `acquire_fulltexts.py <M>` 重下开放全文（不花 token），增量的摘录闸门才查得了旧卡片。重下取不回的作品，旧摘录会报 NOT FOUND；给读卡和修复的 agent 写明这是缺文本、不许改那些旧卡片（Scheinberg 试点：重下拿回 56 篇，23 篇取不回，66 条旧摘录因此报 NOT FOUND，新卡片的摘录全部通过）。
 - 增量闸门两轮修复后仍不过：人工改好，再用同一个 `label` 加 `from: "verify"`（只重跑复核和修复）或 `from: "fix"`。
 
-两种做法之后都要跑 `team-integrate.js`，让 README、DEEP-READING 和圆桌显示新的覆盖。在世的成员每年跑一次 `new-papers`。
+两种做法之后都要跑 `team-integrate.js`，让 README、DEEP-READING 和圆桌显示新的覆盖（有 `T` 行时覆盖表多一列 Talks carded）。在世的成员每年跑一次 `new-papers`，也可以同时跑 `talks`。
 
 **加一个成员**（按这个顺序）：
 1. 在 `team.json` 里加上这个人（`surname` 不能和队里已有的人重复，撞了脚本会警告），跑 `python3 scripts/new_team.py $T/team.json --add-member <slug>`（轻量档团队加 `--base-tier`）。它只铺这个人的目录，在 README 成员表里最后一位成员之后插一行，不改圆桌和 DEEP-READING。

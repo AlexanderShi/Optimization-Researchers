@@ -63,6 +63,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_links import HTML_ANCHOR_RE, Checker, prose_lines  # noqa: E402  同一套 GitHub slug / <a id> 规则
+from talk_markers import TIMES  # noqa: E402  演讲引用的时间写法
 
 LEDGER_REL = Path("references/research/09-evidence-ledger.md")
 PROTECTED = {
@@ -77,8 +78,11 @@ _PAGES = (r"(?:\d+|[ivxlc]+)" + _RANGE                        # 第一页可以�
           + r"(?:\s*,\s*(?:\d+|[ivxlc]{2,})" + _RANGE + r")*")  # 后续页：数字或 ≥2 位罗马数字（避开 “, i.e.”）
 # ID 与页码之间可以有版本词（[S025 TR pp. 3–12]、[S074 manuscript p. 23]）：与 check_citations.py 一样，允许至多 30 个
 # 不越过方括号、分号、表格竖线、换行和另一个 ID 的字符；原来要求页码紧跟 ID，带版本词的页码丢了也查不出（2026-11-28）
-CITE_RE = re.compile(r"(?<![A-Za-z0-9_])([A-Z]\d{3,4})(?![0-9])(?:(?![A-Z]\d{3})[^\]\[;|\n]){0,30}?"
-                     r"(?:(?<![A-Za-z])pp?\.\s*(" + _PAGES + r")(?![A-Za-z0-9])|第\s*(" + _PAGES + r")\s*页)")
+# 演讲（T 编号）的时间引用 [T003 12:34–15:10] 也是带位置的引用：精简时丢了时间，与丢了页码一样查得出（2026-12）。
+# 条件组 (?(tid)…|(?!)) 只让 T 编号带时间，别的 ID 的解析与以前相同
+CITE_RE = re.compile(r"(?<![A-Za-z0-9_])(?P<id>(?:(?P<tid>T)|[A-SU-Z])\d{3,4})(?![0-9])(?:(?![A-Z]\d{3})[^\]\[;|\n]){0,30}?"
+                     r"(?:(?<![A-Za-z])pp?\.\s*(?P<pp>" + _PAGES + r")(?![A-Za-z0-9])|第\s*(?P<zh>" + _PAGES + r")\s*页"
+                     r"|(?(tid)(?P<tm>" + TIMES + r")|(?!)))")
 QUOTE_RES = [re.compile(r"“([^“”]{20,2000}?)”"), re.compile(r"「([^「」]{20,2000}?)」")]
 ANCHOR_TOKEN_RE = re.compile(r"(?:(?P<file>[^\s`'\"()\[\]<>]*?\.md))?#(?P<anc>[\w\-]+(?:<[^<>\s]+>[\w\-]*)?)")
 LEDGER_WORD_RE = re.compile(r"ledger|账本|台账", re.I)
@@ -144,7 +148,7 @@ def page_units(pages: str) -> list[str]:
 def citations(text: str) -> dict[str, set[str]]:
     cites: dict[str, set[str]] = {}
     for m in CITE_RE.finditer(text):
-        cites.setdefault(m.group(1), set()).update(page_units(m.group(2) or m.group(3)))
+        cites.setdefault(m.group("id"), set()).update(page_units(m.group("pp") or m.group("zh") or m.group("tm")))
     return cites
 
 

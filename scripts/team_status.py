@@ -21,6 +21,10 @@
     Scholar rows · Distinct works indexed · Open full text · Read in full · Read in part · Abstract only ·
     Metadata only (incl. unreadable) · Skipped · Book material carded · Quotes verified
     B### 行（书的开放部分：目录、勘误、增补、书评、前言）只计入 Book material 列，不计入研究作品各列。
+    T### 行（演讲录像，acquire_talks.py 取字幕）也不计入研究作品各列：团队里有 T 行时，覆盖表在 Book material 之后
+    多一列 Talks carded（读过全文或部分的 / T 行数），五列摘要多一列 Talks carded，进度表的 Works 一格多写
+    「+ N talks」，--json 多 talk_rows、talks_carded、talk_unread 三个键；没有 T 行时输出与以前逐字节相同。
+    还没读的 T 行计入 unread（未读行）。
 
 五列摘要（--coverage --short）: 团队 README 诚实边界里的那张小表，每格都由上面的全表相加，不用手算:
     Researcher（team.json 的 surname）· Works indexed · Read in full / in part ·
@@ -66,6 +70,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from talk_markers import is_talk_id  # noqa: E402  T### 行（演讲录像）另计
 READ_LEVELS = ("carded", "skimmed", "abstract", "metadata", "unreadable")
 
 try:  # 字数预算不算 Answer Standard 一节（answer_standard.py 统一写入的标准块；2026-11-20）
@@ -135,7 +141,8 @@ def member_status(team: Path, m: dict, with_quality: bool, max_words: int = 1300
         cards += len(data)
         quotes += sum(len(c.get("quotes") or []) for c in data)
 
-    work_rows = [r for r in rows if not r.get("ID", "").startswith("B")]
+    work_rows = [r for r in rows if not r.get("ID", "").startswith("B") and not is_talk_id(r.get("ID", ""))]
+    talk_rows = [r for r in rows if is_talk_id(r.get("ID", "")) and r.get("Role") != "skip"]
     distinct = [w for w in works if not w.get("dup_of")]
     skill_words = budget_words((sk / "SKILL.md").read_text(encoding="utf-8")) if (sk / "SKILL.md").exists() else 0
     book_rows = [r for r in rows if r.get("ID", "").startswith("B")]
@@ -148,7 +155,8 @@ def member_status(team: Path, m: dict, with_quality: bool, max_words: int = 1300
         "notes": sum(1 for p in research.glob("0[1-6]-*.md")) if research.is_dir() else 0,
         "scholar_rows": sum(1 for w in works if str(w.get("id", "")).startswith("S")),
         "works": len(works), "works_distinct": len(distinct),
-        "works_distinct_research": sum(1 for w in distinct if not str(w.get("id", "")).startswith("B")),
+        "works_distinct_research": sum(1 for w in distinct if not str(w.get("id", "")).startswith("B")
+                                       and not is_talk_id(w.get("id", ""))),
         "book_items": sum(1 for w in distinct if str(w.get("id", "")).startswith("B")),
         "index_exists": (papers / "INDEX.md").exists(), "skill_words": skill_words,
         "indexed": len(work_rows), "full_text": sum(1 for r in work_rows if r.get("Full text") == "txt"),
@@ -164,6 +172,11 @@ def member_status(team: Path, m: dict, with_quality: bool, max_words: int = 1300
         "has_09": (research / "09-evidence-ledger.md").exists(),
         "has_catalog": (sk / "references" / "technique-catalog.md").exists(),
     }
+    if talk_rows or any(is_talk_id(w.get("id", "")) for w in distinct):  # 有演讲录像时才多这几个键（没有时 --json 不变）
+        st["talk_rows"] = len(talk_rows)
+        st["talks_carded"] = sum(1 for r in talk_rows if r.get("Read") in ("carded", "skimmed"))
+        st["talk_unread"] = sum(1 for r in talk_rows if r.get("Read") not in READ_LEVELS)
+        st["unread"] += st["talk_unread"]
     st["index_complete"] = st["index_exists"] and st["indexed"] == st["works_distinct_research"]
     st["over_budget"] = st["has_08"] and skill_words > max_words
     if st["has_08"]:
@@ -286,6 +299,8 @@ def progress_md(team: str, sts: list[dict], t2: bool = False, t38: bool = False)
     for s in sts:
         base = (s["quality"] or "✓") if s["skill"] else "—"
         works = f"{s['scholar_rows']} / {s['works_distinct_research']}" + (f" + {s['book_items']} book item{'' if s['book_items'] == 1 else 's'}" if s["book_items"] else "")
+        if s.get("talk_rows"):
+            works += f" + {s['talk_rows']} talk{'' if s['talk_rows'] == 1 else 's'}"
         idx = f"{s['indexed']} {'✓' if s['index_complete'] else '✗'} · {s['full_text']}" if s["index_exists"] else "— · —"
         out.append(f"| {s['name']} | {s['stage']} | {base} | {s['notes']}/6 | {works} | "
                    f"{idx} | {s['batches']} · {s['cards']} · {s['quotes']} | {s['unread']} | "
@@ -302,11 +317,30 @@ COV_COLS = [("scholar_rows", "Scholar rows"), ("indexed", "Distinct works indexe
             ("book_carded", "Book material carded"), ("quotes", "Quotes verified")]
 
 
+def cov_cols(sts: list[dict]) -> list[tuple[str, str]]:
+    """覆盖表的列：团队里有演讲录像（T 行）时在 Book material 之后多一列 Talks carded（读过的 / 行数）。"""
+    if not any(s.get("talk_rows") for s in sts):
+        return COV_COLS
+    i = [k for k, _ in COV_COLS].index("book_carded") + 1
+    return COV_COLS[:i] + [("talks_cell", "Talks carded")] + COV_COLS[i:]
+
+
+def talks_cell(s: dict) -> str:
+    return f"{s.get('talks_carded', 0)} / {s.get('talk_rows', 0)}"
+
+
 def coverage_md(sts: list[dict]) -> str:
-    out = ["| Researcher | " + " | ".join(t for _, t in COV_COLS) + " |", "|---" * (len(COV_COLS) + 1) + "|"]
+    cols = cov_cols(sts)
     for s in sts:
-        out.append(f"| {s['name']} | " + " | ".join(str(s[k]) for k, _ in COV_COLS) + " |")
-    out.append("| **Total** | " + " | ".join(str(sum(s[k] for s in sts)) for k, _ in COV_COLS) + " |")
+        s["talks_cell"] = talks_cell(s)
+    tot = {"talks_carded": sum(s.get("talks_carded", 0) for s in sts), "talk_rows": sum(s.get("talk_rows", 0) for s in sts)}
+    out = ["| Researcher | " + " | ".join(t for _, t in cols) + " |", "|---" * (len(cols) + 1) + "|"]
+    for s in sts:
+        out.append(f"| {s['name']} | " + " | ".join(str(s[k]) for k, _ in cols) + " |")
+    out.append("| **Total** | " + " | ".join(talks_cell(tot) if k == "talks_cell" else str(sum(s[k] for s in sts))
+                                           for k, _ in cols) + " |")
+    for s in sts:
+        s.pop("talks_cell", None)
     unread = sum(s["unread"] for s in sts)
     if unread:
         out.append("")
@@ -322,9 +356,10 @@ SHORT_COLS = [("Works indexed", lambda s: str(s["indexed"])),
 
 def coverage_short_md(sts: list[dict]) -> str:
     """团队 README 的五列摘要：每格由 coverage_md 的全表相加得到（姓用 team.json 的 surname）。"""
-    out = ["| Researcher | " + " | ".join(t for t, _ in SHORT_COLS) + " |", "|---" * (len(SHORT_COLS) + 1) + "|"]
+    cols = SHORT_COLS + ([("Talks carded", talks_cell)] if any(s.get("talk_rows") for s in sts) else [])
+    out = ["| Researcher | " + " | ".join(t for t, _ in cols) + " |", "|---" * (len(cols) + 1) + "|"]
     for s in sts:
-        out.append(f"| {s['surname'] or s['name']} | " + " | ".join(f(s) for _, f in SHORT_COLS) + " |")
+        out.append(f"| {s['surname'] or s['name']} | " + " | ".join(f(s) for _, f in cols) + " |")
     unread = sum(s["unread"] for s in sts)
     if unread:
         out.append("")
