@@ -1,5 +1,45 @@
 # 蒸馏记录
 
+## 2026-12-03 (37) · DFO 团队整合（T3.8，team-integrate.js，Codex：status 用 Sol，其余 Astra），两处还原
+
+- 用户请求：「Run team integration」（(36) 之后问「先在 Codex 上跑 DFO 的团队整合再提交吗？」时的回答）。
+- 执行：同 (36) 的驱动 `codex_run3.mjs`，新的工作副本（talks 工作树的文件，不含任何 `papers/txt/`），参数由 `make_args.mjs team-integrate --team product/dfo-team` 生成（五位成员，无客座）。`status:` 用 `gpt-6.2-sol`，integrate、verify、fix 用 `gpt-6.2-astra`，effort `high`，网页搜索关，并发 2；runner note 写明只有 Scheinberg 的演讲增量是新的，别的成员内容不动。6 次调用，约 18 分钟（03:08–03:26），输入 6.0M token（缓存 5.6M），输出 36k。
+- 结果：README 和 DEEP-READING.md 的覆盖表与 `team_status.py` 一致（多 Talks carded 一列，Scheinberg 摘录 196 → 208，合计 1,139 → 1,151）；DEEP-READING.md 加了录像一段和 12 月的流程说明；圆桌的成员简报允许按时间引演讲卡片（`[T002 35:42–37:12]`），fault line 2、4 各加了 Scheinberg 演讲里的说明。复核 17 条（5 blocker、9 major），修复员全改。
+- 主会话复核与两处还原（手改）：
+  - DEEP-READING.md 的「Reading-batch brief (as used, shortened)」一节被改写成一段新的泛化说明，不再是 2026-09 实际用过的 brief：原文逐字还原，后面加一句说明 talk 批次用的是 `TALK_TEXT` 和读卡规范第五节。
+  - 圆桌成员简报里读文件的那句被改写：去掉了「references/ 下的文件需要时才打开」和 §3、§7 的指引，又多加了两个学生模式文件；演讲增量用不着这些改动，逐字还原（下一条「按时间引演讲卡片」保留）。
+  - 别的改写（如把 DBLP 访问方式改成按记录能证实的说法、安装命令前加 `mkdir`）是复核意见带来的，留着。
+- 闸门：工作副本 `team_check.py product/dfo-team` 40 项 0 失败 5 跳过；圆桌引用 64 条 0 问题；链接 0。拷回 talks 工作树后：本机有 Scheinberg 62/85 份文本，quotes 一项因 66 条取不回文本的旧摘录 ✗（1 失败）；把她的 `txt/` 暂时移开（等于新克隆的状态）则 40 项 0 失败。
+- 没有做：没有安装、没有提交。
+
+## 2026-12-03 (36) · Katya Scheinberg 的演讲增量（talk 层第一次真实运行：6 场录像，Codex Sol 读、Astra 并入），一次声明抽审，三处手改
+
+- 用户请求：看过 (35) 之后选「Pilot Scheinberg first」；问到两件事时选「Re-download open papers」和「Codex: Sol reads, Astra folds in」。
+- 找与登记（主会话，不花 token）：`find_talks.py` 8 种问法得 80 个候选，标题带姓、5 分钟以上的 16 个，看过各自的描述，全是她本人讲（或受访）。按「访谈、大会报告、教程、近年」挑 6 场：T001 *Subject to* 访谈（2026，125 分钟）、T002 ICM 2026 邀请报告（40）、T003 CRM Aisenstadt 教程第一讲（2025，85）、T004 Aisenstadt「stochastic and noisy oracles」（2025，69）、T005 MICDE 2022 研讨会（59，唯一有人工字幕的一场）、T006 IPAM 2019（52）。其余 10 场多是同一系列报告的重讲，留待以后。
+- 字幕：`acquire_talks.py` 6/6，五场原声自动字幕（`en-orig`），T005 人工上传字幕（`en-US`），转写稿共约 76,000 词。`acquire_fulltexts.py --only` 给 INDEX 加 6 行（Pages 写分钟）；`plan_reading_batches.py --round 4` 排成 t4-01（T006、T005）、t4-02（T003、T004）、t4-03（T001、T002）。
+- 论文全文：本机没有她的 `papers/txt/`（2026-09 深读时的文件不在了）。用户同意后重跑 `acquire_fulltexts.py`：拿回 56 篇，23 篇取不回。重下改了 INDEX 里 7 行的 Source 标签、给 works.json 补了 arXiv 号，这些都撤回了，只留下载的文件（git-ignored）。之后 196 条旧摘录里 130 条逐字对上，66 条 NOT FOUND，全部属于取不回的作品。
+- 执行：会话 scratchpad 里的一次性驱动 `codex_run3.mjs`（在 (34) 的 `codex_run2.mjs` 上加了按标签选模型 `--model-for` 和 `--no-web`），在工作副本（talks 工作树的文件，去掉 `private/` 和 `scripts/answer_eval/runs/`，`git init` 一个基线提交，开 `core.longpaths`）里跑 `team-increment.js`，`from: "read"`，`batch_files` 指向上面的计划。plan 和 3 个读卡用 `gpt-6.2-sol`，integrate、verify、fix 用 `gpt-6.2-astra`，effort `high`（用户这次没要求 max，`~/.codex/config.toml` 的默认已是 high），网页搜索关，并发 3。runner note 写明缺文本的旧卡片不许改。7 次调用，约 30 分钟（02:24–02:53），输入 12.1M token（缓存 11.4M），输出 77k。
+- 结果：卡片 t4-01..03（6 张，read_level 都是 full，12 条新摘录逐字对上、时间检查全过）。SKILL.md 预算词数 11,547 → 11,799（+252）：方法下新增五条 Stated 证据（各带 `[T00x M:SS]`），导师口吻一节换成 CRM 教程里的实际做法，诚实边界加「Recordings」一条并分开写论文和录像的截止日期。08 加增量一节，09、技术目录、学生模式三个文件、RESOURCES、01、06、07 跟着更新。复核 11 条（5 blocker：无偏梯度的前提、问题的来历归属、S030 几何维护的范围、IPAM 引的时间段、诚实边界丢了角色变动的截止日期），修复 10 条，1 条拒绝（见手改一）。
+- 主会话复核：在工作副本重跑全部闸门（摘录 208 条：142 逐字、66 缺文本；quality 12/12；引用 0 问题；账本无损，只放行 researched 日期；链接 0；Answer Standard ✓）；抽 5 处新说法对照转写稿原文，都对得上。
+- 手改（三处）：
+  - 一、首次激活免责声明：引号里原来写 "no talk transcripts, meeting notes or feedback were read"，工作流只能改数字，修复员拒改。改成 "…, six recorded talks read from their captions (not checked against the audio), plus talk abstracts, thesis records and bios. It is not Scheinberg's own advice, and no meeting notes or feedback were read."，Answer Standard 位置句不动（`--check` ✓）；诚实边界那条去掉「免责声明早于本次增量」半句。`check_ledger.py --before` 因此对激活规则报 ✗，这是预期内的手改。
+  - 二、三、声明抽审（seed 1，池 50 条，抽 10 条：9 条引演讲时间、1 条引论文页）：审计员 A、B 都用 Codex Astra high、只读空目录，A 7 supported / 3 partial，B 8 / 2；k=3 有分歧，裁决人 C（Astra）判 supported。终判 8 supported、2 partial、0 unsupported，写进 `10-claim-audit.md`。两条 partial（k=7：画的是相对梯度误差的对数；k=8：她先问什么样的污染会产生这种梯度，再改成换标签）对照转写稿都成立，是卡片少记了：在 T006（t4-01）、T004（t4-02）两张卡片里补上原话的时间（46:55–47:09；1:01:49–1:02:26），声明不动；`10-claim-audit.md` 报告后加一段说明。
+- kit：增量工作流的 `next` 加一条「读过 talk 批次的成员要手改免责声明」，playbook 第八节加这条和「早期成员要先重下全文」两条，`selftest.sh` 第 9 部分查这条提醒（换掉提醒文字时它报错）。
+- 没有做：`team-integrate.js`（T3.8）没跑，DFO 的 DEEP-READING.md 和 README 覆盖表还是旧的（多了 Talks carded 一列、Scheinberg 的摘录数 196 → 208），`team_check.py product/dfo-team` 因此 coverage 一项 ✗；quotes 一项也 ✗：现在本机有她 62/85 份文本，不再整项跳过，缺文本的 66 条报 NOT FOUND。没有安装、没有提交。
+
+## 2026-12-03 (35) · kit：演讲录像进深读档（`T###` 作品、带时间的转写稿、talk 批次、时间引用），女娲 v2.0.2 的字幕修复
+
+- 用户请求：「查一下Nuwa-skill的更新 并且看看Optimization-Researchers技能是不是能够有所提高 我希望include我搜索的人给的Talks的信息 不光只有paper」；看过方案后选「Change the toolchain」（只改工具链，不跑蒸馏）。
+- 女娲：装在 `~/.claude/skills/nuwa-skill` 的是 v2.0.1（`b2ae4a2`），上游是 v2.0.2（`8944932`）。实质改动两处：`download_subtitles.sh` 的下载成功判断（本仓库的副本与 v2.0.1 相同，同样有这个 bug）和 `quality_check.py` 认英文写法（本仓库的 `quality_check.py` 是另一份，不适用）。把装好的女娲快进到 v2.0.2 时，权限被拒，交给用户。
+- 发现：演讲只在 T1 调研里零星出现（第 02、06 份笔记的 agent，每个最多 5 次网页搜索）；深读档把 kind talk 设成 skip，卡片、摘录核对、引用闸门、抽审都没有它；`srt_to_transcript.py` 丢掉时间戳。已提交的转写稿 66 份（LP 5、MINLP 48、NLP 12、理事会 1），MILP 按手册第 2 条只留本地，DFO 一份也没有。
+- 改动：见 `TEAM-KIT.md` 本地修改表 2026-12-03 一行；读法与证据规则在 `references/paper-reading-card.md` 第五节；操作在 `references/research-team-playbook.md` 第八节。分支 `talks`，从 main `e627242` 开出。
+- 验证：
+  - 回归：6 个团队的 `check_citations.py --methods --json`、`team_status.py`（默认、`--coverage`、`--coverage --short`、`--json`）改前改后逐字节相同；1,056 个 markdown 文件上 `check_ledger.citations()` 和 `check_citations.CITE_RE` 的匹配逐行相同；`validate_works.py` 各团队 0 错误。
+  - `selftest.sh`（不带团队）全部通过，新增第 9 部分（离线，假 yt-dlp）。换回旧版 `download_subtitles.sh` 时它报出的「新下载」正是输出目录里原有的旧字幕；关掉摘录的时间检查、关掉 T490 豁免，也各被抓到。
+  - 真实网络（会话 scratch，不进仓库）：`find_talks.py` 对 Scheinberg 6 次搜索得 39 个候选，标题带姓、5 分钟以上、未登记的 15 个，都是她本人的报告；`acquire_talks.py` 取到 ICM 2026 邀请报告的原声自动字幕（39:56，约 7,000 词），`acquire_fulltexts.py` 的索引行是 `talk | auto-captions | txt | 40 min`。
+- 独立复核（子 agent，只读；在新旧两份副本上跑 6 个团队的各个检查器，输出逐字节相同）：7 处正确性问题（摘录只看第一次出现、最后一段只算 60 秒、BOM 和 STYLE 块、带时间的 T 编号笔误被放过、手给转写稿丢了时长、T 编号缺标记时不按演讲查、非拉丁字母摘录靠宽松比较必过），4 处对没有演讲的成员也改了输出（批次计划的 `talk: 0`、审计说明、`new_team.py` 的探针、`srt_to_transcript.py` 说明里的「输出不变」），`download_subtitles.sh` 不按语言顺序挑字幕，读卡闸门不算 TIME 问题，讲者不对的 T 行仍排进重读。全部改了；`new_team.py` 的探针保留（更严），在 TEAM-KIT 里写明别处的 .gitignore 要补两行。改后：6 个团队的引用检查与 team_status 四种输出、3 位成员副本上的批次计划仍与 main 逐字节相同；第 9 部分对复核前的三个脚本报 2 项失败（含 6 处检查），对现版全过。
+- 没有做：没有给任何成员登记或读演讲；T1 存进 `talks/` 的已提交转写稿没动（要不要从 git 撤掉由用户定）；女娲的 `quality_check.py` 改动没移植。
+
 ## 2026-12-01 (34) · Haihao Lu 深读档（T3.1–T3.8，Codex Sol max，后半段 ultra）；两轮声明抽审；kit 两处修复（混合档 T3.8 的 fault line、T3.6 的触发句）
 
 - 用户请求：「继续用Codex 强化Haihao Lu 思考深度Max」。主会话说明 Codex 的沙箱 shell 没有网络，用户问「为什么不能用Claude指导Codex跑？」，随后定下「试试看这次这么做吧 Codex用Sol 6.2 Max来做」，并同意下载 Lu 的开放全文。之后又说了三句：「保持标准速度就好」（不用 Fast）；第一轮抽审后选「Fix all」；T3.7 跑到一半说「可以把codex ultra code模式打开来跑这个」。分支 `lu-deep`（worktree `../Optimization-Researchers-lu-deep`），从 `main`（396f5b4）开出。
