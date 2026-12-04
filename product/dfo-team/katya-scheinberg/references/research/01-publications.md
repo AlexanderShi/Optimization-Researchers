@@ -225,3 +225,16 @@ These three anatomies were written for SKILL.md during the full-text pass and mo
 | Abandoned paths | Stated: a competitive practical random-subspace method "remains difficult", and the subspace contribution is "mainly theoretical" (pp. 26–27, 30); the theory covers linear Lagrange polynomials only (pp. 24–25). |
 | Reception | Too recent (arXiv v1, 8 Sep 2026). Parallel third-party work: Cartis–Roberts 2026 note on random-subspace model-based methods. |
 | Methods shown | Method 4, Method 2, Method 3, Method 5; Heuristic 8 (SKILL.md numbering after 2026-09-27) |
+
+## Recorded talks and interview added 2026-12-03
+
+All six recordings have full English caption cards. The publication counts above cover the research works. Recording URLs and caption provenance are in the [source register](../sources/RESOURCES.md).
+
+| Year | Recording and card batch | Event | Passage |
+|---|---|---|---|
+| 2019 | [Recent advances in Derivative-Free Optimization and its connection to reinforcement learning](cards/t4-01.md) | IPAM workshop: Machine Learning for Physics and the Physics of Learning 2019, Workshop I | Changing the sampling directions on a plateau [T006 49:14–51:35] |
+| 2022 | [Overview of adaptive optimization methods for stochastic oracles](cards/t4-01.md) | MICDE Winter 2022 Seminar Series, University of Michigan | Feasible oracle requests and their costs [T005 13:01–16:51] |
+| 2025 | [Introduction to derivative-free and zeroth order optimization I](cards/t4-02.md) | Aisenstadt Chair lectures, CRM Montreal (21 May 2025) | When polling needs a ranking or a decrease magnitude [T003 1:07:43–1:09:59] |
+| 2025 | [A study of stochastic and noisy oracles in unconstrained continuous optimization](cards/t4-02.md) | Aisenstadt Chair lectures, CRM Montreal (30 May 2025) | Effect of a failed gradient call on line search [T004 1:04:48–1:05:56] |
+| 2026 | [Subject to: Katya Scheinberg](cards/t4-03.md) | Subject to (video podcast interview) | Path from sparse interpolation to probabilistic model quality [T001 1:36:21–1:39:34] |
+| 2026 | [On Complexity of Deterministic Model Based Derivative Free Optimization Methods](cards/t4-03.md) | ICM 2026 invited section lecture | Reusing a trial evaluation for geometry [T002 35:42–36:40] |

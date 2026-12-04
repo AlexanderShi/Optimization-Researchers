@@ -50,6 +50,14 @@ Each row is a gap the paper itself names (conclusion, limitation paragraph, rema
 | B18 | The minimax number of pairwise comparisons for function-free optimization; nonconvex function-free theory | [card S087, p. 44] | Open (2026) | T15 |
 | B19 | Convergence rate of the full SARAH algorithm for general nonconvex functions | [card S024, p. 2] | Not in the cards (outside the adaptive lens) | — |
 
+## Questions Scheinberg raises in the recordings
+
+| Question as posed | Boundary for a student project |
+|---|---|
+| Where do errors in pairwise comparisons come from, and which guarantees survive them? She raises this in both the tutorial Q&A and the interview [T003 1:03:15–1:04:22] [T001 1:54:01–1:54:42]. | Specify the error mechanism first. The paper already discusses repetition for a fixed advantage and sets aside value-gap-dependent noise [S087 pp. 5, 11]. |
+| After a rejected unit step, can one reuse the direction for several backtracks before recomputing? She says immediate recomputation simplifies the analysis [T005 57:19–57:55]. | Identify which conditional accuracy or descent claim must survive reuse. The Q&A gives no bound for a delayed rule [T005 57:32–57:55]. |
+| What complexity can be proved for the greedier trial-point update or for higher-order polynomial geometry? She reports an unsuccessful proof attempt for the first and identifies the second as open at ICM [T002 36:26–37:12] [T002 39:05–39:37]. | For B7 and B15, write down the exact exchange rule and basis. The paper bounds a method with an explicit certificate and describes a separate quadratic Lagrange implementation without a corresponding proof [S104 pp. 10–16, 24–25]. |
+
 ## How to pick (a suggested order, not Scheinberg's)
 
 1. **First project (6–12 months):** row 8 or row 3 for one method (e.g. row 12 for ProxSTORM, or B12). Each has an existing template (T6/T9/T14), a clear deliverable (theorem plus equal-accuracy experiments) and a direct precedent in the group's papers.

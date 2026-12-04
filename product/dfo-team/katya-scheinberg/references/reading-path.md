@@ -122,3 +122,13 @@ Useful context, but none of these was read in full here, so the notes are at abs
 - Larson, Menickelly, Wild. Derivative-free optimization methods. *Acta Numerica* 28, 287–404 (2019). A map of the whole field, co-authored by a Scheinberg PhD graduate (Menickelly, Lehigh 2017). Use it to place your problem.
 - Gratton, Royer, Vicente, Zhang. Complexity and global rates of trust-region methods based on probabilistic models. *IMA J. Numer. Anal.* 38(3) (2018). A parallel analysis (not Scheinberg's) credited as the source of the high-probability idea [card D001, p. 3]; comparing its technique with Stage 2–4 is a good exercise.
 - Nguyen, Liu, Scheinberg, Takáč. SARAH. *ICML* 2017. arXiv:1703.00102 [S002; read in full, but outside the adaptive lens]. Shows that the group's ML side was not only adaptive methods: a new estimator with a constant, tuned step.
+
+## Recording companions by stage
+
+| Alongside | Caption passage | Reading question |
+|---|---|---|
+| Stages 0–1, access to the objective | CRM opening tutorial [T003 1:07:43–1:09:59] | Can the poll choose a point using a ranking? Underline the first step of the complexity argument that needs the magnitude of the decrease. |
+| Stage 2, probabilistic models | *Subject to* interview [T001 1:36:21–1:39:16], followed by the BSV proof [S018 pp. 8–11] | Which guarantee did sparse interpolation weaken? Find the event in the proof that replaces deterministic accuracy. |
+| Stages 3–4, oracle assumptions | MICDE [T005 13:01–16:51] and CRM closing lecture [T004 36:27–39:43] | Price one attainable tolerance–reliability pair. In the descent inequality, identify which variance term a smaller step can suppress. |
+| Stage 5, estimator comparisons | IPAM [T006 43:54–45:32] [T006 45:47–47:26] [T006 49:14–51:35], followed by the experiment [S006 pp. 25–31] | Which plots compare gradient accuracy? What extra information did an individual stalled run supply? |
+| Stage 7, Powell-style complexity | ICM [T002 28:03–29:26] [T002 35:42–37:12], alongside the subset certificate [S104 pp. 10–16] | Draw an exchange of basis-evaluation vectors. The volume changes by a factor of $\lvert\ell_j(x)\rvert$. When does the volume increase, even if the objective test fails? Which evaluations does the proof charge? |

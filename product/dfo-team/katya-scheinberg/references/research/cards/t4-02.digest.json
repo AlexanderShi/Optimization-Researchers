@@ -1,0 +1,134 @@
+[
+  {
+    "id": "T003",
+    "year": "2025",
+    "title": "Introduction to derivative-free and zeroth order optimization I",
+    "read_level": "full",
+    "contribution": "Scheinberg’s CRM tutorial explains what comparisons alone can guarantee in mesh-based direct search, what quantitative sufficient decrease buys once values are available, and how she carries deterministic proof obligations into a stochastic process (1:07:43–1:09:59, 1:23:24–1:24:26).",
+    "problem_entry": "Protein-superposition grid accuracy costs runtime (4:15–6:37), queue simulation accuracy costs replications (6:42–9:04), and empirical classification error changes by jumps when a separator crosses observed data (9:13–13:24). These motivate derivative-free methods even when an explicit objective is available.",
+    "key_idea": "Black-box names an application setting, derivative-free methods may use numerical differentiation, and her preferred meaning of zeroth order excludes approximating derivatives (13:24–18:16). A flexible search step can try almost anything, with a structured poll for convergence (53:00–55:30). Mesh-based simple decrease uses comparisons, while quantitative sufficient decrease needs values and gives a finite-time guarantee (1:07:43–1:09:59).",
+    "assumptions": "The tutorial focuses on local, unconstrained search and sets aside discrete and categorical variables, global optimization, and hard or hidden constraints (20:10–23:42, 26:26–26:39). The proof discussion uses a lower-bounded objective, bounded level sets for the mesh argument, a Lipschitz gradient for stationarity, a uniform positive cosine measure and bounded poll directions (55:51–56:41, 1:00:09–1:02:11, 1:04:34–1:05:40).",
+    "proof_devices": [
+      "Lake and anchor for costly inexact observations, shore for a bounded level set, and closer soundings when a poll fails (24:05–25:52, 42:31–43:18, 55:51–56:07).",
+      "Best alignment of a poll direction with a given vector, followed by the worst case over the vector, explains the cosine measure (48:24–50:48).",
+      "A finite mesh within the level set and strict improvement rule out infinitely many distinct incumbents at a step size bounded away from zero (1:04:56–1:05:40).",
+      "A small enough trial step has to succeed before stationarity tolerance is hit. The lower bound on objective values limits how many sizable decreases can occur (1:12:36–1:14:42)."
+    ],
+    "experiments": "She depicts a two-dimensional convex Nelder–Mead stall, dates the original method to 1965 and this example to 1996, and explains the loss of directional information by simplex flattening (35:58–37:53). She cites 1/sqrt(n) for the cosine measure of 2n compass directions and n²ε⁻² scaling for the compass case under quadratic sufficient decrease (51:26–52:21, 1:14:42–1:15:15).",
+    "positioning": "She presents her narrow zeroth-order terminology as her own view (13:24–18:16) and uses machine-learning classification to show a shared problem space (9:13–13:24, Taste mark 6). Nelder–Mead can work from preferences and adapt its simplex to the objective. She explains the development of more elaborate direct search in terms of the desire for a convergence guarantee (33:43–34:40, 36:17–36:30, 39:01–39:38). In Q&A she credits Powell’s practical preference for taking an improvement when evaluations are expensive (1:17:31–1:18:35).",
+    "writing": "Invites questions before the tutorial, has the audience suggest what to do in the lake, corrects the order of reflection and contraction decisions aloud, and motivates the abstract finite-visits condition before introducing the mesh (1:36–2:27, 24:33–26:39, 29:43–31:24, 56:22–57:24, 1:04:34–1:05:40).",
+    "limits_future": "She flags the cost of high dimension and suggests a meaningful subspace (37:58–38:43). She distinguishes erroneous comparisons from noisy values and wants a probability model for comparison errors (1:02:45–1:04:22). She explains how a count based on visiting all mesh points can give exponential dimension dependence (1:15:24–1:15:55). Q&A: she endorses relaxed sufficient decrease for noisy line search (1:18:35–1:19:26), reports no deterministic DFO lower bound of the kind asked for that she has seen (1:19:53–1:21:40), suggests exploiting directional curvature and notes that fewer random polls can leave a dimension-dependent iteration count (1:21:49–1:23:13), and describes carrying deterministic properties into stochastic-process analysis (1:23:24–1:24:26). The smooth, local, unconstrained focus supports the Honest Boundary (20:10–23:42, 1:00:09–1:02:11).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Stated: a comparison-only setting calls for a contract for rankings. Her comments about erroneous comparisons suggest making the chance of a wrong comparison explicit (Taste mark 1).",
+        "pages": "1:03:15–1:04:22, 1:07:43–1:08:38"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Stated: start a stochastic analysis with the deterministic reasoning and relax the sufficient-decrease test in noisy line search (Taste mark 3, Heuristic 5).",
+        "pages": "1:18:35–1:19:26, 1:23:55–1:24:26"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Stated: use the deterministic proof properties with high probability and analyze the resulting stochastic process. The lecture develops the deterministic count.",
+        "pages": "1:12:36–1:14:42, 1:23:31–1:24:26"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Stated: simplex flattening and a poorly aligned polling set show how geometry controls directional information in direct search. She suggests a subspace for high dimension (Taste mark 5, Heuristic 6).",
+        "pages": "36:17–38:43, 49:13–52:21"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Annotate a proof with the weakest observation each claim needs, including where a comparison gives way to a numerical reduction (1:07:43–1:09:59).",
+      "Use an optional search step for cheap guesses and a structured poll for the convergence argument (53:00–55:09).",
+      "Track how a smaller poll changes both evaluations per iteration and the iteration count (1:21:49–1:22:41)."
+    ],
+    "coauthors": "",
+    "quotes": [
+      {
+        "text": "I just want you to you know think properly in terms of what information is being used by an algorithm and what guarantees we have.",
+        "t": "1:07:43"
+      },
+      {
+        "text": "just basically take deterministic analysis assume that all these properties hold with high probability instead of always and see if you can actually still show convergence.",
+        "t": "1:23:55"
+      }
+    ]
+  },
+  {
+    "id": "T004",
+    "year": "2025",
+    "title": "A study of stochastic and noisy oracles in unconstrained continuous optimization",
+    "read_level": "full",
+    "contribution": "Scheinberg’s closing CRM lecture uses a common descent inequality to show how absolute and relative bias and variance affect smooth gradient descent, and explains in Q&A why an oracle that is accurate with some probability can still cause trouble for line search (15:42–18:45, 36:27–39:43, 1:04:48–1:05:56).",
+    "problem_entry": "She presents inexact oracles as a longstanding interest and asks what survives of gradient descent with an approximate gradient. The descent lemma is the reference calculation for the whole lecture (7:26–7:56, 9:33–10:37, 12:05–13:26).",
+    "key_idea": "Relative deterministic error changes the descent coefficient and absolute error creates a stationarity floor in the fixed-step example (15:42–18:45). She applies that split to stochastic bias. The added absolute and relative variance terms each carry an extra power of the step in the descent inequality, so shrinking the step controls their effect at a rate cost (36:27–39:43). The probabilistic version lets the accuracy inequality fail some of the time and extends beyond gradients (57:23–58:59).",
+    "assumptions": "Smooth Lipschitz-gradient, unconstrained setup with no convexity requirement (9:33–10:37). Relative deterministic error needs to stay below one for her fixed-step bound, and quasi-Newton scaling tightens the requirement depending on the condition number (16:35–17:21, 33:37–35:26). She treats corruption between machines separately from drawing batches from one possibly corrupted dataset and reports difficulty bounding expected error in the latter setting (56:03–57:54).",
+    "proof_devices": [
+      "Draw a circle about the true gradient tip and use its size to show loss of alignment and the near-stationary effect of absolute error (19:01–21:52).",
+      "Place the usual angle-and-norm condition in a cut-out wedge. Rescale its vectors into the circle and recover the same descent bound (27:53–31:37).",
+      "Treat positive-definite scaling as another rotation and use the available angle to explain why preconditioning changes the required gradient accuracy (34:38–35:26).",
+      "Draw five mini-batch estimates with two corrupt. Show the geometric median and the smallest ball centered on an estimate that contains a majority (54:22–55:53)."
+    ],
+    "experiments": "The coordinate example with the s largest gradient components yields an n/s iteration factor in her fixed-step comparison (25:40–27:29). For an unbiased gradient estimator, she recovers ε⁻⁴ iteration scaling with an absolute variance term and ε⁻² when that term vanishes (41:19–42:04, 44:08–44:58). Random projections of the true gradient illustrate relative variance alone, and adding stochastic finite differences brings in bias and absolute variance (51:28–53:35). In Q&A she reports moving from artificially scaling selected gradients to modifying data, such as swapping labels, and computing gradients as usual (1:01:49–1:02:26).",
+    "positioning": "Sets the fixed-step calculation alongside the Robbins–Monro tradition (40:33–41:51), locates stochastic finite differences in simulation optimization (48:06–50:59), and credits the radius-based estimator to Nemirovski and Yudin’s book, saying she learned of it from Dima (55:04–55:41). In response to a machine-learning question she emphasizes the estimate’s error bound as the condition for reusing the analysis (47:15–48:05).",
+    "writing": "Defines an oracle, relates it to familiar examples, and shows its effect on one descent inequality across deterministic, stochastic and probabilistic settings (14:39–15:07, 36:07–38:15, 53:51–54:45, 58:10–58:37). She describes fixing the step size as a deliberate simplification (45:51–46:26) and closes with the importance of matching the algorithm to the noise assumptions (59:16–59:47).",
+    "limits_future": "She uses a shrinking differencing interval to reduce bias and a sufficiently small algorithm step to counter the amplified variance at a cost in speed (48:46–50:59). Q&A: robust aggregation can tolerate fewer than half corrupted batches without identifying them (1:00:49–1:01:27), a generic conversion from moment bounds offers her no immediate benefit without more distribution information (1:04:31–1:04:48), and an arbitrarily bad gradient can undo progress. She calls line search harder to handle than trust regions and recalls an extra condition on function-value estimates (1:04:48–1:05:56, Honest Boundary). She clarifies her setting as corrupt gradient estimates when asked about a robust objective (1:06:01–1:07:19). The final fragments are speaker unclear (1:07:28–1:08:22).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Stated: define the oracle by an accuracy bound, distinguish the effects of absolute and relative bias and variance, and say with what probability the bound holds (Taste mark 1, Heuristic 1).",
+        "pages": "15:42–18:45, 36:27–39:43, 58:10–58:37"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Stated: fixed-step examples use error contracts expressed in gradient-scale and absolute terms. These illustrate a different form of contract from the skill’s adaptive step-scale formulations.",
+        "pages": "15:42–17:21, 45:51–46:26"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Stated: keep classical descent as the reference and follow the error terms under the weaker oracle. In line search she recalls retaining function-value checks and imposing an extra condition on those values (Taste mark 3).",
+        "pages": "12:05–13:26, 16:28–18:45, 1:05:05–1:05:56"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Stated: the fixed-step stochastic descent example with unbiased gradients recovers deterministic iteration order when the absolute variance term vanishes. In Q&A she mentions martingales for expected complexity. Her mini-batch example separates iteration and sample costs (Taste mark 2, Heuristic 4).",
+        "pages": "42:53–44:05, 44:08–44:58, 45:51–46:26"
+      },
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "Stated: balance differencing error and noise in the estimator radius. Compare mini-batches using both cost per step and iterations (Heuristic 3, Taste warning 8).",
+        "pages": "23:07–23:58, 42:53–44:05, 48:46–50:59"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Track separately the error terms in the descent coefficient and the additive error, and ask which ones shrink with the algorithm step (16:35–18:45, 38:12–39:43).",
+      "Tune the differencing interval and the optimization step together for stochastic function values (48:46–50:59).",
+      "Determine how much progress one failed oracle call can undo, then identify the acceptance check or function-value condition that can limit the loss (1:04:48–1:05:56)."
+    ],
+    "coauthors": "",
+    "quotes": [
+      {
+        "text": "This descent lemma is everything.",
+        "t": "12:15"
+      },
+      {
+        "text": "even once in a while a very bad gradient can completely undo your progress.",
+        "t": "1:05:23"
+      }
+    ]
+  }
+]
