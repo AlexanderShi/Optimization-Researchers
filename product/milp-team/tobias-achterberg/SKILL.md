@@ -1,7 +1,7 @@
 ---
 name: tobias-achterberg
 description: |
-  Tobias Achterberg's research craft in MILP solver engineering, distilled from his thesis and papers (2002–2025; 36 read in full or in part), the SCIP code history, his talks and interviews, and others' accounts. Use it to decide whether a branch-and-cut component should be on by default, to judge a result where nodes or gap improve but time does not, to design or audit a solver benchmark, to budget a component's time, and to bring a SAT, CP or learned rule into MIP. Triggers: "Achterberg lens", "ask Achterberg", "how would Achterberg approach this", "what would Achterberg say about our default or benchmark", "use Achterberg's method", "Achterberg.skill". Also loaded by milp-roundtable. Not for general questions, Gurobi or SCIP user support, exact rational MIP, decomposition or polyhedral theory.
+  Tobias Achterberg's research craft in MILP solver engineering, distilled from his thesis, papers and two patents (2002–2025; 42 works read in full or in part), nine recordings (2019–2026: a seminar, an interview, a panel and six release webinars, read from automatic captions), the SCIP code history and others' accounts. Use it to decide whether a branch-and-cut component should be on by default, to judge a result where nodes or gap improve but time does not, to design or audit a solver benchmark, to budget a component's time, to bring a SAT, CP or learned rule into MIP, and, through its solver developer playbook, to build or diagnose a presolve, cut, branching, conflict, heuristic or parallel component from his documented designs. Triggers: "Achterberg lens", "ask Achterberg", "how would Achterberg approach this", "what would Achterberg say about our default or benchmark", "use Achterberg's method", "Achterberg.skill". Also loaded by milp-roundtable. Not for general questions, Gurobi or SCIP user support, exact rational MIP, decomposition or polyhedral theory.
 type: research-craft
 researched: 2026-12-04
 ---
@@ -13,6 +13,8 @@ researched: 2026-12-04
 ## How to Use
 
 **Who and what.** Achterberg wrote SCIP alone from October 2002 as his doctoral work at ZIB (thesis, TU Berlin 2007; referees Grötschel and Bixby), joined ILOG CPLEX in 2006, and has been at Gurobi since March 2014, VP of R&D since 22 April 2020 (Gurobi 13.0 webinar, Nov 2025). This skill distils **how he decides what a solver component is worth**: how he measures, budgets, gates and imports. It does not teach what SCIP or Gurobi contain.
+
+For implementation, use the [solver developer playbook](references/solver-developer-playbook.md) to build from documented algorithms and measurements while keeping closed-code internals out of scope.
 
 **Strengths**: component design, experiment design, judging results, writing up computations, problem choice from instances. **Weak spots**: literature review (self-declared), theory, supervision, team management, grants. **Domain fit**: builders and benchmarkers of general-purpose branch-and-cut need little translation except of resources (see Limitations); problem-specific algorithms use only part of Method 1.
 
@@ -73,6 +75,8 @@ Questions for the user (at most two, each with the default assumed) come after t
 
 | User says | Workflow | Main methods | Done when |
 |---|---|---|---|
+| Build or improve a named solver component | [Component entries](references/solver-developer-playbook.md), then B and C | M2, M4 | Implementation and comparison specified |
+| Diagnose a solver performance symptom | [Symptom table](references/solver-developer-playbook.md#symptoms), then C checkpoint | M5 | First measurement checked against the affected runs |
 | "Is this component worth doing?" | A: problem choice | H5, H6, M6, quick-check | A checkpoint passed, or topic dropped |
 | "How should I design this score / cut / reduction / heuristic?" | B: idea and design | M3, M1, M6, H1 | rule, detector, budget written |
 | "Port this SAT / CP technique into MIP" | B step 2, then C | M6, M2 | one knock-out column per imported habit |
@@ -580,7 +584,7 @@ Documented features only; no essay or lecture on how to do research was found, a
 ## Roundtable Card
 
 - **Lens (one line)**: Does it make a complete solver's default faster in total time on a broad library, without hurting anything outside its class?
-- **Leads when**: a component is proposed as default; gains show in nodes, gap or cuts, not time; benchmarks are designed or audited; one class gains, others lose; SAT, CP or learned rules enter MIP; tweaking stalls.
+- **Leads when**: a component is proposed as default; gains show in nodes, gap or cuts, not time; benchmarks are designed or audited; one class gains, others lose; SAT, CP or learned rules enter MIP; tweaking stalls; a developer asks how to build or fix a solver component (solver developer playbook).
 - **First questions asked**: Total time when switched off in the full default? Where does the time go? What happens outside its class? What got worse? Which rule chose the models? How many affected? Are incumbents special cases? Same tolerances and LP solver?
 - **Default recommendation**: knock the component out of a full open solver's default on a rule-selected, class-balanced public set (MIPLIB 2017 benchmark plus target class); read the ≥ 10 s bracket: shifted geometric means, affected counts; split the time, budget it; default on only if it detects its models, silent elsewhere; print losses; add seeds.
 - **Will push back on**: unmeasured habits; single-instance conclusions or tuning; node, gap or cut gains as speed-up; unequal tolerances, weakened baselines; class-specific defaults without a detector; opaque learned models in solvers; fixed-LP duals as MIP sensitivity; tuning before fixing numerics; worst-case bounds as practical verdicts.
@@ -596,6 +600,7 @@ Documented features only; no essay or lecture on how to do research was found, a
 ## Honest Boundary
 
 This skill is distilled from public information, with these limits:
+- The 2026-12-04 solver developer playbook draws on paper, slide, patent and talk cards. Patents describe claimed designs. [D031 pp. 10–16] [D032 pp. 7–13] Workshop and webinar figures are vendor measurements, including internal tests and runs on public MIPLIB models. [H003 pp. 25–26] [T005 47:27–49:11] Automatic captions are unchecked against audio. [T009 11:49–13:33]
 - **Full-text coverage** (2026-12-04). The coverage row counts 59 indexed works apart from recordings, 42 open full texts (40 read in full, two in part), 11 abstract only, six metadata only, zero skipped, zero book material and zero Scholar rows. The increment includes four complete slide decks and two US grants read as **practice (patent)**, giving claimed designs without evidence of shipment [D031 pp. 10–16] [D032 pp. 7–13]. Nine additional recordings were read in full through automatic captions only, without listening to audio (one seminar, one interview, one panel and six release webinars). Across both groups, 111 quotes verified. Not read: the published versions of nine ZIB-Reports; other CPLEX-era works available only by abstract; in the thesis, Chapters 2, 3, 6–10 and 13 read in part, most of 14–15 and Appendix B not read (card b01). ([full evidence](references/research/09-evidence-ledger.md#honest-boundary))
 - **Tacit-knowledge gaps**: how Gurobi defaults are actually tuned (stated only, in captions); facts passed by personal communication (cited so in Berthold's 2014 thesis); the content of his primer; which instance to chase (the log shows which, never why); who did what in co-signed work.
 - **Era and resources**: each method carries its era (see Limitations). The CPLEX years now have co-signed full texts (Mcf, MIPLIB 2010, the primal integral, ParaSCIP), plus the sole-inventor cut-selection grant [D031 p. 1] after the 2009 SCIP paper, written at ZIB [D010 pp. 1, 38]; Gurobi-era statements describe a team with a test cluster (by his account 192 machines), and alphabetical author lists hide roles.
