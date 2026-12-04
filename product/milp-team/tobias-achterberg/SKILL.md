@@ -610,6 +610,7 @@ This skill is distilled from public information, with these limits:
 - **Self-declared weak point** (caption): he does not follow the literature well and relies on collaborators (INT 2023 1:20:24–1:22:29). Pair this lens with a literature check.
 - **Research date**: 2026-12-04 (deep reading; web research 2026-11-08 to 14). He is living and active; later work is not covered. Re-run the research periodically (yearly, or after a new paper or talk) and update this skill.
 - **Validation 2026-11-14**: sealed-item test 7 with the skill / 8 without (5 items; 2 points or less is a tie); task test 9 supported and 0 fabricated grounds with the skill (on the version before the after-validation fixes of 2026-11-14; retention re-test after them: 6 of 6 pass), recorded in `FIDELITY.md`, which describes the sealed items: do not open it while using or testing this skill. Not rerun after the deep reading.
+- **Validation 2026-12-04 (solver-developer blind test)**: eight solver-improvement tasks written from his primary sources by an agent that never saw this skill; Codex answerers and judge, one run. Mean rubric score (0–2) 1.66 with this version against 1.29 with the version before the talk-and-patent increment and the playbook and 1.09 without a skill; no red flag in any arm; it measures whether documented specifics reach the answer, not transfer beyond his record. Recorded in `FIDELITY.md`, closed like the sealed items.
 
 ### Corrections from the full texts
 

@@ -35,7 +35,7 @@
 
 **Pitfalls and interactions** — On the ≥1,000 s bracket the off/default time ratios reverse for parallel rows (0.97) and cancellation (0.99). [D030 p. 13] Retaining dependent rows may give separators useful starting inequalities. [R021 p. 28]
 
-**Test it** — *Knock-out from the default, read in brackets*. Identify affected runs by simplex-iteration changes. [D030 pp. 11–13]
+**Test it** — *Inferred.* *Knock-out from the default, read in brackets*. The published knock-outs classify runs as affected when total simplex iterations change [D030 pp. 11–13]. Use that criterion in your runs.
 
 ### 1.2 Budget propagation and probing
 
@@ -52,7 +52,7 @@
 
 **Pitfalls and interactions** — Two linear equations, x₁ − ax₂ = 0 and ax₁ − x₂ = 0 with 0 < a < 1, can tighten bounds indefinitely. [R021 p. 11]
 
-**Test it** — *A proxy is not a payoff — split the time, then budget*. Count touches, fixings and cutoffs. Keep sub-MIP presolve active. [R021 pp. 5, 49, 65–67]
+**Test it** — *Inferred.* *A proxy is not a payoff — split the time, then budget*. The study budgets root probing in touched nonzeros, uses implied fixings and local cutoffs to guide probing, and leaves sub-MIP presolve active in master-solve knock-outs [R021 pp. 5, 49, 65–67]. Count touches, fixings and cutoffs. Keep sub-MIP presolve active.
 
 ### 1.3 Merge packing cliques
 
@@ -68,7 +68,7 @@
 
 **Pitfalls and interactions** — A 50,000-variable row implies over a billion edges. Four million rows on 6,800 variables stress clique-cover counting. [H001 pp. 49–52]
 
-**Test it** — *Instrument first*. Measure accesses by row length and total solve time. [H001 pp. 51–54]
+**Test it** — *Inferred.* *Instrument first*. For length-two rows, the deck reports that accesses fell from three average column lengths to one [H001 pp. 51–54]. Measure accesses by row length and total solve time.
 
 **Not in the record** — End-to-end timing by storage path. [H001 pp. 51–54]
 
@@ -83,7 +83,7 @@
 
 **What it gained, what it cost** — *Co-signed.* Disabling the aggregator cost 42% in time on the 6.5 ≥10 s bracket. Disable it on numerically difficult models. [R021 pp. 20, 25–26] *Team, caption.* 10.0 reported modest MILP gains. The 14% overall and 33% above 100 s concern internal nonconvex MIQCPs. [T007 21:32–24:23]
 
-**Test it** — *Instrument first*. Track fill, numerical failures, tightening LP work and bound changes. [R021 p. 25] [T007 21:32–24:23]
+**Test it** — *Inferred.* *Instrument first*. Substitution screens use pivot size and estimated fill [R021 p. 25]. Bound tightening solves min/max LPs for variables that determine big-M coefficients [T007 21:32–24:23]. Track fill, numerical failures, tightening LP work and bound changes.
 
 **Not in the record** — Layer-clustering criteria and tightening LP budgets. [T002 59:56–1:01:25] [T007 21:32–24:23]
 
@@ -101,7 +101,7 @@
 
 **Pitfalls and interactions** — In 11.0, automatic requests a basic optimum. `SolutionTarget=1` accepts an optimal primal-dual pair, allowing crossover and unfolding to be skipped. On internal LPs with that target, 11.0 improved over 10.0 by 23% overall and 46% at ≥100 s in either release. [T008 2:57–5:34]
 
-**Test it** — *A proxy is not a payoff — split the time, then budget*. Include basis recovery when comparing starts. [T006 17:24–21:08]
+**Test it** — *Inferred.* *A proxy is not a payoff — split the time, then budget*. Gurobi 9.5 builds a reduced basis from presolved start vectors with a crossover-like step [T006 17:24–21:08]. Include basis recovery when comparing starts.
 
 **Not in the record** — Basis reconstruction internals. [T006 19:45–21:08]
 
@@ -118,7 +118,7 @@
 
 **Pitfalls and interactions** — In 11.0 custom concurrent environments still preprocess separately. [T008 5:49–7:30]
 
-**Test it** — *Instrument first*. Separate preprocessing, kernel and recovery times and peak memory. [T007 7:07–11:08]
+**Test it** — *Inferred.* *Instrument first*. Gurobi 10.0 shares preprocessing before the kernels race and reverses the transformations for recovery [T007 7:07–11:08]. Time preprocessing, kernels and recovery separately, and measure peak memory.
 
 **Not in the record** — Memory saving by kernel. [T007 7:07–11:08]
 
@@ -133,7 +133,7 @@
 
 **What it gained, what it cost** — Sorting instead of median selection cost 8.0% overall, 16.6% at ≥10 s. Set/build unspecified. [H001 p. 29]
 
-**Test it** — *Instrument first*. Profile pricing and ratio testing separately before changing selection. [H001 pp. 28–29]
+**Test it** — *Inferred.* *Instrument first*. Sorting in place of median selection in the dual-simplex ratio test cost 8.0% overall in the deck’s comparison [H001 pp. 28–29]. Profile pricing and ratio testing separately before changing selection.
 
 ## 3. Cutting planes and selection
 
@@ -151,7 +151,7 @@
 
 **Pitfalls and interactions** — *Stated, caption.* A cut’s contribution can depend on other cuts present. [T001 52:31–54:08] *Co-signed.* SCIP’s later RLT candidates first competed within their family, then against all cuts. [D023 p. 14]
 
-**Test it** — *Knock-out from the default, read in brackets*. Fix generators, vary admission and retention separately. Measure admitted/active rows, LP work and total time. [D010 pp. 19–20] [T007 11:08–12:37]
+**Test it** — *Inferred.* *Knock-out from the default, read in brackets*. SCIP studied orthogonality in cut admission [D010 pp. 19–20]. Gurobi 10.0 deactivated inactive cuts in diving-node LPs [T007 11:08–12:37]. Fix generators and vary admission and retention separately. Measure admitted and active rows, LP work and total time.
 
 **Not in the record** — The diving-cut reactivation trigger is unclear in the captions. [T007 11:08–12:37]
 
@@ -171,7 +171,7 @@
 
 **Pitfalls and interactions** — Recursive clique propagation or clash detection reportedly worsened final bases. The printed interior objective formula lacks an operator. [D031 pp. 11–12]
 
-**Test it** — *A proxy is not a payoff — split the time, then budget*. Count survivors, auxiliary pivots, restorations and MIP time. [D031 pp. 10–14]
+**Test it** — *Inferred.* *A proxy is not a payoff — split the time, then budget*. The patented loop stops when no cut survives the two-point filter and restores the original optimum if the final LP solve fails or hits its iteration cap [D031 pp. 10–14]. Count survivors, auxiliary pivots and restorations, and measure MIP time.
 
 **Not in the record** — Basis conversion internals, violation tolerance and shipment. [D031 pp. 10–16]
 
@@ -190,7 +190,7 @@
 
 **Pitfalls and interactions** — MIR validity follows from the source rows even with a mistaken network. Inconsistent networks can yield dense, unstable cuts. Two of three affected SCIP Mittelmann instances lost. [D011 pp. 30, 34–35]
 
-**Test it** — *The do-no-harm default gate*. Validate recovered networks across presolve. Split times by violated-cut production. [D011 pp. 21–23, 29, 34–35]
+**Test it** — *Inferred.* *The do-no-harm default gate*. The study reports results separately for runs where the separator found a violated cut and runs where it found none [D011 pp. 21–23, 29, 34–35]. Validate recovered networks across presolve and split times by violated-cut production.
 
 ### 3.4 Reuse MIR aggregates for mixing-path separation
 
@@ -205,7 +205,7 @@
 
 **Pitfalls and interactions** — A separate Gurobi 13 separator took selected master-knapsack facets. The team attributed about 2.5% improvement to it on the roughly 10% of internal models affected. [T009 3:40–5:01]
 
-**Test it** — *Knock-out from the default, read in brackets*. Fix aggregates, vary call depth, measure admitted rows, pivots and time. [T008 8:36–10:42]
+**Test it** — *Inferred.* *Knock-out from the default, read in brackets*. Gurobi 11.0 reuses MIR aggregates and offers root-only and more aggressive local-node settings [T008 8:36–10:42]. Fix aggregates, vary call depth and measure admitted rows, pivots and time.
 
 **Not in the record** — Mixing-path budget, higher-dimensional master-knapsack coefficients and integration budget. [T008 8:36–10:42] [T009 3:40–5:01]
 
@@ -222,7 +222,7 @@
 
 **Pitfalls and interactions** — Projection gives the same violation test when the LP point satisfies McCormick inequalities. Otherwise ignore product violations involving at-bound variables and prioritize McCormick cuts. A filtered cut might have helped later. [D023 pp. 11–13, 20]
 
-**Test it** — *Knock-out from the default, read in brackets*. These MILPs have no explicit products. Compare detected-product separation with off, then marking on/off with separation fixed. Compare explicit-only with explicit-plus-implicit on models containing explicit products. [D023 pp. 13–18]
+**Test it** — *Inferred.* *Knock-out from the default, read in brackets*. These MILPs have no explicit products [D023 pp. 13–18]. Compare detected-product separation with off, then marking on/off with separation fixed. Compare explicit-only with explicit-plus-implicit on models containing explicit products.
 
 **Not in the record** — The study gives no rule for predicting when to enable implicit products. [D023 pp. 16, 22] In retrospect, tr12-30 gained and csched lost. [D023 p. 16]
 
@@ -236,7 +236,7 @@
 2. Use exhaustive dynamic programming through ten variables. On longer rows handle special cases and abort if more than 64 distinct values are needed. [H001 pp. 55–57]
 3. Partition by LP values zero, one and fractional. Greedily cover the residual capacity after subtracting the one-valued weights. If |C|·n ≤ 10⁹, up-lift fractional nonmembers, down-lift one-valued variables, then up-lift zero-valued variables. [H001 p. 58]
 
-**Test it** — *Instrument first*. Count early exits separately for row strengthening and cover lifting. [H001 pp. 55–58]
+**Test it** — *Inferred.* *Instrument first*. The deck aborts longer-row strengthening if it needs more than 64 distinct DP values and skips cover lifting if cover size times row length exceeds 10⁹ [H001 pp. 55–58]. Count the two early exits separately.
 
 ## 4. Branching
 
@@ -255,7 +255,7 @@
 
 **Pitfalls and interactions** — *Stated, caption.* The 2023 interview mentions implication counts, observed LP-value history and Mark Turner’s tableau-row Gomory violation as a late choice. [T002 53:43–56:55]
 
-**Test it** — *Nest the incumbents in one parameter family and sweep it*. Include zero secondary weights and both trial endpoints. Count pivots, nodes and time. [D004 pp. 78–84] [R002 pp. 11–14]
+**Test it** — *Inferred.* *Nest the incumbents in one parameter family and sweep it*. The thesis nests rules at reliability 0, 1 and ∞ and recovers reliability branching with zero secondary weights [D004 pp. 78–84]. The SIP study compares nodes and time across rule settings [R002 pp. 11–14]. Include zero secondary weights and both trial endpoints. Count pivots and nodes, and measure time.
 
 **Not in the record** — Gurobi’s production weights, full ordering and retuned trial limits. [T002 53:43–56:55] [T007 13:31–15:28]
 
@@ -275,7 +275,7 @@
 
 **Pitfalls and interactions** — *Team, caption.* Gurobi omitted objective-cutoff conflicts because their rows often became dense. [T001 30:15–34:40]
 
-**Test it** — *A proxy is not a payoff — split the time, then budget*. Split basic processing, node switching and analysis time by instance class. [R004 pp. 16–19]
+**Test it** — *Inferred.* *A proxy is not a payoff — split the time, then budget*. Table 2 splits feasible-MIP time into basic processing, node switching and conflict analysis [R004 pp. 16–19]. Measure that split by instance class.
 
 ### 5.2 Match the restart trigger to the state it discards
 
@@ -291,7 +291,7 @@
 
 **Pitfalls and interactions** — *Stated.* Early SCIP tree restarts failed to help. The thesis root trigger was 5% of integer variables fixed. [H004 pp. 13–14] [D004 p. 174]
 
-**Test it** — *Knock-out from the default, read in brackets*. Disable each site separately and count discarded LP and tree work. [T001 40:24–44:58]
+**Test it** — *Inferred.* *Knock-out from the default, read in brackets*. The seminar distinguishes three restart sites and reports a knock-out with all restarts off [T001 40:24–44:58]. Disable each site separately and count discarded LP and tree work.
 
 **Not in the record** — Mechanism preserving local-cut validity across a Gurobi restart. [T001 37:38–43:35]
 
@@ -309,7 +309,7 @@
 
 **What it gained, what it cost** — Gu’s one-hour vendor test covered all 245 then-open public MIPLIB 2017 models. A win required roughly 1% better incumbent objective or feasibility when the other run had none. The captions give 29 default wins and 90 NoRel wins but a total of 190. The comparison counts are unconfirmed. [T005 47:27–49:11]
 
-**Test it** — *A proxy is not a payoff — split the time, then budget*. Charge pre-root work to time to first feasible and objective at deadline. [T005 11:14–14:21] [T005 47:27–49:11]
+**Test it** — *Inferred.* *A proxy is not a payoff — split the time, then budget*. NoRel spends its budget before the root LP [T005 11:14–14:21]. Gu’s one-hour comparison used incumbent objective and whether a feasible solution was found [T005 47:27–49:11]. Include pre-root work when measuring time to first feasibility and objective at the deadline.
 
 **Not in the record** — Per-neighborhood adaptation formula and the one-hour budget split. [T005 25:39–27:43] [T005 47:27–49:11]
 
@@ -331,7 +331,7 @@
 
 **Pitfalls and interactions** — *Team, caption.* Dual presolve can invalidate a start. Its neighborhood can lack feasible points. [T009 6:19–8:43]
 
-**Test it** — *Knock-out from the default, read in brackets*. Keep no-RINS and no-target controls distinct. The count panel covers 8,509 after exclusions, including 496 common first-feasibility failures and 2,861 common proof failures. [H003 pp. 25–26]
+**Test it** — *Inferred.* *Knock-out from the default, read in brackets*. The count panel covers 8,509 models after exclusions, including 496 common first-feasibility failures and 2,861 common proof failures [H003 pp. 25–26]. Keep no-RINS and no-target controls distinct.
 
 **Not in the record** — Target-pool replacement and residual-size thresholds. [H003 pp. 4–5, 22–26]
 
@@ -347,7 +347,7 @@
 
 **What it gained, what it cost** — The standalone pump using CPLEX 9.03 LPs found better solutions on 89 of 121 instances. On common successes, geometric mean pumping rounds rose from 17.1 to 53.4. [R006 pp. 6–9, 12]
 
-**Test it** — *Instrument first*. Compare time to first feasible and the primal-gap integral normalized per instance by the all-heuristics-off run. [R017 pp. 5–7]
+**Test it** — *Inferred.* *Instrument first*. Table 1 reports time to first feasibility and the primal-gap integral normalized per instance by the all-heuristics-off run [R017 pp. 5–7]. Compare both measures across your heuristic settings.
 
 ## 7. Node selection and search control
 
@@ -364,7 +364,7 @@
 
 **Pitfalls and interactions** — Queue overhead penalized estimate-based selection. Three alternative child rules slightly beat the thesis default. [D004 pp. 94–96]
 
-**Test it** — *Instrument first*. Time leaf-queue operations. Hold the queue rule fixed when comparing child signals across classes. [D004 pp. 94–96]
+**Test it** — *Inferred.* *Instrument first*. The thesis identifies a leaf-queue bottleneck and compares child-selection rules [D004 pp. 94–96]. Time leaf-queue operations. Hold the queue rule fixed when comparing child signals across classes.
 
 **Not in the record** — Hybrid child formula (equation 6.2 is identified only). [D004 p. 95]
 
@@ -385,7 +385,7 @@
 
 **Pitfalls and interactions** — *Team.* A work limit may leave symmetries undiscovered. [H001 pp. 61–62]
 
-**Test it** — *The do-no-harm default gate*. Time verification and reductions separately for aggregation and orbital fixing. [H001 pp. 62–64] [R021 pp. 62–63]
+**Test it** — *Inferred.* *The do-no-harm default gate*. The deck describes rechecking generators and using them for aggregation [H001 pp. 62–64]. The presolve study reports an orbital-fixing knock-out [R021 pp. 62–63]. Time verification and reductions separately for aggregation and orbital fixing.
 
 **Not in the record** — Neither the deck timing nor the orbital-fixing knock-out isolates generator verification. [H001 pp. 62–64] [R021 pp. 62–63]
 
@@ -406,7 +406,7 @@
 
 **Pitfalls and interactions** — *Team, caption.* Gurobi 9.5 (2021) exposed a whole-solve fixed-work stopping interface. [T006 24:46–29:03] The 6.5 presolve in §1.2 instead orders application after parallel discovery. [R021 pp. 51–53]
 
-**Test it** — *Instrument first*. Repeat fixed configurations and log publisher, result, logical time and main-task waiting. [D032 pp. 7–10]
+**Test it** — *Inferred.* *Instrument first*. The patent orders publication by logical time and describes advancing the helper clock faster to limit main-task waits [D032 pp. 7–10]. Repeat fixed configurations and log publisher, result, logical time and main-task waiting.
 
 **Not in the record** — Late-request protocol and shipment. [D032 pp. 7–13]
 
@@ -424,7 +424,7 @@
 
 **Pitfalls and interactions** — Primitive-only checkpointing saves I/O but may preserve just the root. [D017 TR pp. 8–9]
 
-**Test it** — *Instrument first*. Split ramp-up, racing, ramp-down and worker idle time. [D017 TR pp. 13–15]
+**Test it** — *Inferred.* *Instrument first*. The report tabulates racing, ramp-up and ramp-down times and reports worker idle ratios [D017 TR pp. 13–15]. Measure those phases and worker idle time separately.
 
 **Not in the record** — Run-to-run variability. [D017 TR pp. 10–18]
 
@@ -444,7 +444,7 @@
 
 **Pitfalls and interactions** — Large finite bounds can still give numerical trouble. Encodings with equal relaxation values can branch differently. [T006 6:24–9:18]
 
-**Test it** — *Instrument first*. Record pre/post-rounding row activities and fixings on each branch. [T005 3:25–9:11]
+**Test it** — *Inferred.* *Instrument first*. The webinar traces two down branches and checks linear-row feasibility after rounding [T005 3:25–9:11]. Record row activities before and after rounding and log fixings on each branch.
 
 **Not in the record** — Numerical conversion cutoff. [T005 3:25–9:11]
 
@@ -457,7 +457,7 @@
 1. Implement the mandatory feasibility check. Record each variable’s up/down rounding locks for directions that can violate the constraint. [D010 pp. 7–8, 14]
 2. Add optional presolve, propagation, separation or branching callbacks to accelerate the handler. [D010 pp. 7–8]
 
-**Test it** — *Instrument first*. Exercise feasibility and rounding directions before timing optional callbacks. [D010 pp. 7–8, 14]
+**Test it** — *Inferred.* *Instrument first*. SCIP requires a feasibility check and uses directional lock counts to identify moves that can violate a constraint [D010 pp. 7–8, 14]. Exercise feasibility and rounding directions before timing optional callbacks.
 
 <a id="symptoms"></a>
 
@@ -465,7 +465,7 @@
 
 First measurements are *inferred*.
 
-| Symptom (in a developer's words) | Likely component | First measurement | His documented move | Evidence |
+| Symptom (in a developer's words) | Likely component | First measurement (*inferred*) | His documented move | Evidence |
 |---|---|---|---|---|
 | Presolve finds dependencies but the solve slows down | Row reduction | Tree size with the test enabled | Compare detection on/off | *Co-signed* [D030 pp. 12–13] |
 | Bounds keep moving by tiny amounts | Propagation | Change per row visit | Limit rounds and require meaningful improvement | *Co-signed* [R021 p. 11] |

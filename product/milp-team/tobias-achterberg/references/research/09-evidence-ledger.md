@@ -31,7 +31,7 @@
 
 ### Solver-developer increment (2026-12-04)
 
-Use file pages for the four H decks and the two D patents. Use elapsed caption time for the nine T recordings. The workshop and release talk describe the same infeasible-target feature. The deck supplies the hardware and failure counts. The recording supplies the 13.0 release context. [H003 pp. 19–26] [T009 6:19–13:33]
+Use file pages for the four H decks and the two D patents (a citation convention of this ledger). Use elapsed caption time for the nine T recordings (likewise). The workshop and release talk describe the same infeasible-target feature. [H003 pp. 19–26] [T009 6:19–13:33] The deck supplies the hardware and failure counts. [H003 pp. 25–26] The recording supplies the 13.0 release context. [T009 6:19–13:33]
 
 ### Added in T3.6
 
@@ -656,7 +656,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 From SAT to MIP, store the reason for a propagated bound. From a violated row, eliminate the most recent propagation using its reason, then consider MIR strengthening. An infeasible LP supplies a Farkas ray. Aggregate its row terms to get a valid row whose activity under the local bounds reveals the contradiction. Achterberg says the team also sends conflict rows into separation and skips LP objective-cutoff conflicts because their rows tend to be dense. Learned rows can propagate when a new leaf is processed. [T001 18:53–24:01] [T001 24:08–34:40] In the co-signed Gurobi 6.5 paper, each thread has a private pool of at most 100 conflict constraints. When a new constraint arrives at capacity, the thread evicts the one least recently discovered or used to tighten a bound. [R021 pp. 63–64] The 2026 seminar confirms worker-local pools and explains how a best-bound jump changes which rows are useful. It leaves the cap and eviction rule unspecified. [T001 27:20–30:11]
 
-The 9.0 webinar describes recognizing linearized binary products in MILP so that RLT and BQP separators can consume them. Later co-signed work supplies detection and filtering details and timings in two codes. Achterberg credits Philipp Christophel for implementing mixing-path separation in his dissertation. In 11.0 the Gurobi team followed that procedure on its existing MIR aggregates. The stated control runs from −1 automatic and 0 off to 1 root-only and 2 including local nodes with more effort. [T004 19:03–21:00] [D023 pp. 5–13, 18–22] [T008 8:36–10:42]
+The 9.0 webinar describes recognizing linearized binary products in MILP so that RLT and BQP separators can consume them. [T004 19:03–21:00] Later co-signed work supplies detection and filtering details and timings in two codes. [D023 pp. 5–13, 18–22] Achterberg credits Philipp Christophel for implementing mixing-path separation. [T008 8:36–10:42] The implementation was in Christophel’s dissertation (not in the cited cards). In 11.0 the Gurobi team followed that procedure on its existing MIR aggregates. [T008 8:36–10:42] The stated control runs from −1 automatic and 0 off to 1 root-only and 2 including local nodes with more effort. [T008 8:36–10:42]
 
 ### Full-text evidence (08 §2, copied)
 
@@ -1567,7 +1567,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 The 2026-12-04 coverage row counts 40 full reads and two partial reads among 59 indexed non-recordings. The full reads include four slide decks and two granted patents. Nine recordings add nine full automatic-caption transcripts. Audio was not read. Together the digests cover 68 distinct IDs in 69 cards, and all 111 quoted passages match the local texts. The new patents supersede the November skip status. Their example limits describe claimed designs. Gurobi's benchmark figures remain vendor measurements on internal sets. [D031 pp. 10–16] [D032 pp. 7–13] [H003 pp. 25–26] [T001 43:47–45:32]
 
-The exact historical PAR10 ratio in the seminar, the 9.1 convex MIQP aggregate and NoRel comparison counts, the 11.0 cumulative nonconvex MIQCP ratio, and the 13.0 cumulative MILP ratio and all-NLP count remain unresolved in captions. Attribution follows identifiable speakers. Gu presents LP folding, Klotz the IIS tutorial, and Nodet the 13.0 LP/NLP material. The SCIP anniversary deck is a separate work from the 11.0 webinar. [T001 45:01–45:32] [T005 29:06–31:24] [T005 47:27–49:11] [T005 41:18–45:57] [T005 1:35:05–1:45:02] [T008 7:30–11:51] [T009 0:50–3:01] [T009 36:39–40:45] [H004 pp. 1–3]
+The exact historical PAR10 ratio in the seminar remains unresolved in captions. [T001 45:01–45:32] The 9.1 convex MIQP aggregate remains unresolved. [T005 29:06–31:24] The 9.1 NoRel comparison counts remain unresolved. [T005 47:27–49:11] The 11.0 cumulative nonconvex MIQCP ratio remains unresolved. [T008 7:30–11:51] The 13.0 cumulative MILP ratio remains unresolved. [T009 0:50–3:01] The 13.0 all-NLP count remains unresolved. [T009 36:39–40:45] Attribution follows identifiable speakers, with Gu presenting LP folding [T005 41:18–45:57], Klotz presenting the IIS tutorial [T005 1:35:05–1:45:02], and Nodet presenting the 13.0 LP [T009 15:43–20:59] and NLP material [T009 36:39–40:45]. The SCIP anniversary deck is a separate work from the 11.0 webinar. [H004 pp. 1–3]
 
 ### Full-text coverage (08 §1, copied)
 

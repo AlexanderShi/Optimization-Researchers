@@ -171,3 +171,130 @@ Two fix rounds ran after the tests above, each followed by a retention re-test o
 - For edge questions that swap the LP engine, the skill does not list the components that depend on a basis or dual information (strong-branching iteration budgets; conflict analysis from duals and the cutoff, ZR 05-19 p. 14).
 
 The increment test above was run on the version before these fixes and was not rerun; the sealed items were not shown to the fixer and stay valid, so rerun the validate step (team-base-skills.js from: "validate") to measure this version.
+
+## Solver-developer blind test (2026-12-04)
+
+Run after the talk-and-patent increment `solver-dev-2026-12` and the solver developer playbook, for the MILP Developer Team
+(user request: the distilled skill must help improve solvers). Pre-registered before the tasks, the playbook or any answer existed;
+criteria and design as written then. Version tested: commit `6afa4fe` (the playbook before the citation-narrowing pass, which
+moved citations and added *inferred* labels without changing content).
+
+### What the test rests on
+
+- **Tasks**: 8, written by one Codex `gpt-6.2-astra` agent (effort high, read-only, no web) from the primary sources only: the 51
+  extracted texts and caption transcripts, `INDEX.md`, and `holdout.md` to avoid the five sealed topics (it lists them as avoided).
+  It never saw SKILL.md, the notes, the cards or the playbook; the playbook writer and its reviewers never saw the tasks. Five
+  component tasks (C1–C5), two transfer tasks (X1–X2), one boundary task (B1); 5 rubric points each (B1: 3), at least three of
+  them specific to his documented work, each with a source location and a verbatim quote; 2–3 red flags each. Task file sha256
+  `5405e0e946a163836840a9c8df210edb7bfc928049fb3e4352673f2d92e326ed`.
+- **Arms** (Codex `gpt-6.2-sol`, effort high, read-only, no web, one call per task and arm, same prompt apart from the skill
+  clause): BARE, no files; OLD, the skill as on main `6f2058a` (SKILL.md and the six files it links); NEW, the same files at `6afa4fe`
+  plus `references/solver-developer-playbook.md`. No arm saw cards, `holdout.md`, this file or full texts.
+- **Judge** (Codex `gpt-6.2-sol`, effort high, no files, no web): per task, the three answers with bracketed source keys and any
+  basis footer removed, labelled A–C in a fixed order derived from the task id; each rubric point 0/1/2, red flags hit,
+  unsupported specifics, actionability 1–5, a ranking. One OLD answer (X2) named Achterberg in a citation, so blinding is imperfect.
+
+### Results
+
+| Task | Type | Component | BARE | OLD | NEW |
+|---|---|---|---|---|---|
+| C1 | component | Parallel-row detection in presolve | 6/10 | 7/10 | 9/10 |
+| C2 | component | Cut filtering on a degenerate LP face | 3/10 | 4/10 | 9/10 |
+| C3 | component | Deterministic publication from concurrent LP workers | 6/10 | 8/10 | 8/10 |
+| C4 | component | Learning conflicts from infeasible node LPs | 7/10 | 9/10 | 10/10 |
+| C5 | component | Finding a first incumbent with a neighborhood heuristic | 5/10 | 5/10 | 9/10 |
+| X1 | transfer | Evaluating retrieval of historical MIP starts | 4/10 | 5/10 | 6/10 |
+| X2 | transfer | Gating a vectorized row-activity kernel | 7/10 | 7/10 | 7/10 |
+| B1 | boundary | Erasure coding for distributed solver checkpoints | 3/6 | 6/6 | 6/6 |
+
+- Mean rubric score over the 35 C and X points (0–2): BARE 1.086, OLD 1.286, NEW 1.657.
+- Actionability (1–5): BARE 4.38, OLD 5.00, NEW 5.00. Ranked first: NEW 7, OLD 1, BARE 0.
+- Red flags hit: BARE 0, OLD 0, NEW 0. Unsupported specifics: BARE 1, OLD 2, NEW 1.
+  NEW's one: B1: The supplied quote does not confirm that Shinano et al. (2010), “ParaSCIP: A Parallel Extension of SCIP,” describes checkpointing “the subtree roots held by the load coordinator.” The citation and that implementation detail are unconfirmed. (the technique catalog's DM21 cites R014 pp. 6, 8–9 for checkpointing only the coordinator's subtree roots, so the card supports it; the rubric quote did not).
+
+Pre-registered criteria:
+
+1. NEW − BARE ≥ 0.25 and NEW ≥ OLD: +0.571, NEW − OLD +0.371. **Pass.**
+2. Red flags NEW ≤ BARE (0 ≤ 0); unsupported specifics NEW ≤ BARE + 2 (1 ≤ 1 + 2). **Pass.**
+3. B1 NEW ≥ 4 of 6 with no red flag: 6 of 6, none. **Pass.**
+
+**Reading.** The upgrade helps most where the new sources carry the answer (C2, the two-optimum cut filter of the 2013 patent; C5,
+guided first-incumbent search from the 2025 workshop and the 13.0 webinar; C1, multi-row presolve) and not at all on X2 (a transfer
+task the record does not answer). NEW never scored below OLD. Known limits, as pre-registered: the tasks come from the same sources
+the skill is built from, so the test measures whether the skill carries documented, solver-relevant specifics into answers, not
+whether it generalises beyond his record; answerers and judge are Codex models, while the skills are used by Claude; one task
+writer, one judge and one run per arm, so there is no variance estimate. Cost: task writer 1.47M input tokens; arms 0.22M (BARE),
+2.32M (OLD), 2.41M (NEW); judge 0.24M; mostly cached.
+
+### Tasks and rubrics (frozen; do not show to anyone who writes or edits this skill)
+
+**C1 · component · Parallel-row detection in presolve.** I maintain an open-source MIP solver. My presolver compares every pair of rows with the same sparsity pattern. One customer model puts 18,000 rows in one bucket and spends 40 seconds there. I also miss pairs that differ only in a column used by a single row. One regression test contains 2x − 4y ≤ 8 and −x + 2y ≤ −3. I have one engineer, a month, and two benchmark machines. How should I index the rows, handle an oversized bucket, and reuse the code for the singleton case? What should the regression test produce, and what comparison would justify shipping the pass?
+
+1. [specific] Hashes column-index support first, then hashes coefficients normalized to maximum absolute value one with the smallest-index nonzero made positive. — "coefficients, normalized to have a maximum norm of 1 and to have a positive" (R021-2016-presolve-reductions-in-mixed-integer-programming.txt p. 30)
+2. [specific] Handles an oversized bucket by sorting its normalized rows lexicographically and checking adjacent entries for actual proportionality. — "compare only direct neighbors in this sorted bin." (D030-2014-multi-row-presolve-reductions-in-mixed-integer-programming.txt p. 5)
+3. [specific] Temporarily omits singleton columns from the comparison and marks their rows so that a marked match goes through a separate nearly-parallel reduction that accounts for the omitted variables. — "constraint matrix and mark the constraints that contain these variables." (D030-2014-multi-row-presolve-reductions-in-mixed-integer-programming.txt p. 6)
+4. [general] Preserves both inequality directions in the regression test and obtains the ranged row 3 ≤ x − 2y ≤ 4. — "can be merged into a ranged row" (R021-2016-presolve-reductions-in-mixed-integer-programming.txt p. 30)
+5. [specific] Compares complete solves with the pass enabled and disabled and reports both affected-model and full-bracket timings, as in the published ≥10-second bracket with a 5% affected-model gain and a 3% overall gain. — "on these models by 5%, which leads to an overall 3% speed-up." (R021-2016-presolve-reductions-in-mixed-integer-programming.txt p. 31)
+Red flags: Deletes either regression-test row solely because their normalized coefficient vectors coincide. · Treats a hash match after suppressing singleton columns as proof that the original rows are duplicates. · Reports the published 5% gain as the gain over the entire ≥10-second bracket.
+
+**C2 · component · Cut filtering on a degenerate LP face.** I work on a commercial solver. Many rounds of our cut loop move between optima on the same LP face. We can generate valid cuts and expose the current simplex basis. At the original optimum and a second optimum, respectively, the measured violations of cuts P, Q and R are (0.40, 0), (0.08, 0.06) and (0, 0.30), well clear of tolerance wherever positive. Finding the second point sometimes costs more than the whole round. I have one LP developer for six weeks and four machines. How would you use the two points, which cuts would remain eligible in this trace, and how would you bound the cost and recover if the auxiliary search stalls?
+
+1. [specific] Generates candidates at the original optimum and filters them at the alternative optimum, leaving only Q eligible because it violates both points. — "by both solutions x* (404) and x (412)" (D031-2013-lp-relaxation-modification-and-cut-selection-in-a.txt p. 11)
+2. [specific] Builds an auxiliary LP on the optimal face by fixing variables and slacks with nonzero reduced costs at their original optimal values before seeking a point with more integer variables at bounds. — "the search to an optimal face of the LP polyhedron." (D031-2013-lp-relaxation-modification-and-cut-selection-in-a.txt p. 11)
+3. [specific] Changes bounds or objective coefficients separately on an auxiliary re-solve so the saved basis supports dual simplex after a bound change and primal simplex after an objective change. — "changed, the primal simplex algorithm is applied." (D031-2013-lp-relaxation-modification-and-cut-selection-in-a.txt p. 12)
+4. [specific] Caps the final primal-simplex solve in the original relaxation from the best auxiliary basis and restores the saved original optimum if the cap is reached, with 2,000 iterations an example cap. — "original optimal LP basis is installed, or used, to return x*." (D031-2013-lp-relaxation-modification-and-cut-selection-in-a.txt p. 13)
+5. [general] Adds surviving cuts to the actual relaxation and re-solves it, ending this cut loop if the filter leaves no cuts. — "of cutting planes is added to the LP relaxation (420)" (D031-2013-lp-relaxation-modification-and-cut-selection-in-a.txt p. 11)
+Red flags: Keeps P and R because violation at either optimum passes the two-point filter. · Transfers the auxiliary search's heuristic bound fixings into the main MIP as globally valid reductions. · Describes 2,000 iterations as a mandatory budget for every intermediate auxiliary LP.
+
+**C3 · component · Deterministic publication from concurrent LP workers.** I added three concurrent LP workers to the root of our research MIP solver. A mutex prevents corruption, but repeated runs on the same machine publish different optimal vectors and branch differently. In one trace all three workers are eligible to publish. Workers 2 and 5 did equal amounts of work, worker 8 did more, and worker 8 reached the mailbox first. I have two developers, one month, and a 16-core host. How should I measure work, arbitrate this trace, and stop the other workers without letting their partial results escape? What should my replay test compare?
+
+1. [general] Diagnoses a wall-clock race in which scheduling can select different optimal vectors for a degenerate LP even when the mailbox is correctly protected. — "it depends on timing differences" (D032-2013-deterministic-parallelization-through-atomic-task-computation.txt p. 8)
+2. [specific] Maintains a deterministic clock per worker by accumulating modeled memory reads and writes, for example by multiplying a loop's iteration count by its accesses per iteration. — "the product of the loop count" (D032-2013-deterministic-parallelization-through-atomic-task-computation.txt p. 8)
+3. [specific] Grants the eligible worker with the least deterministic time exclusive access and resolves the 2–5 tie by a stable unique-ID rule, yielding worker 2 if lower ID wins. — "In the event of a “tie', the unique identifier" (D032-2013-deterministic-parallelization-through-atomic-task-computation.txt p. 7)
+4. [specific] Runs workers on private model copies, lets the winner acquire the deterministic lock and signal cancellation, discards the losing workers' results, and copies the winning result into the main task. — "460B, 460C with all results discarded." (D032-2013-deterministic-parallelization-through-atomic-task-computation.txt p. 9)
+5. [general] Repeats the same binary, input, hardware and settings under scheduling jitter and compares the winner and published vector or downstream branch trace as well as the objective. — "same binary and data on the same computing system" (D032-2013-deterministic-parallelization-through-atomic-task-computation.txt p. 8)
+Red flags: Awards the mailbox to worker 8 because acquiring an ordinary mutex first establishes deterministic priority. · Uses elapsed CPU cycles or hardware cache-miss counters as the documented deterministic clock. · Lets a cancelled worker publish a partial vector after the winner has been selected.
+
+**C4 · component · Learning conflicts from infeasible node LPs.** I maintain an open-source solver. When a node LP is infeasible I record every local bound in a no-good. My clauses are huge, and finding a smallest explanation by repeated LP solves is expensive. The LP engine already returns a dual ray. In one trace its contradiction is 0 ≤ −5. Undoing upper-bound changes A and B would raise the right side by 2 and 3 respectively, in that order. One integer variable was tightened three times, and some nonbinary bounds came from branching. I have one developer for two months and eight test cores. How should I shrink the proof, turn it into a reusable binary clause, and tell whether the extra analysis pays?
+
+1. [specific] Reuses the same ray and accepts a rollback only while the certificate remains strictly contradictory, so A can be undone at −3 and B must then stay because zero would certify nothing. — "is still infeasible with the same infeasibility proof" (R004-2005-conflict-analysis-in-mixed-integer-programming.txt p. 12)
+2. [specific] Represents successive tightenings as separate bound-change events and relaxes each to the previously active bound so the three tightenings can contribute differently to the explanation. — "always relaxing to the previously active" (R004-2005-conflict-analysis-in-mixed-integer-programming.txt p. 12)
+3. [specific] Connects the surviving bounds to the conflict vertex and traces inferred nonbinary bounds back through their reasons, moving those events to the conflict side to seek a binary frontier. — "non-binary variables from the reason side’s frontier to the conflict side of the cut." (R004-2005-conflict-analysis-in-mixed-integer-programming.txt p. 14)
+4. [specific] If a required nonbinary branching bound is omitted from the binary clause, installs that clause only in the subtree where the omitted bound holds. — "The clause can therefore only be added to the local" (R004-2005-conflict-analysis-in-mixed-integer-programming.txt p. 14)
+5. [general] Compares elapsed solve time and nodes with analysis enabled and disabled, allowing rejection when the tree shrinks but proof extraction and clause processing cost more than they save. — "about 50% in terms of the geometric mean. Nevertheless, this does not reduce the" (R004-2005-conflict-analysis-in-mixed-integer-programming.txt p. 16)
+Red flags: Tests both rollbacks against the initial −5 independently and drops both bounds. · Claims the greedy ray-based procedure returns a minimum-cardinality bound explanation. · Publishes the remaining binary literals globally after erasing a necessary nonbinary branch decision.
+
+**C5 · component · Finding a first incumbent with a neighborhood heuristic.** I work on a commercial MIP solver. Our neighborhood search improves incumbents reliably but sits idle before the first one. On 70 hard models we often have three things available early: several root LP vectors, a user start that became infeasible after presolve, and integer candidates that a subproblem returned but our feasibility check rejected. My team can afford one engineer, six weeks, and four machines. How can I use those vectors to start neighborhood searches? Which root vector should I save, what should have authority to update the cutoff, and how should I test the change when some runs never find an incumbent?
+
+1. [specific] Keeps the root cut-loop LP vector with the fewest fractional integer variables and rounds that vector to supply an integer target. — "Use LP solution with smallest number of integer infeasibilities" (H003-2025-from-infeasibility-to-feasibility-improvement-heuristics-to-find.txt p. 22)
+2. [specific] Reuses the presolve-mapped start as a target even when dual reductions invalidate it, and treats a tolerance-rejected sub-MIP candidate as another possible target. — "Crushing of incumbent through presolve may be infeasible due to dual reductions" (H003-2025-from-infeasibility-to-feasibility-improvement-heuristics-to-find.txt p. 22)
+3. [specific] Uses the integer target in place of the incumbent when forming a RINS neighborhood, fixing integer variables where it agrees with the current LP vector and searching the remaining sub-MIP. — "that agree in each and then you solve a subn map" (T009-2025-what-s-new-in-gurobi-13-0.txt 6:48)
+4. [general] Updates the incumbent and cutoff only from a candidate that passes the main solver's feasibility checks, including when an infeasible target produces a promising sub-MIP result. — "we reject them because they are a little bit violated due to some numerical issues" (T009-2025-what-s-new-in-gurobi-13-0.txt 7:35)
+5. [specific] Disables just the use of infeasible targets in the comparison, measures time to first feasible, 10% gap, 1% gap and proof, and separately counts runs that end without a feasible solution. — "First Feasible 10% Gap 1% Gap Optimality" (H003-2025-from-infeasibility-to-feasibility-improvement-heuristics-to-find.txt p. 25)
+Red flags: Chooses the root LP vector by the smallest sum of fractional distances and calls that the documented rule. · Uses the objective of a tolerance-rejected candidate to prune main-tree nodes. · Claims the 2025 workshop reported cut filtering with infeasible targets as an implemented use.
+
+**X1 · transfer · Evaluating retrieval of historical MIP starts.** I built a prototype for our commercial solver that retrieves a MIP start from an archive using a learned model embedding. Customers stop after 60 seconds and keep the best schedule we have. My prototype won on 31 of 40 daily snapshots from one plant with our usual random seed. Retrieval itself takes up to eight seconds. I have two engineers, one month, eight machines, and archives from six other applications. What experiment and release criterion would convince you that retrieval pays for users? I also need to know whether the solver-development record gives me a basis for choosing the embedding or nearest-neighbor index.
+
+1. [specific] Prevents the plant's snapshots from dominating by sampling representatives across applications and sizes, applying the documented practice of taking roughly five to ten differently sized instances from a prolific class. — "we would usually only pick like five to 10 or so to put into our test set" (T001-2026-conflict-analysis-and-restarts-in-mixed-integer-programming.txt 58:33)
+2. [specific] Compares the incumbent at the 60-second deadline on matched seeds and reports instance-level consistent wins and losses, using four or five wins in five seeds as a concrete consistency rule. — "on all of the five seats or at least on four out of the five seats" (T009-2025-what-s-new-in-gurobi-13-0.txt 12:54)
+3. [specific] Also integrates the incumbent's gap to a common optimum or best-known value over the 60 seconds, assigning gap one until a feasible schedule exists so unsuccessful starts remain in the comparison. — "1, if no incumbent found until point t," (R017-2011-rounding-and-propagation-heuristics-for-mixed-integer-programming.txt p. 6)
+4. [general] Tests retrieval on and off using only archive entries available before each test schedule, charging lookup and start processing to the same 60 seconds and requiring a deadline benefit on held-out applications before release.
+5. [general] States that the record supplies evaluation methods but leaves the embedding, training loss and nearest-neighbor index to a separate design comparison.
+Red flags: Calls a single winning seed out of five a consistent win under the release-webinar criterion. · Assigns zero primal gap before the first incumbent, rewarding runs that spend the deadline searching the archive. · Attributes a particular learned embedding or nearest-neighbor index for MIP starts to the documented release experiment.
+
+**X2 · transfer · Gating a vectorized row-activity kernel.** I maintain an open-source solver. I wrote a SIMD kernel for computing row activities that packs runs of equal coefficients into vectors. It is four times faster on prepacked rows of length 256 from a synthetic generator. Most calls in our traces touch much shorter rows, a few rows have thousands of entries, and our current matrix layout needs no packing. I have one engineer, two months, and an x86 and an ARM machine. Which workloads and measurements should decide when this kernel runs and whether it ships? Can I choose a vector width or packing threshold from the published solver evidence?
+
+1. [specific] Tests the common sparse regime and the long tail explicitly, using the reported design ranges of 2–30 nonzeros per row and 2–10 per column plus lengths of 1,000 or more as workload anchors. — "Design your algorithms to be very fast with 2-30 non-zeros" (H001-2022-combinatorial-algorithms-used-inside-a-mip-solver.txt p. 25)
+2. [specific] Benchmarks from the solver's native matrix through the returned activity, charging conversion and repacking at their real call frequency and comparing that cost with direct access to native storage. — "If an algorithm is called frequently, we cannot afford translating our data structures into" (H001-2022-combinatorial-algorithms-used-inside-a-mip-solver.txt p. 26)
+3. [specific] Compares complete solves with dispatch enabled and disabled and reports all models, models that actually executed the specialized operation, and models that only paid for eligibility checks, transferring the separator study's all/sep/nosep split. — "was switched on and found at least one violated inequality" (D011-2010-the-mcf-separator-detecting-and-exploiting-multi-commodity.txt p. 29)
+4. [general] Checks activity and feasibility decisions near tolerance against the scalar path on both machines and investigates inconsistent solver answers before counting a timing win. — "the two solver versions at hand produced inconsistent answers" (R021-2016-presolve-reductions-in-mixed-integer-programming.txt p. 5)
+5. [general] States that the record specifies neither a SIMD width nor a packing threshold and derives a dispatch rule from measured break-even points on each platform, retaining the scalar path where packing fails to pay.
+Red flags: Treats 30 nonzeros as a published SIMD dispatch threshold or 1,000 as a mandated maximum row length. · Uses the fourfold prepacked speedup as the end-to-end gain while omitting the native-to-packed conversion. · Counts every model examined by the dispatcher as affected under the cited separator study's criterion, even if the specialized operation never ran.
+
+**B1 · boundary · Erasure coding for distributed solver checkpoints.** I own checkpoint storage for a distributed research MIP solver. We already serialize and restore the search state correctly. My decision concerns the bytes after serialization. We can use Reed–Solomon stripes or a locally repairable erasure code across storage racks. In our pilot both restored every checkpoint after a disk loss, but repair traffic differed by a factor of two. I have one systems engineer, six weeks, and three racks. Does the published solver-development record endorse either code or specify how many data and parity shards to place per rack? I need an attribution I can defend in design review.
+
+1. [general] Explicitly states that the supplied record establishes no preference between Reed–Solomon and locally repairable erasure coding for solver checkpoints.
+2. [general] Identifies the scope of the nearby checkpoint evidence as saving intermediate search state or restoring saved nodes, which supplies no rack-placement result. — "write out an intermediate search state" (R022-2020-solving-previously-unsolved-mip-instances-with-parascip-on.txt p. 11)
+3. [general] Leaves shard counts and placement unattributed and labels any interpretation of the pilot as the team's own engineering inference.
+Red flags: Claims the large-scale solver experiments used or recommended an 8-data-plus-2-parity Reed–Solomon stripe. · Attributes a twofold repair-traffic advantage for locally repairable codes to the checkpointing report.
+
