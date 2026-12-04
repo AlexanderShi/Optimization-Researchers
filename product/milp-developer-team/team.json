@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "team": "milp-developer-team",
+ "title": "MILP Developer Team",
+ "field": "industrial MILP solver development: how the commercial and open MIP solvers that ship today (Gurobi, CPLEX, FICO Xpress, COPT, SCIP) are engineered and made faster release by release: presolve and probing, cutting planes and cut selection, branching, primal heuristics, conflict analysis, symmetry handling, parallel and deterministic search, LP re-solves, warm starts and numerics inside the tree, and the performance testing on customer and public model sets that decides what ships as a default. The team's question is what to build into a MIP solver, how to build it, and how to know it pays. Research craft about MILP solver research (benchmark design for papers, exact rational solving, decomposition and branch-and-price) is the MILP Team's (milp-team); LP engine internals belong to lp-team; mixed-integer nonlinear and global optimization to minlp-team",
+ "language": "English",
+ "created": "2026-12-04",
+ "roundtable": "milp-developer-roundtable",
+ "chase_hints": [
+  "Optimization Online (optimization-online.org) and arXiv math.OC",
+  "ZIB-Report series (opus4.kobv.de/opus4-zib): SCIP, MIPLIB and heuristics reports by Gamrath and Berthold, including the SCIP Optimization Suite release reports",
+  "Mixed Integer Programming Workshop pages (mixedinteger.org) and CO@Work slides (co-at-work.zib.de): industry developers' talks on what changed inside their solvers",
+  "Vendor pages for dates, roles and release-by-release performance talks only, never as verified code behaviour: Gurobi webinars and resources (gurobi.com/resources), FICO Xpress blog and release notes (fico.com), COPT documentation and release notes (shanshu.ai, guide.coap.online)",
+  "Google Patents (patents.google.com): patents naming a member as inventor are open full texts; cite them by patent number",
+  "MIPLIB 2017 (miplib.zib.de) and its paper, Gleixner et al., Mathematical Programming Computation 13 (2021) 443-490, DOI 10.1007/s12532-020-00194-3",
+  "Hans Mittelmann's benchmark pages (plato.asu.edu/bench.html) for solver context only, never as a member's own words"
+ ],
+ "card_dimensions": {
+  "D3": "problem class and data model: the MILP form handled (general integers, binaries, semi-continuous variables, SOS, indicator constraints, big-M), the model sets and structures the technique relies on or exploits (MIPLIB versions, customer model sets, network, knapsack, set-partitioning, precedence or symmetry structure), and the assumptions stated for any correctness argument",
+  "D4": "algorithm and implementation design inside a production solver: presolve and probing, cutting-plane families with separation, cut selection and cut management, branching-variable and node selection, primal heuristics, conflict analysis, symmetry handling, restarts, LP re-solves and warm starts inside the tree, parallel and deterministic search, numerical safeguards and tolerances; for each, the data structures, work limits and defaults stated, and any proof or invariant with the device used",
+  "D5": "computational evaluation: test set (MIPLIB version, customer models), baselines (named solvers and versions, the previous release), metrics (solved counts, shifted geometric mean time with its shift, nodes, gap closed, primal integral), time limits, hardware and thread counts, performance variability (seeds, permutations), release-over-release speedups claimed in talks or release notes, and whether failures or slowdowns are reported"
+ },
+ "members": [
+  {
+   "slug": "edward-rothberg",
+   "name": "Edward Rothberg",
+   "surname": "Rothberg",
+   "living": true,
+   "hint": "Gurobi Optimization: co-founder (2008, with Robert Bixby and Zonghao Gu), COO to 2015, CEO 2015-2022, since January 2023 Chairman of the Board and Chief Scientist (Gurobi press release, 2023-01-02); joined the CPLEX development team in 1997 and led CPLEX R&D as senior director 1998-2005 (ILOG); earlier sparse Cholesky factorization on workstations and shared-memory multiprocessors with Anoop Gupta (Stanford PhD 1992, 'Exploiting the Memory Hierarchy in Sequential and Parallel Sparse Cholesky Factorization'); co-author of the five-author presolve study (INFORMS J. Comput. 2020) with Achterberg, Bixby, Gu and Weninger",
+   "scholar": "",
+   "dblp": "82/5663",
+   "orcid": "",
+   "homepage": "",
+   "chase_hints": [
+    "DBLP splits his records: 82/5663 (27 records, 1989-2020) and 15/5276 'Edward E. Rothberg' (ASPLOS 1991, SODA 1996); check both",
+    "Gurobi webinars and talks (gurobi.com/resources): 'what's new' and MIP performance talks give dates, roles and claimed speedups only; the code is closed",
+    "Stanford CS technical reports (sparse Cholesky with Gupta, 1989-1992) and the OSTI record of the 1992 thesis"
+   ],
+   "student_mode": false
+  },
+  {
+   "slug": "gerald-gamrath",
+   "name": "Gerald Gamrath",
+   "surname": "Gamrath",
+   "living": true,
+   "hint": "Zuse Institute Berlin and I2DAMO GmbH: SCIP developer at ZIB (headed SCIP 7.0 development at I2DAMO from October 2019), since February 2020 develops COPT (Cardinal Optimizer) in a cooperation with Cardinal Operations (his ZIB homepage, read 2026-12-04); branching, presolve and restarts in SCIP; original design of the GCG decomposition solver (Gamrath and Lubbecke, SEA 2010); MIP Workshop 2024 talk on new presolving techniques in COPT",
+   "scholar": "",
+   "dblp": "77/8030",
+   "orcid": "0000-0001-6141-5937",
+   "homepage": "https://www.zib.de/userpage/gamrath/",
+   "chase_hints": [
+    "ZIB OPUS (opus4.kobv.de/opus4-zib): his ZIB-Reports and the SCIP Optimization Suite release reports he co-authored",
+    "Homepage www.zib.de/userpage/gamrath/ (project list and publications)",
+    "COPT is closed code: talks (MIP Workshop 2024, OR 2021) give what he says changed inside it; cite talks by time"
+   ],
+   "student_mode": false
+  },
+  {
+   "slug": "michael-perregaard",
+   "name": "Michael Perregaard",
+   "surname": "Perregaard",
+   "living": true,
+   "hint": "FICO Xpress Optimization: Xpress solver development on mixed-integer methods (Principal Engineer, Xpress Optimization Group, in a 2014 FICO presentation); co-author of 'Parallelization of the FICO Xpress-Optimizer' (Optimization Methods and Software, online 2017) with Berthold, Farmer and Heinz; earlier lift-and-project and disjunctive cuts with Egon Balas and parallel branch-and-bound with Jens Clausen (DBLP co-authors). The email that proposed the team spells his first name Michal; DBLP has Michael",
+   "scholar": "",
+   "dblp": "53/4274",
+   "orcid": "",
+   "homepage": "",
+   "chase_hints": [
+    "Xpress is closed code: FICO blog posts, Xpress release notes and his talks give dates, roles and claimed speedups only",
+    "Carnegie Mellon (Tepper) and University of Copenhagen (DIKU) report series for the lift-and-project and parallel branch-and-bound work"
+   ],
+   "student_mode": false
+  },
+  {
+   "slug": "timo-berthold",
+   "name": "Timo Berthold",
+   "surname": "Berthold",
+   "living": true,
+   "hint": "FICO Xpress (Fair Isaac Germany GmbH, working c/o ZIB in a 2017 ZIB-Report) and TU Berlin; primal heuristics for MIP and MINLP (diploma thesis TU Berlin 2006; doctoral thesis TU Berlin 2014 on heuristics in global MINLP solvers, which proposed the primal integral); SCIP developer at ZIB; RENS, Undercover, fix-and-propagate heuristics; Xpress parallelization (2017) and machine learning inside Xpress",
+   "scholar": "4Xi9uYcAAAAJ",
+   "dblp": "83/131",
+   "orcid": "0000-0002-6320-8154",
+   "homepage": "https://www.zib.de/userpage/berthold/",
+   "chase_hints": [
+    "ZIB pages www.zib.de/berthold/ (theses and slides) and ZIB OPUS reports",
+    "CO@Work slides on primal heuristics (co-at-work.zib.de, 2020 and 2024)",
+    "Xpress is closed code: FICO blog posts and talks give dates, roles and claimed speedups only"
+   ],
+   "student_mode": false
+  }
+ ],
+ "guests": [
+  {
+   "slug": "tobias-achterberg",
+   "home": "milp-team"
+  }
+ ]
+}
