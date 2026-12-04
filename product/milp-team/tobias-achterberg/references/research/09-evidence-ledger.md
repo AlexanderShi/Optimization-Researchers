@@ -29,6 +29,10 @@
 
 ## How to Use, front matter and the first-activation disclaimer
 
+### Solver-developer increment (2026-12-04)
+
+Use file pages for the four H decks and the two D patents (a citation convention of this ledger). Use elapsed caption time for the nine T recordings (likewise). The workshop and release talk describe the same infeasible-target feature. [H003 pp. 19–26] [T009 6:19–13:33] The deck supplies the hardware and failure counts. [H003 pp. 25–26] The recording supplies the 13.0 release context. [T009 6:19–13:33]
+
 ### Added in T3.6
 
 - **Front matter**: `researched:` 2026-11-14 → 2026-11-28. The description was 954 characters; it now names the coverage (*36 read in full or in part*), drops the two parenthetical keyword lists (component kinds; benchmark terms) and shortens *the accounts of students, successors and critics* to *others' accounts*; the trigger phrases and the non-trigger clause are unchanged.
@@ -175,6 +179,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 ## Method 1: The do-no-harm default gate
 
+### Solver-developer increment (2026-12-04)
+
+Gurobi 9.1 builds a graph for PSD separation with original variables as vertices and existing mixed-product columns as edges. Each clique consists of original variables whose required product columns exist. The lifted matrix has order at most 11, including its leading row and column. A negative eigenpair gives a separating row. In the vendor's internal nonconvex MIQCP test, about a third of models were affected. The reported improvement was 32% there and 15% overall, with 28 consistent wins and five consistent losses. The team kept the default and exposed `PSDCuts`. The stronger bound could still cost solve time. In the panel Achterberg mentions regression risk, cleaner code and a reason for a change when speed alone is inconclusive. [T005 1:14:28–1:21:12] [T003 18:46–20:58]
+
 ### Full-text evidence (08 §2, copied)
 
 | Method | Cards (E / V / C) | Studies | Full or partial cards | E by period | Say–do after the full texts |
@@ -265,6 +273,14 @@ Six methods, all kept after the full texts (08 §4). Card counts per method and 
 <a id="method-2"></a>
 
 ## Method 2: A proxy is not a payoff — split the time, then budget
+
+### Solver-developer increment (2026-12-04)
+
+In 10.0 the team describes propagating implied bounds, clique tables and SOS before the dual-simplex trials of strong branching. It skips candidates symmetric to one already tested. Stopping after ten nonimproving candidates out of a hundred illustrates look-ahead. The pivot cap, actual look-ahead setting and increased call frequency are unspecified. In 9.5 the team describes crushing start vectors through presolve with `LPWarmStart=2`. For a basis alone it first runs zero simplex iterations to obtain vectors and uses a crossover-like procedure to obtain a presolved basis. [T007 12:51–15:28] [T006 17:24–21:08]
+
+**Practice (patent), cut selection.** Achterberg's embodiment separates valid cuts at an optimum and keeps only those also violated at an alternate optimum. Fix nonzero-reduced-cost columns and slacks at their optimal values. The auxiliary LP uses a zero objective initially and caps the unfixed population at 0.5N + 10,000. Clique propagation uses both incidence directions and stops after one level. He reports that recursion and checking incompatible fixed literals degraded basis quality in this auxiliary search. Save the best basis by number of integer variables at bounds, stop after five unimproved rounds in the example, then re-solve the original LP by primal simplex. Restore the original optimal basis on failure or at the example limit of 2,000 iterations. There is no comparative run. [D031 pp. 10–16]
+
+**Practice (patent), deterministic parallelism.** The three inventors describe counting attempted memory accesses per worker, including loop trip counts times accesses per iteration. When a shared resource is free, choose the queued request with minimum deterministic time and break a tie by unique thread ID. The LP race aborts the other solvers and protects the winner's result against later writes. A different embodiment runs cuts-off search alongside the root cut loop, exchanging incumbents, global dual bounds and globally valid variable bounds at synchronization. The authors specify neither an overhead measurement nor a complete readiness protocol for late entrants. The 9.5 `WorkLimit` interface alone gives no evidence of this clock's implementation. [D032 pp. 7–13] [T006 24:46–29:03]
 
 ### Full-text evidence (08 §2, copied)
 
@@ -373,6 +389,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 ## Method 3: Nest the incumbents in one parameter family and sweep it
 
+### Solver-developer increment (2026-12-04)
+
+The historical tutorial distinguishes strong branching for newly fractional variables from recomputing it until each candidate's history is reliable. The 2023 interview describes weak objective signal as a reason to use implication counts or observed LP values as secondary scores. Achterberg credits Turner's Gomory-violation idea as a last choice and recalls a small gain. He supplies no production weights, thresholds or comprehensive ordering. [H002 pp. 53–59] [T002 53:43–56:55]
+
 ### Full-text evidence (08 §2, copied)
 
 | Method | Cards (E / V / C) | Studies | Full or partial cards | E by period | Say–do after the full texts |
@@ -434,6 +454,12 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 <a id="method-4"></a>
 
 ## Method 4: Knock-out from the default, read in brackets
+
+### Solver-developer increment (2026-12-04)
+
+**First feasible versus proof.** In the workshop deck the internal test starts with 8,611 models and excludes 102 inconsistent answers or failures. The time panel also excludes 2,861 solved by no configuration and uses 1,658 solvable models in the slower-than-100-s bracket. With suppression of infeasible guides the first-feasible, 10% gap, 1% gap and proof time ratios to default are respectively 1.11, 1.08, 1.08 and 1.05. On the count panel 537 of 8,509 have no feasible solution under default versus 622 with the guides disabled, including 496 common failures. The limit is 10,000 s on a 3.50 GHz Xeon E3-1240 v5 with four cores, eight hardware threads and 32 GB. Actual solve threads, paired affected counts, aggregation shift and build are unstated. Vendor measurements on an internal set. [H003 pp. 25–26]
+
+**Restarts.** Achterberg reports a Gurobi 13 knock-out on 10,000 internal models with a 10,000 s limit and a geometric mean. Turning all restarts off costs more than 2× in time, while disabling conflict analysis costs about 10% in performance. No split by restart type, shift, timeout treatment, hardware or affected count is given for this table. The PAR10 convention belongs to a separate historical chart. Both are vendor measurements. [T001 43:47–45:32]
 
 ### Full-text evidence (08 §2, copied)
 
@@ -531,6 +557,12 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 ## Method 5: Instrument first
 
+### Solver-developer increment (2026-12-04)
+
+In the 2020 panel Achterberg describes testing small changes on about 3,900 MIPs with five seeds. A 2% win on one seed and a 1% loss on another are his illustration. He recounts 192 machines. A different speaker says 196 in the purchasing discussion. In the 2025 webinar he describes a fixed-deadline comparison of about 4,600 models selected by failure to solve in 100 s with the 13 beta at its default seed. At 60 s with five seeds, 12 won consistently on 3% and 13 on 8% of the models using a four-or-five-wins rule. He recalls an objective threshold of about 1%. This is an internal vendor comparison of whole releases. [T003 16:19–23:21] [T009 11:49–13:33]
+
+The IIS log in 9.1 estimated the final size, and in 10.0 the team used maximum likelihood for that estimate. In 13.0 estimated removability feeds the choice among three IIS operations. A reported 67.8% speed gain versus 12 also includes changes to the underlying MIP solver. The vendor's comparison cannot isolate the estimator. [T005 15:47–16:53] [T009 13:33–15:28]
+
 ### Full-text evidence (08 §2, copied)
 
 | Method | Cards (E / V / C) | Studies | Full or partial cards | E by period | Say–do after the full texts |
@@ -619,6 +651,12 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 <a id="method-6"></a>
 
 ## Method 6: Import at the data-structure level, let the test decide
+
+### Solver-developer increment (2026-12-04)
+
+From SAT to MIP, store the reason for a propagated bound. From a violated row, eliminate the most recent propagation using its reason, then consider MIR strengthening. An infeasible LP supplies a Farkas ray. Aggregate its row terms to get a valid row whose activity under the local bounds reveals the contradiction. Achterberg says the team also sends conflict rows into separation and skips LP objective-cutoff conflicts because their rows tend to be dense. Learned rows can propagate when a new leaf is processed. [T001 18:53–24:01] [T001 24:08–34:40] In the co-signed Gurobi 6.5 paper, each thread has a private pool of at most 100 conflict constraints. When a new constraint arrives at capacity, the thread evicts the one least recently discovered or used to tighten a bound. [R021 pp. 63–64] The 2026 seminar confirms worker-local pools and explains how a best-bound jump changes which rows are useful. It leaves the cap and eviction rule unspecified. [T001 27:20–30:11]
+
+The 9.0 webinar describes recognizing linearized binary products in MILP so that RLT and BQP separators can consume them. [T004 19:03–21:00] Later co-signed work supplies detection and filtering details and timings in two codes. [D023 pp. 5–13, 18–22] Achterberg credits Philipp Christophel for implementing mixing-path separation. [T008 8:36–10:42] The implementation was in Christophel’s dissertation (not in the cited cards). In 11.0 the Gurobi team followed that procedure on its existing MIR aggregates. [T008 8:36–10:42] The stated control runs from −1 automatic and 0 off to 1 root-only and 2 including local nodes with more effort. [T008 8:36–10:42]
 
 ### Full-text evidence (08 §2, copied)
 
@@ -801,6 +839,10 @@ The last routing row (Honest Boundary); no reply or erratum to critics was found
 
 ## Heuristic 1: Hand-code what the learner leans on
 
+### Solver-developer increment (2026-12-04)
+
+Achterberg says the features collected in SIP pointed to a history value that could be used directly. Gu's dualization example identifies the column-to-row ratio. The 11.0 team account gives a limit to generalizing this preference. With a primal–dual optimum requested and no basis required, a gradient-boosted tree selects pure barrier or concurrent LP. [H004 pp. 5–7] [T002 25:07–25:36] [T005 37:01–39:32] [T008 2:57–5:34]
+
 ### Full-text evidence (08 §2.7, copied)
 
 - **H1 Hand-code what the learner leans on.** The only written trace is the thesis acknowledgement that neural networks learned branching in his computer-science master's thesis on SIP [D004 p. 9]; the 2002 report presents the rule as a modification of pseudocost branching, with no learning experiment in the text [R001 p. 2]. Unchanged (talk-based).
@@ -974,6 +1016,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 ## Heuristic 7: Model and numerics before settings
 
+### Solver-developer increment (2026-12-04)
+
+In the 9.1 presentation, big-M leakage can survive integrality tolerance. With `IntegralityFocus=1`, round integer coordinates, test the linear rows, reject the candidate if the check fails and branch further on a near-integer variable. Which down branch forces the continuous variable to zero depends on propagation. The alternative indicator-to-SOS1-to-linear path itself depends on bounds and a presolve setting. [T005 3:25–9:11]
+
 ### Full-text evidence (08 §2.7, copied)
 
 - **H7 Model and numerics before settings.** More evidence: tight tolerances for huge coefficients [R004 p. 16]; an exact rational audit of the library's LP bases and flagged unstable instances [R005 pp. 4–6]; 16-bit words with carries [R008 p. 5; R009 p. 12; D010 p. 34]; propagation safeguards [D004 pp. 48, 100–101, 209]; Gurobi's numerical safeguards in presolve [R021 pp. 9, 11, 15, 25; D030 p. 7]; numerically ambiguous instances kept out of the benchmark [D021 pp. 23, 25]; reduce the model before spending compute [R014 pp. 9–10]; "Choosing the right model is often more important (and more effective) than having the best solver implementation." [R007 p. 7] (co-signed).
@@ -997,6 +1043,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 <a id="heuristic-8"></a>
 
 ## Heuristic 8: Metric by the user's goal
+
+### Solver-developer increment (2026-12-04)
+
+The team's target routine fixes variables in a supplied order, propagates each fixing and backtracks the last one on infeasibility. Another failure after backtracking aborts the attempt. Once small enough, solve the residual sub-MIP. Guides can come from root cut-loop rounding, a MIP start rendered infeasible by dual presolve, or a candidate from a sub-MIP. Seed NoRel's pool or supply RINS and partition fixing values. A guide can help choose the neighborhood before any incumbent exists. The example keeps the primal objective infinite until feasibility is achieved. [H003 pp. 3–6, 19–24] [T009 6:19–8:43]
 
 ### Full-text evidence (08 §2.7 and §5 A, copied)
 
@@ -1053,6 +1103,10 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 <a id="heuristic-10"></a>
 
 ## Heuristic 10: Print the loss and the open question
+
+### Solver-developer increment (2026-12-04)
+
+Achterberg recalls unsuccessful attempts in SCIP, CPLEX and Gurobi to carry pseudocosts across a restart. His explanation is that existing observations discourage fresh strong branching, which also produces deductions. No matched run or quantitative breakdown accompanies this recollection. [T001 48:31–49:27]
 
 ### Full-text evidence (08 §2.7, copied)
 
@@ -1350,6 +1404,10 @@ Each with its source, then the remedy:
 
 ## Research trajectory
 
+### Solver-developer increment (2026-12-04)
+
+The interview recollection places SCIP's start or initial CVS commit in 2001. The thesis dates development to October 2002 and the slide shows an initial revision on 23 October 2002. The SCIP slides record that Achterberg implemented root restarts. They report that tree restarts did not improve SCIP performance and give no separate timing for root restarts. The 2026 seminar distinguishes presolve compaction, a root restart after accumulated fixings and rare tree restarts after local search. Discarding open nodes and their ancestor bases makes the third especially costly. The dates and the different solvers matter to the comparison. [T002 27:42–27:56] [D004 p. 20] [H004 pp. 2–3, 13–14] [T001 37:38–43:35]
+
 ### Full-text evidence (08 §8 and §9, copied)
 
 Studies are distinct works after merging pairs (any read level); *full* counts those with a full or partial text.
@@ -1504,6 +1562,12 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 <a id="honest-boundary"></a>
 
 ## Honest Boundary
+
+### Solver-developer increment (2026-12-04)
+
+The 2026-12-04 coverage row counts 40 full reads and two partial reads among 59 indexed non-recordings. The full reads include four slide decks and two granted patents. Nine recordings add nine full automatic-caption transcripts. Audio was not read. Together the digests cover 68 distinct IDs in 69 cards, and all 111 quoted passages match the local texts. The new patents supersede the November skip status. Their example limits describe claimed designs. Gurobi's benchmark figures remain vendor measurements on internal sets. [D031 pp. 10–16] [D032 pp. 7–13] [H003 pp. 25–26] [T001 43:47–45:32]
+
+The exact historical PAR10 ratio in the seminar remains unresolved in captions. [T001 45:01–45:32] The 9.1 convex MIQP aggregate remains unresolved. [T005 29:06–31:24] The 9.1 NoRel comparison counts remain unresolved. [T005 47:27–49:11] The 11.0 cumulative nonconvex MIQCP ratio remains unresolved. [T008 7:30–11:51] The 13.0 cumulative MILP ratio remains unresolved. [T009 0:50–3:01] The 13.0 all-NLP count remains unresolved. [T009 36:39–40:45] Attribution follows identifiable speakers, with Gu presenting LP folding [T005 41:18–45:57], Klotz presenting the IIS tutorial [T005 1:35:05–1:45:02], and Nodet presenting the 13.0 LP [T009 15:43–20:59] and NLP material [T009 36:39–40:45]. The SCIP anniversary deck is a separate work from the 11.0 webinar. [H004 pp. 1–3]
 
 ### Full-text coverage (08 §1, copied)
 
@@ -1878,5 +1942,20 @@ One line per card id: year, work, read level of the best card, batch file, the v
 | R020 | 2015 | Solving Open MIP Instances with ParaSCIP on Supercomputers using up… (ZIB-Report 15-53, Zuse Institute Berlin) | full | s02 | 22 file pages; ZIB-Report; file = printed + 2 (file 1 = cover, 2 = imprint); one study with D018 | — |
 | R021 | 2016 | Presolve Reductions in Mixed Integer Programming (ZIB-Report 16-44, Zuse Institute Berlin) | full | c06 | 70 file pages; ZIB-Report; file = printed + 2 (file 1 = cover, 2 = imprint) | ZR 16-44 |
 | R022 | 2020 | Solving Previously Unsolved MIP Instances with ParaSCIP on Supercom… (ZIB-Report 20-16, Zuse Institute Berlin) | full | s02 | 25 file pages; ZIB-Report; file = printed + 2 (file 1 = cover, 2 = imprint) | — |
+| D031 | 2013 | LP relaxation modification and cut selection in a MIP solver | full | c3-01 | US 8,463,729 B2, drawings on file pp. 2–6, patent columns on pp. 7–16 | — |
+| D032 | 2013 | Deterministic parallelization through atomic task computation | full | c3-01 | US 8,601,486 B2, drawings on file pp. 2–5, patent columns on pp. 6–13 | — |
+| H002 | 2017 | Solving Mixed Integer Programs in Practice | full | c3-01 | complete slide deck, slide = file page | CPAIOR 2017 |
+| T004 | 2019 | What's New in Gurobi 9.0 (in English) | full | t3-01 | complete automatic English captions, elapsed recording time | WEB 9.0 |
+| T003 | 2020 | Ask the Experts: Geek Out On MIP with Gurobi's R&D Leaders | full | t3-01 | complete automatic English captions, elapsed recording time | — |
+| T005 | 2020 | Recent Developments in the Gurobi Optimizer 9.1 | full | t3-02 | complete automatic English captions, elapsed recording time | WEB 9.1 |
+| T006 | 2021 | Webinar: What's New in 9.5 | full | t3-03 | complete automatic English captions, elapsed recording time | WEB 9.5 |
+| H001 | 2022 | Combinatorial Algorithms Used Inside a MIP Solver | full | c3-02 | complete slide deck, slide = file page | SEA 2022 |
+| H004 | 2022 | SCIP Origins | full | c3-02 | complete slide deck, slide = file page | ORIGINS 2022 |
+| T007 | 2022 | What's New in Gurobi 10.0 | full | t3-03 | complete automatic English captions, elapsed recording time | WEB 10.0 |
+| T002 | 2023 | Subject to: Tobias Achterberg | full | t3-04 | complete automatic English captions, elapsed recording time | INT 2023 |
+| T008 | 2023 | What's New in Gurobi 11.0 | full | t3-04 | complete automatic English captions, elapsed recording time | WEB 11.0 |
+| H003 | 2025 | From Infeasibility to Feasibility - Improvement Heuristics to Find First Feasibles for MIPs | full | c3-03 | complete slide deck, slide = file page | MIPW 2025 |
+| T009 | 2025 | What's New in Gurobi 13.0 | full | t3-04 | complete automatic English captions, elapsed recording time | WEB 13.0 |
+| T001 | 2026 | Conflict Analysis and Restarts in Mixed Integer Programming | full | t3-05 | complete automatic English captions, elapsed recording time | — |
 
-Not carded: two IBM patents (Role = skip in INDEX.md, not read). Studies after merging pairs: 39 (08 §1).
+Prior coverage on 2026-11-28 excluded the two patent grants. Its count of 39 merged studies belongs to that reading (08 §1).

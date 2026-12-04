@@ -1,0 +1,71 @@
+[
+ {
+  "id": "H003",
+  "year": "2025",
+  "title": "From Infeasibility to Feasibility - Improvement Heuristics to Find First Feasibles for MIPs",
+  "read_level": "full",
+  "contribution": "Achterberg's MIP Workshop slides describe the Gurobi team's reuse of infeasible vectors as guidance for RINS, NoRel and partition heuristics, including before the first feasible incumbent, and report the team's internal knock-outs on time to milestones and all-model failure counts (pp. 19–26).",
+  "problem_entry": "A feasible MIP point can come from a start or callback, an integral LP solution, or a primal heuristic. Start heuristics may exploit model structure or search around LP points. Improvement heuristics can improve poor solutions, but conventional RINS needs a first feasible incumbent as an input (pp. 2, 7–13).",
+  "key_idea": "Keep the two-point sub-MIP search and replace the feasible incumbent with an integral, LP-infeasible guide: round the least fractional root LP point. Conventional RINS uses the current LP point and a feasible incumbent; RENS uses the current LP point and its rounding; the Feasibility Pump uses LP solves with fractional LP-feasible and integral LP-infeasible points that can come from pump iterates. The Gurobi design collects other infeasible guides and passes them to existing heuristics (pp. 15–23).",
+  "assumptions": "MIP with integer coordinates, an LP relaxation vector, and a heuristic fixing target that can be LP-infeasible. RINS ordering is by distance between incumbent and LP coordinates on integer variables. The root history uses the LP iterate with the fewest integer infeasibilities in the root cut loop and excludes local-node LPs. Candidates can originate in original, reduced, pre-restart or heuristic sub-MIP state. Pure binary, network and scheduling are examples for start heuristics, and the target inventory includes Big-M on-off and NLP. No formal subclass, extra correctness assumptions, or SOS/indicator coverage is specified (pp. 2, 4–6, 15–23).",
+  "proof_devices": [
+   "Team description of a shared target heuristic: start from the full problem and an ordered list of variable-value fixings. Fix and propagate in order; backtrack the last fixing on infeasibility; abort if infeasibility occurs again after backtracking; stop fixing when the residual is small enough and solve it as a sub-MIP. Fix-and-propagate can reduce the residual to an LP; RINS orders by distance between incumbent and LP values, fixing all with equal values in the described case. The slides allow dynamic adjustment and specify no numeric thresholds, budgets, tolerance or adjustment policy (pp. 3–5).",
+   "Target variants listed by Gurobi: lower bound, variable hint, partition, rounding, pseudo-cost fixing, active domain, Big-M on-off, NLP, NoRel, RINS, RENS and MIP starts (p. 6).",
+   "Team target sources: incumbent from a MIP start, user callback, original-model heuristic or before restart; crushing through presolve can make that incumbent infeasible via dual reductions. Also take the rounding of the least fractional LP solution from the root cut loop only, crushed infeasible vectors from before restart, nominally feasible sub-MIP results that violate feasibility tolerances, and infeasible sub-MIP candidates such as the rounded root LP of a RINS sub-MIP (pp. 19–22).",
+   "Team consumers: seed NoRel's initial solution pool, fill fixing values for partition, and supply a guide to all RINS variants. The deck specifies interfaces but no pool size, storage representation, source priority, deduplication, tie-break or scheduling rule (pp. 4, 19, 22–23).",
+   "Guides can violate tolerances or lose feasibility on crushing. The example keeps the primal objective at infinity while the fractionality trace improves. No formal proof, complexity bound, numerical tolerance or incumbent acceptance specification is given (pp. 19–24)."
+  ],
+  "experiments": "Gurobi vendor measurements on an internal test set, reported by Achterberg (team). Named example neos-5074751-dziwna: roughly 25, 22 and 17 integer infeasibilities at root LP points, then about 13 and 7 with Active Domain, then about 3, 1 and 0 with RINS. First incumbent near 24 s at objective about 33, then objective 0 at the plotted dual bound near 30 s (visual read-off, p. 24). Test set 8,611, exclude 102 inconsistent answers/failures. Time panel also excludes 2,861 solved by none and uses 1,658 solvable models in the t_max > 100 s bracket. Cutoff 10,000 s, Intel Xeon E3-1240 v5 at 3.50 GHz, 4 cores, 8 hardware threads, 32 GB RAM. For default / no heuristics / no RINS / no infeassol, first-feasible ratios 1.00 / 3.95 / 1.06 / 1.11, at 10% gap 1.00 / 2.33 / 1.21 / 1.08, at 1% gap 1.00 / 2.00 / 1.21 / 1.08, at optimality 1.00 / 1.68 / 1.18 / 1.05 (p. 25). Among 8,509 models for the count panel, no-feasible bars 41 / 1,033 / 86 / 126 plus 496 common, yielding totals 537 / 1,529 / 582 / 622; unsolved bars 91 / 328 / 150 / 106 plus 2,861 common, yielding totals 2,952 / 3,189 / 3,011 / 2,967 (p. 26). No RINS leaves fewer without any feasible point and more unsolved than no infeassol. The deck supplies no paired affected count, solver release/build, actual solve threads, seeds or permutations, library composition, aggregation/shift, per-target censoring rule, per-model slowdowns, or internal work accounting (pp. 24–26).",
+  "positioning": "Cites Berthold, Lodi and Salvagnin (2025) for a primal-heuristics overview and three Feasibility Pump references (Fischetti, Glover and Lodi 2005; Bertacco, Fischetti and Lodi 2007; Fischetti and Salvagnin 2009). Differentiates Feasibility Pump, RINS, RENS and Infeasible Solution RINS by search engine and the provenance and feasibility of the two defining points. RENS already uses a rounded LP-infeasible target. The new column identifies a rounded historical root point. The cited papers were not read for this card (pp. 2, 14–19).",
+  "writing": "Taxonomy, ordered-fixing loop, progressive RINS diagrams, and then the upfront dependency on a first incumbent. Builds up a comparison with a question mark before identifying RENS and Infeasible Solution RINS, then moves through target sources, consumers, a named trace and two aggregate charts. Hiring and closing occupy the last two slides (pp. 2–28).",
+  "limits_future": "Gurobi implementation and benchmark account on Achterberg's slides, with individual implementation roles, full tuning and shipping defaults unspecified. Additional ideas explicitly unimplemented at the talk: local branching; fixing targets for fix-and-propagate and fix-and-dive; guided dives for node selection; cut filtering. Benchmark exclusions, shared failures and worse knock-outs are reported. No abandoned implementation is described (pp. 1, 19–26).",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "Team evidence: several default knock-outs, a stated time bracket, and a separate all-model failure panel. No shift, seed policy or paired affected counts. Also supports Heuristics 5 and 8 and qualifies Research Taste mark 6 and Honest Boundary on evidence quality.",
+    "pages": "pp. 24–26"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "Team evidence: the named trace plots fractionality with primal and dual objectives over time; the aggregate result measures time to milestones. Work accounting and a numeric internal budget are absent; the residual-size gate is qualitative. Related to Heuristic 8.",
+    "pages": "pp. 4–5, 24–26"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Stated design and team implementation: transfer among solver heuristics through the target vector and shared sub-MIP machinery. The reuse knock-out is collective and gives no isolated producer or consumer effects. Supports Research Taste mark 7; individual roles remain unspecified under Honest Boundary.",
+    "pages": "pp. 4–6, 15–26"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Reuse an infeasible candidate as a guide to a first feasible solution",
+    "evidence": "Root cut-loop rounding, presolve crushing and heuristic sub-MIPs can produce otherwise unusable targets. The team reports passing those targets to RINS, NoRel and partition and testing the reuse path collectively. Single-work candidate from slides.",
+    "pages": "pp. 19–26"
+   }
+  ],
+  "transferable": [
+   "(D1) Name the information dependency behind an improvement heuristic and ask if a weaker input can start it earlier (pp. 7–13).",
+   "(D2) Keep the neighborhood solver and vary the guide, explicitly distinguishing a historical root iterate from the current LP rounding (pp. 15–19, 22).",
+   "(D3) Retain producer and model-space provenance for each reusable candidate (pp. 20–22).",
+   "(D4) Factor the ordered fixing/propagation/backtracking loop into a shared interface and keep heuristic guidance separate from incumbent acceptance (pp. 4–6, 19–24).",
+   "(D5) Compare default, no heuristics, no RINS and no infeasible-target reuse at first feasible, gap milestones and optimality, then report shared and excess failures on the larger denominator (pp. 25–26).",
+   "(D6) Compare heuristic variants on two independent axes: the defining points and the search engine (pp. 15–19).",
+   "(D7) Pair a labeled named-case trace with aggregate knock-outs so the mechanism and general performance have distinct evidence (pp. 24–26).",
+   "(D8) Name which target consumers are implemented and identify the remaining candidates as proposed work (p. 23)."
+  ],
+  "coauthors": "None listed. Tobias Achterberg is the sole speaker named on the slide deck (p. 1). Gurobi component and measurement claims are team work presented by him (pp. 4–6, 19–26).",
+  "quotes": [
+   {
+    "text": "Break loop if sub-problem small enough",
+    "page": 4
+   },
+   {
+    "text": "Use LP solution with smallest number of integer infeasibilities",
+    "page": 22
+   }
+  ]
+ }
+]

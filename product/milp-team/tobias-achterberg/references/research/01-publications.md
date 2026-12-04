@@ -375,3 +375,25 @@ Primary (P) and secondary (S). All fetched 2026-11-08.
 - **S27** (S) INFORMS, Award Recipients: Tobias Achterberg (2011 OS Young Researchers Prize with citation; 2008 Dantzig Dissertation Award second place), https://www.informs.org/Recognizing-Excellence/Award-Recipients/Tobias-Achterberg
 - **S28** (S) T. Koch, T. Berthold, J. Pedersen, C. Vanaret, *Progress in Mathematical Programming Solvers from 2001 to 2020*, arXiv 2206.09787v1, 20 June 2022.
 - **S29** (P, caption text) *Subject to: Tobias Achterberg*, interview on the YouTube channel Subject to (@Subjectto_), uploaded 2023-08-17, https://www.youtube.com/watch?v=8bhIW27vCUQ (title and channel confirmed via YouTube oEmbed); read as the auto-caption excerpts in `references/sources/talks/subject-to-2023-interview.excerpt.transcript.txt`, saved by research agent 04 in this run. Not speaker-checked; cited by timestamp.
+
+## Solver-developer source register (2026-12-04)
+
+The two 2013 grants are claimed inventions. The four decks and nine recordings document presentations. Rows identify the part used for the solver-development reading.
+
+| Year | Work | Source | Component or decision |
+|---|---|---|---|
+| 2013 | LP relaxation modification and cut selection in a MIP solver | Practice (patent) | Separate at one optimal LP point and filter at a second. [D031 pp. 10–16] |
+| 2013 | Deterministic parallelization through atomic task computation | Practice (patent) | Order shared result publication by deterministic work time. [D032 pp. 7–13] |
+| 2017 | Solving Mixed Integer Programs in Practice | Talk slides | Walk a branch-and-cut iteration and its return paths in the solve log. [H002 pp. 68–76] |
+| 2019 | What's New in Gurobi 9.0 (in English) | Automatic captions | Recognize modeled products for RLT and BQP cuts in MILP. [T004 19:03–21:00] |
+| 2020 | Ask the Experts: Geek Out On MIP with Gurobi's R&D Leaders | Automatic captions | Test small code changes across seeds and weigh regression risk. [T003 18:23–20:58] |
+| 2020 | Recent Developments in the Gurobi Optimizer 9.1 | Automatic captions | Budget NoRel sub-MIPs before the initial relaxation. [T005 12:38–14:21] |
+| 2021 | Webinar: What's New in 9.5 | Automatic captions | Convert an original basis to presolved-model start vectors and rebuild a basis. [T006 17:24–21:08] |
+| 2022 | Combinatorial Algorithms Used Inside a MIP Solver | Talk slides | Use different clique representations for long and short packing rows. [H001 pp. 49–57] |
+| 2022 | SCIP Origins | Talk slides | Reconstruct the start of SCIP from the initial revision and SIP branching experiments. [H004 pp. 2–8] |
+| 2022 | What's New in Gurobi 10.0 | Automatic captions | Propagate before spending simplex pivots on a candidate. [T007 12:51–15:28] |
+| 2023 | Subject to: Tobias Achterberg | Automatic captions | Order branching signals when objective movement is small. [T002 53:43–56:55] |
+| 2023 | What's New in Gurobi 11.0 | Automatic captions | Run mixing-path separation on the existing MIR aggregates. [T008 8:36–10:42] |
+| 2025 | From Infeasibility to Feasibility - Improvement Heuristics to Find First Feasibles for MIPs | Talk slides | Use infeasible fixing guides and measure first feasibility separately from proof. [H003 pp. 19–26] |
+| 2025 | What's New in Gurobi 13.0 | Automatic captions | Pass rejected candidate vectors to RINS, NoRel and partition heuristics. [T009 6:19–11:28] |
+| 2026 | Conflict Analysis and Restarts in Mixed Integer Programming | Automatic captions | Distinguish three restart types and the state each gives up. [T001 40:24–44:58] |

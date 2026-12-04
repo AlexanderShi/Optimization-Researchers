@@ -1,0 +1,226 @@
+[
+  {
+    "id": "D031",
+    "year": "2013",
+    "title": "LP relaxation modification and cut selection in a MIP solver",
+    "read_level": "full",
+    "contribution": "A patent for separating at one optimal LP point and retaining only cuts also violated at an alternate optimum, with a budgeted auxiliary-LP procedure for finding an alternate basis (abstract and pp. 10–16).",
+    "problem_entry": "An LP relaxation can have several optima, and the simplex point seeds primal heuristics, cut separation and branching. The patent identifies two costs: CPLEX 11's auxiliary LPs can be nearly as large as the original, and adding too many cuts burdens the LP and can harm numerical stability while too few weaken the dual bound (pp. 7–8).",
+    "key_idea": "Separate at the original optimum x*, compute a different optimum x′ of the same relaxation, and keep cuts violated at both. Fig. 4 allows separation and alternate-point search to run in either order or concurrently. Append survivors, re-solve and repeat. Stop the cut loop when none survives. Claims 3, 7 and 22 then use the second optimum in the subsequent MIP solve. The alternate-point routine progressively shrinks a restricted LP and stores a basis that puts more integer variables at bounds (pp. 5–6, 10–14).",
+    "assumptions": "Linear MIP with an objective, variable bounds, rows, slack variables and a simplex solution with reduced costs and basis status. Claim 1 requires two different optima of the same LP. The auxiliary search uses general integer columns for its objective and bound-count score, binary literal cliques for one-pass propagation, and binaries or width-one integer domains for soft fixing. The random size reduction can fix unfixed continuous and integer nonbasics. Bounds need to be finite on at least one side for the ordinary per-variable objective rule. The auxiliary point is a candidate LP basis, with the original LP solved again before it is used (pp. 7–8, 11–14).",
+    "proof_devices": [
+      "Cut loop, Fig. 4 (402–420). Starting at x*, separate valid cuts before filtering on x′. The intersection is a filter on valid cuts. Its validity comes from separation, and the two-point test is the acceptance rule. The patent expects the survivors to be stronger and the LP easier to solve. The pages do not give a numerical violation threshold, a cut-family quota, or a dominance guarantee. Fig. 3 instead finds the alternative first, then separates and filters at that point (pp. 4–5, 10–11, 14).",
+      "Alternate-point setup, Fig. 5 (502–510). Fix variables and slacks with nonzero reduced costs at the original optimum to stay on its optimal face. The invariant in exact arithmetic follows from complementary slackness with the original optimal dual (inferred from step 502). Zero the objective and set minimization. Call CPLEX's public CPXpresolve(auxlp) in the example and copy each fixing at a bound from the presolved model back to auxlp. Cap unfixed variables at 0.5N + 10,000 in the embodiment, where N is the original LP variable count. When over the cap, randomly fix an unfixed nonbasic at its original upper bound, using an original lower-bound nonbasic if none qualifies at the upper bound. Run clique propagation after each such fixing and return to the size check (pp. 6, 11).",
+      "Clique table, steps 508 and 519. Store both literal → cliques and clique → member literals. Upon fixing (x = v), visit each incident at-most-one clique and fix every unfixed member (y = u) to y = 1 − u. Example: in {(x=1), (y=0), (z=1)}, x=1 implies y=1 and z=0. Deliberately skip recursion from newly implied fixings and ignore already-fixed incompatible literals in this auxiliary search. The inventor reports that adding these operations degraded final basis quality by restricting almost-integral LP points too much. An infeasible auxiliary LP is handled separately at step 516 (pp. 11–12).",
+      "Ordinary objective, step 512. After an iteration with hard fixings, skip objective installation. Otherwise for unfixed integer j, use −1 when only the upper bound is finite or the point is within 10⁻⁵ of the upper bound, and +1 when only the lower bound is finite or the point is within 10⁻⁵ of the lower bound, following the order of the printed cases. For interior points with two finite bounds, the printed routine uses −0.8(x′ⱼ−p)/(uⱼ−p) when x′ⱼ ≥ p and +0.8(p−x′ⱼ)/(p−lⱼ) otherwise. The definition of p on the PDF is malformed (missing an operator between lⱼ and uⱼ). Reading it as the midpoint is an inference consistent with the next step, which explicitly spells out the midpoint. Perturb cⱼ by multiplication by 1 + 0.01/(j+N) (pp. 11–12).",
+      "Soft fixing, step 514. In rounds without prior hard fixings, sample each eligible unfixed integer with uⱼ−lⱼ=1 with probability 0.20, set cⱼ to +1000 on the lower side of the midpoint and −1000 on the upper side. Force an attempt on the last eligible variable if no sample was selected. The printed tests both include equality at the midpoint. The later illustrative example uses bounds [0,10] to explain hard-fixing behavior, while the soft-fixing routine explicitly specifies width one (pp. 12–13).",
+      "Re-solve, step 516 and claim 12. The intended warm-start invariant is to change bounds or costs per round, retaining dual or primal feasibility of the previous basis respectively. Use dual simplex on the first auxiliary solve and after bound changes, primal simplex after objective changes. If an auxiliary solve is infeasible, errors or otherwise fails to reach optimality, go directly to step 530 with the best saved point/basis. The separate hard-fixing pseudocode also resets the objective coefficient of a skipped soft fixing to zero, so the description leaves a bookkeeping detail to resolve before relying on the invariant in an implementation (pp. 11–12, 14).",
+      "Hard fixing and presolve refresh, steps 518–520. Sample previously soft-fixed variables with probability 0.50 (below 0.5 skips and resets the coefficient in the example). If the soft target was reached within 10⁻⁵, fix to it. Otherwise use the opposite finite bound. Propagate the clique table after each fixing. The text describes a 5% per-round cap and its loop tests whether new fixings exceed 0.05 times the unfixed count at the last linear presolve or initial setup. Presolve again, copy fixings back and propagate when at least 1% of that reference population has been fixed. The prose calls the 1% population remaining unfixed integer variables, while the routine describes previously unfixed variables (pp. 12–13).",
+      "Best point and restoration, steps 522–534. Improve the saved solution only when the number of integer variables at their bounds increases. Stop on all integer variables at bounds or five consecutive rounds without an improvement in the example. Convert the best auxiliary basis into a primal-feasible basis of the original LP. Re-solve the original with primal simplex, described as degenerate pivots to dual feasibility, with a 2,000-iteration example limit. Use the new basis on success and restore the original optimal basis x* if the solve fails or reaches the cap. Neither basis-conversion internals nor a seed policy is supplied (pp. 6, 13–16)."
+    ],
+    "experiments": "n/a for a numerical benchmark. The patent claims stronger survivors and improved LP solving, reports poorer basis quality with recursive clique propagation or clash detection, and contrasts a five-round example with immediate stopping on no improvement in its account of CPLEX 11. These are qualitative inventor reports. It gives a three-column fixing example (x′=(0, 9.5, 3.1), objective 1000x₁ − 1000x₂ + 0.5x₃, hard fixes x₁=x₂=0), and no test set, affected count, solve-time distribution, named benchmark hardware, repeats or head-to-head result. The computer diagrams are illustrative (pp. 2–3, 9–13).",
+    "positioning": "Uses Zanette, Fischetti and Balas's lexicographic approach and IBM's ILOG CPLEX 11 auxiliary-LP approach as prior options for finding the alternate point. Uses Achterberg's thesis as prior art for storing and filtering cuts, and Fischetti, Glover and Lodi's Feasibility Pump as the precursor for modifying an objective to steer integer variables. The patent says some Fig. 5 steps may coincide with CPLEX 11 while distinguishing the new objective and size-reduction procedure (pp. 7–8, 10–13).",
+    "writing": "The description gives the prior and proposed cut loops as paired flowcharts. It then numbers the auxiliary routine's states and decisions, gives worked clique and soft/hard-fixing examples, and repeats the core ideas in method, computer-program-product and solver claims. The 27 claims specify the two-point filter and optional iteration, objective and simplex details (pp. 1, 4–6, 10–16).",
+    "limits_future": "The description treats the constants as choices of embodiments and the alternate-point generator as replaceable. It gives no product default, deployment record, cut-violation tolerance, basis-conversion recipe or measured trade-off between alternate search cost and subsequent MIP time. The auxiliary search may make no progress or become infeasible and the bounded final solve may fail. The documented recovery is the best saved candidate followed by restoration of x* if necessary (pp. 8, 11–16). Heuristic 7 and Taste mark 7: the LP load and numerical risks from too many cuts are the motivation, and the write-up exposes the baseline, data structures, work caps and basis fallback. Honest Boundary: the patent adds sole-inventor CPLEX-era technical evidence. Its account names the older CPLEX 11 approach, while the new embodiments and constants carry no shipping or default evidence (pp. 1, 7–8, 11–14).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Practice (patent): isolate the expensive alternate-LP work and bound auxiliary size, stalled rounds and final reoptimization iterations. The patent supplies no split of measured solve time or net payoff.",
+        "pages": "pp. 8, 11–13"
+      },
+      {
+        "method": "Method 6",
+        "relation": "variant",
+        "note": "Practice (patent): repurpose the Feasibility Pump objective and two-way clique index to find an LP basis. One-pass propagation and skipped clashes reflect the different goal. The patent gives the inventor's qualitative basis comparison and no isolated benchmark.",
+        "pages": "pp. 11–13"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Practice (patent): the original optimal basis provides a fallback and the cut gate uses a second optimum. The document supplies no model-class detector or evidence for enabling the feature by default.",
+        "pages": "pp. 10–14"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Use another LP optimum to filter cuts separated at the current optimum",
+        "evidence": "The same-face point and the separator have independent inputs once the original LP is solved. Both violations are required before adding the row. The claims cover repeating the loop and passing the alternate point to the MIP solver.",
+        "pages": "pp. 5, 10–11, 14"
+      },
+      {
+        "pattern": "Warm-start a restricted search for a different optimal LP basis",
+        "evidence": "Keep the original optimal face via reduced-cost fixings, preshrink the LP, separate bound and cost changes, and re-establish optimality under an iteration budget with an original-basis fallback.",
+        "pages": "pp. 6, 11–13"
+      }
+    ],
+    "transferable": [
+      "(D1) Treat the LP point consumed by MIP components as an input to the experiment, and track the extra solve cost alongside the consequences for cuts and heuristics (inferred measurement from pp. 7–8).",
+      "(D2) Separate and search for a second optimum independently and require the selected cuts to pass both violation tests before adding rows (pp. 5, 10–11).",
+      "(D3) Use reduced costs of both columns and slacks to restrict auxiliary LP search to the original optimal face (p. 11).",
+      "(D4) Index clique membership in both directions, preserve a reoptimization basis through the type of change, and restore the saved original basis on a capped re-solve failure (pp. 11–13).",
+      "(D5) When evaluating this design, count LP size, additional simplex iterations, surviving rows and final MIP time in the baseline and variant. The patent motivates these measures and leaves their measurement open (inferred from pp. 8, 11–13).",
+      "(D6) Compare against the existing alternate-point-first loop separately from changes to the generator itself (inferred test design from pp. 4–6, 10–13).",
+      "(D7) Use paired flowcharts and numbered branch and recovery steps to make the change auditable (pp. 4–6, 10–13).",
+      "(D8) Record when the restricted LP fails, when the iteration cap is hit, and which basis the caller receives (pp. 12–13)."
+    ],
+    "coauthors": "None. Sole inventor Tobias Achterberg (p. 1).",
+    "quotes": [
+      {
+        "text": "In step 504 the objective function is set to zero and the objective sense is set to minimization.",
+        "page": 11
+      },
+      {
+        "text": "Solving LPs that are of a size on the order of the original problem is much too expensive.",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "D032",
+    "year": "2013",
+    "title": "Deterministic parallelization through atomic task computation",
+    "read_level": "full",
+    "contribution": "A shared-resource lock ordered by per-thread deterministic memory-access counts, with cooperative abort and result publication for concurrent LP/QP, start heuristics and branch-and-bound without cuts alongside the root loop (abstract and pp. 6–10, 11–13).",
+    "problem_entry": "Opportunistic lock ownership can change across repeats, making performance debugging hard. In a concurrent LP/QP portfolio the first wall-clock finisher can change with OS scheduling or user activity, yielding a different optimal point on degenerate problems. At a sequential root cut loop, wall-clock interruption also changes how much worker state reaches the main solve before the switch to parallel branching (pp. 6, 8–9).",
+    "key_idea": "Use logical progress from counted memory operations to decide who owns a shared lock and whose results survive a cancellation. The patent uses this for a winner-takes-result portfolio and for concurrent work that publishes useful results until a main-task event. The cut-loop embodiment lets a separate cuts-off search export incumbents and global bounds before surrendering its workers (pp. 6–10).",
+    "assumptions": "The setting is a parallel shared-resource computation with threads, stable unique identifiers and a per-thread deterministic work clock. Example tasks are primal simplex, dual simplex and barrier on working copies of an LP/QP, start heuristics seeking integer-feasible solutions, and branch-and-bound without cutting planes (BBWCP) on the same presolved model as the main root cut loop. The patent refers to MIP and MINLP root processing, and states LP/QP winner repeatability for a fixed instance, hardware and parameter settings. It assigns B < T processors to BBWCP and leaves T − B for the main task (pp. 6–10).",
+    "proof_devices": [
+      "Lock and queue (Figs. 1–3A). Store the owner and a queue of entrants with unique thread IDs and deterministic times. Wait while the resource is owned or the queue is empty. When free with queued entrants, choose the minimum reported time, resolve a tie by unique ID and set the owner. The threading-library design allows a dynamic thread pool and an optional run-time choice of opportunistic or deterministic locking. The prose does not specify a numerical tie convention or a complete readiness protocol for potentially late entrants (pp. 2–3, 7–8).",
+      "Work clock (Fig. 3B). Reset the per-thread total. For each programmed loop compute its memory accesses per iteration, count executed iterations, multiply at exit and add to the total. Count attempted reads and writes. Claim 8 additionally includes accesses outside loops. This uses program-level work instead of relying on processor performance counters for deferred loads, with no stated access weights or wall-time calibration (pp. 3, 6–8, 12).",
+      "LP/QP portfolio (Fig. 4). Start primal simplex, dual simplex and barrier in separate threads with separate clocks and model copies. Each polls for an abort and discards work if canceled. A completed task obtains the deterministic lock, signals the others to abort and copies its solution to the main task. Claims 1, 6, 9 and 10 protect the result by precluding later lock acquisition and publication by the remaining racers once the minimum-time winner owns the resource (pp. 4, 8–9, 11–13).",
+      "Start heuristics (Figs. 5A–5B). Presolve, allocate some processors to an auxiliary heuristic task and start it before solving the initial relaxation. Put sets of start heuristics in a shared job queue. A worker locks to take a job, unlocks to compute, discards the result on abort, or locks again to publish an integer-feasible solution and repeats. The main task signals abort on completion of the initial relaxation, fetches the solutions produced before abort and integrates them (pp. 5, 9).",
+      "Root cut loop beside BBWCP (§V). Start after the initial relaxation using the presolved model, its LP solution and any incumbent. The main task separates and adds a subset of cuts, optionally runs heuristics, then synchronizes before re-solving the strengthened relaxation. BBWCP runs with no generated or used cuts until interrupt or an optimality or infeasibility proof. It synchronizes on finding a feasible solution or significantly improving the dual bound. Under the deterministic lock, the two sides exchange new incumbents, retain the better global dual bound and tighten globally valid variable bounds. At the end of the root loop, signal abort, wait for BBWCP and integrate its incumbents and global dual bound. The patent says to scale the BBWCP clock artificially higher to avoid main-task waits and supplies no scale factor or threshold for significant change (pp. 9–10).",
+      "Evidence for the determinism invariant is the design description and the claims, which require deterministic selection and exclude later writes in the winner-takes-result path. Inferred implementation requirement: a scheduler must make the eligible entrant set and ordering at each commit deterministic as well, since comparing only the requests already present cannot resolve a smaller logical-time entrant that arrives later in wall time. The patent provides no formal progress or repeatability proof (pp. 7–10, 11–13)."
+    ],
+    "experiments": "n/a. The patent argues that start heuristics and a cuts-off search can contribute integer-feasible solutions, a global dual bound and bounds on variables, and that delaying main-thread progress is undesirable. It gives no solver release, test library, affected count, measured speedup, test machine, clock overhead, processor allocation beyond B < T, timing limits, multi-run repeatability test or auto-selection rule (pp. 7–10).",
+    "positioning": "The background contrasts the existing opportunistic scheduler and known deterministic timing using deferred loads read from architecture-specific CPU counters. The design moves deterministic progress accounting to memory accesses and retains cancel-on-winner behavior for concurrently solving LP/QP with the three established algorithms (pp. 6–9).",
+    "writing": "Move from the lock abstraction and scheduler implementation to separate examples for whole-result selection, publishing heuristic results and extending the root loop. The drawings give ownership, counting and cancellation paths. Claim 1 is a parallel computing system, while claims 6, 9 and 10 are program-product claims with example tasks in dependent claims (pp. 2–5, 7–13).",
+    "limits_future": "The work clock's units and tie key are described, but the patent leaves the synchronization cadence for polling, readiness and cancellation ordering, clock scale, significant-bound threshold, workload choice and empirical benefit open. The root loop still executes serial solve/separate/re-solve steps. The document gives no shipped behavior or default in CPLEX or Gurobi and assigns no specific design role to any inventor (pp. 1, 7–10, 11–13). Taste mark 7: the queue entry, clock units, synchronization events and state exchanged are specified. Honest Boundary: this is a CPLEX-era IBM patent by three inventors with no role breakdown. The patent can support the disclosed design and its intended invariants, and leaves the measured overhead and product behavior open (pp. 1, 7–10, 11–13).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Practice (patent), co-invented: an internal counted-work clock determines progress and a separate worker scaling parameter is suggested to protect the main task. This is work accounting for scheduling and cancellation, with no measured work budget or net-time result.",
+        "pages": "pp. 7–10, 12"
+      },
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "The background motivates repeatable intermediate states for debugging. The patent instruments work and ownership, with no benchmark harness or frozen selector.",
+        "pages": "pp. 6–8"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "Protect the primary solve by exporting globally valid outcomes and ending helper work at the root transition. This is an ordering and resource safeguard, with no default detector or evidence of neutral cost.",
+        "pages": "pp. 9–10"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Make cancellation and publication follow a solver work clock",
+        "evidence": "Order shared-resource access by counted work and a deterministic tie-break. A winning worker publishes under exclusive ownership and the other racers cannot overwrite it.",
+        "pages": "pp. 6–9, 11–13"
+      },
+      {
+        "pattern": "Use an auxiliary cuts-off search during the root cut loop",
+        "evidence": "Allocate part of the thread budget to a separate branch-and-bound task, exchange incumbents and globally valid bounds at deterministic lock events, then cancel and integrate its outputs before ordinary parallel search.",
+        "pages": "pp. 9–10, 12–13"
+      }
+    ],
+    "transferable": [
+      "(D1) When concurrent solvers return different optimal points or produce different partial work, record which result was admitted and at what logical progress (inferred instrumentation from pp. 6, 8–9).",
+      "(D2) Put the arbitration and publication boundary at the shared result, with abort semantics tied to the winning commit (pp. 4, 9, 11–13).",
+      "(D3) Require globally valid bounds for sharing between different search states on the same presolved model (p. 10).",
+      "(D4) Use distinct scheduler and worker blocks, stable thread IDs and per-thread counts. Hold the lock around queue or result updates and do worker computation outside it (pp. 2–5, 7–9).",
+      "(D5) Measure lock waits, time-to-incumbent and repeatability under the same configuration before enabling helper threads. The patent identifies wait risk and gives no measurements (inferred test design from pp. 8–10).",
+      "(D6) Compare deterministic arbitration to the platform-specific counting and wall-clock race behavior identified by the patent (inferred comparison from pp. 6, 8–9).",
+      "(D7) Draw both control flow and the state crossing the task boundary, including what is discarded (pp. 2–5, 7–10).",
+      "(D8) Make the helper's start, exchange, cancel and final collection points explicit so its useful lifetime ends at the main solver's phase change (pp. 5, 9–10)."
+    ],
+    "coauthors": "Co-inventors Daniel Junglas and Roland Wunderling (p. 1).",
+    "quotes": [
+      {
+        "text": "The data structure encapsulates a reference to an owner of a lock for the shared resource and a queue of threads able to seek exclusive access to the shared resource.",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "H002",
+    "year": "2017",
+    "title": "Solving Mixed Integer Programs in Practice",
+    "read_level": "full",
+    "contribution": "A solver architecture tutorial that links presolve reductions, cut separation, branching and primal heuristics to the branch-and-cut control flow, a Gurobi solve log, and historical measurements in Gurobi, CPLEX and SCIP (pp. 6–21, 29–80).",
+    "problem_entry": "Practical bounded linear MIPs combine integrality, continuous relaxations and large search trees. The teaching sequence starts with LP as the workhorse, distinguishes static formulation from adding rows or columns on demand, and defines the practical goals of tightening bounds, shrinking the model, limiting search and finding good feasible solutions early (pp. 2–6, 51, 61).",
+    "key_idea": "Strengthen and shrink the model at presolve, solve the LP for a dual bound, alternate separation and reoptimization, and use branching and primal heuristics to continue search. The closing diagrams add node selection, node presolve and conflict feedback and show these components through the events in one real solve log. A final section distinguishes parallel work in presolve, at the root and in the tree (pp. 6–10, 27–34, 44–52, 68–80).",
+    "assumptions": "The displayed LP/MIP uses min cᵀx, Ax=b and l≤x≤u, with some or all x integer in the MIP. Individual reductions exploit bounded row activity, equations, sparse/parallel support, binary at-most-one structure, semi-continuous and semi-integer domains, or nonoverlapping symmetries for integer aggregation. The MIR demonstration uses integer x and nonnegative continuous y in the one-row case, and nonnegative integer and continuous vectors in the general case. Knapsack covers require binary variables and nonnegative weights and capacity. Branching candidates are fractional integer columns of the relaxation (pp. 2–3, 8–19, 35–41, 53).",
+    "proof_devices": [
+      "Presolve and uncrushing. LP cleanup works from domain activity and free-column substitution (x+y+z≤5 is redundant on [0,1]³, and u is replaced by x+z). MIP presolve adds integrality, rounded bounds/RHS and structural detection. The presentation requires reconstructing a primal solution from MIP presolve and does not require uncrushing a dual solution or basis (pp. 8–10).",
+      "Single rows. For Aᵣx≤bᵣ drop empty rows and rows with sup activity ≤ bᵣ, and screen coefficients by |aᵣⱼ(uⱼ−lⱼ)|. With s=bᵣ−inf Aᵣx tighten xⱼ≤lⱼ+s/aᵣⱼ for aᵣⱼ>0, or xⱼ≥uⱼ+s/aᵣⱼ for aᵣⱼ<0. The positive integer-column strengthening illustration sets t=bᵣ−sup Aᵣx+aᵣⱼ>0 and replaces aᵣⱼ by aᵣⱼ−t and bᵣ by bᵣ−uⱼt, with 2x−y≤1 tightened to x−y≤0 in the figure. No tiny-impact tolerance is specified (p. 11).",
+      "Single columns. Remove fixed and empty columns, move fixed contributions to the RHS, and choose the value of an ε-width fixing carefully for numerical reasons. Round integer bounds and strengthen semi-continuous or semi-integer columns. For a column outside equations, cⱼ≥0 and A·ⱼ≥0 permit lower-bound fixing in the minimization case. The one adverse row can yield a binary endpoint substitution when that row is redundant in the off case and forces the upper bound in the on case. If all negative-coefficient rows are redundant for xⱼ≥t, the slide gives the tightened upper bound max{lⱼ,t}. It leaves ε and the value-selection strategy unspecified (p. 13).",
+      "Row pairs and clique merging. Detect parallel row vectors and drop the dominated row or merge opposite inequalities into an equation when they imply equality. Add equations to cancel nonzeros, with explicit slack variables as an option for inequalities. Use other rows to improve activity limits and thus tighten bounds and coefficients. Three pairwise at-most-one inequalities on binaries yield one clique row x₁+x₂+x₃≤1 (p. 15).",
+      "Column pairs. Penalty columns have singleton support, and one can be fixed when the others cover what the row needs. For A·₁=sA·₂ the slide uses cost comparisons against s c₂ plus an unbounded compensating direction for fixing x₁, or c₁=s c₂ for aggregation into x₁+s x₂. It gives the corresponding continuous cases and an integer condition |s|=1 for the two integer columns. Detect parallel columns by two-level hashing plus sorting. Dominance compares columns essentially pairwise for inequality-only models, with A·₁≥sA·₂, u₂=∞ and c₁≥s c₂ in the illustrated lower-bound fixing. It needs a work limit, whose value is not supplied (p. 17).",
+      "Full-model reductions. Aggregate integer variables in the same orbit only when the involved symmetries do not overlap. The slide allows aggregation of continuous orbit variables and flags detection cost. For probing, propagate both x=0 and x=1 to derive y≤max{u₀,u₁}, substitute y=lᵧ+(uᵧ−lᵧ)x when the cases force the two endpoints, or lift ay≤b to ay+(b−d)x≤b if x=1 implies ay≤d<b. Probing depends on traversal order and calls for specialized data structures. Primal implied-integrality detection uses ax+y=b with integer x, a and b. The dual version requires each inequality for y that could be tight to imply the primal condition (p. 19).",
+      "LP and cut primitives. In standard form the slides weight constraints and nonnegative bounds to derive the LP bound, state strong duality for feasible primal and dual, and illustrate two-phase simplex pricing and ratio tests. General cuts listed include GMI, MIR, flow cover, lift-and-project, zero-half/mod-k. Structural cuts include implied-bound, knapsack/GUB cover, clique, MCF and flow path. MIR aggregates rows with nonnegative multipliers. For x integer, y≥0 and x−y≤b the cut is x−y/(1−f₀)≤⌊b⌋, with f₀=b−⌊b⌋. The example x−y≤2.5 gives x−2y≤2. For nonnegative x integer and y continuous with ax+dy≤b, the slide uses coefficients ⌊aᵢ⌋+max{fᵢ−f₀,0}/(1−f₀) on xᵢ and min{dⱼ,0}/(1−f₀) on yⱼ, RHS ⌊b⌋, and fᵢ=aᵢ−⌊aᵢ⌋ (pp. 22–28, 35–38).",
+      "MIR, GMI and covers. For Marchand–Wolsey MIR, start from each row, complement variables nearer their upper bounds, try scaling by δ|aⱼ| for each coefficient and δ∈{1,2,4,8}, select the most violated cut and try one more or one fewer complement. If none is violated and the aggregation limit allows, cancel a continuous variable whose LP value is off its bounds using another row, then retry. The limit is unnamed. For GMI, aggregate with row i of A_B⁻¹ for fractional basic integer xᵢ, then apply MIR to the tableau row. The stated drawbacks are density and high-rank numerics. For 3x₁+5x₂+8x₃+10x₄+17x₅≤24, minimal cover {1,2,3,4} gives a sum ≤3. With x₅=1 that sum can be at most 1, so lift x₅ with coefficient 2. The general lifting example solves a residual-capacity knapsack by dynamic programming for αⱼ=d₀−max{dx: ax≤b−aⱼ} (pp. 36–41).",
+      "Branching and pseudocosts. Split xⱼ=3.7 into xⱼ≤3 and xⱼ≥4. Favor infeasibility in both directions, then in one direction, then objective movement in both. All-candidate, every-node truncated LP strong branching is called rarely cost effective. Store two per-variable averages of objective movement per unit branch distance. With x*=2.7, a 7-unit downward change over 0.7 gives 10 and a 6-unit upward change over 0.3 gives 20. From x*=5.4 and objective 17 these predict 21 down and 29 up. The slides describe strong-branching initialization for new fractionals and at the root, then reliability branching with r recomputations before relying on history. No r default, LP iteration cap or branching score formula is given (pp. 53–59).",
+      "Primal heuristics and metric. Start heuristics include rounding with repair, fix/propagate/re-solve diving, objective changes in the Feasibility Pump and the RENS sub-MIP around an LP point. Improvement options include 1-/2-opt, local branching and mutation around one incumbent, crossover around two or more and RINS using both an LP point and an incumbent. The reproduced tweets are Matteo Fischetti's and illustrate Hamming-distance local branching, restriction to coordinates where RINS's two solutions agree, and repeated rounding plus proximity LP in the pump. The presentation defines primal gap as |cᵀx*−cᵀx(t)|/max{|cᵀx*|,|cᵀx(t)|}, sets it to 1 before the first incumbent, and integrates over time 0 to T. No zero-denominator convention, horizon or sub-MIP limit is supplied on these slides (pp. 61–67).",
+      "Branch-and-cut wiring. Global presolve feeds node selection. Node presolve precedes the LP. A cut sends work back to LP reoptimization. Heuristics run before branching in the diagram, and branching returns to node selection. Node presolve or LP infeasibility routes to conflict analysis, whose derived constraint can be used for separation or node presolve. The deck refers to Jakob Witzig's talk for the conflict details and states no activation threshold, retention cap or numerical conflict filter (pp. 68–76).",
+      "Parallel work. Try parallel probing, barrier or concurrent LP for the initial relaxation, helper algorithms next to the root cut loop, or concurrent tree nodes. The slides say probing gave almost no improvement, initial LP parallelism helps only for large models, the root loop is largely sequential and a single dive cannot be parallelized. Determinism, load balance, CPU heat and memory bandwidth are explicit constraints, with the possibility that extra threads slow the main thread (pp. 78–80)."
+    ],
+    "experiments": "Gurobi 5.6 vendor benchmark charts. Single-row bars: cleanup 6.4%, bound strengthening 4.8%, coefficient strengthening 3.3%, Euclidean 5.7%, CG rounding 4.6%, simple probing 0.0%, SOS reductions 0.9%, chart callout 23% (p. 12). Single-column: fixed variables 2.7%, semi-continuous/integer 0.5%, dual strengthening 7.0%, complementary slackness 3.1%, aggregation 29.8%, callout 57% (p. 14). Multi-row: parallel rows 1.7%, sparsify 6.3%, bound/coefficient strengthening 17.9%, clique merging 16.1%, callout 37% (p. 16). Multi-column: penalty variables 0.0%, parallel columns 5.7%, dominated columns 5.0%, callout 9% (p. 18). Full-model: symmetric variables 4.6%, probing 15.5%, implied integer 21.6%, callout 40% (p. 20). These slides do not define the callouts, aggregation formula, baseline settings, test library or affected counts. The charts are vendor evidence and the run protocol is not given.\n\nPresolve examples on p. 10 show roll3000 from 2,291 rows/1,166 columns/LP objective 11,097.1 to 987/855/11,120.0, and neos-787933 from 1,897/236,376/3.0 to 41/126/30.0. The distinct roll3000 log calls the original model 2,295 rows. The deck gives no explanation for the discrepancy (p. 70).\n\nCPLEX 12.5 charts credit Achterberg and Wunderling (2013). Cuts: MIR 48%, Gomory 28%, knapsack 14%, zero-half 8%, implied bounds 7%, flow cover 6%, cliques 4%, flow path 4%, MCF 3%, GUB cover 2% (p. 42). Branching: most fractional 0%, random 2%, pseudocost with strong-branching initialization 548%, reliability 736%. The slide also credits Achterberg, Koch and Martin (2005) (p. 59). The deck does not supply the full evaluation protocol or metric convention for those bars. The 2013 chapter full text was not read for this card.\n\nHistorical heuristic measurements credited to Timo Berthold. SCIP 0.82b component chart (2006): simple rounding 4%, rounding 4%, Feasibility Pump 12%, pseudocost diving 4%, fractionality diving 6%, vector-length diving 3%, root-solution diving 2%, line-search diving 2%, guided diving 1%, crossover 2% and RENS 2% (p. 64). SCIP 3.0.2 on vs off (2014): time to first 9.3 vs 35.3 s, time to optimum 78.9 vs 90 s and primal integral 8.9% vs 17.2%. The deck gives no library, horizon or normalization details behind the percentages (pp. 64–67).\n\nVendor single-run log, roll3000, Gurobi 6.0.0 linux64: original 2,295 rows, 1,166 columns and 29,386 nonzeros, matrix range [2e−01,3e+02], objective [1,1], bounds [1,10⁹] and RHS [6e−01,10³]. Presolve removes 1,308 rows and 311 columns in 0.08 s. Remaining 19,346 nonzeros, 987 rows, 855 columns (211 continuous, 644 integer including 545 binary). First root LP objective about 11,120.03, 1,063 iterations in 0.03 s. Root separation raises the displayed bound to 12,448.7684. Root heuristic incumbents 16,129 and 15,890 appear before the two open nodes, and subsequent H-marked incumbents and the starred node event are distinct log events. At 25 s, 5,485 explored/634 open, incumbent 12,890, best bound 12,829.0134 and 0.47% gap. The summary records 6,808 nodes, 357,915 simplex iterations and 27.17 s on 4 of 8 available processors, with learned 4, Gomory 46, cover 39, implied bound 8, clique 2, MIR 112, flow cover 27, GUB cover 11 and zero-half 91. CPU model is unstated. This is a log demonstration and has no control run (pp. 70, 72, 74–76).\n\nCross-source component diagram (CPLEX 12.5 or SCIP) shows presolving 7.6×, node selection 1.3× (default vs DFS, thesis), node presolve 1.2×, LP relaxation 1.5× (SCIP/CPLEX vs SCIP/SoPlex, benchmark-page credit), cuts 3.8×, heuristics 1.5×, branching 4.6× (default vs most fractional) and conflict analysis 1.1×. The chart also credits Achterberg and Wunderling (2013). It combines references and does not give a common protocol for multiplying effects (p. 77).\n\nParallelization stated takeaways: little improvement from parallel probing, initial parallel LP helps large models, and helper work beside the root cut loop is credited with 20–25% improvement and limited scaling beyond a few threads. Tree-node parallelism usually scales relatively well to 8–16 threads and depends on the tree shape (pp. 78–79). CPLEX 12.5 results credited to Achterberg and Wunderling for models taking ≥100 s: at 2, 4, 6, 8, 10 and 12 threads, charted node-count percentages are 10, 25, 28, 32, 40 and 39%, and speed-up percentages are 61, 138, 186, 233, 245 and 270%, respectively. These are the series labels and raw percentages shown. The slide supplies no test-set name, sample count, hardware, run limit, variability protocol or precise denominators (p. 80).",
+    "positioning": "The deck credits Marchand and Wolsey for the MIR separator, Linderoth and Savelsbergh for pseudocost initialization, and Achterberg, Koch and Martin for reliability branching. It credits Fischetti's reproduced tweets, Berthold for heuristic charts and Achterberg and Wunderling for historical CPLEX measurements. It directs the audience to Witzig's talk for conflict analysis. The cited work is kept distinct from the speaker's explanations and team log (pp. 38, 42, 58–59, 62, 64, 67, 73, 77, 80).",
+    "writing": "Repeated building-block slides act as an outline. Small diagrams animate simplex, cut separation and branching. The worked examples progress from one row or variable to a solver phase, then a common flowchart maps phases onto a run log. The heuristics chapter puts the metric's definition beside a historical on/off comparison. The deck closes with parallel limits and a coffee-break slide (pp. 6–7, 21–34, 43–52, 60, 64–81).",
+    "limits_future": "The deck is historical teaching material. No numeric work budget is given for dominated-column detection or MIR aggregation, and the solver version and measurement conventions vary by chart. The lecture states expensive or undesirable paths explicitly, including dense, numerically difficult high-rank GMI, all-candidate strong branching, costly symmetry detection and probing, limited parallel root scaling and unproductive parallel probing. Component costs and exact present-day defaults remain open. The standalone slide deck contains no Q&A transcript (pp. 17, 19, 38–39, 54, 64, 77–81). Heuristic 8 is stated directly through the first-feasible objective and primal integral example (pp. 61, 65–67). Heuristic 7 is supported by the ε-width fixing hazard and high-rank GMI discussion (pp. 13, 39). Taste marks 1 and 7 are reflected in the cost checks and the two-level hashing, clique and pseudocost details (pp. 15–19, 54–59, 65–67). Honest Boundary: the contribution is a historical slide account. Vendor numbers identify versions and give limited protocol, and Berthold's results and Fischetti's posts remain theirs (pp. 12–20, 62–67, 70–80).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Stated: estimate branch quality from cheap history when truncated solves are too expensive, put a work limit on dominance comparisons, and check first-solution time and primal integral beside time to optimality.",
+        "pages": "pp. 17, 54–59, 65–67"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Stated: contrasts pseudocost initialization with r-sample reliability as a history trust rule. The deck gives neither an r sweep nor the experiment needed to pick a threshold.",
+        "pages": "pp. 55–59"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The slides present heuristics on/off and a ≥100 s parallel bracket, with historical CPLEX/SCIP attributions. The single configuration plot and historical figures lack the full benchmark setup, per-bracket affected counts and repeatability protocol.",
+        "pages": "pp. 59, 64–67, 77, 80"
+      },
+      {
+        "method": "Method 6",
+        "relation": "variant",
+        "note": "Stated: concrete mappings from simplex tableau rows to MIR input, and a dynamic-programming knapsack solve for lifting coefficients. The deck gives no test of the imports in isolation.",
+        "pages": "pp. 36–41"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "(D1) Define the solver target in terms of a proof, a feasible witness or a quality-by-time objective before choosing a component to change (pp. 51, 61, 65–67).",
+      "(D2) Use a single run's ordered events to show where presolve reductions, re-solves, incumbent updates and bound progress arise (pp. 69–76).",
+      "(D3) Record the variable types, finite bounds and structures required by each detector or separator (pp. 9–19, 35–41).",
+      "(D4) Use two-level hashing and sorting for parallel columns and budget the pairwise dominance test. Keep separate directional pseudocost averages and account for their initialization (pp. 17, 55–58).",
+      "(D5) Report first-feasible time, time to optimality and primal integral together when evaluating heuristics. Include the exact horizon and aggregation in a new experiment (pp. 61, 65–67, with the reporting extension inferred).",
+      "(D6) Attribute reused baselines and charts to their named solvers, versions and authors, especially where component ratios came from different sources (pp. 42, 59, 64, 67, 77, 80).",
+      "(D7) Explain a complex solver through a running flowchart and annotate changes with log fields rather than relying only on the final run total (pp. 69–76).",
+      "(D8) Measure scaling by solver phase, retain node count alongside elapsed speed-up and check for degradation of the main thread (pp. 78–80)."
+    ],
+    "coauthors": "None listed for the deck. It attributes a set of reproduced posts to Matteo Fischetti and benchmarks to Gurobi, Achterberg and Wunderling, and Timo Berthold (pp. 12–20, 42, 59, 62, 64, 67, 70, 77, 80).",
+    "quotes": [
+      {
+        "text": "Gomory Mixed Integer Cuts can be pretty dense",
+        "page": 39
+      },
+      {
+        "text": "Often important in practice: quality of solution after fixed amount of time",
+        "page": 61
+      }
+    ]
+  }
+]

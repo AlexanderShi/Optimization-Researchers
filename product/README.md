@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 中文
 
-本目录是各优化团队（六个队，见下表）的**逐人研究者 skill**，由仓库根的 team-kit
+本目录是各优化团队（七个队，见下表）的**逐人研究者 skill**，由仓库根的 team-kit
 （`scripts/` + `references/`，见 [TEAM-KIT.md](../TEAM-KIT.md)）生产与维护。
 与 `teams/<team>/SKILL.md`（按 DISTILL.md 从封闭语料蒸馏的团队级 skill）并列，两条流水线互不引用。
 
@@ -10,8 +10,9 @@
 |------|------|------|------|
 | `dfo-team/` | DFO Team（无导数优化） | Powell、Conn、Scheinberg、Vicente、Audet 五位 + `dfo-roundtable` | 深读档（356 篇全文精读、59 篇部分，1139 条摘录逐字核对；见 `DEEP-READING.md`） |
 | `nonlinear-team/` | **NLP Team**（非线性规划；源目录名保留为 nonlinear-team） | Curtis、Nocedal、Wright、Ye、Wächter、Gill、Toint、Gould、Fletcher、Nesterov、Robinson 十一位 + `nonlinear-roundtable`（由 Nocedal 视角召集） | 混合档：Curtis 深读档（2026-10-10）、Nocedal 深读档（2026-10-17）；其余九位轻量档（公开来源调研，未做全文深读） |
-| [`lp-team/`](lp-team/README.md) | **LP Team**（线性规划引擎） | Qi Huangfu、John J. H. Forrest、Robert E. Bixby、Haihao Lu、Ivet Galabova 五位 + `lp-roundtable` | 均为轻量档（公开来源调研，未做全文深读） |
-| [`milp-team/`](milp-team/README.md) | **MILP Team**（混合整数线性规划：求解器里的分支切割、分解、MIP 基准测试） | Ambros M. Gleixner、Marco E. Lübbecke、Tobias Achterberg、Matteo Fischetti 四位，LP Team 的 Forrest、Bixby 作客座 + `milp-roundtable` | 深读档（2026-11-28：343 篇全文精读、8 篇部分，827 条摘录逐字核对；见 `DEEP-READING.md`；T1 的封存题验证做在深读之前，之后没有重跑）；客座 Forrest、Bixby 按 LP Team 的轻量档 |
+| [`lp-team/`](lp-team/README.md) | **LP Team**（线性规划引擎） | Qi Huangfu、John J. H. Forrest、Robert E. Bixby、Haihao Lu、Ivet Galabova 五位 + `lp-roundtable` | 混合档：Haihao Lu 深读档（2026-12-01）；其余四位轻量档（公开来源调研，未做全文深读） |
+| [`milp-team/`](milp-team/README.md) | **MILP Team**（混合整数线性规划：求解器里的分支切割、分解、MIP 基准测试） | Ambros M. Gleixner、Marco E. Lübbecke、Tobias Achterberg、Matteo Fischetti 四位，LP Team 的 Forrest、Bixby 作客座 + `milp-roundtable` | 深读档（2026-11-28：343 篇全文精读、8 篇部分，827 条摘录逐字核对；2026-12-04 Achterberg 增量后为 349 篇精读、8 篇部分、9 场演讲读完，854 条摘录；见 `DEEP-READING.md`；T1 的封存题验证做在深读之前，之后没有重跑）；Achterberg 另有[求解器开发手册](milp-team/tobias-achterberg/references/solver-developer-playbook.md)（2026-12-04）；客座 Forrest、Bixby 按 LP Team 的轻量档 |
+| [`milp-developer-team/`](milp-developer-team/README.md) | **MILP Developer Team**（MIP 求解器开发：生产级求解器里造什么、怎么造、怎么知道值得） | Edward Rothberg、Gerald Gamrath、Michael Perregaard、Timo Berthold 四位，MILP Team 的 Achterberg 作客座 + `milp-developer-roundtable` | 立队中（2026-12-04 铺目录）：四位成员尚未蒸馏，圆桌等第一位成员的 T1 之后由 T2 写；客座 Achterberg 按 MILP Team 的深读档，带求解器开发手册 |
 | [`minlp-team/`](minlp-team/README.md) | **MINLP Team**（混合整数非线性与全局优化） | Grossmann、Leyffer、Sahinidis、Misener、Burer、Dey 六位 + `minlp-roundtable` | 混合档：Leyffer、Sahinidis、Misener、Burer、Dey 深读档；Grossmann 的深读停在 T3.2（全文已取，还没有卡片），按轻量档检查 |
 | [`optimization-council/`](optimization-council/README.md) | **Optimization Council**（优化理事会：Bertsimas 召集并主持 LP、MILP、NLP、DFO、MINLP 五队的跨队讨论；MILP Team 2026-11-29 入座） | Dimitris Bertsimas 一位（召集人；技能按九个优化领域分为九个领域文件：LO、IO、RO、CP、SD、ML、DA、HS、AP）+ [`optimization-lead`](optimization-council/optimization-lead/SKILL.md)（总入口：他按领域与阶段门定性，把问题分派给该管的队，再审各队答复）+ `council-roundtable`（跨队讨论）；五队成员作为客座代表团入座，须与五队一并安装 | 深读档：Bertsimas（2026-10-29 深读并写九个领域文件，2026-10-31 写领域图；413 篇全文精读、59 篇部分，1125 条摘录逐字核对，另读 21 项书籍公开部分；见 `DEEP-READING.md`）；客座五队按本队档位（DFO 深读档；NLP 混合档；MINLP 混合档，五位深读；MILP 深读档；LP 轻量档）。首次会话记录：[`first-session-2026-10-31.md`](optimization-council/first-session-2026-10-31.md)（议题「精确性的代价」，四队十位代表，计划 v2 待你在检查点 4 批准） |
 

@@ -447,6 +447,8 @@ DFO 深读档的实测：5 人，Scholar 935 行，421 篇开放全文，795 张
 
 两种做法之后都要跑 `team-integrate.js`，让 README、DEEP-READING 和圆桌显示新的覆盖（有 `T` 行时覆盖表多一列 Talks carded）。在世的成员每年跑一次 `new-papers`，也可以同时跑 `talks`。
 
+**求解器开发手册**（2026-12 起，MILP Developer Team 试点）：成员本人做过生产级求解器、卡片里有组件级做法时，深读（含 T4）之后可以给他写 `references/solver-developer-playbook.md`：按求解器组件写造什么、怎么造、得到了什么、坑在哪、怎么测，每句带卡片引用；SKILL.md 只加一句指引、至多两行路由和一条诚实边界。格式、证据规则与闸门都在 [developer-playbook-template.md](developer-playbook-template.md)；`check_citations.py` 照扫这个文件，声明抽审用 `audit_claims.py <M> --files references/solver-developer-playbook.md`。写稿之前先让一个没见过 skill 的 agent 只从原文出题、定评分点，写完再盲测：不带 skill、旧 skill、新 skill 三臂对比（第一次的做法和结果见 `teams/DISTILLATION_LOG.md` 2026-12-04 一条）。编排目前是一次性的，还不是保存好的工作流。
+
 **加一个成员**（按这个顺序）：
 1. 在 `team.json` 里加上这个人（`surname` 不能和队里已有的人重复，撞了脚本会警告），跑 `python3 scripts/new_team.py $T/team.json --add-member <slug>`（轻量档团队加 `--base-tier`）。它只铺这个人的目录，在 README 成员表里最后一位成员之后插一行，不改圆桌和 DEEP-READING。
 2. 只为这个人跑 T1。
