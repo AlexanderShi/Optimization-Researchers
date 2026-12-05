@@ -1,0 +1,1021 @@
+{
+ "researcher": "Gerald Gamrath",
+ "scholar_user": "",
+ "harvested": "2026-12-05",
+ "source_note": "DBLP + homepage + Crossref (no Google Scholar profile). No Google Scholar profile of Gerald Gamrath was found: the Scholar author search (citations?view_op=search_authors&mauthors=Gerald%20Gamrath) redirects to a Google login page and a plain Scholar search stops at a session-verification page ('Verifying your request'); neither was followed further. The one web search allowed (restricted to scholar.google.com) found no profile of his (its only Gamrath-related hit was a MIPLIB 2010 citation page on Andrea Lodi's profile, udwtIesAAAAJ); he is not among the co-authors listed by Timo Berthold (4Xi9uYcAAAAJ, 35), Ambros Gleixner (DUFnBNcAAAAJ, 7), Marco Lübbecke (cYIpR60AAAAJ, 64), Thorsten Koch (oydPWPAAAAAJ, 28), Jakob Witzig (IYxwiPYAAAAJ, 6), Domenico Salvagnin (kd1WZi4AAAAJ, 6), Martin Bergner (qT8qBvkAAAAJ, 4) or Stephen J. Maher (XM11tPcAAAAJ, 5); his homepage links ResearchGate and ORCID but no Scholar profile, and his ORCID record lists only the two ZIB pages. The primary list is therefore DBLP pid 77/8030 (13 records, 2010-2023, via sparql.dblp.org; affiliation Zuse Institute Berlin, ORCID 0000-0001-6141-5937) plus the homepage list: the publication list on the ZIB member page www.zib.de/members/gamrath (25 entries, 2010-2023), which his personal homepage www.zib.de/userpage/gamrath/ names as his complete list, plus the PhD thesis and the 17 talks and lectures listed on the personal homepage. D001-D013 = DBLP records (all 13 are also on the ZIB member page); D014 = a 2022 conference communication found in the audit through OpenAlex and HAL (outside DBLP and the homepage list); H rows = homepage items not in DBLP (12 member-page entries, the PhD thesis, 17 talks and lectures). A ZIB-Report that the member page gives as the preprint of a published paper is kept inside that paper's row (urls and note), as the member page lists it, not as a row of its own; ZIB OPUS (author search, 37 records of Gerald Gamrath = the 25 member-page entries + 12 preprint records, one of them ZIB-Report 15-27, an earlier SCIP-Jack report version that the member page omits) supplied report numbers, URNs and open PDF links. Cross-checks, all matched: Crossref query.author=Gamrath (51 records, the 15 of Gerald Gamrath are the 15 Crossref-DOI rows here; the others are other Gamraths), DataCite creators.familyName:Gamrath (52 records: the thesis DOI, two arXiv DOIs, an RWTH copy of MIPLIB 2017, and Zenodo software releases of scipopt/scip and scipopt/soplex crediting the GitHub account gerald-gamrath plus 'The SCIP Optimization Suite 8.0.0' software DOI 10.5281/zenodo.6414727, which are software archives and not listed), the arXiv author search (2 papers of his: 2112.08872, 2303.07101), Optimization Online (11 entries, all here), zbMATH Open (13 documents, author code gamrath.gerald), Semantic Scholar author 3041834 (30 records; the unmatched ones are junk or duplicates: two ZIB-Report title pages 'Konrad-zuse-zentrum ...', 'f ur Informationstechnik Berlin', 'Padua Research Archive - Institutional Repository', two extra MIPLIB 2010 records, and 'On the Future of Computational Discrete Optimization Research', which is Marc E. Pfetsch's article in MIP Insights No. 6 (March 2026), where Gamrath appears only on the MIP 2026 competition committee) and his ORCID record (13 works, all here). Other DBLP persons named Gamrath: Inken Gamrath (346/7460) only. None of the 13 homepage publications is in DBLP: an exact-title SPARQL lookup (17 spellings) found none, while the same lookup found all three of a control set of his DBLP titles, and a substring search for 'scip optimization suite' found only PySCIPOpt (2016, not his) and D013 (a substring search over the other titles was refused with HTTP 429). Every non-DOI link in urls answered an HTTP HEAD request with 200 on 2026-12-05 (each PDF as application/pdf); two dead talk-event links from the homepage are named in their notes instead. cites = Crossref is-referenced-by-count on 2026-12-05 for rows with a Crossref DOI, null otherwise (not Google Scholar counts; Semantic Scholar counts for the DOI-less reports and the diploma thesis are given in their notes). OpenAlex was not used in the harvest (no OPENALEX_API_KEY); the audit read it without a key (author A5062061516, 27 works). Raw responses: scratch harvest/gerald-gamrath/.",
+ "audit": {
+  "date": "2026-12-05",
+  "note": "No Google Scholar profile, so the year-sorted profile pass was replaced by an audit against DBLP and the homepage list. Scholar re-checked: the author search (mauthors=Gamrath) still redirects to a Google login (not followed), and the one web search allowed (\"Gerald Gamrath\" with \"Google Scholar\") found no profile of his. DBLP pid 77/8030 re-fetched through sparql.dblp.org: 13 records, all matched D001-D013 by DBLP key, title (ratio 1.000) and DOI; the name search finds no other person of his; an exact-title lookup of the 14 titles outside DBLP (the 13 H publications and D014, each with and without a final period) found none, while 3 control titles of his were found. ZIB member page (25 entries) and personal homepage (2 theses, 17 talks and lectures) re-read: every item matches a row. Cross-checks, all matched or explained: ORCID (13 works), ZIB OPUS author search and his OPUS collection 16087 (the same 37 records, each mapped to a row), Crossref query.author=Gerald Gamrath (first 100 hits; his 13 there all matched; D002, D012 and D013 have their own Crossref records), DataCite (the thesis DOI, the two arXiv DOIs, the RWTH copy of D012; Zenodo software archives stay out), the arXiv author search (2 of 8 hits are his), zbMATH Open gamrath.gerald (13 documents), Semantic Scholar 3041834 (30 papers; the unmatched ones are the junk or duplicate records the harvest set aside, plus one MIPLIB 2010 subtitle record) and OpenAlex A5062061516 (27 works, read without an API key). OpenAlex turned up one work with no row, a 2022 conference communication on SCIP 8 deposited in HAL (hal-03595412) with him among 35 authors: added as D014. Identifiers: all 16 DOIs resolve (doi.org answers 302) and their Crossref or DataCite titles match the rows; both arXiv ids match title and author list; none was wrong. Venue, volume, issue, pages, authors, years and cites agree with Crossref and DBLP or are explained in the notes (years of D008, H004 and H009; issue 3-4 of D011, where DBLP has 3). Corrected: D013's byline spelling Weikun Chen to Wei-Kun Chen (Crossref, arXiv, ZIB page). Notes extended: D007 (author order of the report in OPUS), D013 (spelling; arXiv links the ACM DOI), H009 (the publisher's page gives 2019), H012 (the download link serves HTML). Every non-DOI url re-checked with HEAD: 82 answer 200, every .pdf as application/pdf; the 13 dblp.org record pages answer 202 or 500 to curl (bot wall), and their keys are in the SPARQL dump. Not re-checked: the harvest's reading of the Semantic Scholar record 'On the Future of Computational Discrete Optimization Research' (Semantic Scholar answered 429; OpenAlex has no such record). A second, independent auditor, Codex gpt-6.2-sol (read-only, no network, working from the same saved evidence), agreed on coverage, identifiers and the HAL item and flagged the Chen spelling. Raw responses: scratch harvest/gerald-gamrath/audit/."
+ },
+ "works": [
+  {
+   "id": "D001",
+   "title": "Experiments with a Generic Dantzig-Wolfe Decomposition for Integer Programs",
+   "authors": "Gerald Gamrath, Marco E. Lübbecke",
+   "venue": "Experimental Algorithms: SEA 2010 (Ischia Island), Lecture Notes in Computer Science 6049: 239-252",
+   "year": 2010,
+   "cites": 44,
+   "doi": "10.1007/978-3-642-13193-6_21",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/978-3-642-13193-6_21",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/4328",
+    "https://optimization-online.org/2010/03/2556/",
+    "https://dblp.org/rec/conf/wea/GamrathL10"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "optimization-online",
+    "orcid",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS record docId 4328 (no open file there); preprint on Optimization Online 2010/03/2556 (published 2010-03-01, updated 2010-04-13). Presented at SEA 2010, Ischia Island (talk row H014). The homepage says GCG was developed in the diploma thesis H001."
+  },
+  {
+   "id": "D002",
+   "title": "MIPLIB 2010",
+   "authors": "Thorsten Koch, Tobias Achterberg, Erling Andersen, Oliver Bastert, Timo Berthold, Robert E. Bixby, Emilie Danna, Gerald Gamrath, Ambros M. Gleixner, Stefan Heinz, Andrea Lodi, Hans D. Mittelmann, Ted K. Ralphs, Domenico Salvagnin, Daniel E. Steffy, Kati Wolter",
+   "venue": "Mathematical Programming Computation 3(2): 103-163",
+   "year": 2011,
+   "cites": 300,
+   "doi": "10.1007/s12532-011-0025-9",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s12532-011-0025-9",
+    "https://opus4.kobv.de/opus4-zib/files/1295/miplib5.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/3264",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/1295",
+    "https://dblp.org/rec/journals/mpc/KochAABBBDGGHLMRSSW11"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 10-31 (OPUS docId 1295, urn:nbn:de:0297-zib-12953, open PDF); OPUS docId 3264 is the published-version record. Related talk: H015 (INFORMS 2011)."
+  },
+  {
+   "id": "D003",
+   "title": "Improving Strong Branching by Propagation",
+   "authors": "Gerald Gamrath",
+   "venue": "Integration of AI and OR Techniques in Constraint Programming for Combinatorial Optimization Problems (CPAIOR 2013), Lecture Notes in Computer Science 7874: 347-354",
+   "year": 2013,
+   "cites": 2,
+   "doi": "10.1007/978-3-642-38171-3_25",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/978-3-642-38171-3_25",
+    "https://opus4.kobv.de/opus4-zib/files/1770/ZR-12-46.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/4326",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/1770",
+    "https://dblp.org/rec/conf/cpaior/Gamrath13"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 12-46 (OPUS docId 1770, urn:nbn:de:0297-zib-17701); published-version record OPUS 4326. Conference version; the journal version with a different title is D004. Talk: H020."
+  },
+  {
+   "id": "D004",
+   "title": "Improving strong branching by domain propagation",
+   "authors": "Gerald Gamrath",
+   "venue": "EURO Journal on Computational Optimization 2(3): 99-122",
+   "year": 2014,
+   "cites": 5,
+   "doi": "10.1007/s13675-014-0021-8",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s13675-014-0021-8",
+    "https://opus4.kobv.de/opus4-zib/files/4254/ZR-13-47-RevisedVersion.pdf",
+    "https://opus4.kobv.de/opus4-zib/files/4254/ZR-13-47.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/4849",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/4254",
+    "https://dblp.org/rec/journals/ejco/Gamrath14"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "zbmath"
+   ],
+   "note": "Preprint: ZIB-Report 13-47 (OPUS docId 4254, urn:nbn:de:0297-zib-42546; original and revised PDFs); published-version record OPUS 4849. Journal version of the topic of D003. Talk: H020."
+  },
+  {
+   "id": "D005",
+   "title": "Branching on Multi-aggregated Variables",
+   "authors": "Gerald Gamrath, Anna Melchiori, Timo Berthold, Ambros M. Gleixner, Domenico Salvagnin",
+   "venue": "Integration of AI and OR Techniques in Constraint Programming (CPAIOR 2015), Lecture Notes in Computer Science 9075: 141-156",
+   "year": 2015,
+   "cites": 4,
+   "doi": "10.1007/978-3-319-18008-3_10",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/978-3-319-18008-3_10",
+    "https://opus4.kobv.de/opus4-zib/files/5382/ZR-15-10.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5750",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5382",
+    "https://dblp.org/rec/conf/cpaior/GamrathMBGS15"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 15-10 (OPUS docId 5382, urn:nbn:de:0297-zib-53829); published-version record OPUS 5750. Presented at CPAIOR 2015, Barcelona (talk row H026)."
+  },
+  {
+   "id": "D006",
+   "title": "Progress in presolving for mixed integer programming",
+   "authors": "Gerald Gamrath, Thorsten Koch, Alexander Martin, Matthias Miltenberger, Dieter Weninger",
+   "venue": "Mathematical Programming Computation 7(4): 367-398",
+   "year": 2015,
+   "cites": 39,
+   "doi": "10.1007/s12532-015-0083-5",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s12532-015-0083-5",
+    "https://opus4.kobv.de/opus4-zib/files/4253/ZR-13-48.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5668",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/4253",
+    "https://dblp.org/rec/journals/mpc/GamrathKMMW15"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 13-48 (OPUS docId 4253, urn:nbn:de:0297-zib-42530; OPUS dates the report 2013); published-version record OPUS 5668."
+  },
+  {
+   "id": "D007",
+   "title": "Reoptimization Techniques for MIP Solvers",
+   "authors": "Gerald Gamrath, Benjamin Hiller, Jakob Witzig",
+   "venue": "Experimental Algorithms (SEA 2015), Lecture Notes in Computer Science 9125: 181-192",
+   "year": 2015,
+   "cites": 7,
+   "doi": "10.1007/978-3-319-20086-6_14",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/978-3-319-20086-6_14",
+    "https://opus4.kobv.de/opus4-zib/files/5437/zibreport.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5556",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5437",
+    "https://optimization-online.org/2015/05/4898/",
+    "https://dblp.org/rec/conf/wea/GamrathHW15"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "optimization-online",
+    "orcid"
+   ],
+   "note": "Title of the ZIB-Report and of the ZIB member-page entry: 'Reoptimization Techniques in MIP Solvers'. Preprint: ZIB-Report 15-24 (OPUS docId 5437, urn:nbn:de:0297-zib-54375); published-version record OPUS 5556; Optimization Online 2015/05/4898. ZIB OPUS lists the report's authors (docId 5437) as Jakob Witzig, Gerald Gamrath, Benjamin Hiller; the published chapter (Crossref, DBLP, OPUS 5556, ZIB member page) has Gamrath, Hiller, Witzig, the order used here."
+  },
+  {
+   "id": "D008",
+   "title": "SCIP-Jack - a solver for STP and variants with parallelization extensions",
+   "authors": "Gerald Gamrath, Thorsten Koch, Stephen J. Maher, Daniel Rehfeldt, Yuji Shinano",
+   "venue": "Mathematical Programming Computation 9(2): 231-296",
+   "year": 2017,
+   "cites": 45,
+   "doi": "10.1007/s12532-016-0114-x",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s12532-016-0114-x",
+    "https://opus4.kobv.de/opus4-zib/files/6017/scipjack_ZIBreport.pdf",
+    "https://opus4.kobv.de/opus4-zib/files/5464/ZR-15-27.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6063",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6017",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5464",
+    "https://dblp.org/rec/journals/mpc/GamrathKMRS17"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Two report versions with the same title: ZIB-Report 15-27 (OPUS docId 5464, 2015, urn:nbn:de:0297-zib-54648) and ZIB-Report 16-41 (OPUS docId 6017, 2016, urn:nbn:de:0297-zib-60170, the one the ZIB member page links); published-version record OPUS 6063. Crossref dates the article 2016-12-02 (online first); DBLP and the ZIB member page give 2017. The earlier SCIP-Jack report with a different title is H003."
+  },
+  {
+   "id": "D009",
+   "title": "Measuring the Impact of Branching Rules for Mixed-Integer Programming",
+   "authors": "Gerald Gamrath, Christoph Schubert",
+   "venue": "Operations Research Proceedings 2017 (OR 2017, Berlin): 165-170",
+   "year": 2018,
+   "cites": 3,
+   "doi": "10.1007/978-3-319-89920-6_23",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/978-3-319-89920-6_23",
+    "https://opus4.kobv.de/opus4-zib/files/6472/ZR-17-34-rev1.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6728",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6472",
+    "https://dblp.org/rec/conf/or/GamrathS17"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 17-34 (OPUS docId 6472, urn:nbn:de:0297-zib-64722, revised PDF); published-version record OPUS 6728. Presented at OR 2017, Berlin (talk row H029). Not in his ORCID record."
+  },
+  {
+   "id": "D010",
+   "title": "Structure-driven fix-and-propagate heuristics for mixed integer programming",
+   "authors": "Gerald Gamrath, Timo Berthold, Stefan Heinz, Michael Winkler",
+   "venue": "Mathematical Programming Computation 11(4): 675-702",
+   "year": 2019,
+   "cites": 8,
+   "doi": "10.1007/s12532-019-00159-1",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s12532-019-00159-1",
+    "https://opus4.kobv.de/opus4-zib/files/6538/ZR-17-56-revised.pdf",
+    "https://opus4.kobv.de/opus4-zib/files/6538/ZR-17-56.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/7171",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6538",
+    "https://optimization-online.org/2019/03/7129/",
+    "https://dblp.org/rec/journals/mpc/GamrathBHW19"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "optimization-online",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 17-56 (OPUS docId 6538, urn:nbn:de:0297-zib-65387; original and revised PDFs); published-version record OPUS 7171; Optimization Online 2019/03/7129. Related earlier chapter by the same four authors: H004; related talk: H028."
+  },
+  {
+   "id": "D011",
+   "title": "An exploratory computational analysis of dual degeneracy in mixed-integer programming",
+   "authors": "Gerald Gamrath, Timo Berthold, Domenico Salvagnin",
+   "venue": "EURO Journal on Computational Optimization 8(3-4): 241-261",
+   "year": 2020,
+   "cites": 16,
+   "doi": "10.1007/s13675-020-00130-z",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s13675-020-00130-z",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/8063",
+    "https://dblp.org/rec/journals/ejco/GamrathBS20"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Published-version record OPUS 8063 (no ZIB-Report listed for it). Related report by the same three authors: H010 (ZIB-Report 19-17, 'Exploiting Dual Degeneracy in Branching')."
+  },
+  {
+   "id": "D012",
+   "title": "MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library",
+   "authors": "Ambros M. Gleixner, Gregor Hendel, Gerald Gamrath, Tobias Achterberg, Michael Bastubbe, Timo Berthold, Philipp M. Christophel, Kati Jarck, Thorsten Koch, Jeff T. Linderoth, Marco E. Lübbecke, Hans D. Mittelmann, Derya B. Özyurt, Ted K. Ralphs, Domenico Salvagnin, Yuji Shinano",
+   "venue": "Mathematical Programming Computation 13(3): 443-490",
+   "year": 2021,
+   "cites": 186,
+   "doi": "10.1007/s12532-020-00194-3",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s12532-020-00194-3",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/7804",
+    "https://optimization-online.org/2019/07/7285/",
+    "https://publications.rwth-aachen.de/record/811575",
+    "https://dblp.org/rec/journals/mpc/GleixnerHGABBCJ21"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "optimization-online",
+    "datacite",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Published-version record OPUS 7804; preprint on Optimization Online 2019/07/7285 (published 2019-07-12, updated 2020-06-12); open copy in the RWTH Aachen repository (DataCite 10.18154/rwth-2021-01274, IsVariantFormOf the MPC DOI). Crossref issued date 2021-01-07."
+  },
+  {
+   "id": "D013",
+   "title": "Enabling Research through the SCIP Optimization Suite 8.0",
+   "authors": "Ksenia Bestuzheva, Mathieu Besançon, Wei-Kun Chen, Antonia Chmiela, Tim Donkiewicz, Jasper van Doornmalen, Leon Eifler, Oliver Gaul, Gerald Gamrath, Ambros M. Gleixner, Leona Gottwald, Christoph Graczyk, Katrin Halbig, Alexander Hoen, Christopher Hojny, Rolf van der Hulst, Thorsten Koch, Marco E. Lübbecke, Stephen J. Maher, Frederic Matter, Erik Mühmer, Benjamin Müller, Marc E. Pfetsch, Daniel Rehfeldt, Steffan Schlein, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Boro Sofranac, Mark Turner, Stefan Vigerske, Fabian Wegscheider, Philipp Wellner, Dieter Weninger, Jakob Witzig",
+   "venue": "ACM Transactions on Mathematical Software 49(2): 22:1-22:21",
+   "year": 2023,
+   "cites": 68,
+   "doi": "10.1145/3585516",
+   "arxiv": "2303.07101",
+   "urls": [
+    "https://doi.org/10.1145/3585516",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/9405",
+    "https://dblp.org/rec/journals/toms/BestuzhevaBCCDDEGGGGGHHHHKLMMMMPRS23"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "arxiv",
+    "datacite",
+    "orcid",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "arXiv 2303.07101 (arXiv author list includes Gerald Gamrath; DataCite 10.48550/arxiv.2303.07101); published-version record OPUS 9405. Journal article companion to the release report H013 (same 35 authors); arXiv's admin note on 2303.07101 (submitted 2023-03-13): 'substantial text overlap with arXiv:2112.08872'. Byline spelling 'Wei-Kun Chen' as in Crossref, the arXiv record and the ZIB member page (DBLP gives the person name 'Weikun Chen'; corrected in the audit, 2026-12-05). The arXiv record of 2303.07101 links DOI 10.1145/3585516."
+  },
+  {
+   "id": "D014",
+   "title": "SCIP8: rethinking nonlinear constraint representation and recent progress",
+   "authors": "Mathieu Besançon, Ksenia Bestuzheva, Wei-Kun Chen, Antonia Chmiela, Tim Donkiewicz, Jasper Van Doornmalen, Leon Eifler, Oliver Gaul, Gerald Gamrath, Ambros Gleixner, Leona Gottwald, Christoph Graczyk, Katrin Halbig, Alexander Hoen, Christopher Hojny, Rolf van Der Hulst, Thorsten Koch, Marco Lübbecke, Stephen J. Maher, Frederic Matter, Erik Mühmer, Benjamin Müller, Marc E. Pfetsch, Daniel Rehfeldt, Steffan Schlein, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Boro Sofranac, Mark Turner, Stefan Vigerske, Fabian Wegscheider, Philipp Wellner, Dieter Weninger, Jakob Witzig",
+   "venue": "Conference communication (talk abstract), 23ème congrès annuel de la Société Française de Recherche Opérationnelle et d'Aide à la Décision, INSA Lyon, Villeurbanne - Lyon, 2022-02-23",
+   "year": 2022,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://hal.science/hal-03595412",
+    "https://hal.science/hal-03595412/document"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "openalex",
+    "hal"
+   ],
+   "note": "Added in the audit (2026-12-05). Found through OpenAlex (author A5062061516, ORCID 0000-0001-6141-5937; work W4292579180), which points to HAL hal-03595412: document type COMM (conference communication), conference date 2022-02-23, deposited 2022-03-03, open PDF (the submitted version, per OpenAlex). Its abstract announces a talk giving an overview of SCIP 8, with emphasis on the new representation of nonlinear constraints and on improvements that exploit discrete structure. The 35 authors (names as HAL spells them) are the SCIP 8 author list of H013 and D013 in a different order, with Mathieu Besançon first; who gave the talk is not stated. Not in DBLP (exact-title SPARQL lookup, 0 hits) and on neither ZIB page, so it lies outside the DBLP + homepage list this harvest is built on. Kind 'talk' because it is a talk abstract (the second auditor proposed 'conference')."
+  },
+  {
+   "id": "H001",
+   "title": "Generic Branch-Cut-and-Price",
+   "authors": "Gerald Gamrath",
+   "venue": "Diploma thesis (Diplomarbeit, Wirtschaftsmathematik), Technische Universität Berlin, March 2010; advisors Marco Lübbecke and Martin Grötschel; 208 pp.",
+   "year": 2010,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/5754/gamrath2010_genericBCP.pdf",
+    "https://www.zib.de/userpage/gamrath/publications/gamrath2010_genericBCP.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5754"
+   ],
+   "kind": "thesis",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS docId 5754 (Master's thesis / Diplomarbeit), urn:nbn:de:0297-zib-57543. The homepage: 'For my diploma thesis Generic Branch-Cut-and-Price, I developed the generic Branch-Cut-and-Price Solver GCG.' Semantic Scholar paper ec75e36da227... citationCount 27 on 2026-12-05 (no Crossref count without a DOI)."
+  },
+  {
+   "id": "H002",
+   "title": "Solving mixed integer linear and nonlinear problems using the SCIP Optimization Suite",
+   "authors": "Timo Berthold, Gerald Gamrath, Ambros Gleixner, Stefan Heinz, Thorsten Koch, Yuji Shinano",
+   "venue": "ZIB-Report 12-27, Zuse Institute Berlin",
+   "year": 2012,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/1565/ZR-12-27.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/1565"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS docId 1565, urn:nbn:de:0297-zib-15654. Semantic Scholar paper f78cff8f2ded... citationCount 35 on 2026-12-05 (no Crossref count without a DOI)."
+  },
+  {
+   "id": "H003",
+   "title": "SCIP-Jack - A massively parallel STP solver",
+   "authors": "Gerald Gamrath, Thorsten Koch, Daniel Rehfeldt, Yuji Shinano",
+   "venue": "ZIB-Report 14-35, Zuse Institute Berlin",
+   "year": 2014,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/5229/ZR14-35.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5229"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS docId 5229, urn:nbn:de:0297-zib-52293. A separate, earlier report; the later SCIP-Jack paper (different title, adds Maher) is D008. Semantic Scholar paper 4b52152a6231... citationCount 3 on 2026-12-05 (no Crossref count without a DOI)."
+  },
+  {
+   "id": "H004",
+   "title": "Structure-Based Primal Heuristics for Mixed Integer Programming",
+   "authors": "Gerald Gamrath, Timo Berthold, Stefan Heinz, Michael Winkler",
+   "venue": "Optimization in the Real World (Mathematics for Industry 13), Springer Japan: 37-53",
+   "year": 2015,
+   "cites": 1,
+   "doi": "10.1007/978-4-431-55420-2_3",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/978-4-431-55420-2_3",
+    "https://opus4.kobv.de/opus4-zib/files/5551/ZR-15-26.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5751",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5551"
+   ],
+   "kind": "chapter",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "orcid",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 15-26 (OPUS docId 5551, urn:nbn:de:0297-zib-55518); chapter record OPUS 5751 (ISBN 978-4-431-55419-6). Crossref: online 2015-09-10, print 2016. Not in DBLP. Related later article by the same authors: D010; related talk: H028."
+  },
+  {
+   "id": "H005",
+   "title": "The SCIP Optimization Suite 3.2",
+   "authors": "Gerald Gamrath, Tobias Fischer, Tristan Gally, Ambros Gleixner, Gregor Hendel, Thorsten Koch, Stephen J. Maher, Matthias Miltenberger, Benjamin Müller, Marc Pfetsch, Christian Puchert, Daniel Rehfeldt, Sebastian Schenker, Robert Schwarz, Felipe Serrano, Yuji Shinano, Stefan Vigerske, Dieter Weninger, Michael Winkler, Jonas T. Witt, Jakob Witzig",
+   "venue": "ZIB-Report 15-60, Zuse Institute Berlin",
+   "year": 2016,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/5767/scipopt-32.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/5767",
+    "https://optimization-online.org/2016/03/5360/"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "optimization-online",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS docId 5767, urn:nbn:de:0297-zib-57675 (OPUS year 2016); Optimization Online 2016/03/5360 (published 2016-03-09). Release report; Gamrath is first author in the OPUS record. Semantic Scholar paper d5525ca23ddd... citationCount 100 on 2026-12-05 (no Crossref count without a DOI)."
+  },
+  {
+   "id": "H006",
+   "title": "The SCIP Optimization Suite 4.0",
+   "authors": "Stephen J. Maher, Tobias Fischer, Tristan Gally, Gerald Gamrath, Ambros Gleixner, Robert Lion Gottwald, Gregor Hendel, Thorsten Koch, Marco Lübbecke, Matthias Miltenberger, Benjamin Müller, Marc Pfetsch, Christian Puchert, Daniel Rehfeldt, Sebastian Schenker, Robert Schwarz, Felipe Serrano, Yuji Shinano, Dieter Weninger, Jonas T. Witt, Jakob Witzig",
+   "venue": "ZIB-Report 17-12, Zuse Institute Berlin",
+   "year": 2017,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/6217/scipoptsuite-40.pdf",
+    "https://opus4.kobv.de/opus4-zib/files/6217/scipoptsuite-401.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6217",
+    "https://optimization-online.org/2017/03/5895/"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "optimization-online"
+   ],
+   "note": "ZIB OPUS docId 6217, urn:nbn:de:0297-zib-62170 (two files: scipoptsuite-40.pdf and scipoptsuite-401.pdf); Optimization Online 2017/03/5895 (published 2017-03-09, updated 2017-09-04). Release report."
+  },
+  {
+   "id": "H007",
+   "title": "The SCIP Optimization Suite 5.0",
+   "authors": "Ambros Gleixner, Leon Eifler, Tristan Gally, Gerald Gamrath, Patrick Gemander, Robert Lion Gottwald, Gregor Hendel, Christopher Hojny, Thorsten Koch, Matthias Miltenberger, Benjamin Müller, Marc Pfetsch, Christian Puchert, Daniel Rehfeldt, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Jan Merlin Viernickel, Stefan Vigerske, Dieter Weninger, Jonas T. Witt, Jakob Witzig",
+   "venue": "ZIB-Report 17-61, Zuse Institute Berlin",
+   "year": 2017,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/6629/scipopt-50.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6629",
+    "https://optimization-online.org/2017/12/6385/"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "optimization-online"
+   ],
+   "note": "ZIB OPUS docId 6629, urn:nbn:de:0297-zib-66297; Optimization Online 2017/12/6385 (published 2017-12-21, updated 2017-12-29). Release report."
+  },
+  {
+   "id": "H008",
+   "title": "The SCIP Optimization Suite 6.0",
+   "authors": "Ambros Gleixner, Michael Bastubbe, Leon Eifler, Tristan Gally, Gerald Gamrath, Robert Lion Gottwald, Gregor Hendel, Christopher Hojny, Thorsten Koch, Marco Lübbecke, Stephen J. Maher, Matthias Miltenberger, Benjamin Müller, Marc Pfetsch, Christian Puchert, Daniel Rehfeldt, Franziska Schlösser, Christoph Schubert, Felipe Serrano, Yuji Shinano, Jan Merlin Viernickel, Matthias Walter, Fabian Wegscheider, Jonas T. Witt, Jakob Witzig",
+   "venue": "ZIB-Report 18-26, Zuse Institute Berlin",
+   "year": 2018,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/6936/scipopt-60.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6936",
+    "https://optimization-online.org/2018/07/6692/"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "optimization-online"
+   ],
+   "note": "ZIB OPUS docId 6936, urn:nbn:de:0297-zib-69361; Optimization Online 2018/07/6692 (published 2018-07-02, updated 2018-07-03). Release report."
+  },
+  {
+   "id": "H009",
+   "title": "Tackling Industrial-Scale Supply Chain Problems by Mixed-Integer Programming",
+   "authors": "Gerald Gamrath, Ambros Gleixner, Thorsten Koch, Matthias Miltenberger, Dimitri Kniasew, Dominik Schlögel, Alexander Martin, Dieter Weninger",
+   "venue": "Journal of Computational Mathematics 37(6): 866-888",
+   "year": 2019,
+   "cites": 6,
+   "doi": "10.4208/jcm.1905-m2019-0055",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.4208/jcm.1905-m2019-0055",
+    "https://opus4.kobv.de/opus4-zib/files/6110/ZR-16-45-rev1.pdf",
+    "https://opus4.kobv.de/opus4-zib/files/6110/ZR-16-45.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/7806",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6110",
+    "https://optimization-online.org/2016/11/5741/"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "crossref",
+    "zib-opus",
+    "optimization-online",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Preprint: ZIB-Report 16-45 (OPUS docId 6110, urn:nbn:de:0297-zib-61107; original and rev1 PDFs); published-version record OPUS 7806; Optimization Online 2016/11/5741 (published 2016-11-24). Year 2019 from the ZIB member page and zbMATH (J. Comput. Math. 37, No. 6, 2019); Crossref's issued date is 2021-07-01. Not in DBLP. The homepage's 'see this article' link for his SAP supply chain project goes to global-sci.org JCM article page 13380, which answered with a Cloudflare 403, so it is not confirmed to be this paper and is not in urls. Audit 2026-12-05: the publisher's article page that the DOI resolves to (www.global-sci.com/JCM/article/view/12393) gives Vol. 37, No. 6 (2019), pp. 866-888, so the year 2019 rests on the publisher, the ZIB member page and zbMATH; the homepage link .../jcm/13380.html again answered 403."
+  },
+  {
+   "id": "H010",
+   "title": "Exploiting Dual Degeneracy in Branching",
+   "authors": "Timo Berthold, Gerald Gamrath, Domenico Salvagnin",
+   "venue": "ZIB-Report 19-17, Zuse Institute Berlin",
+   "year": 2019,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/7302/ZR-19-17.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/7302"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS docId 7302, urn:nbn:de:0297-zib-73028. No published version found in Crossref, DBLP, zbMATH or Semantic Scholar. Related article by the same three authors: D011. Semantic Scholar paper 2230e107fa18... citationCount 2 on 2026-12-05 (no Crossref count without a DOI)."
+  },
+  {
+   "id": "H011",
+   "title": "The SCIP Optimization Suite 7.0",
+   "authors": "Gerald Gamrath, Daniel Anderson, Ksenia Bestuzheva, Wei-Kun Chen, Leon Eifler, Maxime Gasse, Patrick Gemander, Ambros Gleixner, Leona Gottwald, Katrin Halbig, Gregor Hendel, Christopher Hojny, Thorsten Koch, Pierre Le Bodic, Stephen J. Maher, Frederic Matter, Matthias Miltenberger, Erik Mühmer, Benjamin Müller, Marc Pfetsch, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Christine Tawfik, Stefan Vigerske, Fabian Wegscheider, Dieter Weninger, Jakob Witzig",
+   "venue": "ZIB-Report 20-10, Zuse Institute Berlin",
+   "year": 2020,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/files/7802/scipopt-70.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/7802",
+    "https://optimization-online.org/2020/03/7705/"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "optimization-online",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS docId 7802, urn:nbn:de:0297-zib-78023; Optimization Online 2020/03/7705 (published 2020-03-30; it lists the authors alphabetically). Release report of the version whose development he headed at I2DAMO (homepage); first author in the OPUS record. Related talk: H030. Semantic Scholar paper bc43b4164b72... citationCount 666 on 2026-12-05 (no Crossref count without a DOI)."
+  },
+  {
+   "id": "H012",
+   "title": "Enhanced predictions and structure exploitation in branch-and-bound",
+   "authors": "Gerald Gamrath",
+   "venue": "Doctoral thesis (Dr. rer. nat.), Technische Universität Berlin, Fakultät II - Mathematik und Naturwissenschaften, 2020; vi+486 pp.",
+   "year": 2020,
+   "cites": null,
+   "doi": "10.14279/depositonce-10710",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.14279/depositonce-10710",
+    "https://depositonce.tu-berlin.de/bitstreams/33ddd065-b04f-4812-9d64-23ad86de92e6/download",
+    "https://depositonce.tu-berlin.de/handle/11303/11820"
+   ],
+   "kind": "thesis",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "datacite",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "DataCite DOI (Doctoral Thesis, TU Berlin, issued 2020, available 2020-11-10); the homepage dates the degree 03/2020 and names Thorsten Koch and Domenico Salvagnin on the committee; zbMATH 1555.90003 gives vi+486 pp. German title: 'Verbesserte Vorhersagen und Strukturausnutzung im Branch-and-Bound-Verfahren'. Listed on the personal homepage, not on the ZIB member page or in DBLP. The DepositOnce '/download' link in urls answers a HEAD request with a 1306-byte text/html page (the repository front end), not the PDF (checked 2026-12-05)."
+  },
+  {
+   "id": "H013",
+   "title": "The SCIP Optimization Suite 8.0",
+   "authors": "Ksenia Bestuzheva, Mathieu Besançon, Wei-Kun Chen, Antonia Chmiela, Tim Donkiewicz, Jasper van Doornmalen, Leon Eifler, Oliver Gaul, Gerald Gamrath, Ambros Gleixner, Leona Gottwald, Christoph Graczyk, Katrin Halbig, Alexander Hoen, Christopher Hojny, Rolf van der Hulst, Thorsten Koch, Marco Lübbecke, Stephen J. Maher, Frederic Matter, Erik Mühmer, Benjamin Müller, Marc E. Pfetsch, Daniel Rehfeldt, Steffan Schlein, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Boro Sofranac, Mark Turner, Stefan Vigerske, Fabian Wegscheider, Philipp Wellner, Dieter Weninger, Jakob Witzig",
+   "venue": "ZIB-Report 21-41, Zuse Institute Berlin; arXiv:2112.08872 [math.OC]",
+   "year": 2021,
+   "cites": null,
+   "doi": null,
+   "arxiv": "2112.08872",
+   "urls": [
+    "https://arxiv.org/abs/2112.08872",
+    "https://opus4.kobv.de/opus4-zib/files/8530/scipopt-80.pdf",
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/8530",
+    "https://optimization-online.org/2021/12/8728/"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "homepage",
+    "zib-opus",
+    "optimization-online",
+    "arxiv",
+    "datacite",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "ZIB OPUS docId 8530, urn:nbn:de:0297-zib-85309; arXiv 2112.08872 (submitted 2021-12-16; DataCite 10.48550/arxiv.2112.08872); Optimization Online 2021/12/8728 (published 2021-12-16, updated 2022-01-31). arXiv comments: 114 pages, 8 figures. Release report; the companion journal article is D013. Not in DBLP. Semantic Scholar paper 684dd67066e4... citationCount 25 on 2026-12-05 (no Crossref count without a DOI)."
+  },
+  {
+   "id": "H014",
+   "title": "Experiments with a Generic Dantzig-Wolfe Decomposition for Integer Programs",
+   "authors": "Gerald Gamrath, Marco E. Lübbecke",
+   "venue": "Talk, SEA 2010, Ischia Island",
+   "year": 2010,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there. The homepage links the SEA 2010 site http://www.sea2010.unina.it/, which did not answer on 2026-12-05, so it is not in urls. Presentation of D001."
+  },
+  {
+   "id": "H015",
+   "title": "MIPLIB 2010 - features and characteristics",
+   "authors": "Gerald Gamrath, Thorsten Koch, Tobias Achterberg, Erling Andersen, Oliver Bastert, Timo Berthold, Robert E. Bixby, Emilie Danna, Ambros M. Gleixner, Stefan Heinz, Andrea Lodi, Hans Mittelmann, Ted Ralphs, Domenico Salvagnin, Daniel E. Steffy, Kati Wolter",
+   "venue": "Talk, INFORMS Annual Meeting 2011, Charlotte",
+   "year": 2011,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there. On the library of D002."
+  },
+  {
+   "id": "H016",
+   "title": "The solver GCG - an easy way to use branch-and-price",
+   "authors": "Gerald Gamrath, Martin Bergner, Marco Lübbecke, Christian Puchert",
+   "venue": "Talk, INFORMS Annual Meeting 2011, Charlotte",
+   "year": 2011,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there."
+  },
+  {
+   "id": "H017",
+   "title": "The SCIP Optimization Suite 3.0 - It's all in the bag!",
+   "authors": "Gerald Gamrath",
+   "venue": "Talk, EURO conference 2012, Vilnius; ISMP 2012, Berlin; INFORMS Annual Meeting 2012, Phoenix",
+   "year": 2012,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there (given at three meetings)."
+  },
+  {
+   "id": "H018",
+   "title": "Branching in SCIP",
+   "authors": "Gerald Gamrath",
+   "venue": "Talk, INFORMS Annual Meeting 2012, Phoenix; SCIP Workshop 2012, Darmstadt",
+   "year": 2012,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there (given at two meetings)."
+  },
+  {
+   "id": "H019",
+   "title": "GCG 1.0 - A Generic Branch-cut-and-price Solver",
+   "authors": "Gerald Gamrath, Martin Bergner, Marco Lübbecke, Christian Puchert",
+   "venue": "Talk, INFORMS Annual Meeting 2012, Phoenix",
+   "year": 2012,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there."
+  },
+  {
+   "id": "H020",
+   "title": "Improving Strong Branching by (Domain) Propagation",
+   "authors": "Gerald Gamrath",
+   "venue": "Talk, CPAIOR 2013, IBM Watson Research Center; EURO/INFORMS 2013, Rome; Combinatorial Optimization Workshop 2014, Aussois",
+   "year": 2013,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there (given at three meetings, 2013-2014). On the work of D003 and D004."
+  },
+  {
+   "id": "H021",
+   "title": "Fall School on \"Numerical Mathematics and Optimization\" (optimization part)",
+   "authors": "Gerald Gamrath, Matthias Miltenberger",
+   "venue": "Lectures, Fall School, Institute of Mathematics, VAST, Hanoi (2013)",
+   "year": 2013,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "lecture course listed on the homepage under 'Selected Scientific Talks and Lectures'; no material linked there."
+  },
+  {
+   "id": "H022",
+   "title": "Solving Challenging Supply Chain Management Problems with the SCIP Optimization Suite",
+   "authors": "Gerald Gamrath, Matthias Miltenberger, Dieter Weninger, Thorsten Koch, Alexander Martin",
+   "venue": "Talk, Optimisation in Industry workshop (2013), Melbourne",
+   "year": 2013,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://amsi.org.au/events/event/workshop-optimisation-industry/"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there (the homepage links the workshop page). On the supply chain project of H009."
+  },
+  {
+   "id": "H023",
+   "title": "Designing and Engineering the SCIP Optimization Suite",
+   "authors": "Gerald Gamrath, Martin Grötschel",
+   "venue": "Lecture, Summer School on Algorithm Engineering, Bad Herrenalb (2014)",
+   "year": 2014,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there. The homepage links the summer school page http://www.algorithm-engineering.de/final-meeting/summer-school, which returned 404 on 2026-12-05, so it is not in urls."
+  },
+  {
+   "id": "H024",
+   "title": "DIMACS 11: Competition Results",
+   "authors": "Gerald Gamrath",
+   "venue": "Talk, 11th DIMACS Implementation Challenge, Final Workshop, Providence (2014)",
+   "year": 2014,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://dimacs11.zib.de/"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there (the homepage links the challenge site)."
+  },
+  {
+   "id": "H025",
+   "title": "Recent branching improvements for mixed integer programming in SCIP",
+   "authors": "Gerald Gamrath, Timo Berthold, Gregor Hendel, Ambros M. Gleixner, Anna Melchiori, Domenico Salvagnin",
+   "venue": "Talk, IFORS 2014, Barcelona; ISMP 2015, Pittsburgh",
+   "year": 2014,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there (given at two meetings, 2014-2015)."
+  },
+  {
+   "id": "H026",
+   "title": "Branching on multi-aggregated variables",
+   "authors": "Gerald Gamrath, Anna Melchiori, Timo Berthold, Ambros M. Gleixner, Domenico Salvagnin",
+   "venue": "Talk, CPAIOR 2015, Barcelona",
+   "year": 2015,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there. Presentation of D005."
+  },
+  {
+   "id": "H027",
+   "title": "The SCIP Optimization Suite",
+   "authors": "Gerald Gamrath",
+   "venue": "Talk, EWO Seminar (2015)",
+   "year": 2015,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://egon.cheme.cmu.edu/ewo/seminars.html"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there (the homepage links the EWO seminar page)."
+  },
+  {
+   "id": "H028",
+   "title": "Structure-based primal heuristics for MIP",
+   "authors": "Gerald Gamrath, Timo Berthold, Stefan Heinz, Michael Winkler",
+   "venue": "Talk, CORS 2016, Banff; poster presentation, MIP Workshop 2016, Coral Gables",
+   "year": 2016,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there. On the work of H004 and D010."
+  },
+  {
+   "id": "H029",
+   "title": "Measuring the Impact of Branching Rules for Mixed-Integer Programming",
+   "authors": "Gerald Gamrath, Christoph Schubert",
+   "venue": "Talk, OR 2017, Berlin",
+   "year": 2017,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there. Presentation of D009."
+  },
+  {
+   "id": "H030",
+   "title": "Branching Improvements in SCIP 7.0",
+   "authors": "Gerald Gamrath",
+   "venue": "Talk, INFORMS Annual Meeting 2019, Seattle",
+   "year": 2019,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "homepage"
+   ],
+   "note": "talk listed on the homepage under 'Selected Scientific Talks and Lectures'; no slides or recording linked there. On the release of H011."
+  }
+ ]
+}
