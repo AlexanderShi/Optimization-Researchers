@@ -10,33 +10,33 @@
 
 | # | ID | Year | Title | Venue | Cites | Kind | Source | Full text | Pages | Role | Read |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | D002 | 2011 | MIPLIB 2010 | Mathematical Programming Computation 3(2): 103-163 | 300 | journal | manual | txt | 47 | supplement | — |
-| 2 | D012 | 2021 | MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library | Mathematical Programming Computation 13(3): 443-490 | 186 | journal | manual | txt | 48 | supplement | — |
-| 3 | D013 | 2023 | Enabling Research through the SCIP Optimization Suite 8.0 | ACM Transactions on Mathematical Software 49(2): 22:1-22:21 | 68 | journal | arXiv | txt | 25 | supplement | — |
-| 4 | D008 | 2017 | SCIP-Jack - a solver for STP and variants with parallelization extensions | Mathematical Programming Computation 9(2): 231-296 | 45 | journal | unpaywall | txt | 47 | supplement | — |
-| 5 | D001 | 2010 | Experiments with a Generic Dantzig-Wolfe Decomposition for Integer Programs | Experimental Algorithms: SEA 2010 (Ischia Island), Lecture Notes in Computer Science 6049: 239-252 | 44 | conference | manual | txt | 14 | supplement | — |
-| 6 | D006 | 2015 | Progress in presolving for mixed integer programming | Mathematical Programming Computation 7(4): 367-398 | 39 | journal | — | no-oa |  | supplement | — |
-| 7 | D011 | 2020 | An exploratory computational analysis of dual degeneracy in mixed-integer programming | EURO Journal on Computational Optimization 8(3-4): 241-261 | 16 | journal | unpaywall | txt | 21 | supplement | — |
-| 8 | D010 | 2019 | Structure-driven fix-and-propagate heuristics for mixed integer programming | Mathematical Programming Computation 11(4): 675-702 | 8 | journal | manual | txt | 32 | supplement | — |
-| 9 | D007 | 2015 | Reoptimization Techniques for MIP Solvers | Experimental Algorithms (SEA 2015), Lecture Notes in Computer Science 9125: 181-192 | 7 | conference | manual | txt | 18 | supplement | — |
-| 10 | H009 | 2019 | Tackling Industrial-Scale Supply Chain Problems by Mixed-Integer Programming | Journal of Computational Mathematics 37(6): 866-888 | 6 | journal | manual | txt | 29 | supplement | — |
-| 11 | D004 | 2014 | Improving strong branching by domain propagation | EURO Journal on Computational Optimization 2(3): 99-122 | 5 | journal | manual | txt | 24 | supplement | — |
-| 12 | D005 | 2015 | Branching on Multi-aggregated Variables | Integration of AI and OR Techniques in Constraint Programming (CPAIOR 2015), Lecture Notes in Computer Science 9075: 141-156 | 4 | conference | manual | txt | 15 | supplement | — |
-| 13 | D009 | 2018 | Measuring the Impact of Branching Rules for Mixed-Integer Programming | Operations Research Proceedings 2017 (OR 2017, Berlin): 165-170 | 3 | conference | — | no-oa |  | supplement | — |
-| 14 | D003 | 2013 | Improving Strong Branching by Propagation | Integration of AI and OR Techniques in Constraint Programming for Combinatorial Optimization Problems (CPAIOR 2013), Lecture Notes in Computer Science 7874: 347-354 | 2 | conference | — | no-oa |  | supplement | — |
-| 15 | H004 | 2015 | Structure-Based Primal Heuristics for Mixed Integer Programming | Optimization in the Real World (Mathematics for Industry 13), Springer Japan: 37-53 | 1 | chapter | — | no-oa |  | supplement | — |
+| 1 | D002 | 2011 | MIPLIB 2010 | Mathematical Programming Computation 3(2): 103-163 | 300 | journal | manual | txt | 47 | core | carded |
+| 2 | D012 | 2021 | MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library | Mathematical Programming Computation 13(3): 443-490 | 186 | journal | manual | txt | 48 | core | carded |
+| 3 | D013 | 2023 | Enabling Research through the SCIP Optimization Suite 8.0 | ACM Transactions on Mathematical Software 49(2): 22:1-22:21 | 68 | journal | arXiv | txt | 25 | core | carded |
+| 4 | D008 | 2017 | SCIP-Jack - a solver for STP and variants with parallelization extensions | Mathematical Programming Computation 9(2): 231-296 | 45 | journal | unpaywall | txt | 47 | core | carded |
+| 5 | D001 | 2010 | Experiments with a Generic Dantzig-Wolfe Decomposition for Integer Programs | Experimental Algorithms: SEA 2010 (Ischia Island), Lecture Notes in Computer Science 6049: 239-252 | 44 | conference | manual | txt | 14 | core | carded |
+| 6 | D006 | 2015 | Progress in presolving for mixed integer programming | Mathematical Programming Computation 7(4): 367-398 | 39 | journal | manual | txt | 28 | core | skimmed |
+| 7 | D011 | 2020 | An exploratory computational analysis of dual degeneracy in mixed-integer programming | EURO Journal on Computational Optimization 8(3-4): 241-261 | 16 | journal | unpaywall | txt | 21 | core | carded |
+| 8 | D010 | 2019 | Structure-driven fix-and-propagate heuristics for mixed integer programming | Mathematical Programming Computation 11(4): 675-702 | 8 | journal | manual | txt | 32 | core | carded |
+| 9 | D007 | 2015 | Reoptimization Techniques for MIP Solvers | Experimental Algorithms (SEA 2015), Lecture Notes in Computer Science 9125: 181-192 | 7 | conference | manual | txt | 18 | core | carded |
+| 10 | H009 | 2019 | Tackling Industrial-Scale Supply Chain Problems by Mixed-Integer Programming | Journal of Computational Mathematics 37(6): 866-888 | 6 | journal | manual | txt | 29 | core | carded |
+| 11 | D004 | 2014 | Improving strong branching by domain propagation | EURO Journal on Computational Optimization 2(3): 99-122 | 5 | journal | manual | txt | 24 | core | carded |
+| 12 | D005 | 2015 | Branching on Multi-aggregated Variables | Integration of AI and OR Techniques in Constraint Programming (CPAIOR 2015), Lecture Notes in Computer Science 9075: 141-156 | 4 | conference | manual | txt | 15 | core | carded |
+| 13 | D009 | 2018 | Measuring the Impact of Branching Rules for Mixed-Integer Programming | Operations Research Proceedings 2017 (OR 2017, Berlin): 165-170 | 3 | conference | manual | txt | 29 | core | skimmed |
+| 14 | D003 | 2013 | Improving Strong Branching by Propagation | Integration of AI and OR Techniques in Constraint Programming for Combinatorial Optimization Problems (CPAIOR 2013), Lecture Notes in Computer Science 7874: 347-354 | 2 | conference | manual | txt | 14 | core | skimmed |
+| 15 | H004 | 2015 | Structure-Based Primal Heuristics for Mixed Integer Programming | Optimization in the Real World (Mathematics for Industry 13), Springer Japan: 37-53 | 1 | chapter | manual | txt | 16 | core | carded |
 | 16 | D014 | 2022 | SCIP8: rethinking nonlinear constraint representation and recent progress | Conference communication (talk abstract), 23ème congrès annuel de la Société Française de Recherche Opérationnelle et d'Aide à la Décision, INSA Lyon, Villeurbanne - Lyon, 2022-02-23 | — | talk | — | no-oa |  | skip | — |
-| 17 | H001 | 2010 | Generic Branch-Cut-and-Price | Diploma thesis (Diplomarbeit, Wirtschaftsmathematik), Technische Universität Berlin, March 2010; advisors Marco Lübbecke and Martin Grötschel; 208 pp. | — | thesis | url | txt | 208 | supplement | — |
-| 18 | H002 | 2012 | Solving mixed integer linear and nonlinear problems using the SCIP Optimization Suite | ZIB-Report 12-27, Zuse Institute Berlin | — | report | — | no-oa |  | supplement | — |
-| 19 | H003 | 2014 | SCIP-Jack - A massively parallel STP solver | ZIB-Report 14-35, Zuse Institute Berlin | — | report | — | no-oa |  | supplement | — |
-| 20 | H005 | 2016 | The SCIP Optimization Suite 3.2 | ZIB-Report 15-60, Zuse Institute Berlin | — | report | manual | txt | 32 | supplement | — |
-| 21 | H006 | 2017 | The SCIP Optimization Suite 4.0 | ZIB-Report 17-12, Zuse Institute Berlin | — | report | manual | txt | 84 | supplement | — |
-| 22 | H007 | 2017 | The SCIP Optimization Suite 5.0 | ZIB-Report 17-61, Zuse Institute Berlin | — | report | manual | txt | 43 | supplement | — |
-| 23 | H008 | 2018 | The SCIP Optimization Suite 6.0 | ZIB-Report 18-26, Zuse Institute Berlin | — | report | manual | txt | 40 | supplement | — |
-| 24 | H010 | 2019 | Exploiting Dual Degeneracy in Branching | ZIB-Report 19-17, Zuse Institute Berlin | — | report | manual | txt | 40 | supplement | — |
-| 25 | H011 | 2020 | The SCIP Optimization Suite 7.0 | ZIB-Report 20-10, Zuse Institute Berlin | — | report | manual | txt | 46 | supplement | — |
-| 26 | H012 | 2020 | Enhanced predictions and structure exploitation in branch-and-bound | Doctoral thesis (Dr. rer. nat.), Technische Universität Berlin, Fakultät II - Mathematik und Naturwissenschaften, 2020; vi+486 pp. | — | thesis | manual | txt | 494 | supplement | — |
-| 27 | H013 | 2021 | The SCIP Optimization Suite 8.0 | ZIB-Report 21-41, Zuse Institute Berlin; arXiv:2112.08872 [math.OC] | — | report | arXiv | txt | 114 | supplement | — |
+| 17 | H001 | 2010 | Generic Branch-Cut-and-Price | Diploma thesis (Diplomarbeit, Wirtschaftsmathematik), Technische Universität Berlin, March 2010; advisors Marco Lübbecke and Martin Grötschel; 208 pp. | — | thesis | url | txt | 208 | core | skimmed |
+| 18 | H002 | 2012 | Solving mixed integer linear and nonlinear problems using the SCIP Optimization Suite | ZIB-Report 12-27, Zuse Institute Berlin | — | report | manual | txt | 25 | core | carded |
+| 19 | H003 | 2014 | SCIP-Jack - A massively parallel STP solver | ZIB-Report 14-35, Zuse Institute Berlin | — | report | manual | txt | 28 | core | skimmed |
+| 20 | H005 | 2016 | The SCIP Optimization Suite 3.2 | ZIB-Report 15-60, Zuse Institute Berlin | — | report | manual | txt | 32 | core | carded |
+| 21 | H006 | 2017 | The SCIP Optimization Suite 4.0 | ZIB-Report 17-12, Zuse Institute Berlin | — | report | manual | txt | 84 | core | carded |
+| 22 | H007 | 2017 | The SCIP Optimization Suite 5.0 | ZIB-Report 17-61, Zuse Institute Berlin | — | report | manual | txt | 43 | core | carded |
+| 23 | H008 | 2018 | The SCIP Optimization Suite 6.0 | ZIB-Report 18-26, Zuse Institute Berlin | — | report | manual | txt | 40 | core | carded |
+| 24 | H010 | 2019 | Exploiting Dual Degeneracy in Branching | ZIB-Report 19-17, Zuse Institute Berlin | — | report | manual | txt | 40 | core | carded |
+| 25 | H011 | 2020 | The SCIP Optimization Suite 7.0 | ZIB-Report 20-10, Zuse Institute Berlin | — | report | manual | txt | 46 | core | carded |
+| 26 | H012 | 2020 | Enhanced predictions and structure exploitation in branch-and-bound | Doctoral thesis (Dr. rer. nat.), Technische Universität Berlin, Fakultät II - Mathematik und Naturwissenschaften, 2020; vi+486 pp. | — | thesis | manual | txt | 494 | core | skimmed |
+| 27 | H013 | 2021 | The SCIP Optimization Suite 8.0 | ZIB-Report 21-41, Zuse Institute Berlin; arXiv:2112.08872 [math.OC] | — | report | arXiv | txt | 114 | supplement | skimmed |
 | 28 | H014 | 2010 | Experiments with a Generic Dantzig-Wolfe Decomposition for Integer Programs | Talk, SEA 2010, Ischia Island | — | talk | — | no-oa |  | skip | — |
 | 29 | H015 | 2011 | MIPLIB 2010 - features and characteristics | Talk, INFORMS Annual Meeting 2011, Charlotte | — | talk | — | no-oa |  | skip | — |
 | 30 | H016 | 2011 | The solver GCG - an easy way to use branch-and-price | Talk, INFORMS Annual Meeting 2011, Charlotte | — | talk | — | no-oa |  | skip | — |
@@ -56,4 +56,4 @@
 | 44 | H030 | 2019 | Branching Improvements in SCIP 7.0 | Talk, INFORMS Annual Meeting 2019, Seattle | — | talk | — | no-oa |  | skip | — |
 | 45 | H031 | 2024 | New Presolving Techniques in the Cardinal Optimizer | Talk, Mixed Integer Programming Workshop 2024 (MIP 2024), Lexington, Kentucky, 2024-06-04 | — | talk | — | no-oa |  | skip | — |
 
-45 works · txt 20 · pdf 0 · no-oa 25
+45 works · txt 26 · pdf 0 · no-oa 19

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "H002",
+    "year": "2012",
+    "title": "Solving mixed integer linear and nonlinear problems using the SCIP Optimization Suite",
+    "read_level": "full",
+    "contribution": "The team documents the SCIP Optimization Suite and demonstrates using, extending and testing its modeling, LP and constraint-integer programming components [H002 pp. 3, 6–11, 16–21].",
+    "problem_entry": "Practical optimization needs both good incumbents and dual guarantees, motivating a suite that integrates MIP, CP and SAT through CIP [H002 pp. 5–6].",
+    "key_idea": "Compose a modeling frontend, a plugin-based solver core and a simplex backend [H002 pp. 5–7, 9].",
+    "assumptions": "General and specialized linear handlers, integrality, indicators, SOS, and nonlinear and CP handlers define supported model classes [H002 pp. 6–9].",
+    "experiments": "Diagnostic runs walk through heuristic settings on MIPLIB 3.0 stein27 and LP statistics on Netlib capri, with broader benchmarks cited [H002 pp. 7, 13–16, 20].",
+    "positioning": "Credits the CIP, nonlinear, iterative-refinement and ParaSCIP papers for existing methods [H002 pp. 5, 10, 22–25].",
+    "writing": "Progresses from model and shell through the callable API, plugins and debugging, interpreting an example log [H002 pp. 11–20].",
+    "limits_future": "A suite tutorial with planned parallel, exact and nonlinear development [H002 pp. 3–4, 22].",
+    "proof_devices": [
+      "Constraint-handler feasibility contract and branch-cut-and-price plugin dispatch [H002 pp. 6–7, 18].",
+      "Sparse LU updated with Forrest–Tomlin or eta steps. The report cites Forrest and Tomlin [13] and Suhl and Suhl [31] together [H002 pp. 10, 24–25]. LP basis import disables the simplifier [H002 p. 20].",
+      "Debug-build assertions and a known-optimum exclusion check [H002 pp. 18, 22]."
+    ],
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Check solver changes against a known optimum",
+        "evidence": "The team recommends a debug build with assertions and a debug solution to detect exclusion, alongside settings-based regression tests. This is team engineering guidance [H002 pp. 18, 22].",
+        "pages": "pp. 18, 22"
+      }
+    ],
+    "transferable": [
+      "When demonstrating a solver on an interrupted run, show the incumbent, dual bound and gap. The tutorial also shows resuming the same search with optimize [H002 pp. 15–16].",
+      "Card suggestion. For a new constraint type, implement the required feasibility callback first and delegate the tree to SCIP. This applies the handler contract and plugin architecture described in the tutorial [H002 pp. 6–7, 18].",
+      "Card suggestion. Select a constraint handler that exposes the model structure to the solver. The stein27 log illustrates this opportunity through presolve upgrades of generic linear rows [H002 pp. 6, 13–14].",
+      "Use make OPT=dbg and a known optimum in src/scip/debug.h to catch code that cuts it off. Give the new plugin an explicit registration entry and expose its frequency and priority for comparisons [H002 pp. 18–19].",
+      "For a reproducible component comparison, put instance lists and settings in separate files, run make TEST=mytestset SETTINGS=mysettings test, then compare the result files with check/allcmpres.sh. The result files record time, nodes and simplex iterations per instance [H002 p. 18].",
+      "Keep one small model across default, component-off and emphasis runs to demonstrate log fields and parameter effects, as the tutorial does with stein27 [H002 pp. 13–16]."
+    ],
+    "coauthors": "Timo Berthold, Ambros M. Gleixner, Stefan Heinz, Thorsten Koch, Yuji Shinano",
+    "quotes": [
+      {
+        "text": "The interaction among them is organized by the core of SCIP.",
+        "page": 6
+      },
+      {
+        "text": "The optimal objective value always has to be 18, but the solution vector may differ.",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "D003",
+    "year": "2013",
+    "title": "Improving Strong Branching by Propagation",
+    "read_level": "partial",
+    "contribution": "Gamrath runs SCIP node propagation before strong-branching LPs, measures per-call changes in a shadow experiment and reports an end-to-end gain for isolated full strong branching [D003 TR pp. 4–7].",
+    "problem_entry": "Trial LP bounds can miss domain reductions from actual child processing [D003 TR p. 4].",
+    "key_idea": "Run ordinary node propagation after adding each temporary branch bound and before solving the trial LP [D003 TR pp. 4–5].",
+    "assumptions": "Integer floor/ceiling disjunction for MILPs with fully solved trial LPs [D003 TR p. 4].",
+    "experiments": "Paired shadow calls using the cutoff, better-bound and same-bound categories on 147 MMM models [D003 TR pp. 5–6]. The sandbox full-strong test solves 97 versus 100 of 168 MMM models [D003 TR p. 7].",
+    "positioning": "Adapts standard strong branching and uses local implications in the style of Savelsbergh's probing [D003 TR pp. 3–4, 6, 8–9].",
+    "writing": "Trial outcome categories motivate up-first ordering and the subsequent end-to-end run [D003 TR pp. 5–7].",
+    "limits_future": "Reliability branching and combinations with cloud or nonchimerical branching are future work [D003 TR p. 7].",
+    "proof_devices": [
+      "Tightened-relaxation bound dominance for optimal trial LPs [D003 TR p. 4].",
+      "Complementary bound after infeasibility and parent interval hull [D003 TR pp. 6–7]. Card note. The two branches together contain every integral solution at the node, so the parent can be restricted to the hull of the two propagated child intervals (derived from [D003 TR pp. 4, 6–7])."
+    ],
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "The distinct evidence here is the earlier sandbox-only end-to-end protocol. It reports results by setting and model without specifying replications, and uses shift 10 for both time and nodes [D003 TR pp. 5, 7, 11]. D004 retains the shared shadow-call method and adds integration tests [D004 pp. 9–13].",
+        "pages": "TR pp. 5, 7, 11"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Card suggestion. Compare predicted and processed child bounds to decide whether trial LPs should reproduce more of node processing. The report motivates its design with that mismatch [D003 TR p. 4].",
+      "Reuse the node propagators in the trial path and count when propagation avoids a trial LP [D003 TR pp. 4–6].",
+      "Measure infeasibility by branching direction and stop a probe after one child proves the complementary branch bound. Reuse common implications when both children survive [D003 TR pp. 6–7].",
+      "Run a shadow comparison on the same search states and classify trials by what changed. Report the common-solved comparison and timeout rows alongside the aggregate [D003 TR pp. 5–7, 11–14].",
+      "Card suggestion. Report trial time and LP effort by outcome to show where a change adds or saves work. The paired experiment's categories and Table 1 illustrate the comparison [D003 TR pp. 5–6]."
+    ],
+    "coauthors": "None. Gerald Gamrath is the sole author.",
+    "quotes": [
+      {
+        "text": "The only difference to “standard” strong branching is that domain propagation is performed before solving the LP.",
+        "page": 4
+      },
+      {
+        "text": "With this improvement, probing preprocessing is performed as a side product of SBDP.",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "H003",
+    "year": "2014",
+    "title": "SCIP-Jack - A massively parallel STP solver",
+    "read_level": "partial",
+    "contribution": "The team ports the Jack-III Steiner formulation and specialized routines to SCIP, adapts the solver to related models through transformations, and uses UG-based parallel search to attack open SteinLib instances [H003 pp. 3–15].",
+    "problem_entry": "Revisit the Jack-III code and Steiner formulation for the DIMACS challenge using a modern shared solver and parallel infrastructure [H003 pp. 3–4, 14].",
+    "key_idea": "Port specialized graph routines as plugins, use SCIP's search, and link with the UG-based parallel extensions [H003 pp. 4–5, 14].",
+    "assumptions": "Binary directed cuts on rooted Steiner arborescences, with graph or objective transformations for variants and separate treatment of reductions and heuristics [H003 pp. 4, 6–14]. The Group Steiner transformation deployed by Duin, Volgenant and S. Voß [26] uses one artificial terminal per group and high-cost connecting edges [H003 pp. 13, 15, 17].",
+    "experiments": "Sequential DIMACS benchmark on pinned SCIP/SoPlex builds [H003 p. 6], including all five smaller ACTMOD instances solved without branching [H003 p. 12]. The parallel open-PUC record campaign uses CPLEX 12.6 and intermediate builds, with conflicting improvement totals [H003 pp. 14–15].",
+    "positioning": "Builds on Koch and Martin's directed model and Jack-III routines, SCIP's existing tree and UG's existing distributed search [H003 pp. 4–5, 14–17].",
+    "writing": "The paper pairs formulation and transformation descriptions with the associated benchmark and failure modes [H003 pp. 3, 6–14].",
+    "limits_future": "Memory and missing structural heuristics limit some variants. Work in progress includes a degree-aware heuristic and recombination [H003 pp. 5–6, 7–9, 13].",
+    "proof_devices": [
+      "Tree–arborescence correspondence and a constraint handler that checks candidate feasibility and reuses Jack-III's directed-cut separation [H003 pp. 4–5].",
+      "Solution and objective maps for grid, node-weight and prize-collecting transformations [H003 pp. 7–12].",
+      "Artificial-root cardinality row and explicit local-cut transfer on distributed handoff [H003 pp. 10, 14]."
+    ],
+    "method_links": [],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Transfer local cuts with distributed search nodes",
+        "evidence": "The team reused UG's scheduler and SCIP's specialized plugins, and carried local cuts with handed-off Steiner nodes in addition to the kind of bound information used in general MIP. Team integration evidence [H003 p. 14].",
+        "pages": "p. 14"
+      }
+    ],
+    "transferable": [
+      "When porting a legacy solver, keep the model and specialized routines as plugins, then let the maintained solver provide cut storage, cut aging and the tree [H003 pp. 4–5].",
+      "Card suggestion. Compare exact reformulations by transformed size and by the structure that the solver can exploit. Table 4 compares terminal counts under the two transformations, and the report describes the ACTMOD and ACTMODPC behavior in SCIP-Jack [H003 pp. 11–12].",
+      "Card suggestion. When distributing a custom constraint handler's subproblems, check which local inequalities the receiver needs. SCIP-Jack transfers local cuts with the node [H003 p. 14].",
+      "Card suggestion. Report memory failures and cases without incumbents by variant, and distinguish an open-instance record campaign from a fixed-configuration benchmark. The report supplies examples of each [H003 pp. 8–9, 13–15, 17, 26].",
+      "Document an input transformation with the objective mapping and the backend components each new variant can safely use [H003 pp. 6–13]."
+    ],
+    "coauthors": "Thorsten Koch, Daniel Rehfeldt, Yuji Shinano",
+    "quotes": [
+      {
+        "text": "For general MIP, we only transfer bound changes of variables in the default setting.",
+        "page": 14
+      },
+      {
+        "text": "Much remains to be done here, taking into account for example the much stronger reduction techniques deployed by [7].",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "D006",
+    "year": "2015",
+    "title": "Progress in presolving for mixed integer programming",
+    "read_level": "partial",
+    "contribution": "The team implements three SCIP presolve reductions based on singleton columns, dominance and connected components, and measures their joint effect on supply-chain and general MIPs [D006 TR pp. 3–4, 16–19].",
+    "problem_entry": "Presolve ablations and partner supply-chain models motivate further generic reductions [D006 TR pp. 4, 16, 18].",
+    "key_idea": "Exploit singleton support, column dominance and disconnected row support with three SCIP presolve reductions [D006 TR pp. 3–6, 8–16].",
+    "assumptions": "Linear minimization with nonnegative lower bounds, continuous singleton columns, same-type dominance pairs, binary conflicts and row support within each component [D006 TR pp. 4–6, 13–15].",
+    "experiments": "Basic versus advanced presolve with restarts off [D006 TR p. 16] on 41 supply-chain models, labelled scm in Table 1 and snp-* in Table 2 [D006 TR pp. 18, 24]. The 39 affected MMM cases go from 299.4 to 235.9 s shifted mean time [D006 TR p. 18]. On the 129 untouched MMM cases, shifted solve time stays nearly unchanged at 346.4 versus 346.6 s [D006 TR p. 18].",
+    "positioning": "Extends prior column dominance and uses existing row activity bounds, conflict graphs and DFS [D006 TR pp. 4, 7–9, 13–15, 20–22].",
+    "writing": "Knapsack example and dominance boundary cases give way to proofs, matrix pictures and affected-instance benchmark tables [D006 TR pp. 5–8, 15–18].",
+    "limits_future": "The benchmark measures the joint solve-time effect, and the yield depends on model structure [D006 TR pp. 16–19]. Hitting a component node cap incurs a lossy merge back [D006 TR pp. 15–16].",
+    "proof_devices": [
+      "Sorted fractional-knapsack exchange and conservative row activities for singleton stuffing [D006 TR pp. 5–6].",
+      "Dominance exchange and endpoint disjunction, with monotone conditional activities and finite alternative fixing tests [D006 TR pp. 6–13]. Card note. The real-valued transfer stated in Lemma 1 requires an integral α for integer pairs. Theorem 1's endpoint transfer is integral under integral endpoint bounds [D006 TR pp. 6–8].",
+      "Conflict-literal exclusions with dominance for binary fixings [D006 TR p. 13].",
+      "Row-support path construction and linear-time DFS for decomposition [D006 TR pp. 14–15].",
+      "Optimality-preserving removal of solved components and retention of larger ones for whole-model bounds. Reaching the per-component node cap triggers a merge back with substantial information loss [D006 TR pp. 14–16]."
+    ],
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "The team starts with partner supply-chain instances, implements generic MIP reductions and checks both affected and untouched public MMM subsets [D006 TR pp. 16–19].",
+        "pages": "TR pp. 16–19"
+      },
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Disabling restarts prevents presolve re-entry, while separate reduction and total-time results distinguish immediate action from end-to-end effect [D006 TR pp. 16, 18, 23].",
+        "pages": "TR pp. 16, 18, 23"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Dominating-column presolve reuses conflict information extracted in preceding rounds to add binary fixes [D006 TR p. 13].",
+        "pages": "TR p. 13"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Keep whole-model bounds during component presolve",
+        "evidence": "The team solves easy disconnected components to optimality during presolve and keeps larger ones in the main solve so it can report whole-model bounds [D006 TR p. 15]. Reaching the component node cap triggers a merge back that typically loses most of the subsolve's information [D006 TR pp. 15–16].",
+        "pages": "TR pp. 14–16"
+      }
+    ],
+    "transferable": [
+      "Look for redundant or separable structure after early presolve rounds as well as in the input matrix [D006 TR pp. 14–15].",
+      "Use shared data structures for reductions that inspect the same columns and schedule the extra work conservatively, as in the SCIP implementation [D006 TR p. 16].",
+      "Card suggestion. Specify whether a dominance reduction preserves every feasible point or guarantees at least one optimum. Theorem 2 and the fixing corollaries give guarantees for at least one optimum [D006 TR pp. 10–13].",
+      "Use row-local activity bounds in the singleton stuffing scan to fix candidates without auxiliary LPs [D006 TR pp. 5–6].",
+      "Solve only easy components in presolve and keep larger components in the main solve to obtain whole-model bounds [D006 TR p. 15]. Use the per-component node cap as a fallback and tune the caps to avoid losing most of the subsolve's information on merge back [D006 TR pp. 15–16].",
+      "Switch off presolve re-entry for an initial presolve comparison, and report driver models, affected public instances and untouched public instances together [D006 TR pp. 16–18].",
+      "Plot post-presolve matrix blocks and add independent-component and individual-reduction counters beside end-to-end timing [D006 TR pp. 15–18, 23–24]."
+    ],
+    "coauthors": "Thorsten Koch, Alexander Martin, Matthias Miltenberger, Dieter Weninger",
+    "quotes": [
+      {
+        "text": "The stuffing algorithm is implemented within the dominated columns presolver, because it makes use of the same data structures.",
+        "page": 16
+      },
+      {
+        "text": "Restarts were disabled to prevent further calls of presolvers during the solving process, thereby ensuring an unbiased comparison of the methods.",
+        "page": 16
+      }
+    ]
+  }
+]

@@ -1,0 +1,169 @@
+[
+  {
+    "id": "D007",
+    "year": "2015",
+    "title": "Reoptimization Techniques for MIP Solvers",
+    "read_level": "full",
+    "contribution": "The team implements frontier replay, reversible dual fixings and tree compression for sequences of mixed-binary programs in SCIP (TR pp. 7–13, 16).",
+    "problem_entry": "GCG pricing repeatedly changes objectives, and ship routing excludes previously computed solutions in a sequence that is only known as it runs (TR pp. 3–4, 6–7).",
+    "key_idea": "Replay the nonpermanently pruned frontier, revalidate old solutions where necessary, and restore dual-pruned regions by a complementary logic-or (TR pp. 7–10, 16).",
+    "assumptions": "LP-based mixed-binary minimization with objective edits or a shrinking feasible region, using disjoint binary fixing sets to partition a node (TR pp. 5–8).",
+    "proof_devices": [
+      "Theorem 2 partitions a binary node into the all-fixings case and the complementary logic-or case, which covers every other feasible assignment (TR p. 8).",
+      "Largest representative minimizes information loss over greedy intersections of common fixings, then splits into the chosen representative and its complement (TR pp. 9–10, 12).",
+      "Weak compression retains leaves and constructs a remainder, using repeated complementary splits for one retained leaf when local logic-or constraints exist (TR pp. 10–12).",
+      "In the experiment, reconstruct strong-branching dual reductions (TR pp. 11–12), disable dual presolve and propagation (TR p. 12), and start fresh if the objective cosine is below 0.8 or the frontier exceeds 2,000 nodes (TR p. 12). The cosine threshold default is 0.8 (TR p. 11)."
+    ],
+    "experiments": "SCIP 3.1.0.1 with CPLEX 12.6 and 3,600 s per sequence (TR p. 11), with shifted means using 10 s and 100 nodes (TR p. 12). Tests solve all 47 coloring sequences from a subset of COLOR02/03/04 and all 66 shortest-path sequences (TR pp. 11–12). Table 1 gives 47/38/28 s for plain SCIP, bare replay and TN+LR+WC on coloring, and 55/38/30 s for plain SCIP, bare replay and WC on paths (TR p. 12). Bare replay is ≥5% slower on 11 path sequences (TR p. 12). Plain SCIP's slower count on paths is 60 in Table 1 (TR p. 12) and 59 in Table 3 (TR p. 18). Coloring faster/slower counts for SCIP+TN, bare replay, ReoptSCIP+TN and LR differ between Table 1 (TR p. 12) and Table 2 (TR p. 17).",
+    "positioning": "Extends Hiller–Klug–Witzig frontier continuation to modern MIP, relates it to One-Tree, and distinguishes objective edits from Güzelsoy–Ralphs right-hand-side warm starts (TR p. 4).",
+    "writing": "States the replay failure modes up front, isolates the exact partition in one theorem, then illustrates its chained use and gives solver-loop pseudocode (TR pp. 4, 8, 10–11, 16).",
+    "limits_future": "Re-proving optimality limits the benefit of better incumbents on coloring (TR p. 13). WC alone gives a lower shifted mean time than LR+WC on the path set (TR p. 12). The tests cover two application families (TR p. 11).",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "Replay a frozen pricing sequence to remove feedback from solver-dependent pricing solutions.",
+        "pages": "TR pp. 11–12"
+      },
+      {
+        "method": "Method 6",
+        "relation": "variant",
+        "note": "Retain the previous frontier and store repair information to make objective-dependent pruning reversible.",
+        "pages": "TR pp. 6–8, 16"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "reversible dual reductions",
+        "evidence": "Persist binary fixings behind a dual reduction, restore the complementary region at replay, and gate reuse by similarity and size.",
+        "pages": "TR pp. 8, 11–12, 16"
+      }
+    ],
+    "transferable": [
+      "Reported practice to reuse. Store binary literals for dual fixings and use Theorem 2's complementary logic-or for the exact node partition (TR pp. 8, 16).",
+      "Suggestion based on the paper. Compare bare and compressed replay against cold solves on the same frozen decomposition trace. The paper reports the frozen pricing trace and compares compression settings on it (TR pp. 11–12)."
+    ],
+    "coauthors": "Benjamin Hiller and Jakob Witzig (TR p. 3). The SCIP 3.2 report credits Witzig with the main reoptimization research effort [card H005, p. 26].",
+    "quotes": [
+      {
+        "text": "We apply reoptimization only if the similarity measure is above a certain threshold (per default 0.8), since reoptimizing the search frontier in spite of very different objective functions seems to be not promising.",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "H005",
+    "year": "2016",
+    "title": "The SCIP Optimization Suite 3.2",
+    "read_level": "full",
+    "contribution": "The team documents SCIP 3.2.0 and 3.2.1 (p. 2) and their performance (pp. 24–25). The ledger credits Gamrath with presolving levels, selected primal heuristics, multi-aggregated branching, probing and permutation, and shares buffer-management credit with Hendel and Pfetsch (p. 26).",
+    "problem_entry": "The release adds solver coverage and better controls a growing presolver set by coordinating plugins according to their cost and reduction yield (pp. 1–2, 6).",
+    "key_idea": "Call fast presolvers first and escalate only when progress falls short of the reduction target, using finer checkpoints for expensive work (pp. 6–7).",
+    "assumptions": "Plugin-based constraint integer programming spans linear MIPs and specializations, SOS1, indicators and MINLP; reoptimization is mixed-binary with nested feasible regions (pp. 2–6, 8, 11–16).",
+    "proof_devices": [
+      "Gamrath's presolving levels (p. 26) use whole-tier checks for fast and medium work and per-plugin checks for exhaustive work against presolving/abortfac (p. 6).",
+      "The report credits Gamrath with bound, clique and variable-bound heuristics (p. 26). The bound heuristic solves after fixing to extreme bounds (p. 8). The existing clique and variable-bound heuristics gain revised fixing and propagation, and use LP/rounding before falling back to a sub-SCIP (p. 9).",
+      "The multi-aggregated rule from Gamrath et al. [36] (p. 29) reconstructs candidate disjunctions on eliminated integer affine substitutions and evaluates them by strong branching (p. 10).",
+      "Gamrath's probing extensions (p. 26) attach temporary objective edits to probing nodes for rollback and retain the original objective for propagation because of global conflicts (p. 16).",
+      "SCIP 2.0 already supported permutation during transformation (p. 17). Gamrath's extension (p. 26) adds original-model permutation immediately after reading, with a nonnegative misc/permutationseed set before reading (p. 17).",
+      "Buffer management is jointly credited to Gamrath, Hendel and Pfetsch (p. 26). Allocation-size overflow is checked (pp. 16–17), and clear buffers start zeroed and must be returned zeroed by the caller (p. 17).",
+      "The existing strong-branching LP iteration limit targets at most twice the running average dual-simplex iterations per call, and costly strong branching lowers the fixed reliability threshold (p. 11). Hendel's new relative-error and hypothesis notions (pp. 11, 26) apply after the fixed observation gate. With both active, both must mark a candidate that meets the observation threshold unreliable. Hypothesis reliability is used in an optimality emphasis setting (p. 11)."
+    ],
+    "experiments": "The two-hour MIPLIB 2010 comparison (p. 24) aggregates all 87 cases and shows 70 solves for SCIP 3.2/SoPlex 2.2.0 vs 67 for SCIP 3.1/SoPlex 2.0.0 (p. 25). Fig. 4 shows a 1.24× old-to-new time ratio (p. 25) and the prose says 24% lower time (p. 24). The MINLPLib2 profile uses CPLEX 12.6.2 on all 1,357 instances (p. 25), with 31 more solves reported for SCIP 3.2 and more individual runtime wins for SCIP 3.1 (p. 24).",
+    "positioning": "Release overview links plugins to prior papers, contrasting pre-LP structure-based neighborhoods with RINS, RENS and Local Branching and citing the scheduling niche for multi-aggregated branching (pp. 2, 9–10, 28–29).",
+    "writing": "Feature inventory and implementation sections lead to release benchmarks and a by-feature code contribution ledger (pp. 2–3, 24–26).",
+    "limits_future": "General-integer reoptimization, tree compression and conflict-analysis compatibility are open, and the 87-instance MIPLIB benchmark gives a rough performance picture (pp. 24–26).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Escalate presolving when cheap work misses the target. Check after each exhaustive callback and end that tier as soon as the threshold is met.",
+        "pages": "pp. 6–7, 26"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Documents the general-MIP weakness and scheduling niche of the shipped multi-aggregated branching rule.",
+        "pages": "pp. 10, 26"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Uses the clique table, variable-bound graph and affine eliminations from presolve in Gamrath-credited heuristic and branching plugins.",
+        "pages": "pp. 9–10, 26"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Reported practice to reuse. Check reduction yield at whole-tier and per-exhaustive-plugin boundaries and log which level was reached (pp. 6–7).",
+      "Reported practice to reuse. Attach temporary objective changes to probing nodes for rollback and use the original objective during propagation because of global conflicts (p. 16).",
+      "Reported practice to reuse. Write permuted models to LP files before benchmark runs, as in the MIPLIB 2010 test scripts (pp. 17–18).",
+      "Reported practice to reuse. Record each feature's contributors in a release-report ledger (p. 26)."
+    ],
+    "coauthors": "Tobias Fischer, Tristan Gally, Ambros M. Gleixner, Gregor Hendel, Thorsten Koch, Stephen J. Maher, Matthias Miltenberger, Benjamin Müller, Marc E. Pfetsch, Christian Puchert, Daniel Rehfeldt, Sebastian Schenker, Robert Schwarz, Felipe Serrano, Yuji Shinano, Stefan Vigerske, Dieter Weninger, Michael Winkler, Jonas T. Witt and Jakob Witzig (p. 1).",
+    "quotes": [
+      {
+        "text": "Each presolving round starts with running the fast algorithms and only calls medium and exhaustive ones, if the reductions obtained by presolving so far are not enough to trigger another presolve round.",
+        "page": 6
+      },
+      {
+        "text": "The research described in Section 2.1 was mainly carried out by JW.",
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "D008",
+    "year": "2017",
+    "title": "SCIP-Jack – A solver for STP and variants with parallelization extensions",
+    "read_level": "full",
+    "contribution": "The team integrates Steiner variants into one SCIP-based branch-and-cut application (pp. 2–5, 10–11) with a UG wrapper (p. 26) and reports three new proofs of optimality and 16 other improved solutions on PUC (pp. 26–27).",
+    "problem_entry": "The DIMACS Challenge prompted a modern implementation of Jack-III and a class solver spanning related network models, including benchmarks resistant to reductions (pp. 1–4, 8–9).",
+    "key_idea": "Transform variants to a directed arborescence with optional side constraints, retain specialized plugins and reuse SCIP and UG infrastructure (pp. 3–5, 10–11, 26).",
+    "assumptions": "Nonnegative classical graph costs, binary directed arc decisions and variant-specific conditions for node/terminal prizes, degree limits and arc budgets that determine valid reductions (pp. 1, 3, 10–11, 14–24).",
+    "proof_devices": [
+      "Orientation and projection yield bijections and objective identities for node-weighted, rooted and unrooted prize-collecting, and maximum-weight variants (pp. 14–19, 31–32). The prior rooted transformation is credited to Rehfeldt and Koch (pp. 16, 30).",
+      "Unrooted prize collecting uses one canonical artificial-root arc (pp. 16–17). The maximum-weight transformation introduces terminal copies for positive nodes (p. 19).",
+      "The code reuses Jack-III's model separation with SCIP filtering and aging (p. 4). Graph-aware propagation applies earlier dual-ascent criteria (p. 4), and strong duality gives the dual-ascent bound for the initial cut LP (p. 5).",
+      "LP-weighted shortest paths uses 100/50/15 starting vertices by call site (p. 5). The prune heuristic protects a seed tree (p. 6). Recombination uses a pool of at most 50 solutions (p. 6) and a maximum of ten runs per invocation (p. 7).",
+      "The team's wrapper registers the sequential plugins. The UG infrastructure referenced to Shinano et al. provides ramp-up, load balancing and checkpoint/restart (pp. 26, 30–31)."
+    ],
+    "experiments": "SCIP 3.2.1 development build/SoPlex 2.2.1 with a two-hour cap and shifts of 1 s and 10 nodes, on which I640 solves 78/100 and PUC 8/50 (p. 8). SCIP-Jack takes 104.5 s on e18 (p. 34). On the six LP-engine swap sets CPLEX 12.6 raises solves from 103 to 124 and lowers the shifted mean from 866.5 to 501.0 s (p. 25). The standalone and swap SoPlex counts for vienna-i-simple are 69 (p. 8) and 68 (p. 25). Distributed PUC runs give three new proofs of optimality and 16 other best-known solution improvements (pp. 26–27).",
+    "positioning": "Retains Koch–Martin's Jack-III model and separation, updates problem-specific reductions and compares to both the DIMACS predecessor and faster classical specialized solvers (pp. 3–6, 9–12).",
+    "writing": "Organizes the argument around three migrations, pairs transformations with equivalence lemmata and case results, and appends per-instance presolve and solve measurements (pp. 2, 10–11, 14–20, 26, 31–33).",
+    "limits_future": "Hanan-grid growth, memory and gap failures on the hardest variants, and a remaining speed gap to the leading specialized STP solver motivate improved branching, reductions and heuristics (pp. 10, 12–15, 23–24, 28).",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "Swap just the LP backend on variant sets where graph presolve leaves substantial work, alongside full-suite runs.",
+        "pages": "pp. 24–25"
+      },
+      {
+        "method": "Method 6",
+        "relation": "variant",
+        "note": "Reuse LP arc values in primal construction and dual-ascent output in both the initial LP and primal search. This is team practice.",
+        "pages": "pp. 5–6"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "canonicalize graph variants for a shared backend",
+        "evidence": "Combine an explicit solution decoder and objective identity with unique gadget encodings, and benchmark the cost of the chosen representation.",
+        "pages": "pp. 14–20, 31–32"
+      }
+    ],
+    "transferable": [
+      "Reported practice to reuse. Seed the initial cut LP from dual ascent and start a primal search from its zero-reduced-cost graph (pp. 5–6).",
+      "Suggestion based on the paper. Tabulate valid routines by variant and report original vs presolved sizes with times (pp. 10–11, 32–33).",
+      "Suggestion based on the paper. Reuse the exact sequential plugin set through a parallel wrapper and track first proofs and improved incumbents against dated reference values (pp. 26–27)."
+    ],
+    "coauthors": "Thorsten Koch, Stephen J. Maher, Daniel Rehfeldt and Yuji Shinano (p. 1). The SCIP 3.2 ledger lists Rehfeldt as principal contributor and Gamrath among the contributors [card H005, p. 26]. The manuscript points to Rehfeldt's master's thesis [16] for the reduction package (pp. 4, 29, 32), credits the prior rooted prize-collecting transformation to Rehfeldt and Koch [39] (pp. 16, 30), and cites Shinano et al. [44–46] for the UG-based parallel solvers and the earlier ParaSCIP scale experiment (pp. 26, 30–31).",
+    "quotes": [
+      {
+        "text": "This glue code consists of an additional class with a function that issues calls to include all SCIP plugins required for the sequential version of the code.",
+        "page": 26
+      }
+    ]
+  }
+]

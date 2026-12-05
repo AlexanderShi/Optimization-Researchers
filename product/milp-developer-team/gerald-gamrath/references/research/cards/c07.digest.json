@@ -1,0 +1,116 @@
+[
+  {
+    "id": "D012",
+    "year": "2021",
+    "title": "MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library",
+    "read_level": "full",
+    "contribution": "The MIPLIB committee used mixed-integer selection models (p. 24) to construct a 1,065-instance collection and 240-instance benchmark from 5,721 submissions (p. 1), with Gamrath credited as a committee member (p. 2, n. 2) and submitter of 76 new instances after cleanup (p. 8, Table 1).",
+    "problem_entry": "Solver progress reduced the challenge of the 87-instance MIPLIB 2010 benchmark (p. 2), prompting a wider collection and a runtime-budgeted benchmark for general-purpose solver comparisons (pp. 3, 35).",
+    "key_idea": "Maximize within-family diversity (pp. 26–28) before balancing the collection across feature clusterings (pp. 29–31), then add solver-specific performance clusterings (pp. 33–35) and a bonus for virtual-best hardness (p. 36).",
+    "assumptions": "Model groups track common formulations (p. 11), and the feature model uses rational ranged MILPs (p. 13). Benchmark eligibility excludes indicators, limits numerics and size and requires a 4 h solve by at least one solver and at least 10 s for half the solvers (p. 25, Definition 2).",
+    "proof_devices": [
+      "SCIP 5.0 fixed-point trivial presolve (p. 13), row and objective normalization and 11 feature groups (p. 14), first-applicable row classification (p. 17) and maximum-area-score GCG 3.0 features (pp. 18–19).",
+      "Existing GMP original-model primal validation (p. 22), revised cancellation-aware scaled row tolerance 10⁻⁵ and retained absolute integrality tolerance 10⁻⁴ (p. 23), followed by IPET [27] log and primal–dual consistency checks (p. 23).",
+      "Max-min pairwise diversity with at least one benchmark-suitable instance in each applicable group (pp. 26–27), using a distance-bounded big-M and binary-product linearization (p. 27).",
+      "Dissimilarity-weighted cluster balance with ±50% bands and small/large-cluster exceptions (pp. 29–31), plus duplicate, family and provenance constraints (p. 31) and composition caps (p. 32).",
+      "Three performance clusterings per solver (p. 33) with distinguished timeout classes (p. 34), stricter model-group caps and a 32-day budget with a 2 h cap per solver-median time (p. 35), and a virtual-best hardness bonus (p. 36)."
+    ],
+    "experiments": "Eight named solvers ran on 5,721 submissions under a 4 h limit (p. 20), with independent consistency checks (pp. 22–23). The authors report collection-size sensitivity to balance tolerance (p. 33), feature-neighbor overlap including a check that omits NEOS (p. 37), and virtual-solver difficulty across the 2010 and 2017 benchmarks (pp. 38–40). They compare CDFs for the 240 selected and 499 eligible instances (pp. 40–41).",
+    "positioning": "Preserves MIPLIB 2010's collection/benchmark distinction (p. 42), formalizes the previously manual selection process (p. 3), and extends Hooker's view of test-set choice as experimental design (p. 5). It cites Achterberg et al. [2] and Gamrath et al. [20] together on presolving (p. 12, refs. pp. 44–45) and Gamrath and Lübbecke for GCG (p. 18, [21], ref. p. 45).",
+    "writing": "Opens with pool, collection and benchmark counts (p. 1), then shows the selection funnel (p. 4), eligibility rules and exclusion counts (pp. 25–26), and the worked drayage example (pp. 27–28).",
+    "limits_future": "General-purpose averages have a different scope from application decisions (p. 3). The benchmark uses a time-capped performance snapshot without variability or scalability measurements (p. 36). The authors propose comparing historical speedups on whole model groups and selected representatives (p. 43).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The committee begins with a public library (p. 2) and distinguishes the general benchmark from model classes and criteria needed for application-specific solver choice (p. 3).",
+        "pages": "pp. 2–3"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Repair a benchmark by re-solving its selection model",
+        "evidence": "The committee identifies two newly detected numerical cases (p. 43) and uses a benchmark MIP variant to make a minimal replacement while preserving balance (pp. 43–44).",
+        "pages": "pp. 43–44"
+      }
+    ],
+    "transferable": [
+      "Keep the distributed formulation for timed runs and use a fixed-point trivial presolve for feature extraction (pp. 12–13).",
+      "Audit feature proximity after removing cases whose family labels were inferred from those features (p. 37).",
+      "Stratify by absolute time, relative time and common time bins (pp. 33–34), with distinct timeout cohorts (p. 34) and a runtime budget (p. 35).",
+      "Run original-model primal validation and cross-solver primal-versus-dual checks before admitting numerical cases to a performance set (pp. 22–26).",
+      "Publish selection models and versioned data (pp. 41–42). The committee's benchmark repair demonstrates how reusing the model can preserve balance (pp. 43–44)."
+    ],
+    "coauthors": "Ambros Gleixner, Gregor Hendel, Tobias Achterberg, Michael Bastubbe, Timo Berthold, Philipp Christophel, Kati Jarck, Thorsten Koch, Jeff Linderoth, Marco Lübbecke, Hans D. Mittelmann, Derya Ozyurt, Ted K. Ralphs, Domenico Salvagnin, Yuji Shinano",
+    "quotes": [
+      {
+        "text": "It is important to emphasize that it only checks feasibility of a given solution, it cannot check optimality in general.",
+        "page": 22
+      },
+      {
+        "text": "The performance data is only a snapshot of current algorithms.",
+        "page": 36
+      }
+    ]
+  },
+  {
+    "id": "D013",
+    "year": "2023",
+    "title": "Enabling Research through the SCIP Optimization Suite 8.0",
+    "read_level": "full",
+    "contribution": "The arXiv v1 article coauthored by Gamrath (p. 1) describes the SCIP Suite's plugin architecture and extensions (p. 3) and reports 7.0-to-8.0 shifted geometric mean time ratios of 1.17 for the retained MILP and MINLP samples (p. 5, Tables 1–2, all).",
+    "problem_entry": "Show how a production solver supports extension and experimentation (pp. 2–3), using cases such as original-model feasibility violations caused by explicit nonlinear reformulation, reported on 7% of MINLPLib instances (p. 7).",
+    "key_idea": "Build around the existing branch-cut-and-price engine and plugin interfaces (p. 3), defining basic nonlinear operator semantics via expression handlers (p. 6) and high-level structure detection and use via nonlinear handlers (p. 8).",
+    "assumptions": "CIPs reduce to an LP or NLP after integer fixing and SCIP's MINLP form assumes known algebraic expressions (p. 2). Symmetry detection preserves the formulation (p. 10). PADM needs linking variables only and DPS linking constraints only (p. 12).",
+    "proof_devices": [
+      "Expression-handler callbacks in the expression DAG (p. 6), implicit extended formulations that retain original constraint information and avoid branching on introduced auxiliaries (pp. 7–8), and nonlinear handlers with a default propagation and estimation fallback (p. 8).",
+      "Existing lexicographic symmetry handlers and orbital fixing, new leader–orbit SST cuts citing Salvagnin [54] and Liberti–Ostrowski [36], and optional combination with suborbitopes (p. 11, refs. pp. 23–24). Symresack cover separation becomes linear by exploiting path/cycle components, building on Hojny–Pfetsch's component-merging observation [28] (p. 11, ref. p. 22).",
+      "PADM linking-variable penalties, introduced in 7.0 citing Geißler et al. [25] and Schewe, Schmidt and Weninger [55], with original-objective improvement added in 8.0 (p. 12, refs. pp. 22, 24). New DPS [8] splits linking-row sides, preserves their sum, minimizes a slack penalty and can recover the original objective after feasibility (pp. 12–13).",
+      "Existing PaPILO transaction validation and deterministic reduction order. New LP dual and basis postsolve enables optional use in SoPlex 6.0, where the prior presolver stays default (p. 13).",
+      "GCG classifies constraints and variables before detection (p. 15). Detector plugins assign master or block roles while working on existing partial or complete decompositions that may be empty (pp. 14–15). GCG 3.5 adds strong-branching-based candidate selection, citing Gaul [24] (p. 15, ref. p. 22). SCIP-Jack separates directed Steiner cuts by specialized max flow, citing Rehfeldt [49] (p. 17, ref. p. 24)."
+    ],
+    "experiments": "SCIP 8.0 vs 7.0 uses five seeds, 7,200 s, one thread and shifted geometric means with 1 s and 100-node shifts (p. 4). The nonlinear study uses 1,678 MINLPLib models, two extra permutations, a 1 h limit and explicit failure and infeasible-incumbent counts across 5,034 runs per arm (p. 9). Extension comparisons cover SCIP-SDP (p. 16) and SCIP-Jack (p. 17).",
+    "positioning": "Cites Achterberg [1] and independent research users (p. 3) and refers details to the 8.0 report [8] (pp. 3–4). Credits SST cuts to Salvagnin [54] and Liberti–Ostrowski [36] and the symresack observation to Hojny–Pfetsch [28] (p. 11, refs. pp. 22–24). Cites Geißler et al. [25] and Schewe, Schmidt and Weninger [55] for PADM, dating the first SCIP implementation to 7.0, and cites the 7.0 report [23] for user decompositions (p. 12, refs. pp. 22, 24). Cites Gamrath and Lübbecke for the early GCG work (p. 2, [21]) and Gaul for the new candidate selection (p. 15, [24]).",
+    "writing": "Release tables precede the component examples (pp. 4–6). The nonlinear section presents motivation and the expression-handler design (p. 6), then the exponential reformulation failure (p. 7), extended formulations and nonlinear handlers (pp. 7–8), and solve, failure and gap measures (pp. 8–10). The SDP tolerance caveat precedes the table discussion (p. 16).",
+    "limits_future": "The release comparison changes SCIP, SoPlex and PaPILO together (p. 4). The narrower study also changes nonlinear symmetry detection and uses MINLPLib, which overrepresents some models (p. 9). The SDP comparison used relaxed tolerances (p. 16).",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "variant",
+        "note": "Collective release evidence (pp. 4–5) and a narrower same-base-build comparison that also changes nonlinear symmetry detection (p. 9). The authors propose common external presolve for isolating later solver behavior (p. 13).",
+        "pages": "pp. 4–5, 9, 13"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Collective evidence from release tables with hard and affected subsets and differential timeouts (pp. 4–5), and PaPILO shipping as an option in SoPlex while the prior presolver remains default (p. 13).",
+        "pages": "pp. 4–5, 13"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Validate parallel presolve reductions at serial commit",
+        "evidence": "The article describes the existing PaPILO design. Parallel presolvers return reduction transactions and the core validates each against the updated problem before applying it in deterministic order (p. 13).",
+        "pages": "p. 13"
+      }
+    ],
+    "transferable": [
+      "Reader suggestion: use the nonlinear redesign as a template for preserving an original-to-relaxed mapping when future reformulations need to respond to an original feasibility failure (pp. 7–8).",
+      "Authors' proposed use: generate common presolved inputs with standalone PaPILO for comparisons of behavior after presolve (p. 13).",
+      "Return parallel presolve proposals to a deterministic commit loop with validity checks against the current problem (p. 13).",
+      "Report both-solved and differential-timeout rows alongside difficulty bands, as in the release tables (pp. 4–5).",
+      "Count original-model infeasibility separately from bound mismatches, aborts and failure to terminate at the limit (p. 9)."
+    ],
+    "coauthors": "Ksenia Bestuzheva, Mathieu Besançon, Wei-Kun Chen, Antonia Chmiela, Tim Donkiewicz, Jasper van Doornmalen, Leon Eifler, Oliver Gaul, Ambros Gleixner, Leona Gottwald, Christoph Graczyk, Katrin Halbig, Alexander Hoen, Christopher Hojny, Rolf van der Hulst, Thorsten Koch, Marco Lübbecke, Stephen J. Maher, Frederic Matter, Erik Mühmer, Benjamin Müller, Marc E. Pfetsch, Daniel Rehfeldt, Steffan Schlein, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Boro Sofranac, Mark Turner, Stefan Vigerske, Fabian Wegscheider, Philipp Wellner, Dieter Weninger, Jakob Witzig",
+    "quotes": [
+      {
+        "text": "The time comparison visualizes what has been observed in Table 3: the new version solves more instances, but can be slower.",
+        "page": 10
+      },
+      {
+        "text": "Instead of applying results immediately, presolvers return their reductions to the core, where they are applied in a deterministic, sequential order.",
+        "page": 13
+      }
+    ]
+  }
+]

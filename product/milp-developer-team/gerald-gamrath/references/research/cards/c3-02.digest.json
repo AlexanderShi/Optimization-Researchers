@@ -1,0 +1,90 @@
+[
+  {
+    "id": "H004",
+    "year": "2015",
+    "title": "Structure-Based Primal Heuristics for Mixed Integer Programming",
+    "read_level": "full",
+    "contribution": "In ZIB Report 15-26 [H004 TR p. 1], Gamrath, Berthold, Heinz, and Winkler [H004 TR p. 3] introduce two SCIP root start heuristics that choose fixings using the clique table or variable-bound graph, then solve a reduced LP or sub-MIP [H004 TR pp. 7–14].",
+    "problem_entry": "Early incumbents improve pruning, but generic MILP input carries little explicit application structure and extra LNS fixings can eliminate feasible or improving solutions [H004 TR pp. 4–5].",
+    "key_idea": "Choose fixings by predicted propagation from presolve structures before an incumbent or root LP solution is required, then solve and round the reduced LP or run a budgeted sub-MIP [H004 TR pp. 4, 7–9].",
+    "assumptions": "Linear MIP with integer variables and possibly infinite bounds [H004 TR p. 3], at-most-one relations on binary literals and a directed graph of dependencies between individual lower and upper bounds [H004 TR p. 6].",
+    "proof_devices": [
+      "Clique-subset closure guarantees a binary partition with singleton fallback, and a selected literal fixed to one forces its peers to zero [H004 TR pp. 6, 9–10].",
+      "Break cycles for an almost topological order [H004 TR p. 9]. Algorithm 3 fixes to the represented bound when `tighten = false` and to the opposite bound when `tighten = true` [H004 TR pp. 11–12]. Variants 1 and 2 use `obj = false` [H004 TR p. 11]. Variants 3 and 4 use `obj = true` to accept only objective-worst or objective-best endpoints, respectively [H004 TR pp. 11–12].",
+      "Use default SCIP propagators for up to two rounds per trial fixing [H004 TR p. 13]. At the first backtrack [H004 TR p. 7], undo the last fixing and its reductions, exclude the failed endpoint and propagate again before leaving the fixing phase [H004 TR pp. 7–8].",
+      "Gate the reduced LP at 30% of integer variables fixed [H004 TR p. 13]. Use fast presolve, inference branching, no separation, no recursive LNS or strong branching, and cap sub-MIP search at 5,000 nodes [H004 TR p. 13] and 500 stalling nodes [H004 TR p. 13]. An incumbent triggers a 1% improvement requirement [H004 TR p. 13]."
+    ],
+    "experiments": "SCIP 3.1.1 [H004 TR p. 11] with SoPlex 2.0.1 [H004 TR p. 11] on 495 MMMC models after deduplication and numerical exclusions [H004 TR p. 11]. With other heuristics off, the pair finds a solution on 176 of its 309 affected models [H004 TR p. 13]. It uses 5.80% of presolve-plus-root time on that subset [H004 TR p. 13] and 0.30% on its unaffected subset [H004 TR pp. 13–14]. Across the full MMMC set, 305 versus 300 models solve to optimality with both plugins added to defaults versus defaults alone [H004 TR p. 14]. On the 299 jointly optimal models [H004 TR p. 14], the shifted geometric mean solve time falls from 66.0 to 63.0 s [H004 TR p. 14].",
+    "positioning": "Cites Berthold and Hendel for earlier fix-and-propagate diving and Berthold for LP-based RENS [H004 TR pp. 4, 7, 15]. Discusses RINS by Danna, Rothberg, and Le Pape [H004 TR pp. 5, 15] [D002 TR pp. 24, 31]. Same-team follow-up D010 extends the study [D010 TR pp. 3–5].",
+    "writing": "A shared algorithm precedes the two fixing policies [H004 TR pp. 7–12], and separate tables explain local success and overhead versus end-to-end improvement [H004 TR pp. 13–14].",
+    "limits_future": "Root-only because LNS costs more than lighter heuristics [H004 TR pp. 11, 13]. Success depends on the fixing gate, propagation and the limited neighborhood solve [H004 TR pp. 7–8, 13]. The authors announce both plugins for the next SCIP release [H004 TR p. 14].",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Use this TR for the earlier gate-specific overhead split, including the 0.30% joint share of presolve-plus-root time on unaffected models [H004 TR pp. 13–14]. Shared design and integrated results stay linked on D010 [D010 TR pp. 8–11, 24–27].",
+        "pages": "TR pp. 13–14"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Plug structure-specific fixing policies into a shared root-start pipeline with an integer-fixing gate before reduced-LP work [H004 TR pp. 7–8, 13].",
+      "Measure reach and cost separately on each policy's affected and unaffected subsets before testing under defaults [H004 TR pp. 13–14]."
+    ],
+    "coauthors": "Timo Berthold, Stefan Heinz, Michael Winkler [H004 TR p. 3]",
+    "quotes": [
+      {
+        "text": "After the first backtrack, we stop the fixing process in order to avoid too much effort being spent by repeated backtracking.",
+        "page": 7
+      },
+      {
+        "text": "Note that the classification is done individually for all three variants and the sets of affected instances differ significantly so that the times should not be compared directly.",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "D009",
+    "year": "2018",
+    "title": "Measuring the Impact of Branching Rules for Mixed-Integer Programming",
+    "read_level": "partial",
+    "contribution": "In ZIB Report 17-34 [D009 TR p. 1], Gamrath and Schubert [D009 TR p. 3] define a fair node count to account for strong-branching cutoffs and reductions and apply it to common SCIP rules [D009 TR pp. 3–7].",
+    "problem_entry": "Reported tree size can reward work done during candidate evaluation, taken to the extreme of solving a sub-MIP and recording only the root [D009 TR pp. 3–4].",
+    "key_idea": "Emulate a variable-returning branching oracle by charging the explicit splits needed to expose hidden strong-branching events and control other side-effects in the experiment [D009 TR pp. 4–6].",
+    "assumptions": "LP-based MILP search with binary splits on fractional integer variables and a known optimal objective used as cutoff in the benchmark [D009 TR pp. 5–6].",
+    "proof_devices": [
+      "The report describes adding two nodes per strong-branching cutoff [D009 TR p. 5] and, per domain reduction, one for a surviving child already created or two for a bound applied at the current node [D009 TR p. 5]. Thesis Lemma 2.1 formalizes both formulas for a rule with only these two side-effects and no other solver interactions [H012 pp. 62–63]. The thesis identifies SCIP with the current-node convention [H012 p. 63].",
+      "Providing the optimal cutoff, disabling primal heuristics, and suppressing conflicts from temporary strong-branching children reduces interactions outside the correction [D009 TR pp. 5–6].",
+      "Derived validation: reported nodes plus twice the sum of domain reductions and cutoffs reproduces all 936 Appendix A fair-node counts [D009 TR pp. 8–29]."
+    ],
+    "experiments": "Six SCIP branching rules [D009 TR pp. 6–7] on 156 jointly solved MMMC instances requiring some branching [D009 TR p. 6], with an eight-hour limit [D009 TR p. 6] and shifted geometric means with shift 10 [D009 TR p. 6]. On this subset, FSB reduces fair nodes by 59% versus PCB [D009 TR p. 6], and its side-effects further reduce its count by 84% relative to its fair count [D009 TR p. 6]. For FSBDP versus FSB, the prose reports 5% fewer raw nodes [D009 TR p. 6] and about 1% fewer fair nodes [D009 TR p. 6]. Derived from Table 1, these reductions are 6.13% [D009 TR p. 6] and 1.14% [D009 TR p. 6], respectively. Hybrid has the fastest mean, 34.20 s [D009 TR p. 6].",
+    "positioning": "Applies the joint measure to existing rules, including Achterberg, Koch, and Martin's reliability branching, Achterberg and Berthold's hybrid branching, and Gamrath's propagation variant [D009 TR pp. 6–7]. Thesis Chapter 2 extends the joint work [H012 pp. 13, 53, 60–68].",
+    "writing": "An extreme counterexample precedes Figure 1, which compares solver conventions for the same one-sided strong-branching infeasibility, a domain reduction [D009 TR pp. 3–5]. Aggregate and per-instance tables publish the adjustment counters [D009 TR pp. 6, 8–29].",
+    "limits_future": "The correction targets specified strong-branching events and is a companion to raw nodes and time [D009 TR pp. 5–7]. Jointly solved cases support node comparisons [D009 TR pp. 4, 6]. General constraint branching is suggested without an experiment [D009 TR p. 6].",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Appendix A covers 156 instances [D009 TR pp. 8–29]. Thesis Table B.1 reprints 153 of them and omits FSBDP [H012 pp. 53, 65–66, 266–269]. Both tables show the 30n20b8 reversal after 552 strong-branching domain reductions [D009 TR p. 8] [H012 p. 266]. This link captures the additional FSBDP results and the three additional instances mcf2, neos-1058477, and neos-1337489 [D009 TR pp. 8–29] [H012 pp. 266–269]. The formal argument and aggregate evidence stay linked on H012 [H012 pp. 60–68].",
+        "pages": "TR pp. 8–29"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Use a known optimum as cutoff and suppress competing incumbent and conflict interactions to isolate the effect of branching decisions [D009 TR pp. 5–6].",
+      "Draw the trees produced by each solver convention for the same one-sided strong-branching infeasibility before defining the domain-reduction adjustment [D009 TR pp. 4–5].",
+      "Suggested audit: reconstruct fair nodes before aggregation and inspect instances where raw and fair counts rank the two rules differently [D009 TR pp. 5–6, 8–29]."
+    ],
+    "coauthors": "Christoph Schubert [D009 TR p. 3]",
+    "quotes": [
+      {
+        "text": "When comparing node numbers between different branching rules, we must only take into account instances solved to optimality within the time limit by all of the rules.",
+        "page": 4
+      },
+      {
+        "text": "It is based on the notion of a branching oracle, which, given the current LP solution, does nothing else than returning a variable to branch on.",
+        "page": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "H001",
+    "year": "2010",
+    "title": "Generic Branch-Cut-and-Price",
+    "read_level": "partial",
+    "contribution": "Gamrath develops the GCG add-on for generic branch-cut-and-price (pp. 8, 33, 131), adds the pricing-solver concept to the project (p. 54), and reports favorable aggregate comparisons with default SCIP on the selected structured problem classes (pp. 126–133).",
+    "problem_entry": "Generic branch-and-cut was readily available, while branch-and-price typically required per-class implementations of pricing and branching (pp. 7–8, 13–14).",
+    "key_idea": "GCG plugs a column-generated master into SCIP as an alternate relaxation (pp. 33–34, 39), synchronizes its tree with the original search (pp. 36–39), and makes the pricing solver replaceable (pp. 54–55).",
+    "assumptions": "Rational-data MIPs (p. 10) with supplied block and linking structure (pp. 34–35) and bounded pricing in GCG (p. 55). The Ryan and Foster scheme [82] uses one aggregated identity class of binary blocks and set-partitioning rows (p. 85), with distinct master-column incidence vectors (p. 86) and the stated equal-objective covering or packing extension (p. 88).",
+    "proof_devices": [
+      "Rational block hulls (p. 10) and Minkowski–Weyl representation (p. 17), constructive integer disaggregation (p. 24) and LP disaggregation (p. 26), and inclusion of the product of block hulls (p. 28).",
+      "Farkas-ray invalidation (p. 49), reduced-cost dual certification (pp. 51–53), zero-extension of an unboundedness ray (p. 51), and strict progress in a finite column universe (p. 50).",
+      "Vanderbeck and Wolsey's lower bound from full block pricing [97] (p. 54), integral-objective rounding in GCG's default early termination (p. 63), and full-master dual testing at a dual-simplex cutoff (p. 64).",
+      "GCG's paired node records (pp. 36–39) reuse SCIP's reversible node deltas (p. 92). GCG locally fixes newly retained columns that violate the node's branch (p. 97) and can enforce the proper-variable concept [96] using original-space propagated bounds (pp. 92–93).",
+      "GCG uses fractional common coverage in the Ryan and Foster scheme [82] (pp. 85–86, 96). SAME adds x_i^k = x_j^k and DIFFER adds x_i^k + x_j^k ≤ 1 in each block (p. 87), with a single row created on first activation in the class's representative pricing problem (pp. 96–97). The specialized stable-set alternative from Mehrotra and Trick [63] merges nodes for SAME and inserts their edge for DIFFER (p. 88).",
+      "GCG's adapter invokes SCIP's existing basis-free original-space separators (pp. 109–110) and retains cut-row mappings for coefficient and dual transfer, then uses SCIP's existing cut selection (p. 110)."
+    ],
+    "experiments": "GCG 0.7.0 and SCIP 1.2.0.5 with Cplex 12.1 (p. 41) are used in root tests (pp. 65–76, 111–112), full-tree variants (pp. 97–103, 115–125), and complete-set comparisons (pp. 126–130). On complete CPMP, GCG solves 124 and SCIP solves 101 (derived from 160 total, pp. 127–128, minus 36 and 59 timeouts, respectively, p. 128). GCG finds cuts on exploratory MIPLIB 2003 runs (p. 113).",
+    "positioning": "Credits SCIP to Achterberg et al. [3] (p. 31), draws on Dantzig and Wolfe and prior convexification and discretization work (p. 15), credits Ryan and Foster [82] (p. 85) and Vanderbeck's subset-branching schemes [92, 95] (pp. 89–90), traces the bound-based partition discussed in [92] to Vanderbeck and Wolsey [97] and Barnhart et al. [10] (p. 89), and cites DIP, BaPCod and G12 as neighboring generic efforts (pp. 13–14).",
+    "writing": "Repeats theory, implementation and experiments for each main component (p. 8), draws the two-tree handoff (pp. 34–39), and revisits component results at full-solver scale (pp. 115–123).",
+    "limits_future": "GCG requires supplied structure for decomposition (pp. 34, 40) and assumes bounded pricing (p. 55). The reused separators find no cuts on the four main classes (pp. 110–111). The outlook calls for detection, stabilization, new branching, stronger separation and primal heuristics (p. 134).",
+    "method_links": [
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Isolates feasibility repair and reduced-cost work at the root before retesting selected pricing variants on the full tree.",
+        "pages": "pp. 64–76, 115–123"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "Gamrath announces a next-release Farkas default change after whole-tree testing (p. 116). The thesis retains the reduced-cost cap amid class-dependent results (pp. 121–123) and leaves applicability beyond the selected structured classes open (pp. 133–134).",
+        "pages": "pp. 116, 120–123, 133–134"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "GCG uses SCIP's original-space propagation to enforce proper variables [96] (pp. 92–93) and adds a callback to route master bounds into SCIP's existing pseudocost infrastructure (pp. 94–95).",
+        "pages": "pp. 92–95"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Validate reused solver objects on node reentry",
+        "evidence": "SCIP undoes and replays local node deltas (p. 92). GCG checks master columns created since the node's last deactivation and locally fixes incompatible columns to zero (p. 97).",
+        "pages": "pp. 92, 97"
+      }
+    ],
+    "transferable": [
+      "Thesis practice — Put specialized and generic subproblem solvers behind one interface (pp. 54–55) and benchmark the swap (pp. 123–124).",
+      "Thesis practice — Keep the restricted LP objective and certified full-master bound distinct (pp. 53–54), and pass a certified bound or dual before pruning when pricing stops early (pp. 62–64).",
+      "Thesis practice — Profile root and nonroot effort separately (pp. 119–120), retest variants across the tree (pp. 116, 121–123), and expose separate controls (pp. 120–121).",
+      "Card suggestion — Test whether a branch or cut splits interchangeable blocks or invalidates a specialized pricing routine. The thesis analyzes those risks for branching (pp. 81–88) and cuts (pp. 107–110)."
+    ],
+    "coauthors": "None. Sole author Gerald Gamrath (p. 1). The acknowledgments credit Marco E. Lübbecke and Marc E. Pfetsch with steering the studies toward this topic, Lübbecke with supervision, and Tobias Achterberg with implementation hints (p. 5).",
+    "quotes": [
+      {
+        "text": "The concept of pricing solvers was added to the project by the author of this thesis.",
+        "page": 54
+      },
+      {
+        "text": "This solution can have a better objective value than the optimal solution of the restricted LP, hence the node must not be pruned.",
+        "page": 64
+      }
+    ]
+  }
+]
