@@ -291,6 +291,53 @@ The tags matter here: the inferred entries are my reading only.
 
 ---
 
+## 9. The trajectory in the full texts (2026-12-05, team-synthesize stage)
+
+Added by the T3.6 pass after the deep reading of 63 paper and talk cards; §§0–8 above are unchanged. §9.1 and §9.2 are copied word for word from `08-deep-reading-synthesis.md` §8 and §9 (section numbers inside them refer to 08); card citations are `[[page N]]` pages of the indexed files, talks by recording time.
+
+### 9.1 Periods, turns and constants (08 §8, copied)
+
+| Period | Cards (full or partial) | Topics | Representative texts |
+|---|---|---|---|
+| 1989–93 | 13 (9) | parallel AI; sparse Cholesky on workstations and shared-memory machines; cache blocking; the thesis | D001, D002, D003, D004, D005, D007, D008, D009, D012 |
+| 1994–98 | 18 (7) | distributed-memory Cholesky (Intel); DSM architecture; orderings (BEND, AMF, local fill); parallel CPLEX barrier; Held–Karp; stochastic-programming orderings | D022, D025, D028, D029, D030, D032; abstracts D014/D027, D026, D031 |
+| 1999–2003 | 5 (3) | out-of-core factorization; the CPLEX 6.5 release; RINS application; the DSM journal version | D035, D037, D038; abstract D033 |
+| 2004–08 | 6 (2) | MIP progress reports; RINS; polishing; the conflict refiner (filed 2006–07) | D058, D059; abstracts D039, D040, D042; metadata D041 |
+| 2009–13 | 3 (2) | parallel LP and MIP at Gurobi | H001, T001 |
+| 2014–18 | 3 (3) | crossover basis selection; presolve | D045, D046, D047 |
+| 2019–23 | 9 (7) | interviews and webinars; power-grid unit commitment | T002–T006, D050, D057 |
+| 2024–26 | 6 (6) | PDHG inside LP and MIP | D051–D055, T007 |
+
+- **Turns.** (1) 1989: parallel AI ends with "a major new insight is needed" [D001 p. 7]; from 1989 sparse factorization on workstations is the topic [D002]; the reason for the switch is not stated. (2) 1995–98: linear algebra meets LP: orderings measured on CPLEX's own matrices after presolve [D032 preprint pp. 3–4], the parallel CPLEX barrier [D026], and his own account that LP and MIP are heavy users of linear algebra [T002 16:56–17:54]. (3) 1998–2000: LP to MIP inside CPLEX [D035]. (4) 2006–07: MIP heuristics and diagnosis as inventions [D058; D059]. (5) 2025: back to LP engines (PDHG, GPUs), with MIP entering through heuristics [D051–D055; T007].
+- **Constant across all periods.** The best existing code on current hardware as the reference [D001 p. 2; D030 preprint pp. 10–11; D051 pp. 6–8]; a ceiling and the residual chased to the machine resource [D008 TR pp. 4, 20; T007 17:07–25:23]; received verdicts re-opened when their conditions change (§5 E); new methods hybridised with the incumbent (§5 C); costs and losses printed (§2.7 taste mark 2).
+- **What changed.** The test-set rule written before the runs from 1997 [D029 p. 6], a declared set bias only in 2025 [D051 p. 8]; per-instance choices by structure or model (1990–92), trial windows (2000), work budgets (2014–16), races (2013–25) (§2 M6); the summary statistic from harmonic means to shifted geometric means (§2.7 H10); co-signed work to sole authorship in 2025–26; seeds absent from his own papers, present in the team's protocol (§2.7 Inner Tensions).
+- **Topics he does not write on.** Branching rules, cut selection and in-tree conflict analysis appear only in co-signed descriptions or talk explanations (§3.2 item 4).
+
+### 9.2 Collaboration pattern (08 §9, copied; as corrected after the T3.6 review)
+
+| Period | Coauthors (cards) | His position |
+|---|---|---|
+| 1989–93, Stanford | Anoop Gupta (13 works: D001–D003, D005–D008, D010–D013, D016, D021); Lam and Wolf (D004); Ng and Peyton (D007); Singh (D011) | first author with Gupta; alphabetical with Lam and Wolf; sole author of the thesis, advised by Gupta [D009 p. 6] |
+| 1993–99, Intel and SGI | Schreiber (4: three 1994–95 papers on distributed sparse Cholesky and the out-of-core paper D033); Singh (D016, D022, D038), with Hennessy, Holt and Heinrich on D022 and D038; Hendrickson (D029, D030, D032); Pothen, Simon, Wang (D017); Eisenstat (D031); Lustig (D026); Johnson and McGeoch (D025); Berger, Mulvey, Vanderbei (D028); McCalpin (D034) | first author on D032; second on D029/D030; second to fifth in the architecture papers, thanked for help with the methodology of one [D022 p. 17]; sole author on D014/D027 and D024 |
+| 2000–07, CPLEX | Bixby, Fenelon, Gu, Wunderling (D035, D039); Danna and Le Pape (D037, D040); Bixby (D041); Wunderling (D059) | alphabetical team papers; second of three behind Danna; sole author of polishing (D042) and sole inventor (D058) |
+| 2008–24, Gurobi | Bixby and Gu (D044, D045, D046, D047, D048; T005); Achterberg and Weninger (D046, D047, D048); Maes (D045); Pan, Holzer, Chen (D049, D050, D057), with Veeramany (D049, D057) and Ma (D049) | alphabetical team papers; fourth author or inventor in each power-grid work; talks alone |
+| 2025–26 | none; pre-readers thanked: Achterberg, Lu, Luce, Torres Sanchez [D051 p. 10]; Lu, Torres Sanchez [D053 p. 13]; Dutton [D054 p. 19]; Kempke and Lahrs for draft feedback, Maes for the valid-bound reminder [D055 p. 19] | sole author of all five |
+
+The pattern: a long first-author apprenticeship with one advisor, a decade of short collaborations with specialists in each neighbouring field (orderings, architecture, experimental algorithmics, stochastic programming), then two company teams with stable partners (Bixby and Gu since 1997–98; Achterberg since the Gurobi presolve work), and finally sole authorship with named pre-readers from both his company and the academic PDHG school.
+
+### 9.3 Additions and corrections to this note
+
+Nothing above is deleted; where an earlier line and the full texts differ, both stay and the full texts win (detail in `09-evidence-ledger.md`, sections Research trajectory, Academic lineage and Corrections).
+- **Advisor** (§2 Lineage, marked *[inferred]*; Gaps, *thesis front matter not read*): the thesis front matter is now read; it names Anoop Gupta as principal advisor, with John Hennessy and Gene Golub on the reading committee [D009 p. 6]; the abstract page dates the report November 1992 [D009 p. 5].
+- **PhD year**: the 2003 journal biography gives 1993 [D038 p. 19] against the November 1992 report [D009 p. 5]; not resolved (report date against conferral).
+- **Joining CPLEX** (§1 row 1997): Bixby ties it to the 6.5 work of 1998 in the 2020 panel [T005 5:31–6:08] (observed); not resolved.
+- **The computer-architecture strand**, missing from the timeline: the 1993 working-set study [D011], the 1994 communication-modelling paper [D016], the 1995 DSM report whose acknowledgements thank him for help with the methodology [D022 p. 17], and its 2003 journal version, where he is listed at ILOG [D038 pp. 1, 19].
+- **SGI-era collaborations outside linear algebra**: the Held–Karp bound with Johnson and McGeoch [D025]; orderings for multistage stochastic programs with Berger, Mulvey and Vanderbei, an unfinished draft [D028].
+- **ILOG inventions besides polishing**: the conflict refiner for infeasible MIPs with Wunderling, which the patent says is embodied in CPLEX 10.0 [D059 p. 13].
+- **Gurobi**: the crossover basis selection shipped in Gurobi 5.5, in a colleague's 2014 slides [D045 p. 31]; the power-grid line covers three documents, the 2019 application [D057], the 2021 journal paper [D049] and the 2022 patent [D050].
+- **The only-foray remark** (§3 T9; §5): his 2025 remark [T007 59:09–59:34] stands against his distributed-memory record of 1993–97 (§1); kept as stated, not reconciled.
+- **Turns re-read** (§3): the 1989 switch from parallel AI to sparse factorization has no stated reason in the texts [D001 p. 7; D002]; the LP turn shows in orderings measured on CPLEX's own matrices after presolve [D032 preprint pp. 3–4]; the 2025 return to LP engines enters MIP through heuristics [D055].
+
 ## Contradictions (kept, not reconciled)
 
 1. **PhD year.**
