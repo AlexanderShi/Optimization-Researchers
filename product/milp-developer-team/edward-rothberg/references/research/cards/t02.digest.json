@@ -1,0 +1,198 @@
+[
+ {
+  "id": "T004",
+  "year": "2020",
+  "title": "How to Exploit Parallelism in Linear Programming and Mixed-Integer Programming",
+  "read_level": "full",
+  "contribution": "Rothberg's 2020 webinar measures where Gurobi's parallel speedups come from and what caps them: concurrent races made deterministic by work estimates at a 13–20% price, parallel barrier held to 2.5x on 16 cores by sequential crossover, MIP held to 4.22x by tree shape, plus concurrent and distributed MIP, server throughput, and why GPUs and quantum computers do not yet help.",
+  "problem_entry": "A product-education talk on parallelism in Gurobi (0:00–0:43), driven by two puzzles he poses: why parallel barrier gets only 2.5x on 16 cores and is only about twice as fast as dual simplex (20:11–21:51), and why the 'potentially embarrassing' parallelism of the branch-and-bound frontier yields only 4.22x (26:33–27:51); GPUs and quantum because users ask (50:01, 51:41–52:35).",
+  "key_idea": "Three sources of parallelism, divided work, raced algorithm diversity and exploited performance variability (0:58–2:40); races made deterministic by per-algorithm work estimates (5:10–7:10); for parallelism barrier is a procedure for computing a starting basis for simplex, because its sequential crossover dominates on many cores (7:39–7:54, 23:10–24:26); MIP parallelism is limited by tree shape: root share, node count, load balance, topology (28:07–37:39).",
+  "assumptions": "LP by simplex and by barrier with crossover to the basis MIP needs (14:17–14:33); MIP as LP-based branch-and-bound with a 10–20-pass root loop (29:31–31:19); internal sets of about 1,300 LPs (over 1 s) and 4,000 MIPs, plus dg012142 and MIPLIB's danoint (18:10–18:42, 26:49, 40:39, 44:05). Admitted limits: parallel simplex gains small or zero (15:49–16:03), root helper single-digit percent (33:26–33:40), branching 'just isn't that effective' (31:46–32:00), concurrent MIP 'not as effective as you might hope' (39:54), speedups 'far from linear' (53:16); mild non-determinism tolerated, high non-determinism excluded (3:54–4:52).",
+  "proof_devices": [
+   "Determinism by work accounting: each racer returns its result with a work estimate and the smallest estimate counts as first; wall clock and CPU counters rejected (5:10–7:10)",
+   "Concurrent LP core allocation by core count: dual simplex, barrier, parallel barrier, primal simplex, then more barrier (16:55–17:24)",
+   "Root helper thread on a perturbed copy (seed or parameter) feeding cuts and heuristic results to the main root, discarded after the root (32:16–33:26)",
+   "Concurrent MIP through ConcurrentSettings parameter files, cores split among independent jobs (38:34–39:03, 40:11–40:39)",
+   "Distributed MIP: concurrent ramp-up on all machines, keep the run with most progress, spread its tree over all machines (42:55–43:39); distributed tuning (44:50–45:22)",
+   "Amdahl's law read off a per-component barrier runtime chart at 1 to 16 cores (22:05–24:26)",
+   "Tree pictures: a bushy tree against a 1,000-node chain, 'a race to a leaf' (36:45–37:39)",
+   "2-D polytope for simplex, B/N basis partition, KKT system and central path for barrier (8:10–13:17)",
+   "NVIDIA CPU-versus-GPU die figure: lockstep GPU cores against diverse branch-and-bound nodes (50:01–51:27)"
+  ],
+  "experiments": "LP: about 1,300 internal models over 1 s on a 4-core Xeon and a 16-core EPYC, geometric means of runtime ratios with the default concurrent LP at 1.0; deterministic concurrent 1.13 and 1.20, barrier alone 1.20 and 1.27, dual simplex about 2x and primal about 3x slower than barrier (17:55–20:11); barrier 2.5x on 16 cores for models over 100 s (20:28–21:51); crossover about 30% (models over 1 s) and 45% (over 100 s) of 16-core barrier time (22:05–24:26). MIP: about 4,000 models, 16 cores, 4.22x over 1,000 s, above 5x with 10,000 or more nodes, just over a quarter of models above 10,000 nodes (26:49–35:54). Anecdotes: dg012142 gap 78% against 68% with concurrent MIPFocus 1 and 3 (40:39–41:53); danoint about 10x on 16 and 15x on 32 machines (44:05–44:21); throughput on a 24-core server of 15, about 28 and 39 jobs per hour for 1, 2 and 4 twelve-thread jobs, a small drop when oversubscribed further (46:42–49:47). No seeds or variance; a 10x customer claim without data (44:21–44:37).",
+  "positioning": "Non-deterministic algorithms 'cause more trouble than they're worth' (3:26–3:54); parallel simplex codes by others give small gains (15:49–16:03); the conventional wisdom that factorization dominates barrier holds on 1 core, not on 16 (22:22–23:10); GPUs fit MIP nodes poorly and would speed up a non-bottleneck (50:35–51:41); quantum is 'still a science project' and its advocates are often unaware of optimization's long history and effective codes (52:12–52:35); support tunes customer models routinely with distributed tuning (45:22–45:37).",
+  "writing": "Outline, concepts, LP, MIP, other uses of cores, distributed, throughput, other architectures, conclusions (0:00–0:43, 52:49–53:48); voices the listener's question and answers with a table (18:57–19:10, 21:51); foreshadows the barrier-as-basis claim (7:39–7:54) and closes it with the phase measurement (23:10–24:26); labels such as 'dirty little secrets', 'a race to a leaf', 'science project' (31:46, 37:27, 52:12); no Q&A recorded.",
+  "limits_future": "Parallelism 'continues to grow', a continued focus area (53:28–53:48); users should expect far less than 16x on 16 cores (53:16), need not worry about thread counts on a shared server (49:47), and can try concurrent MIP for variable models or split goals (39:16–39:54); quantum's future 'seems to still be a ways off' (52:49).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Stated with measurements: phase split of barrier at 1 to 16 cores, Amdahl's law, crossover the 16-core bottleneck; the MIP cap traced to root share, node count, load balance and topology; GPU factorization would speed up a non-bottleneck",
+    "pages": "22:05-24:26; 28:07-37:39; 51:27-51:41"
+   },
+   {
+    "method": "Method 6",
+    "relation": "evidence",
+    "note": "The concurrent LP default 'will just automatically notice' which algorithm suits a model; distributed MIP keeps the most advanced run for the tree; cores are used without user action",
+    "pages": "17:24-17:41; 42:55-43:39; 53:03"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Practice in the talk: the user's default, concurrent LP, is the 1.0 reference (he calls the choice arbitrary) and every single algorithm is slower than it on both machines; parallel speedups are over the same code on one core",
+    "pages": "18:57-20:11; 20:47-21:34; 26:49-27:37"
+   },
+   {
+    "method": "Heuristic 1",
+    "relation": "evidence",
+    "note": "Three sources of parallelism; determinism by work estimates; its price, 13% on 4 cores and 20% on 16; concurrent MIP with opposite focuses as diversity of goals",
+    "pages": "0:58-2:40; 5:10-7:10; 19:10-19:31; 39:29-39:54"
+   },
+   {
+    "method": "Heuristic 1",
+    "relation": "variant",
+    "note": "After pricing determinism, the LP default is the non-deterministic race (implied by the table), tolerated because its non-determinism is mild (a few discrete outcomes); highly non-deterministic algorithms stay out of the product",
+    "pages": "3:54-4:52; 18:57-19:43"
+   },
+   {
+    "method": "Heuristic 2",
+    "relation": "evidence",
+    "note": "Work at the root pays because branching is not that effective; doing less at the root does not pay",
+    "pages": "31:46-32:16"
+   },
+   {
+    "method": "Heuristic 10",
+    "relation": "evidence",
+    "note": "Speedups by runtime bracket (1, 10, 100, 1,000 s) and by node bracket (100 and 10,000 nodes)",
+    "pages": "20:47-21:34; 26:49-27:51; 34:58-35:54"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Throughput per shared server under oversubscription as the metric for parallel settings",
+    "evidence": "Calls jobs per hour on a shared server the most important metric and measures danoint on a 24-core server at 12, 24 and 19 threads per job with 1 to 16 simultaneous jobs; one model, one server",
+    "pages": "45:37-49:47"
+   }
+  ],
+  "transferable": [
+   "Make a concurrent race reproducible: racers return deterministic work estimates and the smallest wins; price determinism by running the deterministic and non-deterministic variants on the same set and machines (6:30–7:10, 19:10–19:31)",
+   "Profile the main phases at 1, 2, 4, 8 and 16 cores per runtime bracket; the phase whose share grows sets the ceiling and is the next project (22:05–24:26)",
+   "Separate four causes of weak tree parallelism (root share, nodes per model, node-cost spread, topology) and report speedups per node-count bracket (28:07–37:39)",
+   "Judge thread settings for a shared server by jobs per hour across threads-per-job values and job counts up to oversubscription (46:58–49:47)",
+   "On a highly variable model, compare the default's gap at a fixed time with concurrent runs of opposite focus, feasibility and bound (40:39–41:53)"
+  ],
+  "coauthors": "none (sole presenter)",
+  "quotes": [
+   {
+    "text": "barrier for the purposes of parallelism it's really more like a very sophisticated procedure for computing an initial basis for simplex",
+    "t": "7:39"
+   },
+   {
+    "text": "we've just concluded that they just cause more trouble than they're worth",
+    "t": "3:26"
+   }
+  ]
+ },
+ {
+  "id": "T005",
+  "year": "2020",
+  "title": "Ask the Experts: Geek Out On MIP with Gurobi's R&D Leaders",
+  "read_level": "full",
+  "contribution": "In a Gurobi R&D panel without speaker labels, Rothberg's one attributable turn holds that machine learning has most scope on the solver decisions studied least (whether to dualize, whether to linearize) and least on long-studied ones such as branching; Bixby, on the same panel, credits him with a major role in RINS.",
+  "problem_entry": "He answers a user question on where machine learning will appear in Gurobi, clarified as being about CPLEX's SVM rule for linearizing MIQPs, by lifting it to a rule about which solver decisions learning can help (30:01–34:44).",
+  "key_idea": "The more heavily a decision has been studied, the less scope for a learned model: dualize and linearize choices 'haven't received that much attention from from us', while branching, studied for 50 years, is a tougher target (34:08–34:59).",
+  "assumptions": "Per-model yes/no solver decisions such as dualizing or linearizing an MIQP (34:34–34:44). Qualified on air: for most practical problems linearizing is almost always better, leaving little room for a rule (34:59–35:14, speaker unclear), and even for long-studied branching it took a long time to recognize the trouble with branching on the greatest integer infeasibility (35:33–35:56); the reply, probably his, concedes that it is 'just so intuitive that it would be a good idea' (35:56).",
+  "proof_devices": [
+   "Two contrasting examples: little-studied dualize and linearize choices against branching studied for 50 years (34:08–34:59)",
+   "Panel accounts, not his voice: on-the-fly learning in pseudo-costs, heuristic effort control and node-LP algorithm choice (32:17–33:48, not named); trying both options in parallel for a yes/no decision (35:14–35:56, not named); accepting a change by benchmark numbers, team belief, a theoretical reason and simpler code (20:04–20:58, Achterberg)"
+  ],
+  "experiments": "None in his turn. Panel accounts: Achterberg, about 3,900 MIP models run with five seeds (almost 20,000 jobs) to measure 0.5% effects (19:05–20:04); speaker unclear, the largest single change about 3–4%, and testing on identical in-house machines with matched BIOS rather than cloud instances (20:58–23:21); a developer, a bug report that exposed a missing presolve reduction worth about 5% on the MIQCP set (26:07–27:34); Bixby, about 500 of 797 customer models with a million or more constraints or variables solved with defaults within 30,000 s (1:10:17–1:11:20).",
+  "positioning": "He scopes machine learning by how much attention a decision has had 'from us', not by technique (34:34–34:59). Observed, Bixby: Gu and he joined CPLEX at the 6.5 turning point of 1998 with a tenfold release (5:31–6:08; team.json has 1997 for his joining, not resolved); RINS, in which he 'played a major role', was a quantum jump in heuristics (36:34–37:34). Speaker unclear, matching his own T004 and T006 arguments: specialized problem types are avoided because production problems morph with side constraints (14:33–15:35, 51:22–52:28); the CPLEX-versus-D-Wave QUBO comparison was unfair and QUBO's share among customers near zero (27:34–29:06).",
+  "writing": "One short hedged turn ('I mean I think there's a maybe a basic common observation') that lifts a case to a rule with two examples (34:08), then a probable concession when challenged (35:56); panelists hand questions to one another and challenge each other on air (18:46, 35:33).",
+  "limits_future": "Under-studied yes/no solver decisions are where machine learning may pay; branching is the harder target (34:34–34:59); nothing else from him is attributable.",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "Observed (Bixby): he 'played a major role' in RINS, called a quantum jump forward in heuristics; RINS is the sub-MIP operator Method 4 rests on",
+    "pages": "37:11-37:34"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Aim machine learning at the least-studied solver decisions",
+    "evidence": "His one attributable turn: the more heavily studied a decision, the less scope for a learned model; dualize and linearize choices before branching. Qualified on air by two co-panelists",
+    "pages": "34:08-35:56"
+   }
+  ],
+  "transferable": [
+   "Before applying machine learning to a solver decision, rank it by how heavily it has been studied and start with rarely studied yes/no choices; compare the learned rule with trying both options in parallel (34:08–35:56)",
+   "Team protocol (Achterberg's account): to accept a change worth about 0.5%, run the whole set with five seeds and weigh code simplicity and risk as well (19:05–20:58)",
+   "Team practice (speaker unclear): benchmark on identical dedicated machines with matching BIOS versions, not on cloud instances that may be swapped (22:12–23:21)"
+  ],
+  "coauthors": "Zonghao Gu, Robert E. Bixby, Tobias Achterberg, Dan Jeffrey (panel with a host)",
+  "quotes": [
+   {
+    "text": "the more heavily studied a particular decision is the more the less scope there is for a machine learning model",
+    "t": "34:08",
+    "speaker": "Edward Rothberg (named by a co-panelist at 35:33)"
+   },
+   {
+    "text": "you could fairly point to this [RINS] idea that ed played a major role in",
+    "t": "37:11",
+    "speaker": "Robert E. Bixby (identified by context; addressed as Bob at 37:54)"
+   }
+  ]
+ },
+ {
+  "id": "T006",
+  "year": "2021",
+  "title": "Boost Profitability and Efficiency with Mathematical Optimization",
+  "read_level": "full",
+  "contribution": "Rothberg argues to a finance audience that optimization is declarative modeling whose general solver absorbs model changes, improves passively with each release and certifies its solutions with bounds, while granting procedural heuristics speed and a lower skill barrier.",
+  "problem_entry": "For a financial-services audience he widens 'optimization in finance' beyond the reflexive answer, portfolio optimization, from the Dantzig and Markowitz history at RAND to about 40 customer industries (22:44–24:47).",
+  "key_idea": "Optimization is declarative modeling: state facts (constraints, objective) and let the solver search; the model is a digital twin of a business process meant to hold for all inputs, and the solver returns a bound on the possible improvement (28:27–31:28).",
+  "assumptions": "Business processes with activities competing for scarce resources, current-state data and a precise objective (38:46–39:39); someone must build the model (33:18–33:37). Admitted limits: the guarantee depends on the problem and the time one waits (31:17–31:28); sometimes a gap of a few percent (36:37–36:56); procedures can be faster and need less skill (37:21–38:19).",
+  "proof_devices": [
+   "Solver internals: n/a (the solver 'will perform a search', 29:16–29:29)",
+   "History: Dantzig's simplex method (1947) and Markowitz's portfolio selection at RAND (22:57–23:46)",
+   "Finance tasks mapped to standard classes: marketing campaign, network design, manpower scheduling, transportation, blending for securitization (26:03–28:14)",
+   "Digital-twin analogy borrowed from process engineering (30:05–30:37)",
+   "Paired pro-and-con lists: model-based against data-based, declarative against procedural (31:28–38:19)"
+  ],
+  "experiments": "none: no runs or speedups; release-to-release gains claimed without numbers (35:57–36:17); case studies Robeco, Swissquant and Wincor Nixdorf named without figures (41:03–42:29); the survey figures are Forrester's (0:55–21:52).",
+  "positioning": "A general declarative solver over special-purpose procedures: it absorbs model changes, is readable, improves passively and searches systematically with bounds (34:01–37:21), while procedures keep speed and a lower skill barrier (37:21–38:19); he lists model-based against data-based trade-offs both ways (31:28–33:37), and the framing of machine learning and optimization as complementary AI technologies is Gualtieri's (4:27–10:19).",
+  "writing": "History, applications mapped to textbook problem classes, declarative modeling, two-sided trade-off lists, ingredients for success, case studies, and the maxim 'the journey is the reward' (22:35–42:42, 40:45); no Q&A recorded.",
+  "limits_future": "Advice drawn from customers: competing activities for scarce resources, current-state data, a well-formed objective and a mathematically trained modeler (38:27–40:08); building the model is valuable in itself (40:16–40:58); no open problems or predictions.",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "Stated: a general declarative model absorbs business changes while a procedure may need rewriting, and it gains from each solver release ('passive improvement')",
+    "pages": "34:01-34:58; 35:53-36:34"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Count the bound (certificate) as part of a method's value",
+    "evidence": "The solver returns a bound on the possible improvement; a heuristic may find a good solution, but you do not know that it is good",
+    "pages": "30:43-31:28; 37:03-37:21"
+   }
+  ],
+  "transferable": [
+   "When arguing for a general method over special-purpose code, give the special-purpose side's real advantages (speed, skill barrier) next to the general method's (tolerance of model change, readability, release-to-release gains, systematic search, bounds) (33:42–38:19)",
+   "Map each user application to a standard problem class (campaign, network design, manpower scheduling, transportation, blending) before choosing techniques or test models (26:03–28:14)"
+  ],
+  "coauthors": "Mike Gualtieri (Forrester)",
+  "quotes": [
+   {
+    "text": "If the problem changes, that procedure may no longer be effective.",
+    "t": "34:47"
+   },
+   {
+    "text": "if you've described your problem in a way that we understand, and we make improvements to our product, then your model gets better.",
+    "t": "36:17"
+   }
+  ]
+ }
+]

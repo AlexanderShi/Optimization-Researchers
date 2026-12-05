@@ -1,0 +1,374 @@
+[
+ {
+  "id": "D001",
+  "year": "1989",
+  "title": "Experiences Implementing a Parallel ATMS on a Shared-Memory Multiprocessor",
+  "read_level": "full",
+  "contribution": "Builds a fast C ATMS and a shared-memory parallel version on a 16-node Encore Multimax, reaches 4.7-8.4x on 14 processors after finer tasks, work stealing and modal access to the environment database, and shows that grain variance, locks and hardware contention, not the apparent number of tasks, limit the speedup (pp. 2, 5-7).",
+  "problem_entry": "The ATMS is 'often the bottleneck in the problem solving process' (p. 1); can 'a modest number of processors' speed up a highly efficient C version? Framed as an implementation report (abstract, p. 1).",
+  "key_idea": "Efficient sequential code first (bit-vector environments, size-indexed Consistent and Minimal-Nogood tables, pruned cross products, pp. 3-4); labels made sound and complete only before a Node-Query (p. 4); then programs P1 (command = task), P2 (Update request = task, work stealing) and P3 (modal database access), each answering the bottleneck the previous one exposed (pp. 4-5).",
+  "assumptions": "ATMS labels as minimal environment lists with minimality, consistency, soundness, completeness (pp. 1-2); three recorded traces QPE, BUG, 8-Q (Table 1, p. 2) without Node-Query commands, so 'the results we present here are optimistic' (p. 5); one processor alone turns an environment nogood (p. 4).",
+  "proof_devices": [
+   "n/a (no proofs); measured union cost: 1.05, 1.04, 1.00 assumptions added on average (p. 4)",
+   "global database lock held 3-15% of the time, judged 'somewhat suspect' (pp. 4-5)",
+   "grain log: tasks 2,584 -> 18,780 (QPE), BUG largest task 35.31 s -> 6.88 s (Table 2, p. 5)",
+   "finer split of Update lists rejected: cross product 293 -> 367 + 55 environments, BUG sequential time 82.31 -> 119.96 s (+46%) (pp. 6-7)",
+   "work counter: subset tests, parallel 90-106% of sequential work (p. 6)"
+  ],
+  "experiments": "Encore Multimax (NS32032, 0.75 MIPS), up to 14 processors; baselines: own sequential code (38.9/89.7/35.1 s) vs de Kleer's Lisp ATMS on TI Explorer (125/221 s), DECstation 3100 times for reference (Table 1, p. 2); P1 speedups 3.9/1.6/6.5 against a lock-share bound of '7 or more', idle time 54/72/5%, one task 43% of BUG (p. 5), up to 30% hardware contention (p. 6); P3 4.7-8.4 (p. 7); no repeated runs; my arithmetic: one DECstation beats the best 14-processor runs on every trace.",
+  "positioning": "Builds on de Kleer's ATMS (pp. 1-2); discounts Dixon and de Kleer's ~100x massively parallel ATMS: Symbolics baseline 'a relatively slow machine', N-Queens a problem where the ATMS has nothing to beat (p. 7).",
+  "writing": "Structure follows the investigation (P1 -> P2 -> P3, pp. 2-5); plain negatives ('far from ideal', p. 5; 'a major new insight is needed', p. 7); five-bullet conclusion (p. 7); bias of test material stated beside results (p. 5).",
+  "limits_future": "Grain variation, lock and hardware contention remain (p. 7); results optimistic for frequent Node-Query (p. 5); 'no obvious alternative presents itself' for a smaller grain (p. 7).",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Sequential code made as efficient as possible because speedups are computed from it, checked against de Kleer's code, speedups over the best sequential implementation; the rival's 100x discounted for its slow baseline machine. SKILL.md's IJCAI89 pp. 200, 205 = file pp. 2, 7.",
+    "pages": "pp. 2, 6, 7"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Discipline covers the sequential code, not the hardware generation: one DECstation 3100 is ~18x one Multimax node, so the best 14-processor runs never beat one current workstation (my arithmetic); absolute claim made only against Lisp ATMSs.",
+    "pages": "p. 2 (Table 1); p. 7"
+   },
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Ceiling from the lock share ('7 or more') vs measured 3.9/1.6/6.5; residual traced to idle time and grain variance, then hardware contention, redundant work ruled out with a work counter. Ceiling arithmetic not shown ('7 or more' matches min(1/s, p); strict Amdahl on 14 processors gives 10.1/4.7/7.9). SKILL.md's IJCAI89 pp. 203, 205 = file pp. 5, 7.",
+    "pages": "pp. 5-6"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Direction of the test material's bias written next to the results (traces without Node-Query, results optimistic); the rival's test problem criticised as one with nothing to beat.",
+    "pages": "pp. 5, 7"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "size the parallel grain to the concurrency left, and price the split",
+    "evidence": "One justification is 43% of BUG's run; Update requests become tasks with work stealing; a still finer split is dropped because it costs +46% sequential work.",
+    "pages": "pp. 5-7"
+   }
+  ],
+  "transferable": [
+   "(D5) Speedup denominator: show the sequential code is competitive with the published one (rival times beside yours), divide by the best sequential time, add absolute times on a widely available machine (Table 1, p. 2; p. 6).",
+   "(D5) Ceiling, then residual: bound the speedup by the serial share (time inside a global lock); when measurement falls short, split each processor's time into useful work, lock waiting and idle time, and count the dominant routine to rule out redundant work (pp. 5-6).",
+   "(D4) Grain diagnosis: log task count, mean and largest task time before and after a granularity change; one task worth 43% of the run caps the speedup at any processor count (Table 2, p. 5).",
+   "(D4) Relax an invariant to its point of use: keep shared state consistent only when it is read (labels sound and complete before a Node-Query), not after every update (p. 4).",
+   "(D4) Modal access to a shared table: concurrent additions of one kind; a thread finding the other mode helps drain that mode's pending list instead of waiting (p. 5); relevant to shared cut, conflict or solution pools.",
+   "(D6) Two questions for a rival's speedup: how fast is its baseline machine, and is its test problem one where the method has nothing to beat (p. 7)?",
+   "(D8) Publish the failed refinement with its price (+46% sequential time) and say what would be needed instead (p. 7)."
+  ],
+  "coauthors": "Anoop Gupta",
+  "quotes": [
+   {
+    "text": "Since we will be computing the speedups of the parallel implementation based on the execution time of the sequential implementation, we must make sure that sequential version is as efficient as possible.",
+    "page": 2
+   },
+   {
+    "text": "Consequently, a major new insight is needed if we are to obtain significant speedup from parallel processing.",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "D003",
+  "year": "1990",
+  "title": "Techniques for improving the performance of sparse matrix factorization on multiprocessor workstations",
+  "read_level": "full",
+  "contribution": "A parallel supernodal sparse Cholesky code with a split heuristic based on elimination-tree height runs at about 40 MFLOPS on an 8-processor SGI 4D/380, 2-3 times the ORNL parallel nodal code, and shows that good speedups over a slow sequential code do not imply good performance (TR pp. 4, 10-12; read in the report version STAN-CS-90-1318).",
+  "problem_entry": "Multiprocessor workstations reach 'only a small fraction of this potential' on sparse factorization because memory accesses cost too much (abstract, p. 3); new machines need 'a restudying of these applications' (p. 3); numerical factorization chosen as 'the most time-consuming' step, no shares given (p. 4).",
+  "key_idea": "Supernodal elimination (fewer index references, unrolling, cache-sized partitioned supernodes) doubles sequential speed (pp. 8-9); in parallel, supernodes are split by height in the elimination tree, 3*P pieces of 4, 8, 12, ... columns, multiplier 3 found empirically (p. 10).",
+  "assumptions": "Sparse SPD systems, numerical factorization only, double precision, minimum-degree ordering (pp. 4, 6-7); Boeing-Harwell matrices plus DENSE750 for 'a variety of sizes and sparsities' (Table 1, p. 6), BCSSTK23 only in Table 4 (p. 13); supernodes and elimination tree exploited (pp. 7, 10); optimal split declared infeasible (p. 10).",
+  "proof_devices": [
+   "n/a (no proofs); kernel accounting in loads and stores per column addition (p. 8)",
+   "structural argument: concurrency falls up the elimination tree for two reasons (p. 10)",
+   "split heuristic with empirical multiplier 3; fixed-size pieces and work-share splitting tried and dropped (pp. 10-11)"
+  ],
+  "experiments": "SGI 4D/380, 8 x 33 MHz R3000/R3010, 64 KB L1 and 256 KB L2 data caches, ~67 MB/s bus (p. 5); sequential baselines SPARSPAK in C (3.07-3.34 MFLOPS) and sequential ORNL right-looking (2.18-2.83) (Table 2, p. 6); ORNL parallel >5x over SPARSPAK on 8 processors (p. 7); supernodal parallel 2-3x ORNL, ~40 MFLOPS (p. 11); ~1/5 of one Cray Y-MP processor with hand-coded assembly, Cray times adjusted in its favour (p. 13); simulation to 32 processors without contention (pp. 11-12); no repeated runs.",
+  "positioning": "Builds on ORNL's parallel code [8], SPARSPAK [9], supernodal elimination [2], the Cray supernodal code [13]; reinterprets ORNL's speedups as resting on the assumption 'that SPARSPAK is an efficient sequential code' (pp. 3-7, 13).",
+  "writing": "Narrative turn 'At this point, it may appear that little gain is possible' (p. 7) before the faster sequential code; headline is an absolute rate and a ratio to the rival (pp. 3, 11); closes on cost-effectiveness against a Cray (p. 13); hedged forecast for larger machines (p. 12).",
+  "limits_future": "Supernodal advantage shrinks with more processors in simulation; simulation lacks memory contention; unclear which effect prevails on larger machines (pp. 11-12).",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Renormalise when a stronger code appears: ORNL's >5x over SPARSPAK looks excellent until a 2x faster sequential code exists; own parallel code measured against that code; lesson stated as a conclusion; Cray given hand-coded assembly and production-clock times.",
+    "pages": "TR pp. 7, 9, 11-13"
+   },
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "Phase chosen as 'the most time-consuming' without measured shares; memory traffic named the bottleneck; gap between simulation and machine put on bus contention. Step 4 practised, steps 1-2 (shares, ceiling) absent.",
+    "pages": "TR pp. 3-4, 12"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Grain adapts to each matrix's elimination tree and to P by a structural rule fixed before the run, not a trial measured during it; a fixed global piece size lost.",
+    "pages": "TR pp. 10-11"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "Set rule only 'a variety of sizes and sparsities'; no bias direction; one matrix appears only in the Cray comparison.",
+    "pages": "TR pp. 6, 13"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "size the parallel grain to the concurrency left, and price the split",
+    "evidence": "Supernodes too coarse (DENSE750 is one supernode); split finer near the root where concurrency runs out, coarser deeper; splitting forfeits supernodal gains; alternatives that lost reported.",
+    "pages": "TR pp. 9-11"
+   }
+  ],
+  "transferable": [
+   "(D5) Renormalise a rival's speedup against the fastest sequential code you can build, then report your parallel code's absolute rate and its runtime ratio to the rival's parallel code at each processor count (pp. 7, 11-12); in a MIP solver, parallel speedups over today's single-thread default.",
+   "(D4) Grain from the dependency structure: coarse units where independent tasks abound, finer units where concurrency runs out; fix the multiplier empirically and report the rules that lost (pp. 10-11).",
+   "(D5) Give the rival its best case: hand-optimised code, times adjusted in its favour, said in a footnote (p. 13).",
+   "(D5) When simulated scaling and the machine disagree, name what the simulation leaves out (memory contention) (p. 12)."
+  ],
+  "coauthors": "Anoop Gupta",
+  "quotes": [
+   {
+    "text": "Thus, good speedups relative to these sequential codes proved not to imply good performance overall.",
+    "page": 12
+   },
+   {
+    "text": "The most effective of these splits supernodes based solely on their height in the elimination tree.",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "id": "D004",
+  "year": "1991",
+  "title": "The Cache Performance and Optimizations of Blocked Algorithms",
+  "read_level": "full",
+  "contribution": "A cache-interference model validated by simulation shows that the misses of blocked code depend erratically on matrix and block size, that the best fixed block uses a small fraction of the cache, and that tailoring the block to the matrix size or copying the reused data lowers both mean and variance (pp. 3-7, 10-12).",
+  "problem_entry": "Cache effectiveness for numerical code 'has not been established' (p. 1); the received rule (fill the fast memory, ~sqrt(C) by my reading of a garbled symbol) fits local memories and fully associative caches, but on real caches performance 'varies drastically with small changes to the matrix size' (56x56 block twice as fast for N=300 as N=293, p. 2).",
+  "key_idea": "Model misses as intrinsic plus self- and cross-interference, M(v) = 1 - (1 - S(v)) prod(1 - F(u)) (Eq. 2, pp. 3-4); the critical blocking factor B0 (largest block without self-interference) governs misses, computed by FindB fast enough for a compiler or run time (pp. 4, 6); remedies: tailored block or copying the reused block (pp. 6, 10).",
+  "assumptions": "Dense row-major matrix multiplication as the case (p. 3); direct-mapped one-word-line cache, then 4-way LRU and 4-word lines (pp. 8-9); independent interferences, cross-interference location unrelated to reuse, physical-virtual mapping alike (pp. 3-4); strides unit, constant, triangular, random (pp. 4-8, 11). Authors alphabetical; Rothberg's share unknown.",
+  "proof_devices": [
+   "periodicity argument: once two words of a block collide, shifted pairs collide too, so self-interference grows with block size (p. 4, Fig. 3)",
+   "calculus on the miss formula: N^3(2/B + 4B/C), ~2.8x ideal at the best block (pp. 6-7; minimiser sqrt(C/2) my derivation, symbol garbled)",
+   "random stride: each access to B consecutive words lowers the hit rate by 1 - B/C, giving the self-interference term (p. 8; formula garbled)",
+   "copy bounds: 2*sqrt(2) and 2x ideal; (a-1)/a of a set-associative cache gives 1.15x ideal for a=4 (pp. 10-11)",
+   "model validated against simulation, overpredicts for large caches and small blocks (pp. 4-5, 8-10)"
+  ],
+  "experiments": "DECstation 3100 and IBM RS/6000 (blocking speedups 4.3 and 3.0, p. 2; copy vs no copy for N=293, p. 11); model averaged over all N in [C, 2C-1] with mean and standard deviation (p. 5); tailored block 3.4 +/- 2.1 vs best fixed 4.6 +/- 3.3 times ideal (p. 7); Table 2 summary for a 4K-word cache, e.g. fixed 5.4/5.4, best 3.4/2.4, copy 2.8/0 (p. 12); copying the destination row 'typically not advantageous' (p. 11).",
+  "positioning": "'The conventional wisdom of using the entire cache, or even a fixed fraction of the cache, is incorrect' (p. 11); received rule credited where it holds (p. 2); copying credited to Gannon and Jalby [6] (p. 10).",
+  "writing": "Findings as flat claims in the abstract (p. 1); motivating anomaly first (p. 2), then model, then each optimisation against the ideal; closes with a summary table and a two-step recommendation (pp. 11-12).",
+  "limits_future": "Copying fails for small reuse factors, shifting reused portions or data that already fits (p. 11); model ignores reuse across blocks and overestimates for large caches (p. 4).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "Analytic ceiling: every strategy as a multiple of an 'ideal' local memory of the same size; remedy argued from the scarce resource (blocking cuts bandwidth demand, prefetching only hides latency). A bound before measurement, not phase accounting.",
+    "pages": "pp. 2, 5, 12"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Instance space chosen for the question (all matrix sizes) and enumerated through a validated model because sampling is inadequate; spread reported beside the mean.",
+    "pages": "pp. 3, 5"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Per-instance block computed cheaply at compile or run time instead of a fixed global block tuned for the average case; a per-instance setting, not a measured switch-off.",
+    "pages": "pp. 6-7"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "judge a default by spread and worst case across instances, not only the mean",
+    "evidence": "Mean and standard deviation over all matrix sizes; B=8 preferred to B=12 for a much lower deviation; tailored blocks and copying cut the deviation, copying to 0 in Table 2.",
+    "pages": "pp. 5-7, 11-12"
+   },
+   {
+    "pattern": "a validated analytic model to cover the whole instance space",
+    "evidence": "Sampling inadequate, exhaustive simulation infeasible, so a model validated at representative points is evaluated over every N in one period.",
+    "pages": "pp. 3, 5"
+   }
+  ],
+  "transferable": [
+   "(D5) Cover the instance space, not a sample: validate a model at a few points, evaluate every value over one full period, report mean and standard deviation (pp. 3, 5).",
+   "(D5) Report each configuration as a multiple of an idealised resource of the same size (pp. 5, 12).",
+   "(D4) Set the parameter per instance at run time with a cheap algorithm instead of a fixed default tuned for the average; check that mean and variance both fall (pp. 6-7).",
+   "(D4) Remove variance at its source (copy reused data to contiguous storage), price the copy by the reuse it buys, list where it does not apply (pp. 10-11).",
+   "(D5) After validating a model, say where it errs (large caches, small blocks) (pp. 4-5)."
+  ],
+  "coauthors": "Monica S. Lam, Michael E. Wolf",
+  "quotes": [
+   {
+    "text": "It is inadequate to simulate a sample of data points and infeasible to simulate all possibilities.",
+    "page": 3
+   },
+   {
+    "text": "Choosing a fixed block size to optimize the average case penalizes those cases for which a good blocking factor exists.",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "D005",
+  "year": "1991",
+  "title": "An Evaluation of Left-Looking, Right-Looking and Multifrontal Approaches to Sparse Cholesky Factorization on Hierarchical-Memory Machines",
+  "read_level": "full",
+  "contribution": "A comparison in one framework of left-looking, right-looking and multifrontal sparse Cholesky over a ladder of primitives on two workstations shows that the size of the structures the primitives manipulate matters more than the approach, with the multifrontal method the most robust choice (pp. 4, 31, 47-48).",
+  "problem_entry": "The implementor 'faces a number of implementation decisions' (p. 3); performance known for simple memory systems and vector machines, not for hierarchical-memory machines (p. 3); two axes, approach and primitives (pp. 3-4).",
+  "key_idea": "Primitives that manipulate larger structures expose more reuse; the approach matters less than the primitives (p. 3, p. 48). Generic Complete/ComputeUpdate/PropagateUpdate formulation with identical primitive code under all three approaches (pp. 9-10, 12, 15, 25); ladder column-column -> supernode-column -> supernode-pair -> supernode-supernode -> supernode-matrix -> square blocks (pp. 12-45).",
+  "assumptions": "Sparse SPD matrices: eight benchmarks (Harwell-Boeing structural plus DENSE750, GRID100), multiple minimum degree (p. 10); small and large subsets defined by main memory, 'not ... large in an absolute sense' (p. 11); supernodes, elimination tree, relative indices, update-matrix stack (pp. 6, 8, 25).",
+  "proof_devices": [
+   "n/a (no proofs); kernel counts of memory operations per flop: scatter 3.5, search >=4, DAXPY 3, unrolled 1 + 2/u, supernode-pair 1/2 + 2/u (pp. 13-15, 19-20)",
+   "8-way unrolling chosen since 16-way saves only 10% more references (p. 15); 32-register counts estimated by hand-removing references (p. 21)",
+   "two update stacks growing towards each other: no copying, 20-50% more stack space (p. 9)",
+   "blocking analysis: panels 2c flops per miss with c outside the code's control vs square blocks at most about sqrt(C) but chosen by the code (pp. 36, 38; formula garbled, my reading)",
+   "attribution by simulation: >half of multifrontal's extra references from the missing single-column special case (p. 18); assembly ~12% of references, ~30% of misses (p. 31)"
+  ],
+  "experiments": "DECstation 3100 (64 KB direct-mapped, 4-byte lines) and IBM RS/6000 320 (32 KB 4-way, 64-byte lines), Tango traces plus cache simulator (p. 11); harmonic means over all, small, large (p. 11); Table 6: column-column -> supernode-column overall 1.07/1.08/1.24 -> 1.74/2.10/1.86 (DEC), 5.25/3.05/7.27 -> 9.51/9.30/9.55 (IBM) (p. 16); later rungs +20-30%, +10-40%/0-10%, ~0 (pp. 21, 26, 31); square blocks 3-21% slower than panels (Table 25, pp. 42-43), DENSE750 +16% (p. 46); ~35% of DEC time in cache misses (p. 14); no repeated runs; my recount: text's '30% ... on the DECstation 3100' is 50% in Table 6 (31% is the RS/6000).",
+  "positioning": "Claims first evaluations of practical supernode-supernode codes, idea from [5], independent left-looking proposal [18] (pp. 4, 23); re-attributes the multifrontal method's 'frequently stated' pros and cons to supernodal vs nodal elimination (p. 16); amalgamation carried from vector machines (p. 46).",
+  "writing": "One section per rung with the same table pair and cumulative summaries (pp. 12-31); declared explanatory scope (p. 12); conclusion separates 'which method is best overall' from 'what is required to achieve high performance' (p. 48); negative results with mechanism and a guard against over-reading (pp. 43-45).",
+  "limits_future": "No method consistently fastest; multifrontal most robust (bounded copying and index costs, unpredictable space); panels not robust for large problems or small caches; benchmark set may hide weak points (pp. 47-48); future: amalgamation, singleton special case, hybrids, panels for parallel codes (pp. 46-47).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Memory-system accounting explains every rung: kernel-predicted references checked against simulated counts, cache-miss time a measured share, residuals attributed by simulation; the square-block null result explained by a ceiling (panel miss rates already 'extremely low') and a memory-size argument.",
+    "pages": "pp. 13-15, 18, 31, 43, 46"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Subsets defined by machine memory and reported separately; the set's blind spot written in ('important weak points that were not brought out in the benchmark set'); adverse instances imagined per method.",
+    "pages": "pp. 11, 47-48"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Per-supernode switch between copied and uncopied blocks proposed, not implemented; single-column supernodes fall back to column kernels; switches decided by structure, not a measured trial during the run.",
+    "pages": "pp. 18, 25, 40, 47"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Loose analogy: one implementation of the primitives under all three approaches; larger primitives let more work run in shared code, and the primitive, not the approach, decides performance.",
+    "pages": "pp. 12, 15, 25, 31, 48"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "ablation ladder with shared code",
+    "evidence": "Rungs from column-column to supernode-matrix, identical ComputeUpdate code, each rung's gain attributed to references and misses; non-optimal rungs kept to learn the benefit of each effort.",
+    "pages": "pp. 12, 15, 25, 47"
+   },
+   {
+    "pattern": "judge a default by spread and worst case across instances, not only the mean",
+    "evidence": "Benchmark set may hide weak points; matrices can be invented that hurt two methods; multifrontal chosen because copying and index costs are bounded by construction.",
+    "pages": "pp. 47-48"
+   },
+   {
+    "pattern": "size the parallel grain to the concurrency left, and price the split",
+    "evidence": "Panels distributed among processors raise per-processor efficiency but cut concurrency; open question for larger machines.",
+    "pages": "p. 47"
+   }
+  ],
+  "transferable": [
+   "(D5) Ablation ladder with shared code: one mechanism per rung, common primitive code identical, each rung's time plus the machine counters that explain it (pp. 12, 15, 25, 47); in a MIP solver, the same engine under several strategies, one component changed per rung.",
+   "(D5) Predict the counter before reading the timing: derive memory operations per flop from the inner loop and check against measured counts (pp. 13-15).",
+   "(D5) Size brackets defined by the machine (small, large, all), and say 'large' is not absolute (p. 11).",
+   "(D4) Price a trick in the resource it spends: two stacks remove copying at 20-50% more space (p. 9).",
+   "(D8) Robustness pass on each candidate default: construct the instance that would hurt it; prefer costs bounded by construction when the benchmark set cannot show weak points (pp. 47-48).",
+   "(D7) Two conclusions: which option is best, and what any good option needs (p. 48)."
+  ],
+  "coauthors": "Anoop Gupta",
+  "quotes": [
+   {
+    "text": "While the relative performance levels of the fastest methods have been quite consistent across the different benchmark matrices on the machines that we have considered, it is quite possible that the methods have important weak points that were not brought out in the benchmark set.",
+    "page": 47
+   },
+   {
+    "text": "A less ambitious goal for a general-purpose factorization method is that it provide robust levels of performance, near the best performance of all other methods in almost all cases.",
+    "page": 48
+   }
+  ]
+ },
+ {
+  "id": "D007",
+  "year": "1992",
+  "title": "Parallel sparse Cholesky factorization algorithms for shared-memory multiprocessor systems",
+  "read_level": "full",
+  "contribution": "Introduces the parallel sup-pan algorithm (supernodes split into fixed-width panels, dynamic task pool) for bus-limited shared-memory machines and reports 8-processor efficiencies of 73-80% against 41-47% for parallel sup-col on an SGI 4D/380 (pp. 5-7; my recount 66-80%).",
+  "problem_entry": "Machines whose fast processors need cache reuse and whose bus cannot meet peak demand; 'data bandwidth is the critical resource that limits performance' (p. 3); the sequential blocked algorithm's supernode task is too coarse for parallel load balance (p. 3).",
+  "key_idea": "Split supernodes into panels; a task computes one panel with xpmod, ipmod and Chol primitives on dense matrix-matrix products (p. 5); panel width w moves between parallel sup-col (most concurrency) and parallel sup-sup (best reuse) (pp. 5-6); constant w (p. 6); existing task-pool framework reused (p. 5).",
+  "assumptions": "Sparse SPD, numerical factorization only, preprocessing assumed (p. 4); eight Harwell-Boeing matrices of the BCSSTK series (BCSSTK14-29), multiple minimum degree (Table 1, p. 7; p. 6); supernodes share external sparsity (p. 3).",
+  "proof_devices": [
+   "n/a (no proofs); dynamic panel-task pool with a lock-protected critical section (p. 5)",
+   "parameter study w = 2..32, performance 'remarkably robust' except the smallest widths (p. 6)",
+   "argued robustness: marginal reuse falls off quickly; concurrency hurts only at coarse paneling for few processors (p. 6)",
+   "within-supernode reordering and domains found to matter little for few processors (pp. 7-8)"
+  ],
+  "experiments": "SGI 4D/380 with 8 R3000/R3010, Cray C90 not available (p. 6); each parallel code against its own fastest serial code; sup-pan reported at the best w per matrix (p. 6, Table 2 p. 7); stated efficiencies 41-47% vs 73-80%, 9.7-10.9x over sequential sup-col (pp. 6-7); my recount: BCSSTK14 65.9% efficiency, ratios 8.1 (BCSSTK14) and 9.4 (BCSSTK25) outside the stated range, like-for-like 8-processor sup-pan vs sup-col 2.2-3.4x not given; bus overload inferred, not measured (p. 7); no repeated runs.",
+  "positioning": "Builds on Ng and Peyton [12, 13] and Rothberg and Gupta [15-18], the latter described in the third person (pp. 3-5); compared with the parallel left-looking algorithm of [13] (p. 3); block algorithm credited to [4], parallel technique to [8] (pp. 4-5).",
+  "writing": "Short and hedged ('Preliminary results indicate', p. 6; 'brief note', p. 7); two bullet conclusions from the table (p. 7); headline ratio uses the slower serial code while the table keeps the stricter one (p. 7).",
+  "limits_future": "One machine, modest processor counts; 'How best to panel the supernodes merits further study' (p. 6); primary future goal an algorithm that computes good panelings; Cray C90 and other machines (p. 7).",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Table 2 measures each parallel code against its own fastest serial code (as in D003), but the closing headline divides by the slower serial sup-col code, its stated range misses two of eight matrices (my recount), and the like-for-like 8-processor comparison is left out.",
+    "pages": "pp. 6-7"
+   },
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "Residual of parallel sup-col put on the bus and machines defined by bandwidth, but the bus load is inferred from efficiencies, not measured.",
+    "pages": "pp. 3, 6-7"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "Reporting rule written down (best w per matrix) but its upward bias not named; robustness across w asserted without the table.",
+    "pages": "p. 6"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "One global parameter w, chosen per matrix after the fact for reporting; a per-matrix paneling algorithm named the primary future goal.",
+    "pages": "pp. 6-7"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Loose analogy: new blocked primitives put under the existing parallel task-pool framework ('We shall use the same techniques') rather than a new scheme.",
+    "pages": "p. 5"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "size the parallel grain to the concurrency left, and price the split",
+    "evidence": "Panels between one column (most concurrency) and a whole supernode (most reuse); width chosen so reuse is kept and concurrency suffices; price of splitting argued, not measured.",
+    "pages": "pp. 5-6"
+   }
+  ],
+  "transferable": [
+   "(D4) Bracket the task unit between two known extremes, both existing algorithms, and move between them with one parameter (panel width) (pp. 5-6); for parallel MIP search, node tasks against subtree tasks.",
+   "(D5) Each parallel code against its own best serial code, with the chosen parameter value beside each number (Table 2, p. 7).",
+   "(D7) Recompute headline ratios from the table before writing the summary; here the stated ranges miss two of eight rows (my recount, p. 7)."
+  ],
+  "coauthors": "Anoop Gupta, Esmond Ng, Barry Peyton",
+  "quotes": [
+   {
+    "text": "Reducing memory traffic is crucial on many shared-memory multiprocessors because the interconnect to main memory is often a serious bottleneck.",
+    "page": 3
+   },
+   {
+    "text": "Over all the problems, the parallel sup-pan algorithm on eight processors performed from a low of 9.7 to a high of 10.9 times faster than the sequential sup-col algorithm.",
+    "page": 7
+   }
+  ]
+ }
+]

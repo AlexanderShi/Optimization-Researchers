@@ -1,0 +1,502 @@
+[
+ {
+  "id": "D002",
+  "year": "1989",
+  "title": "Fast Sparse Matrix Factorization on Modern Workstations",
+  "read_level": "full",
+  "contribution": "A cache-aware supernodal sparse Cholesky code for workstations (fewer memory references through supernodes, fewer cache misses through tree postorder, cache-bounded and partitioned supernodes) that runs at 2.97 average MFLOPS on a DECStation 3100, almost three times SPARSPAK.",
+  "problem_entry": "Sparse codes already do no unnecessary flops, yet on a DECStation 3100 40-50% of instructions and 50-80% of runtime go to moving data between memory and registers; the bottleneck is data movement, not arithmetic (pp. 3-4).",
+  "key_idea": "Cut the number of memory references (supernodal elimination, built for vector machines, reused because it halves reads and quarters writes) and the cost of each (elimination-tree postorder, supernodes capped at cache size, then partitioned supernodes whose update matrix is built chunk by cache-sized chunk) (pp. 6-7, 11-13).",
+  "assumptions": "Sparse SPD systems (not MILP); nine matrices (eight Harwell-Boeing, one dense 750x750), MMD ordering, in-core, double precision; one 16.7 MHz workstation with a 64 KB direct-mapped cache with 4-byte lines (pp. 5-7).",
+  "proof_devices": [
+   "Operand-miss count per DAXPY loop as the analysis device for cache behaviour (pp. 8, 10)",
+   "Multifrontal variant without an update stack (direct add with index search) to stay in core, a trade not ranked against true multifrontal (p. 8)",
+   "Cache-bounded supernodes: fewer misses for more references (p. 11)",
+   "Partitioned supernodes: cache-sized chunks inside a whole supernode, at the cost of storing the whole frontal update matrix (pp. 11, 13)",
+   "Cache-miss simulation per method and against cache size (Tables 4, 6; Fig. 3, pp. 9-14)"
+  ],
+  "experiments": "SPARSPAK reference on every table; MFLOPS at SPARSPAK's flop count; averages over 7 of 9 matrices, the densest and sparsest left out to avoid skew; 2.97 against 1.05 average MFLOPS (Table 7); simulated references and misses; CRAY Y-MP figures adjusted to its current clock: about 60x faster, about 30x with ordering time counted (pp. 5-6, 8, 13-15).",
+  "positioning": "Starts from SPARSPAK's general sparse method and the multifrontal method; reuses Eisenstat's supernodes (from vector supercomputers) and Liu's paging postorder, presenting both as reused ideas (pp. 3-6, 11).",
+  "writing": "Bottleneck claim first, quantified; expectations stated before tables and checked; modest results called modest; the final result called unexpected (pp. 3, 11, 16).",
+  "limits_future": "Postorder gain too small for a table; no benefit when a cache holds one column; one cache geometry; in-core only. Future: sub-column splitting, associativity and line size, multilevel caches, out-of-core with prefetch hints, shared-memory multiprocessors (pp. 11, 13, 15-16).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "runtime accounted by resource before building (data-movement share); the gap between two schemes with equal flops and references traced to cache misses; the next limit named (processor); early instance of step 4",
+    "pages": "pp. 3-4, 8-9, 16"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "the popular package as baseline throughout, throughput counted at its flop count; the rival supercomputer's published figures adjusted to its current faster clock and the ordering time added",
+    "pages": "pp. 5, 8, 14-15"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "predict, then measure",
+    "evidence": "the cost of capped supernodes is stated before the table and the result reported as 'our expectations were correct'; also D018 p. 9, D037 p. 13",
+    "pages": "p. 11"
+   }
+  ],
+  "transferable": [
+   "Credit throughput at the baseline's operation count (baseline flops divided by new runtime), so a method doing extra work earns nothing for it (p. 8)",
+   "When comparing with a rival's published numbers, adjust them to the rival's current hardware, add the pipeline steps the user also pays for (here the ordering), and say so (pp. 14-15)",
+   "To explain a runtime gap between two methods with equal flops and references, simulate cache misses per method and count the inner-loop operands expected to miss (pp. 8, 10)"
+  ],
+  "coauthors": "Anoop Gupta (second author, Stanford)",
+  "quotes": [
+   {
+    "text": "The major bottleneck in sparse factorization on a high performance workstation is not the number of floating point operations, but rather the cost of fetching data from main memory.",
+    "page": 3
+   },
+   {
+    "text": "The use of this reordering to reduce cache misses is clearly the same idea applied to a different level of the memory hierarchy.",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "id": "D018",
+  "year": "1994",
+  "title": "Improved load distribution in parallel sparse Cholesky factorization",
+  "read_level": "full",
+  "contribution": "Independent, greedily load-balanced row and column block mappings (nonsymmetric Cartesian-product mappings) for block fan-out sparse Cholesky remove the diagonal imbalance of the 2-D cyclic mapping and give about 20% higher performance on an Intel Paragon, nearly 3.2 Gflops on 196 nodes.",
+  "problem_entry": "2-D block mappings cut communication and critical path, but the customary 2-D cyclic mapping leaves the load badly unbalanced, and on the high-bandwidth Paragon imbalance limits efficiency more than communication or lack of parallelism (pp. 3-4).",
+  "key_idea": "Map block rows and block columns separately, each as a number-partitioning problem solved greedily under four orders (decreasing work, increasing or decreasing row number, increasing elimination-tree depth); breaking the symmetry spreads heavy diagonal blocks while the Cartesian-product form keeps the communication bound (pp. 8-9).",
+  "assumptions": "Numeric sparse SPD factorization only (ordering and symbolic factorization sequential); ten matrices (dense, ND-ordered grids, MMD-ordered Harwell-Boeing) plus a larger set including an airline fleet-assignment LP matrix from Delta Airlines; square processor grids and block size 48, said not to matter (pp. 4, 6-7, 10-11).",
+  "proof_devices": [
+   "Overall balance = total work / (P x max work) as an upper bound on parallel efficiency (p. 6)",
+   "Row, column and diagonal balance measures that locate the imbalance (p. 7)",
+   "Work model: flops plus 1,000 per block operation, the fixed cost measured from the code (p. 7)",
+   "Dense-matrix argument: row work grows quadratically; any symmetric mapping overloads the diagonal processors (p. 8)",
+   "Greedy number-partitioning mapping with four row orders (p. 9)"
+  ],
+  "experiments": "Intel Paragon, 64 and 100 nodes, then 144 and 196; Mflops at the best sequential operation count; efficiency against the parallel code on one processor (declared), absolute performance also given; mean balance gains 17-56% against mean speed gains 11-24% (Tables 4-5); per-matrix gains 5-27% on the larger problems (Table 7) (pp. 6, 9-12).",
+  "positioning": "Improves the 2-D cyclic (torus-wrap) mapping used to date and the authors' own block fan-out method (Supercomputing '93); explains why 1-D mappings do not scale; compares with subtree-to-subcube mappings (pp. 3, 5, 11).",
+  "writing": "Expected rank of each heuristic written before the data ('we must let the matrices tell us which is best'); dropped variants reported with numbers; the remaining bottleneck discussed openly (pp. 9-11).",
+  "limits_future": "After remapping, imbalance is no longer the main bottleneck: communication under 20%, idle time dominates, critical path says 30-50% more is possible. Future: priority-aware dynamic scheduling; comparison with specialized dense codes (pp. 11-12).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "a ceiling first (efficiency at most overall balance), imbalance split by source, the residual after the fix traced by instrumentation to idle time with a critical-path bound; balance gains outrunning speed gains read as the phase no longer dominating (step 4)",
+    "pages": "pp. 6-7, 9-11"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "efficiency measured against the parallel code on one processor, not the best sequential code that step 2 asks for; declared and justified by the question, with absolute Mflops at the best sequential operation count also reported",
+    "pages": "p. 6"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "predict, then measure",
+    "evidence": "expected rank of each mapping order written before the results ('we expect that it will be markedly less effective'; 'guessed that it would be the second best'); also D002 p. 11, D037 p. 13",
+    "pages": "p. 9"
+   }
+  ],
+  "transferable": [
+   "Bound parallel efficiency by load balance and split the bound into row, column and diagonal parts to see which mapping function is at fault before redesigning it (pp. 6-7)",
+   "Estimate task work as flops plus a fixed per-operation cost measured on your own code (here 1,000 flops per block operation), so small-block overhead is not ignored (p. 7)",
+   "When a proxy improves much more than runtime, stop improving the proxy: try one finer balancer, show it buys nothing, and find the next bottleneck with instrumentation and a critical-path bound (pp. 9-11)"
+  ],
+  "coauthors": "Robert Schreiber (RIACS, NASA Ames); Rothberg at Intel Supercomputer Systems Division",
+  "quotes": [
+   {
+    "text": "Just as astronomers and their theories are the servants of the sky, we must let the matrices tell us which is best.",
+    "page": 9
+   },
+   {
+    "text": "This indicates that after the heuristics are applied, load balance is no longer the most constraining factor limiting performance.",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "id": "D022",
+  "year": "1995",
+  "title": "The Effects of Latency, Occupancy, and Bandwidth in Distributed Shared Memory Multiprocessors",
+  "read_level": "full",
+  "contribution": "A simulation study of 64-node cache-coherent DSM machines showing that communication-controller occupancy, mostly through contention, hurts parallel performance as much as network latency, and that for several application classes the loss cannot be regained by scaling the problem size (read in a revision later than January 1995, titled 'The Effects of Latency and Occupancy in Distributed Shared Memory Multiprocessors').",
+  "problem_entry": "DSM designers propose commodity communication parts whose performance cost is unclear; 'Conventional wisdom' holds latency dominant; how much is lost as network and controller become less integrated (pp. 1-2).",
+  "key_idea": "logP-like parameters with controller occupancy; effectiveness measured as the minimum problem size reaching 60% efficiency; occupancy's latency and contention shares separated by plotting efficiency against the uncontended latency 2l+4o+6K (pp. 2, 4, 6-7).",
+  "assumptions": "64 uniprocessor nodes; occupancy model per protocol action; assumptions chosen to minimize the controller's burden, so occupancy's effect is understated; 400 MB/s node bandwidth, checked never to bind; six tuned SPLASH-2 codes (pp. 2-6, 10).",
+  "proof_devices": [
+   "Efficiency-versus-uncontended-latency plots: curves for different occupancies coincide only without contention (pp. 6-7)",
+   "Minimum problem size for a target efficiency as the measure of effectiveness (p. 4)",
+   "Simulator validated against the DASH machine, error direction stated (pessimistic) (p. 5)",
+   "M/M/1 and M/M/1/M queueing models of contention, rejected as off by up to an order of magnitude (p. 9)",
+   "Contention independent of problem size in bulk-synchronous phases, used to predict required sizes from small simulations (p. 13)"
+  ],
+  "experiments": "Tango Lite simulator with FLASH parameters, validated against 32-processor DASH (within 12%); grid of latencies L1-L32 and occupancies O1-O16; 60% target (80% for FFT); FFT at lowest latency: hardwired controller 1.10-1.43x faster than customized co-processor; 70-95% of occupancy loss is contention for most applications above O2; required sizes simulated only for O1 at L1 and L4, predicted elsewhere; some Radix configurations never reach 60% (pp. 3-5, 7, 9, 13-14).",
+  "positioning": "Against the conventional view that latency dominates; against the hope that scaling problem size recovers efficiency [GMB88]; prefers a pure performance metric to cost-performance [WH95] (pp. 1, 4, 12).",
+  "writing": "Question cast explicitly before the method; surprising results flagged as such; a failed modelling attempt reported; optimism of each prediction labelled (pp. 1, 4, 9, 13, 16).",
+  "limits_future": "Simplifying assumptions; analytical contention models fail; predicted rather than simulated sizes with perfect balance assumed optimistically; Ocean sizes optimistic; no explicit future work (pp. 3, 9, 13, 16).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "co-authored, the methodology credited to him in the acknowledgements: lost efficiency split into latency and contention before conclusions, the residual traced to a machine resource (the busy controller)",
+    "pages": "pp. 6-9, 12, 17"
+   },
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "the question written first and the measure built for it (minimum size at 60% efficiency); the bias direction stated for model assumptions (understating occupancy) and simulator (pessimistic), not for a test set",
+    "pages": "pp. 3-5"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "a fortiori assumptions",
+    "evidence": "assumptions chosen to minimize the controller's burden so that results understate occupancy; simulator speedups lower than real; optimistic predictions labelled; also D025 pp. 4, 9",
+    "pages": "pp. 3, 5, 13, 16"
+   }
+  ],
+  "transferable": [
+   "Instead of efficiency at one fixed size, report the smallest instance that reaches a target efficiency for each machine configuration; it separates a merely slower configuration from one that never reaches the target (pp. 4, 13-14)",
+   "To tell whether a resource costs through latency or contention, plot performance against the uncontended latency; curves for different service times that do not coincide reveal contention (pp. 6-7)",
+   "Validate a simulator against a real machine and state which way its error leans, so readers know the direction of the results' bias (p. 5)"
+  ],
+  "coauthors": "Chris Holt, Mark Heinrich, Jaswinder Pal Singh, John Hennessy (Rothberg fourth of five; the acknowledgements thank him for help with the methodology)",
+  "quotes": [
+   {
+    "text": "All of these assumptions minimize the burden on the communication controller and hence expose more fundamental limitations.",
+    "page": 3
+   },
+   {
+    "text": "We would like to thank Edward Rothberg for his help with the methodology of this paper.",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "id": "D025",
+  "year": "1996",
+  "title": "Asymptotic Experimental Analysis for the Held-Karp Traveling Salesman Bound",
+  "read_level": "full",
+  "contribution": "Large-scale computations establish the Held-Karp bound as a stand-in for the optimal tour in evaluating TSP heuristics (average gaps under 0.8% on random instances, almost always under 2% on TSPLIB) and estimate the asymptotic constants, C_OPT about .7124 +/- .0002 for random Euclidean instances, overturning the commonly cited .749 and .765.",
+  "problem_entry": "Heuristic tours need a yardstick when optima are out of reach; the customary yardsticks (known optima, expected-optimum estimates, per-instance bounds) are limited, and the commonly used estimates are highly inaccurate (pp. 2-3).",
+  "key_idea": "Use the HK bound, well defined and repeatable, as the per-instance reference instead of a moving best-known bound; estimate expected optima by variance reduction (low-variance gap plus cheap HK bound); estimate constants under the toroidal topology, same limits and faster convergence (pp. 3-4, 7-8).",
+  "assumptions": "Symmetric TSP; uniform random points in 2-d (three metrics, planar and toroidal), 3-d, 4-d; random distance matrices; TSPLIB 1.2; integer coordinates and distances forced by the codes, rounding bias checked (pp. 2-3, 5, 8).",
+  "proof_devices": [
+   "Exact HK bounds from the Applegate-Bixby-Chvatal-Cook code with routines left out (p. 1)",
+   "Lagrangean HK approximation with MSTs on a sparse subgraph and k-d trees, up to a million cities; the sparse-subgraph trick cites a 1985 program by Johnson and Rothberg [19] (pp. 2, 10)",
+   "Variance-reduction estimate of expected optima: expected gap plus expected HK bound (p. 8)",
+   "Weighted least-squares fits with terms justified by boundary effects; toroidal topology to remove them (pp. 7-8)",
+   "Calibration of approximate references against exact values, and conservative confidence intervals (errors compound, intervals added) (pp. 3-4, 9)"
+  ],
+  "experiments": "Up to 102,058 instances per size with 95% confidence intervals; ILK tours calibrated on exactly solved subsets (33 of 36 solved, ILK optimal on 32) and corrected where needed (.0128% toroidal); checks with a second random number generator, their sum and higher precision; cross-checks with Reinelt's bounds and Percus-Martin's estimate; C_OPT .7124 +/- .0002 (pp. 3-4, 6-9).",
+  "positioning": "Overturns Beardwood et al.'s .749 and Stein's .765 and notes that even the lowest later estimates (Ong-Huang, Fiechter, Lee-Choi, Krauth-Mezard) are over 1% too high; supports Krauth-Mezard on random matrices; dismisses Valenzuela-Jones's lower C_HK with reasons (pp. 8-9).",
+  "writing": "Summary data printed so readers can check; anecdotal entries labelled; a recommendation to the field (publish reference bounds); the long gestation since 1990 admitted (pp. 2-3, 6).",
+  "limits_future": "Entries for N > 1,000 anecdotal and probably overestimates; statistical method and other classes' data postponed for space; iterative bounds unreliable on clustered and TSPLIB instances. Future: journal version with all TSPLIB HK bounds; companion paper on fast HK methods [16] (pp. 2-3, 6, 8-9).",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "instance classes chosen for the question (random and real-world, two topologies), anecdotal entries marked, bias direction written (best-tour gaps overestimate; ceiling rounding biases upward)",
+    "pages": "pp. 2-3, 6, 8"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "accuracy of the yardstick rather than of a solver's output: approximate references calibrated against exact values and corrected; authors asked to publish the reference values they use",
+    "pages": "pp. 3-4, 6-7"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "fixed reference values for heuristic quality",
+    "evidence": "the HK bound preferred to the best known lower bound because it is well defined and not a moving target; authors asked to report the reference bounds they use; also D057 p. 38",
+    "pages": "pp. 3, 6"
+   },
+   {
+    "pattern": "a fortiori assumptions",
+    "evidence": "errors assumed to compound rather than cancel; confidence intervals simply added up; also D022 pp. 3, 5",
+    "pages": "pp. 4, 9"
+   }
+  ],
+  "transferable": [
+   "Report heuristic quality as the excess over a bound every reader can recompute (here the LP bound), not over a best-known value that moves, and publish the bound values (pp. 3, 6)",
+   "Calibrate any approximate reference against exact values on a subsample; if its error reaches the digits you report, correct the mean and widen the interval (pp. 3-4)",
+   "Before trusting an average over random instances, rerun a sample with a second random number generator and with higher input precision (p. 8)"
+  ],
+  "coauthors": "David S. Johnson (AT&T Bell Laboratories, first author), Lyle A. McGeoch (Amherst College); Rothberg at Silicon Graphics",
+  "quotes": [
+   {
+    "text": "This can be a more accurate estimate, but it is not a well-defined number and is typically a moving target.",
+    "page": 3
+   },
+   {
+    "text": "we recommend for the sake of future comparisons that authors report the precise values of whatever reference bounds they use",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "D028",
+  "year": "1996",
+  "title": "Solving Multistage Stochastic Programs with Tree Dissection",
+  "read_level": "partial",
+  "contribution": "An unfinished draft proposing filtered dissection, an interior-point pre-ordering that follows the scenario tree of a multistage stochastic program, implemented as priority classes in LOQO's priority minimum-degree ordering; its abstract claims a roughly 200-fold speedup and a previously unsolved 6-stage financial model, but the method and results sections are empty.",
+  "problem_entry": "Multistage stochastic programs grow quickly with stages and scenarios and often need supercomputers; an interior-point method's speed rests on the reduced KKT solve and so on a fill-reducing ordering (pp. 3, 6).",
+  "key_idea": "Take the elimination priorities from the filtration (scenario tree), a generalization of nested dissection, inside LOQO's priority minimum-degree ordering; keep the general IPM and the expanded formulation because structure matters more than size (pp. 1, 4, 6, 11).",
+  "assumptions": "Linear and convex multistage stochastic programs with finite sample space and horizon, strictly positive probabilities, concave (risk-averse) objective; expanded representation with explicit nonanticipativity rows (pp. 1-4).",
+  "proof_devices": [
+   "One-phase primal-dual path-following (LOQO) with slacks kept positive for stability (p. 7)",
+   "Quadratic Taylor model of a convex objective at each iteration through LOQO's hooks (p. 7)",
+   "Symmetric quasidefinite reduced KKT system, so pivots can be chosen for fill alone (p. 10)",
+   "Priority minimum degree: minimum degree within each priority class in turn; classes set from the scenario tree (p. 11)"
+  ],
+  "experiments": "none in the text: Section 4 (Computational Results) is an empty heading; the abstract's 200-fold speedup and the 6-stage model with 800K equations and 1,200K variables on one SGI processor cannot be checked (pp. 1, 11).",
+  "positioning": "Against decomposition algorithms for these problem classes; against normal-equation (OB1, CPLEX barrier) and A^T E^-1 A (NIST) forms, with Turner, Saunders and Mehrotra's indefinite-system approach as precedent (pp. 1, 10).",
+  "writing": "Strong abstract claims (200-fold, previously unsolved, decomposition made unnecessary) with no supporting section in this draft; placeholder citations and address (pp. 1, 3, 11-12).",
+  "limits_future": "Draft lacks the method and results sections; initialization, stopping, step lengths, predictor-corrector and numerical safeguards left to other papers (p. 11).",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "the general IPM kept (a minor modification of LOQO through its existing priority mechanism) and set against decomposition, but the priority classes come from code altered for this problem class to follow the scenario tree, the kind of structure step 4 leaves to options or customer-side engineering",
+    "pages": "pp. 1, 11"
+   },
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "weak, no measurement in the text: the phase that decides speed (reduced KKT factorization) named first and its cost driver (fill-in) targeted",
+    "pages": "pp. 6, 10-11"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "structure over size",
+    "evidence": "the larger expanded formulation is kept because the engine exploits its structure; one work",
+    "pages": "p. 4"
+   }
+  ],
+  "transferable": [
+   "When a model class has a known block structure (scenario tree, stages), pass it to the factorization as elimination priorities and let minimum degree order within each class, instead of writing a decomposition algorithm (p. 11)",
+   "Compare formulations by the structure the engine exploits, not by size: the expanded form with explicit nonanticipativity rows is kept over the smaller compact form (p. 4)"
+  ],
+  "coauthors": "Adam Berger, John Mulvey, Robert Vanderbei (Princeton); Rothberg third of four, at Silicon Graphics",
+  "quotes": [
+   {
+    "text": "The approach promises to eliminate the need for decomposition algorithms for these classes of applications.",
+    "page": 1
+   },
+   {
+    "text": "It is generally advantageous to exploit this structure. Hence, we have implemented a priority minimum-degree method.",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "id": "D037",
+  "year": "2003",
+  "title": "Integrating mixed integer programming and local search: A case study on job-shop scheduling problems",
+  "read_level": "full",
+  "contribution": "On job-shop scheduling with earliness/tardiness and makespan objectives, two MIP-only strategies inspired by local search, RINS and guided dives inside CPLEX 8.1, beat default CPLEX, local branching and most hybrid methods, with RINS best overall; the paper also explains, by two instance features, why a CP/LP hybrid wins on one benchmark and loses on another.",
+  "problem_entry": "Hybrid methods had been reported to beat pure MIP on earliness/tardiness job-shop; MIP solvers and their primal heuristics have improved since, so a fresh look is due (pp. 1-3).",
+  "key_idea": "Use only branch-and-cut but borrow neighbourhoods from local search: RINS fixes integer variables on which incumbent and node relaxation agree and solves the rest as a sub-MIP; guided dives steer child selection toward the incumbent; local branching for comparison; plain big-M formulation kept because the rival uses it (pp. 4-6).",
+  "assumptions": "n x m job-shop with release dates; weighted earliness/tardiness and makespan; big-M disjunctive formulation with a loose relaxation; sets: 90 Beck-Refalo random instances (three looseness factors), 12 GA-literature instances, 58 OR-Library makespan instances (pp. 3-4, 7, 10, 13).",
+  "proof_devices": [
+   "RINS: fix agreeing integer variables, sub-MIP under a node limit of 1,000, called every 100 nodes, less often for diversity (pp. 6-7)",
+   "Guided dives: child where the branching variable takes its incumbent value (p. 6)",
+   "Local branching radius 10, node limit 1,000, in the authors' own implementation, said to be consistently better than the original (p. 6)",
+   "Size argument: RINS removes variables, local branching adds a dense constraint to the full model (p. 12)"
+  ],
+  "experiments": "Modified CPLEX 8.1 on a 1.5 GHz Pentium IV, 20-minute and 2-hour limits; baselines default CPLEX, local branching, CP, CRS-All, HLS (HLS figures from its paper on a 4-5x slower machine, answered by a 5-minute comparison); optimal counts, mean time on common subsets, sum and geometric mean of ratio to best known bound, quality over time; RINS 1.110 against default 1.304 on the GA set and best on 49 of 58 makespan instances; losses printed (pp. 7-13).",
+  "positioning": "Re-tests the claim that hybrids (HLS, CRS-All) beat pure MIP; builds on Fischetti-Lodi local branching and Danna-Le Pape cooperative schemes; concedes that CP and tabu search remain stronger on makespan (pp. 1-3, 5, 14).",
+  "writing": "Framed as 'a hybrid method in spirit only'; expectations stated and corrected; explanations offered for each loss; a practical recipe for unknown instances (pp. 1, 9-10, 13).",
+  "limits_future": "RINS does not match CRS-All on some instances of one benchmark; big-M formulation loose; CP and tabu search stronger on makespan. Future: better understanding of the concepts behind hybrid components, toward simpler domain-independent hybrids (pp. 4, 13-14).",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "practice, co-authored: MIP-only operators built from incumbent, node relaxation and child order, read as integrating local search within MIP to yield an improved generic MIP solver; domain-independent and simpler than the hybrid",
+    "pages": "pp. 5-6, 14"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "default CPLEX as first baseline and the rival heuristic in its stronger re-implementation (the move Ghosh's critique of RINS05 points to); one weak spot: HLS figures from a 4-5x slower machine answered by a footnote comparison, not a rerun",
+    "pages": "pp. 6-7, 10"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "two sets chosen because they differ; difficulty per subset measured by default CPLEX's bound quality; the verdict changes with the set and two instance features explain why",
+    "pages": "pp. 7-9, 12-13"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "where RINS does not pay is printed (easy instances), but RINS runs at a fixed frequency (every 100 nodes) without a per-model switch-off",
+    "pages": "pp. 7, 9"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "predict, then measure",
+    "evidence": "'We would have expected ... local branching or guided dives to outperform RINS. This is clearly not the case'; also D002 p. 11, D018 p. 9",
+    "pages": "p. 13"
+   }
+  ],
+  "transferable": [
+   "Build an improvement heuristic as a sub-MIP: fix the integer variables on which the incumbent and the current node LP agree, solve the rest under a node limit, and call it every k nodes so consecutive sub-MIPs differ (pp. 6-7)",
+   "Compare against a rival on the rival's own formulation; when its numbers come from slower hardware, also show your result at the fraction of the time limit equal to the speed ratio (pp. 4, 7, 10)",
+   "For instances no method solves, report the sum and geometric mean of the ratio to the best known bound, separately for the open instances, next to optimal counts (pp. 8-9)"
+  ],
+  "coauthors": "Emilie Danna (ILOG S.A. and Laboratoire d'Informatique d'Avignon, first author), Claude Le Pape (ILOG S.A.); Rothberg at ILOG, Inc.",
+  "quotes": [
+   {
+    "text": "MIP solvers have improved significantly since the original comparisons were done, and several new techniques have been proposed for finding good feasible solutions to MIP models.",
+    "page": 3
+   },
+   {
+    "text": "The added expense of solving the sub-MIP does not pay off when solutions are easy to find.",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "id": "D045",
+  "year": "2014",
+  "title": "Initial Basis Selection for LP Crossover",
+  "read_level": "full",
+  "contribution": "Talk slides (presented by Christopher Maes) on Gurobi 5.5's new initial-basis selection for crossover: a left-looking LU of the transposed candidate columns with a static COLAMD-like ordering after singleton removal, 10X faster where selection takes at least 1 s and with better-conditioned bases (36X where the condition number exceeds 1e8).",
+  "problem_entry": "Crossover is on by default after barrier because customers prefer basic solutions, is numerically difficult, and is titled 'Crossover is expensive' in a breakdown of barrier time; initial basis selection is the dominant cost in several models (pp. 3-4, 31).",
+  "key_idea": "Replace the separate, less tuned right-looking Markowitz LU with a left-looking LU of C^T (partial pivoting picks basis columns), a precomputed sparsity ordering of the singleton-free kernel, early stopping after r pivots since Phase I supplies slacks (pp. 6-8, 11-14).",
+  "assumptions": "LP in standard form; candidate columns with small reduced costs; Gurobi's internal LP test set (pp. 4, 6, 34).",
+  "proof_devices": [
+   "Singleton elimination before factoring; kernel about 4X smaller (pp. 11-12)",
+   "Approximate minimum degree ordering of S^T S with dense rows removed (COLAMD-like); threshold pivoting choosing the sparsest row estimate (p. 13)",
+   "Early stop after r pivots, slack identity completing a full-rank basis (p. 14)",
+   "Gilbert-Peierls left-looking LU with DFS for the nonzero pattern; Eisenstat-Liu symmetric pruning (pp. 15-22)"
+  ],
+  "experiments": "Old method (Gurobi 5) against new: 10X faster when selection >= 1 s, 1.5X better condition number overall, 36X when kappa > 1e8; plots restricted by written thresholds; outliers nug15/nug20 analysed against LUSOL and UMFPACK; simplex LU check: UMFPACK under 5% sparser (pp. 24-30).",
+  "positioning": "Builds on Gilbert-Peierls, Eisenstat-Liu and Davis's COLAMD; compares with LUSOL and UMFPACK and with Luce et al.'s simplex LU study; concludes right-looking Markowitz suits simplex LU (pp. 13-22, 29-30).",
+  "writing": "Slides; modest close ('Just a small step on the way to a faster crossover!'); negative side result stated plainly ('Little room for improvement') (pp. 30-31).",
+  "limits_future": "Markowitz still sparser on some models (nug15, nug20); open question of reusing the barrier ordering; crossover still to be made faster (pp. 10, 29, 31).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "co-authored slides: crossover's share of barrier time accounted before the work, the sub-step singled out called the dominant cost in several models",
+    "pages": "pp. 4, 31"
+   },
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "numerical quality (initial-basis condition number, overall and on the ill-conditioned subset) reported beside speed; payoff stated as numerical trouble avoided",
+    "pages": "pp. 24-25, 31"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "baseline is the shipped method (Gurobi 5); outliers checked against outside codes (LUSOL, UMFPACK)",
+    "pages": "pp. 24, 29, 34"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "results on subsets defined by written thresholds (selection >= 1 s; kappa > 1e8; nnz >= 1e5) and overall",
+    "pages": "pp. 24-27"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Report a numerical component's gain on the subset where it matters (selection time >= 1 s; condition number > 1e8) and overall, with the threshold written next to the number (pp. 24-27)",
+   "Before a sparse LU on candidate basis columns, eliminate row and column singletons and factor only the remaining kernel (about 4X smaller here) (pp. 11-12)",
+   "When a technique wins in one component, test it in the neighbouring one and print the negative answer if there is little room (p. 30)"
+  ],
+  "coauthors": "Christopher Maes (presenter), Zonghao Gu, Robert Bixby (Gurobi)",
+  "quotes": [
+   {
+    "text": "Initial basis selection is the dominant cost in several models",
+    "page": 31
+   },
+   {
+    "text": "Right-looking Markowitz methods are well-suited for LP",
+    "page": 30
+   }
+  ]
+ },
+ {
+  "id": "D057",
+  "year": "2019",
+  "title": "Integrated solution techniques for security constrained unit commitment problem",
+  "read_level": "partial",
+  "contribution": "A patent application for a concurrent optimizer that runs B&B (Gurobi), an enhanced parallel RINS, a history-seeded polishing heuristic, exact variable fixing and ADMM on many nodes, sharing incumbents and hints (fixed variables, lazy constraints), to solve MISO's day-ahead unit commitment MIP faster.",
+  "problem_entry": "MISO's day-ahead SCUC (over 135,000 binaries, 550,000 continuous variables, 13,000 transmission constraints, a twenty-minute window) outgrows off-the-shelf MIP solvers, and no single algorithm wins consistently across market instances (pp. 21, 25).",
+  "key_idea": "Race several algorithms for the whole solve and let them exchange solutions and hints, with nested parallelism; seed threads with repaired solutions from prior planning horizons (pp. 1, 24-27, 33-34).",
+  "assumptions": "Unit commitment as MIP (commitment binaries, dispatch, virtual bids, transmission constraints, 36-hour horizon); solve time tied to transmission constraints and virtual variables; domain hints from out-of-money generators and constraint loading (pp. 21, 25, 34-37).",
+  "proof_devices": [
+   "Enhanced RINS: sub-MIPs on separate processes while the main B&B continues; MIP start; constraints with relative slack >= 0.2 lazy; limits 180 s, 1 node, 4 threads (pp. 30-31)",
+   "Four-level sequence of fixing (minor subproblems) and a relaxed variant fixing commitments only if t-1, t, t+1 agree (p. 30)",
+   "Next neighbourhood chosen by objective, distance to searched solutions, or a rank hybrid (p. 31)",
+   "Polishing hints: out-of-money set as a union and lazy set as an intersection over neighbouring dispatch problems; extended LMP for out-of-money detection (pp. 35-37)",
+   "Exact variable fixing by partition into groups covering the whole search space (p. 32)"
+  ],
+  "experiments": "One hard case (1,134 generators, 13,536 transmission constraints): under 1% gap in 200 s against 0.23% in 1,200 s for full MIP, still in presolve at 200 s; case study: tool on 18 nodes against Gurobi full MIP on a single node, about 500 s against 2,000 s on the hardest 3% of 110 cases, gaps to a long run's true lower bound; runtime distributions equivalent or faster; 2x-12x claimed; no seeds or variance (pp. 33, 35, 37-38).",
+  "positioning": "Against existing concurrent optimizers that stop at the fastest algorithm and against MISO's earlier fixing heuristics that can trap in local optima; RINS presented as already in Gurobi, specialized here for SCUC (pp. 25, 28, 35, 39).",
+  "writing": "Patent register: broad claims (claim 1: concurrent threads sharing data on a MIP), embodiments, typical parameter values; limits of polishing stated plainly (pp. 35-36, 40).",
+  "limits_future": "Polishing depends on correct identification of fixed variables and lazy constraints and is slow to 0.1% with many continuous variables; poor starts (more than 200 out-of-money generators) trap fixing; extended LMP costs about 55 s per iteration. Future: hints from large historical sets and machine learning (pp. 35-37, 39).",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "sub-MIP operators (RINS, polishing) wrapped around the general solver, with domain knowledge (history, out-of-money units, lazy transmission rows) kept in a customer-side tool rather than in solver defaults (step 4)",
+    "pages": "pp. 27-31, 33-36"
+   },
+   {
+    "method": "Method 1",
+    "relation": "contradiction",
+    "note": "weak, his share unknown: the case study gives the concurrent tool 18 nodes and the baseline one node, where step 2 asks for the same current hardware on both sides; the baseline is at least what the operator already runs, a full MIP solve (step 1)",
+    "pages": "pp. 37-38"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "competing algorithms race for the whole solve and share results, instead of racing at the root and keeping the winner for the tree (step 3), because none wins consistently",
+    "pages": "pp. 25-26"
+   },
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "weak: the cost driver named (transmission constraints, virtual variables) and the hints aimed at it",
+    "pages": "pp. 34-36"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "seed recurring models with prior runs' solutions, repaired",
+    "evidence": "threads and polishing seeded with commitment solutions from prior planning horizons, repaired by a feasibility check to today's constraints; claim 2; one work",
+    "pages": "pp. 33-34, 40"
+   },
+   {
+    "pattern": "fixed reference values for heuristic quality",
+    "evidence": "upper bounds of both methods compared against the true lower bound of a long Gurobi run; also D025 pp. 3, 6",
+    "pages": "p. 38"
+   }
+  ],
+  "transferable": [
+   "Run RINS sub-MIPs as separate processes so the main tree keeps going; give each a MIP start and time, node and thread limits, and choose the next neighbourhood by a rank mix of objective value and distance to solutions already searched (pp. 30-31)",
+   "In a RINS sub-MIP, make constraints with large relative slack at the incumbent lazy (here at least 20%), and for time-indexed binaries fix only where both solutions agree at t-1, t and t+1 so start-up times can move by one period (p. 30)",
+   "Log the source and time of every incumbent and the gap over time, so each component of a portfolio can be judged after the run (p. 26)"
+  ],
+  "coauthors": "Feng Pan, Jesse T. Holzer, Yonghong Chen, Arun Veeramany (co-inventors; Rothberg fourth of five, on the application only)",
+  "quotes": [
+   {
+    "text": "there is currently no single algorithm that can perform consistently better than other algorithms over a large set of market instances",
+    "page": 25
+   },
+   {
+    "text": "the results of the enhanced polishing method were compared with the results of a Gurobi full MIP run performed on the same hardware using a single node",
+    "page": 38
+   }
+  ]
+ }
+]

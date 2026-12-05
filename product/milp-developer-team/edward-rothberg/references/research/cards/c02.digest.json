@@ -1,0 +1,218 @@
+[
+ {
+  "id": "D008",
+  "year": "1992",
+  "title": "Parallel ICCG on a hierarchical memory multiprocessor — Addressing the triangular solve bottleneck",
+  "read_level": "full",
+  "contribution": "Shows that the level-scheduled and self-scheduled parallel sparse triangular solves, reported elsewhere to scale, give only 0.6–1.1x on a 4-processor SGI 4D/340 because they multiply memory-system traffic (up to 10x), and recovers 1.7–2.2x with static assignment plus locality-restoring renumbering, NaN-based implicit self-scheduling and a communication-reducing row partition, cutting traffic to as little as one sixth (TR pp. 2–3, 9–17, 20).",
+  "problem_entry": "ICCG's two triangular solves take about half of each iteration and are the hard part to parallelize, so without them the overall speedup is at most two; published parallel methods reported to give substantial speedups fail on a fast processor with a deep memory hierarchy, and the paper asks why (TR pp. 2–4, 7, 20).",
+  "key_idea": "Parallel triangular solves lose because they destroy the sequential code's spatial locality and inflate bus traffic; give each processor back the sequential access pattern (static assignment and symmetric renumbering), let x carry its own readiness (NaN), and keep producers and consumers of x on one processor (TR pp. 8–17, 20).",
+  "assumptions": "Sparse SPD systems with zero-fill incomplete Cholesky (unit-diagonal L in row-compressed storage, L stored by rows and by columns, A stored in full); three Boeing/Harwell-derived matrices (GRID100, BCSSTK23, BCSSTK15) chosen for varying sparsity, others studied but not shown; caches assumed flushed between solves (TR pp. 3–7, 9).",
+  "proof_devices": [
+   "Amdahl-type ceiling: the triangular solves are about half of ICCG, so without parallel solves the overall speedup is at most two (TR pp. 2, 4, 20)",
+   "Bus-bandwidth ceiling: the sequential solve's 17 MB/s against the bus's 67 MB/s peak allows at most four productive processors, and only if parallel traffic equals sequential traffic (TR p. 4)",
+   "Cycle accounting of dynamic scheduling: about 20 cycles of lock plus 50 cycles of counter fetch against 100–330 cycles of work per row (TR p. 7)",
+   "Traffic accounting per data structure (L, x, b, ready array) as a percentage of data size, from Tango simulation up to 8 processors (TR pp. 9–15)",
+   "Communication counting: about (P−1)n entries of x cross for round-robin rows against about 2(P−1)√n for a subregion map on a grid (TR pp. 15–16)",
+   "NP-completeness (Garey and Johnson) of the partition problem without the balance constraint, justifying greedy level-by-level heuristics (TR p. 16)"
+  ],
+  "experiments": "SGI 4D/340 (4 x 33 MHz R3000/R3010, 64 KB + 256 KB caches, 67 MB/s bus) for speedups against an efficient sequential code; Tango simulation up to 8 processors for traffic (TR pp. 4–5, 7); three matrices shown (TR p. 5); 0.6–1.1x before and 1.7–2.2x after on 4 processors (TR pp. 3, 20); traffic down to one sixth (TR p. 2); a cache-aware heuristic cuts x communication by about 15% with no runtime change, printed (TR p. 17); deterministic single runs, no variability measures.",
+  "positioning": "Revises Anderson's level-scheduled and Saltz et al.'s self-scheduled methods: their earlier speedups came from Encore and Sequent processors about 50x slower in floating point than the R3000 against similar memory systems, and from the Alliant FX/8's shared cache, which will not scale; builds on Hammond and Schreiber's row-storage result (TR pp. 2, 6, 17–19).",
+  "writing": "Quantified abstract; a section titled 'Why Are the Speedups So Small?'; one modification per traffic source, each judged by the next figure; four limiting factors named, the shares of three admitted unknown (TR pp. 2, 7, 9–18).",
+  "limits_future": "Speedups far below linear; bus saturation, synchronization, communication and limited concurrency named, three unquantified; NaN tests need hardware support; proposes a faster split-transaction bus, prefetch, update-based coherence, and transfer to Gauss–Seidel and SOR; scaling to more processors 'remains to be seen' (TR pp. 17–20).",
+  "method_links": [
+   {"method": "Method 3", "relation": "evidence", "note": "Ceiling from the phase share (solves about half of ICCG, so overall speedup at most two) and from a machine resource (17 of 67 MB/s of bus bandwidth, so at most four processors); the loss chased into memory traffic data structure by data structure before changing the algorithm; residual factors named. Also H9: one modification at a time.", "pages": "TR pp. 2, 4, 7–15, 17–18, 20"},
+   {"method": "Method 1", "relation": "evidence", "note": "Speedups relative to an efficient sequential code; earlier larger speedups discounted as measured on machines whose floating point was slow relative to memory (a 1990 instance of the IJCAI89 rule). Also H7: a received verdict re-measured on new hardware.", "pages": "TR pp. 2–3, 7, 17–18"},
+   {"method": "Method 2", "relation": "variant", "note": "Matrices chosen for varying sparsity, but cut to three 'For space reasons' with unshown matrices asserted similar; no rule written before the runs, which appears only in the 1996–97 works (D029, D030, D032).", "pages": "TR p. 5"}
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Re-run the published parallel methods on current hardware against a tuned sequential code before designing anything (TR pp. 2–3, 7)",
+   "Bound the number of useful processors by the sequential code's bandwidth demand against the machine's peak bandwidth (TR p. 4)",
+   "Measure the parallel code's memory traffic as a ratio of the sequential code's at P = 1, 2, ...; a ratio above one at P = 1 isolates what the parallel ordering itself costs (TR p. 9)",
+   "With static assignment, renumber rows symmetrically so each processor's rows are contiguous in processing order (TR pp. 10, 12)",
+   "Signal readiness in the data itself (NaN until written) instead of in an auxiliary flag array (TR pp. 12–13)",
+   "Flush caches before timing a kernel that runs inside a larger iteration, so it starts in its in-context state (TR p. 7)"
+  ],
+  "coauthors": "Anoop Gupta (Stanford); Rothberg first author; no part credited",
+  "quotes": [
+   {"text": "This situation, where memory system costs are dwarfed by the cost of performing floating-point arithmetic, no longer holds in current machines, and we see no reason to believe that it will hold in future machines either.", "page": 18},
+   {"text": "Since the triangular system solve steps comprise roughly half of the ICCG computation, overall speedups would be limited to a factor of at most two.", "page": 20}
+  ]
+ },
+ {
+  "id": "D012",
+  "year": "1993",
+  "title": "An efficient block-oriented approach to parallel sparse Cholesky factorization",
+  "read_level": "full",
+  "contribution": "Shows that a 2-D block decomposition of sparse Cholesky, built from global row and column partitions inside supernodes and run by a block fan-out algorithm with a 2-D cyclic map and domains, keeps about 85% of a top sequential code's speed on one processor (B = 32, after amalgamation), reaches about 5.5x on 8 SGI 4D/380 processors, falls to about 40% utilization on 64 simulated processors because of load imbalance, and is not ruled out by critical-path, storage or bandwidth bounds for massively parallel machines (TR pp. 14–27).",
+  "problem_entry": "Column-distributed methods have communication growing linearly in P and long critical paths, while 2-D block methods promise sqrt(P) communication growth and O(n) critical paths but had no practical sparse implementation; the open question is whether they can be efficient, across machine sizes (TR pp. 5–7).",
+  "key_idea": "Make the block computation simple and regular: global partitions within supernodes give blocks of dense rows whose updates are mostly dense matrix-matrix multiplies, distributed by an owner-computes block fan-out with a 2-D cyclic map, with domains and supernode amalgamation for grain size (TR pp. 10–20).",
+  "assumptions": "Numerical phase of sparse SPD factorization only; seven of the largest Boeing/Harwell matrices (grids ordered by nested dissection, the rest by MMD), chosen for large machines; simulator with flop = 1, cache miss about 5, communication bandwidth one tenth of computation, a message co-processor, no contention (TR pp. 6, 8–10).",
+  "proof_devices": [
+   "Three cost cases for a block update, with measured frequencies of relative-index computations and scatters relative to flops (TR pp. 13–15)",
+   "Grain-size accounting: average flops per block operation (96 for GRID100 at B = 32 against 65,536) predicts sequential efficiency (TR p. 15)",
+   "Communication-volume orders for a k x k grid: O(k^2 log P sqrt(P)) with domains against O(k^2 P) for column methods (TR pp. 19–20)",
+   "Critical path proportional to elimination-tree height (3k on the grid), so at most O(k^2) useful processors (TR p. 25)",
+   "Per-processor storage with hashed arrival counts, O(k^3/P) column entries kept (TR pp. 25–26)",
+   "Bisection and per-link traffic bounds growing as O(log P) when P grows as k^2, after Schreiber (TR p. 26)",
+   "Load-balance upper bound assuming no dependencies and free communication (TR p. 21)"
+  ],
+  "experiments": "One SGI 4D/380 processor against a left-looking supernodal code: about 65%/75% (B = 16/32) before and about 85% (B = 32) after amalgamation, the baseline also amalgamated (TR pp. 14–17); 8 processors: about 5.5x, 45–50 MFLOPS, predicted from about 15% overhead plus 15% idle (TR p. 20); simulated 4–64 processors: utilization about 40% at 64 against a load-balance bound, 50–55% with B = 16 (TR pp. 21–23); communication advantage over column multifrontal 'quite modest' up to 64 processors and smaller on the grids (TR pp. 23–24); single deterministic runs.",
+  "positioning": "Against shared-memory and column-distributed methods and earlier 2-D studies without practical algorithms; credits Ashcraft's independent decomposition and his domain idea, Geist and Ng, Schreiber; calls its fan-out method 'much less complex' than Ashcraft's block multifrontal, with no advantage of the latter found so far (TR pp. 5, 11, 20, 26–27).",
+  "writing": "One-sentence research question; conclusion as four numbered virtues; beliefs flagged as beliefs ('we believe', 'It is our belief'); losses in plain words ('good but not excellent', 'quite modest') (TR pp. 6–7, 9, 15, 21, 24, 28).",
+  "limits_future": "Load imbalance from the rigid cyclic map and task-size variability; per-processor storage grows with P and bisection bandwidth caps P; contention not modelled; triangular solves on blocks not addressed; future: flexible mappings, non-contiguous partitions, comparison with block multifrontal, a block fan-in method (TR pp. 10, 21–23, 27–28).",
+  "method_links": [
+   {"method": "Method 3", "relation": "evidence", "note": "Explicit cost model and bounds alongside the code; separately measured losses (about 15% overhead, 15% idle) predict the 8-processor speedup; grain size predicts sequential efficiency; the 64-processor residual attributed with a load-balance bound.", "pages": "TR pp. 9–10, 15, 20–21, 25–27"},
+   {"method": "Method 1", "relation": "evidence", "note": "Efficiency measured against one of the most efficient sequential codes, which also receives the amalgamation benefit (Method 1 step 2).", "pages": "TR pp. 14–15, 20"},
+   {"method": "Method 2", "relation": "variant", "note": "Set chosen for the question (largest Boeing/Harwell matrices, for large machines) and its limit named afterwards ('too small' for 64 processors); no selection rule written before the runs.", "pages": "TR pp. 8, 23"}
+  ],
+  "new_pattern_candidates": [
+   {"pattern": "simple, regular design first; measure what the simplicity costs", "evidence": "Rigid global partitions chosen over flexible blocks, the loss measured as minor, the rival called more complex, simplicity first among the virtues", "pages": "TR pp. 10–11, 14–15, 27–28"},
+   {"pattern": "hybrid with the incumbent, each method where it is strongest", "evidence": "Domains factored by the efficient sequential column code, the block method only above them (may belong under Method 4)", "pages": "TR pp. 19–20"},
+   {"pattern": "label each explanation by its evidence", "evidence": "Measured causes stated as findings, unmeasured ones flagged 'we believe' or 'It is our belief'", "pages": "TR pp. 9, 15, 21"}
+  ],
+  "transferable": [
+   "Write a three-parameter cost model (flop, cache miss, word communicated) to simulate machines you do not own, and say what it omits (contention) (TR pp. 9–10)",
+   "Predict the measured speedup from separately measured losses (block overhead, idle time) and check the prediction (TR p. 20)",
+   "Compute a load-balance bound (no dependencies, free communication) to tell load imbalance from everything else (TR p. 21)",
+   "Separate two explanations with a control that removes one factor: dense matrices with the same flop count as the sparse ones (TR pp. 21–23)",
+   "Give the baseline every preprocessing gain the method gets (amalgamation, 1–14% for the sequential code) (TR p. 15)",
+   "Count expensive events (relative-index computations, scatters) as fractions of the flop count before optimizing them (TR p. 14)"
+  ],
+  "coauthors": "Anoop Gupta (Stanford); Rothberg first author; no part credited; Rob Schreiber and Sid Chatterjee thanked",
+  "quotes": [
+   {"text": "Our hope is that a regular computation will be an efficient computation.", "page": 10},
+   {"text": "These two factors combine to give a relatively accurate performance prediction.", "page": 20}
+  ]
+ },
+ {
+  "id": "D029",
+  "year": "1997",
+  "title": "Effective Sparse Matrix Ordering: Just Around the BEND",
+  "read_level": "full",
+  "contribution": "Condenses the BEND ordering (compression, multilevel vertex separators with vertex FM and iterated weighted vertex cover, tolerated imbalance, constrained AMD on subgraphs and an AMD post-pass on separators) and reports, against AMD, MMD and METIS on 25 structures/fluids and 22 LP matrices fixed before the runs, 0.69, 0.24 and 0.50 of AMD's flops (2D, 3D, LP) at 6.0, 5.4 and 3.8 times its runtime, with each component's gain and cost (pp. 5–7).",
+  "problem_entry": "Nested dissection has the better theory but no implementation had given consistently better orderings than minimum degree, and all were slower; since it is a framework rather than an algorithm, the paper enters through four open design questions (pp. 1–3).",
+  "key_idea": "Find vertex separators directly with a multilevel method, refine them with two local strategies, tolerate imbalance, and hybridize with minimum degree on small subgraphs and on the separators (pp. 2, 4–6).",
+  "assumptions": "Sparse SPD matrices as graphs, quality measured by factorization flops (sum of squared eliminated degrees) and fill; 25 structures/fluids matrices (3 from 3-D applications) and 22 LP matrices from NETLIB and SGI customer applications (pp. 2, 6).",
+  "proof_devices": [
+   "Linear-time FM inner loop: O(|E|) initial gains, bucket sort, constant-time moves and updates, each vertex moved at most once per inner loop (p. 4)",
+   "Vertex-separator FM moves: a vertex leaves the separator and pulls its neighbours on the other side in (pp. 4–5)",
+   "Minimum weighted vertex cover of the separator's bipartite boundary graph as a network flow (p. 5)",
+   "Graph compression in O(|E|) (p. 3)"
+  ],
+  "experiments": "Suite fixed before any run (p. 6); baselines MMD (Liu), AMD (Amestoy, Davis, Duff), METIS (p. 6); flops primary, nonzeros, ordering runtime and elimination-tree height also reported, as geometric means of ratios to AMD per class (pp. 6–7); component ladder: vertex separators +6/19/48%, imbalance +13/21/22%, second refinement +13/13/8% at 10–20% more time, MD on separators +12/8/9% (pp. 6–7); the AMD post-pass costs tree height (p. 7); text says AMD is 2.3/1.2/13.7x faster than MMD while Table 1 prints 2.4/1.3/13.7 (pp. 6–7); hardware not stated; no variability.",
+  "positioning": "Against minimum degree (popular, fast, poorly understood, worst case far from optimal) and earlier nested dissection; credits independent work by Ashcraft and Liu and by Gupta, and the imbalance observation to Lewis and Leiserson, 'largely overlooked' (pp. 1–3).",
+  "writing": "Results as seven numbered observations, each a finding with numbers per class and its cost; a surprise flagged; details deferred to the two technical reports it condenses (pp. 1, 6–7).",
+  "limits_future": "Runtime 3.8–6.0 times AMD's; compression useless on LP; the post-pass costs elimination-tree height; no future work in this condensed version (pp. 6–7).",
+  "method_links": [
+   {"method": "Method 1", "relation": "evidence", "note": "Once measured as equal in quality and faster, AMD becomes the reference; METIS and MMD stay in the table. SKILL.md cites this passage as 'BEND97 pp. 8–9' from an OSTI scan; in this file it is p. 6, Table 1 p. 7.", "pages": "pp. 6–7"},
+   {"method": "Method 2", "relation": "evidence", "note": "Suite fixed before any run; results reported per problem class (2D, 3D, LP) rather than pooled.", "pages": "pp. 6–7"}
+  ],
+  "new_pattern_candidates": [
+   {"pattern": "hybrid with the incumbent, each method where it is strongest", "evidence": "Nested dissection at the top levels where most factorization work is, constrained AMD on small subgraphs, AMD again on the separators (may belong under Method 4)", "pages": "p. 5"}
+  ],
+  "transferable": [
+   "Freeze the test suite before the first run and say so in the paper (p. 6)",
+   "When a faster variant of the baseline proves equal in quality, renormalize everything to it (p. 6)",
+   "Report results per problem class instead of one pooled mean (p. 7)",
+   "Write findings as numbered observations, each with its gain and its runtime cost (pp. 6–7)",
+   "Track the metric your change may hurt (elimination-tree height for parallel factorization) next to the one it improves (p. 7)"
+  ],
+  "coauthors": "Bruce Hendrickson (Sandia National Labs), first author; Rothberg at Silicon Graphics; the MD post-pass on separators credited to Ashcraft and Liu and independently to Rothberg's 1995 SGI manuscript",
+  "quotes": [
+   {"text": "The test suite was selected before any of the experiments were performed.", "page": 6},
+   {"text": "Since AMD looks to be the minimum degree variant of choice, we report our additional results normalized against AMD.", "page": 6}
+  ]
+ },
+ {
+  "id": "D030",
+  "year": "1998",
+  "title": "Improving the Run Time and Quality of Nested Dissection Ordering",
+  "read_level": "full",
+  "contribution": "Builds BEND, a nested dissection ordering that finds vertex separators directly in a multilevel scheme, tolerates imbalance (no piece above 70%), refines with vertex FM plus iterated min-weight vertex cover by max-flow, compresses graphs in O(|E|) and post-processes separators with AMD, and shows on 25 large structures/CFD matrices fixed before the runs 39% fewer flops and 17% fewer nonzeros than minimum degree at 2.7 times MMD's and 5.9 times AMD's runtime, with a per-component ablation (preprint pp. 4–18).",
+  "problem_entry": "Nested dissection's theory against its practical record, framed as four open design questions and a goal to explore the space of answers systematically; gains sought in neglected choices: imbalance and the objective the partitioner minimizes (preprint pp. 1–3, 5–6).",
+  "key_idea": "Minimize vertex separator size directly instead of the edge-cut proxy, tolerate imbalance, combine two refinements, and hybridize with minimum degree on small pieces and on the separators (preprint pp. 3, 5–9, 12–13).",
+  "assumptions": "Sparse SPD structures/CFD matrices: all symmetric Harwell–Boeing matrices above 100M operations after minimum degree, plus NAS, NASA Langley and commercial matrices (25, three true 3-D); flop count 'a reasonable but not perfect predictor' of factorization time; separator flops grow as the cube of its size; compression time charged to the method (preprint pp. 4, 9–10, 15).",
+  "proof_devices": [
+   "Vertex FM with weighted gain; inner loop bounded by twice the number of edges since each vertex enters the separator at most once (preprint p. 7)",
+   "Imbalance rule: an imbalancing move only if its gain beats all balance-keeping moves and the limit holds (preprint p. 7)",
+   "Minimum-weight vertex cover of the separator's bipartite boundary as min-cut/max-flow with capacities w(v) (preprint pp. 7–8)",
+   "Counterexample graph: minimum edge separator yields n/2 − 1 separator vertices where 2 suffice (Figure 6, preprint p. 13)",
+   "Compression by comparing hash values of adjacent vertices only: O(|E|) instead of O(|E| + |V| log |V|) (preprint p. 4)",
+   "Mechanism argument (edge methods avoid high-degree separator vertices) tested with separator-size and degree statistics, found partial (Table 4, preprint pp. 13–15)"
+  ],
+  "experiments": "90-MHz SGI Power Challenge, all codes at the same optimization level (preprint p. 10); reference AMD as 'a fairer basis' than the more used MMD (preprint pp. 10–11); MMD 0.99 flops at 2.2x runtime, METIS 0.91 at 12.5x but 4% worse without the three 3-D problems (preprint pp. 11–12); single unpermuted input ordering, random permutations rejected as unfair to minimum degree (preprint p. 11); ladder 0.94 → 0.87 → 0.77 → 0.73 → 0.68 → 0.61 of AMD's flops at 5.2–5.9x AMD's runtime, per-matrix tables (preprint pp. 12–17); losses shown (ND alone worse than AMD on 5, hybrid on 1) (preprint pp. 15, 17); factorization about 7x AMD's runtime (preprint p. 12).",
+  "positioning": "Against minimum degree and earlier nested dissection; Ashcraft and Liu as independent and concurrent (domain-decomposition against multigrid analogy), Gupta's WGPP as later and closer; an existing O(|E|) compression without hashing credited next to their own (preprint pp. 1–4, 18).",
+  "writing": "Four framing questions; components assembled in 'Bringing it All Together'; conclusions as bullets each pairing a gain with its cost; scope disclaimed ('make no claims to having explored this space in full') (preprint pp. 1, 9, 18–19).",
+  "limits_future": "2.7x MMD's runtime; parameters not studied; one input ordering; future: multisection, coarsening the graph once to cut much of the ~20% coarsening time (not tried because of the modular code), and an application-dependent quality-runtime trade (preprint pp. 11, 18–19).",
+  "method_links": [
+   {"method": "Method 1", "relation": "evidence", "note": "The strongest minimum-degree code chosen as reference over the more used MMD with written reasons; MMD and METIS kept; one machine and optimization level; input order chosen so as not to penalize the baseline.", "pages": "preprint pp. 10–11"},
+   {"method": "Method 2", "relation": "evidence", "note": "Written selection rule and named sources fixed before any run; the verdict shown to move with a subset (METIS better overall, 4% worse without the 3-D problems).", "pages": "preprint pp. 10, 12"},
+   {"method": "Method 6", "relation": "evidence", "note": "Step 1 and the cheap-where-it-does-not-help principle (no trial window): compression is often unhelpful but made cheap enough (O(|E|), under 3% when useless) to stay on in a black-box code, with a user switch.", "pages": "preprint pp. 4, 9, 12–13"},
+   {"method": "Method 3", "relation": "variant", "note": "Ordering cost set against downstream factorization time, the ~20% coarsening share named as the next target, the trade tied to how often an ordering is reused; no ceiling before building.", "pages": "preprint pp. 12, 18–19"}
+  ],
+  "new_pattern_candidates": [
+   {"pattern": "hybrid with the incumbent, each method where it is strongest", "evidence": "Constrained AMD below n/32 and an AMD post-pass on separators; hybrid beats ND alone on 21/25 and AMD on 24/25 at essentially no extra runtime (may belong under Method 4)", "pages": "preprint pp. 8–9, 15, 17"},
+   {"pattern": "test on the component's real inputs, as the production pipeline delivers them", "evidence": "Matrices extracted from commercial applications, ordered in the application's own initial order", "pages": "preprint pp. 10–11"},
+   {"pattern": "label each explanation by its evidence", "evidence": "The high-degree explanation offered as intuition, tested against Table 4, declared incomplete", "pages": "preprint pp. 13–15"},
+   {"pattern": "simple, regular design first; measure what the simplicity costs", "evidence": "Cost side: the modular code left the coarsening saving untried, and the paper says so", "pages": "preprint pp. 18–19"}
+  ],
+  "transferable": [
+   "Optimize the quantity that matters, not its proxy, and build a small example showing how far the proxy can mislead (n/2 − 1 against 2) (preprint p. 13)",
+   "Make an optional preprocessing step cheap enough to leave on by default (restrict to candidates that must be neighbours, O(|E|)) and measure its cost when it does not help (under 3%) (preprint pp. 4, 12–13)",
+   "Write the selection rule, name the external sources and freeze the set before the runs (preprint p. 10)",
+   "Choose the reference that is strongest and least helped by your own preprocessing (AMD gains under 5% from compression), and say why (preprint pp. 10–11)",
+   "Put the rival's key design choice inside your own code and vary it alongside yours (edge or vertex separators x balanced or unbalanced) so the comparison isolates the choice (Table 3, preprint p. 12)",
+   "When a variability control would bias against the baseline, use the application's input order and say whom the choice favours (preprint p. 11)",
+   "Show the aggregate with and without the subset that drives it (preprint p. 12)"
+  ],
+  "coauthors": "Bruce Hendrickson (Sandia National Laboratories), first author; Rothberg at Silicon Graphics; the MD post-pass and the imbalance result trace to Rothberg's own manuscripts; Cleve Ashcraft thanked",
+  "quotes": [
+   {"text": "Thus, the AMD code we use is a fairer basis for comparison.", "page": 11},
+   {"text": "We use the initial ordering given by the application to avoid unfairly penalizing minimum degree methods.", "page": 11}
+  ]
+ },
+ {
+  "id": "D032",
+  "year": "1998",
+  "title": "Sparse Matrix Ordering Methods for Interior Point Linear Programming",
+  "read_level": "full",
+  "contribution": "Compares six fill-reducing orderings on 22 large LPs (NETLIB and customer models extracted from CPLEX 4.0 after presolve) and finds that MMD, the interior-point default, is no longer the right choice: AMD gives the same quality 14 times faster, Rothberg's AMF 14% fewer flops 9 times faster, and multilevel vertex-separator nested dissection with AMF on the separators less than half the flops and 27% less storage about 4 times faster (preprint pp. 3–8).",
+  "problem_entry": "The ordering decides the cost of factoring AΘAᵀ, the dominant interior-point step; MMD is the field's default; nested dissection's success on structures may not transfer, since LP graphs may lack small separators (preprint pp. 1, 3).",
+  "key_idea": "Not a new algorithm: test the default against five alternatives on the solver's own post-presolve matrices, and explain the outcome by LP structure (high-degree vertices, separators without degree cues) (preprint pp. 2–7).",
+  "assumptions": "LP normal equations with fixed structure, so one ordering serves 30–60 solves; 22 LPs chosen before results, airline fleet models over-represented by admission; matrices from CPLEX 4.0 after presolve; flops and nonzeros as proxies for factorization cost (preprint pp. 1, 3–6).",
+  "proof_devices": [
+   "n/a (no proofs); explanatory argument: high-degree vertices in the best separator make nearby edge separators large, so edge-based methods lose on LP (preprint pp. 5–6)",
+   "Hypothesis labelled 'we suspect': separators without degree cues are eliminated early by MMD, after the factor-1000 tree-dissection case in multistage stochastic LP (preprint p. 5)",
+   "Measured diagnosis of MMD's slowness: degree updates of very high-degree vertices and less effective multiple elimination (FLEET12: one vertex of degree 18,699 among 18,835) (preprint p. 7)"
+  ],
+  "experiments": "SGI R8000 Power Challenge; all ratios to Liu's MMD (preprint p. 4); flops (geometric means) AMD 1.00, AMF 0.86, edge-FM ND 1.05, vertex-FM ND 0.54, with AMF 0.48 (preprint p. 5); losses printed (edge FM worse on 12 of 22, FAA about 7x; vertex FM worse on FAA and SATELLITE) (preprint p. 5); storage −6% to −27% (preprint p. 6); ordering time 14x, 9x and about 4x faster than MMD, though Table 4 shows SATELLITE at 2.36–2.74x MMD for the ND codes despite the prose (preprint p. 7); no factorization or end-to-end timings, the 52% flop cut said to mean a smaller IPM saving (preprint p. 6); no variability.",
+  "positioning": "Revises a field default (MMD) with industrial LPs; builds on BEND's structures results and Rothberg's AMF manuscript; uses the stochastic-programming tree dissection as the extreme case; notes ND's runtime verdict reverses between structures and LP (preprint pp. 1–3, 5, 7–9).",
+  "writing": "One question in the introduction, a one-paragraph answer with three numbers in the conclusion; explanations labelled by their evidence ('we suspect' against 'Upon further investigation, we discovered') (preprint pp. 1, 5, 7–8).",
+  "limits_future": "No end-to-end interior-point timings and the flop cut overstates the time saved; one set with airline fleet models over-represented; separator hypothesis untested; one runtime loss stated only in the table; no future-work section, parallel interior-point methods named as where ordering time matters (preprint pp. 3, 5–7).",
+  "method_links": [
+   {"method": "Method 2", "relation": "evidence", "note": "Set built for the question from customer models as the solver delivers them, fixed before any results, its over-representation of airline fleet models stated with a reason.", "pages": "preprint pp. 3–4"},
+   {"method": "Method 1", "relation": "evidence", "note": "Baseline is what interior-point codes ran (MMD), the faster equal-quality variant (AMD) reported beside it, and a handicap of the authors' own AMF code disclosed.", "pages": "preprint pp. 1, 4–7"},
+   {"method": "Method 3", "relation": "variant", "note": "Phase-share reasoning sets which costs matter (ordering once against 30–60 solves) and how far a component gain carries (52% fewer flops, a smaller IPM saving); no ceiling computed, nothing measured end to end. Also H7: a field default re-tested in a new class, and AMF as practice evidence for 'a cheap approximation made it shippable'.", "pages": "preprint pp. 1, 4, 6–8"}
+  ],
+  "new_pattern_candidates": [
+   {"pattern": "test on the component's real inputs, as the production pipeline delivers them", "evidence": "LP matrices extracted from CPLEX 4.0 after its presolve", "pages": "preprint pp. 3–4"},
+   {"pattern": "hybrid with the incumbent, each method where it is strongest", "evidence": "ND to 1/32 then AMD, and AMF on the separators, which improves 17 of 22 problems (may belong under Method 4)", "pages": "preprint pp. 3, 5"},
+   {"pattern": "label each explanation by its evidence", "evidence": "'we suspect' for the untested separator hypothesis against 'Upon further investigation, we discovered' for the measured causes of MMD's slowness", "pages": "preprint pp. 5, 7"}
+  ],
+  "transferable": [
+   "Take the test instances from the production solver after its presolve, so a component is measured on the inputs it will receive (preprint pp. 3–4)",
+   "Say which model family is over-represented in the set and why that matches the population being solved (preprint p. 3)",
+   "Normalize to what users run today and print the strongest variant of it beside your method (preprint pp. 4–7)",
+   "Disclose handicaps of your own implementation that touch a reported number (AMF built on a slower AMD code) (preprint p. 4)",
+   "Turn a component gain into a statement about the end-to-end gain before claiming it (preprint p. 6)",
+   "When a classic method is unexpectedly slow on a new problem class, find the input property responsible (preprint p. 7)"
+  ],
+  "coauthors": "Bruce Hendrickson (Sandia National Laboratories); Rothberg first author, at Silicon Graphics; AMF is Rothberg's own code; Bob Bixby and Irv Lustig (CPLEX Optimization) thanked for model access",
+  "quotes": [
+   {"text": "This suite was chosen to represent a cross-section of large-scale LP problems available to us, and all were chosen before any results in this paper were generated.", "page": 3},
+   {"text": "The most widely used reordering scheme for this problem is multiple minimum degree (MMD) but our results indicate that this is no longer the appropriate choice.", "page": 8}
+  ]
+ }
+]
