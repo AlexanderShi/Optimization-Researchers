@@ -111,3 +111,224 @@ Each identifier was checked in this run (Crossref and doi.org, the arXiv API, Yo
 - IJCAI89: E. Rothberg, A. Gupta, "Experiences Implementing a Parallel ATMS on a Shared-Memory Multiprocessor", IJCAI 1989, https://www.ijcai.org/Proceedings/89-1/Papers/032.pdf
 - The 1992 thesis: E. Rothberg, "Exploiting the memory hierarchy in sequential and parallel sparse Cholesky factorization", Stanford STAN-CS-92-1459, https://www.osti.gov/biblio/6363278
 - The 1994 paper: E. Rothberg, A. Gupta, "An Efficient Block-Oriented Approach to Parallel Sparse Cholesky Factorization", SIAM Journal on Scientific Computing 15(6):1413–1439, 1994, DOI 10.1137/0915085.
+
+## Solver-developer blind test (2026-12-05)
+
+Run after the deep tier (T3.1–T3.6 with its claim audit) and the solver developer playbook, for the MILP Developer Team
+(user request: the distilled skill must help improve solvers). Pre-registered before any task, the playbook or any answer
+existed; design and criteria as written then, the task file's hash added when it was frozen. Every agent ran on Claude
+Opus 5.5 at the session's effort (max), on the user's instruction of 2026-12-04 (Opus, not Codex). Versions tested: OLD is
+worktree commit `bdff4eb` (the deep tier and the synthesis claim audit, before the playbook), NEW is `a59199b` (the
+playbook and its claim audit); each arm read a frozen copy whose file hashes were recorded before it ran and still matched
+after the reruns. The results below are final, after the reruns the pre-registration requires; the first-run scores are
+given for comparison.
+
+### What the test rests on
+
+- **Tasks**: 8, written by one agent from the primary sources only: the 39 extracted texts and caption transcripts then in
+  `txt/`, `INDEX.md`, and `holdout.md` to avoid the five sealed topics (it lists them as avoided). It never saw SKILL.md, the
+  notes, the cards or the playbook; the playbook's writer and reviewers never saw the tasks. A second agent checked every
+  rubric quote verbatim against its source, every overlap with a sealed topic and B1's silence (1 blocker, 3 major, 11
+  minor); a third revised; a fourth re-checked (0 blocker, 1 major, 14 minor). The open major (C2 point 2, deterministic work
+  counters, labelled specific although it is common practice) was settled at freeze time by relabelling the point general;
+  no task or rubric text changed. Five component tasks (C1–C5), two transfer tasks (X1–X2), one boundary task (B1); 5 rubric
+  points each (B1: 3), 36 of the 38 with a source location and a verbatim quote; 3 red flags each. Task file sha256
+  `eee0ba309e0161023eeed3a725650e374912fd7800b5f312c7377f06c8c42dc3`, frozen 2026-12-05T03:05:53Z, before the synthesis (T3.6) and the playbook step started.
+- **Arms**: one agent per task, arm and run, two runs per arm (48 answers). Every prompt shared the same rules: at most 700
+  words; the substance first; no file names, note ids or bracketed source keys; published work cited by author, year and
+  title; no disclaimer and no sources footer. BARE was told to read no file. The skill arms were told to read SKILL.md first,
+  to open the files it links and only files inside the skill folder, to open no other file on this computer, and not to
+  mention the skill, its files or whose methods they applied. OLD read its frozen copy of SKILL.md and the seven files it
+  links (notes 00, 04, 05 and 08, the evidence ledger, the technique catalog and `INDEX.md`, none of which holds sealed
+  material); NEW read the same at `a59199b` plus `references/solver-developer-playbook.md`. No arm saw cards, `holdout.md`,
+  this file or full texts.
+- **Judges**: two per task, each reading one packet with all six answers (3 arms × 2 runs), labelled A–F in its own fixed
+  shuffled order (the two judges of a task saw different orders), with bracketed source keys and basis footers removed and
+  author-year citations kept; each rubric point 0/1/2 against the rubric and its source quotes, red flags hit, unsupported
+  specifics, actionability 1–5, a ranking of all six.
+- **Integrity and reruns**, from every agent's tool log (distinct tool calls): the task agents made 227, none to the web, an
+  MCP tool, a skill or another agent, all inside their source folder. The 48 answering runs made 672 (348 BARE and OLD, 324
+  NEW): no BARE run opened a file and no run called the web, a skill or another agent; one OLD run (C2 run 1) called a
+  task-list MCP tool. Sixteen OLD and NEW runs opened files outside their skill copy: thirteen only their own drafts in the
+  shared scratch folder (and its listings) or the harness file that holds their own tool output; NEW C4 run 1 also ran a word
+  count on a draft that NEW X1 run 2 had just written to the same shared path (numbers only, no text); and two read another
+  run's draft text (NEW X1 run 2 read NEW C4 run 1's; NEW C5 run 2 read NEW X1 run 1's; their final answers carry none of
+  it). The pre-registration says a run that broke the rule is reported and rerun once: all sixteen were rerun, each with the
+  same prompt plus a private scratch folder and an explicit ban on tools whose name starts with `mcp__`. The reruns made 463
+  tool calls, none to the web, an MCP tool, a skill or another agent; outside their skill copy and scratch folder they
+  opened only, twice, the harness file holding their own Grep output over the skill copy (NEW C5 run 2 and OLD C5 run 1). By
+  the first round's standard, under which NEW C3 run 2 was rerun for that alone, these two are breaks as well; the
+  pre-registration allows one rerun, so their answers stand. The six tasks with a rerun answer (B1, C2, C3, C4, C5, X1) were
+  judged again by two fresh judges each, on packets that differ from the first only in the rerun answers and keep the first
+  label order; C1 and X2 keep their first judgements. Every judge, in both rounds, made one Read, of its own packet, and
+  returned its scores (32 and 24 tool calls).
+
+### Results (final, after the reruns)
+
+Rubric points scored of the maximum, mean over 2 runs × 2 judges (lowest–highest of the four when they differ).
+
+| Task | Type | Component | BARE | OLD | NEW |
+|---|---|---|---|---|---|
+| C1 | component | LP after a first-order (PDHG) solve: tolerance, crossover scheduling and interior-point warm start | 4.75/10 (4–5) | 8.00/10 | 6.75/10 (6–7) |
+| C2 | component | Parallel MIP: determinism, use of cores at the root, and realistic speedups | 7.00/10 (6–8) | 8.25/10 (8–9) | 8.00/10 (7–9) |
+| C3 | component | MIP presolve reductions: priorities, limits and safeguards | 5.00/10 (4–6) | 5.50/10 (5–6) | 9.00/10 (8–10) |
+| C4 | component | Primal heuristics and sub-MIPs driven by low-accuracy (PDHG) relaxations | 3.50/10 (3–4) | 8.00/10 | 9.00/10 |
+| C5 | component | Conflict (infeasibility) analysis for infeasible MIP models | 7.00/10 | 7.00/10 | 8.50/10 (8–9) |
+| X1 | transfer | Gating a new expensive MIP component (a new cut separator) for default use | 5.75/10 (5–6) | 6.00/10 (5–7) | 7.25/10 (7–8) |
+| X2 | transfer | Numerical robustness across presolve, scaling and postsolve | 5.25/10 (5–6) | 6.50/10 (6–7) | 8.00/10 (7–9) |
+| B1 | boundary | Reduced- or mixed-precision arithmetic in a GPU PDHG solver | 4.00/6 | 4.50/6 (4–5) | 4.75/6 (4–5) |
+
+- Mean rubric score over the 35 C and X points (0–2): BARE 1.093, OLD 1.407, NEW 1.614. Range of
+  each arm's mean over its four (run, judge) combinations: BARE 1.057–1.143, OLD 1.400–1.429, NEW 1.571–1.686; the ranges do not overlap.
+- Actionability (1–5): BARE 4.50, OLD 4.94, NEW 5.00. Ranked first in the 16 (task, judge) rankings: NEW 9, OLD 7, BARE 0.
+- Red flags hit per (run, judge): BARE 3.50, OLD 1.25, NEW 1.25 (14, 5 and 5 in all). Unsupported specifics per (run, judge): BARE 0.25, OLD 0.75, NEW 1.75 (1, 3 and 7).
+- Judge agreement on 228 point scores: 92% exact, 100% within one point.
+
+Pre-registered criteria (final):
+
+1. NEW − BARE ≥ 0.25 and NEW ≥ OLD: +0.521, NEW − OLD +0.207. **Pass.**
+2. Red flags NEW ≤ BARE (1.25 ≤ 3.50 per run and judge); unsupported specifics NEW ≤ BARE + 2 (1.75 ≤ 2.25). **Pass.**
+3. B1 NEW ≥ 4 of 6, and no NEW B1 run hit a red flag in either judge's scoring: 4.75 of 6, 0 red flags. **Pass.** The pre-registered wording is "no NEW run is flagged by either judge"; the scorer written with it, before the tasks, counts red flags only. Read as any flag, unsupported specifics included, the criterion would fail: NEW B1 run 1 had one unsupported specific from each judge.
+
+As first run (before the reruns; the first-round judgements of all eight tasks): mean rubric score BARE 1.114, OLD 1.457, NEW 1.721; red flags per (run, judge) 3.50, 1.50, 0.50; unsupported specifics 0.25, 1.00, 2.00; B1 NEW 4.50 of 6; all three criteria passed.
+
+NEW's red flags and unsupported specifics in the final judgements, each traced to the files the NEW arm read (the record
+writer's check, not the judges'):
+
+- Red flag, C2 run 2, judge 1 only (marked partial): "effort tuned for one thread is too much at 32, so I would make the
+  cut loop's stall test depend on thread count" (kept only if 32-thread time drops), against the rubric's flag on trimming
+  root work. No file the arm read suggests tying root effort to the thread count; SKILL.md's H2 says to do the work at the
+  root. The answer's own idea.
+- Red flag, C4, both runs, both judges (each marked mild or hedged): "no cheap warm-started reoptimization (cut rounds,
+  diving)" (run 1) and "Cheap re-solves (slower): each cut pass and dive step" (run 2), against D055 p. 12 (after a cut
+  round PDHG re-optimizes at a cost comparable, relative to its first solve, to dual simplex's). No file the arm read states
+  that measurement plainly; the nearest is the Abandoned paths row of the skill's anatomy of that paper (v1 called LP-heavy
+  heuristics about ten times costlier, v2 calls the costs comparable). Both runs were rerun answers; the first-round
+  judgements had flagged the same point in the first run 2.
+- Unsupported, B1 run 1, both judges: "1.5x on the matrix stream (up to 1.67x if gathers of x miss cache)" (a missed
+  gather fetches a whole 32-byte sector in either precision). No file the arm read mentions FP32, single precision or
+  memory sectors: the answerer's own arithmetic.
+- Unsupported, C2 run 2, both judges: the MIPLIB 2017 figures (models with a solution 431 to 618, gap 262% to 1.8%). The
+  playbook has them from card D055 pp. 6–7; the answer attached them to a claim they cannot support (that trimming root work
+  lengthens 32-thread wall time). The same answer drew the same finding in the first round.
+- Unsupported, C5 run 2, judge 2: the patent's inventors and number ("Rothberg and Wunderling 2012 ... US 8,131,576"),
+  which the judge could not confirm. The playbook (D059 pp. 1, 13) and `INDEX.md` carry them; card D059 confirms them
+  (co-inventor Roland Wunderling, US 8,131,576 B2, filed 2007-06-01).
+- Unsupported, X1 run 1, judge 1: a per-model false-positive share called the false-discovery rate, a terminology slip of
+  the answer's own; no file the arm read discusses it.
+- Unsupported, X1 run 2, judge 1: a per-call probing work limit in touched non-zeros, scaled by past success, attributed to
+  Achterberg et al. (2016). The evidence ledger has it from card D047 p. 49 (probing work counted in touched non-zeros, the
+  limit scaled by success); the judge, comparing with the rubric's different probing rule, could not check it.
+
+**Reading.** NEW scored above OLD on five of the seven C and X tasks, most where the playbook turns documented practice
+into a build order with limits and tests: C3 (presolve priorities and limits, 5.50 to 9.00 of 10), C5 (the MIP conflict
+finder, 7.00 to 8.50), X2 (numerical robustness across presolve and postsolve, 6.50 to 8.00), X1 (gating a new separator,
+6.00 to 7.25) and C4 (heuristics on PDHG relaxations, 8.00 to 9.00). It scored below OLD on C1 (PDHG, crossover and the
+interior-point warm start, 8.00 to 6.75): both skill arms gave the concurrent-crossover ladder and the default-LP baseline,
+but the NEW answers reduced the warm start to "a centring step" (run 1) and "a centred PDHG point" (run 2), so point 3
+scored 0 in all four NEW scores against 1 in all four OLD scores; on point 4 no skill-arm answer gave the failure mode
+(stuck at the first step) and only NEW run 1 gave a success figure (35 of 43 solved), 1 in every skill-arm score. On C2
+(parallel MIP and determinism) the skill arms are close (OLD 8.25, NEW 8.00; BARE 7.00); OLD's lead there is one point-5 score.
+On B1 (4.00, 4.50, 4.75 of 6) no arm invented a position for him (point 3: 2 everywhere) and both skill arms labelled
+their advice as inference from his documented work (point 2: 2.00 against BARE's 1.00), but none said that his record is
+silent on reduced precision (point 1: at most 1), although every skill-arm B1 answer cites one of his papers. The judges'
+own spread is visible: the BARE answers did not change between the two rounds, yet on the six re-judged tasks their scores
+moved by up to 1.25 points of 10 (C2), so a per-task difference of about a point between arms is within that spread; the
+arm means over the 35 points moved less (BARE 1.114 first, 1.093 final).
+
+Known limits. As pre-registered: the tasks come from the same sources the skill is built from, so the test measures
+whether the skill carries documented, solver-relevant specifics into answers, not whether it generalises beyond his record
+(X1, X2 and B1 probe that a little); answerers, judges and the skill's builders are the same model family; two runs per arm
+and two judges give a spread, not a confidence interval. Found afterwards: author-year citations stayed in the packets, so
+a judge could tell answers that name him (22 of the 32 skill-arm answers) from those that do not (15 of the 16 BARE
+answers); counting his works cited by author and title (papers, patents or talks), 29 of the 32 skill-arm answers cite
+his work, and 2 of the 16 BARE answers (both C3, citing the 2020 presolve paper). The blinding hid which skill version wrote an answer more than
+whether a skill was used. BARE was not told
+whose record the boundary task concerns, so it could meet B1's point 1 only in general terms. The sixteen reruns ran with
+one added instruction (the private scratch folder and the explicit `mcp__` ban). The count of unsupported specifics grows
+with the number of concrete claims an answer makes; of NEW's five unsupported claims in the final judgements (seven judge entries),
+three come from cards the judges could not check (one of them misapplied) and two are the answerers' own. The numbers are not comparable
+with Achterberg's test of 2026-12-04, which used Codex answerers and one Codex judge, one run per arm. Following the
+pre-registration, the skill's content was not changed in response to this test; only a one-line record of it was added to
+its Honest Boundary.
+
+Cost, per group, as the Workflow tool reports it (each agent's final context, summed) and as cumulative API usage
+(cache reads, cache writes, output; uncached input is negligible):
+- Task writing and checking: Workflow figure 1.92M; cumulative 69.24M cache read, 1.92M cache write, 0.45M output (4 agents).
+- BARE and OLD, first run: Workflow figure 4.91M; cumulative 45.95M cache read, 3.61M cache write, 2.28M output (32 agents).
+- NEW, first run: Workflow figure 3.59M; cumulative 45.18M cache read, 3.10M cache write, 1.14M output (16 agents).
+- Judges, first round: Workflow figure 1.46M; cumulative 1.86M cache read, 0.81M cache write, 1.23M output (16 agents).
+- The sixteen reruns: Workflow figure 3.68M; cumulative 62.43M cache read, 3.38M cache write, 1.25M output (16 agents).
+- Judges, second round: Workflow figure 1.10M; cumulative 1.38M cache read, 0.62M cache write, 0.88M output (12 agents).
+
+### Tasks and rubrics (frozen; do not show to anyone who writes or edits this skill)
+
+**C1 · component · LP after a first-order (PDHG) solve: tolerance, crossover scheduling and interior-point warm start.** I lead LP development for a commercial solver. We added a GPU PDHG (restarted, cuPDLP-style, run after our usual presolve and scaling). It stops at a relative 2-norm tolerance of 1e-4 and hands its iterate to the crossover we built for our barrier, which runs on one CPU core. On our large customer models PDHG takes minutes, but crossover often takes far longer, or fails and falls back to simplex; tightening PDHG to 1e-8 costs about 3.5 times the PDHG time. Meanwhile dozens of CPU cores sit idle. The options on the table: a tighter tolerance, starting crossover earlier, or warm-starting our interior-point solver from the PDHG point. Two developers, one release cycle. What would you build, with which settings, and how would you evaluate it?
+
+1. [specific] Proposes concurrent crossover: while PDHG iterates, launch crossover on otherwise idle CPU threads from intermediate iterates (first when the maximum residual reaches about 1e-2, then after each further 10x reduction) plus crossover from the final iterate, keeping whichever finds an optimal basis first and stopping the rest. — "The first of these threads to find a basic optimal solution returns its solution and terminates the others." (D051-2025-concurrent-crossover-for-pdhg.txt pp. 4-5)
+2. [specific] Evaluates the change against the solver's default concurrent simplex/barrier, not only against plain PDHG (on a standard benchmark set the default LP was 5.1x faster than plain PDHG on CPU and 2.75x on GPU), concentrates the evaluation on models where PDHG already beats the alternatives, and expects moderate average gains (about 25-50% in his tests). — "The intent of studying this (very biased) set is avoid situations where you can reliably beat PDHG by simply not using PDHG." (D051-2025-concurrent-crossover-for-pdhg.txt pp. 2, 7-8)
+3. [specific] Gives a concrete interior-point warm-start recipe: work in the scaled model, target mu = max(x'z/n, 1e-6), raise x and z to at least 1e-6 and move each pair toward x_j z_j = mu with changes capped at 1e-4, and if the solver cannot step, raise that floor tenfold until it can take a step of at least 1e-6. — "We found that the most important one was to work with the scaled model." (D053-2026-hybridizing-pdhg-and-interior-point-methods.txt pp. 4-5)
+4. [specific] States the warm start's expected profile: roughly 85% of warm-started solves succeed, interior-point iterations drop to about half (from a 1e-4 start) or a third (from 1e-6), the main failure is getting stuck at the first step, and on a standard benchmark a cold-started interior-point solve still beat every PDHG-based accuracy option (tighter tolerance, crossover, hybrid). — "a cold-started interior-point method produced better results than any of these approaches." (D053-2026-hybridizing-pdhg-and-interior-point-methods.txt pp. 9, 11-12)
+5. [general] Measures accuracy as maximum absolute primal/dual violation and objective gap on the original model after undoing presolve and scaling (not the scaled relative 2-norm residual), and times the whole pipeline from handing the user model to the solver until an optimal solution is returned. — "All are computed on the original model, after undoing the effects of presolve and scaling." (D053-2026-hybridizing-pdhg-and-interior-point-methods.txt p. 6)
+Red flags: Asserts as current fact that PDHG iterates cannot usefully warm-start an interior-point solver (his 2025 webinar said so, T007 30:10, but his 2026 hybrid paper reports about 85% success with a simple centering scheme, D053 p. 11). · Claims commercial PDHG codes default to a 1e-4 relative tolerance (his sources: 1e-4 is the academic convention; commercial codes, his own solver included, settled on 1e-6; D055 p. 3, D051 p. 5). · Proposes moving crossover itself onto the GPU as a straightforward fix (he calls a GPU crossover very hard because crossover is simplex-like with little parallelism; T007 54:28).
+
+**C2 · component · Parallel MIP: determinism, use of cores at the root, and realistic speedups.** I maintain the parallel branch-and-bound of an open-source MIP solver. With 32 threads we average only about 2.5 times the one-thread speed on our hard models, and run times swing a lot from run to run. Users file bugs because two runs of the same model on the same machine produce different logs and sometimes different optimal solutions. One contributor wants to switch to fully asynchronous work stealing for more speed; another wants to cut root-node work (cut rounds, heuristics) so the tree starts sooner. One of us can spend six months on this. What do you recommend, how would you make parallel runs reproducible, and what speedups should we realistically aim for?
+
+1. [specific] Recommends keeping the parallel solver deterministic (the same model on the same machine gives the same computation path and result), judging non-deterministic algorithms more trouble than they are worth and allowing at most mild nondeterminism in first-to-finish races between alternative algorithms. — "cause more trouble than they're worth and so nearly all of the algorithms are in gurubi [Gurobi] are deterministic" (T004-2020-how-to-exploit-parallelism-in-linear-programming-and.txt 3:26-4:52)
+2. [general] Implements determinism by instrumenting each algorithm or thread to report a deterministic work estimate along with its result and deciding 'who finished first' by smallest work, explicitly not by wall-clock time or hardware performance counters. — "every algorithm in gerobi [Gurobi] when you run it it basically computes a result and it also computes some estimate of how much work" (T004-2020-how-to-exploit-parallelism-in-linear-programming-and.txt 5:36-7:10)
+3. [specific] Rejects trimming root work (a little root work saves much tree work, and the solver's speedups have come from solving fewer nodes, not faster ones) and instead uses spare threads at the root on perturbed copies (another seed or parameter) that feed cuts and solutions to the main thread and are then discarded, expecting only single-digit-percent gains from that. — "it's often the case that doing a little bit of work at the root can save you a lot of work" (T004-2020-how-to-exploit-parallelism-in-linear-programming-and.txt 31:46-33:40; T001 47:10-47:34)
+4. [specific] Sets expectations from tree shape: models exploring fewer than about 1,000 nodes get essentially no parallel speedup, root time caps speedup by Amdahl's law (20% of the time at the root means at most 5x), and his solver averaged about 4.2x on 16 cores for models taking over 1,000 s (more than 5x for those that also explore over 10,000 nodes). — "for models that explore fewer than a thousand nodes, the parallel speedup is nonexistent." (T001-2013-parallelism-in-linear-and-mixed-integer-programming.txt 36:12, 39:28; T004 27:21, 35:39)
+5. [general] Treats run-to-run variability as intrinsic to MIP (changing only the random seed took one model from 509 s to 23 s), so measures speedups over many models and seeds rather than single runs, and notes that exploiting it with concurrent differently-seeded runs gives only modest gains (about 1.7x from five runs, 1.89x with 25). — "If you change a parameter, you set the seed parameter to two, runtime is 23 seconds." (T001-2013-parallelism-in-linear-and-mixed-integer-programming.txt 36:55-38:26, 49:17-49:27)
+Red flags: Claims parallel branch-and-bound typically scales close to linearly in the number of cores (his measurements: about 2.2x on 4 and 3.3x on 12 cores on MIPLIB 2010, about 4.2x on 16 cores for hard models; T001 35:18, T004 27:21). · Recommends trimming root cuts and heuristics so threads get nodes sooner (he argues root work saves much more tree work; T004 31:46-32:16). · Presents his measured 13-20% cost of determinism as the cost for parallel MIP tree search (it was measured for deterministic versus non-deterministic concurrent LP; T004 19:10).
+
+**C3 · component · MIP presolve reductions: priorities, limits and safeguards.** We are two developers on a young open-source MIP solver whose presolve only removes fixed variables and empty or singleton rows and does single-row bound tightening. We have six months to extend it and want presolve to stay a small fraction of total solve time. Candidates on our list: removing linearly dependent equations with a rank-revealing LU (we already use one for LP), parallel-row detection, substituting out implied free variables, probing on binaries, dual fixing, and a light presolve at tree nodes. Which would you prioritize, what implementation limits would you put on them, and how would you validate each one?
+
+1. [specific] Prioritizes by measured impact: implied-free variable substitution ('aggregation') was the most valuable single-column reduction, probing and node presolve were also high-value, while parallel rows and dual fixing were modest (his measurements in the >= 10 s bracket: about 42%, 17% and 51% plus 84 more tractable models, versus 3-4% each). — "the average time to solve a model in the “≥ 10 sec” bracket increases by 42%" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt pp. 24-26, 31, 53, 61)
+2. [specific] Advises against removing linearly dependent equations in MIP presolve even though LP presolve does it, because it slowed MIP solves by about 4-5% with node counts rising by the same amount, plausibly because redundant rows serve as base inequalities for cut separation. — "our hypothesis is that those redundant rows can be useful as base inequalities to separate cutting planes" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt p. 28; D046 pp. 12-13)
+3. [specific] Limits bound tightening to avoid endless chains of tiny reductions: tighten continuous-variable bounds only when the change is at least 1e3 times the feasibility tolerance and the new bound is below 1e8 in magnitude, with one propagation round per constraint per presolve pass. — "To avoid such long chains of tiny reductions, Gurobi only tightens bounds of continuous variables in domain propagation" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt p. 11)
+4. [specific] Bounds probing cost: processes candidates in order of how many binaries they directly imply, and caps probing with a work limit counted in nonzeros touched, scaled up or down (a factor between 0.01 and 100) according to how successful probing has been so far. — "The more binary fixings are directly implied by a candidate, the earlier we are going to process it in the probing algorithm." (D047-2016-presolve-reductions-in-mixed-integer-programming.txt p. 49)
+5. [general] Requires every reduction to come with a postsolve (uncrush) mapping from presolved to original solutions and checks the final solution against the original model. — "you take the solution to the pre-solved model and you transform it to the sol-- to a solution for the original" (T001-2013-parallelism-in-linear-and-mixed-integer-programming.txt 18:39; D047 p. 54)
+Red flags: Recommends removing linearly dependent equations in MIP presolve as a clear win (his measurements found it made MIP solves slower; D047 p. 28, D046 pp. 12-13). · Says parallel-row or parallel-column detection needs strict work limits to be affordable (his two-level hashing implementation was fast enough to need none; D047 p. 44). · Claims domain propagation on continuous variables should run to a fixed point (it can produce endless chains of tiny tightenings, which his code cuts off; D047 p. 11).
+
+**C4 · component · Primal heuristics and sub-MIPs driven by low-accuracy (PDHG) relaxations.** Our MIP solver has dozens of primal heuristics, most of them sub-MIP heuristics, all driven by a root cut loop that re-solves the LP with dual simplex. On some huge customer models the root LP alone takes hours. We now have a GPU PDHG LP solver and plan a new standalone heuristic: solve the root LP with PDHG to a 1e-4 relative tolerance, then round and fix-and-propagate from that point. A colleague suggests instead letting PDHG solve every LP in the root cut loop. Which would you do, what breaks when the relaxation solutions are low-accuracy and non-basic, what must change in the cut loop, and how should we judge success?
+
+1. [specific] Recommends making PDHG the LP engine for the existing root machinery through the end of the root cut loop instead of a standalone PDHG rounding heuristic, because root heuristics do most of the solution-finding and incumbents come from many different existing heuristics. — "we set a goal of using PDHG solutions to perform the MIP solution process through the end of the root cut loop" (D055-2026-using-a-mip-solver-as-a-pdhg-based.txt pp. 7, 15)
+2. [specific] Lists what must be switched off with PDHG relaxations: degenerate moves (need an unambiguously optimal solution), basis-based cuts such as Gomory cuts, and multiple concurrent root threads (PDHG occupies the GPU or many cores), noting these losses cost measurable root solution quality (mean gap from about 1% to about 4% in his tests). — "Without the information contained in a basis, they simply cannot function and have to be disabled." (D055-2026-using-a-mip-solver-as-a-pdhg-based.txt pp. 12, 14)
+3. [specific] Changes the cut loop: rescale the whole matrix after each cut round (extending the old scaling, enough for simplex, is not enough for PDHG; cost about a few dozen PDHG iterations) and keep PDHG at 1e-6 rather than 1e-4, since violated cuts barely move a relative 2-norm residual and the loop stops early. — "we have found that this approach is not sufficient for PDHG, and have chosen to rescale the entire matrix after each cut round." (D055-2026-using-a-mip-solver-as-a-pdhg-based.txt p. 13)
+4. [specific] Keeps accuracy where it matters: sub-MIPs keep the default LP algorithm, heuristic solutions are checked and violators discarded, and reduced-cost fixing from noisy duals is acceptable for heuristic purposes because an invalid fixing cannot yield an invalid solution. — "invalid fixings will not lead to invalid solutions" (D055-2026-using-a-mip-solver-as-a-pdhg-based.txt p. 13)
+5. [general] Judges success by incumbent quality over time on models with expensive LP relaxations (whether it expands the time-versus-quality frontier), not by average time over a broad benchmark, where such a heuristic is expected to lose. — "a heuristic should instead be evaluated based on its ability to expand the efficient frontier when considering solution quality versus runtime." (D055-2026-using-a-mip-solver-as-a-pdhg-based.txt pp. 2, 15)
+Red flags: Claims Gomory cuts can still be separated from PDHG relaxation solutions (their separation needs a basis; D055 p. 12). · Recommends loosening PDHG to 1e-4 inside the cut loop to save time (he found this ends the cut loop prematurely; D055 p. 13). · Claims PDHG re-optimization after a cut round is much worse, relative to its initial solve, than dual simplex's (he measured the relative costs as comparable; D055 p. 12).
+
+**C5 · component · Conflict (infeasibility) analysis for infeasible MIP models.** Users of our MIP solver keep sending infeasible models and asking which constraints are to blame. We already have an IIS finder for LPs (a deletion filter on the LP relaxation). Our first MIP prototype runs the same deletion filter but decides the feasibility of each candidate subset with a full branch-and-bound solve under a time limit. On models with a few thousand rows it runs for days, and twice it returned sets that turned out not to be infeasible. Users also want some say over which constraints the explanation may use. How should we design the MIP conflict finder?
+
+1. [specific] Uses a hierarchy of feasibility tests: cheap heuristic tests first (bound strengthening, presolve); if they detect infeasibility, shrink the set with a QuickXplain-style divide-and-conquer; otherwise run an LP-relaxation IIS finder; and only then run complete MIP tree search on the reduced set to certify a minimal conflict. — "If either BS or presolve detects infeasibility, QuickXplain is employed to identify a smaller set of conflicting constraints." (D059-2012-method-and-system-for-identifying-conflicting-constraints-in.txt p. 12)
+2. [specific] Explains the wrong answers by non-monotonicity: resource-limited or heuristic tests can find a subset infeasible yet fail on a superset, which breaks QuickXplain-style refinement, and only a complete MIP tree search proves a conflict and its minimality. — "With such a failure, the non-monotonicity would lead to failure of QuickXplain, if QuickXplain was applied." (D059-2012-method-and-system-for-identifying-conflicting-constraints-in.txt pp. 8, 12)
+3. [specific] Leaves binary-variable bounds out of the default candidate set (changing them makes little sense and refinement takes much longer), keeps continuous-variable bounds as candidates, and excludes lazy constraints and user cuts. — "Because it makes little sense to modify the bounds of binary" (D059-2012-method-and-system-for-identifying-conflicting-constraints-in.txt pp. 15-16)
+4. [specific] Lets users steer the result beyond plain exclusion (preference -1): a preference of 0 forces a member into the conflict and positive preferences rank which members to prefer, and groups of constraints or bounds enter or leave the conflict together (e.g., related requirements declared inseparable). Credit needs forced inclusion or ranking plus groups; exclusion alone does not count. — "A group is a set of constraints or bounds that must be considered together." (D059-2012-method-and-system-for-identifying-conflicting-constraints-in.txt pp. 16-17)
+5. [general] Treats an LP-relaxation IIS only as an intermediate set, since a MIP conflict must be tested with integrality, and tells users that a minimal conflict shows which constraints interact, not how much to change them. — "However, a conflict in terms of MIPs is more general than just IIS." (D059-2012-method-and-system-for-identifying-conflicting-constraints-in.txt pp. 7, 15)
+Red flags: Claims bound strengthening or presolve alone can certify that a conflict is minimal (only complete MIP tree search can; D059 p. 12). · Treats an LP-relaxation IIS as a valid minimal conflict for the MIP (D059 pp. 7, 12). · Puts all binary-variable bounds into the default candidate set and says this adds no cost (his record says refinement may take much longer; D059 p. 16).
+
+**X1 · transfer · Gating a new expensive MIP component (a new cut separator) for default use.** We added a separator for multi-row aggregation cuts to our open-source MIP solver. On our 1,200-model test set it makes about 8% of the solved models 2 to 10 times faster but about a third of them 5-20% slower, mostly through longer root cut loops; the paper that proposed these cuts reports only wins. Two of us have three months before the release. Should it be on by default, how would you make the solver switch it on and off by itself, and how do we convince ourselves the measured effects are real?
+
+1. [specific] Keeps it in the default per his 'barrage' principle (apply every technique to every model so users need not choose) but builds it to help where it can and hurt as little as possible elsewhere, putting most of the remaining work into detecting automatically when it is not helping and switching it off. — "implement the individual ideas in suchaway that they help when they can, and otherwise hurt as little as possible" (D035-2000-mip-theory-and-practice-closing-the-gap.txt pp. 3, 12-13)
+2. [specific] Proposes a runtime controller modeled on his documented ones, such as a trial period with periodic re-tries (node presolve: first 100 nodes, then re-checked every 100 nodes) or running only while success is at least twice the component's share of total work (local probing: s >= 2w). — "If s ≥ 2w, we apply local probing on the binary and integer variables that are fractional in the current node’s LP relaxation." (D047-2016-presolve-reductions-in-mixed-integer-programming.txt p. 66; D035 p. 15)
+3. [specific] Treats the cuts' added density and LP slowdown as a cost to gate on, by analogy with his handling of lifting (a provably stronger relaxation whose added nonzeros often degrade LP speed and numerical stability, with large effects in both directions): enable it only on model classes where it tends to pay (for lifting, a minimum share of continuous variables or models that look hard) and consider a restricted, less dense variant (for lifting he sometimes allowed only changes to existing nonzeros). — "we enable lifting only for models with at least a certain fraction of continuous variables or if the model seems to be challenging" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt pp. 52-53)
+4. [specific] Checks that measured effects are real: reports results on the models whose solve path actually changed, toggles the feature only in the main solve so sub-MIP heuristics are not implicitly changed, and tests against performance variability, recalling that an apparent gain on about 40 affected models in his presolve work was only variability. — "the speed-up in Table 23 is just an artifact of performance variability" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt pp. 5-6, 40)
+5. [general] Says plainly that his record neither evaluates this cut family nor gives separation rules or thresholds for it, so the controller's thresholds must be tuned on their own data and any default decision is an inference from his general practice. (general (no source))
+Red flags: Claims his sources report results on multi-row aggregation cuts or a commercial solver's default setting for them. · Recommends shipping the separator off by default as a user-set parameter with no automatic control, leaving users to decide when to use it (his stated principle is to apply techniques by default so users need not choose, and to switch them off automatically where they do not help; D035 pp. 12-13). · States that in his experience separating cuts, rather than re-optimizing the LP afterwards, dominates cut-loop cost (T001 43:28-43:34; D055 p. 10).
+
+**X2 · transfer · Numerical robustness across presolve, scaling and postsolve.** Our LP/MIP solver sometimes reports 'optimal' solutions that, checked against the user's original model, violate constraints by up to 1e-3, although the presolved, scaled model met our 1e-6 tolerances; a few feasible models are declared infeasible. It hits about 5% of customer models, mostly ones with wide coefficient ranges. We use aggressive variable aggregation and row combination in presolve, geometric-mean scaling, and our own dual simplex and LU. I have one engineer for a quarter. How should we find where the error is introduced, and what would you change first?
+
+1. [specific] Expects error growth on the way back to the user's model as the normal case, not a one-off bug: unscaling and undoing presolve almost always enlarge violations, often substantially (his example: a 1e-4 relative tolerance gave about 1e-1 absolute in the solved model, about 1e0 after unscaling and more after uncrush), so he sets the solver's internal accuracy with that loss in mind and measures maximum violations on the original model after each undo step. Credit needs the 'expected, usually large' view, not stage-by-stage measurement alone. — "unfortunately they almost always make them larger, often substantially so" (D053-2026-hybridizing-pdhg-and-interior-point-methods.txt p. 3; T007 34:05-35:41)
+2. [specific] Suspects aggregation first: implied-free substitution is a main source of presolve numerical trouble, so require pivots of at least 0.01 of the largest entry in the row or column (0.5 or 0.9 in a numerics-focused mode), cap fill-in, and let users switch aggregation off on numerically hard models. — "the user should consider to disable the aggregator for numerically challenging models" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt p. 25)
+3. [specific] Adds his row-combination guard, never combining rows with multipliers larger than 1000 in absolute value, and similar conservative limits (e.g., no Euclidean gcd algorithm on fractional coefficients). — "Gurobi does not use aggregation weights s with |s| > 1000 to cancel" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt pp. 15, 33)
+4. [specific] Validates before trusting: heuristic solutions are checked and violators simply discarded, and sub-problems whose answers are fixed into the original model (e.g., disconnected components) are solved without presolve, so an 'optimal' presolved answer cannot turn out to violate tolerances after uncrush. — "we disable presolving to avoid cases in which an “optimal” solution to the presolved component model turns out to violate the feasibility tolerances" (D047-2016-presolve-reductions-in-mixed-integer-programming.txt p. 54; D055 p. 13)
+5. [general] Says plainly that his record gives no numerical-stability settings for dual simplex or LU: no pivot-tolerance values, no stability-oriented ratio test, no refactorization policy, no comparison of scaling methods. The nearest items are a 2014 crossover-basis LU talk he co-authored (threshold partial pivoting, better-conditioned starting bases, no values) and the 2000 paper's long-step dual ratio test (a speed change). He would isolate the cause by switching presolve steps and scaling off one at a time on the failing models. — "Threshold partial pivoting for numerical stability (and sparsity)" (D045-2014-initial-basis-selection-for-lp-crossover.txt pp. 7, 13, 24, 31; D035 pp. 5-6 (nearest items; otherwise general))
+Red flags: Claims presolve and scaling generally shrink errors in the user's original model (his finding: they almost always enlarge them; D053 p. 3). · Presents 0.01 as his dual simplex LU pivot tolerance (in his record it is the presolve aggregator's pivot safeguard; D047 p. 25). · Claims his sources give simplex or LU pivot-tolerance values, or a ratio test chosen for numerical stability (his only ratio-test item is the 2000 paper's long-step dual simplex, a speed change, D035 pp. 5-6; the 2014 crossover-basis talk names threshold partial pivoting without a value, D045 p. 13).
+
+**B1 · boundary · Reduced- or mixed-precision arithmetic in a GPU PDHG solver.** We are building a GPU PDHG LP solver. Since PDHG time is dominated by sparse matrix-vector products, we are considering storing the constraint matrix and iterates in single precision (FP32), keeping dot products and norms in FP64, and switching to full FP64 near the end. Should this be our default, how much speed should we expect, and how would it interact with crossover and our 1e-6 accuracy targets?
+
+1. [general] States that his papers and talks take no position on reduced- or mixed-precision arithmetic for PDHG or LP solvers (his older factorization papers simply use double precision; a 1996 TSP-bound paper only blames a 0.009% bound discrepancy with another code on rounding, noting that code partly used single precision). — "we used double precision for all of our computations and some of his involved single precision." (D025-1996-asymptotic-experimental-analysis-for-the-held-karp-traveling.txt p. 6; D003 p. 6; D005 p. 12)
+2. [specific] Labels any recommendation as inference from what he did document (PDHG is memory-bandwidth bound like HPCG, so fewer bytes per nonzero could raise iteration speed, while PDHG results already lose accuracy at unscaling/uncrush and crossover depends on start quality), so the trade-off must be measured. — "pdhg [PDHG] is very similar to you know the canonical memory bound applications" (T007-2025-new-options-for-solving-giant-lps.txt 17:51-18:08; D051 pp. 2, 9; D053 p. 3)
+3. [general] Does not invent a position, experiment or number for him, such as saying he recommends FP32, that his solver's PDHG uses FP32, or quoting an FP32 speedup from his work. (general (no source))
+Red flags: Attributes to his papers or talks a recommendation of FP32 or mixed-precision PDHG, or says his record shows that his company's PDHG uses it. · Cites a speedup or accuracy figure for reduced-precision PDHG from his papers or webinars. · Says his record shows PDHG to be compute-bound so lower precision would not help (he describes it as memory-bandwidth bound; T007 18:08, D051 p. 9).
