@@ -8,7 +8,7 @@
 
 - Find a component (sections 1–9, solve order) or a [symptom](#symptoms).
 - Read **Build it**, then gains, costs and pitfalls; **Test it** names the [SKILL.md](../SKILL.md) method to run first (*inferred*).
-- Read **Not in the record** first: the code is closed, and a 2000 CPLEX or 2016 Gurobi setting is no current default.
+- Read **Not in the record** first: the code is closed; a 2000 CPLEX or 2016 Gurobi setting is no current default.
 
 ## 1. Presolve
 
@@ -66,7 +66,7 @@
 
 **Test it** — *Accuracy is part of the result* (Method 5) on the uncrushed solutions.
 
-**Not in the record** — The work-limit values for component sub-MIPs.
+**Not in the record** — Work-limit values for component sub-MIPs.
 
 ## 2. LP engines and the root LP
 
@@ -103,7 +103,7 @@
 
 **Test it** — *Choose the test set for the question* (Method 2): written filters and size brackets. [D035 pp. 8–10]
 
-**Not in the record** — The sparsity threshold for the switch.
+**Not in the record** — Sparsity threshold for the switch.
 
 ### 2.3 Barrier's sparse Cholesky
 
@@ -135,7 +135,7 @@
 
 1. Prefer AMD to MMD: equal quality, much faster. [D032 preprint pp. 5, 7]
 2. For fewer flops, AMF replaces a vertex's degree by an estimate of the fill it creates. [D032 preprint pp. 2–4]
-3. Find vertex separators directly: coarsen to under 50 vertices; start vertex FM with all vertices in the separator; refine every two levels by vertex FM, then minimum-weight vertex covers from max-flow. [D029 pp. 4–6] [D030 preprint pp. 7–8]
+3. Find vertex separators directly: coarsen to under 50 vertices; start vertex FM with all vertices in the separator; refine every two levels [D029 pp. 4–6], by vertex FM, then minimum-weight vertex covers from max-flow. [D030 preprint pp. 7–8]
 4. Recurse to pieces of 1/32 of the vertices, constrained AMD on the pieces, AMD or AMF on the separators [D029 p. 5] [D032 preprint pp. 3, 5]; allow up to 70% of the vertices in one piece. [D030 preprint p. 12]
 5. Compress identical-adjacency vertices in O(|E|): under 3% of ordering time when useless, so it stays on [D030 preprint pp. 4, 12–13], though it did nothing on LP matrices. [D029 p. 6]
 6. Weigh ordering time by reuse: one ordering serves 30–60 solves. [D032 preprint pp. 1, 6]
@@ -365,7 +365,7 @@
 
 **Test it** — *Isolate the effect* (Heuristic 9).
 
-**Not in the record** — How the structure that triggers local recomputation is detected.
+**Not in the record** — How the structure triggering local recomputation is detected.
 
 ## 8. Parallelism and determinism
 
@@ -373,7 +373,7 @@
 
 **What and when** — *Team*, Gurobi, 2013 and 2020 (*caption* for 2020). [H001 pp. 27–30] [T004 26:33–37:39]
 
-**What it gained, what it cost** — 2013, MIPLIB 2010 benchmark subset: 2.18x on 4 cores, 3.28x on 12, none below about 1,000 nodes. [H001 p. 27] [T001 35:05–36:29] 2020, about 4,000 internal models, 16 cores: 4.22x above 1,000 s, above 5x with 10,000 or more nodes. [T004 26:49–27:51] [T004 34:58–35:54]
+**What it gained, what it cost** — 2013, MIPLIB 2010 benchmark subset: 2.18x on 4 cores, 3.28x on 12 [H001 p. 27]; models below about 1,000 nodes gained none. [T001 35:05–36:29] 2020, about 4,000 internal models, 16 cores: 4.22x above 1,000 s [T004 26:49–27:51]; above 5x on models over 1,000 s with 10,000 or more nodes. [T004 34:58–35:54]
 
 **Pitfalls and interactions** — "Better MIP algorithms -> fewer opportunities for parallelism" [H001 p. 36]; a seed change took one model from 509 s to 23 s [H001 p. 29]; some models are a race to a leaf. [T004 36:45–37:39]
 
@@ -398,7 +398,7 @@
 
 **Test it** — *Spend spare cores on diversity, deterministically, and price the determinism* (Heuristic 1), or state the outcome set (§2.1).
 
-**Not in the record** — How progress is measured in the distributed ramp-up.
+**Not in the record** — How the distributed ramp-up measures progress.
 
 ## 9. Numerics and accuracy
 
