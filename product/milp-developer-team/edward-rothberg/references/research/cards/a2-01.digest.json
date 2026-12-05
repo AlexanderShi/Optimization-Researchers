@@ -1,0 +1,820 @@
+[
+ {
+  "id": "D006",
+  "year": "1991",
+  "title": "Efficient sparse matrix factorization on high performance workstations—exploiting the memory hierarchy",
+  "read_level": "abstract",
+  "contribution": "Journal version of D002: a sparse Cholesky code for cache-based workstations that cuts memory references and the cost of each reference, almost three times as fast as SPARSPAK on Harwell-Boeing matrices on a DECstation 3100 (abstract).",
+  "problem_entry": "Workstation-class machines (10–20 MIPS, 1–5 MFLOPS) rely on a small amount of high-speed cache for their speed; the task is Cholesky factorization of a large sparse positive definite system on such a machine (abstract).",
+  "key_idea": "The main limit is the cost of moving data between memory and processor. Two techniques attack it: fewer memory references, and better cache behaviour so that each reference costs less (abstract). The abstract does not say how; no mechanism is named.",
+  "assumptions": "Large sparse symmetric positive definite systems; Harwell-Boeing benchmark matrices; a cache-based workstation, the DECstation 3100 (abstract).",
+  "proof_devices": [
+   "Two levers on a memory-bound kernel: fewer memory references, and lower cost per reference through better cache behaviour (abstract)"
+  ],
+  "experiments": "Benchmarks from the Harwell-Boeing Sparse Matrix Collection on a DECstation 3100: the code is almost three times as fast as SPARSPAK (abstract). No other baseline, spread or failure is mentioned.",
+  "positioning": "Measured against SPARSPAK (abstract).",
+  "writing": "",
+  "limits_future": "No limits stated in the abstract; it closes with the expectation that memory-hierarchy issues will matter for workstations on large numerical problems (abstract).",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Split a memory-bound kernel's cost into the number of memory references and the cost of each reference, and attack both factors (abstract)."
+  ],
+  "coauthors": "Anoop Gupta",
+  "quotes": [
+   {
+    "text": "We find that the major factor limiting performance is the cost of moving data between memory and the processor.",
+    "page": "abstract"
+   },
+   {
+    "text": "We use two techniques to address this limitation; we decrease the number of memory references and we improve cache behavior to decrease the cost of each reference.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D010",
+  "year": "1992",
+  "title": "The performance impact of data reuse in parallel dense Cholesky factorization",
+  "read_level": "metadata",
+  "contribution": "Not read (metadata only). Inferred from title: the effect of data reuse on the performance of parallel dense Cholesky factorization; possibly related to Chapter 6 of the thesis D009 (pp. 117–130), not verified.",
+  "problem_entry": "",
+  "key_idea": "",
+  "assumptions": "",
+  "proof_devices": [],
+  "experiments": "",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Anoop Gupta",
+  "quotes": []
+ },
+ {
+  "id": "D011",
+  "year": "1993",
+  "title": "Working Sets, Cache Sizes, and Node Granularity Issues for Large-Scale Multiprocessors",
+  "read_level": "abstract",
+  "contribution": "From the working-set hierarchies of five classes of parallel scientific applications, argues that very small caches suffice for all but two classes and that fine-grained machines with little memory per processor suit all of them (abstract).",
+  "problem_entry": "How should a large-scale parallel machine divide its resources among processors, memory and caches: many processors with little memory each or fewer with more, how much cache per processor pays, and how do the answers change as larger problems run on larger machines? (abstract)",
+  "key_idea": "Characterize five important classes of large-scale parallel scientific applications by their hierarchy of per-processor working sets (size, performance impact, scaling), and use these with the communication-to-computation ratio, concurrency and load balance to reason about cache sizes and node granularity (abstract).",
+  "assumptions": "Five classes of large-scale parallel scientific applications; per-processor working sets and their scaling with problem and machine size (abstract).",
+  "proof_devices": [
+   "Per-processor working-set hierarchy (size, performance impact, scaling) as the input to cache sizing (abstract)",
+   "Communication-to-computation ratio, concurrency and load balance as the inputs to node granularity (abstract)"
+  ],
+  "experiments": "Not stated in the abstract (no machine, simulator or numbers).",
+  "positioning": "",
+  "writing": "The general finding is stated with its exceptions (all but two classes) and the exceptions are characterized (abstract).",
+  "limits_future": "Two application classes are exceptions to the small-cache finding; no further limits stated (abstract).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "Cache size and node granularity are decided from the workload's working sets and their scaling before building; a machine-design decision, not a payoff bound on a solver change.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "State a general finding together with the classes that break it, and characterize the exceptions instead of averaging them away (here: small caches suffice for all but two of five application classes, and even those two grow slowly) (abstract)."
+  ],
+  "coauthors": "Jaswinder Pal Singh, Anoop Gupta (Rothberg first author)",
+  "quotes": [
+   {
+    "text": "We first show that all the applications have a hierarchy of well-defined per-processor working sets, whose size, performance impact and scaling characteristics can help determine how large different levels of a multiprocessor's cache hierarchy should be.",
+    "page": "abstract"
+   },
+   {
+    "text": "We find that very small caches whose sizes do not increase with the problem or machine size are adequate for all but two of the application classes.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D013",
+  "year": "1993",
+  "title": "An Evaluation of Left-Looking, Right-Looking and Multifrontal Approaches to Sparse Cholesky Factorization on Hierarchical-Memory Machines",
+  "read_level": "abstract",
+  "contribution": "Journal version of D005: across left-looking, right-looking and multifrontal sparse Cholesky, primitives that exploit supernodes give two- to threefold gains over column primitives, and the primitive set matters more than the approach (abstract).",
+  "problem_entry": "How do sparse Cholesky methods perform on hierarchical-memory machines? Methods vary along two axes: the high-level approach (left-looking, right-looking, multifrontal) and the set of primitives used to implement it (abstract).",
+  "key_idea": "Compare primitives that manipulate single columns with primitive sets that exploit the supernodal structure (sets of columns with identical non-zero structure) to varying degrees, under each approach (abstract).",
+  "assumptions": "Sparse Cholesky factorization on hierarchical-memory machines; supernodes as sets of columns with identical non-zero structure (abstract).",
+  "proof_devices": [
+   "Two-axis comparison: three high-level approaches crossed with primitive sets from single columns to supernodal structures (abstract)"
+  ],
+  "experiments": "Primitives that use the supernodal structure extensively are two to three times faster than column primitives (abstract); the machines and matrices are not named in the abstract.",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "When candidate methods differ on two axes (high-level strategy and implementation primitive), cross the axes in one framework and report which axis decides performance (abstract)."
+  ],
+  "coauthors": "Anoop Gupta",
+  "quotes": [
+   {
+    "text": "We find that primitives that manipulate larger structures greatly increase the amount of exploitable data reuse, thus leading to dramatically higher performance on hierarchical-memory machines.",
+    "page": "abstract"
+   },
+   {
+    "text": "We also find that the overall approach (left-looking, right-looking, or multifrontal) is less important for performance than the particular set of primitives used to implement the approach.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D014",
+  "year": "1994",
+  "title": "Performance of panel and block approaches to sparse Cholesky factorization on the iPSC/860 and Paragon multicomputers",
+  "read_level": "abstract",
+  "contribution": "Conference version of D027: panel and block sparse Cholesky on Level 3 BLAS kernels, on the higher-bandwidth Paragon and with larger matrices, reaches 650 MFLOPS on 32 processors and 1.7 GFLOPS on 128 (abstract).",
+  "problem_entry": "Sparse Cholesky has historically performed extremely poorly on distributed-memory multiprocessors. Three issues must be addressed: efficient sequential methods as the base, higher interprocessor communication bandwidth, and test matrices of the sizes people would factor on large parallel machines (abstract).",
+  "key_idea": "All three are already addressed: panel- or block-oriented methods with Level 3 BLAS kernels instead of column-oriented Level 1 BLAS, newer machines with higher bandwidth, and larger benchmark matrices with enough memory per node to factor them (abstract).",
+  "assumptions": "Distributed-memory multicomputers (Intel iPSC/860, Paragon); benchmark sparse matrices large enough for the machines (abstract).",
+  "proof_devices": [
+   "Panel- and block-oriented parallel factorization on Level 3 BLAS kernels instead of column-oriented Level 1 BLAS (abstract)"
+  ],
+  "experiments": "650 double-precision MFLOPS on 32 Paragon processors, 1 GFLOPS on 64 and 1.7 GFLOPS on 128; direct iPSC/860–Paragon and panel–block comparisons (abstract).",
+  "positioning": "Against the historically low performance of sparse Cholesky on distributed-memory machines (abstract).",
+  "writing": "Three numbered issues, each answered in the same numbering (abstract).",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "none (sole author)",
+  "quotes": [
+   {
+    "text": "parallel factorization methods must be based on more efficient sequential methods",
+    "page": "abstract"
+   },
+   {
+    "text": "the sparse matrices used to evaluate parallel sparse factorization performance should be more representative of the sizes of matrices people would factor on large parallel machines",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D015",
+  "year": "1994",
+  "title": "DME: a distributed matrix environment",
+  "read_level": "abstract",
+  "contribution": "Describes DME, an environment that gives parallel applications one distributed sparse matrix representation, ways to build and modify such matrices and a toolkit of utilities (abstract).",
+  "problem_entry": "Parallel applications need a common way to create and manipulate distributed sparse matrices on distributed-memory multiprocessors (abstract).",
+  "key_idea": "DME: a distributed sparse matrix representation meant as the platform for a range of matrix operations, mechanisms to create and modify such matrices, and a toolkit of utility routines (abstract).",
+  "assumptions": "Sparse matrices distributed over distributed-memory multiprocessors (abstract).",
+  "proof_devices": [
+   "One distributed sparse matrix representation as the platform for many matrix operations, with creation and modification mechanisms and a utility toolkit (abstract)"
+  ],
+  "experiments": "None stated in the abstract.",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "S. N. Gupta (OpenAlex; 'S. Gupta' in works.json)",
+  "quotes": [
+   {
+    "text": "The goals of this environment are: to define a distributed sparse matrix representation scheme that can serve as a platform for building a range of important matrix operations; to provide a clean, consistent way for parallel applications to build distributed matrices; and to provide a tool-kit of utility routines for common distributed matrix operations.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D016",
+  "year": "1994",
+  "title": "Modeling Communication in Parallel Algorithms: A Fruitful Interaction Between Theory and Systems?",
+  "read_level": "abstract",
+  "contribution": "Argues that models of parallel computation must model the algorithm's own communication and replication (via its working-set hierarchy), which is hard for irregular computations, and proposes simulation and profiling tools to supply these inputs (abstract).",
+  "problem_entry": "New theoretical models of parallel architectures, proposed to replace the PRAM, include interprocessor communication cost. The paper argues that the harder part is modeling the communication properties of the algorithm itself, which the architectural model needs as input (abstract).",
+  "key_idea": "Three points: describe communication together with replication, through the algorithm's working-set hierarchy; inherent communication and the communication–replication relationship are very hard to model in irregular, dynamic computations (examples given); and the systems community can supply a hierarchy of simulation and profiling tools, from abstract to detailed, of which an initial set is proposed (abstract).",
+  "assumptions": "Irregular, dynamic computations of real-world applications; architecture models with communication cost (abstract).",
+  "proof_devices": [
+   "Working-set hierarchy of an algorithm used to describe the communication–replication relationship (abstract)",
+   "A hierarchy of simulation and profiling tools, from abstract to detailed, for algorithm designers (abstract)"
+  ],
+  "experiments": "Examples only; no evaluation (abstract).",
+  "positioning": "Against new theoretical models of parallel architectures that replace the PRAM by adding communication cost but leave the algorithm's own communication unmodeled (abstract).",
+  "writing": "A question as the title and three numbered points in the abstract (abstract).",
+  "limits_future": "Proposes an initial tool set and discusses possible future refinements (abstract).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "variant",
+    "note": "The inputs of a communication cost model (the algorithm's communication and replication) should come from simulation and profiling tools, because they are hard to model for irregular, dynamic computations; argued, not a measured payoff bound.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Before trusting an analytical cost model for a component, check that its inputs can be measured on irregular, real instances; if they cannot be modeled, build profiling or simulation tools that measure them, from coarse to detailed (abstract)."
+  ],
+  "coauthors": "Jaswinder Pal Singh (first author), Anoop Gupta; Rothberg second of three",
+  "quotes": [
+   {
+    "text": "Both inherent communication and the communication- replication relationship can be very difficult to model in irregular, dynamic computations that are crucial in many real-world applications.",
+    "page": "abstract"
+   },
+   {
+    "text": "We propose an initial set of simulation tools, and we discuss possible future refinements to this set.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D017",
+  "year": "1994",
+  "title": "Parallel sparse Cholesky factorization with spectral nested dissection ordering",
+  "read_level": "abstract",
+  "contribution": "Reports that an ordering from spectral nested dissection leads to efficient parallel sparse Cholesky factorization on an Intel Paragon (abstract).",
+  "problem_entry": "Does an ordering computed by spectral nested dissection (SND) give efficient parallel sparse Cholesky factorization on an Intel Paragon? (abstract)",
+  "key_idea": "Order the matrix with the new SND algorithm, then factor in parallel on the Paragon (abstract); the factorization method is not named.",
+  "assumptions": "Sparse symmetric positive definite matrices ordered by spectral nested dissection; Intel Paragon (abstract).",
+  "proof_devices": [
+   "Spectral nested dissection ordering ahead of parallel sparse Cholesky (abstract)"
+  ],
+  "experiments": "Intel Paragon; no numbers in the abstract.",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Alex Pothen, Horst Simon, Lie Wang (Rothberg second of four)",
+  "quotes": [
+   {
+    "text": "We show that the use of a new ordering computed from the spectral nested dissection (SND) algorithm leads to efficient parallel sparse Cholesky factorization on an Intel Paragon multiprocessor.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D020",
+  "year": "1994",
+  "title": "Improved load distribution in parallel sparse Cholesky factorization",
+  "read_level": "abstract",
+  "contribution": "Conference version of D018: simple block mapping heuristics fix the load imbalance of block fan-out sparse Cholesky, for about 20% more performance and nearly 3.2 Gflops on a 196-node Paragon (abstract).",
+  "problem_entry": "Block-oriented, distributed-memory sparse Cholesky has asymptotically less communication and more exposed concurrency than column-oriented approaches, but the block fan-out method suffers from poor load balance, so achieved performance can be quite low (abstract).",
+  "key_idea": "Find the reasons for the imbalance and remove them with simple block mapping heuristics (abstract).",
+  "assumptions": "Block fan-out sparse Cholesky on a distributed-memory machine (Intel Paragon) (abstract).",
+  "proof_devices": [
+   "Simple block mapping heuristics for the block fan-out method (abstract)"
+  ],
+  "experiments": "About 20% higher realized parallel factorization performance on an Intel Paragon; nearly 3.2 billion floating point operations per second on a 196-node Paragon (abstract).",
+  "positioning": "Against column-oriented approaches, which block methods beat asymptotically in communication volume and concurrency (abstract).",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Robert Schreiber",
+  "quotes": [
+   {
+    "text": "This paper investigates the reasons for this load imbalance and proposes simple block mapping heuristics that dramatically improve it.",
+    "page": "abstract"
+   },
+   {
+    "text": "We have achieved performance of nearly 3.2 billion floating point operations per second with this technique on a 196-node Paragon system.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D021",
+  "year": "1994",
+  "title": "An Efficient Block-Oriented Approach to Parallel Sparse Cholesky Factorization",
+  "read_level": "abstract",
+  "contribution": "Journal version of D012: a simple-to-implement subblock (2-D block) method for parallel sparse Cholesky, slightly faster than column and panel methods on small machines and potentially much faster on large ones (abstract).",
+  "problem_entry": "A subblock decomposition, which splits the sparse matrix into rectangular blocks, has enormous theoretical scalability advantages over column- and panel-oriented decompositions, but little progress had been made toward a practical subblock method (abstract).",
+  "key_idea": "An approach that is simple to implement (abstract); the abstract does not describe the method itself.",
+  "assumptions": "Parallel sparse Cholesky with the matrix decomposed into rectangular blocks (abstract).",
+  "proof_devices": [
+   "Subblock (2-D rectangular block) decomposition of the sparse matrix (abstract)"
+  ],
+  "experiments": "Slightly higher performance than column and panel methods on small parallel machines; much higher performance on large machines is stated as a potential (abstract). No numbers.",
+  "positioning": "Against column-oriented and panel-oriented decompositions, and against earlier subblock proposals that were not practical (abstract).",
+  "writing": "Calibrated claim: 'slightly higher' for what was measured on small machines, 'potential' for large ones (abstract).",
+  "limits_future": "The large-machine benefit is a stated potential, not a result (abstract).",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Word a claim at the scale where it was measured and keep the rest as a stated potential (here: slightly higher on small machines, potentially much higher on large ones) (abstract)."
+  ],
+  "coauthors": "Anoop Gupta",
+  "quotes": [
+   {
+    "text": "However, little progress has been made in producing a practical subblock method.",
+    "page": "abstract"
+   },
+   {
+    "text": "This paper describes and evaluates an approach that is simple to implement, provides slightly higher performance than column (and panel) methods on small parallel machines, and has the potential to provide much higher performance on large parallel machines.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D023",
+  "year": "1995",
+  "title": "Efficient Parallel Sparse Cholesky Factorization",
+  "read_level": "abstract",
+  "contribution": "For block fan-out sparse Cholesky, heuristic remapping of block rows and columns removes load imbalance (+20% on a 196-node Paragon) and elimination-tree-depth task priorities add another 10% (abstract).",
+  "problem_entry": "Scalable sparse Cholesky maps the dense parts of the matrix in blocks onto a 2-D processor grid to cut communication; with naive cyclic mappings the block fan-out method has poor load balance and modest efficiency (abstract).",
+  "key_idea": "Heuristic remapping of block rows and columns removes load imbalance as a cause of inefficiency; the remaining inefficiency is then attacked by scheduling the tasks available at each node, with priorities based on elimination-tree depth (abstract).",
+  "assumptions": "Block fan-out sparse Cholesky with block mappings onto a 2-D processor grid; 196-node Paragon (abstract).",
+  "proof_devices": [
+   "Heuristic remapping of block rows and columns (abstract)",
+   "Task priorities at each node based on elimination-tree depth (abstract)"
+  ],
+  "experiments": "On a 196-node Paragon: +20% realized performance from the remapping, then another 10% from the priorities (abstract).",
+  "positioning": "Against naive cyclic mappings (abstract).",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "After remapping removes load imbalance as a cause, the remaining inefficiency is attacked next (task scheduling by elimination-tree depth); the gains are reported per step (+20%, then +10%).",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "After a fix, re-measure, name what remains and attack it next; report each step's gain separately (here +20% from remapping, then another 10% from scheduling priorities) (abstract)."
+  ],
+  "coauthors": "Robert Schreiber",
+  "quotes": [
+   {
+    "text": "Here, we show that heuristic remapping of the block rows and columns essentially removes load imbalance as a cause of inefficiency, producing a 20% increase in realized performance on a 196-node Paragon multicomputer.",
+    "page": "abstract"
+   },
+   {
+    "text": "To attack the remaining inefficiency, we consider the scheduling of available tasks at each node.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D024",
+  "year": "1995",
+  "title": "Alternatives for Solving Sparse Triangular Systems on Distributed-Memory Multiprocessors",
+  "read_level": "metadata",
+  "contribution": "Not read (metadata only). Inferred from title: alternatives for the sparse triangular solves on distributed-memory multiprocessors.",
+  "problem_entry": "",
+  "key_idea": "",
+  "assumptions": "",
+  "proof_devices": [],
+  "experiments": "",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "none (sole author)",
+  "quotes": []
+ },
+ {
+  "id": "D026",
+  "year": "1996",
+  "title": "Gigaflops in linear programming",
+  "read_level": "abstract",
+  "contribution": "Parallelizes the CPLEX Barrier LP code on an SGI Power Challenge shared-memory multiprocessor, with dramatic gains over sequential methods on practical LPs and up to 2.4 Gflops sustained (abstract).",
+  "problem_entry": "The object is the parallelization of an 'industrial strength' LP package, i.e. the product code (abstract).",
+  "key_idea": "A parallel version of CPLEX Barrier on a Silicon Graphics Power Challenge shared-memory multiprocessor (abstract).",
+  "assumptions": "LP solved by CPLEX Barrier on a shared-memory multiprocessor (SGI Power Challenge); practical, realistic LP problems (abstract).",
+  "proof_devices": [
+   "Parallel CPLEX Barrier on a shared-memory multiprocessor (abstract)"
+  ],
+  "experiments": "Dramatic improvements over sequential methods on a wide range of practical, realistic LP problems; sustained performance of up to 2.4 Gflops (abstract). The sequential baseline, the set and its selection rule are not given in the abstract.",
+  "positioning": "Compared with sequential methods (abstract).",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "variant",
+    "note": "Test material described as a wide range of practical, realistic LP problems; no selection rule or bias direction stated in the abstract.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Irvin J. Lustig",
+  "quotes": [
+   {
+    "text": "The present parallel version of CPLEX Barrier, running on a Silicon Graphics Power Challenge shared-memory multiprocessor, provides dramatic performance improvements over sequential methods on a wide range of practical, realistic linear programming problems.",
+    "page": "abstract"
+   },
+   {
+    "text": "The resulting software/hardware combination can provide sustained performance of as much as 2.4Gflops.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D027",
+  "year": "1996",
+  "title": "Performance of Panel and Block Approaches to Sparse Cholesky Factorization on the iPSC/860 and Paragon Multicomputers",
+  "read_level": "abstract",
+  "contribution": "Shows that the historically low performance of distributed-memory sparse Cholesky had three fixable causes (column kernels, low bandwidth, small test matrices) and, with Level 3 BLAS panel and block methods on the Paragon, reaches 650 Mflops on 32 nodes and 1.7 Gflops on 128 (abstract).",
+  "problem_entry": "Sparse Cholesky has historically achieved extremely low performance on distributed-memory multiprocessors. The author names three issues to address: parallel methods built on more efficient sequential methods, higher interprocessor communication bandwidth, and evaluation matrices representative of the sizes people would factor on large parallel machines (abstract).",
+  "key_idea": "All three are shown to be addressed already: column-oriented Level 1 BLAS kernels replaced by panel- or block-oriented Level 3 BLAS kernels; the Paragon's one to two orders of magnitude more bandwidth than the iPSC/860; larger benchmark matrices and enough memory per node to factor them (abstract).",
+  "assumptions": "Distributed-memory multicomputers (Intel iPSC/860 and Paragon); benchmark matrices large enough for the machines' memory (abstract).",
+  "proof_devices": [
+   "Panel- and block-oriented factorization on Level 3 BLAS kernels instead of column-oriented Level 1 BLAS (abstract)"
+  ],
+  "experiments": "650 double-precision Mflops on 32 Paragon nodes, 1 Gflop on 64 and 1.7 Gflops on 128; a direct iPSC/860–Paragon comparison and a panel–block comparison (abstract).",
+  "positioning": "Against the historically low performance of distributed-memory sparse Cholesky (abstract).",
+  "writing": "Three numbered issues, each answered in the same numbering (abstract).",
+  "limits_future": "Performance is claimed for moderately parallel machines; no further limits stated (abstract).",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Parallel factorization methods must be based on more efficient sequential methods (Level 3 BLAS panel/block kernels) before parallel performance is judged.",
+    "pages": "abstract"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Evaluation matrices should represent the sizes people would factor on large parallel machines; larger benchmark matrices adopted.",
+    "pages": "abstract"
+   },
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Interprocessor communication bandwidth named as one of three limits and measured across iPSC/860 and Paragon.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Before concluding that an algorithm parallelizes badly, check three things in turn: a strong sequential kernel underneath, enough communication bandwidth on the machine, and test instances as large as the target machine is meant for (abstract)."
+  ],
+  "coauthors": "none (sole author)",
+  "quotes": [
+   {
+    "text": "Sparse Cholesky factorization has historically achieved extremely low performance on distributed-memory multiprocessors.",
+    "page": "abstract"
+   },
+   {
+    "text": "This paper demonstrates that all three of these issues have in fact already been addressed.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D031",
+  "year": "1998",
+  "title": "Node Selection Strategies for Bottom-Up Sparse Matrix Ordering",
+  "read_level": "abstract",
+  "contribution": "Contrary to popular belief, minimum local fill gives significantly better orderings than minimum degree at much higher runtime, and a cheap variant of minimum degree (approximate minimum mean local fill) cuts factorization work by about 25% at small extra runtime (abstract).",
+  "problem_entry": "Minimum degree and minimum local fill are two bottom-up heuristics for reordering a sparse matrix before factorization; the finding is framed against popular belief (abstract).",
+  "key_idea": "Re-test minimum local fill: it gives significantly better orderings than minimum degree, at a greatly increased runtime. Two simple modifications improve its quality further, and a simple modification of minimum degree, approximate minimum mean local fill, cuts factorization work by roughly 25% for only a small increase in runtime (abstract).",
+  "assumptions": "Bottom-up (greedy) ordering heuristics for sparse factorization: minimum degree and minimum local fill (abstract).",
+  "proof_devices": [
+   "Minimum local fill with two simple modifications (abstract)",
+   "Approximate minimum mean local fill: a simple modification of minimum degree (abstract)"
+  ],
+  "experiments": "Ordering quality weighed against ordering runtime; the test set is not stated in the abstract.",
+  "positioning": "Against the popular belief about minimum local fill and minimum degree (abstract).",
+  "writing": "The cost is stated in the same sentence as the gain ('albeit at a greatly increased runtime') (abstract).",
+  "limits_future": "Minimum local fill's runtime is greatly increased (abstract).",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Re-test the expensive option that received wisdom dismissed, report its quality and runtime side by side, then look for a cheap approximation that keeps part of the gain (here roughly 25% less factorization work for a small runtime increase) (abstract)."
+  ],
+  "coauthors": "Stanley C. Eisenstat",
+  "quotes": [
+   {
+    "text": "Contrary to popular belief, we find that minimum local fill produces significantly better orderings than minimum degree, albeit at a greatly increased runtime.",
+    "page": "abstract"
+   },
+   {
+    "text": "We also describe a simple modification to minimum degree, which we term approximate minimum mean local fill, that reduces factorization work by roughly 25% with only a small increase in runtime.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D033",
+  "year": "1999",
+  "title": "Efficient Methods for Out-of-Core Sparse Cholesky Factorization",
+  "read_level": "abstract",
+  "contribution": "Out-of-core sparse Cholesky for factors that fill the disk: a left-looking method that runs multifrontal on the elimination subtrees whose stack fits in memory keeps over 77% of in-core speed with 32 MB on 11 of 12 interior-point LP matrices (67% on the last) (abstract).",
+  "problem_entry": "Factor matrices whose Cholesky factors nearly fill the available disk while using very little main memory (as little as 16 MB), so that very large industrial problems can be solved on workstations of very modest cost (abstract).",
+  "key_idea": "Three panel-based candidates: a robust out-of-core multifrontal method keeping the factor, the stack and the large frontal matrices on disk, and left-looking methods. Straightforward versions of all of them suffer excessive disk I/O on large problems from interior-point LP; after several improvements, a left-looking method that uses the multifrontal algorithm on subtrees of the supernodal elimination tree whose multifrontal stack fits in memory is very effective (abstract).",
+  "assumptions": "Sparse Cholesky with 16–32 MB of main memory and factors of hundreds of millions to billions of bytes; large matrices from interior-point algorithms for LP; 12 test matrices (abstract).",
+  "proof_devices": [
+   "Panel partitioning of the matrix (abstract)",
+   "Out-of-core multifrontal method with factor, stack and large frontal matrices on disk (abstract)",
+   "Left-looking method that switches to multifrontal on subtrees of the supernodal elimination tree whose stack fits in memory (abstract)"
+  ],
+  "experiments": "12 test matrices; with 32 MB of main memory, over 77% of in-core performance on all but one (67% on that one), with factors of hundreds of millions to billions of bytes (abstract).",
+  "positioning": "",
+  "writing": "The exception is printed in the same sentence as the headline number ('(67% in that one case)') (abstract).",
+  "limits_future": "One of 12 matrices reaches only 67% of in-core performance (abstract).",
+  "method_links": [
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Excessive disk I/O identified as the limit of straightforward out-of-core methods before improving them; performance reported as a share of in-core performance (over 77% on 11 of 12 matrices, 67% on the other).",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "hybrid with the incumbent, each method where it is strongest",
+    "evidence": "Left-looking out-of-core factorization that uses the multifrontal algorithm on subtrees of the supernodal elimination tree whose multifrontal stack fits in memory; also D012's card.",
+    "pages": "abstract"
+   }
+  ],
+  "transferable": [
+   "Report a resource-restricted variant as a share of its unrestricted performance on every instance, and print the worst case (here over 77% of in-core speed on 11 of 12 matrices, 67% on the last) (abstract).",
+   "Combine methods by region: run the fast but memory-hungry method where its working set fits and the frugal one elsewhere (abstract)."
+  ],
+  "coauthors": "Robert Schreiber",
+  "quotes": [
+   {
+    "text": "We find that straightforward implementations of all of them suffer from excessive disk I/O for large problems that arise in interior-point algorithms for linear programming.",
+    "page": "abstract"
+   },
+   {
+    "text": "With 32 Mbytes of main memory, it achieves over 77% of its in-core performance on all but one of our 12 test matrices (67% in that one case), even though the size of the factor is, in all cases, hundreds of millions or even billions of bytes.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D034",
+  "year": "1999",
+  "title": "Performance-Related Characteristics of Scientific and Engineering Applications",
+  "read_level": "metadata",
+  "contribution": "Not read (metadata only). Inferred from title, with the co-author's 2000 keynote as a secondary account: performance-counter characteristics of commercial and community science and engineering codes at SGI, compared with standard benchmarks.",
+  "problem_entry": "",
+  "key_idea": "",
+  "assumptions": "",
+  "proof_devices": [],
+  "experiments": "",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "John McCalpin (first author)",
+  "quotes": []
+ },
+ {
+  "id": "D039",
+  "year": "2004",
+  "title": "Mixed-Integer Programming: A Progress Report",
+  "read_level": "abstract",
+  "contribution": "A progress report claiming that commercial MIP technology, essentially unchanged from the early 1970s to 1998, has since taken a major step forward on real-world problems (abstract).",
+  "problem_entry": "From the early 1970s to as recently as 1998 the underlying solution technology of commercial MIP codes remained essentially unchanged, despite advances in the theory (abstract).",
+  "key_idea": "'In the last several years, that situation has changed'; what changed is not stated in the abstract (abstract).",
+  "assumptions": "Commercial MIP codes; real-world MIP problems (abstract).",
+  "proof_devices": [],
+  "experiments": "None in the abstract.",
+  "positioning": "Against the unchanged commercial MIP technology of the early 1970s to 1998 (abstract).",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Robert E. Bixby, Mary Fenelon, Zonghao Gu, Roland Wunderling (alphabetical)",
+  "quotes": [
+   {
+    "text": "Over the last several decades, from the early 1970s to as recently as 1998, the underlying solution technology in commercial mixed-integer programming codes remained essentially unchanged.",
+    "page": "abstract"
+   },
+   {
+    "text": "The result has been a major step forward in our ability to solve real-world mixed-integer programming problems.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D040",
+  "year": "2005",
+  "title": "Exploring relaxation induced neighborhoods to improve MIP solutions",
+  "read_level": "abstract",
+  "contribution": "Introduces RINS (a neighbourhood from the continuous relaxation, explored as a recursively solved sub-MIP) and guided dives; on very difficult MIPs both beat default CPLEX and local branching on solution quality, improvement of given solutions and diversification time (abstract).",
+  "problem_entry": "Given a feasible MIP solution, can local search improve it? Local search depends on neighbourhoods tailored to the problem's structure, and a MIP model conveys little information about that structure (abstract).",
+  "key_idea": "Two domain-independent ways to explore neighbourhoods: RINS builds a neighbourhood from the continuous relaxation and explores it as a MIP solved recursively; guided dives change the tree traversal order toward nodes close to the incumbent (abstract).",
+  "assumptions": "General MIP models with a known feasible solution; very difficult MIP models as the test material (abstract).",
+  "proof_devices": [
+   "RINS: a neighbourhood built from the continuous relaxation, explored as a MIP solved recursively (abstract)",
+   "Guided dives: tree traversal order biased toward nodes close to the incumbent (abstract)"
+  ],
+  "experiments": "Extensive experiments on very difficult MIP models: both beat default CPLEX MIP and local branching on three metrics: the best integer solution within a time limit, the ability to improve a given solution of good or poor quality, and the time to diversify to a new solution (abstract).",
+  "positioning": "Against default CPLEX MIP and local branching, a previously described approach to exploring MIP neighbourhoods (abstract).",
+  "writing": "The comparison metrics are listed one by one (abstract).",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "Domain-independent neighbourhoods from the continuous relaxation and the incumbent; neighbourhood exploration formulated as a MIP and solved recursively.",
+    "pages": "abstract"
+   },
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Baselines: default CPLEX MIP and local branching, a previously described approach; the abstract does not say how local branching was implemented.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "one metric per heuristic role",
+    "evidence": "Improvement heuristics scored on best solution within a time limit, ability to improve given solutions of good and poor quality, and time to diversify to a new solution.",
+    "pages": "abstract"
+   }
+  ],
+  "transferable": [
+   "Score an improvement heuristic with separate metrics for its separate jobs: best solution within a time limit, improvement of a given good or poor solution, and time to diversify to a new solution (abstract)."
+  ],
+  "coauthors": "Emilie Danna (first author), Claude Le Pape",
+  "quotes": [
+   {
+    "text": "A MIP model typically conveys little information about the underlying problem structure.",
+    "page": "abstract"
+   },
+   {
+    "text": "Neighborhood exploration is then formulated as a MIP model itself and solved recursively.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D041",
+  "year": "2007",
+  "title": "Progress in computational mixed integer programming—A look back from the other side of the tipping point",
+  "read_level": "metadata",
+  "contribution": "Not read (metadata only). Inferred from title and venue: Bixby and Rothberg's short retrospective on the late-1990s progress of commercial MIP codes, in a history-of-integer-programming special issue whose reference list is cutting-plane and preprocessing theory.",
+  "problem_entry": "",
+  "key_idea": "",
+  "assumptions": "",
+  "proof_devices": [],
+  "experiments": "",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Robert E. Bixby (corresponding author on the Springer page)",
+  "quotes": []
+ },
+ {
+  "id": "D042",
+  "year": "2007",
+  "title": "An Evolutionary Algorithm for Polishing Mixed Integer Programming Solutions",
+  "read_level": "abstract",
+  "contribution": "Introduces solution polishing: an evolutionary MIP improvement heuristic whose mutation and combination are large-neighbourhood searches inside branch-and-bound, domain-independent, often much better than available alternatives on very difficult MIPs (abstract).",
+  "problem_entry": "Evolutionary algorithms explore a diverse space of solutions through population, combination, mutation and selection while keeping desirable properties of known solutions; the paper applies this to improving MIP solutions (abstract).",
+  "key_idea": "Coarse-grained mutation and combination of MIP solutions, both built within a large-neighbourhood search framework and integrated into MIP branch-and-bound; domain-independent, needing no structural information beyond the MIP formulation (abstract).",
+  "assumptions": "General MIP models; only the information in the original MIP formulation is used (abstract).",
+  "proof_devices": [
+   "Coarse-grained mutation and combination of MIP solutions built within a large-neighbourhood search framework (abstract)",
+   "Integration within MIP branch-and-bound (abstract)"
+  ],
+  "experiments": "Often finds significantly better feasible solutions to very difficult MIP models than available alternatives (abstract); the alternatives, set and metrics are not named in the abstract.",
+  "positioning": "Against most evolutionary algorithms, which need domain structure (abstract).",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "Mutation and combination built within a large-neighbourhood search framework and integrated in MIP branch-and-bound; domain-independent, no structural information beyond the MIP formulation.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Build an evolutionary improvement heuristic's mutation and combination as large-neighbourhood searches inside the MIP search, so that the operators need nothing beyond the formulation (abstract)."
+  ],
+  "coauthors": "none (sole author)",
+  "quotes": [
+   {
+    "text": "We propose coarse-grained approaches to mutating and combining MIP solutions, both built within a large-neighborhood search framework.",
+    "page": "abstract"
+   },
+   {
+    "text": "In contrast to most evolutionary algorithms, our polishing heuristic is domain-independent, requiring no structural information about the underlying combinatorial problem, above and beyond the information contained in the original MIP formulation.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D044",
+  "year": "2012",
+  "title": "Gurobi optimizer reference manual, version 5.0",
+  "read_level": "metadata",
+  "contribution": "Not read (metadata only). Inferred from title: product documentation of Gurobi Optimizer 5.0 (2012), credited on Google Scholar to Gu, Rothberg and Bixby.",
+  "problem_entry": "",
+  "key_idea": "",
+  "assumptions": "",
+  "proof_devices": [],
+  "experiments": "",
+  "positioning": "",
+  "writing": "",
+  "limits_future": "",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "credited as Z. Gu, E. Rothberg, R. Bixby (Google Scholar, on Zonghao Gu's profile, per works.json)",
+  "quotes": []
+ },
+ {
+  "id": "D048",
+  "year": "2020",
+  "title": "Presolve Reductions in Mixed Integer Programming",
+  "read_level": "abstract",
+  "contribution": "Journal version of D047: documents Gurobi's MIP presolve (a taxonomy plus detailed techniques, some new to the literature) and shows computationally that presolve is often the difference between intractable and solvable (abstract).",
+  "problem_entry": "MIP has become a powerful tool for real-world planning and scheduling, and presolve, preprocessing that reduces a model's size and, more importantly, strengthens its formulation, is a critical component of solving it (abstract).",
+  "key_idea": "Describe the presolve of the Gurobi MIP code: an overview or taxonomy of the methods used and more detailed descriptions of several techniques, some, to the authors' knowledge, new to the literature (abstract).",
+  "assumptions": "General MIP models; presolve as preprocessing that reduces size and strengthens the formulation toward the integer hull (abstract).",
+  "proof_devices": [
+   "A taxonomy of presolve methods plus detailed descriptions of several techniques (abstract)"
+  ],
+  "experiments": "The computational results show that presolve is a key factor in solve speed and often the difference between intractable and solvable (abstract); the set and metrics are not in the abstract (the D047 card has them for the report version).",
+  "positioning": "Some techniques described for the first time in the literature, to the authors' knowledge (abstract).",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Tobias Achterberg, Robert E. Bixby, Zonghao Gu, Dieter Weninger (alphabetical)",
+  "quotes": [
+   {
+    "text": "In this paper we describe the presolve functionality in the Gurobi commercial mixed integer programming code.",
+    "page": "abstract"
+   },
+   {
+    "text": "As our computational results will show, presolve is a key factor in the speed with which we can solve mixed integer programs and is often the difference between a model being intractable and solvable, in some cases easily solvable.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D049",
+  "year": "2021",
+  "title": "A High Performance Computing Based Market Economics Driven Neighborhood Search and Polishing Algorithm for Security Constrained Unit Commitment",
+  "read_level": "abstract",
+  "contribution": "A market-economics-driven neighbourhood search and polishing heuristic for SCUC that fixes variables and picks lazy constraints from hints of initial solutions, run concurrently from several starts on an HPC cluster, with significant gains over a MIP solver alone on MISO cases (abstract).",
+  "problem_entry": "Solve security-constrained unit commitment (SCUC) better than a MIP solver alone (abstract).",
+  "key_idea": "A market-economics-based neighbourhood search and polishing algorithm adaptively fixes binary and continuous variables and chooses lazy constraints from the hints of an initial solution and its neighbourhood. A concurrent framework runs neighbourhood searches in parallel and starts from several initial solutions at once: historical commitments, relaxation or incumbent solutions of a MIP solver obtained through callbacks, or other algorithms (abstract).",
+  "assumptions": "SCUC as a MIP with binary and continuous variables and lazy constraints; MISO day-ahead cases (abstract).",
+  "proof_devices": [
+   "Adaptive fixing of binary and continuous variables and choice of lazy constraints from hints of an initial solution (abstract)",
+   "Concurrent framework: parallel neighbourhood search from several initial solutions (historical, relaxation, MIP incumbents via callbacks) (abstract)"
+  ],
+  "experiments": "A large set of MISO cases (hourly and 15-minute day-ahead) on a high-performance computing cluster; significant improvements compared to a MIP solver alone (abstract). The solver, the baseline's hardware and the numbers are not in the abstract.",
+  "positioning": "Compared with a MIP solver alone (abstract).",
+  "writing": "",
+  "limits_future": "Not stated in the abstract.",
+  "method_links": [
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Neighbourhood search and polishing around a MIP solver (incumbents through callbacks), but variables are fixed from market-economics hints that the matrix does not carry: customer-side engineering rather than a domain-independent default.",
+    "pages": "abstract"
+   },
+   {
+    "method": "Method 1",
+    "relation": "variant",
+    "note": "Baseline is a MIP solver alone, the operator's current tool; whether it got the same HPC cluster is not stated.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "multi-source starts for improvement heuristics",
+    "evidence": "Neighbourhood search started simultaneously from historical commitments, relaxation or incumbent solutions of a MIP solver obtained through callbacks, or other algorithms.",
+    "pages": "abstract"
+   }
+  ],
+  "transferable": [
+   "Start an improvement search from several sources at once, including historical solutions of earlier instances (the previous commitments), the relaxation and the solver's incumbents through callbacks (abstract)."
+  ],
+  "coauthors": "Yonghong Chen, Feng Pan, Jesse Holzer, Yaming Ma, Arun Veeramany (Rothberg fourth of six)",
+  "quotes": [
+   {
+    "text": "The algorithm adaptively fixes binary and continuous variables and chooses lazy constraints based on hints from an initial solution and its associated neighborhood.",
+    "page": "abstract"
+   },
+   {
+    "text": "A concurrent computing framework is developed to enable parallel neighborhood search and to start the algorithm from multiple initial solutions simultaneously.",
+    "page": "abstract"
+   }
+  ]
+ }
+]
