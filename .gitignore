@@ -11,6 +11,10 @@ product/**/references/sources/talks/*.[vV][tT][tT]
 product/**/references/sources/talks/*.[sS][rR][tT]
 product/**/references/sources/private/*
 !product/**/references/sources/private/README.md
+# MILP Developer Team only (not part of the block new_team.py prints): talk transcripts and excerpts that T1 research
+# saves under talks/ stay local, as .txt or .md, in subfolders too (2026-12-05).
+product/milp-developer-team/**/references/sources/talks/**/*.txt
+product/milp-developer-team/**/references/sources/talks/**/*.md
 
 # Python
 **/__pycache__/
