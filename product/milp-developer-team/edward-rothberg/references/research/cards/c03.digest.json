@@ -1,0 +1,196 @@
+[
+  {
+    "id": "D035",
+    "year": "2000",
+    "title": "MIP: Theory and Practice — Closing the Gap",
+    "read_level": "full",
+    "contribution": "A CPLEX 6.5 release study arguing that integer-programming theory has reached commercial practice: hypersparse simplex solves give large LP speedups (geometric mean 5.2 for the best algorithm over 86 large LPs), and a barrage of self-switching default MIP techniques (node presolve, root-raced dive heuristics, six cut families led by Gomory cuts) gives 22.3 times over CPLEX 6.0 at default and 3.8 times over tuned 6.0 on 80 hard models (pp. 2–3, 5–6, 9–10, 12–22).",
+    "problem_entry": "Integer-programming theory had barely reached commercial codes and practitioners still doubted MIP (pp. 1–2); the LP work started from the observation that LPs had become larger, which pointed at simplex on models with at least 10,000 constraints (p. 5).",
+    "key_idea": "Remove the FTRAN/BTRAN bottleneck by solving in time linear in the nonzeros touched, which then makes a long-step dual ratio test and fast pricing pay (pp. 5–6); for MIP keep branch-and-cut and add a barrage of cheap cooperating defaults that switch themselves off where they do not help (pp. 3, 12–16), with Gomory cuts taken back once the conditions behind their bad reputation are gone (pp. 17–18, 22).",
+    "assumptions": "MIP min c'x, Ax = b, l ≤ x ≤ u, some x_j integral (p. 2); structures used: knapsack, GUB and flow covers, cliques, implied bounds, Gomory tableau rows, integral objectives (pp. 16–19, 24); node presolve only on constraint matrices that are not 0-1 (p. 14); symmetry left to modelling (pp. 25–26); sets: the CPLEX LP library, MIPLIB 3.0 and 80 largely proprietary MIPs (pp. 7, 19–21); Gomory derivation for a pure-integer tableau row (p. 19).",
+    "proof_devices": [
+      "Node presolve: incremental bound strengthening without matrix changes, capped passes, a 100-node trial window with keep-or-drop and a re-check every 100 nodes (pp. 13–15)",
+      "Node heuristics: dives by list fixing in several orders, at most five LP solves per dive, reduced-cost fixing and a quick node presolve; five raced at the root, the most successful kept for periodic use in the tree (pp. 15–16)",
+      "Knapsack separation extended to equalities, continuous variables and surrogate knapsacks; implied-bound cuts kept in a pool and added as needed (p. 17)",
+      "Gomory mixed-integer cut derived by a disjunction on an integer combination t and division by the right-hand sides (p. 19), with the picture x + y ≥ 3.5 giving 2x + y ≥ 4, the integer hull (p. 18)",
+      "Probing in three phases: binary fixing with bound strengthening, a clique table merged with GUB cliques and lifted, clique separation in the tree from the table and the LP point (pp. 23–24)",
+      "Disjoint-copies argument: LP time grows about linearly in the copies, branch-and-bound nodes like the product of the trees (pp. 25–26)"
+    ],
+    "experiments": "LP: CPLEX 5.0 against 6.5 on a 400 MHz Pentium II, small models in three time segments (geometric means 1.02 to 1.88, p. 7) and 90 large models selected by written rules with a memory filter and a 500,000 s limit, read by size brackets and win counts (pp. 8–12); MIP: MIPLIB 3.0 (11.2 times on the 19 models solved by both, p. 20) and 80 hard models on a 500 MHz Alpha 21264 with 7,200 s (22.3 times against 6.0 at default, 3.8 against 6.0 tuned), plus knock-out and add-one ablations (pp. 20–22); single runs, no seeds or variability.",
+    "positioning": "Credits other codes with cutting planes (p. 2) and each cut family to its theory source (p. 16); takes the LP speedup from sparse linear algebra and his own ordering and cache work (pp. 5–6); sets the barrage against theory studies that test one idea in isolation (p. 3); explains rather than attacks the old view of Gomory cuts (pp. 17–18).",
+    "writing": "Defines geometric means of ratios first (p. 3), walks through one table row (p. 10), states surprises plainly (pp. 7, 10, 22), uses raw solver logs (pp. 23–24) and includes examples where the defaults are not enough (pp. 22–26).",
+    "limits_future": "Some instances will always need tuning or reformulation (p. 3); noswot still takes 22,445 s and 26,521,191 nodes at default (p. 25); probing stays off by default (p. 23); the LP numbers are biased against barrier (p. 12) and the gains underestimated by the time-limit treatment (p. 9); no future directions beyond mining the theory backlog (pp. 26–27).",
+    "method_links": [
+      {"method": "Method 6", "relation": "evidence", "note": "Barrage with automatic switch-off; node presolve's 100-node trial window and periodic re-check; five heuristics raced at the root with the most successful kept for the tree; the LP changes held to the same rule of not getting in the way where they do not help. Concrete switch-off rules are described only for node presolve and the heuristics; the cut families only have their own defaults.", "pages": "pp. 3, 6–7, 12–16"},
+      {"method": "Method 1", "relation": "evidence", "note": "The new default is also compared with the previous release tuned to its best-known settings, which shrinks the speedup from 22.3 to 3.8; the PDS-30 gain is called an underestimate because CPLEX 1.0 already beat the portable code XMP.", "pages": "pp. 4, 21"},
+      {"method": "Method 2", "relation": "evidence", "note": "Written selection rules for both LP sets, bias directions stated (time-outs make the gains underestimates; hardware and single-processor runs bias against barrier), public MIPLIB 3.0 reported beside the preferred proprietary set; the 80-model MIP set has a written rule but no stated bias direction.", "pages": "pp. 7–12, 19–21"},
+      {"method": "Method 3", "relation": "variant", "note": "The LP bottleneck (FTRAN/BTRAN) was found by profiling the large models, but no ceiling was computed before building.", "pages": "p. 5"},
+      {"method": "Method 4", "relation": "evidence", "note": "Node presolve must suit general-purpose models and stay cheap where it fails; the heuristics are built from node presolve and reduced-cost fixing; noswot's hidden symmetry was handled by reformulation, not by a default.", "pages": "pp. 13–15, 25–26"},
+      {"method": "Method 5", "relation": "variant", "note": "Like-for-like kept by equal default tolerances (0.01% gap), barrier timed with crossover to a basic solution and a numerically failed run excluded, not by measured violations.", "pages": "pp. 10, 20–21"},
+      {"method": "Heuristic 7", "relation": "evidence", "note": "Gomory cuts re-tested once the conditions of their early tests had changed and found the biggest winner; the 1998 verdict that barrier was best for large LPs revised; a sparse linear algebra technique carried into the simplex method.", "pages": "pp. 5, 12, 17–18, 22"},
+      {"method": "Heuristic 9", "relation": "evidence", "note": "Ablations in two directions: each feature knocked out of the default, each cut family added alone to a no-cut baseline.", "pages": "pp. 21–22"},
+      {"method": "Heuristic 10", "relation": "evidence", "note": "Time segments and size brackets with win counts; plain, unshifted geometric means of ratios, so the 1 s shift in H10 comes from other sources.", "pages": "pp. 3, 7, 9–11"},
+      {"method": "Heuristic 2", "relation": "evidence", "note": "All heuristics and probing run at the root; in Example 2 root cliques and a root heuristic closed the model without branching.", "pages": "pp. 16, 23–24"},
+      {"method": "Heuristic 8", "relation": "evidence", "note": "The barrage's cost (every technique paid for even where useless) and probing's combinatorial explosion are named.", "pages": "pp. 12, 23"},
+      {"method": "Heuristic 4", "relation": "evidence", "note": "Larger LPs exposed the simplex bottleneck that set the LP work.", "pages": "p. 5"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Two-direction ablation", "evidence": "Each feature knocked out of the full default and each cut family added alone to a no-cut baseline, both reported; the numbers disagree (Gomory cuts 35% against 97%, covers 16% against 58%), which exposes overlap among features.", "pages": "pp. 21–22"},
+      {"pattern": "Conservative-bias setups stated", "evidence": "Time-outs counted at the 500,000 s limit, so the reported gains are underestimates; see D038 pp. 3, 7 for the same move.", "pages": "p. 9"},
+      {"pattern": "Mixed-integer-only node reductions", "evidence": "Node bound strengthening is not applied to 0-1 constraint matrices because without rounding the LP already implies every deduced bound.", "pages": "p. 14"}
+    ],
+    "transferable": [
+      "Report a feature's value both ways, removed from the full default and added alone to a stripped baseline; the disagreement (Gomory cuts 35% against 97%, covers 16% against 58%) shows how much the features overlap (pp. 21–22).",
+      "Benchmark a new default against the previous release with its best-known tuned settings as well as at default; the tuned comparison (3.8 against 22.3) is the honest one for expert users (p. 21).",
+      "Give each tree-node technique a trial window (the first 100 nodes), a keep-or-drop rule by its measured effect and a periodic re-check (every 100 nodes) (p. 15).",
+      "Race competing heuristic variants at the root and keep the most successful for periodic use in the tree (p. 16).",
+      "Spend node-level bound strengthening only where rounding can occur (CPLEX 6.5 skipped 0-1 constraint matrices): without rounding, every deduction is already implied by the LP (p. 14).",
+      "Before re-testing a technique with a bad reputation, list the conditions under which it was judged (dense cuts, the LP solvers of the day, one cut at a time, no branching) and check which still hold (pp. 17–18).",
+      "Read a speedup table by size brackets (biggest 10, 20, ... all) to show where the gain lives (pp. 9–10).",
+      "Fix the handling of censored runs before the comparison (time-outs at the limit, memory failures excluded) and state which way it biases the ratios (p. 9)."
+    ],
+    "coauthors": "Robert E. Bixby, Mary Fenelon, Zonghao Gu, Roland Wunderling; all ILOG CPLEX Division, Bixby also Rice University (p. 1). The text does not say who did which part.",
+    "quotes": [
+      {"text": "Times have changed. Linear-programming solvers are better and we know cuts should be added in groups; moreover, we don't expect cuts to solve the entire problem.", "page": 18},
+      {"text": "As a result the comparisons we made underestimated the actual improvements.", "page": 9}
+    ]
+  },
+  {
+    "id": "D038",
+    "year": "2003",
+    "title": "Latency, Occupancy, and Bandwidth in DSM Multiprocessors: A Performance Evaluation",
+    "read_level": "full",
+    "contribution": "Simulation, queueing models and experiments on the FLASH prototype show that in DSM machines the communication controller's occupancy, through the contention it induces (growing faster than quadratically), matters more than network latency or node-to-network bandwidth, and that for several application classes larger problems cannot recover the loss (pp. 1, 13, 15–18).",
+    "problem_entry": "Commodity communication parts save cost and design time, but how much parallel performance is lost as DSM communication moves from integrated to commodity hardware (p. 1), when designers had focused on latency and network bandwidth (p. 18)?",
+    "key_idea": "Adapt logP with o redefined as controller occupancy, separate occupancy's latency and contention effects, show that contention governs, and test on a real machine whether scaling the problem recovers the loss (pp. 1–3, 13, 15–17).",
+    "assumptions": "MILP part n/a; uniprocessor nodes, no occupancy for local misses and a free state lookup, chosen to minimize the controller's burden (p. 3); per-transaction occupancy o, 2o at the home, plus C for dirty lines (p. 3); mesh-average latency with topology ignored (p. 2); M/M/1 with infinite queues and no backpressure, arrival rate ∝ 1/x and service rate ∝ 1/y (pp. 12–13); six optimized SPLASH-2 programs (p. 4).",
+    "proof_devices": [
+      "Linear uncontended-latency fit TL = 1.42l + 3o + 51 from one simulation, predicting within 1–2% (pp. 11–12)",
+      "Transaction volume taken from two slow-network simulations after a dominant-transaction estimator failed (p. 12)",
+      "M/M/1 waiting time with arrival ∝ 1/x and service ∝ 1/y: contention grows faster than quadratically in occupancy at fixed latency (eqs. 4–6, p. 13)",
+      "M/M/1/N argument: with a fast network the queue stays full and contention grows linearly in occupancy (pp. 13–14)",
+      "DSM dual queuing model switching between the linear and quadratic regimes near L2 and L32 (pp. 14–15)",
+      "Occupancy raised on FLASH by inserting NOPs into the protocol handlers, with an instruction-cache check (p. 15)",
+      "Computation-to-communication growth (FFT O(log n), LU linear) used to explain whether problem scaling recovers efficiency (pp. 16–17)"
+    ],
+    "experiments": "Simulated design space L1–L32 × O1–O16 × 400 to 25 MB/s × P = 32, 64 on six SPLASH-2 programs with parallel efficiency as the metric and cost-performance left out (pp. 2, 4–11); the 16/32-node FLASH prototype calibrated as L1O2g1 with a matched compiler and run with doubled occupancies at larger sizes (pp. 15–17); a failed estimator and model errors of 5–10% reported (pp. 12–13); no run-to-run variability measured.",
+    "positioning": "Extends logP and the authors' 1995 report, which they say inspired lower-occupancy controllers (p. 2); notes that the Alewife study left out occupancy and node-to-network bandwidth and offers a simpler model than Sorin et al. (p. 2); corrects designers' focus on latency and network bandwidth (p. 18).",
+    "writing": "Expectations stated before results (p. 5); the intuition model labelled as not a definition, with its failure named (p. 5); the abstract speaks of a quadratic dependence, the body of faster than quadratic (pp. 1, 13, 18); plain conclusions (pp. 17–18).",
+    "limits_future": "Topology effects out of scope (p. 2); backpressure not modelled (p. 12); the transaction volume not hidden by computation is hard to measure (p. 14); transform, sorting and multigrid codes cannot recover the loss by scaling (p. 17); occupancy expected to matter more as machines grow (p. 17).",
+    "method_links": [
+      {"method": "Method 3", "relation": "evidence", "note": "Co-authored, his part unknown: the lost performance is split into latency and contention components and traced to a machine resource, controller bandwidth; a cheap analytic model predicts the design space from 6 instead of 30 simulations.", "pages": "pp. 1, 11–14, 17–18"},
+      {"method": "Method 2", "relation": "evidence", "note": "Assumptions chosen to understate the claimed effect and said so: minimal controller burden, a base speed ratio called generous toward less aggressive controllers.", "pages": "pp. 3, 7"},
+      {"method": "Method 1", "relation": "evidence", "note": "Weak: efficiency measured against a sequential uniprocessor run; the real-machine runs switch to the better compiler after calibration with the simulator's compiler.", "pages": "pp. 4, 15"},
+      {"method": "Heuristic 9", "relation": "evidence", "note": "Occupancy inflated with NOPs while checking that the controller's instruction-cache miss rate stays unchanged.", "pages": "p. 15"},
+      {"method": "Heuristic 5", "relation": "evidence", "note": "A slower network improving Barnes-Hut is traced to staggered lock accesses before the result is read.", "pages": "p. 11"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Conservative-bias setups stated", "evidence": "Occupancy assumptions minimize the controller's burden to expose more fundamental limits; the base speed ratio is called generous toward less aggressive controllers; see D035 p. 9 for the same move.", "pages": "pp. 3, 7"},
+      {"pattern": "Triangulate simulation, analytic model and real hardware", "evidence": "Simulator calibrated against FLASH with a matched compiler, the analytic model validated on the simulations, and the real machine then used for problem sizes the simulator cannot reach.", "pages": "pp. 11–17"}
+    ],
+    "transferable": [
+      "Choose the assumptions that favour the alternative you argue against, and say so; the effect you then show is a floor (pp. 3, 7).",
+      "Fit a linear cost model from one run and validate it across the design space before running everything; predict the rest from a few anchor runs (pp. 11–13).",
+      "When you inflate a cost artificially (here with NOPs), check the side metric that could confound the result (p. 15).",
+      "Calibrate a simulator to a real machine with a matched toolchain, then use the better toolchain for the real-machine measurements (p. 15).",
+      "Ask whether larger problems recover a loss by looking at how the computation-to-communication ratio grows (O(log n) for FFT, linear for LU) and whether it stays constant inside the communication phases (pp. 16–17).",
+      "Write the expected outcome and its rough model before the results, say what the model cannot explain, and report a failed model variant next to the one that works (pp. 5, 12–14)."
+    ],
+    "coauthors": "Mainak Chaudhuri and Mark Heinrich (Cornell), Chris Holt (Transmeta), Jaswinder Pal Singh (Princeton), John Hennessy (Stanford); Rothberg listed at ILOG (p. 1). His part is not stated.",
+    "quotes": [
+      {"text": "All of these assumptions minimize the burden on the communication controller and, hence, expose more fundamental limitations.", "page": 3},
+      {"text": "We checked that the communication controller instruction cache miss rate remains unchanged for the instrumented code and does not cloud our results.", "page": 15}
+    ]
+  },
+  {
+    "id": "D059",
+    "year": "2012",
+    "title": "Method and system for identifying conflicting constraints in mixed integer programs",
+    "read_level": "full",
+    "contribution": "A patent with Wunderling on refining conflicts in infeasible MIPs by escalating from bound strengthening and presolve through an LP-relaxation IIS finder to complete branch-and-cut inside QuickXplain, and on adding artificial constraints, such as a better objective, to find the constraints that limit the objective (pp. 1, 7, 10–12, 17–18).",
+    "problem_entry": "Reducing infeasibility to a small conflicting set is routine for LPs but not regularly done for MIPs because of its cost, and no one had suggested creating infeasibility on purpose to see what limits the objective (p. 7).",
+    "key_idea": "Use the solver's own inference (bound strengthening, presolve, an IIS on the LP relaxation, complete tree search) as QuickXplain's consistency test, cheapest first, with the complete search run only on the reduced set; add artificial constraints to turn objective limits into conflicts (pp. 10–12).",
+    "assumptions": "General MIP with MILP as the main form, MIQP, MIQCP and MINLP named (p. 6); conflicts of constraints and bounds, minimal if removing any member removes the set's infeasibility (p. 7); binary bounds excluded by default, SOS allowed, lazy constraints and user cuts excluded (pp. 14, 16); only complete tree exploration proves minimality and resource-limited bound strengthening can be non-monotone (pp. 8, 12).",
+    "proof_devices": [
+      "Hierarchy: bound strengthening or presolve, then an IIS finder on the LP relaxation, then complete MIP tree exploration on the reduced set (p. 12; Figs. 2–3, pp. 12–13; claims 1–14, pp. 17–18)",
+      "QuickXplain recursive halving: O(n log(k+1) + k) consistency tests against O(nk) for earlier methods (Junker's count, pp. 8–10)",
+      "Artificial constraint demanding a better objective, optionally aimed at one constraint class, to create a conflict that names the limiting constraints (pp. 11–12)",
+      "Output with proved and possible members, groups and preferences (pp. 16–17); a sum-eq row adding up the conflict's equalities (p. 15)"
+    ],
+    "experiments": "none: no test set, baseline or measurement; testing on all MIPs called difficult or impossible (p. 12); two worked examples with CPLEX logs (14 candidate members refined to a 2-constraint conflict in six iterations, then a sequence of what-if changes) (pp. 13–17).",
+    "positioning": "LP IIS methods (Gleeson and Ryan; the CPLEX IIS finder) (p. 7) and constraint programming's explanations with QuickXplain (Junker, ILOG) (pp. 8–10) as prior art; novelty claimed for deliberate infeasibility (p. 7) and for presolve or tree search inside QuickXplain (p. 10); Guieu and Chinneck 1999 on infeasible MIPs listed (p. 1) but not discussed.",
+    "writing": "Patent genre: a long constraint-programming background (pp. 7–10), objectives as a list (p. 10), tutorial-style command sessions (pp. 13–17); the claims are narrower than the description, and the artificial-infeasibility idea of the abstract is in no claim (pp. 1, 17–18).",
+    "limits_future": "Complete tree exploration is costly (p. 12); a minimal conflict does not size the needed change (p. 15); including binary bounds can slow refinement (pp. 14, 16); no evaluation (p. 12); no future directions.",
+    "method_links": [
+      {"method": "Method 4", "relation": "evidence", "note": "The solver as its own subroutine: presolve, bound strengthening, the LP-relaxation IIS finder and complete branch-and-cut serve as QuickXplain's consistency oracle, using only what the formulation carries.", "pages": "pp. 10–12, 17–18"},
+      {"method": "Method 6", "relation": "variant", "note": "Cheapest form first, but as a fixed escalation on a shrinking set per call, not a default that measures itself during the solve.", "pages": "p. 12"},
+      {"method": "Method 5", "relation": "variant", "note": "What the result certifies is part of the output: proved against possible members, and heuristics that can prove neither infeasibility nor minimality.", "pages": "pp. 12, 16"},
+      {"method": "Heuristic 7", "relation": "evidence", "note": "A constraint-programming technique (QuickXplain) carried across the method boundary into MIP.", "pages": "pp. 8–10"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Objective-cutoff conflicts", "evidence": "Add a constraint demanding a better objective than the best known (optionally aimed at one constraint class) and refine the conflict to name the constraints that limit the objective; the staffing example walks this through cost bounds of 330 and 305.", "pages": "pp. 7, 11–12, 15–16"},
+      {"pattern": "Cheap-to-exact escalation on a shrinking set", "evidence": "Bound strengthening or presolve, then an IIS on the LP relaxation, then complete branch-and-cut only on the reduced set, which is often not much larger than the minimal conflict.", "pages": "p. 12; claims pp. 17–18"},
+      {"pattern": "Boundary: a record on MIP conflict refinement", "evidence": "The skill calls his record silent on conflict analysis; this patent covers conflict refinement for infeasible MIPs (modeller-facing diagnosis), though not conflict analysis inside the branch-and-bound tree.", "pages": "pp. 7, 10–13"}
+    ],
+    "transferable": [
+      "To find a minimal infeasible subset of a MIP, use cheap incomplete tests (bound strengthening, presolve) first, then an IIS on the LP relaxation, and spend complete branch-and-cut only on the reduced set (p. 12).",
+      "Inside a divide-and-conquer conflict search, check that a resource-limited oracle stays monotone; if it may not, end with an exact test (pp. 8, 12).",
+      "Ask what limits the objective by adding a constraint that demands a better objective and refining the conflict it creates; aim the artificial constraint at one class of constraints to keep the conflict small (pp. 11–12).",
+      "Report conflict members as proved or possible, so users know what was certified (p. 16).",
+      "Leave binary-variable bounds out of the candidate members by default and keep continuous bounds (pp. 14, 16)."
+    ],
+    "coauthors": "Roland Wunderling (co-inventor, Graz); assignee International Business Machines Corp. (p. 1).",
+    "quotes": [
+      {"text": "Only a complete MIP tree exploration results in a provably minimal conflict.", "page": 12},
+      {"text": "While it would be difficult or impossible to test this method on all MIPs, the method appears to provide advantages over known techniques in many MIPs.", "page": 12}
+    ]
+  },
+  {
+    "id": "H001",
+    "year": "2013",
+    "title": "Parallelism in Linear and Mixed Integer Programming (slides)",
+    "read_level": "full",
+    "contribution": "His 2013 Gurobi slides measure why parallelism pays little in LP and MIP (parallel barrier 1.72 on 12 cores; MIP 2.18 and 3.28 on 4 and 12 cores) and where spare cores do pay: concurrent LP (geometric mean 0.38 against barrier's 0.49) and seed-diverse concurrent MIP (pp. 11, 21, 24, 27, 36–38, 41).",
+    "problem_entry": "LP and MIP are valuable and demanding and offer obvious parallelism, yet parallel computing has had very limited impact in practice: why? (pp. 4–11)",
+    "key_idea": "Algorithm structure bounds the parallel payoff (no general parallel simplex, modest barrier scaling, MIP tree speedups well short of the core count, with tree size and root time as the plotted drivers and better algorithms moving time to the root), so spare cores go to racing algorithms or seeds and to distribution for large trees (pp. 16, 21, 24, 27–30, 36–40).",
+    "assumptions": "LP as min c'x over linear constraints and bounds, MIP with some or all x_j integer (pp. 2–3); 1,242 LPs from public benchmarks and customer models (p. 17); the MIPLIB2010 benchmark subset of 87 models (p. 27); an internal set of about 6,000 models, each solvable by some version and over 100 s in some version (p. 35); cliques and symmetry as named structures (pp. 33–34).",
+    "proof_devices": [
+      "Threshold table: wins and geometric means at >0.01 s, >0.1 s and >1 s (p. 19)",
+      "Concurrent race: dual simplex on 1 core, barrier on 3, the first finisher wins (p. 24)",
+      "Per-model speedup plotted against nodes explored and against the fraction of runtime at the root (pp. 28, 30; points not in the text layer)",
+      "Seed-noise example: 509 s at default against 23 s with seed 2 on 60WA01 (p. 29)",
+      "Clique cut example x + y ≤ 1, y + z ≤ 1, x + z ≤ 1 with x = y = z = 0.5 feasible, implying x + y + z ≤ 1 (p. 33)",
+      "Symmetry as automorphisms of the model, with pruning of isomorphic subtrees (p. 34)"
+    ],
+    "experiments": "Gurobi 5.6 on a quad-core i7-3770K: 809 of 1,242 LPs kept by a too-easy/too-hard rule, dual 541 wins against barrier 483 with barrier at 0.95, then 0.70 and 0.49 as the threshold rises (pp. 17–19); parallel barrier 1.29 to 1.72 (p. 21); concurrent 0.38 (p. 24); MIP 2.18 and 3.28 on MIPLIB2010 (p. 27); concurrent MIP with seeds 1.72 and 1.89 (p. 38); release speedups cumulating to 20.9 on about 6,000 models, 4 against 1 thread worth 1.9 for version 5.1 (p. 35).",
+    "positioning": "Against the embarrassingly-parallel picture of MIP (pp. 26–27) and against throwing hardware at the problem (p. 11); no citations.",
+    "writing": "Question titles answered by data (pp. 11, 26–27), customer anecdotes with stark numbers (pp. 7, 9–10), a closing slide restating the opening tension (pp. 11, 41).",
+    "limits_future": "Parallel computing still plays only a modest role (p. 41); distribution helps some models with large trees (pp. 39–40); barrier is not ahead on all models (p. 19); no further directions.",
+    "method_links": [
+      {"method": "Method 2", "relation": "evidence", "note": "Written exclusion rules, the verdict at three thresholds, a rule-based internal set and a public benchmark subset. Precision: the win count reverses with the threshold (541/483 to 121/207) while the geometric mean favours barrier at every threshold (0.95, 0.70, 0.49).", "pages": "pp. 17–19, 27, 35"},
+      {"method": "Method 3", "relation": "evidence", "note": "Phase breakdowns of barrier runtime (values not in the text layer), per-model speedup against root fraction and node count, and better algorithms shrinking the parallel opportunity.", "pages": "pp. 22–23, 28, 30, 36"},
+      {"method": "Method 1", "relation": "evidence", "note": "Concurrent beats both single algorithms, the configuration a user actually runs; barrier timed on 4 cores with crossover.", "pages": "pp. 18, 24"},
+      {"method": "Method 5", "relation": "evidence", "note": "Barrier timed including crossover, so both sides deliver a basic solution.", "pages": "p. 18"},
+      {"method": "Heuristic 1", "relation": "evidence", "note": "Spare cores spent racing algorithms (concurrent LP) and seeds (concurrent MIP), with seed noise shown.", "pages": "pp. 24, 29, 37–38"},
+      {"method": "Heuristic 2", "relation": "evidence", "note": "Root computations listed with the rule of discovering things once at the root.", "pages": "p. 32"},
+      {"method": "Heuristic 4", "relation": "evidence", "note": "An 18-hour root LP as the bottleneck of a 92-day solve; better MIP algorithms move time to the root.", "pages": "pp. 7, 36"},
+      {"method": "Heuristic 5", "relation": "evidence", "note": "Random seeds alone change one model's time from 509 s to 23 s.", "pages": "p. 29"},
+      {"method": "Heuristic 10", "relation": "evidence", "note": "The LP verdict shown at three thresholds with wins and geometric means.", "pages": "pp. 17–19"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Per-model driver plots", "evidence": "Per-model parallel speedup plotted against nodes explored and against the fraction of runtime at the root, to explain the spread behind a mean.", "pages": "pp. 28, 30"}
+    ],
+    "transferable": [
+      "Before promising a parallel speedup, plot per-model speedup against the fraction of runtime in the sequential phase (the root) and against tree size (pp. 28, 30).",
+      "Filter a benchmark by too-easy-for-both and too-hard-for-either rules, then show the verdict at several thresholds with both win counts and geometric means, since they can disagree (pp. 17–19).",
+      "Spend spare cores racing different algorithms or seeds when the main algorithm does not parallelize (pp. 24, 37–38).",
+      "Report release-over-release speedups on a fixed, rule-based internal set (solvable by some version, hard for some version), with cumulative factors (p. 35).",
+      "Put a seed-variability example next to any speedup claim (p. 29)."
+    ],
+    "coauthors": "none; speaker Ed Rothberg (p. 1), slides © 2013 Gurobi Optimization.",
+    "quotes": [
+      {"text": "Better to discover something at the root than rediscover it at every node", "page": 32},
+      {"text": "Better MIP algorithms -> fewer opportunities for parallelism", "page": 36}
+    ]
+  }
+]

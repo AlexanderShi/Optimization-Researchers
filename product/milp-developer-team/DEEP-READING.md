@@ -1,190 +1,220 @@
-<!-- Team template (deep-reading record) → product/<team>/DEEP-READING.md.
-     T0: scripts/new_team.py creates it with status "Not started".
-     T3.1–T3.7: the deep-tier workflows (team-harvest.js, team-chase.js, team-read.js, team-synthesize.js, team-tighten.js)
-           and scripts produce what this file records; tick the stage table as each stage is committed.
-     T3.8: scripts/workflows/team-integrate.js resolves every TODO item left in this file (Status, the skills table, the
-           roundtable line, the ID letters, the chase repositories, Coverage, its notes and What is still missing). After
-           T3.8 no TODO item may remain: the delivery gate greps the team for them.
-     T4: scripts/workflows/team-increment.js adds book material and new papers.
-     Base tier (team-layer.js with deep_tier: false, no deep reading planned): replace this whole file, this comment
-           included, with the two paragraphs below, so the links to it keep working and no TODO item is left:
-               # Deep reading · MILP Developer Team
-               No deep reading is planned for this team (base tier): the skills of Edward Rothberg, Gerald Gamrath, Michael Perregaard, Timo Berthold rest on web research
-               only (research notes 01–06 in each member's references/research/). To add it later, run stages T3.1–T3.8
-               of references/research-team-playbook.md in the nuwa repository; this file then becomes the deep-reading record.
-     Open work: grep -n "TODO" DEEP-READING.md. See product/dfo-team for a worked example (DEEP-READING.md). -->
+<!-- Deep-reading record from references/team-templates/DEEP-READING.md. The team was scaffolded by scripts/new_team.py (T0,
+     2026-12-04) with the deep tier planned. Edward Rothberg's deep reading ran T3.1–T3.5 on 2026-12-04 and T3.6 on 2026-12-05
+     (T3.7 not needed), and scripts/workflows/team-integrate.js (T3.8) wrote this record on 2026-12-05. Gerald Gamrath, Michael
+     Perregaard and Timo Berthold are at T0 scaffold; their parts say "in progress" until their own stages run. Rerun
+     team-integrate.js after each member's synthesis (team-synthesize.js, T3.6, or team-tighten.js, T3.7), after every T4
+     increment (scripts/workflows/team-increment.js) and after the MILP Team re-reads or re-synthesizes the guest; it refreshes
+     Status, the skills table, the roundtable line, Coverage and What is still missing. -->
 
 # Deep reading · MILP Developer Team
 
 This is the record of how the skills of Edward Rothberg, Gerald Gamrath, Michael Perregaard, Timo Berthold are deepened. Each researcher's publications are read in full or in part wherever an open copy exists, and not just as search snippets. Cards and syntheses are written in English. Guests are read by their home teams: Tobias Achterberg in [../milp-team/DEEP-READING.md](../milp-team/DEEP-READING.md).
 
-## Status (2026-12-04)
+## Status (2026-12-05)
 
-**Not started.** The members' skills rest on web research only (research notes 01–06). Progress at any time: `python3 scripts/team_status.py product/milp-developer-team`.
+**Complete for Edward Rothberg; in progress for Gerald Gamrath, Michael Perregaard and Timo Berthold, each at T0 scaffold (no research notes, publication list or skill yet).** The coverage table and every member's stage come from `python3 scripts/team_status.py product/milp-developer-team` (with `--coverage`), run on 2026-12-05; the quote counts from `verify_card_quotes.py`, the publication-list counts from `validate_works.py` and the quality result from `quality_check.py`, all run on 2026-12-05. Counts that no script prints were made on 2026-12-05 over the committed files (`works.json` and its `sources` tags and urls, INDEX.md's Source, Read and Role columns, the card digests' `read_level`, `abstract-sources.json`) and over INDEX.md at the stage commits; what a stage did comes from its commit and from Rothberg's `08-deep-reading-synthesis.md` and `10-claim-audit.md`. Progress at any time: `python3 scripts/team_status.py product/milp-developer-team`.
 
 | Stage | Workflow / script | Done |
 |-------|-------------------|------|
-| T3.1 Publication list | `team-harvest.js` → `validate_works.py` | ☐ |
-| T3.2 Open full texts | `acquire_fulltexts.py` | ☐ |
-| T3.3 Chase open copies and abstracts | `team-chase.js` → `merge_chase.py` | ☐ |
-| T3.4 Reading batches | `plan_reading_batches.py` (one run per round) | ☐ |
-| T3.5 Cards | `team-read.js` → `verify_card_quotes.py` → `mark_read_from_cards.py` | ☐ |
-| T3.6 Synthesis | `team-synthesize.js` → `quality_check.py` | ☐ |
-| T3.7 Tighten | `team-tighten.js` → `check_ledger.py` | ☐ |
-| T3.8 Integrate | `team-integrate.js` → `team_status.py --coverage` → `check_links.py` | ☐ |
-| T4 Increments | `team-increment.js` (open parts of books, new papers) | ☐ |
+| T3.1 Publication list | `team-harvest.js` → `validate_works.py` | ☑ Rothberg, harvested and audited on 2026-12-04 (commit cb1d1c8); `validate_works.py` (2026-12-05): 67 records (D 59 · H 1 · T 7), 3 `dup_of`, 0 errors, 6 warnings. ☐ Gamrath, Perregaard, Berthold: in progress (T0 scaffold) |
+| T3.2 Open full texts | `acquire_fulltexts.py` (recordings: `acquire_talks.py`) | ☑ Rothberg on 2026-12-04 (commit 375fd8f): 64 INDEX rows (57 works + 7 talks), 19 with text (12 works, 7 caption transcripts), 45 `no-oa`. ☐ the other three: in progress (T0 scaffold) |
+| T3.3 Chase open copies and abstracts | `team-chase.js` → `merge_chase.py` | ☑ Rothberg on 2026-12-04 (commit 2483ed9): works with text 12 → 32, abstracts in `abstracts.json` 13 → 21. ☐ the other three: in progress (T0 scaffold) |
+| T3.4 Reading batches | `plan_reading_batches.py` (one run per round) | ☑ Rothberg, two rounds on 2026-12-04: round 1, 11 batches (core 5, supplement 2, book 1, talk 3); round 2, one abstract batch; the Roles it set are committed with the round-1 cards (c1b5486). ☐ the other three: in progress (T0 scaffold) |
+| T3.5 Cards | `team-read.js` → `verify_card_quotes.py` → `mark_read_from_cards.py` | ☑ Rothberg on 2026-12-04: round 1, 39 cards (commit c1b5486); round 2, 24 cards (commit 3b05635); 0 unread INDEX rows, 0 quotes NOT FOUND. ☐ the other three: in progress (T0 scaffold) |
+| T3.6 Synthesis | `team-synthesize.js` → `quality_check.py` | ☑ Rothberg on 2026-12-05 (commit 0cd48a0), followed by a claim audit (commit bdff4eb, `10-claim-audit.md`); `quality_check.py` 12/12. ☐ the other three: in progress (T0 scaffold) |
+| T3.7 Tighten | `team-tighten.js` → `check_ledger.py` | — not needed for Rothberg: `team_status.py` reports 12254 words, within its 13,000-word budget (the Answer Standard section not counted); `check_ledger.py` resolves all 37 ledger anchor references of his `SKILL.md`. ☐ the other three: in progress (T0 scaffold) |
+| T3.8 Integrate | `team-integrate.js` → `team_status.py --coverage` → `check_links.py` | ☑ 2026-12-05 (this record, the team README and the roundtable), with Rothberg the only member ready |
+| T4 Increments | `team-increment.js` (open parts of books, new papers) | ☐ not run for any member; no book material carded |
 
-[TODO: when T3.8 is done, replace "Not started" and the paragraph above with **Complete.** and these facts, each number taken from `team_status.py` or `verify_card_quotes.py`, never typed from memory:
-- every work on each researcher's publication list is indexed;
-- how many open full texts were read in full or in part, how many turned out unreadable (each card says why) and how many rows were skipped;
-- cards written: total cards, items carded, batch files, split into research works and book material;
-- verbatim quotes checked against the extracted text, and how many pass;
-- the openly available book material that was read and carded (T4), per book;
-- the cards were then distilled into each `SKILL.md`.]
+For Edward Rothberg:
+
+- Every work on his publication list is indexed: 57 distinct works in `papers/INDEX.md` (`works.json`: 59 `D` records, 3 of them marked `dup_of`, plus the slide deck H001; no Google Scholar profile, so 0 Scholar rows), and the 7 recordings T001–T007 beside them, counted apart. His `SKILL.md` also uses an eighth recording, a 2019 clip (CLIP19), which has no T row and no card (see What is still missing).
+- 32 works have an open full text: 30 were read in full and 2 in part (D028, an unfinished draft; D057, a patent application read without most drawing sheets and later claims; his 08 §1); none turned out unreadable. 1 row was skipped: D019, an ISMP 1994 abstract (Role `skip`). All 7 recordings were read in full from their captions.
+- Cards written: 63 cards on 63 items (56 works and the 7 talks) in 12 batch files: round 1, the book-mode batch `b01` (the 168-page thesis D009), `c01`–`c05` (22 cards), `s01`–`s02` (9) and the talk batches `t01`–`t03` (7); round 2, the abstract batch `a2-01` (24). None of them is book material (no `B` rows).
+- All 114 verbatim quotes on the cards were checked against the extracted text, caption transcript or abstract by `verify_card_quotes.py`: 113 exact, 1 matching once spacing and symbols are ignored, 0 NOT FOUND.
+- No openly available book material was read: no book of his is on the list, no book leads were logged and no T4 increment has run.
+- The cards were distilled into `SKILL.md` through `08-deep-reading-synthesis.md`, `09-evidence-ledger.md` and the technique catalog on 2026-12-05 (commit 0cd48a0: `SKILL.md` 8,386 → 11,882 budget words; three reviewers, 38 findings, 35 applied). The claim audit sampled 30 page-cited claims of `SKILL.md` (seed 1, pool 333): 26 supported, 4 partial, 0 unsupported; the four were narrowed to their cards and a confirmation round on the 8 changed claims found all 8 supported (`10-claim-audit.md`). His `SKILL.md` now has 12254 words by `team_status.py` and passes `quality_check.py` 12/12.
+
+Gerald Gamrath, Michael Perregaard and Timo Berthold are in progress at T0 scaffold: `team_status.py` shows no base skill, 0 of 6 research notes and nothing indexed or carded for each, and names team-base-skills.js (T1) as the next step.
 
 What changed in the skills:
 
 | Skill | Core methods | Change from the deep reading |
 |---|---|---|
-| [TODO: `member-slug`] | [TODO: count] | [TODO: one row per member: new or renamed core methods (**M<N> · name**), or "Unchanged count" plus any proposed method demoted on review; from each member's 08-deep-reading-synthesis.md; team-integrate.js (T3.8)] |
+| `edward-rothberg` | 6 | Unchanged count: eleven clusters reached three or more works read in full or in part, and none passed all four checks as a method distinct from the six (08 §4). The new evidence went into existing items, and no eleventh heuristic was added (08 §5): Method 5 gains step 5 (design side), stop each phase where its consumer needs it, PDHG's 1e-6 default balancing PDHG against crossover [edward-rothberg card D051 p. 5], the interior-point warm start preferring 1e-4 [edward-rothberg card D053 p. 8] and the cut loop keeping 1e-6 so that new cuts register [edward-rothberg card D055 p. 13]; Method 2 step 3, resolve every open setup choice against the claim and say which way it cuts [edward-rothberg card D035 p. 9] [edward-rothberg card D022 p. 3] [edward-rothberg card D030 preprint p. 11] (all three co-signed); Method 4 step 2, hand over between the new engine and the incumbent at a measured cut-off kept in one parameter [edward-rothberg card D030 preprint pp. 8–9, 15] (co-signed) [edward-rothberg card D053 pp. 3–4, 8]; Method 3 step 2, a cheap cost model calibrated on a few measured runs, then used across the set and per instance [edward-rothberg card D004 pp. 3–5] [edward-rothberg card D038 pp. 11–14] (both co-signed); Method 6 step 1, judge a default by its worst case and spread [edward-rothberg card D005 p. 48] (co-signed). Six of the ten heuristics were widened (H1, H5, H6, H7, H8, H9), e.g. H7, list the conditions under which a verdict formed before re-testing it [edward-rothberg card D035 p. 18] (co-signed) [edward-rothberg card D053 pp. 1, 4], and H8, now *Price every gain, the complexity included* [edward-rothberg card D009 p. 111]. Rejected in the synthesis (08 §10): Heuristic 7 as a seventh core method (exclusivity only in part) and *bias the setup against yourself* as a seventh method (a duplicate of Method 1 step 2 and Method 2 step 3). Three single-card candidates that rest only on sealed material are withheld (08 §6). The full texts also corrected the skill's field boundary: co-signed records on cuts, conflicts and symmetry exist, but no design method of his own [edward-rothberg card D035 pp. 16–18] [edward-rothberg card D047 pp. 62–64] [edward-rothberg card D059 pp. 10–13]; Signature Work Anatomy gained the 1992 thesis and the presolve study. |
+| `gerald-gamrath` | in progress (T0 scaffold) | No skill yet: team-base-skills.js (T1) builds it, and the deep reading (T3.1–T3.7) follows. |
+| `michael-perregaard` | in progress (T0 scaffold) | No skill yet: team-base-skills.js (T1) builds it, and the deep reading (T3.1–T3.7) follows. |
+| `timo-berthold` | in progress (T0 scaffold) | No skill yet: team-base-skills.js (T1) builds it, and the deep reading (T3.1–T3.7) follows. |
 
-Each skill also gains the following files:
+The core-method count is the number of `### Method N` sections in `edward-rothberg/SKILL.md` on 2026-12-05; before the synthesis it was also 6 (08 §4). Rothberg's synthesis, with its promotion table and rejected updates: [08](edward-rothberg/references/research/08-deep-reading-synthesis.md); the evidence moved out of `SKILL.md`: [09](edward-rothberg/references/research/09-evidence-ledger.md).
 
-- `references/technique-catalog.md`: transferable devices from the papers, each with card references.
+Rothberg's skill gained the following files (the three members in progress have none yet):
+
+- `references/technique-catalog.md`: transferable devices from the papers and talks, in four groups (proof and analysis devices PD1–PD14, design moves DM1–DM21, experiment and evaluation protocols EP1–EP17, writing moves WM1–WM13), each with card references ([his catalog](edward-rothberg/references/technique-catalog.md)).
+- `references/research/07-paper-cards.md`: the card index, generated from the digests by `scripts/build_card_index.py` (`--check` passes on 2026-12-05).
 - `references/research/08-deep-reading-synthesis.md`: patterns, promotions and corrections.
-- `references/research/09-evidence-ledger.md`: the full evidence, moved out of `SKILL.md` when it was tightened. `SKILL.md` links to its anchors.
+- `references/research/09-evidence-ledger.md`: the full evidence behind each `SKILL.md` item and the card key (each card's work, version and page offset). `SKILL.md` links to its anchors.
+- `references/research/10-claim-audit.md`: the sampled claim-to-card audits and their follow-ups.
+- `references/solver-developer-playbook.md`, written after the synthesis on 2026-12-05 in the pilot format of `references/developer-playbook-template.md` (commit 32bb2a9): nine solver components from presolve to numerics, with what was built, what it gained and cost, its pitfalls, how to test it and what is not in the record, plus a [symptom table](edward-rothberg/references/solver-developer-playbook.md#symptoms). Its claim audit sampled 30 page-cited claims (seed 1, pool 282): 28 supported, 2 partial, 0 unsupported; both partials were fixed and a confirmation round on the 6 changed claims found all 6 supported (commit a59199b, `10-claim-audit.md`). The template's blind test (its Gates; `references/research-team-playbook.md` §8) ran on 2026-12-05, pre-registered before the tasks, the playbook or any answer existed: eight tasks written from his primary sources by an agent that never saw the skill; no skill, the skill before the playbook and the skill with it, two runs each (the sixteen runs that read outside their skill folder were rerun once, as pre-registered); two judges per task, each scoring all six answers under shuffled labels. Mean rubric score (0–2) on the seven component and transfer tasks: 1.09, 1.41 and 1.61; all three pre-registered criteria passed. Its record, with the frozen tasks and rubrics, is a section of his `FIDELITY.md` (closed).
+- `references/sources/papers/abstract-sources.json`: where each chased abstract came from.
 
-In `milp-developer-roundtable`, [TODO: which fault lines were added, rewritten or dropped on the card evidence; team-integrate.js (T3.8)].
+Some of his files restate points of his sealed validation items (`holdout.md`): his `SKILL.md` names in its Sources appendix the files not to open while the skill is used or validated (the research notes 01, 02, 03 and 06, `holdout.md`, `07-paper-cards.md`, the card batch files, a talk excerpt and `FIDELITY.md`); his 08, ledger and catalog hold none, and his playbook leaves the five sealed items out. This record links none of the closed files.
+
+In `milp-developer-roundtable` (refreshed in this T3.8 run by its own agent and corrected after two read-only reviews; its Honest Boundary keeps the dated record), no fault line was added or dropped: the five stay, each checked against Rothberg's synthesis and card key and the guest's cards, so that both sides of every fault line cite paper cards at the pages or times read. FL1 now records that the paper writes switch-off rules only for node presolve (a trial window) and the heuristics (a root race), the six cut families keeping their own defaults [edward-rothberg card D035 p. 16]; its contested point cites cards where it cited his `SKILL.md`, the price of deterministic concurrent races in his 2020 webinar [edward-rothberg card T004 19:10–19:31] and a co-signed presolve step made deterministic by collecting in parallel and applying in one sequential pass [edward-rothberg card D047 p. 52], and marks misleading early nodes as his skill's inference. FL2 cites Rothberg's cards where it cited his `SKILL.md` and a research note: concurrent MIP less effective than hoped, yet still suggested for variable models or split goals [edward-rothberg card T004 39:16–39:54], his talks and sole-author papers give single figures [edward-rothberg card T001 35:18–35:28] [edward-rothberg card D051 p. 6], Achterberg's account of the five-seed rule comes from Rothberg's card of the 2020 panel [edward-rothberg card T005 19:05–20:04], and the shared ground now includes the co-signed presolve report's rerun of a surprising win, which turned out to be performance variability [edward-rothberg card D047 p. 40]. FL3 is retitled *a rule over a broad, class-balanced library, or the question with its bias declared*: the 2016 presolve study both seats co-signed took its models from those some Gurobi release solved [tobias-achterberg card R021 p. 5] [edward-rothberg card D047 p. 5]. In Achterberg's record only the frozen-older-version selector holds for his thesis alone (his 08 §3.2 item 7); reference solvers chose his sole-authored 2004–05 and 2009 sets [tobias-achterberg card R003 p. 24] [tobias-achterberg card R004 p. 16] [tobias-achterberg card D010 p. 21], and FL3 now says so. FL4 adds that for PDHG as an LP engine Rothberg discounts anecdotal wins against a broad set [edward-rothberg card D053 p. 12], and drops one co-signed caution of the 2016 report as a sealed-material precaution (Rothberg's 09, Held back); the Problem Card's test-set row drops it too. FL5 adds that the full texts show the ceiling-first form in his parallel work, his talks and the 2026 phase test, that this test missed the count that decided the aggregate, the models on which PDHG could speed up the root LPs [edward-rothberg card D055 pp. 2, 15], and that his concurrent-crossover paper and the co-signed CPLEX 6.5 study attribute after building instead [edward-rothberg card D051 pp. 2, 6–7, 9] [edward-rothberg card D035 p. 5]; the 1989 study it cites is labelled co-signed with Gupta. "Papers behind the documented disagreements" adds the 2026 hybrid paper, the 2020 parallelism webinar, Rothberg's card of the 2020 panel, his card of the presolve report and the guest's 2004, 2005 and 2009 texts, and resolves both seats' ids through their card keys. Rothberg's interim brief note, which kept him to his source keys until his card key existed, is replaced by a one-line pointer to that key, since his `SKILL.md` now closes the card index the generic brief names. The guest seat note now points to Rothberg's solver developer playbook for co-signed records on in-tree conflicts and symmetry and a co-invented patent on conflict refinement for infeasible models. Two protocol lines still predate that playbook and wait for a rerun of team-layer.js (T2): the seating row on building presolve, cut selection, branching, conflict analysis or symmetry, which seats Rothberg on presolve only, and the checkpoint-1 hand-off under the seating table, which rests the design of new reductions, branching rules, restarts and cuts on Achterberg's playbook alone. The roundtable's header comment records these edits.
 
 ## Pipeline
 
-Run every stage per member (one workflow per member, in parallel: a workflow runs at most min(16, CPUs − 2) agents at once). How to launch each workflow and its arguments: `scripts/workflows/README.md`. Commit after every stage; the session container is ephemeral. Never commit PDFs, extracted text or `private/`.
+As used, for Rothberg only so far: his T1 research notes and sealed holdout on 2026-12-04 (commits ba610ba, 8c83eec); T3.1–T3.5 on 2026-12-04 (publication list cb1d1c8, open full texts 375fd8f, chase 2483ed9, cards round 1 c1b5486 and round 2 3b05635), with his T1 skill committed between the two card rounds (50e4325) and the team layer (T2) after them (51f855c); the synthesis (T3.6) and its claim audit on 2026-12-05 (0cd48a0, bdff4eb); the solver developer playbook and its claim audit on 2026-12-05 (32bb2a9, a59199b); this integration (T3.8) on 2026-12-05. The stage commits name Opus workflows for the harvest, the chase, the reading, the synthesis, the team layer, the playbook and the audits. How to launch each workflow and its arguments: `scripts/workflows/README.md`. Never commit PDFs, extracted text or `private/`.
 
-1. **Publication list (T3.1, `team-harvest.js`).** The researcher's Google Scholar profile is read page by page with a fetch tool (WebFetch), because Scholar has no API and blocks `curl`. The list is cross-checked with DBLP through its SPARQL endpoint (`scripts/dblp_works.py`; the DBLP REST API sits behind a bot wall), Crossref for DOIs, and DataCite/arXiv; an independent audit sorted by date catches missed rows. `scripts/validate_works.py` checks the result.
+1. **Publication list (T3.1, `team-harvest.js`).** `works.json` records its basis in `source_note` and an `audit`:
+   - Rothberg: "DBLP + homepage + Crossref (no Google Scholar profile)". No Scholar profile was found and he has no homepage publication list, so the primary list is DBLP pids 82/5663 (27 records) and 15/5276 (2), both through sparql.dblp.org, extended with Crossref, Semantic Scholar, zbMATH Open, OSTI, NASA NTRS, DataCite, the arXiv author search, ZIB OPUS, the Google Scholar profiles of the co-authors Zonghao Gu and Emilie Danna, and the homepages of the co-authors Mark Heinrich and Robert Vanderbei. Per-record `sources` tags: semanticscholar 44, dblp 29, crossref 29, zbmath 23, osti 11, scholar-coauthor 11, youtube 7, datacite 6, arxiv 5, google-patents 4, coauthor-homepage 3, web 3, ntrs 2, slides-pdf 1, publisher-pdf 1, zib-opus 1. Audit (2026-12-04): with no profile to re-fetch, the list was checked against DBLP (all 29 records matched) and the year-sorted lists of the two co-author profiles (all 11 rows naming him matched), then cross-checked with Crossref, Semantic Scholar, zbMATH, OSTI and arXiv; two patents were added (D057 and D058), all 30 DOIs resolve to matching titles and all 5 arXiv ids open with theirs. The stage commit adds D059 (a patent), the slide deck H001 and the seven checked recordings T001–T007.
+   - `validate_works.py` (2026-12-05): 67 records (D 59 · H 1 · T 7), 3 `dup_of`, 0 errors, 6 warnings: five near-duplicate titles not linked by `dup_of`, each a report or conference version beside a later version (a journal paper; for the report D018, the Supercomputing '94 paper D020) (D005 ~ D013, D012 ~ D021, D014 ~ D027, D018 ~ D020, D047 ~ D048), and one row without a DOI, arXiv id or URL (D044).
    - The outputs are `references/sources/publications/works.json` (all records, including duplicates marked `dup_of`) and `scholar.md` (the readable list and audit notes).
-   - IDs (the letters `validate_works.py` accepts): `S` = Scholar row · `D` = bibliographic database only (DBLP, Crossref, …) · `H` = author homepage or CV only · `R` = report-series item not matched to a Scholar row · `X` = external document about the researcher (interview, oral history, memoir) · `B` = openly available part of a book (T4). Any other letter must be passed to `validate_works.py --extra-id-letters`. [TODO: the letters this team used beyond `S`, and for which items, counted from each member's works.json; team-integrate.js (T3.8)]
-2. **Open full texts (T3.2).** `scripts/acquire_fulltexts.py` tries, in order: arXiv (by ID or by title search on arxiv.org/search), Unpaywall open-access copies, and author or repository links listed in `works.json`. It requires the researcher's surname among an arXiv hit's authors, checks that each download is a PDF whose first pages carry the title, extracts the text with `[[page N]]` markers, and falls back to tesseract OCR for scans and garbled font layers. The results go into `references/sources/papers/INDEX.md` and `abstracts.json`.
-3. **Chase (T3.3, `team-chase.js`).** For works still `no-oa`, agents search legitimate open sources for full texts and abstracts, starting from the `chase_hints` in `team.json`: [TODO: the repositories that actually yielded texts, e.g. author homepages, institutional technical-report series, open proceedings, preprint servers, from INDEX.md's Source column and abstract-sources.json; team-integrate.js (T3.8)]. A report series matched by title can hold other authors' reports, so the author is checked on page 1, not just the title words. `scripts/merge_chase.py` merges their output into `abstracts.json` and re-runs the acquisition, which records `Source = manual` for files saved by hand. **Never shadow libraries, never paywall circumvention.**
-4. **Reading batches (T3.4).** `scripts/plan_reading_batches.py` sets each row's Role and splits the papers into batches:
+   - IDs (the letters `validate_works.py` accepts): `S` = Scholar row · `D` = bibliographic database only (DBLP, Crossref, …) · `H` = author homepage or CV only · `R` = report-series item not matched to a Scholar row · `X` = external document about the researcher (interview, oral history, memoir) · `B` = openly available part of a book (T4) · `T` = recording where the researcher speaks (talk, lecture, panel, podcast, recorded interview), counted apart under *Talks carded*. Any other letter must be passed to `validate_works.py --extra-id-letters`. This team used `D`, `H` and `T`, all for Rothberg, and no `S` (no Scholar profile), `R`, `X` or `B` items: `D` 59 (D001–D059: journal and conference papers, reports, the 1992 thesis, preprints, a book chapter, four patent documents, the Gurobi 5.0 reference manual, a 1992 item whose venue is unverified (D010) and two talk rows, D019, an ISMP 1994 abstract, and D045, 2014 crossover slides presented by a colleague; D036 and D056 are marked `dup_of` D035, and D043 `dup_of` D044), `H` 1 (H001, the slides of his 2013 Simons Institute talk), `T` 7 (T001–T007: a 2013 talk, two 2019 interviews, three Gurobi webinars of 2020–21 and one of 2025).
+2. **Open full texts (T3.2, `acquire_fulltexts.py`; recordings: `acquire_talks.py`).** arXiv by id or title search, Unpaywall, then the author or repository links in `works.json`; the researcher's surname among an arXiv hit's authors and the title on a download's first pages are checked; the text is extracted with `[[page N]]` markers, with tesseract OCR for scans and garbled font layers. A recording's caption track becomes a transcript with `[[t M:SS]]` markers. INDEX.md at the stage commit: 12 of 57 works with text (`url` 7, `arXiv` 5) and all 7 recordings (`auto-captions` 6, `captions` 1); 45 rows `no-oa`. The results go into `references/sources/papers/INDEX.md` and `abstracts.json` (13 abstracts).
+3. **Chase (T3.3, `team-chase.js` → `merge_chase.py`).** Agents searched legitimate open sources for the works still `no-oa`, starting from the `chase_hints` in `team.json`. The stage commit records 17 open texts from Stanford reports through the Internet Archive and bitsavers, OSTI, NASA NTRS and author pages, and 8 abstracts; one text per work (in the commit's words, D013, D020 and D021 "dropped to metadata", with notes on D012); the patents D050, D057, D058 and D059 and the slides D045 and H001 supplied by hand from Google Patents images, the Simons Institute and CERFACS; the thesis D009 re-OCR'd. After it, INDEX.md reads 32 works with text (`manual` 20, `url` 7, `arXiv` 5) and 25 `no-oa`.
+   - Which copy each `manual` file was saved from is not recorded in INDEX.md. The hosts that `works.json` lists for the 20 `manual` rows, besides DBLP and DOI links (a row listing several hosts is counted once for each): the Wayback Machine 10, OSTI 7, Google Patents 4, bitsavers 2, the ACM Digital Library 2, and one each for Stanford's SUIF pages, Stanford SearchWorks, CERFACS, ZIB OPUS and the Simons Institute. The 7 `url` rows come from a co-author's pages at UCF (D022, D038), Robert Vanderbei's Princeton page (D028), NASA NTRS (D018), IJCAI (D001), the RAMP symposium proceedings (D046) and ZIB's MIPLIB 2010 server (D035, the ILOG preprint).
+   - `abstract-sources.json` names where each chased abstract came from: 13 in all, 8 from the chase (Princeton's research portal 2, NASA NTRS, OSTI, IAOR, the zbMATH API, Springer and the Semantic Scholar API 1 each) and 5 added with the round-2 abstract batch (commit 3b05635), all through the OpenAlex API (D006, D013, D014, D015, D020). `abstracts.json` grew from 13 abstracts (T3.2) to 21 (T3.3) and 26 (round 2).
+   - A report series matched by title can hold other authors' reports, so the author is checked on page 1, not just the title words. **Never shadow libraries, never paywall circumvention.**
+4. **Reading batches (T3.4, `plan_reading_batches.py`).** It sets each row's Role and splits the papers into batches:
    - **core**: full read, at most 5 papers or 110 pages per batch;
    - **supplement**: selective read, at most 8 papers or 220 pages;
    - **book**: over 150 pages, read chapter by chapter, alone in its batch;
+   - **talk**: recordings (T rows), read in full from their transcripts, at most 180 minutes and 4 talks per batch;
    - **abstract**: no full text, so an abstract or metadata card only, 30 per batch.
 
-   It runs in rounds as new full texts turn up; with `--out-dir <scratch>` it picks the next round number itself and excludes the other rounds' plan files it finds there (including rounds still being read). The last round emits the abstract batches. Batch IDs are `c01`, `s02`, … in round 1 and `c2-01`, `a2-03`, … in later rounds; `team-increment.js` (T4) continues the rounds (e.g. `c5-01`). A batch named by hand says what it holds in its header line.
-5. **Cards (T3.5, `team-read.js`).** One agent per batch writes `references/research/cards/<batch>.md` and `<batch>.digest.json` using the brief below. `07-paper-cards.md` indexes every card.
-6. **Quote check.** `scripts/verify_card_quotes.py` looks up every quoted passage (`quotes[].text` in the digests) in the extracted text or abstract, normalising ligatures, hyphenation, quote marks and whitespace. Every NOT FOUND is fixed before synthesis.
-7. **Read column.** `scripts/mark_read_from_cards.py` fills INDEX.md's Read column from each card's `read_level`: `full` → `carded`, `partial` → `skimmed`, `abstract` → `abstract`, `metadata` → `metadata`, `unreadable` → `unreadable`.
-8. **Synthesis (T3.6, `team-synthesize.js`).** Per researcher, with the conservative-update rules of `references/paper-reading-card.md` §3:
-   1. One agent mines the cards into `08-deep-reading-synthesis.md`.
-   2. A conservative edit of `SKILL.md` follows, within a word budget stated up front, writing `09-evidence-ledger.md` at the same time. Existing methods get evidence first. A new core method needs 3 or more distinct papers plus the four checks.
-   3. Read-only skeptics review the edit adversarially.
-   4. The verified objections are fixed, and `quality_check.py` is re-run.
-9. **Tighten (T3.7, `team-tighten.js`, only for skills still over the word budget).** Long evidence moves from `SKILL.md` to `09-evidence-ledger.md` without loss; `scripts/check_ledger.py --before <scratch>/<slug>-SKILL.before-tighten-<date>.md` (the pre-tighten copy, no `--allow`) proves every card id, page reference and quote survives, the front matter and rule sections are unchanged, and every ledger anchor resolves. After the synthesis alone, `scripts/check_ledger.py` without `--before` checks the ledger anchors; the synthesis reviewers compare with the pre-synthesis copy using `--allow frontmatter,activation-disclaimer`, the parts a synthesis changes by design.
-10. **Integrate (T3.8, `team-integrate.js`).** The team README, this file and the roundtable's fault lines are refreshed from the members' 08 syntheses; the coverage table here comes from `scripts/team_status.py --coverage` and the README's five-column summary from `--coverage --short`; `scripts/check_links.py` checks every link.
+   Rothberg's round-1 plan held 64 rows: 39 with a full text or transcript to read (23 works in the core and book batches, 9 in the supplement batches, 7 recordings), 24 abstract-only and 1 skip, in 11 batches (`c01`–`c05`, `s01`–`s02`, `b01` for the thesis D009, `t01`–`t03`); round 2 held one abstract batch (`a2-01`, 24 works). Both plans stayed in this run's workflow scratch (`batches-edward-rothberg-r1.json`, `batches-edward-rothberg-r2.json`), not in git; whether a round was fixed by hand with `--round N --exclude` is not recorded. Batch IDs are `c01`, `s02`, … in round 1 and `c2-01`, `a2-03`, … in later rounds; `team-increment.js` (T4) continues the rounds (e.g. `c5-01`). A batch named by hand says what it holds in its header line.
+5. **Cards (T3.5, `team-read.js`).** One agent per batch wrote `references/research/cards/<batch>.md` and `<batch>.digest.json` with the brief below; `07-paper-cards.md` indexes every card. Rothberg's read levels in the digests: full 37 (30 works and the 7 talks), partial 2, abstract 19, metadata 5, unreadable 0. The round-1 commit records 39 cards and 78 quotes verified, the round-2 commit 24 cards and 114 quotes over both rounds, 0 NOT FOUND each time.
+6. **Quote check.** `scripts/verify_card_quotes.py` looks up every quoted passage (`quotes[].text` in the digests) in the extracted text, transcript or abstract, normalising ligatures, hyphenation, quote marks and whitespace, and checks a talk quote's time. Rothberg (2026-12-05, in the checkout that holds his texts): 114 quotes, 113 exact, 1 matching once spacing and symbols are ignored, 0 NOT FOUND.
+7. **Read column.** `scripts/mark_read_from_cards.py` fills INDEX.md's Read column from each card's `read_level`: `full` → `carded`, `partial` → `skimmed`, `abstract` → `abstract`, `metadata` → `metadata`, `unreadable` → `unreadable`. Rothberg's INDEX.md: carded 37 (30 works and the 7 talks), skimmed 2, abstract 19, metadata 5, `—` 1 (D019, Role `skip`).
+8. **Synthesis (T3.6, `team-synthesize.js`).** One agent mined the cards into `08-deep-reading-synthesis.md`; a conservative edit of `SKILL.md` wrote `09-evidence-ledger.md` and the technique catalog at the same time; read-only reviewers checked the edit, and the confirmed findings were fixed: for Rothberg 35 of 38 findings applied, as the stage commit records, which also names the operator's hand edit of the protected Activation Rules hand-off line (his record holds co-signed descriptions or talk remarks on cuts, branching, conflicts and symmetry, not silence); log entry (39) in `teams/DISTILLATION_LOG.md` quotes it before and after. Promotions and heuristic changes: see the table under Status. The claim audit (`scripts/audit_claims.py`, protocol `references/claim-audit.md`) had three zero-context Opus auditors judge 30 page-cited claims of `SKILL.md` against the cards they cite, with one disputed item adjudicated (results under Status); each partial was narrowed in `SKILL.md`.
+9. **Tighten (T3.7, `team-tighten.js`, only for skills still over the word budget).** Not run: Rothberg's `SKILL.md` stayed within the 13,000 words `team_status.py` allows (12254 now). `scripts/check_ledger.py` without `--before` checks the ledger anchors (37 references, all resolved, 2026-12-05).
+10. **Integrate (T3.8, `team-integrate.js`, 2026-12-05).** The team README, this file and the roundtable's fault lines were refreshed from Rothberg's 08 synthesis and paper cards; the coverage table below comes from `team_status.py --coverage` and the README's five-column summary (plus Talks carded, since there are recordings) from `--coverage --short`; `scripts/check_links.py` checks every link.
+11. **Solver developer playbook (after T3.6, 2026-12-05; not a kit stage).** Following section 8 of `references/research-team-playbook.md` and `references/developer-playbook-template.md`, Rothberg's component-level record was written into `references/solver-developer-playbook.md`, every factual line with card citations (the Not in the record and Test it lines name gaps and SKILL.md methods), and audited with `audit_claims.py` (results under Status). The blind test that the template's Gates and that section ask for followed on 2026-12-05 (results under Status; record in his `FIDELITY.md`). The playbook's orchestration is one-off, not a saved workflow.
 
 ### Commands, per researcher
 
-Run these from the repository root. Needs network access to arxiv.org, api.unpaywall.org and api.crossref.org, plus `pypdfium2` and Pillow; `tesseract` (OCR) and `ps2pdf` (PostScript reports) are needed for older papers. Set `OMP_THREAD_LIMIT=1` when several OCR runs share the machine.
+Run these from the repository root. On Windows set `PYTHONUTF8=1` so the scripts' symbols print. Needs network access to arxiv.org, api.unpaywall.org and api.crossref.org, plus `pypdfium2` and Pillow; `tesseract` (OCR) and `ps2pdf` (PostScript reports) are needed for older papers. Set `OMP_THREAD_LIMIT=1` when several OCR runs share the machine. The commands cover this team's four members; the guest's stages run in its home team's folder.
 
 ```bash
 T=product/milp-developer-team
-R=<member-slug>                      # each member's "slug" in $T/team.json
+R=<member-slug>                      # edward-rothberg, gerald-gamrath, michael-perregaard or timo-berthold
 S=${TMPDIR:-/tmp}/milp-developer-team-scratch; mkdir -p "$S"   # the workflows' scratch: plan JSON and backups stay outside the repo
+#    Rothberg's run (2026-12-04 to 2026-12-05) kept its round plans and pre-edit copies in its session scratch, not in git
 D=<YYYY-MM-DD>                       # the date passed to the workflow run
 
 python3 scripts/team_status.py $T    # where every member stands
 
 # T3.1 after team-harvest.js: check the publication list
 python3 scripts/validate_works.py $T/$R
-
-# T3.2 open full texts + INDEX.md (PDFs and txt/ stay local; INDEX.md and abstracts.json are committed)
+# T3.2 open full texts + INDEX.md (PDFs and txt/ stay local; INDEX.md and abstracts.json are committed);
+#    recordings (T rows): caption transcripts with [[t M:SS]] markers
 python3 scripts/acquire_fulltexts.py $T/$R
-
+python3 scripts/acquire_talks.py $T/$R
 # T3.3 after team-chase.js: merge its output and re-run the acquisition
 python3 scripts/merge_chase.py $T/$R
-
-# T3.4 roles + reading batches; one round per wave of new full texts. Writes $S/batches-<slug>-r<N>.json (what team-read.js
-#    reads with round: N), picks N itself and excludes the other rounds' plans in $S; prints N per member
-python3 scripts/plan_reading_batches.py $T --out-dir "$S" --no-abstract
-#    ... once it prints "no full-text batches left" for a member, a last round without --no-abstract gives the remaining works abstract/metadata batches
-python3 scripts/plan_reading_batches.py $T/$R --out-dir "$S"
-
-# T3.5 after team-read.js: check every quote, then fill the Read column (no unread rows after the last round)
+# T3.4 roles + reading batches, one round per wave of new full texts; --out-dir writes $S/batches-<slug>-r<N>.json
+#    (what team-read.js reads with round: N), picks N itself and excludes the other rounds' plans in $S;
+#    to fix the round by hand: --round N --exclude "$S/batches-$R-r1.json,…" (plans still being read)
+python3 scripts/plan_reading_batches.py $T/$R --out-dir "$S" --no-abstract
+python3 scripts/plan_reading_batches.py $T/$R --out-dir "$S"          # last round: abstract/metadata batches
+# T3.5 after team-read.js: check every quote, fill the Read column, regenerate 07-paper-cards.md
 python3 scripts/verify_card_quotes.py $T/$R
 python3 scripts/mark_read_from_cards.py $T/$R
-
-# T3.6 after team-synthesize.js: quality gate and ledger anchors
+python3 scripts/build_card_index.py $T/$R
+# T3.6 after team-synthesize.js: quality gate, ledger anchors, card citations
 python3 scripts/quality_check.py $T/$R/SKILL.md
 python3 scripts/check_ledger.py $T/$R
-# T3.7 after team-tighten.js (it saves the pre-tighten copy itself): prove the move to the ledger lossless
+python3 scripts/check_citations.py $T --member $R
+# T3.7 after team-tighten.js (only for a skill over the word budget; it saves the pre-tighten copy itself)
 python3 scripts/check_ledger.py $T/$R --before "$S/$R-SKILL.before-tighten-$D.md"
 #    scratch lost? every stage is committed: git show <pre-tighten commit>:$T/$R/SKILL.md > "$S/$R-SKILL.before-tighten-$D.md"
-
-# T3.8 team level
+# T4 after team-increment.js: the T3.5 checks again
+# T3.8 team level, after team-integrate.js
 python3 scripts/team_status.py $T --coverage           # paste into Coverage below, unchanged
-python3 scripts/team_status.py $T --coverage --short   # the five-column summary for the team README's Honest Boundary, unchanged
+python3 scripts/team_status.py $T --coverage --short   # the five-column summary (plus Talks carded) for the team README's Honest Boundary, unchanged
 python3 scripts/check_links.py $T
+python3 scripts/check_citations.py $T --roundtable
+python3 scripts/team_check.py $T                       # delivery gate
 ```
+
+Workflows in `scripts/workflows/`: `team-harvest.js` (T3.1), `team-chase.js` (T3.3), `team-read.js` (T3.5), `team-synthesize.js` (T3.6), `team-tighten.js` (T3.7), `team-integrate.js` (T3.8), `team-increment.js` (T4); before them, `team-base-skills.js` (T1) and `team-layer.js` (T2), which Gamrath, Perregaard and Berthold still need.
 
 ## Coverage
 
-These counts are exact and were computed from each researcher's `references/sources/papers/INDEX.md` by `python3 scripts/team_status.py product/milp-developer-team --coverage`. Paste its output here; never edit a number by hand.
+On 2026-12-05 `python3 scripts/team_status.py product/milp-developer-team --coverage` counted Scholar rows from each member's `publications/works.json`, indexed works, reading status and talks from `papers/INDEX.md`, and quote entries from `research/cards/*.digest.json`. The table covers this team's four members only. Paste its output here; never edit a number by hand.
 
-| Researcher | Scholar rows | Distinct works indexed | Open full text | Read in full | Read in part | Abstract only | Metadata only (incl. unreadable) | Skipped (not the author's / non-research) | Book material carded | Quotes verified |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [TODO: one row per member plus a **Total** row, pasted from team_status.py --coverage; team-integrate.js (T3.8)] | | | | | | | | | | |
+| Researcher | Scholar rows | Distinct works indexed | Open full text | Read in full | Read in part | Abstract only | Metadata only (incl. unreadable) | Skipped (not the author's / non-research) | Book material carded | Talks carded | Quotes verified |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Edward Rothberg | 0 | 57 | 32 | 30 | 2 | 19 | 5 | 1 | 0 | 7 / 7 | 114 |
+| Gerald Gamrath | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | 0 |
+| Michael Perregaard | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | 0 |
+| Timo Berthold | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | 0 |
+| **Total** | 0 | 57 | 32 | 30 | 2 | 19 | 5 | 1 | 0 | 7 / 7 | 114 |
+
+The guest's reading is recorded by its home team; its numbers are not copied here:
+
+- Tobias Achterberg (guest from MILP Team): deep reading recorded in [../milp-team/DEEP-READING.md](../milp-team/DEEP-READING.md) (pointer as of 2026-12-05).
 
 Notes:
 
-- *Distinct works indexed* = Scholar rows minus duplicates, plus items found only in DBLP or on a homepage. A member without a Google Scholar profile has 0 Scholar rows; that member's list comes from DBLP and the homepage. [TODO: special items counted here, such as interviews or memoirs, per member, and any member without a Scholar profile; team-integrate.js (T3.8)]
-- *Read in part* means the supplement reading: abstract, introduction, method or algorithm, main result, experimental setup and conclusion. For a multi-author volume it means only the researcher's own section.
-- *Book material carded* counts the `B` rows in INDEX.md: openly available parts of a book (table of contents, errata, addendum, preface, published reviews). They are not counted in the research-work columns.
-- *Skipped* rows have Role `skip` in INDEX.md and no card. They are rows that are not the researcher's work (referee lists, misattributed rows, unresolved fragments), plus patents, talks and conference duplicates of journal papers. The Coverage section of each skill's `08-deep-reading-synthesis.md` counts them.
-- Page references on cards are pages of the text version that was read, often a technical report or preprint. Check the journal page before citing one in a paper.
+- *Distinct works indexed* = Scholar rows minus duplicates, plus items found only in DBLP or on a homepage. Rothberg has no Google Scholar profile (`works.json`, `source_note`), so his row has 0 Scholar rows and his list comes from DBLP and the databases named under Pipeline: 59 `D` − 3 `dup_of` + 1 `H` = 57. The 7 recordings T001–T007 are counted apart under *Talks carded* (carded / indexed): two recorded interviews (T002, T003), a 2020 panel in which one turn is attributably his [edward-rothberg card T005 34:08–35:14], and talks; six are automatic captions not checked against the audio, and T001 has uploaded subtitles. An eighth recording his `SKILL.md` uses, the 2019 clip CLIP19, has no T row and is not counted (What is still missing). Special items counted among his 57 works, each read in the voice it is written in: four patent documents, read as claims and practice, not as shipped behaviour (D058, the polishing patent, his as sole inventor; D059, the conflict refiner, with Wunderling; D050 and D057, co-invented power-grid patents, D057 an application read in part); two slide decks (H001, his 2013 Simons Institute slides; D045, 2014 crossover slides presented by a colleague); an unfinished draft read in part (D028); the Gurobi 5.0 reference manual (D044, metadata only). Gamrath, Perregaard and Berthold are in progress (T0 scaffold) with nothing indexed, hence their rows of zeros.
+- *Metadata only (incl. unreadable)*: no card is unreadable, so the column counts Rothberg's 5 metadata cards (D010, D024, D034, D041, D044).
+- *Read in part* means the supplement reading: abstract, introduction, method or algorithm, main result, experimental setup and conclusion. Rothberg's two are an unfinished draft (D028) and a patent application read without most drawing sheets and later claims (D057).
+- *Open full text* counts the indexed works with an extracted text (`Full text = txt`); the recordings' caption transcripts are counted apart.
+- *Book material carded* counts the `B` rows in INDEX.md: openly available parts of a book (table of contents, errata, addendum, preface, published reviews). None yet: no `B` row, no book leads, no T4 increment. The 168-page thesis D009 is a research row, read in book mode (`b01`).
+- *Skipped* rows have Role `skip` in INDEX.md and no card: Rothberg's one is D019, an ISMP 1994 abstract.
+- Page references on cards are pages of the text version that was read. Five of Rothberg's works were read in another version and their citations carry its word: D003, D008 and D012 in their Stanford report versions (`TR`), D030 and D032 in the authors' revised preprints (`preprint`); talks are cited by recording time and H001 by slide. The card key in his `09-evidence-ledger.md` gives each card's page offset. Check the published page before citing one in a paper.
 
 ## Reading-batch brief (as used, shortened)
 
-The full brief lives in `scripts/workflows/team-read.js`; this is the record.
+The full brief lives in `scripts/workflows/team-read.js` (last changed in commit 6adfbd1 on 2026-12-03, before Rothberg's cards were written); this is the record.
 
 ```
-You are deepening the research-craft skill at product/milp-developer-team/{R}/ by reading full texts.
-Read first: references/paper-reading-card.md (card format, roles, rules) and {R}/SKILL.md
-(methods, heuristics, taste marks, workflows — you link cards to their numbers).
-Batch {bid} ({core | supplement | book | abstract}): {papers from the plan JSON: ID, year, title, venue,
-role, pages, txt path}. Texts are in references/sources/papers/txt/, abstracts in abstracts.json.
-Write references/research/cards/{bid}.md in English. Open it with: batch intent (one line), focus dimensions
-(D1–D8), material roles, and how file pages map to printed pages. Then one card per paper:
-  core → every dimension from the whole text; supplement → abstract, introduction, method, main result,
-  experimental setup, conclusion; book → chapter level; abstract → from the abstract, or metadata only — say which.
-Write references/research/cards/{bid}.digest.json: one object per card (fields: see paper-reading-card.md §四).
-Rules: a page reference ([[page N]] markers) on every claim; at most two quotes per card, verbatim, with page —
-they must pass scripts/verify_card_quotes.py; write "not read" rather than guess; say when the researcher's role
-is unclear (middle author, team paper); link each card to Method N / heuristic as evidence, variant or contradiction;
-note new-pattern candidates. Never read references/sources/private/. Do not edit SKILL.md, INDEX.md or other
-batches — synthesis is a separate step.
-Report: cards written, method links, new-pattern candidates, papers you could not read and why.
+You are deep-reading works by {name} to deepen the research-craft skill at product/milp-developer-team/{slug}/.
+Read first: references/paper-reading-card.md (card format) and SKILL.md's methods, heuristics and taste sections.
+Batch {bid} (mode core | supplement | book | talk | abstract): its work list is that batch in the round's plan JSON.
+core → the whole work, full card D1–D8; supplement → abstract, introduction, method, assumptions and main result,
+setup, conclusion, short card; book → chapter level plus a chapter map; talk → the whole caption transcript after a
+speaker check, times from [[t M:SS]] instead of pages; abstract → abstract or metadata card, say which.
+D3–D5 as team.json "card_dimensions" defines them: problem class and data model, solver design, computational evaluation.
+Check page 1 first: the title and {name} among the authors, else "unreadable" + WRONG-TEXT; garbled → REOCR.
+Write cards/{bid}.md (batch intent, focus dimensions, material roles, file-to-printed page map, one card per work)
+and cards/{bid}.digest.json (one object per work: read_level, D1–D8 lines, method_links, quotes, …).
+Rules: a page or time on every claim; at most two verbatim quotes per card that pass verify_card_quotes.py;
+"not read" rather than guess; link cards to Method N as evidence, variant or contradiction; a review is the reviewer's
+voice. No WebSearch in reading batches; abstract batches use Crossref, arXiv, Semantic Scholar and publisher pages
+(WebSearch from a small shared budget); no shadow libraries or paywall circumvention.
+Never read references/sources/private/. Edit no file other than the batch's own outputs.
 ```
 
 ## What is still missing
 
-- **Works with no open full text** have abstract or metadata cards only: [TODO: count in scope, total and per member (Abstract only + Metadata only, from the Coverage table); team-integrate.js (T3.8)]. Their evidence carries less weight in the syntheses.
-- **Book bodies** are rarely open, so no book chapter is read unless it is: [TODO: per book, what was read (table of contents, errata, addenda, preface, published reviews; T4) and what was refused or not found, logged as a lead; team-integrate.js (T3.8) from the B rows of INDEX.md and each 08's Open gaps].
-- **Uneven periods.** [TODO: career periods with poor open coverage, with counts of open vs closed works per period, e.g. a member's early papers; team-integrate.js (T3.8) from INDEX.md]
-- **Unreadable files** are listed on their cards: [TODO: member and card id for each, from the digests' read_level "unreadable"; team-integrate.js (T3.8)].
+- **Works with no open full text** have abstract or metadata cards only. Abstract only + Metadata only in the Coverage table: Rothberg 24 of 57 (19 + 5), none of them with a text on disk; 24 in all (19 + 5 in the Total row). Gamrath, Perregaard and Berthold: in progress (T0 scaffold), not recorded yet. Their evidence carries less weight in the syntheses. The biggest gaps, from Rothberg's 08 §11 (Open gaps):
+  - The RINS journal paper of 2005 [edward-rothberg card D040] (its own protocol and dropped variants; the CPAIOR companion covers one application only [edward-rothberg card D037]) and the polishing paper of 2007 [edward-rothberg card D042] (its computational evaluation; the patent has none, and whether polishing shipped in CPLEX stays unverified) are abstract-level; so are the CPLEX progress report of 2004 [edward-rothberg card D039], the parallel CPLEX barrier paper of 1996 [edward-rothberg card D026], the 1998 node-selection ordering paper [edward-rothberg card D031], the 1999 out-of-core paper [edward-rothberg card D033] and the 2020 journal version of the presolve study [edward-rothberg card D048], whose differences from the read 2016 report are not known; the 2007 look-back [edward-rothberg card D041] is metadata only. The journal papers of 1991 and 1994 are covered by their read report versions [edward-rothberg card D006] [edward-rothberg card D021]; the 1996 journal paper on panel and block methods only by its abstract [edward-rothberg card D027].
+  - Only v2 of the 2026 PDHG-heuristic preprint was read [edward-rothberg card D055]; the v1-to-v2 change described in his `SKILL.md` is not checked by the cards.
+  - Divisions of labour are unstated in every co-signed text except a few shares; the CPLEX 6.5 components credited to him rest on Bixby's interview, not on the paper [edward-rothberg card D035].
+  - The recordings T002–T007 are automatic captions not checked against the audio, and the 2020 panel has one attributable turn of his. His own papers report no seeds or repeats; the team's variability protocol is known only from Achterberg's account [edward-rothberg card T005 19:05–20:04]. Dates stay unresolved: PhD 1992 or 1993 [edward-rothberg card D009 p. 5] [edward-rothberg card D038 p. 19], joining CPLEX 1997 or 1998 [edward-rothberg card T005 5:31–6:08]. Gurobi's and CPLEX's code is closed: current defaults cannot be read from the cards.
+- **A recording without a card.** Rothberg's `SKILL.md` uses an eighth recording, the 2019 clip CLIP19 (*Why Should Data Scientists Use Mixed Integer Programming (MIP)*), in its Inner Tensions and Sources; it has no T row in `works.json` and no card (his `SKILL.md`, Honest Boundary, "Spoken evidence"; his 08 §3.3), so the Talks carded cells (7 / 7) do not count it. Carding it needs a T row in `works.json`, `python3 scripts/acquire_talks.py product/milp-developer-team/edward-rothberg --only <ID>` (then `acquire_fulltexts.py --only <ID>`), a talk batch (`team-increment.js`, T4) and a rerun of `team_status.py --coverage` (or `team-integrate.js`). Gamrath, Perregaard and Berthold: not recorded yet (in progress, T0 scaffold).
+- **Book bodies** are rarely open, so no book chapter is read unless it is; no `B` row exists. Rothberg: no book of his is on the list and no book leads were logged; his longest text, the 1992 thesis (168 pages) [edward-rothberg card D009], was read in book mode (`b01`), and his `SKILL.md`'s Honest Boundary records it as read at chapter level, its tables garbled; his 2004 chapter in *The Sharpest Cut* is abstract-level [edward-rothberg card D039]. Gamrath, Perregaard and Berthold: not recorded yet (in progress, T0 scaffold).
+- **Uneven periods.** Open full text / no open text per decade (INDEX.md, skip rows left out). Rothberg: 1980s 2/0 (both 1989); 1990s 14/17; 2000s 3/4; 2010s 7/1; 2020s 6/2. The thinnest stretch is 2005–2009, with none of its 3 works open (RINS, polishing and the 2007 look-back); the two ILOG patents, filed 2006–07, count under their grant years 2012 and 2014. Of the 17 closed works of the 1990s, several are journal versions of read reports, and the 1994–96 papers on panel and block factorization on distributed-memory multicomputers are known from abstracts only [edward-rothberg card D014] [edward-rothberg card D027]. Gamrath, Perregaard and Berthold: not recorded yet (in progress, T0 scaffold).
+- **Unreadable files** are listed on their cards: `edward-rothberg`: none (no digest has `read_level` "unreadable"). `gerald-gamrath`, `michael-perregaard`, `timo-berthold`: no cards yet (in progress, T0 scaffold).
 
 ### How to extend
 
 1. **Get a legitimate copy.** Sources are a library, publisher access or the author.
-2. **Name the file like the index.** Use `<ID>-<year>-<first eight title words, lowercased, hyphenated>.pdf`, the stem `acquire_fulltexts.py` uses.
-3. **Put it in `<researcher>/references/sources/papers/`.** This folder is git-ignored. Check by hand that the file is the paper, because the title check only runs on downloads.
-4. **Re-run the acquire script.** Use `python3 scripts/acquire_fulltexts.py product/milp-developer-team/<researcher> --only <ID>`. It extracts the text, OCRs scans, and sets `Full text = txt` and `Source = manual`. Run it in the checkout that holds the other papers' PDFs and `txt/`: rows without local files keep their committed status, but their quotes cannot be re-verified.
-5. **Card and fold it in.** Either run `team-increment.js` (T4; see `scripts/workflows/README.md`), which cards the new material, folds it into the skill, verifies and fixes; or by hand: plan a new round with `plan_reading_batches.py <member folder> --out-dir <scratch> --no-abstract` (it picks the next round and skips works that already have cards), read with the brief above, run `verify_card_quotes.py` and `mark_read_from_cards.py`, regenerate `07-paper-cards.md` from the digests with `python3 scripts/build_card_index.py <member folder>`, and apply the conservative-update rules to `SKILL.md`, `09-evidence-ledger.md` and `technique-catalog.md`.
-6. **Refresh the numbers.** Re-run `python3 scripts/team_status.py product/milp-developer-team --coverage` and paste it unchanged into the Coverage table here; paste the output of `python3 scripts/team_status.py product/milp-developer-team --coverage --short` unchanged over the five-column summary in the team README (or run `team-integrate.js`, which does both).
+2. **Name the file like the index.** Use `<ID>-<year>-<first eight title words, lowercased, hyphenated>.pdf`, the stem `acquire_fulltexts.py` uses (the ID is the one in INDEX.md).
+3. **Put it in `<researcher>/references/sources/papers/`.** This folder's PDFs and `txt/` are git-ignored. Check by hand that the file is the paper, because the title check only runs on downloads.
+4. **Re-run the acquire script.** `python3 scripts/acquire_fulltexts.py product/milp-developer-team/<researcher> --only <ID>` extracts the text, OCRs scans, and sets `Full text = txt` and `Source = manual`. For a card marked unreadable because of a garbled text layer (REOCR) use `--reocr <ID>`; for a wrong file (WRONG-TEXT) `--drop <ID>`. For a recording, `python3 scripts/acquire_talks.py product/milp-developer-team/<researcher> --only <ID>` fetches the captions, and `--file <ID>=<path>` takes a transcript supplied by hand. Run it in the checkout that holds the other papers' PDFs and `txt/`: rows without local files keep their committed status, but their quotes cannot be re-verified.
+5. **Card and fold it in.** Either run `team-increment.js` (T4; see `scripts/workflows/README.md`), which cards the new material, folds it into the skill, verifies and fixes; or by hand: plan a new round with `python3 scripts/plan_reading_batches.py product/milp-developer-team/<researcher> --out-dir <scratch> --no-abstract` (it picks the next round and skips works already read in full or in part or carded unreadable; add `--reread <ID>` for a work re-OCR'd after an unreadable card, or `--round N --exclude <plan files still being read>` to fix the round by hand), read with the brief above, run `verify_card_quotes.py` and `mark_read_from_cards.py`, regenerate `07-paper-cards.md` with `python3 scripts/build_card_index.py <member folder>`, and apply the conservative-update rules to `SKILL.md`, `09-evidence-ledger.md` and `technique-catalog.md` (for Rothberg also his solver developer playbook, where a component's record changes).
+6. **Refresh the numbers.** Re-run `python3 scripts/team_status.py product/milp-developer-team --coverage` and paste it unchanged into the Coverage table here; paste the output of `python3 scripts/team_status.py product/milp-developer-team --coverage --short` unchanged over the five-column summary (plus Talks carded, since there are recordings) in the team README (or run `team-integrate.js`, which does both).
+7. **Members in progress.** Gamrath, Perregaard and Berthold start with team-base-skills.js (T1) and team-layer.js (T2), then T3.1–T3.7 as above; rerun `team-integrate.js` here after each synthesis.
+8. **Guests.** Their reading runs in the MILP Team's folder, never here. After the MILP Team re-reads or re-synthesizes Achterberg, rerun `team-integrate.js` here.
 
 ## Privacy and integrity
 
-- Private materials stay in each member's `references/sources/private/` (git-ignored) and are never read into public files. The deep reading works only from public sources.
-- PDFs and extracted text are git-ignored for copyright reasons. Only indexes, abstracts, cards and syntheses are committed.
-- Full texts come only from legitimate open copies: arXiv, Unpaywall, author pages, institutional report series and open repositories.
-- The integrity rules in each skill still apply. No claim goes in without a page reference, and no quote is invented: every quote on a card passes `scripts/verify_card_quotes.py`.
+- Private materials stay in each member's `references/sources/private/` (git-ignored; only its README is tracked) and are never read into public files. The deep reading works only from public sources, and this record was written without opening those folders.
+- PDFs and extracted text (`papers/*.pdf`, `papers/txt/`, the recordings' timestamped transcripts included) and raw caption files (`talks/*.srt`, `talks/*.vtt`) are git-ignored for copyright reasons by the repository's `.gitignore`; `team_check.py` (2026-12-05) finds no PDF, PostScript, DjVu, EPUB, `txt/` or `private/` file other than `private/README.md` among the files git tracks in this team. Only indexes, abstracts, cards and syntheses are committed. The talk transcripts and excerpts that T1 research saves under a member's `references/sources/talks/` (any `.txt` or `.md` file there, in subfolders too; 13 `.txt` files for Rothberg, among them the talk excerpt his `SKILL.md` closes as sealed material and the CLIP19 transcript) stay local too: two rules for this team (for `.txt` and `.md`), added to `.gitignore` on 2026-12-05, keep `git add`, and with it `scripts/team_commit.sh`, from staging them.
+- Full texts come only from legitimate open copies: arXiv, author and co-author pages (live or as Wayback Machine captures), report series and repositories (Stanford technical reports through the Internet Archive and bitsavers, OSTI, NASA NTRS, ZIB OPUS), open proceedings (IJCAI, the RAMP symposium), Google Patents and the slides the Simons Institute and CERFACS host; recordings through their public caption tracks.
+- The integrity rules in each skill still apply. No claim goes in without a page or time reference, and no quote is invented: every quote on a card passes `scripts/verify_card_quotes.py`. Nothing written by a coauthor, reviewer, interviewer or newsletter author is attributed to a member: Rothberg's co-signed papers are read as co-signed (most state no division of labour), D045 as a colleague's slides, the patents with several inventors as co-invented, the two interviews for his answers and the 2020 panel for its one attributable turn of his.
+- Sealed validation material: no point, quote or decision of an item sealed in a member's `holdout.md` appears in this record, the team README or the roundtable; Rothberg's 08, ledger, catalog and playbook leave out the passages that restate them.

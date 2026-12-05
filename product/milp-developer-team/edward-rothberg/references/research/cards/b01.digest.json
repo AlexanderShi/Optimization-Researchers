@@ -1,0 +1,118 @@
+[
+ {
+  "id": "D009",
+  "year": "1992",
+  "title": "Exploiting the memory hierarchy in sequential and parallel sparse Cholesky factorization",
+  "read_level": "full",
+  "contribution": "In one consistent framework, shows that sparse Cholesky performance on cache-based machines is set by the data reuse its primitives allow (about threefold sequential gains from supernodal blocking, with the left-looking/right-looking/multifrontal choice mattering little), uses simple performance bounds to show why panel distributions gain two- to threefold over column methods yet cannot scale, and gives a simple, practical 2-D block fan-out method that removes those limits (pp. 5, 59, 116, 161).",
+  "problem_entry": "Cost-effective performance from cheap cache-based machines for a computation that is the bottleneck of large applications, linear programming among them (pp. 5, 15); prior blocking work was dense-only and workstations were believed a low-performance platform (pp. 19, 80); each later chapter enters from the limit the previous one measured (pp. 90, 117, 131).",
+  "key_idea": "Express the factorization in larger structures (supernodes, then panels, then 2-D blocks from global partitions inside supernodes) so data are reused in fast memory, keeping the ordering, the symbolic phase and the high-level approaches fixed; with large primitives the left/right/multifrontal choice stops mattering (pp. 19, 59, 97-98, 132-135, 162).",
+  "assumptions": "MILP form n/a: sparse symmetric positive definite systems A = LL^T in double precision after multiple-minimum-degree ordering, in core (pp. 22, 32, 35, 77); exploits supernodes, the elimination tree and separators/domains (pp. 24-28, 92); Harwell-Boeing BCSSTK matrices, 5-point grids and a dense matrix (pp. 32, 89); the model assumes processors block on misses, communication latency is hidden, and contention is checked separately (pp. 85, 88-89).",
+  "proof_devices": [
+   "inner-loop reference counting per flop: 3.5 for the scatter kernel, 3 for DAXPY, 1 + 2/u for unrolled supernode-column, 2 + 1/u for column-supernode, 1/2 + 2/u for supernode pairs (pp. 37-40, 45-46)",
+   "miss model of a supernode update and the average cost per flop Top(B) = O + M/B, with O = 1 and M = 4.3 (pp. 85-86)",
+   "square-block optimum: minimise r + c subject to rc <= C, giving r = c = sqrt(C) and c operations per miss (p. 68)",
+   "cache and memory size argument: any in-core matrix keeps at least four columns in a 64 KB cache, so square blocks could not pay on the benchmark machine (pp. 77-78)",
+   "maximum-load and critical-path upper bounds computed from the cost model (pp. 100-101)",
+   "critical sub-path recursion CSP(J,B), split into a computation term growing with B and a constant communication term (pp. 104-106)",
+   "concurrency scaling: n/B usable processors against n^3/3 work, so twice the concurrency needs eight times the work (p. 106)",
+   "communication growth of O(P/n) words per flop for panel methods (pp. 108-109)",
+   "analytic utilization bound for the 2-D cookie-cutter mapping as a function of S, found a very accurate predictor (pp. 128-129)",
+   "bisection and total-link bandwidth bounds for row and column multicasts on a 2-D mesh (pp. 157-158)",
+   "design devices: two update stacks growing toward each other at 20-50% more stack space (p. 35); relative indices (p. 52); amalgamation accepted when the model cost is lower (pp. 98-99); bounds-based panel-size rule (pp. 112-114); priority order for source-computes (pp. 125-126); global row and column partitions inside supernodes (pp. 133-135)"
+  ],
+  "experiments": "Eight matrices for the sequential study with means over all, small and large, and seven larger ones for the parallel study with the reason stated (pp. 32, 89); MFLOPS harmonic means and Tango-simulated references and misses per flop (pp. 32, 34); DECstation 3100 and IBM RS/6000 Model 320 (p. 33), DASH up to 40 processors, simulation to 64, SGI 4D/380 with 1-8 (pp. 147-148, 153); baseline the best sequential code, with amalgamation applied to it (pp. 99, 140, 147); model validated against DASH (pp. 99-100, 129, 153); losses and dropped variants reported (pp. 55, 72, 111); no repeated runs or variance figures found.",
+  "positioning": "Extends SPARSPAK, the Duff-Reid multifrontal method, supernodal work and proportional mapping (pp. 24, 28, 97); credits independent Ng-Peyton and Ashcraft proposals (pp. 49, 135); reframes the multifrontal pros and cons as supernodal against nodal elimination (p. 42); criticizes earlier work for giving no baseline context, for slow iPSC/2 machines and for impractical complexity (pp. 80, 115, 161).",
+  "writing": "Chapter previews state the disappointing result next to the good one (pp. 91, 118, 131); each method chapter ends with related work, contributions and conclusions (pp. 80-81, 115-116, 160-161); results as ranges with the machine named; claims scoped (pp. 32, 158); unmeasured attributions marked as belief (pp. 99, 110, 147, 150, 154); unseparated effects admitted (p. 49).",
+  "limits_future": "No method consistently best (p. 81); panel methods unfit for large machines (p. 116); block load balance poor for small problems on large machines, with storage and bisection limits (pp. 151, 156-159); DASH results below the model with part of the gap unexplained (p. 153); future: flexible block mappings, Ashcraft partitions, a block multifrontal comparison, triangular solves, parallel symbolic steps (p. 160), a black-box library, sparse QR and LU, preconditioners and machine design (pp. 163-164).",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Every speedup is computed against the best sequential code (left-looking supernode-supernode), and the block code's single-processor efficiency is measured against it; amalgamation, which also speeds the sequential code by 1-14%, is applied to the baseline before comparing; prior work is criticized for giving no context against a column method and for slow iPSC/2 machines; the received choice of the multifrontal framework is re-checked by building panel fan-out and fan-in codes",
+    "pages": "pp. 80, 90, 99, 114-115, 137, 140, 147, 161"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "The parallel set drops small matrices and adds larger ones because parallel machines will be used for larger problems; the sparsity range and the small and large subset means are reported, with large scoped to near memory capacity; the robustness section says the set may hide weak points and names inputs that would expose them; no bias direction is written",
+    "pages": "pp. 32, 79-80, 89"
+   },
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "Achieved performance is read against maximum-load and critical-path bounds; a loss budget (mapping 15-30%, concurrency-limited panel size 25%, scheduling about 15%, about 50% utilization); ceilings before scaling (twice the concurrency needs eight times the work; a 100-fold speedup needs about 10 billion flops; 1,024 processors need n = 10,000 for 75% utilization); residuals chased to unhidden communication, cache self-interference, assembly misses and block overheads; confirms SKILL.md's THESIS92 line from the full text",
+    "pages": "pp. 58, 68-69, 77-78, 99-110, 129, 139-140, 147, 153"
+   },
+   {
+    "method": "Method 4",
+    "relation": "variant",
+    "note": "Kernel reuse rather than the solver as its own subroutine: one generalized factorization with shared primitives under the left-looking, right-looking and multifrontal approaches; the block method needs only a dense matrix-multiply kernel; the existing supernode-supernode code is reused inside owned domains",
+    "pages": "pp. 28-29, 34, 59, 146, 159"
+   },
+   {
+    "method": "Method 5",
+    "relation": "variant",
+    "note": "No numerical accuracy is measured (double precision); the like-for-like rule appears as an equal-cost comparison: source-computes against destination-computes at equal communication volume, and amalgamation's extra flops weighed in the baseline",
+    "pages": "pp. 35, 127, 140"
+   },
+   {
+    "method": "Method 6",
+    "relation": "variant",
+    "note": "Per-structure switches set by a cost model or by the structure, not by a trial window during the solve: copying per supernode, column kernels for single-column supernodes, amalgamation per candidate by model cost, a fixed panel size of 8 and then a per-matrix, per-machine choice from the bounds reaching at least 95% of the best; the goal of a general-purpose code is robust, near-best performance",
+    "pages": "pp. 44, 71, 79, 81, 98-99, 112-114"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "variant ladder with shared kernels",
+    "evidence": "Graded primitives from column-column to supernode-matrix, each run in three approaches with identical shared code, including obviously non-optimal methods, to learn how much each step of implementation effort buys and where the gains come from",
+    "pages": "pp. 34, 59, 78-79"
+   },
+   {
+    "pattern": "validated coarse cost model drives per-instance choices",
+    "evidence": "A two-cost model calibrated on DASH and other machines and checked against measured speedups is used to accept amalgamations and to choose the panel size per matrix and machine",
+    "pages": "pp. 84-88, 98-99, 113-114, 129"
+   },
+   {
+    "pattern": "matched structure-free control",
+    "evidence": "The load-balance bound of sparse matrices is compared with that of dense matrices of equal flop count, to show that task-size variance rather than sparsity drives the imbalance",
+    "pages": "p. 150"
+   },
+   {
+    "pattern": "regularity over local tailoring; practicality as the bar",
+    "evidence": "Global partitions instead of locally tailored blocks; efficiency preferred to elegance; fan-both and earlier block formulations judged impractical",
+    "pages": "pp. 132-134, 146-147, 161"
+   },
+   {
+    "pattern": "design for the next hardware generation, measure on today's",
+    "evidence": "Reference counts estimated for 32-register machines; square blocks forecast to win as problems grow and on-chip caches shrink; the memory-to-flop cost ratio expected to rise; aggressive communication parameters because the trends point down",
+    "pages": "pp. 46, 76-77, 85, 88"
+   }
+  ],
+  "transferable": [
+   "Build a ladder of variants that each add one design choice, including steps known not to be optimal, and share identical code for the common primitives, so that each step's gain and implementation effort are measured separately (pp. 34, 59, 78-79).",
+   "Before reading speedups, compute maximum-load and critical-path upper bounds from a cheap cost model; report the gap to the bound, split into named losses such as mapping, concurrency and scheduling (pp. 100-102, 110).",
+   "Calibrate a two-parameter cost model (compute against memory; latency against bandwidth) on the real machine, validate it against measured speedups, then use it for local decisions such as merges and block sizes (pp. 85-88, 98-99, 113-114).",
+   "If a preprocessing step added for the new method also speeds up the baseline, apply it to the baseline before computing speedups (p. 140).",
+   "Test a causal explanation with a matched control that removes the suspected cause at equal work, such as dense matrices with the same flop count (p. 150).",
+   "Run the model without contention, then check the bandwidth demand separately to see whether the contention-free assumption holds (pp. 89, 108-110).",
+   "Ship a robust fixed default, then a cheap per-instance rule, and test the rule under other machine parameters: a panel size of 8 kept at least 75% of per-processor peak and more than half the concurrency, and the bounds-based rule (three ranges, factor-of-two thresholds) reached at least 95% of the best (pp. 112-114).",
+   "For robustness beyond the test set, reason about inputs on which a method's hidden cost grows, and prefer the method whose overhead is bounded, such as each entry copied at most once (pp. 79-80).",
+   "When results vary from run to run, look for an order that depends on message arrival and impose a priority order; check data-structure choices too, since a stack instead of a queue cost a factor of two (pp. 123-126).",
+   "Study the structure-free (dense) case first to settle the questions common to all variants, then add the structure (pp. 117, 130).",
+   "Print dropped variants with the reason: better load balance offset by a worse mapping, task stealing beaten by communication costs, a 5-20% gain not worth the complexity (p. 111)."
+  ],
+  "coauthors": "None (single author); principal advisor Anoop Gupta; reading committee John Hennessy and Gene Golub (p. 6)",
+  "quotes": [
+   {
+    "text": "All speedups are computed relative to a left-looking supernode-supernode sequential code, the sequential code that gave the best overall performance.",
+    "page": 147
+   },
+   {
+    "text": "It is our belief that the best way to understand parallel performance is to compare achieved performance with simple performance upper bounds",
+    "page": 100
+   }
+  ]
+ }
+]

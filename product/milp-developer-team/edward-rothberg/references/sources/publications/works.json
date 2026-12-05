@@ -1,0 +1,1519 @@
+{
+ "researcher": "Edward Rothberg",
+ "scholar_user": "",
+ "harvested": "2026-12-04",
+ "source_note": "DBLP + homepage + Crossref (no Google Scholar profile). No Google Scholar profile of Edward Rothberg was found (the Scholar author search redirects to a Google login, the plain search to a session-verification page; one web search restricted to scholar.google.com found none; he is absent from the co-author lists of Berthold, Danna, Steffy, Gu and Luce), and he has no personal homepage publication list, so the primary list is DBLP pids 82/5663 (27 records) and 15/5276 'Edward E. Rothberg' (2 records), both via sparql.dblp.org, extended with works found in Crossref (author and title queries), Semantic Scholar author 2706158, zbMATH Open (rothberg.edward, rothberg.e-e), OSTI, NASA NTRS, DataCite, the arXiv author search, ZIB OPUS (OAI-PMH), the Google Scholar profiles of co-authors Zonghao Gu (MO6iyD8AAAAJ) and Emilie Danna (QCGfIzYAAAAJ), and the homepages of co-authors Mark Heinrich and Robert Vanderbei. All ids are D### (no S rows without a Scholar profile, no H rows without a homepage list). cites = Crossref is-referenced-by-count on 2026-12-04 for rows with a Crossref DOI, null otherwise (not Google Scholar counts; Scholar counts from the co-author profiles are given in notes). OpenAlex not used (no OPENALEX_API_KEY). Google Patents, IEEE Xplore, DTIC, Stanford SearchWorks and the ZIB OPUS web pages refused automated access; Semantic Scholar junk records (a garbled '6 Discussion and Conclusions' record and an INFORMS 'Authors group' dataset DOI 10.1287/08cd6c49-599c-4aeb-ab4a-4e8442e56b22) are not listed. Raw responses: scratch harvest/edward-rothberg/.",
+ "audit": {
+  "date": "2026-12-04",
+  "note": "No Google Scholar profile, so the year-sorted profile pass was replaced by an audit against DBLP (there is no homepage publication list). Scholar re-checked: the author search still redirects to a Google login (not followed); the year-sorted lists of the two co-author profiles that carry his papers were re-read, Zonghao Gu MO6iyD8AAAAJ (19 rows, 9 naming him) and Emilie Danna QCGfIzYAAAAJ (42 rows, 2), and all 11 rows match (D035-D037, D039, D040, D043-D046, D048, D056). DBLP via sparql.dblp.org: pid 82/5663 (27 records) and 15/5276 (2), all 29 matched by title (ratio 1.000) and DBLP key; the name searches Edward/Ed/E. Rothberg find no further person of his (245/3423 is Eitan Rothberg). Cross-checks, all matched or explained: Crossref query.author=Rothberg swept in publication-date slices (4,102 of 4,139 records; every author with a given name in E checked) and query.author=Rothburg (D012 only); DTIC deposits in Crossref (only D002 and D005); Semantic Scholar 2706158 (50 papers; the 3 unmatched are a garbled 1993 record titled '6 Discussion and Conclusions', the 2011 duplicate of D022 and the INFORMS 'Authors group' dataset; authors 14761699 and 119899401 are other E. Rothbergs); zbMATH rothberg.edward (22) and rothberg.e-e (1); OSTI author=Rothberg (1,159 records, the 11 of E. Rothberg all listed); the arXiv author search (84 results, 5 his); and the publication rows (10-51) that the T1 research put in RESOURCES.md. Two patents added: D057, US 2019/0286993 A1, found by the one web search (exact name, patent sites), which names him among five inventors (its grant, US 11,894,680 B2, omits him); and D058, US 8,924,341 B2 (pre-grant US 2009/0228417 A1), his ILOG polishing patent, which the harvest missed and RESOURCES.md row 40 lists; both checked on Google Patents and on their front pages. All 30 DOIs resolve (doi.org 302) and match their Crossref (29) or DataCite (1) titles with the same Crossref counts (D016's Crossref title lacks the subtitle; DBLP gives the same DOI); all 5 arXiv ids open with their titles, author and v1 dates. No year or venue changed. Updated: D050 (Google Patents and the A1 front page read: inventors, Portland, OR, provisional date, pre-grant publication US 2020/0350762 A1), D035 (open ZIB-hosted preprint added to urls) and D010 (Semantic Scholar's pointer to Stanford CS-TR-92-1401 added; server unreachable, venue still unverified). Raw responses: scratch harvest/edward-rothberg/audit/."
+ },
+ "works": [
+  {
+   "id": "D001",
+   "title": "Experiences Implementing a Parallel ATMS on a Shared-Memory Multiprocessor",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "IJCAI 89, Proceedings of the International Joint Conference on Artificial Intelligence (Detroit, MI, 1989): 199-205",
+   "year": 1989,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://ijcai.org/Proceedings/89-1/Papers/032.pdf",
+    "https://dblp.org/rec/conf/ijcai/RothbergG89"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "zbMATH 0707.68087"
+  },
+  {
+   "id": "D002",
+   "title": "Fast Sparse Matrix Factorization on Modern Workstations",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "Technical report, Department of Computer Science, Stanford University, October 1989 (DTIC ADA326885)",
+   "year": 1989,
+   "cites": 5,
+   "doi": "10.21236/ada326885",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.21236/ada326885",
+    "http://web.archive.org/web/20240703050444id_/https://apps.dtic.mil/sti/pdfs/ADA326885.pdf"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "crossref",
+    "semanticscholar"
+   ],
+   "note": "Crossref (DTIC) record: performing organization 'Stanford Univ CA Dept of Computer Science', DARPA funding, issued 1989-10-01. The DTIC citation page answered HTTP 403, so the Stanford report number was not read. Not in DBLP."
+  },
+  {
+   "id": "D003",
+   "title": "Techniques for improving the performance of sparse matrix factorization on multiprocessor workstations",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "Proceedings Supercomputing '90 (New York, NY): 232-241",
+   "year": 1990,
+   "cites": 13,
+   "doi": "10.1109/superc.1990.130025",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1109/superc.1990.130025",
+    "http://dl.acm.org/citation.cfm?id=110441",
+    "https://doi.ieeecomputersociety.org/10.1109/SUPERC.1990.130025",
+    "https://dblp.org/rec/conf/sc/RothbergG90",
+    "http://web.archive.org/web/20240419003602id_/http://i.stanford.edu/pub/cstr/reports/cs/tr/90/1318/CS-TR-90-1318.pdf"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D004",
+   "title": "The Cache Performance and Optimizations of Blocked Algorithms",
+   "authors": "Monica S. Lam, Edward E. Rothberg, Michael E. Wolf",
+   "venue": "ASPLOS-IV: Proceedings of the Fourth International Conference on Architectural Support for Programming Languages and Operating Systems (Santa Clara, CA, 1991): 63-74",
+   "year": 1991,
+   "cites": 509,
+   "doi": "10.1145/106972.106981",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1145/106972.106981",
+    "https://doi.org/10.1145/106973.106981",
+    "https://doi.org/10.1145/106974.106981",
+    "https://doi.org/10.1145/106975.106981",
+    "https://dblp.org/rec/conf/asplos/LamRW91",
+    "https://suif.stanford.edu/papers/lam-asplos91.pdf"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "semanticscholar"
+   ],
+   "note": "DBLP lists it under pid 15/5276 'Edward E. Rothberg' (Stanford, during his PhD there). The same paper was also issued in ACM SIGPLAN Notices 26(4), ACM SIGOPS Operating Systems Review 25 (special issue) and ACM SIGARCH Computer Architecture News 19(2), pages 63-74 (DOIs 10.1145/106973.106981, 10.1145/106974.106981, 10.1145/106975.106981; Crossref counts 43, 43, 26); cites is the proceedings DOI's Crossref count"
+  },
+  {
+   "id": "D005",
+   "title": "An Evaluation of Left-Looking, Right-Looking and Multifrontal Approaches to Sparse Cholesky Factorization on Hierarchical-Memory Machines",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "Technical report, Department of Computer Science, Stanford University, August 1991 (DTIC ADA326874)",
+   "year": 1991,
+   "cites": 8,
+   "doi": "10.21236/ada326874",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.21236/ada326874",
+    "http://web.archive.org/web/20240419053251id_/http://i.stanford.edu/pub/cstr/reports/cs/tr/91/1377/CS-TR-91-1377.pdf"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "crossref"
+   ],
+   "note": "Crossref (DTIC) record: performing organization 'Stanford Univ CA Dept of Computer Science', DARPA funding, issued 1991-08-01. Report version of the 1993 International Journal of High Speed Computing article (separate row); Stanford report number not read (DTIC HTTP 403)."
+  },
+  {
+   "id": "D006",
+   "title": "Efficient sparse matrix factorization on high performance workstations—exploiting the memory hierarchy",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "ACM Transactions on Mathematical Software 17(3): 313-334",
+   "year": 1991,
+   "cites": 39,
+   "doi": "10.1145/114697.116809",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1145/114697.116809",
+    "https://dblp.org/rec/journals/toms/RothbergG91"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D007",
+   "title": "Parallel sparse Cholesky factorization algorithms for shared-memory multiprocessor systems",
+   "authors": "Edward Rothberg, A. Gupta, E. Ng, B. W. Peyton",
+   "venue": "7th IMACS International Conference on Computer Methods for Partial Differential Equations (New Brunswick, NJ, 22-24 June 1992); Oak Ridge National Laboratory conference paper CONF-9206185-2",
+   "year": 1992,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.osti.gov/biblio/10159845",
+    "https://www.osti.gov/servlets/purl/10159845"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "osti",
+    "semanticscholar"
+   ],
+   "note": "OSTI 10159845 (dated 1992-07-01): Rothberg and Gupta at Stanford Univ. Dept. of Computer Science, Ng and Peyton at Oak Ridge National Lab.; OSTI holds a full text. Not in DBLP or Crossref."
+  },
+  {
+   "id": "D008",
+   "title": "Parallel ICCG on a hierarchical memory multiprocessor — Addressing the triangular solve bottleneck",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "Parallel Computing 18(7): 719-741",
+   "year": 1992,
+   "cites": 28,
+   "doi": "10.1016/0167-8191(92)90041-5",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1016/0167-8191(92)90041-5",
+    "https://dblp.org/rec/journals/pc/RothbergG92",
+    "https://bitsavers.org/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-90-1330-ocr.pdf"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D009",
+   "title": "Exploiting the memory hierarchy in sequential and parallel sparse Cholesky factorization",
+   "authors": "Edward Rothberg",
+   "venue": "PhD thesis, Stanford University; also Stanford Computer Science report STAN-CS-92-1459 (November 1992, AD-A262849)",
+   "year": 1992,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://searchworks.stanford.edu/view/2477888",
+    "https://www.osti.gov/biblio/6363278",
+    "https://dblp.org/rec/phd/us/Rothberg92",
+    "http://web.archive.org/web/20240420145757id_/https://apps.dtic.mil/sti/pdfs/ADA262849.pdf"
+   ],
+   "kind": "thesis",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "osti",
+    "semanticscholar"
+   ],
+   "note": "Thesis per DBLP (phd/us/Rothberg92, ee = Stanford SearchWorks record 2477888; SearchWorks itself sits behind a JavaScript bot check and was not read). OSTI 6363278 records the same text as technical report STAN-CS-92-1459 / AD-A-262849/3/XAB, dated 1992-11-01, Stanford Univ. Dept. of Computer Science."
+  },
+  {
+   "id": "D010",
+   "title": "The performance impact of data reuse in parallel dense Cholesky factorization",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": null,
+   "year": 1992,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://i.stanford.edu/pub/cstr/reports/cs/tr/92/1401/CS-TR-92-1401.pdf"
+   ],
+   "kind": "other",
+   "dup_of": null,
+   "sources": [
+    "semanticscholar"
+   ],
+   "note": "Semantic Scholar record only (CorpusId 17881956, MAG 1563802870, year 1992, no venue); no Crossref, DBLP, OSTI or DTIC record found. Audit 2026-12-04: the Semantic Scholar record says the paper is available at the Stanford CS technical-report file i.stanford.edu/pub/cstr/reports/cs/tr/92/1401/CS-TR-92-1401.pdf (added to urls), which suggests Stanford report CS-TR-92-1401; the server did not answer (HTTP connection refused or timed out) and the Wayback Machine has no capture, so the report was not read and venue and report number stay unverified."
+  },
+  {
+   "id": "D011",
+   "title": "Working Sets, Cache Sizes, and Node Granularity Issues for Large-Scale Multiprocessors",
+   "authors": "Edward Rothberg, Jaswinder Pal Singh, Anoop Gupta",
+   "venue": "ISCA '93: Proceedings of the 20th Annual International Symposium on Computer Architecture (San Diego, CA): 14-25",
+   "year": 1993,
+   "cites": 47,
+   "doi": "10.1145/165123.165126",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1145/165123.165126",
+    "https://doi.org/10.1109/isca.1993.698542",
+    "https://doi.org/10.1145/173682.165126",
+    "https://www.osti.gov/biblio/6110564",
+    "https://dblp.org/rec/conf/isca/RothbergSG93"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "osti",
+    "semanticscholar"
+   ],
+   "note": "Also issued as ACM SIGARCH Computer Architecture News 21(2) (DOI 10.1145/173682.165126) and under IEEE DOI 10.1109/ISCA.1993.698542 (Crossref counts 4 and 16); cites is the ACM proceedings DOI's count. OSTI 6110564 gives Rothberg's affiliation as Intel Supercomputer Systems Div., Beaverton, OR."
+  },
+  {
+   "id": "D012",
+   "title": "An efficient block-oriented approach to parallel sparse Cholesky factorization",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "Supercomputing '93: Proceedings of the 1993 ACM/IEEE Conference on Supercomputing (Portland, OR): 503-512",
+   "year": 1993,
+   "cites": 20,
+   "doi": "10.1145/169627.169791",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1145/169627.169791",
+    "https://doi.ieeecomputersociety.org/10.1109/SUPERC.1993.1263498",
+    "https://www.osti.gov/biblio/46246",
+    "https://dblp.org/rec/conf/sc/RothburgG93",
+    "https://bitsavers.org/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-92-1438-ocr.pdf"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "osti",
+    "semanticscholar"
+   ],
+   "note": "Conference version of the 1994 SIAM J. Sci. Comput. article (separate row). Crossref and DBLP's key misspell the name as 'Rothburg'. 10.1109/SUPERC.1993.1263498 is not a Crossref DOI (HTTP 404). OSTI 46246: Rothberg at Intel Supercomputer Systems Division, Beaverton, OR. 2026-12-05: the full text is Stanford report STAN-CS-92-1438 / CSL-TR-92-533 (July 1992), the technical-report version, not the typeset SC '93 paper: cite pages as [D012 TR p. N]."
+  },
+  {
+   "id": "D013",
+   "title": "An Evaluation of Left-Looking, Right-Looking and Multifrontal Approaches to Sparse Cholesky Factorization on Hierarchical-Memory Machines",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "International Journal of High Speed Computing 5(4): 537-593",
+   "year": 1993,
+   "cites": 21,
+   "doi": "10.1142/s0129053393000232",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1142/s0129053393000232",
+    "https://dblp.org/rec/journals/ijhsc/RothbergG93"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "semanticscholar"
+   ],
+   "note": "Published version of the 1991 Stanford/DTIC report (separate row) 2026-12-05: the open text found by T3.3 is the 1991 Stanford report STAN-CS-91-1377, which is the D005 row; one text per work, so it stays on D005 and this published version (no open copy found) is read from metadata."
+  },
+  {
+   "id": "D014",
+   "title": "Performance of panel and block approaches to sparse Cholesky factorization on the iPSC/860 and Paragon multicomputers",
+   "authors": "Edward Rothberg",
+   "venue": "Proceedings of the IEEE Scalable High Performance Computing Conference (SHPCC-94, Knoxville, TN): 324-333",
+   "year": 1994,
+   "cites": 7,
+   "doi": "10.1109/shpcc.1994.296661",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1109/shpcc.1994.296661"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "crossref",
+    "semanticscholar"
+   ],
+   "note": "Conference version of the 1996 SIAM J. Sci. Comput. article (separate row). Year from the Crossref event acronym SHPCC-94. Not in DBLP."
+  },
+  {
+   "id": "D015",
+   "title": "DME: a distributed matrix environment",
+   "authors": "S. Gupta, E. Rothberg",
+   "venue": "Proceedings of the IEEE Scalable High Performance Computing Conference (SHPCC-94, Knoxville, TN): 629-636",
+   "year": 1994,
+   "cites": 0,
+   "doi": "10.1109/shpcc.1994.296700",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1109/shpcc.1994.296700"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "crossref",
+    "semanticscholar"
+   ],
+   "note": "Not in DBLP. Attribution rests on Semantic Scholar author 2706158 (which holds his other sparse-matrix papers) and on time and topic (he was at Intel's Supercomputer Systems Division in 1993-94 per OSTI 46246 and 87679); no affiliation line was read (IEEE Xplore blocks automated access)."
+  },
+  {
+   "id": "D016",
+   "title": "Modeling Communication in Parallel Algorithms: A Fruitful Interaction Between Theory and Systems?",
+   "authors": "Jaswinder Pal Singh, Edward Rothberg, Anoop Gupta",
+   "venue": "SPAA '94: Proceedings of the Sixth Annual ACM Symposium on Parallel Algorithms and Architectures (Cape May, NJ): 189-199",
+   "year": 1994,
+   "cites": 20,
+   "doi": "10.1145/181014.181329",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1145/181014.181329",
+    "https://dblp.org/rec/conf/spaa/SinghRG94"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D017",
+   "title": "Parallel sparse Cholesky factorization with spectral nested dissection ordering",
+   "authors": "Alex Pothen, Edward Rothberg, Horst Simon, Lie Wang",
+   "venue": "Applied Linear Algebra: Proceedings of the 5th SIAM Conference (Snowbird, UT, June 15-18, 1994), J. G. Lewis (ed.), SIAM: 418-422",
+   "year": 1994,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://zbmath.org/?q=an:0819.65030",
+    "https://ntrs.nasa.gov/citations/20010121538"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "zbmath",
+    "ntrs",
+    "semanticscholar"
+   ],
+   "note": "zbMATH 0819.65030 gives the proceedings and pages; NASA NTRS 20010121538 holds the abstract (Rothberg at INTEL Corp.; Ames Research Center record). Semantic Scholar also has two variant records of it (CorpusIds 268988095 'Chapter 1' and 268988096 dated 2019), not listed as rows. Not in DBLP."
+  },
+  {
+   "id": "D018",
+   "title": "Improved load distribution in parallel sparse Cholesky factorization",
+   "authors": "Edward Rothberg, Robert Schreiber",
+   "venue": "RIACS Technical Report 94-13, Research Institute for Advanced Computer Science, NASA Ames Research Center (NASA-CR-196380), August 1994",
+   "year": 1994,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://ntrs.nasa.gov/citations/19940033143",
+    "https://ntrs.nasa.gov/api/citations/19940033143/downloads/19940033143.pdf"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "ntrs"
+   ],
+   "note": "NASA NTRS 19940033143 (report numbers NASA-CR-196380, NAS 1.26:196380, RIACS-TR-94-13; publication date 1994-08-01; PDF and text held by NTRS). Report version of the Supercomputing '94 paper (separate row)."
+  },
+  {
+   "id": "D019",
+   "title": "Running time vs. tour quality for the traveling salesman problem",
+   "authors": "David S. Johnson, J. Bentley, L. McGeoch, E. Rothberg",
+   "venue": "Abstract, 15th International Symposium on Mathematical Programming (Ann Arbor, MI, 15-19 August 1994), indexed by OSTI as part of 'Mathematical programming: State of the art 1994' (J. R. Birge, K. G. Murty, eds.)",
+   "year": 1994,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.osti.gov/biblio/36171"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "osti",
+    "semanticscholar"
+   ],
+   "note": "OSTI 36171 (CONF-9408161-, product type Conference, dated 1994-12-31); Semantic Scholar CorpusId 64284337. A conference abstract; the co-authors are those of the SODA 1996 Held-Karp paper."
+  },
+  {
+   "id": "D020",
+   "title": "Improved load distribution in parallel sparse Cholesky factorization",
+   "authors": "Edward Rothberg, Robert Schreiber",
+   "venue": "Proceedings of Supercomputing '94 (Washington, DC): 783-792",
+   "year": 1994,
+   "cites": 20,
+   "doi": "10.1109/superc.1994.344344",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1109/superc.1994.344344",
+    "https://doi.org/10.1145/602896.602897",
+    "https://doi.org/10.1145/602770.602897",
+    "http://dl.acm.org/citation.cfm?id=602897",
+    "https://www.osti.gov/biblio/87679",
+    "https://dblp.org/rec/conf/sc/RothbergS94"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "osti",
+    "semanticscholar"
+   ],
+   "note": "ACM also registered DOIs 10.1145/602896.602897 and 10.1145/602770.602897 for it (Crossref counts 1 and 7); cites is the IEEE DOI's count. OSTI 87679: Rothberg at Intel Supercomputer Systems Division, Schreiber at RIACS, NASA Ames. 2026-12-05: the open text found by T3.3 is RIACS-TR-94-13, which is the D018 row; one text per work, so it stays on D018 and this Supercomputing '94 version (no open copy found) is read from metadata."
+  },
+  {
+   "id": "D021",
+   "title": "An Efficient Block-Oriented Approach to Parallel Sparse Cholesky Factorization",
+   "authors": "Edward Rothberg, Anoop Gupta",
+   "venue": "SIAM Journal on Scientific Computing 15(6): 1413-1439",
+   "year": 1994,
+   "cites": 39,
+   "doi": "10.1137/0915085",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1137/0915085",
+    "https://dblp.org/rec/journals/siamsc/RothbergG94"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath"
+   ],
+   "note": "Journal version of the Supercomputing '93 paper (separate row) 2026-12-05: the open text found by T3.3 is Stanford report STAN-CS-92-1438 (July 1992), a technical-report version of both D012 and this article; one text per work, so it stays on D012 (the conference version, nearest in date) and this SISC article (no open copy found) is read from metadata."
+  },
+  {
+   "id": "D022",
+   "title": "The Effects of Latency, Occupancy, and Bandwidth in Distributed Shared Memory Multiprocessors",
+   "authors": "Chris Holt, Mark Heinrich, Jaswinder Pal Singh, Edward Rothberg, John Hennessy",
+   "venue": "Stanford University Technical Report CSL-TR-95-660, January 1995",
+   "year": 1995,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://csl.cs.ucf.edu/~heinrich/papers/Effects.pdf"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "coauthor-homepage",
+    "semanticscholar"
+   ],
+   "note": "Listed on Mark Heinrich's homepage (csl.cs.ucf.edu/~heinrich, 'C. Holt, M. Heinrich, J.P. Singh, et al.') as CSL-TR-95-660, January 1995; the full author list is from Semantic Scholar (CorpusId 1972400) and from the PDF's title page, which reads 'The Effects of Latency and Occupancy in Distributed Shared Memory Multiprocessors ... (submitted to JPDC, also Stanford University Technical Report CSL-TR-95-660)'. Semantic Scholar's 2011 record of that title (CorpusId 14908451) is the same PDF and is not listed. The 2003 IEEE Trans. Computers article is a later, separate work."
+  },
+  {
+   "id": "D023",
+   "title": "Efficient Parallel Sparse Cholesky Factorization",
+   "authors": "Edward Rothberg, Robert Schreiber",
+   "venue": "Proceedings of the Seventh SIAM Conference on Parallel Processing for Scientific Computing (San Francisco, CA, February 15-17, 1995), D. H. Bailey et al. (eds.), SIAM: 407-412",
+   "year": 1995,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.osti.gov/biblio/125543",
+    "https://dblp.org/rec/conf/ppsc/RothbergS95"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "osti",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "zbMATH 0836.65033; OSTI 125543: Rothberg at Silicon Graphics, Inc., Mountain View, CA; Schreiber at NASA Ames Research Center"
+  },
+  {
+   "id": "D024",
+   "title": "Alternatives for Solving Sparse Triangular Systems on Distributed-Memory Multiprocessors",
+   "authors": "Edward Rothberg",
+   "venue": "Parallel Computing 21(7): 1121-1136",
+   "year": 1995,
+   "cites": 7,
+   "doi": "10.1016/0167-8191(95)00003-7",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1016/0167-8191(95)00003-7",
+    "https://dblp.org/rec/journals/pc/Rothberg95"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D025",
+   "title": "Asymptotic Experimental Analysis for the Held-Karp Traveling Salesman Bound",
+   "authors": "David S. Johnson, Lyle A. McGeoch, Edward E. Rothberg",
+   "venue": "SODA '96: Proceedings of the Seventh Annual ACM-SIAM Symposium on Discrete Algorithms (Atlanta, GA, January 28-30, 1996): 341-350",
+   "year": 1996,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://dl.acm.org/citation.cfm?id=313852.314081",
+    "https://www.osti.gov/biblio/416817",
+    "https://dblp.org/rec/conf/soda/JohnsonMR96",
+    "http://web.archive.org/web/20110516230233id_/http://www.research.att.com/~dsj/papers/HKsoda.pdf"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "osti",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "DBLP lists it under pid 15/5276 'Edward E. Rothberg'. Same person: OSTI 416817 gives 'Rothberg, E E [Silicon Graphics, Mountain View, CA]', the affiliation OSTI 125543 and 343676 give him in 1995-1998; zbMATH 0845.90123 (author rothberg.e-e)."
+  },
+  {
+   "id": "D026",
+   "title": "Gigaflops in linear programming",
+   "authors": "Irvin J. Lustig, Edward Rothberg",
+   "venue": "Operations Research Letters 18(4): 157-165",
+   "year": 1996,
+   "cites": 23,
+   "doi": "10.1016/0167-6377(96)83270-6",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1016/0167-6377(96)83270-6",
+    "https://dblp.org/rec/journals/orl/LustigR96"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D027",
+   "title": "Performance of Panel and Block Approaches to Sparse Cholesky Factorization on the iPSC/860 and Paragon Multicomputers",
+   "authors": "Edward Rothberg",
+   "venue": "SIAM Journal on Scientific Computing 17(3): 699-713",
+   "year": 1996,
+   "cites": 28,
+   "doi": "10.1137/s106482759426715x",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1137/s106482759426715x",
+    "https://dblp.org/rec/journals/siamsc/Rothberg96"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath"
+   ],
+   "note": "Journal version of the SHPCC-94 paper (separate row); Semantic Scholar merges the two into one record (CorpusId 19085943)"
+  },
+  {
+   "id": "D028",
+   "title": "Solving Multistage Stochastic Programs with Tree Dissection",
+   "authors": "Adam Berger, John Mulvey, Ed Rothberg, Robert Vanderbei",
+   "venue": "Manuscript; Robert Vanderbei's publications page lists it as 'Solving Multistage Stochastic Programs Using Tree Dissection. SIAM Journal on Optimization, 1996. To appear.'",
+   "year": 1996,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://vanderbei.princeton.edu/ps/treedissectionfullpaper.pdf"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "coauthor-homepage",
+    "semanticscholar"
+   ],
+   "note": "Title and authors from the PDF's first page; its address block gives Rothberg's affiliation as Silicon Graphics Inc. No SIAM J. Optim. DOI was found in Crossref (title search), so no journal publication is recorded. Year from Vanderbei's page; the manuscript's latest reference is from 1994. Semantic Scholar's year 1991 (CorpusId 16451358) comes from the '1991 Mathematics Subject Classification' line, not a date."
+  },
+  {
+   "id": "D029",
+   "title": "Effective Sparse Matrix Ordering: Just Around the BEND",
+   "authors": "Bruce Hendrickson, Edward Rothberg",
+   "venue": "Proceedings of the Eighth SIAM Conference on Parallel Processing for Scientific Computing (Minneapolis, MN, March 14-17, 1997); Sandia report SAND-97-0176C",
+   "year": 1997,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.osti.gov/biblio/448063",
+    "https://www.osti.gov/servlets/purl/448063",
+    "https://dblp.org/rec/conf/ppsc/HendricksonR97",
+    "http://web.archive.org/web/20130315200037id_/http://www.sandia.gov/~bahendr/papers/bend.ps"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "osti",
+    "semanticscholar"
+   ],
+   "note": "OSTI 448063 (SAND-97-0176C; CONF-970342-3; dated 1997-02-01; full text held by OSTI)"
+  },
+  {
+   "id": "D030",
+   "title": "Improving the Run Time and Quality of Nested Dissection Ordering",
+   "authors": "Bruce Hendrickson, Edward Rothberg",
+   "venue": "SIAM Journal on Scientific Computing 20(2): 468-489",
+   "year": 1998,
+   "cites": 64,
+   "doi": "10.1137/s1064827596300656",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1137/s1064827596300656",
+    "https://www.osti.gov/biblio/343676",
+    "https://dblp.org/rec/journals/siamsc/HendricksonR98",
+    "http://web.archive.org/web/20130315200031id_/http://www.sandia.gov/~bahendr/papers/reorder.ps"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "osti",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "OSTI 343676: Hendrickson at Sandia, Rothberg at Silicon Graphics, Inc., Mountain View, CA. zbMATH dates it 1999; DBLP and Crossref give 1998."
+  },
+  {
+   "id": "D031",
+   "title": "Node Selection Strategies for Bottom-Up Sparse Matrix Ordering",
+   "authors": "Edward Rothberg, Stanley C. Eisenstat",
+   "venue": "SIAM Journal on Matrix Analysis and Applications 19(3): 682-695",
+   "year": 1998,
+   "cites": 31,
+   "doi": "10.1137/s0895479896302692",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1137/s0895479896302692",
+    "https://dblp.org/rec/journals/siammax/RothbergE98"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D032",
+   "title": "Sparse Matrix Ordering Methods for Interior Point Linear Programming",
+   "authors": "Edward Rothberg, Bruce Hendrickson",
+   "venue": "INFORMS Journal on Computing 10(1): 107-113",
+   "year": 1998,
+   "cites": 12,
+   "doi": "10.1287/ijoc.10.1.107",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1287/ijoc.10.1.107",
+    "https://dblp.org/rec/journals/informs/RothbergH98",
+    "http://web.archive.org/web/20130315200035id_/http://www.sandia.gov/~bahendr/papers/LP.ps"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D033",
+   "title": "Efficient Methods for Out-of-Core Sparse Cholesky Factorization",
+   "authors": "Edward Rothberg, Robert Schreiber",
+   "venue": "SIAM Journal on Scientific Computing 21(1): 129-144",
+   "year": 1999,
+   "cites": 25,
+   "doi": "10.1137/s1064827597322975",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1137/s1064827597322975",
+    "https://dblp.org/rec/journals/siamsc/RothbergS99"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D034",
+   "title": "Performance-Related Characteristics of Scientific and Engineering Applications",
+   "authors": "John McCalpin, Edward Rothberg",
+   "venue": "Silicon Graphics, Inc., Mountain View, CA",
+   "year": 1999,
+   "cites": null,
+   "doi": "10.13140/rg.2.1.2442.9925",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.13140/RG.2.1.2442.9925"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "datacite"
+   ],
+   "note": "DataCite record of a ResearchGate upload (DOI registered 2015-07-23; publisher 'Silicon Graphics, Inc., Mountain View, CA'; issued 1999; type Other). Not read (ResearchGate not fetched). Not in DBLP, Crossref or Semantic Scholar's author list."
+  },
+  {
+   "id": "D035",
+   "title": "MIP: Theory and Practice — Closing the Gap",
+   "authors": "Robert E. Bixby, Mary Fenelon, Zonghao Gu, Edward Rothberg, Roland Wunderling",
+   "venue": "System Modelling and Optimization: Methods, Theory and Applications (19th IFIP TC7 Conference, Cambridge, UK, July 12-16, 1999), M. J. D. Powell et al. (eds.), IFIP 46, Kluwer: 19-49",
+   "year": 2000,
+   "cites": 128,
+   "doi": "10.1007/978-0-387-35514-6_2",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/978-0-387-35514-6_2",
+    "https://miplib2010.zib.de/miplib2003/paper/bixbyfenelongurothbergwunderling2000.pdf",
+    "https://dblp.org/rec/conf/ifip7/BixbyFGRW99"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar",
+    "scholar-coauthor"
+   ],
+   "note": "Springer chapter page: all five authors at ILOG CPLEX Division, 889 Alder Avenue, Incline Village, NV, Bixby also Rice University; pages 19-49 (Springer, Crossref, zbMATH 0986.90025; DBLP says 19-50). On Zonghao Gu's Google Scholar profile (MO6iyD8AAAAJ) as 'MIP: Theory and practice—closing the gap' (1999, 416 Scholar citations), with a second row and an affiliation-line row marked dup_of this row. Audit 2026-12-04: an open preprint is at miplib2010.zib.de (added to urls); its first page gives the title and the five authors with the ILOG CPLEX Division address (Bixby also Rice University)."
+  },
+  {
+   "id": "D036",
+   "title": "Mip: Theory and practice closing the gap, in 'System Modelling and Optimization: Methods, Theory and Applications'",
+   "authors": "RE Bixby, M Fenelon, Z Gu, E Rothberg, R Wunderling",
+   "venue": "19th IFIP TC7 conference on system modelling and optimization, IFIP…, 2000",
+   "year": 2000,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "conference",
+   "dup_of": "D035",
+   "sources": [
+    "scholar-coauthor"
+   ],
+   "note": "Second Google Scholar row for the same chapter on Zonghao Gu's profile (MO6iyD8AAAAJ; 31 Scholar citations)"
+  },
+  {
+   "id": "D037",
+   "title": "Integrating mixed integer programming and local search: A case study on job-shop scheduling problems",
+   "authors": "Emilie Danna, Edward Rothberg, Claude Le Pape",
+   "venue": "CPAIOR '03: Fifth International Workshop on Integration of AI and OR Techniques in … (as truncated on Google Scholar)",
+   "year": 2003,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "http://web.archive.org/web/20040825232550id_/http://www.crt.umontreal.ca:80/cpaior/article-danna-36.pdf"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "scholar-coauthor",
+    "semanticscholar"
+   ],
+   "note": "On Emilie Danna's Google Scholar profile (QCGfIzYAAAAJ; venue shown truncated as 'Fifth international workshop on integration of AI and or techniques in…', 2003, 42 Scholar citations); Semantic Scholar CorpusId 18783159 titles it 'CPAIOR ’03 Integrating Mixed Integer Programming and Local Search: A Case Study on Job-Shop Scheduling Problems'. No DOI, no DBLP record; no open copy located in this harvest."
+  },
+  {
+   "id": "D038",
+   "title": "Latency, Occupancy, and Bandwidth in DSM Multiprocessors: A Performance Evaluation",
+   "authors": "Mainak Chaudhuri, Mark A. Heinrich, Chris Holt, Jaswinder Pal Singh, Edward Rothberg, John L. Hennessy",
+   "venue": "IEEE Transactions on Computers 52(7): 862-880",
+   "year": 2003,
+   "cites": 12,
+   "doi": "10.1109/tc.2003.1214336",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1109/tc.2003.1214336",
+    "http://doi.ieeecomputersociety.org/10.1109/TC.2003.1214336",
+    "http://csl.cs.ucf.edu/~heinrich/papers/occupancy_preprint.pdf",
+    "https://dblp.org/rec/journals/tc/ChaudhuriHHSRH03"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "coauthor-homepage",
+    "semanticscholar"
+   ],
+   "note": "Preprint PDF linked from Mark Heinrich's homepage"
+  },
+  {
+   "id": "D039",
+   "title": "Mixed-Integer Programming: A Progress Report",
+   "authors": "Robert E. Bixby, Mary Fenelon, Zonghao Gu, Edward Rothberg, Roland Wunderling",
+   "venue": "The Sharpest Cut: The Impact of Manfred Padberg and His Work (M. Grötschel, ed.), MPS/SIAM Series on Optimization 4: 309-325",
+   "year": 2004,
+   "cites": 73,
+   "doi": "10.1137/1.9780898718805.ch18",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1137/1.9780898718805.ch18",
+    "https://dblp.org/rec/books/siam/04/BixbyFGRW04"
+   ],
+   "kind": "chapter",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar",
+    "scholar-coauthor"
+   ],
+   "note": "zbMATH 1152.90542 (papers from the workshop for Padberg's 60th birthday, Berlin, October 2001). On Zonghao Gu's Google Scholar profile with 169 Scholar citations."
+  },
+  {
+   "id": "D040",
+   "title": "Exploring relaxation induced neighborhoods to improve MIP solutions",
+   "authors": "Emilie Danna, Edward Rothberg, Claude Le Pape",
+   "venue": "Mathematical Programming 102(1): 71-90",
+   "year": 2005,
+   "cites": 416,
+   "doi": "10.1007/s10107-004-0518-7",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s10107-004-0518-7",
+    "https://dblp.org/rec/journals/mp/DannaRP05"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar",
+    "scholar-coauthor"
+   ],
+   "note": "Online 2004-05-21, issue 2005-01 (Crossref). On Emilie Danna's Google Scholar profile with 795 Scholar citations."
+  },
+  {
+   "id": "D041",
+   "title": "Progress in computational mixed integer programming—A look back from the other side of the tipping point",
+   "authors": "Robert E. Bixby, Edward Rothberg",
+   "venue": "Annals of Operations Research 149(1): 37-41",
+   "year": 2007,
+   "cites": 153,
+   "doi": "10.1007/s10479-006-0091-y",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1007/s10479-006-0091-y",
+    "https://dblp.org/rec/journals/anor/BixbyR07"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D042",
+   "title": "An Evolutionary Algorithm for Polishing Mixed Integer Programming Solutions",
+   "authors": "Edward Rothberg",
+   "venue": "INFORMS Journal on Computing 19(4): 534-541",
+   "year": 2007,
+   "cites": 127,
+   "doi": "10.1287/ijoc.1060.0189",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1287/ijoc.1060.0189",
+    "https://dblp.org/rec/journals/informs/Rothberg07"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar"
+   ]
+  },
+  {
+   "id": "D043",
+   "title": "Gurobi optimization",
+   "authors": "R Bixby, Z Gu, E Rothberg",
+   "venue": "ed, 2010 (as shown on Google Scholar)",
+   "year": 2010,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "other",
+   "dup_of": "D044",
+   "sources": [
+    "scholar-coauthor"
+   ],
+   "note": "Google Scholar citation stub on Zonghao Gu's profile (MO6iyD8AAAAJ; 10 Scholar citations) collecting citations of the Gurobi software; grouped with the reference-manual row, the nearest listed item"
+  },
+  {
+   "id": "D044",
+   "title": "Gurobi optimizer reference manual, version 5.0",
+   "authors": "Z. Gu, E. Rothberg, R. Bixby",
+   "venue": "Gurobi Optimization Inc., Houston, USA (as listed on Google Scholar)",
+   "year": 2012,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "other",
+   "dup_of": null,
+   "sources": [
+    "scholar-coauthor"
+   ],
+   "note": "Software documentation credited to Gu, Rothberg and Bixby on Zonghao Gu's Google Scholar profile (32 Scholar citations); no copy of the 5.0 manual was fetched"
+  },
+  {
+   "id": "D045",
+   "title": "Initial Basis Selection for LP Crossover",
+   "authors": "Christopher Maes, Edward Rothberg, Zonghao Gu, Robert Bixby",
+   "venue": "Talk slides, Sparse Days, CERFACS, Toulouse, France, June 6, 2014 (Gurobi Optimization)",
+   "year": 2014,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://cerfacs.fr/wp-content/uploads/2016/01/maes.pdf"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "scholar-coauthor",
+    "slides-pdf"
+   ],
+   "note": "24-slide Beamer deck; title, authors, event and date read from the first slide. On Zonghao Gu's Google Scholar profile (3 Scholar citations) with the slide URL as its venue. Maes presented; Rothberg is a co-author."
+  },
+  {
+   "id": "D046",
+   "title": "Multi-Row Presolve Reductions in Mixed Integer Programming",
+   "authors": "Tobias Achterberg, Robert E. Bixby, Zonghao Gu, Edward Rothberg, Dieter Weninger",
+   "venue": "Proceedings of the Twenty-Sixth RAMP Symposium (Hosei University, Tokyo, October 16-17, 2014): 181-196",
+   "year": 2014,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://orsj.org/ramp/wp-content/uploads/sites/9/2021/03/paper2014_4-4.pdf"
+   ],
+   "kind": "conference",
+   "dup_of": null,
+   "sources": [
+    "scholar-coauthor",
+    "semanticscholar",
+    "publisher-pdf"
+   ],
+   "note": "Title, authors and proceedings name read from the open PDF's first page (16 pages, last page numbered 196). On Zonghao Gu's Google Scholar profile (2014, 17 Scholar citations); Semantic Scholar CorpusId 212656202. A different work from the 2016/2020 'Presolve Reductions in Mixed Integer Programming'."
+  },
+  {
+   "id": "D047",
+   "title": "Presolve Reductions in Mixed Integer Programming",
+   "authors": "Tobias Achterberg, Robert E. Bixby, Zonghao Gu, Edward Rothberg, Dieter Weninger",
+   "venue": "ZIB-Report 16-44, Zuse Institute Berlin",
+   "year": 2016,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6037",
+    "https://opus4.kobv.de/opus4-zib/files/6037/Presolve.pdf",
+    "http://web.archive.org/web/20260929232315id_/https://opus4.kobv.de/opus4-zib/frontdoor/deliver/index/docId/6037/file/Presolve.pdf"
+   ],
+   "kind": "report",
+   "dup_of": null,
+   "sources": [
+    "zib-opus"
+   ],
+   "note": "ZIB OPUS docId 6037 via OAI-PMH (oai_dc and XMetaDissPlus): issued 2016-12-09, isPartOf 'ZIB-Report ; 16-44', urn:nbn:de:0297-zib-60370 (the OPUS web pages now sit behind an Anubis bot check). Report version of the 2020 INFORMS J. Comput. article (separate row)."
+  },
+  {
+   "id": "D048",
+   "title": "Presolve Reductions in Mixed Integer Programming",
+   "authors": "Tobias Achterberg, Robert E. Bixby, Zonghao Gu, Edward Rothberg, Dieter Weninger",
+   "venue": "INFORMS Journal on Computing 32(2): 473-506",
+   "year": 2020,
+   "cites": 141,
+   "doi": "10.1287/ijoc.2018.0857",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1287/ijoc.2018.0857",
+    "https://dblp.org/rec/journals/informs/AchterbergBGRW20"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "dblp",
+    "crossref",
+    "zbmath",
+    "semanticscholar",
+    "scholar-coauthor"
+   ],
+   "note": "On Zonghao Gu's Google Scholar profile with 346 Scholar citations; cited as reference [1] in his arXiv:2607.14483"
+  },
+  {
+   "id": "D049",
+   "title": "A High Performance Computing Based Market Economics Driven Neighborhood Search and Polishing Algorithm for Security Constrained Unit Commitment",
+   "authors": "Yonghong Chen, Feng Pan, Jesse Holzer, Edward Rothberg, Yaming Ma, Arun Veeramany",
+   "venue": "IEEE Transactions on Power Systems 36(1): 292-302",
+   "year": 2021,
+   "cites": 31,
+   "doi": "10.1109/tpwrs.2020.3005407",
+   "arxiv": null,
+   "urls": [
+    "https://doi.org/10.1109/tpwrs.2020.3005407"
+   ],
+   "kind": "journal",
+   "dup_of": null,
+   "sources": [
+    "crossref",
+    "semanticscholar"
+   ],
+   "note": "Crossref funder: ARPA-E HIPPO Project. Not in DBLP. Attribution rests on Semantic Scholar author 2706158 and on topic (MIP neighbourhood search and polishing) and co-authors shared with the 2022 patent; no affiliation line was read (IEEE Xplore answered with an empty page)."
+  },
+  {
+   "id": "D050",
+   "title": "Fast simultaneous feasibility testing and applications for electrical power grids",
+   "authors": "Jesse T. Holzer, Yonghong Chen, Feng Pan, Edward Rothberg",
+   "venue": "US Patent 11,418,030 (application 16/863,756; assignee Battelle Memorial Institute, Richland, WA)",
+   "year": 2022,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://patents.google.com/patent/US11418030B2/en",
+    "https://patentimages.storage.googleapis.com/80/16/a7/06668157f18a8e/US20200350762A1.pdf",
+    "https://www.osti.gov/doepatents/biblio/1925007",
+    "https://www.osti.gov/biblio/1925007",
+    "https://patentimages.storage.googleapis.com/a0/d5/0b/9c5e46787d70dd/US11418030.pdf"
+   ],
+   "kind": "patent",
+   "dup_of": null,
+   "sources": [
+    "osti",
+    "google-patents"
+   ],
+   "note": "OSTI DOE Patents 1925007: issued 2022-08-16, research organization Pacific Northwest National Laboratory, DOE contract AC05-76RL01830. Google Patents (read in the 2026-12-04 audit): inventors Jesse T. Holzer, Yonghong Chen, Feng Pan, Edward Rothberg; assignee Battelle Memorial Institute; application US 16/863,756 filed 2020-04-30, provisional 62/842,661 of 2019-05-03; pre-grant publication US 2020/0350762 A1 (2020-11-05), whose front page (a scanned image, read as an image) gives 'Edward Rothberg, Portland, OR (US)'. No affiliation is printed; attribution as for the 2021 IEEE TPWRS paper (D049) and the 2019 application (D057), which share its co-inventors."
+  },
+  {
+   "id": "D051",
+   "title": "Concurrent Crossover for PDHG",
+   "authors": "Edward Rothberg",
+   "venue": "arXiv:2510.24429 [math.OC]",
+   "year": 2025,
+   "cites": null,
+   "doi": null,
+   "arxiv": "2510.24429",
+   "urls": [
+    "https://arxiv.org/abs/2510.24429"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "arxiv",
+    "datacite",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Single-author preprint (v1 28 Oct 2025); the arXiv HTML version gives 'Affiliation: Gurobi Optimization, LLC'. DataCite DOI 10.48550/arXiv.2510.24429. No journal version found in Crossref."
+  },
+  {
+   "id": "D052",
+   "title": "Backing PDHG into a Corner",
+   "authors": "Edward Rothberg",
+   "venue": "arXiv:2511.13894 [math.OC]",
+   "year": 2025,
+   "cites": null,
+   "doi": null,
+   "arxiv": "2511.13894",
+   "urls": [
+    "https://arxiv.org/abs/2511.13894"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "arxiv",
+    "datacite",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Single-author preprint (v1 17 Nov 2025); the arXiv HTML version gives 'Affiliation: Gurobi Optimization, LLC'. DataCite DOI 10.48550/arXiv.2511.13894. No journal version found in Crossref."
+  },
+  {
+   "id": "D053",
+   "title": "Hybridizing PDHG and Interior-Point Methods",
+   "authors": "Edward Rothberg",
+   "venue": "arXiv:2603.03150 [math.OC]",
+   "year": 2026,
+   "cites": null,
+   "doi": null,
+   "arxiv": "2603.03150",
+   "urls": [
+    "https://arxiv.org/abs/2603.03150"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "arxiv",
+    "datacite",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Single-author preprint (v1 3 Mar 2026); the arXiv HTML version gives 'Affiliation: Gurobi Optimization, LLC'. DataCite DOI 10.48550/arXiv.2603.03150. No journal version found in Crossref."
+  },
+  {
+   "id": "D054",
+   "title": "Empirical Asymptotic Runtime Analysis of Linear Programming Algorithms",
+   "authors": "Edward Rothberg",
+   "venue": "arXiv:2604.16192 [math.OC]",
+   "year": 2026,
+   "cites": null,
+   "doi": null,
+   "arxiv": "2604.16192",
+   "urls": [
+    "https://arxiv.org/abs/2604.16192"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "arxiv",
+    "datacite",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Single-author preprint (v1 17 Apr 2026); the arXiv HTML version gives 'Affiliation: Gurobi Optimization, LLC'. DataCite DOI 10.48550/arXiv.2604.16192. No journal version found in Crossref."
+  },
+  {
+   "id": "D055",
+   "title": "Using a MIP Solver as a PDHG-Based MIP Heuristic",
+   "authors": "Edward Rothberg",
+   "venue": "arXiv:2607.14483 [math.OC]",
+   "year": 2026,
+   "cites": null,
+   "doi": null,
+   "arxiv": "2607.14483",
+   "urls": [
+    "https://arxiv.org/abs/2607.14483"
+   ],
+   "kind": "preprint",
+   "dup_of": null,
+   "sources": [
+    "arxiv",
+    "datacite",
+    "zbmath",
+    "semanticscholar"
+   ],
+   "note": "Single-author preprint (v1 16 Jul 2026, v2 2 Sep 2026); the arXiv HTML version gives 'Affiliation: Gurobi Optimization, LLC'. DataCite DOI 10.48550/arXiv.2607.14483. No journal version found in Crossref."
+  },
+  {
+   "id": "D056",
+   "title": "ILOG CPLEX Division 889 Alder Avenue Incline Village, NV 89451, USA and Department of Computational and Applied Mathematics",
+   "authors": "M Fenelon, E Rothberg, R Wunderling",
+   "venue": null,
+   "year": null,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [],
+   "kind": "other",
+   "dup_of": "D035",
+   "sources": [
+    "scholar-coauthor"
+   ],
+   "note": "Junk Google Scholar row on Zonghao Gu's profile: the authors' affiliation line, which matches the affiliation block of the 2000 IFIP chapter on its Springer page (ILOG CPLEX Division, 889 Alder Avenue, Incline Village, NV 89451; Rice University's Department of Computational and Applied Mathematics)"
+  },
+  {
+   "id": "D057",
+   "title": "Integrated solution techniques for security constrained unit commitment problem",
+   "authors": "Feng Pan, Jesse T. Holzer, Yonghong Chen, Edward Rothberg, Arun Veeramany",
+   "venue": "US Patent Application Publication 2019/0286993 A1 (application US 16/355,574, filed 2019-03-15; priority date 2018-03-16; published 2019-09-19)",
+   "year": 2019,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://patents.google.com/patent/US20190286993A1/en",
+    "https://patentimages.storage.googleapis.com/e2/ac/89/c3d2f413e710a1/US20190286993A1.pdf"
+   ],
+   "kind": "patent",
+   "dup_of": null,
+   "sources": [
+    "google-patents"
+   ],
+   "note": "Found in the T3.1 audit (2026-12-04) by the one web search allowed (exact name, patent sites). The front page of the publication (a scanned image, read as an image) lists the applicants and inventors Feng Pan (Sugarland, TX), Jesse T. Holzer (Kennewick, WA), Yonghong Chen (Carmel, IN), Edward Rothberg (Houston, TX) and Arun Veeramany (Richland, WA), application 16/355,574 filed 2019-03-15, and provisional applications 62/643,843 (2018-03-16) and 62/648,659 (2018-03-27); its abstract concerns solving MIP problems such as security-constrained unit commitment with concurrent solver threads that share incumbents and fixing hints. Google Patents gives the current assignees as Battelle Memorial Institute and Midcontinent Independent System Operator. The grant on the same application, US 11,894,680 B2 (2024-02-06; Google Patents page and OSTI DOE Patents 2541782), names only Pan, Holzer, Chen and Veeramany, so Rothberg is an inventor of record on the application only. No affiliation is printed; attribution as for D049 and D050 (the same co-inventors)."
+  },
+  {
+   "id": "D058",
+   "title": "Method and system for optimizing mixed integer programming solutions",
+   "authors": "Edward E. Rothberg",
+   "venue": "US Patent 8,924,341 B2 (application US 11/378,575, filed 2006-03-17; granted 2014-12-30); pre-grant publication US 2009/0228417 A1 (2009-09-10); assignee International Business Machines Corp. (ILOG S.A. on the application)",
+   "year": 2014,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://patents.google.com/patent/US8924341B2/en",
+    "https://patents.google.com/patent/US20090228417A1/en",
+    "https://patentimages.storage.googleapis.com/da/32/49/5a07c168261f2d/US20090228417A1.pdf",
+    "https://patentimages.storage.googleapis.com/c5/4f/bc/9911bb43afd4d9/US8924341.pdf"
+   ],
+   "kind": "patent",
+   "dup_of": null,
+   "sources": [
+    "google-patents"
+   ],
+   "note": "Missed by the harvest; found in the T3.1 audit (2026-12-04) as row 40 of RESOURCES.md (T1 research) and verified here: the Google Patents pages of US 8,924,341 B2 and US 2009/0228417 A1 give the sole inventor Edward E. Rothberg, application 11/378,575 (filed and priority 2006-03-17), the grant date 2014-12-30 and the original assignee International Business Machines Corp. (A1: Ilog SARL); the A1 front page (a scanned image, read as an image) gives 'Edward E. Rothberg, Palo Alto, CA (US)' and assignee ILOG S.A., Gentilly Cedex (FR). Its abstract describes the polishing algorithm of the 2007 INFORMS J. Comput. paper (D042): mutation and combination of solutions in a solution pool, each solved as a sub-MIP. The exact-name web search for 'Edward Rothberg' did not surface it, because the patent names him as Edward E. Rothberg."
+  },
+  {
+   "id": "D059",
+   "title": "Method and system for identifying conflicting constraints in mixed integer programs",
+   "authors": "Edward E. Rothberg, Roland Wunderling",
+   "venue": "US Patent 8,131,576 B2 (filed 2007-06-01, priority 2006-06-02; granted 2012-03-06); assignee International Business Machines Corp.",
+   "year": 2012,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://patents.google.com/patent/US8131576B2/en",
+    "https://patentimages.storage.googleapis.com/7c/18/f4/5e67e66e988e49/US8131576.pdf"
+   ],
+   "kind": "patent",
+   "dup_of": null,
+   "sources": [
+    "google-patents"
+   ],
+   "note": "Inventors per Google Patents: Edward E. Rothberg and Roland Wunderling. Claims methods for deciding whether a MIP model is infeasible and for finding small sets of conflicting constraints (an irreducible-infeasible-subset style conflict refiner). Not found by the harvest (Google Patents refused its fetches); found and checked by the main session on the patent page. A patent states a claimed invention, not shipped behaviour: card as practice (patent)."
+  },
+  {
+   "id": "H001",
+   "title": "Parallelism in Linear and Mixed Integer Programming (slides)",
+   "authors": "Edward Rothberg",
+   "venue": "Simons Institute workshop 'Parallel and Distributed Algorithms for Inference and Optimization', Berkeley, 24 October 2013 (slides)",
+   "year": 2013,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://simons.berkeley.edu/sites/default/files/docs/825/rothbergslides.pdf"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "web"
+   ],
+   "note": "Slide deck of the recorded talk T001, linked from the Simons talk page; his own voice. T1 note 02 cited slides 35-36."
+  },
+  {
+   "id": "T001",
+   "title": "Parallelism in Linear and Mixed Integer Programming",
+   "authors": "Edward Rothberg",
+   "venue": "Simons Institute for the Theory of Computing, workshop 'Parallel and Distributed Algorithms for Inference and Optimization', Berkeley (recorded talk)",
+   "year": 2013,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.youtube.com/watch?v=PhEhQhGDCvs",
+    "http://simons.berkeley.edu/talks/ed-rothberg-2013-10-24"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "youtube",
+    "web"
+   ],
+   "note": "Workshop talk, about 58 minutes, given 24 October 2013, uploaded 2013-10-28 by the Simons Institute; the description names 'Ed Rothberg, Gurobi Optimization'. The video has uploaded English subtitles besides automatic captions. His voice throughout apart from questions. Slides: H001. Registered 2026-12-04 by the main session for the deep tier; speaker checked from the full YouTube metadata (uvx yt-dlp --dump-json).",
+   "talk": {
+    "captions": "manual",
+    "lang": "en",
+    "duration_s": 3460,
+    "video_id": "PhEhQhGDCvs",
+    "channel": "Simons Institute for the Theory of Computing",
+    "upload_date": "2013-10-28",
+    "retrieved": "2026-12-04"
+   }
+  },
+  {
+   "id": "T002",
+   "title": "Fireside Chat with Dr. Ed Rothberg (Gurobi Optimization CEO) and Mike Watson of Opex Analytics",
+   "authors": "Edward Rothberg (interviewed by Mike Watson)",
+   "venue": "Opex Analytics Academy session, posted by Gurobi (video interview)",
+   "year": 2019,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.youtube.com/watch?v=GM-h4RfzLUQ"
+   ],
+   "kind": "interview",
+   "dup_of": null,
+   "sources": [
+    "youtube"
+   ],
+   "note": "Interview, about 62 minutes, uploaded 2019-09-16 by Gurobi. Watson asks, Rothberg answers: only his answers are his voice. Mostly the history of optimization, where MIP fits beside AI, and future directions. Registered 2026-12-04 by the main session for the deep tier; speaker checked from the full YouTube metadata (uvx yt-dlp --dump-json).",
+   "talk": {
+    "captions": "auto",
+    "lang": "en-orig",
+    "duration_s": 3706,
+    "video_id": "GM-h4RfzLUQ",
+    "channel": "Gurobi",
+    "upload_date": "2019-09-16",
+    "retrieved": "2026-12-04"
+   }
+  },
+  {
+   "id": "T003",
+   "title": "Data Science Based Decisions: Mixed-Integer Programming",
+   "authors": "Edward Rothberg (interviewed by Rafael Knuth)",
+   "venue": "Data Science Central podcast, posted by Gurobi",
+   "year": 2019,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.youtube.com/watch?v=9GU384msb6g"
+   ],
+   "kind": "interview",
+   "dup_of": null,
+   "sources": [
+    "youtube"
+   ],
+   "note": "Podcast, about 15 minutes, uploaded 2019-11-07 by Gurobi; the description names Dr. Edward Rothberg (CEO and co-founder) as speaker and Rafael Knuth as host. History of MIP and its parallels with machine learning. Registered 2026-12-04 by the main session for the deep tier; speaker checked from the full YouTube metadata (uvx yt-dlp --dump-json).",
+   "talk": {
+    "captions": "auto",
+    "lang": "en-orig",
+    "duration_s": 903,
+    "video_id": "9GU384msb6g",
+    "channel": "Gurobi",
+    "upload_date": "2019-11-07",
+    "retrieved": "2026-12-04"
+   }
+  },
+  {
+   "id": "T004",
+   "title": "How to Exploit Parallelism in Linear Programming and Mixed-Integer Programming",
+   "authors": "Edward Rothberg",
+   "venue": "Gurobi webinar",
+   "year": 2020,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.youtube.com/watch?v=FJz1UxaMWRQ"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "youtube"
+   ],
+   "note": "Webinar, about 54 minutes, uploaded 2020-08-21 by Gurobi; the description says 'The presenter of this webinar will be Ed Rothberg, CEO and Co-Founder of Gurobi Optimization'. Parallelism in continuous optimization and in MIP, distributed computing and GPUs. The slide link in the description (gurobi.com/resource/parallelism-linear-mixed-integer-programming/) returned 404 on 2026-12-04. Product statements about Gurobi are company claims. Registered 2026-12-04 by the main session for the deep tier; speaker checked from the full YouTube metadata (uvx yt-dlp --dump-json).",
+   "talk": {
+    "captions": "auto",
+    "lang": "en-orig",
+    "duration_s": 3229,
+    "video_id": "FJz1UxaMWRQ",
+    "channel": "Gurobi",
+    "upload_date": "2020-08-21",
+    "retrieved": "2026-12-04"
+   }
+  },
+  {
+   "id": "T005",
+   "title": "Ask the Experts: Geek Out On MIP with Gurobi's R&D Leaders",
+   "authors": "Edward Rothberg, Zonghao Gu, Robert E. Bixby, Tobias Achterberg, Dan Jeffrey",
+   "venue": "Gurobi webinar (panel of Gurobi R&D leaders answering user questions)",
+   "year": 2020,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.youtube.com/watch?v=i9c-j-YwkrM",
+    "https://www.gurobi.com/resources/webinar-events/ask-the-experts-geek-out-on-mip-with-gurobis-rd-leaders"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "youtube",
+    "web"
+   ],
+   "note": "Panel webinar, about 73 minutes, uploaded 2020-07-15 by Gurobi. Speakers per the video description: Rothberg, Gu, Bixby, Achterberg and Jeffrey; captions do not name speakers. Only passages the context attributes to him are his voice; the rest is Gurobi team history and practice (team). Also carded as T003 in Tobias Achterberg's folder (milp-team). Registered 2026-12-04 by the main session for the deep tier; speaker checked from the full YouTube metadata (uvx yt-dlp --dump-json).",
+   "talk": {
+    "captions": "auto",
+    "lang": "en-orig",
+    "duration_s": 4379,
+    "video_id": "i9c-j-YwkrM",
+    "channel": "Gurobi",
+    "upload_date": "2020-07-15",
+    "retrieved": "2026-12-04"
+   }
+  },
+  {
+   "id": "T006",
+   "title": "Boost Profitability and Efficiency with Mathematical Optimization",
+   "authors": "Edward Rothberg, Mike Gualtieri",
+   "venue": "Gurobi webinar on the Forrester Mathematical Optimization Financial Services Study",
+   "year": 2021,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.youtube.com/watch?v=tXO0Lc4he_w"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "youtube"
+   ],
+   "note": "Webinar, about 43 minutes, uploaded 2021-12-10 by Gurobi; speakers per the description: Ed Rothberg (CEO and co-founder) and Mike Gualtieri (Forrester). Business topic; only his passages are his voice, study figures are Forrester's. Registered 2026-12-04 by the main session for the deep tier; speaker checked from the full YouTube metadata (uvx yt-dlp --dump-json).",
+   "talk": {
+    "captions": "auto",
+    "lang": "en-orig",
+    "duration_s": 2565,
+    "video_id": "tXO0Lc4he_w",
+    "channel": "Gurobi",
+    "upload_date": "2021-12-10",
+    "retrieved": "2026-12-04"
+   }
+  },
+  {
+   "id": "T007",
+   "title": "New Options for Solving Giant LPs",
+   "authors": "Edward Rothberg",
+   "venue": "Gurobi webinar",
+   "year": 2025,
+   "cites": null,
+   "doi": null,
+   "arxiv": null,
+   "urls": [
+    "https://www.youtube.com/watch?v=B9rKByy2ym4"
+   ],
+   "kind": "talk",
+   "dup_of": null,
+   "sources": [
+    "youtube"
+   ],
+   "note": "Webinar, about 62 minutes, uploaded 2025-03-20 by Gurobi; the description names 'Gurobi's Chief Scientist and Chairman of the Board, Dr. Ed Rothberg' as presenter, with moderated questions. First-order methods (PDHG) on GPUs versus alternatives for very large LPs. Registered 2026-12-04 by the main session for the deep tier; speaker checked from the full YouTube metadata (uvx yt-dlp --dump-json).",
+   "talk": {
+    "captions": "auto",
+    "lang": "en-orig",
+    "duration_s": 3727,
+    "video_id": "B9rKByy2ym4",
+    "channel": "Gurobi",
+    "upload_date": "2025-03-20",
+    "retrieved": "2026-12-04"
+   }
+  }
+ ]
+}

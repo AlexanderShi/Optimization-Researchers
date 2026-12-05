@@ -1,0 +1,239 @@
+[
+  {
+    "id": "D051",
+    "year": "2025",
+    "title": "Concurrent Crossover for PDHG",
+    "read_level": "full",
+    "contribution": "Proposes concurrent crossover for PDHG: CPU crossover threads are launched from intermediate PDHG iterates at a geometric ladder of residual targets and the first basic optimal solution wins, which speeds up the time to a basic solution 1.53x (CPU) and 1.24x (GPU) on a declared-biased 90-model PDHG-friendly set, after the public Mittelmann set (2.08x, 1.49x) is discounted because default Gurobi beats baseline PDHG there 5.10x and 2.75x.",
+    "problem_entry": "PDHG forces a choice between speed and accuracy and is compared with simplex and interior point at unequal accuracy; crossover fixes accuracy but is sequential and its cost depends on where PDHG stops; Andersen and Ye's early crossover, never adopted for quadratically convergent interior point, is re-examined for linearly convergent PDHG (pp. 1-2, 4).",
+    "key_idea": "Algorithm 1: each time PDHG's maximum residual falls below a target, launch a crossover thread on the CPU from the current iterate and divide the target by 10; run crossover on the main thread at the final tolerance; the first basic optimal solution terminates the rest, so no rule has to predict the switch-over point (pp. 4-5).",
+    "assumptions": "LP in standard form; simplex absolute infinity-norm tolerance 1e-6 against PDHG relative 2-norm criteria (1e-4 usual in evaluations, Gurobi 13 default 1e-6); pilot87 shows 4e-3 against 5e-18 maximum violation (pp. 2-3); basic solutions needed for reoptimization, sparsity (MIP) and conciseness (p. 3); sets: 43 public Mittelmann LPs, mostly under 10 s, and 90 mostly proprietary customer LPs where PDHG reached a basic optimal solution faster than simplex or interior point (pp. 6, 8); no correctness argument.",
+    "proof_devices": [
+      "Geometric ladder of concurrent crossover launches with first-finisher termination (Algorithm 1, pp. 4-5)",
+      "Resource plan: on a GPU machine the CPU is nearly idle, so the only costs are copying the iterate from GPU memory and CPU contention; on a CPU, a few threads reserved for crossover because PDHG saturates memory bandwidth with a modest thread count (p. 5)",
+      "Default PDHG tolerance 1e-6 chosen empirically to balance PDHG time against crossover time (p. 5)",
+      "Ladder tuned from where the winners start: extended to 1e-8 on the GPU, first rung moved to 1e-4 because loose starts rarely win (p. 8)",
+      "No determinism discussion for the race (pp. 4-5)"
+    ],
+    "experiments": "Pre-release Gurobi 13.0; AMD EPYC 7313P (16 cores, 205 GB/s; 4 cores for crossover) and GH200 (Grace 72 cores, H100 96 GB HBM); all GPU-CPU comparisons on the GH200 with speed ratios (PDHG 25x and 11x, crossover 30%); 1 h limit; shifted geometric mean, 1 s shift; 10% win/loss. Mittelmann: 2.08x CPU (29/2), 1.49x GPU (19/3), losses from thread contention; default concurrent LP 5.10x and 2.75x over baseline PDHG. Friendly set: default 1.32 (CPU) and 0.33 (GPU) against PDHG; concurrent crossover 1.53x CPU (46/15), 1.20x and 1.24x GPU. Winning-start histograms. No seeds, no per-model table (pp. 5-9).",
+    "positioning": "Continues PDLP and its GPU implementations (p. 1); restates Andersen-Ye, Ge-Wang-Xiong-Ye, feasibility polishing and Liu-Lu with reasons (pp. 4, 9); corrects the narrative that PDHG wins because GPUs are massively parallel: the bottleneck is memory bandwidth (p. 9).",
+    "writing": "One question in the abstract answered in the conclusion; headline number with its caveat ('Measuring the impact presents a bit of a challenge', p. 2); an objection raised against himself (Table 2) and the scope narrowed in plain words (pp. 7-8); surprises explained on the spot (pp. 6-8); his own unsuccessful corner experiment named (p. 9).",
+    "limits_future": "Public set cannot show practical impact (p. 7); friendly set proprietary and 'very biased' (pp. 6, 8); integration into the concurrent LP left out (pp. 7-8); crossover tuned for interior point may not suit low-accuracy starts (p. 9). Future: GPU-suited crossover, PDHG iterates ending nearer a corner, high-bandwidth CPUs (p. 9). Not reported: per-model data, variability, determinism of the race.",
+    "method_links": [
+      {"method": "Method 1", "relation": "evidence", "note": "The default concurrent LP is measured against the same PDHG baseline (5.10x, 2.75x); the public set is discounted for that reason and a subset built where PDHG is the user's best option; all GPU-CPU comparisons on one machine with component speed ratios.", "pages": "pp. 6-8"},
+      {"method": "Method 2", "relation": "evidence", "note": "The set follows a stated question (help where the alternatives are less effective), with a written selection rule, declared bias ('very biased'), stated provenance (proprietary) and a caveat on the Gurobi version used to select it.", "pages": "pp. 6, 8"},
+      {"method": "Method 5", "relation": "evidence", "note": "Equal accuracy by construction: every method ends at a basic optimal solution; tolerance regimes and the pilot87 gap (4e-3 against 5e-18) are set out first.", "pages": "pp. 1-3"},
+      {"method": "Method 3", "relation": "evidence", "note": "Step 4 only: the scope comes from crossover's growing sequential share; losses traced to thread contention and PDHG speed to memory bandwidth. No ceiling computed before building.", "pages": "pp. 2, 6-7, 9"},
+      {"method": "Method 6", "relation": "variant", "note": "A race replaces the per-model trial window: all candidate switch points run and the first finisher wins; rungs are trimmed by where winners came from. Unlike H1, determinism is not discussed.", "pages": "pp. 4-5, 8"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Race on the resource the main engine leaves idle, and price the contention", "evidence": "Crossover threads run on the CPU that GPU PDHG leaves nearly idle; on CPU-only machines threads are reserved and the losses from contention are reported and explained.", "pages": "pp. 5-7"},
+      {"pattern": "Stop the upstream phase where the downstream phase needs it", "evidence": "The default PDHG tolerance is set to balance PDHG and crossover time; histograms of winning start violations show how much accuracy crossover needs per platform and set.", "pages": "pp. 5, 7-8"}
+    ],
+    "transferable": [
+      "Before claiming a gain over the family baseline, tabulate the product default's gain over the same baseline; if the default is far ahead, move to a subset where the family wins, chosen by a written rule, and declare its bias (pp. 7-8).",
+      "Replace a model-dependent switch-over tolerance by a geometric ladder of concurrent launches (target times 0.1) and stop all threads when one finishes (pp. 4-5).",
+      "Log which rung wins on each model and drop rungs that rarely win (pp. 7-8).",
+      "When a superset strategy whose main thread equals the baseline loses on some models, look for resource contention before blaming the algorithm (pp. 6-7).",
+      "Run CPU-versus-GPU comparisons on one machine and give per-component speed ratios so that readers can rescale (p. 6).",
+      "Test a 'massively parallel' explanation by finding the binding resource: how many cores saturate memory bandwidth (p. 9)."
+    ],
+    "coauthors": "None: sole author, Gurobi Optimization, LLC (p. 1). Thanked for comments: Tobias Achterberg, Haihao Lu, Robert Luce, David Torres Sanchez (p. 10).",
+    "quotes": [
+      {"text": "If all we have done is close a portion of the sizable performance gap to the default approach, then we are not really evaluating the practical impact of the approach.", "page": 7},
+      {"text": "The intent of studying this (very biased) set is avoid situations where you can reliably beat PDHG by simply not using PDHG.", "page": 8}
+    ]
+  },
+  {
+    "id": "D052",
+    "year": "2025",
+    "title": "Backing PDHG into a Corner",
+    "read_level": "full",
+    "contribution": "Adapts the interior-point push to a corner of the optimal face to PDHG (fix variables by reduced-cost sign, random positive objective, restart from the current iterate, stop when the primal residual recovers); on the 54 of 63 selected models that finish, crossover primal pushes fall 200-fold and crossover time by 88%, but the extra PDHG iterations (3.96x) make about 80% of models slower (geometric mean 2.07x), with a side finding that PDHG does well on models with large optimal faces.",
+    "problem_entry": "Crossover after PDHG is sequential and sometimes dwarfs the PDHG solve; besides accuracy, the number of push steps drives its cost; of the two causes of expensive crossover (many primal superbasics, trouble needing long cleanup) the first is chosen as the one a PDHG change can reach (pp. 1, 4).",
+    "key_idea": "Algorithm 1: build a secondary model that fixes lb_j = x_j where z_j < -eps and ub_j = x_j where z_j > eps (rows with non-trivial duals become equalities), replace the objective by Uniform([0,1]^n) and continue PDHG from (x, 0, c), so the iterate moves towards a corner of the optimal face while the start stays 'feasible' (pp. 4-5).",
+    "assumptions": "LP in standard form with implicit inequalities and bounds (p. 2); large optimal faces (more off-bound variables than a basis holds) (p. 4); push-count estimates p - m and m - d, 'only estimates, with some obvious flaws' (p. 4); test rule: variables both off bounds and with reduced cost below 1e-6 at least max(2m, 100,000), 63 models (p. 7); the corner model is 'likely (but not guaranteed)' to have an equally accurate solution (p. 11).",
+    "proof_devices": [
+      "Objective identity b'y + x'z used to fix variables so that every compatible feasible x has the same objective (pp. 2, 4-5)",
+      "Corner push model with bounds fixed by reduced-cost sign, rows turned to equalities, random positive objective, restart from the current x (Algorithm 1, p. 5)",
+      "Termination on the primal residual only, after at least 100 iterations, since dual convergence is not needed (p. 6)",
+      "Cheap push-count estimate (p - m primal, m - d dual) used as test-set rule and as an on-the-fly switch (pp. 4, 7)",
+      "Crossover phase model: basis construction, dual push, primal push, cleanup; one pivot per superbasic; Gurobi default dual pushes first (pp. 3-4)",
+      "Proposed concurrent crossover before and after the corner push to avoid paying where it does not help (p. 11)"
+    ],
+    "experiments": "Gurobi 13.0 on a GH200 (Grace 72 cores, H100); 1 h limit; shifted geometric mean, 1 s shift; 10% win/loss (p. 7). Set placement: PDHG (GPU) against interior point (CPU), both with crossover, 1.97x on the 63 focused models (46/13) and 1.02x on 64 generic hard models with stated pro-PDHG bias (23/31) (pp. 7-8). Corner push on 54 finishing models (9 time-outs): push ratio 0.005, crossover time 0.12 (one outlier explained), PDHG iterations 3.96x, total 2.07x slower, about 20% faster; datt256 87.1x, rmine25 2.9x, woodlands09 2.7x (pp. 8-10). Baseline is PDHG plus crossover without the push; the default concurrent LP is not run. No seeds.",
+    "positioning": "Follows up his D051 and adapts Ge, Wang, Xiong and Ye's interior-point smart crossover (pp. 1, 4-5); contrasts interior point (centre of the optimal face, insensitive to objective changes) with PDHG (pp. 4, 8, 10); offers large optimal faces as an explanation of where PDHG wins (p. 8).",
+    "writing": "Negative result stated in the introduction (p. 2); two 'simple questions' answered 'a resounding yes' and 'a more cautious maybe' (pp. 11-12); surprises flagged ('well beyond our expectations', p. 2; 'To our surprise', p. 8); conversational register (p. 7); a side finding promoted to the conclusion with its caveat (p. 12).",
+    "limits_future": "About 80% of models slower; 'can not be applied blindly' (p. 10); 9 of 63 time-outs (p. 8); presolving the corner model fails under absolute tolerances (pp. 10-11); smaller objective terms do not help (p. 11); dual-side pushes have less scope (p. 11). Future: concurrent crossover around the push (p. 11). Not reported: the 63 models (three public ones named), per-model tables, variability.",
+    "method_links": [
+      {"method": "Method 3", "relation": "evidence", "note": "The expensive phase is split by cause and the reachable cause chosen; a cheap estimate (p - m) bounds the possible push reduction and admits only models with scope.", "pages": "pp. 4, 7"},
+      {"method": "Method 3", "relation": "variant", "note": "The scope estimate bounds only the benefit side; the cost of the extra PDHG iterations (3.96x), not bounded first, decided the outcome (2.07x slower overall).", "pages": "pp. 2, 9-10"},
+      {"method": "Method 2", "relation": "evidence", "note": "Written selection rule built from a predictor available during the solve rather than from logs; the comparison set's pro-PDHG bias stated.", "pages": "pp. 7-8"},
+      {"method": "Method 6", "relation": "evidence", "note": "Designed to be decided per model on the fly; 'can not be applied blindly'; a concurrent fallback is proposed so the step costs nothing where it does not pay.", "pages": "pp. 7, 10-11"},
+      {"method": "Method 1", "relation": "variant", "note": "Judged only against its own family (PDHG plus crossover without the push); the interior-point comparison only characterises the set; the default concurrent LP is not run.", "pages": "pp. 7-10"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "One cheap predictor as both the test-set rule and the run-time switch", "evidence": "The push-count estimate selects the 63 test models and is meant to decide per model, during the solve, whether to apply the corner push.", "pages": "pp. 4, 7"},
+      {"pattern": "Stop the upstream phase where the downstream phase needs it", "evidence": "The corner-push solve stops when the primal residual regains the original tolerance, since crossover only needs the primal point; dual convergence is skipped.", "pages": "p. 6"},
+      {"pattern": "Record the expectation, report the surprise", "evidence": "PDHG iteration growth 'well beyond our expectations'; PDHG's strong showing on the focused set reported 'To our surprise' and turned into a hypothesis.", "pages": "pp. 2, 8"}
+    ],
+    "transferable": [
+      "Estimate crossover pushes from any candidate point (p - m primal, m - d dual) and use the estimate both to select test models and to decide per model whether to act (pp. 4, 7).",
+      "To move a non-basic optimal point to a corner, fix variables with clearly signed reduced costs at their current values, turn rows with non-trivial duals into equalities, replace the objective by a random positive vector and restart from the current x (p. 5).",
+      "Stop an auxiliary solve on the quantity the next phase uses (primal residual back to the original tolerance, at least 100 iterations), not on full convergence (p. 6).",
+      "Show what is peculiar about a focused set by running the same comparison on a generic hard set with its bias named (p. 8).",
+      "Price benefit and cost per model before the total: push ratio, crossover-time ratio, iteration-cost ratio, total-time ratio (pp. 8-10).",
+      "Hedge an inconsistent step with a concurrent fallback launched before it (p. 11)."
+    ],
+    "coauthors": "None: sole author, Gurobi Optimization, LLC (p. 1). Thanked: Robert Luce and David Torres Sanchez (p. 12).",
+    "quotes": [
+      {"text": "For around 80% of the models in our test set, the increase in PDHG iteration cost overwhelmed the reduction in crossover cost on our test platforms.", "page": 2},
+      {"text": "While we could identify such models a posteriori, by examining log files, our interest is in practical methods that can decide whether to apply a corner push on the fly, so we use our primal push count estimate to make the choice instead.", "page": 7}
+    ]
+  },
+  {
+    "id": "D053",
+    "year": "2026",
+    "title": "Hybridizing PDHG and Interior-Point Methods",
+    "read_level": "full",
+    "contribution": "Warm-starts Gurobi's interior-point solver from a loose PDHG solution through a cheap centring construction in the scaled model; about 85% of the LPs presented are solved (43 public, 2,298 mixed), with 2-3x fewer interior-point iterations, half of them in at most 10 iterations, and violations 3-4 orders below PDHG's, while the paper reports that a cold interior-point solve is the overall winner on the public set.",
+    "problem_entry": "PDHG is fast but inaccurate; interior-point warm starting is 'notoriously difficult', but that reputation formed when reoptimizing a modified LP, not when starting from an approximate solution of the same LP; presolve and scaling enlarge violations when solutions are mapped back (pp. 1, 3-4).",
+    "key_idea": "Algorithm 1 'Centered start point': target mu = max(x'z/n, mu_min); floor x_j and z_j at alpha_min; move each pair towards x_j z_j = mu within +/- delta_max; warm-start interior point and, while its step is very small, raise alpha_min tenfold (mu_min = 1e-6, alpha_min = 1e-6, delta_max = 1e-4), all in the scaled model (pp. 4-5).",
+    "assumptions": "LP in standard form; PDHG relative 2-norm tolerances and at best linear convergence, interior point locally quadratic, simplex and crossover absolute infinity-norm 1e-6 (pp. 2-3); warm starts need near-central points, which PDHG points with x_j z_j = 0 are not (p. 4); sets: 43 public Mittelmann LPs on the GPU system, 2,298 public and customer LPs on a CPU cluster (p. 6); benefit requires PDHG much faster, a consumer needing more accuracy, and cheap interior-point iterations (p. 13).",
+    "proof_devices": [
+      "Centring construction with capped perturbation and alpha_min backoff until the first step is non-trivial (Algorithm 1, pp. 4-5)",
+      "Work in the scaled model, where a constant perturbation gives a constant rise in infinity-norm infeasibility (p. 5)",
+      "Upstream tolerance chosen per finisher: crossover from 1e-6, warm start from 1e-4 (p. 8)",
+      "Interior point invoked only if presolve did not solve the model and PDHG met its tolerance (p. 11)",
+      "Dropped: recomputing slacks after perturbation (worse convergence, p. 5); short iterative-solver interior-point run as a PDHG start (no consistent gain, p. 12)"
+    ],
+    "experiments": "Gurobi 13.0 extended; GH200 for the public set (PDHG on GPU), 8-core EPYC 4364P cluster for the broad set; 10,000 s limit; time from user model to returned solution; geometric means (p. 6). Violation = max of primal and dual infinity norms and x'z/(1+|c'x|) on the original model after undoing presolve and scaling; other metrics qualitatively similar (pp. 6-7). Table 1: PDHG 1e-4/1e-6/1e-8 and interior point: time 1.00/2.29/3.56/1.16, violation 5e-2/3e-4/1e-5/1e-8 (p. 8). Table 2: PDHG 1e-8, PDHG+crossover, hybrid, cold interior point: solved 42/42/35/42, time 3.56/2.84/2.17/1.16 (each over its own solved models), violation 1e-5/1e-10/2e-8/1e-8 (p. 9). Robustness 81-88%, iteration ratios 0.51-0.55 (from 1e-4) and 0.30-0.35 (from 1e-6); at most 10 iterations: 318 cold against 793 and 1,029 warm (pp. 11-12). Hybrid faster on 6, slower on 16 (p. 12). No seeds.",
+    "positioning": "Summarises the interior-point warm-start literature with its limits and notes no widely used solver implements it (p. 4); states that PDHG shows no significant broad-set advantage despite anecdotal wins (p. 12); treats GPU interior point as modest for now but a fast-moving target (p. 12).",
+    "writing": "Question in the abstract, conditions in the conclusion (pp. 1, 13); a design choice defended in the text ('Why did we choose this violation measure?', p. 7); hedged value judgements ('more accuracy is not necessarily better', p. 9); a dropped idea judged 'perhaps wishful thinking' (p. 12); the cold baseline's win in one line, then a symmetric anecdote count (pp. 9, 12). The introduction's 'roughly 3X' (p. 2) matches the 1e-6 start, not the 1e-4 start of Table 2 (p. 11).",
+    "limits_future": "Less robust (35 of 43; stuck starts) (p. 9); cold interior point wins overall on the public set (p. 9); how often a model meets the three conditions is unknown (p. 13); only PDHG used the GPU (p. 12). Future: GPU interior point and an almost GPU-only pipeline (p. 12).",
+    "method_links": [
+      {"method": "Method 5", "relation": "evidence", "note": "Violations on the original model after postsolve and unscaling; one maximum-violation metric matched to users and cross-checked with other metrics; runtime from the user model; accuracy needs left to the application.", "pages": "pp. 3, 6-7, 9"},
+      {"method": "Method 1", "relation": "evidence", "note": "Cold-started interior point, which users can already run, is named the overall winner and anecdotal PDHG wins are discounted; the baseline is interior point without crossover, not the concurrent default.", "pages": "pp. 9, 12"},
+      {"method": "Method 2", "relation": "evidence", "note": "A public set for comparability and a 2,298-model mixed set for robustness, each on the hardware available, with that constraint stated and agreement between sets reported.", "pages": "pp. 6, 11"},
+      {"method": "Method 3", "relation": "variant", "note": "The conditions under which the hybrid can pay are stated after building and their frequency is left open; no count was made beforehand.", "pages": "p. 13"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Convergence-order arbitrage", "evidence": "Rough work to linearly convergent PDHG, the finish to locally quadratic interior point or exact crossover; tightening PDHG is costly (3.56x at 1e-8) while interior point gains accuracy quickly near the optimum.", "pages": "pp. 3-4, 8-9"},
+      {"pattern": "Check that the target method's theory gives a variant a role before expecting a gain", "evidence": "The interior-point start for PDHG failed; centring 'plays no role that we know of in PDHG convergence arguments', so the hope was 'perhaps wishful thinking'.", "pages": "p. 12"},
+      {"pattern": "Stop the upstream phase where the downstream phase needs it", "evidence": "Crossover works best from PDHG at 1e-6, the interior-point warm start from 1e-4.", "pages": "p. 8"},
+      {"pattern": "Record the expectation, report the surprise", "evidence": "A dropped variant reported with the expectation behind it and why it was misplaced.", "pages": "p. 12"}
+    ],
+    "transferable": [
+      "Warm-start interior point from a first-order solution with Algorithm 1 (mu_min = 1e-6, alpha_min = 1e-6, delta_max = 1e-4) in the scaled model, backing off alpha_min until the first step is at least 1e-6 (pp. 4-5).",
+      "Measure accuracy as the maximum of primal and dual infinity-norm residuals and x'z/(1+|c'x|) on the original model after postsolve and unscaling, and rerun with other metrics (pp. 6-7).",
+      "Plot per-model relative runtime against maximum violation for every option, clipping extremes, to show the speed-accuracy frontier (pp. 7, 9-10).",
+      "Tune the upstream tolerance separately for each downstream finisher (p. 8).",
+      "Count the models that converge in 10 or fewer iterations beside the iteration ratio as a direct sign that a warm start helps (pp. 11-12).",
+      "Count anecdotal wins and losses with the same 10% threshold (p. 12).",
+      "End with the conditions a model must meet to benefit (p. 13)."
+    ],
+    "coauthors": "None: sole author, Gurobi Optimization, LLC (p. 1). Thanked: Haihao Lu and David Torres Sanchez (p. 13).",
+    "quotes": [
+      {"text": "Our experience is that, despite significant anecdotal wins, PDHG does not show significant advantages versus existing alternatives when considered over a broad test set, even with very loose convergence tolerances.", "page": 12},
+      {"text": "Hoping for a practical benefit was perhaps wishful thinking, and indeed our experiments did not find a consistent advantage.", "page": 12}
+    ]
+  },
+  {
+    "id": "D054",
+    "year": "2026",
+    "title": "Empirical Asymptotic Runtime Analysis of Linear Programming Algorithms",
+    "read_level": "full",
+    "contribution": "Measures how LP runtimes grow with size by fitting power laws (runtime = a*NZ^b, log-log OLS with 95% CIs and R^2) per algorithm component on six LLM-generated graded families of 100 realistic MIP-relaxation LPs, finding that PDHG grows slowest, then barrier, then simplex and crossover, with crossover exponents above PDHG's in every family with data, so that the most accurate methods scale worst.",
+    "problem_entry": "Point-in-time benchmarks cannot say what happens as models grow, and better solvers bring larger models; families similar in character but different in size are generated by an LLM to fit growth rates (pp. 1-2).",
+    "key_idea": "Fit runtime = a*NZ^b per family, algorithm and component (presolve, ordering, iterations, crossover) with nonzeros as the single size variable, an R^2 > 0.7 gate and alternative functional forms as a check (pp. 10-11).",
+    "assumptions": "LP relaxations of MIPs in six domains with integrality dropped (pp. 6-7); largest presolved instances 1.9-8.8M rows, 5.5-35.9M columns, 21.9-150.1M nonzeros (p. 9); power law with the largest exponent dominant; conditioning plausibly tied to size (p. 10); crossover theory assumes exact feasibility (p. 5); abstract-model realism checked by reading code, data realism unknown (pp. 8-9); Gurobi's library declined: support-fed and partly pathological, few large models, few families (p. 9).",
+    "proof_devices": [
+      "Log-log OLS power-law fits with 95% confidence intervals and R^2 in log space; R^2 > 0.7 taken as effective (p. 10)",
+      "Single regressor (nonzeros) after checking it is a polynomial in rows and columns, to avoid dependent regressors (p. 10)",
+      "Alternative polynomial, exponential and log fits plus raw-data plots when a fit is poor (pp. 10, 12)",
+      "Component decomposition: simplex = presolve + iterations; barrier = presolve + ordering + iterations + crossover; PDHG = presolve + iterations + crossover (p. 11)",
+      "Crossover protocol: launch only after convergence; tighten barrier tolerance (BarConvTol 1e-12) because quadratic convergence makes it cheap (pp. 5, 11)"
+    ],
+    "experiments": "Generators written by ChatGPT 5.4 Thinking from a printed prompt with realism caps (pp. 7-8); ladders from ~100 s to the largest instance two algorithms solve in 10,000 s, 100 instances per family by linear interpolation (p. 7). Gurobi 13.0 near defaults (p. 11). 8-core EPYC 4364P cluster (10,000 s limit, 50,000 s for PDHG) and a latest-generation EPYC 9575F plus RTX Pro 6000 system (8x and 40x faster) (p. 11). Fits only with at least 20 of 100 solved (p. 12). Iteration exponents: barrier R^2 > 0.92, dual simplex >= 0.81, PDHG >= 0.74 except GasNet 0.26; PDHG smallest except UnitCommit (p. 12). Presolve near-linear; crossover above PDHG iterations everywhere (pp. 13-15). Absolute comparison on three largest solved instances per family, with and without crossover, plus crossover time shares (pp. 15-18). No seeds.",
+    "positioning": "Values Mittelmann's benchmarks but calls them point-in-time (p. 2); draws on LLM modelling tools and synthetic-data research (pp. 7-8); counts his own D051-D053 among remedies that do not alter the speed-accuracy trade-off (p. 18). Its summary of D053's accuracy figures (simplex ~1e-10, metric without the gap, p. 5) differs from D053's tables, where 1e-10 is PDHG plus crossover and the metric includes the gap (D053 pp. 6, 8-9).",
+    "writing": "Result in the abstract, one trade-off sentence in the conclusion (pp. 1, 19); assumptions declared as simplifications (p. 10); expectation recorded beside the surprise ('we were expecting this to be a constant-factor effect', p. 15); full prompt printed (p. 8); data-realism limits repeated (pp. 9, 18-19).",
+    "limits_future": "Synthetic data realism unmeasured (pp. 9, 18-19); power law possibly optimistic (p. 10); missing cells where under 20 of 100 solved (pp. 12, 15); lower-order terms still matter at current sizes (pp. 15-16); cluster poor for PDHG (p. 11). Future: an objective measure of model realism; consumers to decide how much accuracy is enough (pp. 18-19). Release of generators not stated.",
+    "method_links": [
+      {"method": "Method 2", "relation": "evidence", "note": "The question (growth with size) decides the source: generated graded families instead of the support-fed library, with a written ladder rule, realism caps and the data bias stated.", "pages": "pp. 2, 7-9"},
+      {"method": "Method 3", "relation": "variant", "note": "Phase accounting projected forward: component growth exponents rather than today's shares show which phase will dominate (presolve shrinking, crossover outgrowing PDHG).", "pages": "pp. 11-15"},
+      {"method": "Method 5", "relation": "evidence", "note": "Accuracy gaps quantified; the crossover-free comparison called asymmetric (PDHG errors 4-5 orders larger); with crossover quality is equal; how much accuracy is enough left to the consumers.", "pages": "pp. 5, 16, 18"},
+      {"method": "Method 1", "relation": "evidence", "note": "Absolute comparison on a latest-generation CPU and GPU in one machine, with relative speeds stated.", "pages": "p. 11"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Growth-rate profiling by component on graded instance families", "evidence": "runtime = a*NZ^b per component and family with CIs and an R^2 gate; presolve near-linear, crossover exponents above PDHG's, ordering outgrowing barrier iterations on Fleet.", "pages": "pp. 9-15"},
+      {"pattern": "LLM-generated graded families with written realism caps", "evidence": "Prompt caps fleet size and planning horizons and requires feasibility; structure realism checked by reading code, data realism declared unknown.", "pages": "pp. 7-9"},
+      {"pattern": "Convergence-order arbitrage", "evidence": "Tightening barrier tolerances costs only a few iterations because of quadratic convergence; tightening PDHG would cost much more.", "pages": "pp. 5, 11"},
+      {"pattern": "Record the expectation, report the surprise", "evidence": "Larger crossover growth after PDHG was expected as a constant-factor effect and turned out asymptotic.", "pages": "p. 15"}
+    ],
+    "transferable": [
+      "Fit runtime = a*NZ^b by log-log OLS per algorithm component and family, report 95% CIs and R^2 in log space, treat exponents with R^2 < 0.7 as unreliable, and try other functional forms and plot raw data when a fit is poor (pp. 10-12).",
+      "Use a single size variable after checking that it is a polynomial in the others (p. 10).",
+      "Report a fit only when at least 20 of 100 instances solve (p. 12).",
+      "Build instance ladders by linear interpolation of generator inputs between a ~100 s instance and the largest instance two algorithms solve in 10,000 s, 100 per family (p. 7).",
+      "Write realism caps into the generator prompt and judge structure realism by reading the generated code, separately from data realism (pp. 7-9).",
+      "At the largest sizes, show three instances per family rather than one (p. 16).",
+      "Before crossover, tighten the barrier tolerance and launch crossover only after convergence (pp. 5, 11)."
+    ],
+    "coauthors": "None: sole author, Gurobi Optimization, LLC (p. 1). Thanked: Everett Dutton for discussions on the presentation of results (p. 19).",
+    "quotes": [
+      {"text": "Such benchmarking efforts have a significant limitation, though: they are point-in-time studies.", "page": 2},
+      {"text": "While these may help in specific instances, so far none seem to alter the fundamental calculus noted above.", "page": 18}
+    ]
+  },
+  {
+    "id": "D055",
+    "year": "2026",
+    "title": "Using a MIP Solver as a PDHG-Based MIP Heuristic",
+    "read_level": "full",
+    "contribution": "Replaces the LP solver of Gurobi 13's root cut loop with PDHG (no crossover) so that nearly all 52 existing heuristics run on low-accuracy relaxations, quantifies what is lost (degenerate moves, Gomory cuts, parallel root threads; accuracy alone 3.3% against 4.9% mean gap), and finds no aggregate gain on MIPLIB 2017 but frontier gains on about 20 of 87 models and about 10x on an airline customer (text read: arXiv v2).",
+    "problem_entry": "Low-accuracy PDHG solutions still carry information that can guide heuristics; instead of a monolithic PDHG heuristic, the whole solver is asked what happens if its LP solver is replaced by PDHG, and a phase test showing that the root finds most good solutions scopes the swap to the root cut loop (pp. 1-2, 6-7).",
+    "key_idea": "Run the root LP and its reoptimizations with PDHG (eps_rel 1e-6), keep sub-MIPs on the default LP, disable only what PDHG cannot support (degenerate moves, Gomory cuts, parallel root threads), rescale after each cut round, and let the solver's cooperating heuristics find the incumbents (pp. 5, 12-13).",
+    "assumptions": "MIP with bounds and integer variables (p. 2); PDHG solutions may ignore many pairwise-exclusion rows within tolerance and are non-basic (p. 3); valid bounds from noisy duals when all variables are boxed (pp. 10-11); invalid reduced-cost fixings tolerated in heuristic mode (p. 13); sets: MIPLIB 2017 (1,065), 87 models whose root finds a solution in 100-10,000 s, 68 for the three-way test, 12 showcases, anonymised customer models (p. 6); Gurobi 13.0 facts: 26 cut types, 52 heuristics, basic LP solutions always (pp. 5, 9).",
+    "proof_devices": [
+      "Valid bound from any dual when all variables have finite bounds (pp. 10-11)",
+      "Heuristic-mode licence: noisy reduced-cost fixings cannot yield invalid solutions because solutions are checked and discarded on violation (p. 13)",
+      "Step classification by dependence on the LP engine: less effective, slower, impossible (pp. 10-12)",
+      "Whole-matrix rescaling after each cut round; tolerance kept at 1e-6 because a 2-norm criterion at 1e-4 hides new cut violations (p. 13)",
+      "Phase quality test and reoptimization-cost ratio used for scoping (pp. 6-7, 11-12)",
+      "Degraded baseline with all PDHG-forced features off to isolate accuracy (p. 14)"
+    ],
+    "experiments": "Instrumented Gurobi 13 with PDHG option and feature switches (p. 5); baseline with concurrent root LP (Method = 4) (p. 6); 8-core EPYC 4364P (10,000 s; 50,000 s for some PDHG runs) and 64-core EPYC 9575F with RTX PRO 6000 (p. 6). Phase test by node bracket: at least 10 nodes, gaps 262% after preprocessing, 20% after one cut pass, 1.8% after the root (pp. 6-7). Reoptimization cost comparable for PDHG and dual simplex (pp. 11-12). Cumulative ablation 1.1% to 3.8% with selection caveat; degraded baseline 0.8% / 3.3% / 4.9% over 68 models (p. 14). No aggregate advantage; about 20 of 87 improve; 12 incumbent-versus-time curves; airline customer about 10x faster (pp. 15-18). No seeds.",
+    "positioning": "Builds on Kempke and Koch, Bixby and Rothberg 2007, MIPLIB 2017, RINS, PRE20 and his D052-D053 (pp. 1-4, 9, 12); argues for frontier evaluation of heuristics over set averages (p. 2); names rival routes inside Gurobi: barrier without crossover, NoRel (p. 19).",
+    "writing": "'Put simply, it poses the question' (p. 2), repeated in the conclusion (p. 19); aggregate disadvantage stated in the introduction and again before the showcases (pp. 2, 15); MIP craft as a 'lesson learned' (pp. 1, 4); untested expectation hedged (p. 15); a colleague credited for a technical point (p. 19).",
+    "limits_future": "No aggregate advantage (p. 15); three features lost (p. 12); sub-MIPs on the default LP may not suit enormous MIPs (p. 13); MIPLIB outside PDHG's sweet spot (p. 15); other routes may beat the baseline (p. 19). Future: heuristics on threads from intermediate PDHG iterates; one PDHG root-cut thread inside the baseline solve; PDHG-root cuts carried into the default solve (p. 19). v1 not read.",
+    "method_links": [
+      {"method": "Method 4", "relation": "evidence", "note": "PDHG under nearly all existing heuristics, sub-MIPs on the default LP; incumbents come from many heuristics, the customer's best from a very obscure one, so a monolith would likely have missed them.", "pages": "pp. 1-2, 13, 15"},
+      {"method": "Method 3", "relation": "evidence", "note": "Phase quality test before design; LP reoptimization measured as the dominant root cost, hence the scope.", "pages": "pp. 6-7, 10"},
+      {"method": "Method 3", "relation": "variant", "note": "Scoping measured where incumbents arise and what the root costs, but not on how many models PDHG could speed up the root LPs; the aggregate verdict turned on exactly that.", "pages": "pp. 2, 15"},
+      {"method": "Method 5", "relation": "evidence", "note": "Pairwise-exclusion example; strict checks discard bad heuristic solutions; the 2-norm tolerance hiding cut violations; degraded-baseline control isolating accuracy.", "pages": "pp. 3, 13-14"},
+      {"method": "Method 1", "relation": "evidence", "note": "Concurrent root LP baseline so the automatic choice cannot miss an easy gain; aggregate loss stated; rival routes named.", "pages": "pp. 6, 15, 19"},
+      {"method": "Method 2", "relation": "evidence", "note": "Written selection windows; inclusion conditioned on a baseline incumbent flagged as a possible selection effect; the set's mismatch with PDHG's sweet spot stated.", "pages": "pp. 6, 14-15"},
+      {"method": "Method 6", "relation": "evidence", "note": "Heuristics chosen per cut pass from problem characteristics and past success; heuristics and cuts capped by stopping early, with little evidence that longer runs pay.", "pages": "pp. 9-10"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "Count the cores each engine consumes", "evidence": "Simplex uses one core, leaving room for parallel root threads that exploit variability; PDHG needs many cores or a GPU, so those threads are dropped; a GPU PDHG thread does not slow CPU threads, so it could run beside the baseline.", "pages": "pp. 12, 19"},
+      {"pattern": "Heuristic mode licenses unsafe reductions behind a strict final check", "evidence": "Reduced-cost fixing from noisy duals may be invalid but cannot yield invalid solutions, because heuristic solutions are checked and discarded on violation.", "pages": "p. 13"},
+      {"pattern": "Valid bounds from noisy duals when every variable is boxed", "evidence": "Finite bounds make any dual feasible, so PDHG duals still give valid, if weaker, bounds (credited to Chris Maes).", "pages": "pp. 10-11, 19"},
+      {"pattern": "Stop the upstream phase where the downstream phase needs it", "evidence": "A 1e-4 PDHG tolerance with a 2-norm criterion absorbs new cut violations and ends the cut loop early, so 1e-6 is kept.", "pages": "p. 13"}
+    ],
+    "transferable": [
+      "Before swapping an engine inside a MIP solver, measure the gap of the best solution at the end of each phase, grouped by node count, to decide where the engine must run (pp. 6-7).",
+      "Classify every root step by what it needs from the LP engine (accuracy, basis, single core), quantify each loss and ablate cumulatively (pp. 10-14).",
+      "Compare three arms: baseline, baseline with engine-forced features off, new engine with the same features off; the last gap is the accuracy effect (p. 14).",
+      "With a first-order LP inside the cut loop, rescale the whole matrix after each cut round and keep the tolerance tight enough that new cuts register (p. 13).",
+      "Obtain valid bounds from a noisy dual when all variables are boxed (pp. 10-11).",
+      "For an optional heuristic, state the aggregate first, then show per-model incumbent-versus-time curves (pp. 2, 15-18).",
+      "Record which heuristic found each incumbent to argue for integration over a monolith (p. 15)."
+    ],
+    "coauthors": "None: sole author, Gurobi Optimization, LLC (p. 1). Thanked: Nils-Christian Kempke and Lennart Lahrs for feedback on an earlier draft; Chris Maes for the reminder on valid bounds from noisy duals (p. 19).",
+    "quotes": [
+      {"text": "However, we believe that average performance across a test set is not the best way to evaluate the effectiveness of a new heuristic; a heuristic should instead be evaluated based on its ability to expand the efficient frontier when considering solution quality versus runtime.", "page": 2},
+      {"text": "One often-overlooked advantage of using simplex as the LP solver in MIP is the fact that it only uses one core, which opens up opportunities to exploit parallelism.", "page": 12}
+    ]
+  }
+]

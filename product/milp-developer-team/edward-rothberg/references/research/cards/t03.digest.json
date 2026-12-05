@@ -1,0 +1,107 @@
+[
+ {
+  "id": "T007",
+  "year": "2025",
+  "title": "New Options for Solving Giant LPs",
+  "read_level": "full",
+  "contribution": "A Gurobi-internal account of where PDHG and GPUs can help very large LPs: a barrier phase profile on 16 cores (crossover the largest share), a per-model cost model over 2,576 test LPs (most below break-even), measured machine ceilings (PDHG bandwidth bound, about 8x for the GPU over its host CPU; sparse factorization about 4.5x over the host CPU but about 1.5x over a 64-core EPYC), eight solver-machine options timed with crossover cost on five hard public models, and the case that PDHG makes tolerance and crossover the open problem (5:49–11:23, 19:13–25:23, 41:03–53:42).",
+  "problem_entry": "Prompted by Google's PDHG paper and the GPU implementations that followed, with the aim of expanding what LP can solve (0:03–0:46); he enters by comparison, from his own 1996 barrier-parallelism paper with Lustig and the observation that barrier gained on simplex as core counts grew, asks how far barrier's parallelism can be pushed, then scopes PDHG by model and by machine (2:38–4:08, 12:22–12:35).",
+  "key_idea": "PDHG is sparse matrix-vector products plus vector operations, hence parallel and memory-bandwidth bound, a GPU match, but low in accuracy, parameter sensitive and sometimes non-convergent (1:04–2:38); a per-model cost model puts most test LPs below break-even (7:45–12:22); the GPU is a 10x opportunity for PDHG and barrier that is not a 10x solve time (52:27–52:59); PDHG's linear convergence makes the stopping tolerance the user's decision, and to be general purpose it probably needs something like crossover (31:13–32:51, 49:45–51:28).",
+  "assumptions": "LP only, MIP only in the Q&A (1:00:08–1:00:58). Sets per question: Gurobi's LP test set (2,576 models), its over-100 s (199) and over-1,000 s (46) brackets, one model for throughput, five difficult factorizations, five hard public models named in PDHG papers (5:49–7:31, 10:08, 18:57–19:13, 23:25, 42:14–42:40). Stated assumptions: about 100 barrier and on the order of 10,000 PDHG iterations (8:30–9:11); the set holds only solvable models, so those with most to gain are missing (11:40–12:22); termination is tested on the presolved, scaled model, not the user's (33:03–33:49); Megiddo's crossover assumes an exactly optimal start (55:13–55:48). Limits admitted: PDHG accuracy, parameter sensitivity and non-convergence (1:55–2:38); little barrier experience beyond 64 cores (26:52); a GPU crossover very hard (54:28); no hardware-design opinion yet (59:09–59:49); general-purpose MIP on GPUs hard (1:00:20–1:00:58).",
+  "proof_devices": [
+   "Per-model cost-model scatter: factorization flops per nonzero against nonzeros of the presolved matrix, one point per model (2,576), with a break-even line from about 100 barrier and about 10,000 PDHG iterations (8:18–11:23)",
+   "Kernel-class analogy: PDHG almost exactly like HPCG (with STREAM, memory bound), sparse factorization like LINPACK (with HPL, compute bound), followed by measured saturation curves of PDHG iterations per second and matrix-multiply TFLOPS against cores (17:51–22:55)",
+   "Open self-correction: even traditionally compute-bound kernels now saturate the memory system (22:13–22:55)",
+   "Convergence figure instead of definitions: largest primal, dual or complementarity violation against time for PDHG and barrier on thk 63, linear against locally quadratic convergence (31:13–32:34)",
+   "Residual chain on pds1 100: 1e-4 relative, absolute, after unscaling, after undoing presolve, beside barrier without crossover and a basis (34:05–35:57)",
+   "Extreme constructed model: a million rows x_i + x_j <= 1 and one capacity row y1 + y2 <= 1e7, which a 1e-4 relative tolerance lets ignore every pairwise row, then real cases on pilot s (22%) and pds1 100 (4%) (38:03–40:18)",
+   "Stacked bars per model: iteration time and crossover time for eight algorithm-machine options (42:40–43:43)",
+   "Implementation (team): Gurobi 12's parallel iterative solver inside barrier, a diagonally preconditioned conjugate residual method used automatically per model, hidden options to force it, and a hand-over to the direct solver from well-centred iterates (29:12–30:25, 1:01:15–1:01:48)",
+   "Implementation (team): PDHG on CPU (multi-threaded) and GPU mirroring the 2021 Google paper; GPU barrier with NVIDIA's direct sparse solver library; both integrated in Gurobi 12.0, GPU versions unreleased (23:54, 25:52–27:36, 58:07)",
+   "Termination rules contrasted: absolute infinity norm of b - Ax at 1e-6 for barrier and simplex against PDHG's relative 2-norm (36:14–37:06)",
+   "Concurrent LP (primal, dual, barrier threads) and the floated race of crossover threads launched from successive PDHG iterates (49:17–49:45, 51:59–52:27)",
+   "Megiddo's polynomial-time crossover and its exact-optimal-start assumption as the hinge for rethinking crossover (55:13–56:01)"
+  ],
+  "experiments": "Barrier phase profile on a 16-core AMD CPU: crossover the largest share for the over-100 s (199) and over-1,000 s (46) sets (5:49–7:45). Peaks: GPU 34 TFLOPS and about 4 TB/s against 2.6 TFLOPS and 90 GB/s for a 16-core desktop; Grace 72 cores 3.5 TFLOPS, 384 GB/s; EPYC 128 cores about 23 TFLOPS, 576 GB/s (14:45–16:48). Measured PDHG iterations per second on one model: Ryzen 9 9900X about 9, Grace about 55, Hopper GPU about 450 (19:13–21:02); matrix-multiply TFLOPS 1, 1.5, 4.5, 34 (21:02–22:55); sparse factorization on five models, GPU over Grace 3-11x (about 4.5x on average), over a 64-core EPYC about 1.5x in geometric mean (23:25–25:23). Eight options run with Gurobi's own code on five hard public models (41:03–49:03): rwth timetable, PDHG at 1e-4 in 10 s plus 560 s crossover, an 11x faster factorization giving about 2.5-3x on barrier; Grid 10, barrier 190 s with failed crossover, GPU barrier slower than CPU; zib 01, crossover from the 1e-4 point never finishes; rine 25, PDHG crossover alone slower than barrier plus crossover. Accuracy on pds1 100: 1e-4 relative becomes a violation over 10 on the original model, 1e-6 relative still 0.2, a basis about 1e-13 (34:05–35:57); 22% and 4% violations on pilot s and pds1 100 (39:08–40:18). No seeds, time limits, aggregate over the eight options or release-over-release speedups.",
+  "positioning": "Credits Google's PDHG paper and mirrors its implementation (0:03–0:33, 25:52–26:08), calls Megiddo's crossover paper beautiful (55:13) and uses NVIDIA's direct sparse solver library (23:54); takes issue with an unnamed recent paper and blog post that pitted the newest GPU against a 2020 desktop and a 2021 16-core server CPU, since the alternatives deserve the best computers too (12:35–14:02); welcomes PDHG as a new entrant that sometimes wins and sometimes loses (51:28–52:27, 53:16–53:42); on accuracy speaks as a vendor who leaves the tolerance to users (37:20, 50:03–50:18) while his gut says tighter (40:18); calls this probably his only foray past modest parallelism (59:09–59:34), which sits against SKILL.md's record of multiprocessor and distributed-memory Cholesky (1989–1997): reported, not resolved.",
+  "writing": "Motivation, PDHG pros and cons, barrier history, scope by model, scope by machine, eight options, tolerances, per-model results each closed with a bottom line, conclusions (0:03–53:42); shows convergence in a figure instead of definitions (31:13), leaves slide arithmetic unread (10:40), flags his method's limitation (11:23–11:40) and corrects himself aloud (22:13); recurring apples to apples (30:40, 41:15) and latest and greatest (12:50, 13:28, 45:02, 58:22). Q&A (53:42–1:01:48), short literal answers: a GPU crossover would be very hard (54:28); rethink crossover from its exact-start assumption, how unknown (55:13–56:01); says he may be missing a question's intent and restates the same-box comparison (56:34–57:31); no GPU binary, send giant LPs for internal runs, no date promises (58:07–58:51); declines the hardware-design question and says he is dodging (59:09–59:49); GPUs for MIP hard (1:00:20–1:00:58); diagonal preconditioning, kept simple (1:01:15–1:01:48).",
+  "limits_future": "Predicts PDHG will need something like crossover to be general purpose, crossover being sequential and slow from violated starts, so users end up choosing what crossover accepts (50:32–51:15); open problems: new crossover algorithms, more accurate PDHG solutions, a fundamental rethink of crossover once exact starts are not assumed (51:15–51:28, 55:13–56:01), users' runtime-quality trade (37:20–37:49, 53:28–53:42), iterative solvers inside barrier re-examined (28:39–29:29); the GPU a 10x opportunity but not a 10x solve time, early and improving (52:27–53:16); GPUs for general MIP far off (1:00:20–1:00:58). Stated change: memory now limits even LINPACK-like kernels (22:13–22:55). Tension in the talk: the tolerance is the user's call (37:20) against his gut for tighter tolerances (40:18). Later, per SKILL.md: the crossover-thread idea (49:17) became CC25, the PDHG-to-barrier hand-off judged unpromising (30:10) was tested in HYB26, the pairwise-row example (38:03) reappears in MIPH26 p. 3.",
+  "method_links": [
+   {
+    "method": "Method 1",
+    "relation": "evidence",
+    "note": "Stated and practised in the talk: the alternatives get the best current CPUs because the GPU gets the best; the fastest EPYC and the GPU's own host CPU both enter, and the GPU's factorization lead falls from about 4.5x to about 1.5x; GPU and CPU compared in one box; the user's real LP baseline is concurrent primal, dual and barrier",
+    "pages": "12:35–14:02, 15:43–16:48, 24:11–25:23, 41:45–42:01, 51:59–52:27, 57:13–57:31"
+   },
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "A set per question with its rule stated: the solvable-only LP set with its bias named, over-100 s and over-1,000 s brackets, struggling public models named in PDHG papers for the frontier question (rule stated, its tilt towards PDHG not named as a bias here)",
+    "pages": "5:49–7:31, 11:23–12:22, 42:14–42:40"
+   },
+   {
+    "method": "Method 3",
+    "relation": "evidence",
+    "note": "The talk's backbone: per-step parallelism and phase shares of barrier on 16 cores, a per-model cost model with a break-even line, machine ceilings from kernel class and measured saturation, residuals stated (11x factorization giving 2.5-3x barrier; a 10x opportunity not a 10x solve time; one GPU phase may not move MIP solve time); also H4 (crossover as the exposed bottleneck)",
+    "pages": "5:16–12:22, 17:07–25:23, 45:02–45:31, 52:27–52:59, 1:00:20–1:00:58"
+   },
+   {
+    "method": "Method 4",
+    "relation": "evidence",
+    "note": "LP analogue of a MIP-stated method: the new linear solver goes inside barrier with a hand-over to the direct solver, and PDHG enters as one more concurrent option whose output feeds crossover, not as a stand-alone replacement",
+    "pages": "28:07–30:25, 40:36–41:03, 51:28–52:27"
+   },
+   {
+    "method": "Method 5",
+    "relation": "evidence",
+    "note": "Unequal default tolerances; like-for-like needs a stopping decision for PDHG; presolve and scaling make the solved model differ from the user's; residual chain to the original model; a relative tolerance that lets a million rows be ignored; 22% and 4% violations on real models; three PDHG tolerances timed with crossover cost; the tolerance left to users while his gut says tighter",
+    "pages": "1:55–2:11, 30:25–41:03, 41:31, 43:30–49:03, 49:45–51:15"
+   },
+   {
+    "method": "Method 6",
+    "relation": "evidence",
+    "note": "Team product account: Gurobi 12 uses its iterative barrier solver automatically per model with hidden options to force it, can hand over to the direct solver mid-solve, and keeps it in its simplest parallel form; concurrent LP races variants because the winner cannot be predicted. The basis of the trigger (static model features or in-solve measurement) is not stated",
+    "pages": "29:12–30:10, 51:59–52:27, 1:01:15–1:01:48"
+   }
+  ],
+  "new_pattern_candidates": [
+   {
+    "pattern": "Machine ceiling from the kernel's benchmark class",
+    "evidence": "Classify the new engine's kernel by a standard benchmark (PDHG like HPCG and STREAM, memory bound; sparse factorization like LINPACK and HPL, compute bound), measure kernel throughput against cores on each machine to find saturation, and only then compare solvers; may fold into Method 3 as a pre-build machine step",
+    "pages": "17:07–25:23"
+   },
+   {
+    "pattern": "Revisit a downstream component when the upstream engine changes",
+    "evidence": "Crossover was designed for exact optimal starts (Megiddo) and absorbs barrier's small errors; fed PDHG's inexact points it becomes slow or fails, so he calls for rethinking crossover and floats crossover threads from successive iterates (later CC25, per SKILL.md); may fold into H7",
+    "pages": "40:36–41:03, 47:36–49:45, 50:47–51:28, 55:13–56:01"
+   },
+   {
+    "pattern": "Extreme constructed instance, then real instances, to show what a metric permits",
+    "evidence": "A million rows x_i + x_j <= 1 plus one capacity row with right-hand side 1e7 let a 1e-4 relative tolerance ignore every pairwise row; pilot s (22%) and pds1 100 (4%) then show the same on public models; SKILL.md reports the pairwise example again in MIPH26 p. 3",
+    "pages": "38:03–40:18"
+   }
+  ],
+  "transferable": [
+   "Before comparing a GPU engine with CPU engines, run the CPU rivals on the fastest current CPU as well as on the GPU's own host CPU, and report both ratios: his factorization speedup reads about 4.5x against the host Grace CPU and about 1.5x against a 64-core EPYC (12:35–14:02, 24:11–25:23).",
+   "Profile phase shares at two runtime brackets (over 100 s, over 1,000 s) on the target core count; a sequential step (crossover) can overtake the parallel kernel as cores grow (5:49–7:45).",
+   "Before building a new engine, compute per model the ratio of the incumbent's dominant cost to the newcomer's (factorization flops times about 100 iterations against nonzeros of A times about 10,000 iterations), count the models past break-even, and state which models the set cannot contain (7:45–12:22).",
+   "Classify the new kernel by a standard benchmark (HPCG and STREAM memory bound, LINPACK and HPL compute bound) and measure its throughput against cores on each machine to find the saturation point before timing whole solves (17:07–22:55).",
+   "Report the residual after each transformation back to the user's model (tolerance type, unscaling, undoing presolve) next to the alternatives' residuals (34:05–35:57).",
+   "To show what a tolerance definition permits, build an extreme instance first, then find the same failure on public benchmark models with concrete percentages (38:03–40:18).",
+   "Run an inexact engine at three tolerances and stack its time with the downstream repair time (crossover) per model: the best tolerance differs by model, and from the loosest point the repair may not finish at all (41:31, 43:30–48:47).",
+   "When a rival is accepted despite inaccuracy and non-convergence, re-test the older method rejected for the same faults, and ship it behind a per-model automatic trigger with a hidden force option and a hand-over to the established path (28:39–30:25).",
+   "In a MIP solver, ask what share of total solve time a GPU-ported phase holds before porting it (1:00:20–1:00:58)."
+  ],
+  "coauthors": "none: sole presenter; the moderator of the Q&A is unnamed in the captions",
+  "quotes": [
+   {
+    "text": "these are exactly the problems that people cite when talking about pdhg so there may be scope to go back and reexamine iterative solvers within barrier",
+    "t": "29:12"
+   },
+   {
+    "text": "as a solver vendor my answer is it's not up to me so really it's up to the user what uh what what tolerances are acceptable",
+    "t": "37:20"
+   }
+  ]
+ }
+]

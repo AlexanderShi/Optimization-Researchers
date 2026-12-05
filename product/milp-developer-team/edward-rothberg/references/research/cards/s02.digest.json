@@ -1,0 +1,51 @@
+[
+  {
+    "id": "D050",
+    "year": "2022",
+    "title": "Fast simultaneous feasibility testing and applications for electrical power grids",
+    "read_level": "full",
+    "contribution": "A co-invented US patent (Rothberg fourth of four inventors, his share not stated) for a fast simultaneous feasibility test (SFT) of power-grid unit-commitment candidates. It works on transactional-node injections with precomputed low-rank contingency factors, rank-stacked 3-D arrays and branch screening, and claims about 60x over an unnamed conventional SFT solver. It also discloses, without claiming, SFT as a lazy oracle inside one branch-and-bound pass and as a service shared by concurrent SCUC solvers.",
+    "problem_entry": "Market clearing must solve SCUC plus SFT for 24 or 36 hourly (96 quarter-hour) intervals within time budgets. Conventional SFT on grids of tens of thousands of nodes is too slow, and a failed SFT forces another SCUC cycle, so each SFT call must be cheap enough to call many times (pp. 13, 15, 17).",
+    "key_idea": "Work in the space of the N transactional-node injections, precompute all IxJ and JxJ work once, keep contingencies as low-rank factors stacked by rank, screen out branches that cannot be violated and return violations with VxN sensitivities. SFT is then cheap enough to be called on candidates inside a single branch-and-bound pass of SCUC (pp. 13-16, 20-24, 27).",
+    "assumptions": "SCUC as a MILP with binary commitments and continuous generation; thousands to hundreds of thousands of binaries; tens of thousands of constraints and of contingencies per interval. DC power-flow model, predetermined contingencies, perturbation analysis assuming small topology changes. No proof; the branch screen is a per-branch max/min bound over all contingencies (pp. 16-17, 20, 23).",
+    "proof_devices": [
+      "Precompute/evaluate split: Cholesky of the bus admittance matrix, all IxJ and JxJ products and a per-contingency LU done once per problem, optionally in parallel with SCUC model generation (pp. 21-22, 27)",
+      "Low-rank contingency factors X_k (I x s_k), Y_k (N x s_k) evaluated as X_k(Y_k^T q): about 220,000 against 40 million operations at I = 20,000, N = 2,000, s_k = 10; storage factor 200 (p. 27)",
+      "Same-rank contingencies stacked into 3-D arrays for optimized array libraries, at about equal operation counts (pp. 21, 23, 27)",
+      "Branch screen: per-branch maxima and minima of branch- and bus-perturbation flows over all contingencies exclude branches before any branch-contingency flow is formed (E4.6-E4.11, p. 23; p. 27)",
+      "Sensitivities of violated flows to transactional-node injections returned as a VxN matrix (p. 24)",
+      "SFT calls on candidates inside one branch-and-bound pass: top-ranked violations added (few early, more near convergence), sensitivities used to adjust injections, calls throttled by improvement threshold, period or elapsed time; stop on no (new) violations, a bound gap or a time limit (pp. 17, 24-25)",
+      "Shared SFT service with a queue for concurrent SCUC solvers, blocking or non-blocking calls, exchange of candidates, violations and lower bounds; the SFT server alternates with LP-based SCED refinement (pp. 26, 28)"
+    ],
+    "experiments": "About 60x (about 600 s against 5-20 s) against an unnamed state-of-the-art conventional SFT solver on unnamed representative problems, with no hardware, accuracy, set rule or failures reported (p. 15). Analytic operation and storage counts at illustrative sizes; no number for the single-pass SCUC claim (p. 27).",
+    "positioning": "The conventional SFT is described generically, not named. Cited works include compensation methods (Alsac et al. 1983), partial refactorization (Chan et al. 1986), inactive security constraints in SCUC (Zhai et al. 2010), Zhu et al. 2010, HIPPO (Pan et al., FERC 2019) and Holzer et al., INFORMS 2019 (pp. 1-2, 13, 15).",
+    "writing": "Patent register: each option phrased as what an embodiment can do, boilerplate disclaimers and one promotional sentence on revolutionizing grid computation. An attorney firm is named, and authorship of passages is not stated (pp. 1, 15, 30).",
+    "limits_future": "Claims cover the precomputed SFT bounded by IxN, its outputs, SCED and sensor variants and a control signal to the grid. The branch-and-bound integration and the shared service are disclosed but not claimed. No limitation is stated beyond the DC power-flow scope. Future uses: 15-minute markets and 96-144 periods a day (pp. 14-15, 17, 20, 24-26, 30-32).",
+    "method_links": [
+      {"method": "Method 3", "relation": "evidence", "note": "Co-invented. Candidate-independent work goes into a once-per-problem precompute because the oracle is called many times. The factor layout is justified by operation and storage counts (factor 180 operations, factor 200 storage, about 99.9% precompute savings at illustrative sizes), and 3-D stacking is credited with speed at equal operation counts through optimized libraries (the machine-level explanation of step 4). These are analytic counts, not measured phase profiles.", "pages": "pp. 21-22, 27"},
+      {"method": "Method 4", "relation": "variant", "note": "Co-invented. The feasibility oracle sits inside one branch-and-bound pass of the MIP, not in a separate solve-and-check loop: violated constraints are added during the pass, with sensitivities in the master's variables. It is a constraint-generation oracle rather than a sub-MIP operator or LP engine, and the gain is asserted, not measured.", "pages": "pp. 14-16, 24-25, 27"},
+      {"method": "Method 6", "relation": "variant", "note": "Co-invented. Adaptive rules within one solve are listed as options: calls throttled by improvement threshold, period or elapsed time; a rule that may change during the solve; few violations addressed early and more near convergence. There is no measured keep-or-drop rule and no default.", "pages": "p. 25"},
+      {"method": "Method 1", "relation": "variant", "note": "The one measured claim (about 60x) is against an unnamed conventional SFT solver, with no hardware or accuracy statement, so the baseline cannot be checked against Method 1. Patent genre with four inventors: a reporting exception, not evidence against his paper practice.", "pages": "p. 15"},
+      {"method": "Method 2", "relation": "variant", "note": "The test problems are unnamed and called representative, with no set size, selection rule or bias stated.", "pages": "p. 15"}
+    ],
+    "new_pattern_candidates": [
+      {"pattern": "lazy oracle in one branch-and-bound pass", "evidence": "Start SCUC with very few constraints and add violated security constraints from a fast precomputed oracle called on candidates during a single branch-and-bound pass, instead of repeated solve-check passes. Stop on no (new) violations, a bound gap or a time limit.", "pages": "pp. 14-16, 24-25, 27"},
+      {"pattern": "screen with cheap bounds before exact evaluation", "evidence": "Per-branch max/min perturbation flows over all contingencies exclude branches that cannot be violated, without forming any branch-contingency flow; exact evaluation runs only on the rest.", "pages": "pp. 23, 27"},
+      {"pattern": "oracle formulated in the master's variable space", "evidence": "SFT works on the N transactional-node injections that the SCUC decides, not the J buses: matrices about 10 times smaller, and VxN sensitivities returned ready to use as constraint coefficients.", "pages": "pp. 15, 24"},
+      {"pattern": "shared oracle service for concurrent solvers", "evidence": "One SFT service with a queue serves several SCUC solvers that exchange candidates, violations and bounds and run either the same problem with different configurations or staggered hours. An H1 variant with no determinism discussed.", "pages": "p. 26"}
+    ],
+    "transferable": [
+      "Lazy oracle in one pass: start the MIP with only the critical constraints, call a fast separation oracle on candidate solutions and add only the top-ranked violations. Raise their number as the search nears convergence, and stop when no new violations come back (pp. 16, 25, 27).",
+      "Throttle oracle calls by incumbent improvement, by period (every k-th candidate) or by elapsed time, and let the rule change during the solve (p. 25).",
+      "Split a repeatedly called oracle into a once-per-problem precompute (factorizations, every product that touches the large dimension) and a cheap per-call evaluation. Start the precompute alongside model generation so the first call is already cheap (pp. 21, 27).",
+      "Keep low-rank updates as factors and multiply right to left, X(Y^T q): (I+N)s instead of IN operations. Count operations and storage for both layouts before choosing, and stack same-rank updates into 3-D arrays for batched library kernels (pp. 21, 27).",
+      "Screen rows with cheap per-row max/min bounds over all scenarios, then evaluate exactly only the rows that could be violated (pp. 23, 27).",
+      "Return each violation with its sensitivities in the master's own variables (a VxN matrix), so it can be added as a cut directly (p. 24)."
+    ],
+    "coauthors": "Jesse T. Holzer, Yonghong Chen, Feng Pan (co-inventors; assignee Battelle Memorial Institute)",
+    "quotes": [
+      {"text": "The disclosed technologies have been tested against a … state of the art conventional SFT solver , and have been … found to offer speed - up by about a factor of 60", "page": 15},
+      {"text": "incorporation of constraints that are not going to be … violated into SCUC leads to a waste of computation", "page": 27}
+    ]
+  }
+]

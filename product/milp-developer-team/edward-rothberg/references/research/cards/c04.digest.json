@@ -1,0 +1,139 @@
+[
+ {
+  "id": "D046",
+  "year": "2014",
+  "title": "Multi-Row Presolve Reductions in Mixed Integer Programming",
+  "read_level": "full",
+  "contribution": "Describes five multi-row presolve components of Gurobi (redundancy detection, parallel and nearly parallel rows, non-zero cancellation, multi-row bound and coefficient strengthening, clique merging) with the limits that keep them affordable, and measures each by switching it off in Gurobi 5.6.3 on 2974 library models: the multi-row family is worth 31% at [10,10k], bound/coefficient strengthening (17%) and clique merging (13%) most (pp. 2-15).",
+  "problem_entry": "Presolve as size reduction and, more importantly, formulation strengthening (p. 1); few publications despite its importance, and the CPLEX feature studies (two with Rothberg) rank presolve and cuts first (pp. 1-2); narrowed to Gurobi's multi-row root reductions and their trade-off between effect and overhead (p. 2).",
+  "key_idea": "Classical reductions (Savelsbergh, Andersen-Andersen) applied across several rows, made affordable by restricting what is examined (row subsets, row blocks, hash bins) and by per-instance work limits; LP- rather than MIP-redundancy targeted (pp. 3-10).",
+  "assumptions": "General MIP with integer and continuous variables, infinite bounds allowed (pp. 2-3); structures: parallel rows, singleton columns, equations, set-packing cliques and the conflict graph, structured row blocks (pp. 4-10); coefficient strengthening needs an integer variable with a finite bound (pp. 7-8); 2974 public and commercial models solved by some Gurobi release within 10000 s (p. 11).",
+  "proof_devices": [
+   "NP-completeness of deciding non-redundancy by appending the infeasible row 0 <= -1 (p. 3)",
+   "LP-redundancy as one LP per row: polynomial but too costly (p. 4)",
+   "equivalence of the strengthened coefficient by the case split x_j = u_j vs x_j <= u_j - 1 (p. 8)",
+   "design devices: two-level hashing with sorted-neighbour comparison in crowded bins (p. 5); singleton columns hidden to catch nearly parallel rows (p. 6); cost-tightness ladder and blockwise activity bounds with an O(n) one-constraint LP (pp. 8-9); work limits (pp. 7, 10); multiplier cap |s| <= 1000 (p. 7)"
+  ],
+  "experiments": "Knock-outs against Gurobi 5.6.3 default on one 4-core i7-3770K, 10000 s, threads not stated, single runs (pp. 10-11); 2974 models, disagreeing optima excluded (44 when presolve is off, card's count), brackets by the slower run, shift-1 geometric means of time and nodes, +-10% counts, 'affected' by simplex iterations (p. 11); at [10,10k]: root presolve off x3.10, multi-row off x1.31, components x1.02-x1.17, dependent rows on x1.05 (Tables 1-7, pp. 11-15).",
+  "positioning": "Continues the CPLEX feature studies (two with Rothberg) in Achterberg-Wunderling's format (pp. 2, 11); credits Savelsbergh with the multi-row versions, Andersen-Andersen with hashing, Chang-McCormick, Shectman-Sahinidis (pp. 5-9); no other solver run, one cross-study figure explained (p. 12).",
+  "writing": "Definition, case analysis, then an 'In Gurobi' paragraph per section (pp. 3-10); a reading guide before the tables (p. 11); negatives in plain words and a labelled conjecture (pp. 12-13); the conclusion weighs the part (31%) against the whole (more than x3) (p. 15).",
+  "limits_future": "Only the dependent-row conjecture stated (p. 13); gating criteria and work-limit sizes not given (pp. 4, 7, 9, 10); card adds proprietary set, single runs, no bias direction (p. 11), undiscussed sign changes at [1000,10k] (p. 13), a cancellation-condition slip corrected in D047 (p. 6); no future directions.",
+  "method_links": [
+   {"method": "Method 1", "relation": "evidence", "note": "Baseline is the current release at full default (Gurobi 5.6.3); each component is judged by removing it from that default. Co-authored.", "pages": "pp. 10-11"},
+   {"method": "Method 2", "relation": "evidence", "note": "Steps 3-4: written set rule (solved by some release within 10000 s; disagreeing optima dropped) and six brackets; the bias direction is not printed.", "pages": "p. 11"},
+   {"method": "Method 6", "relation": "evidence", "note": "Per-instance work limits abort expensive reductions; full-LP redundancy and OBBT only where worthwhile; reductions that do not pay library-wide stay off; single components worth 2-17%. Variant detail: a work limit inside presolve, not a trial window over nodes. Co-authored.", "pages": "pp. 4, 7, 9, 10, 12; Tables 4-7, pp. 13-15"},
+   {"method": "Method 3", "relation": "variant", "note": "Shares attributed after building by nested knock-outs (root presolve x3.10, multi-row family x1.31, components x1.02-1.17); no ceiling computed before building.", "pages": "pp. 11-15"},
+   {"method": "Method 5", "relation": "variant", "note": "A disagreeing optimal objective removes the model from the comparison (44 when presolve is off, card's count) instead of being measured; multiplier cap as numerical safeguard.", "pages": "pp. 7, 11"},
+   {"method": "Method 4", "relation": "variant", "note": "Activity bounds framed as optimisation over relaxations (MIP, LP, row subsets, one row), i.e. the solver as its own subroutine, but cost keeps the default on the cheap rungs.", "pages": "pp. 8-9"}
+  ],
+  "new_pattern_candidates": [
+   {"pattern": "nested knock-out attribution", "evidence": "Root presolve, then the multi-row family, then each component switched off against the same default; the conclusion weighs the family against the whole.", "pages": "pp. 11-15"},
+   {"pattern": "node ratio beside time ratio locates the mechanism", "evidence": "The 5% loss from removing dependent equations comes from larger search trees, not from LU overhead.", "pages": "pp. 12-13"},
+   {"pattern": "remove only LP-redundant rows", "evidence": "MIP-redundant rows such as cuts strengthen the LP; dependent equations are kept for MIP because removing them hurts, conjecturally as bases for cut aggregation.", "pages": "pp. 3-4, 12-13"}
+  ],
+  "transferable": [
+   "(D5) Knock-out table for a solver component: reference = current default; modified = component off (or a non-default one on); drop models whose optimal objectives disagree; brackets by the slower run (>= n s); time-outs per run, >=10% faster/slower counts, shifted geometric means of time and node ratios (shift 1), and an 'affected' subset where simplex iterations differ (pp. 10-12).",
+   "(D4) Parallel and nearly parallel rows in one pass: support hash, normalised-coefficient hash, sorted neighbours for crowded bins, singleton columns hidden and their rows marked (pp. 5-6).",
+   "(D4) Blockwise activity bounds: inf/sup on most blocks, an O(n) one-constraint LP or another stronger method on the one structured block (pp. 8-9).",
+   "(D4) Cap aggregation multipliers (|s| <= 1000) and put a work limit on every reduction with a quadratic worst case (pp. 7, 10).",
+   "(D5) Before deleting rows the LP does not need, compare node counts with and without them: more nodes, not more overhead, means the rows were doing work (pp. 12-13)."
+  ],
+  "coauthors": "Tobias Achterberg, Robert E. Bixby, Zonghao Gu (Gurobi Optimization), Dieter Weninger (University Erlangen-Nürnberg); alphabetical, no division of labour stated (p. 1)",
+  "quotes": [
+   {"text": "Thus, we use a work limit to terminate the algorithm prematurely if it turns out to be too expensive for a given problem instance.", "page": 7},
+   {"text": "Instead, removing the dependent equations leads to larger search trees.", "page": 13}
+  ]
+ },
+ {
+  "id": "D058",
+  "year": "2014",
+  "title": "Method and system for optimizing mixed integer programming solutions",
+  "read_level": "full",
+  "contribution": "Patents polishing: a domain-independent evolutionary improvement heuristic inside a MIP tree search whose mutation (fix a random share of a pool solution's integer variables) and combination (fix what the parents agree on) are sub-MIPs solved by the MIP solver, with an adaptive fixing fraction, node limits and a persistent steady-state pool (pp. 1, 9-12).",
+  "problem_entry": "Many MIPs have only unproven best-known solutions that must be improved within a resource limit (p. 7); neighbourhood strategies (his RINS and guided dives, local branching) lack pool diversity and leave gaps, TRIP's fixing is domain dependent, bit-string GAs lose linear feasibility (pp. 8-9).",
+  "key_idea": "Evolutionary operators as MIP solves: mutation fixes a random fraction f of the integers at a seed, combination fixes what the parents agree on; f adapts to each sub-MIP's outcome; a steady-state pool lives inside the tree search (pp. 9-12).",
+  "assumptions": "General MIP (MILP main case; MIQP, MIQCP, MINLP named), widened to any combinatorial optimization problem in the claims (pp. 7, 12-14); needs a feasible solution first (p. 7); host branch-and-cut solver, CPLEX 9.1 as example host, not evidence of shipping (p. 9); no structure assumed (p. 9).",
+  "proof_devices": [
+   "n/a (no correctness argument; feasibility delegated to the host MIP solver, p. 10)",
+   "design devices: random-mask fixing (p. 10); agreement fixing (p. 11); adaptive fixing-fraction rule from f0 = 50% (pp. 10-11); node limit L (p. 11); Hamming-distance admission rule k (p. 10); flow chart steps 601-626 (p. 12)",
+   "claim structure: independent claims 1/7 (combination) and 13/27 (mutation with fixing fraction); dependent claims 20-26 and 34-40 encode the adaptation; the description (p. 11) and claims 25/39 (pp. 13-14) disagree on one adaptation case"
+  ],
+  "experiments": "none (n/a): no runs, test set or timings; the references cite MIPLIB 2003 and Surie's MLCLSP instances (p. 2), presumably the companion paper's test sets (inferred; D042 unread).",
+  "positioning": "Against his own RINS and guided dives and against local branching (diversity, gaps), domain-dependent fixing (TRIP) and bit-string GAs (pp. 8-9); RINS cited in the description with local branching's volume and pages (p. 8), correctly on the front pages (pp. 1-2); the rejected approaches are others', not paths he is recorded as trying.",
+  "writing": "Patent form: background, five desiderata mirrored as five objects, embodiments with alternatives, claims generalised to combinatorial optimization (pp. 7-14); resource-limit stories before any algorithm (p. 7).",
+  "limits_future": "Needs a feasible solution (p. 7); sub-MIP cost needs node limits (p. 11); the fixing dilemma, too many fixed versus too few (p. 10); no measured gain, failure or cost; alternatives left open: combination first, partly non-random fixing, varying M, C, L (pp. 9, 11-12).",
+  "method_links": [
+   {"method": "Method 4", "relation": "evidence", "note": "Both operators are sub-MIPs and the host solver enforces feasibility; domain independence is an object of the invention; the pool lives inside the tree search. Adds to PAT06's abstract/background the adaptive fixing fraction, node limit, call interval and diversity rule; he states the incumbent precondition himself (p. 7).", "pages": "pp. 7, 9-11"},
+   {"method": "Method 6", "relation": "variant", "note": "Per-solve self-adaptation of a parameter (the fixing fraction moves with each sub-MIP outcome and persists across calls) rather than a component switching itself off; example call interval of 100 nodes.", "pages": "pp. 10-11"}
+  ],
+  "new_pattern_candidates": [
+   {"pattern": "adaptive sub-MIP difficulty control", "evidence": "Fixing fraction raised when the L-node sub-MIP finds nothing or only worse, lowered when it returns only the seed's value, kept when it improves; persists across calls.", "pages": "pp. 10-11"},
+   {"pattern": "steady-state solution pool", "evidence": "New solutions join the pool at once, no generations, parents from different generations combine; mutation first so one incumbent suffices.", "pages": "pp. 11-12"}
+  ],
+  "transferable": [
+   "(D4) Mutation as a sub-MIP: fix a random fraction f of the integer variables at a pool solution's values, search L nodes, raise f if nothing or only worse came back, lower f if only the seed's value came back, keep f if it improved; start at 50% and carry f across calls (pp. 10-11).",
+   "(D4) Crossover as a sub-MIP: fix the integer variables on which two pool solutions agree; parent 1 at random, parent 2 at random among better ones (pp. 10-11).",
+   "(D4) A fixed-size pool (for example 15) with a Hamming-distance admission rule (at least k differing integer variables), new members usable at once (pp. 10-11).",
+   "(D4) Call the heuristic about every 100 nodes, mutation first, so it works from one incumbent and leaves most of the work to the tree (pp. 10, 12)."
+  ],
+  "coauthors": "none (sole inventor Edward E. Rothberg; assignee International Business Machines Corporation) (p. 1)",
+  "quotes": [
+   {"text": "If too few are fixed, the space of possible alternatives may be too large, and the tree search may not be significantly easier than the search on the original MIP model.", "page": 10},
+   {"text": "Further, in the same context, genetic algorithms are generally unable to retain linear feasibility in the offspring.", "page": 8}
+  ]
+ },
+ {
+  "id": "D047",
+  "year": "2016",
+  "title": "Presolve Reductions in Mixed Integer Programming",
+  "read_level": "full",
+  "contribution": "Documents all of Gurobi 6.5's presolve (more than thirty techniques in six classes, root and node) with the safeguards and work limits that make each affordable, two dual-argument theorems, and a knock-out table per technique on 3182 library models: presolve off costs a factor of nine at '>= 10 sec' and 488 more time-outs (pp. 4-6, 67).",
+  "problem_entry": "Presolve as a key factor in MIP speed, often the difference between intractable and solvable (p. 3); few publications, and the CPLEX studies rank presolve and cuts first (p. 4); goal: a complete overview of Gurobi 6.5 presolve with each technique's measured effect (p. 4).",
+  "key_idea": "Taxonomy by what a reduction looks at (row, column, several rows, several columns, whole model, node), each technique with Gurobi's restrictions for cost and numerical safety and its own knock-out; root presolve changes the model, node presolve only local bounds (pp. 4, 8-67).",
+  "assumptions": "General MIP plus SOS, semi-continuous/semi-integer, penalty variables, cliques, symmetry, components, implied integers (pp. 6, 18-60); structure frequencies in the set (pp. 9, 19, 21, 22, 41, 55); Theorem 1 needs <= rows and an infinite or implied bound, Theorem 2 >= rows, l = 0 and a bounded LP (pp. 44-45, 57-58); 3182 models solved by some Gurobi release within 10000 s (p. 5).",
+  "proof_devices": [
+   "Theorem 1: exchange argument for dominated columns (p. 45)",
+   "Theorem 2: fix the integers, apply LP complementary slackness to the fixed LP, contradiction (pp. 58-59)",
+   "NP-completeness of non-redundancy via the row 0 <= -1 (p. 27); coefficient-strengthening case split (p. 12)",
+   "modular multiplicative inverse substitution (p. 16); two-equation example on which bound propagation never stops (p. 11)",
+   "design devices: success-scaled probing work limit counted in touched non-zeros (p. 49); deterministic-parallel lifting by collect-then-apply (p. 52); clique coupling constraints with watched literals (pp. 49-51); 32-bit support signatures (p. 45); local probing gate s >= 2w (p. 66); Farkas-proof conflicts in a pool of 100 (pp. 63-64)"
+  ],
+  "experiments": "Knock-outs in the master solve only (sub-MIPs untouched) against Gurobi 6.5 default, one 4-core i7-3770K, 3600 s, threads not stated, single runs (pp. 4-5); 3182 models, disagreeing optima excluded (135 in Tables 1-2, card's count), '>= n sec' brackets, no 'affected' for 'all' (pp. 5-6); presolve off x9.05, class totals x1.09-x1.59, node presolve x1.51; 23 of 32 single techniques at most 6% (card's count); nulls, a variability check and sample-size cautions reported (pp. 14-65).",
+  "positioning": "Lineage as D046 plus the 2015 SCIP presolve study by Gamrath et al. [22] cited as a source three times (Weninger co-authored both), Saucy, Margot, Chaff (pp. 4, 41-63); CPLEX 11.4 vs 9 and SCIP 12% vs 5% discounted with stated reasons (pp. 6, 64).",
+  "writing": "Uniform unit: reduction, restriction, example, table, plain reading (pp. 8-66); surprise and disappointment named, explanations labelled hypothesis or conjecture (pp. 8, 18, 28, 53, 65); Examples 1-10 (pp. 15-57); one-headline conclusion with unanswered questions admitted (p. 67).",
+  "limits_future": "Stated: implementation details omitted, small sets inconclusive, fixed-variable removal unmeasurable, local probing sensitive to its work limits, no backward propagation, global-probing test confounded (pp. 19-67); card adds proprietary set, single runs, no bias direction, unanalysed exclusions, Chvatal-Gomory kept at x1.00, differences with D046 unreconciled; future: ideas to motivate further research (p. 67).",
+  "method_links": [
+   {"method": "Method 1", "relation": "evidence", "note": "Every table: Gurobi 6.5 default against the same code minus one reduction, or plus a non-default one. Co-authored.", "pages": "pp. 4-5"},
+   {"method": "Method 2", "relation": "evidence", "note": "Written set rule and exclusions, five brackets with readings that move (dual fixing x1.04 at >= 10 sec, x1.25 at >= 1000 sec), explicit sample-size cautions; the bias direction is not printed.", "pages": "pp. 5-6, 19, 22, 24, 42"},
+   {"method": "Method 5", "relation": "evidence", "note": "Component sub-MIPs run without presolve because a presolved 'optimal' solution can violate the tolerances once uncrushed to the master problem: accuracy judged on the original model inside MIP presolve; the aggregator named a main source of numerical issues, with advice to users.", "pages": "pp. 25, 54"},
+   {"method": "Method 5", "relation": "variant", "note": "Disagreeing optimal objectives are exclusions, not measured outcomes (135 models in Tables 1-2, card's count).", "pages": "p. 5"},
+   {"method": "Method 6", "relation": "evidence", "note": "Self-measuring techniques: local probing by work and success ratios, success-scaled probing limit, lifting and local symmetry only on some models, bounded conflict pool; most techniques worth at most 6%. Variant details: Chvatal-Gomory kept at x1.00 without a reason (p. 14); the aggregator left to users for numerically hard models (p. 25). Co-authored.", "pages": "pp. 49, 53, 62, 64, 66"},
+   {"method": "Method 4", "relation": "evidence", "note": "Presolve calls the MIP solver on parts of the model (disconnected components to zero gap, biconnected components for both values of the articulation binary); fixed-variable removal matters in RINS-type sub-MIPs; presolve success in sub-MIPs drives heuristic decisions.", "pages": "pp. 5, 21, 54-56"},
+   {"method": "Method 3", "relation": "variant", "note": "Shares attributed after building (class totals, then members; overlap explains small totals); no ceiling before building.", "pages": "pp. 8, 20, 26, 39, 46, 61"}
+  ],
+  "new_pattern_candidates": [
+   {"pattern": "nested knock-out attribution", "evidence": "Presolve off (x9.05), six class totals (x1.09-x1.59), then each technique; small class totals explained by overlap with other classes.", "pages": "pp. 5-6, 8, 20, 26, 39, 46, 61"},
+   {"pattern": "node ratio beside time ratio locates the mechanism", "evidence": "Cleanup and non-zero cancellation speed up with nodes unchanged (sparsity, faster LP solves); dependent-row removal raises nodes as much as time (search, not overhead).", "pages": "pp. 9, 28, 33"},
+   {"pattern": "'affected' only where a path change is observable", "evidence": "Affected = differing simplex iteration counts; not reported for 'all' because models timing out in both runs cannot be judged.", "pages": "p. 6"}
+  ],
+  "transferable": [
+   "(D5) Disable a component in the master solve only and keep it in sub-MIPs; leave 'affected' figures out for models that time out in both runs (pp. 5-6).",
+   "(D5) Read time and node ratios together: faster time with unchanged nodes points to sparsity and faster LPs (cleanup, cancellation); nodes rising as much as time means the removed rows were doing search work (pp. 9, 28, 33).",
+   "(D5) Re-run a surprising win on a small affected set before reporting it, and state the sample size below which a percentage is no verdict (about 200 models too few for 3-4%) (pp. 40, 42).",
+   "(D4) Guards against endless or harmful propagation: ignore continuous bound changes below 10^3*eps and new bounds of magnitude 10^8 or more; one propagation round per constraint per pass; test on the two-equation example (p. 11).",
+   "(D4) Fractional gcds by dividing by the smallest coefficient or multiplying by 600, never Euclid on floats; modular-inverse substitution for the unique smallest coefficient of an all-integer equation, checked on the 1867/1913 example (pp. 15-17).",
+   "(D4) Implied-free substitution only with a Markowitz-type pivot tolerance (0.01; 0.5 or 0.9 under higher numerical focus) and a fill-in estimate (p. 25).",
+   "(D4) Dominated columns: only variables with an infinite or implied bound may dominate; the candidates they may dominate come from their shortest row; a 32-bit mod-32 support signature filters pairs before the linear scan (p. 45).",
+   "(D4) Probing: order candidates by the number of binaries they fix directly; count work in touched non-zeros; scale the limit by success within [0.01, 100] (p. 49).",
+   "(D4) Deterministic parallel probing: collect lifting opportunities as implications in parallel and lift afterwards in one sequential pass, choosing for each row the clique with the largest score (p. 52).",
+   "(D4) Components: solve all but the largest to zero gap in presolve, under a strict work limit and without presolve; later interleave the component MIPs, 500 nodes each, to publish full incumbents early (p. 54).",
+   "(D4) Self-gating local probing: track the work share w and the success rate s; probe fractional variables if s >= 2w, all variables if w < 0.005 or s >= 10w (p. 66).",
+   "(D4) Conflicts as Farkas proofs y^T A x <= y^T b in a pool of 100 that evicts the constraint discovered or used longest ago, one pool per thread (pp. 63-64)."
+  ],
+  "coauthors": "Tobias Achterberg, Robert E. Bixby, Zonghao Gu (Gurobi Optimization), Dieter Weninger (University Erlangen-Nürnberg); alphabetical, no division of labour stated (p. 3)",
+  "quotes": [
+   {"text": "Nevertheless, such a small set of problem instances does not provide any meaningful results, and indeed, additional tests that we have conducted showed that the speed-up in Table 23 is just an artifact of performance variability.", "page": 40},
+   {"text": "Moreover, this approach makes it virtually impossible to parallelize probing in a deterministic and still efficient way, because it forces the probing candidates to be evaluated in a sequential fashion.", "page": 52}
+  ]
+ }
+]
