@@ -146,7 +146,7 @@ Era C. Per the SCIP 10 report, the paper's measurements were made on Gurobi's in
 **C13. A Rothberg idea failed to transfer to sparse LU.** [observed, primary, full]
 - **Source.** Demmel, Eisenstat, Gilbert, Li & Liu, "A supernodal approach to sparse partial pivoting", SIAM J. Matrix Anal. Appl. 20(3):720-755, 1999, DOI 10.1137/S0895479895291765.
 - **Finding** (p. 731, paraphrase). A compressed sparse-accumulator scheme suggested by Rothberg paid too much for its double indirection, and was less effective than their own 2-D blocking.
-- **Acknowledgement** (p. 753). Rothberg suggested their ops-per-ref statistic and gave them access to an SGI MIPS R8000.
+- **Acknowledgement** (p. 753). Rothberg suggested their ops-per-ref statistic and gave them access to an SGI MIPS `R8000`.
 
 **C14. Parallel barrier details were not disclosed.** [observed, primary, ctx; metadata and abstract checked on RePEc]
 - **Critic.** E. D. Andersen & K. D. Andersen, "A parallel interior-point algorithm for linear programming on a shared memory machine", CORE Discussion Paper 1998008, UCLouvain, 1998 (RePEc:cor:louvco:1998008). It describes parallelising the XPRESS interior-point code, a competitor's, on an SGI multiprocessor.

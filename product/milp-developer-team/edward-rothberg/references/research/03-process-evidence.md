@@ -29,7 +29,7 @@
 
 - [practice, P] **Thesis programme** (Stanford, November 1992, STAN-CS-92-1459) [S3, abstract]: measure how the popular sparse Cholesky methods use the memory hierarchy, find that they use it poorly, block them for data reuse, and show about a threefold speedup over popular codes such as SPARSPAK on workstations. Then extend to small parallel machines by distributing panels (contiguous columns with nearly the same structure), with a performance framework that also explains the methods' limits.
 - [practice, P] **The 1992 ORNL/IMACS paper** (with Esmond Ng and Barry Peyton of Oak Ridge) [S2] shows the experimental routine of that period:
-  - Machine chosen for a reason: an SGI 4D/380 workstation (8 MIPS R3000 processors), whose cache-dependent processors and limited bus bandwidth were the problem being attacked [S2 PDF p. 6].
+  - Machine chosen for a reason: an SGI 4D/380 workstation (8 MIPS `R3000` processors), whose cache-dependent processors and limited bus bandwidth were the problem being attacked [S2 PDF p. 6].
   - Matrices: eight BCSSTK structural matrices from the Harwell–Boeing collection, all ordered with multiple minimum degree [S2 PDF pp. 6–7].
   - Baselines: speedups measured against fast serial implementations of each algorithm; the old parallel column algorithm run alongside [S2 PDF pp. 6–7].
   - A parameter sweep (panel widths 2 to 32) with the best width reported per matrix, plus the remark that results were robust except at the smallest widths [S2 PDF p. 6].
@@ -361,7 +361,7 @@ Each practice lists the events where it shows. Cross-era recurrence is the point
 
 | Period | Position | Machines in the experiments | Team and partners | Test material |
 |---|---|---|---|---|
-| 1989–1992 | Stanford PhD student (DARPA, ONR fellowship) | Encore Multimax (16 × 0.75 MIPS), DECstation 3100, SGI 4D/380 (8 × R3000) | Advisor Gupta; ORNL (Ng, Peyton) | AI traces from de Kleer and Forbus; Harwell–Boeing BCSSTK matrices |
+| 1989–1992 | Stanford PhD student (DARPA, ONR fellowship) | Encore Multimax (16 × 0.75 MIPS), DECstation 3100, SGI 4D/380 (8 × `R3000`) | Advisor Gupta; ORNL (Ng, Peyton) | AI traces from de Kleer and Forbus; Harwell–Boeing BCSSTK matrices |
 | 1993–1994 | Intel Supercomputer Systems Division, Beaverton (OSTI affiliations) | iPSC/860, Paragon up to 196 nodes | Schreiber (NASA Ames RIACS); Gupta, Singh | Dense, grids, Harwell–Boeing; NASA rotor model; Delta fleet LP |
 | 1995–1997 | Silicon Graphics, Mountain View (OSTI affiliations 1995–98) | SGI multiprocessors (8 processors in Bixby's account); workstations with 16–32 MB for out-of-core work | CPLEX (Lustig, Bixby); Sandia (Hendrickson); Yale (Eisenstat); AT&T (Johnson) | SGI customer matrices; NETLIB LPs; random and TSPLIB TSP instances |
 | 1997–2005 | CPLEX team, then senior director of CPLEX R&D (his profile) | 500 MHz DEC Alpha 21264 (2000 paper) | About 15 developers by 2008 (Trick's estimate); Gu, Wunderling, Fenelon; PhD student Danna | CPLEX model library (proprietary); MIPLIB 3.0 |
