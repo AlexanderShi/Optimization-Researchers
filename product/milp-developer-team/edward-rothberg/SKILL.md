@@ -203,7 +203,7 @@ Six methods, all kept after the full texts (no promotion: [08 §4](references/re
 **Steps**:
 1. Instrument the solver by phase on the target set (presolve, root LP, cut loop, root heuristics, tree; for LP: ordering, factorization, iterations, crossover), per model and bracket.
 2. Compute the ceiling: making a phase free gives at most 1/(1 − share); a sequential share caps a parallel speedup. Calibrate a cheap cost model on a few measured runs, say where it errs, then use it across the set and per instance [D004 pp. 3–5; D038 pp. 11–14] (PD2, PD3).
-3. For an engine swap, count the models a per-model cost model puts on each side; inside a MIP root, cost the cut-loop reoptimizations too, the root's dominant cost, not the first LP alone [D055 pp. 10–12]; for heuristics, measure solution quality after each phase. Below the needed gain, stop or rescope.
+3. For an engine swap, count the models a per-model cost model puts on each side [T007 7:45–11:23]; inside a MIP root, cost the cut-loop reoptimizations too, the root's dominant cost, not the first LP alone [D055 pp. 10–12]; for heuristics, measure solution quality after each phase. Below the needed gain, stop or rescope.
 4. Build for the phase singled out; explain the residual by data movement, bandwidth, contention or idle time before touching the algorithm; when the phase stops dominating, the next one is the next project.
 
 **Applies to stage**: problem choice; design; debugging.
@@ -337,14 +337,14 @@ New (H1–H6), then deepened (H7–H10); six of them widened by the full texts:
 9. **H9 Isolate the effect** *(deepened; widened)*: switch a component off in the main solve only when sub-MIPs also use it [D047 p. 5]; knock out the component, then its family, then each member against one default [D046 pp. 11–15]; put the rival's key design choice into your own code [D030 preprint p. 12]; degrade a baseline in any confound (Method 5 step 3); build the switches in first. ([ledger](references/research/09-evidence-ledger.md#heuristic-9))
 10. **H10 Show how the answer moves with the threshold** *(deepened; otherwise field standard)*: shifted geometric means of ratios (the 1 s shift from 2014 [D046 p. 11]; arithmetic means of ratios rejected as misleading in 2000 [D035 p. 3]), ±10% win/loss counts, several thresholds or brackets by runtime and node count [T004 20:47–21:34, 34:58–35:54]; say which summary moves (Method 2 step 4). ([ledger](references/research/09-evidence-ledger.md#heuristic-10))
 
-**Already known**: release-over-release speedups as geometric means on large internal libraries, about 21x from Gurobi 1.0 to 5.6 [H001 p. 35] and about 53x by 2019 [T002 23:51–24:49].
+**Already known**: release-over-release speedups, about 21x from Gurobi 1.0 to 5.6 on an internal set of about 6,000 models [H001 p. 35] and about 53x over 1.0 by 2019, according to Gurobi's testing methodology [T002 23:51–24:49].
 
 ## Common Misreadings
 
 1. **Common picture: he benchmarks on customer models the solver handles badly.** The sets in his papers (co-signed until 2025) are fixed by a rule before the results [D029 p. 6] and filtered to models some version solves [D047 p. 5]; he names that bias [T007 11:23–12:22] and declines the support-fed library for typical-performance questions (EAR26 §3.4, p. 9 above the §4 heading).
 2. **Common picture: robust defaults instead of per-model tuning.** The defaults adapt per model during the solve [D035 pp. 13–16], and already in 1992 a robust fixed default came with a cheap per-instance rule [D009 pp. 112–114]; some instances will always need tuning or reformulation [D035 p. 3], and in 2020 support tuned customer models routinely with a distributed tuning tool [T004 45:22–45:37] (captions).
 3. **Common picture: MIP tree search is embarrassingly parallel.** His talks report Gurobi's figures: 2.18x on 4 cores and 3.28x on 12 [H001 p. 27], none below about 1,000 nodes [T001 35:05–36:29], and 4.22x on 16 cores above 1,000 s in 2020 [T004 26:49–27:51]; releases cut nodes and with them tree parallelism [H001 p. 36].
-4. **Common picture: PDHG wins on GPUs because GPUs are massively parallel.** He calls that not strictly accurate: the limit is memory bandwidth [D051 p. 9; T007 17:07–22:55]; at equal tolerances he finds no significant broad-set advantage [D053 p. 12], yet uses PDHG inside MIP heuristics [D055 pp. 1–2, 13].
+4. **Common picture: PDHG wins on GPUs because GPUs are massively parallel.** He calls that not strictly accurate: the limit is memory bandwidth [D051 p. 9; T007 17:07–22:55]; even with very loose convergence tolerances he finds no significant broad-set advantage [D053 p. 12], yet uses PDHG inside MIP heuristics [D055 pp. 1–2, 13].
 
 ([full evidence](references/research/09-evidence-ledger.md#misreadings))
 
@@ -379,7 +379,7 @@ New (H1–H6), then deepened (H7–H10); six of them widened by the full texts:
 ### RINS (Math. Program. 102(1):71–90, 2005, DOI 10.1007/s10107-004-0518-7), with Danna and Le Pape, and polishing (INFORMS J. Comput. 19(4):534–541, 2007, DOI 10.1287/ijoc.1060.0189; US 8,924,341 B2)
 | Dimension | Content |
 |---|---|
-| Origin | RINS: ILOG work with PhD student Danna; Bixby says he played a major role [T005 37:11] (observed). Polishing: unproven final solutions, pools short of diversity, genetic algorithms losing linear feasibility [D058 pp. 7–9] |
+| Origin | RINS: ILOG work with Danna [D037 pp. 1, 15]; Bixby says he played a major role [T005 37:11] (observed). Polishing: unproven final solutions, pools short of diversity, genetic algorithms losing linear feasibility [D058 pp. 7–9] |
 | Why then | *Inferred*: the solver had become fast enough to be its own search engine; hybrids said to beat MIP re-tested on improved solvers [D037 p. 3] |
 | Key insight | Fix where incumbent and relaxation agree and solve the rest [D037 pp. 5–6]; mutation and combination as sub-MIPs with an adaptive fixing fraction and a steady-state pool [D058 pp. 10–12] |
 | Minimum evidence | RINS companion: every 100 nodes, node limit 1,000, default CPLEX and a stronger local branching as baselines, losses on easy instances printed [D037 pp. 6–10]; RINS05's own evaluation unread [D040]; the patent reports no runs [D058] |
