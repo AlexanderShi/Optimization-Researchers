@@ -220,6 +220,56 @@ Gamrath's career runs through one code base and then out of it. He came to optim
 
 ---
 
+## 9. The trajectory in the full texts (2026-12-05, team-synthesize stage)
+
+Added by the T3.6 pass from `08-deep-reading-synthesis.md` §§8–9 (copied below) and the paper cards; nothing above is changed. Where this section and an earlier one differ, the full texts win (detail in `09-evidence-ledger.md`, sections Research trajectory and Corrections). Card citations: `[D004 p. 6]` is the `[[page N]]` page of the file indexed for the id in `../sources/papers/INDEX.md`; `TR` marks a ZIB-Report read in place of the published version; the card key in `09-evidence-ledger.md` gives each file's offset to the printed pages that this note's S-numbered sources use.
+
+### 9.1 Periods, turns and constants (08 §8, copied)
+
+| Period | Works (full or partial) | Topics | Representative texts |
+|---|---|---|---|
+| 2010–14 | 7 (7) | GCG in the diploma and at SEA 2010; MIPLIB 2010; the SCIP suite tutorial; strong branching with propagation; SCIP-Jack's first report | D001, H001, D002, H002, D003, D004, H003 |
+| 2015–19 | 13 (13) | multi-aggregated branching; presolve from SAP models (report 2013); reoptimization; structure-based start heuristics; the 3.2–6.0 release reports; SCIP-Jack; fair nodes; the SAP account (report 2016); degeneracy in branching (report 2019) | D005, D006, D007, H004, H005, D008, H006, H007, D009, H008, D010, H009, H010 |
+| 2020–24 | 6 (6) | degeneracy (journal); the 7.0 report; the doctoral thesis; MIPLIB 2017; the 8.0 report and article | D011, H011, H012, D012, H013, D013 |
+
+- **Turns.** (1) 2010: from decomposition to the general solver. GCG runs on SCIP with a user-supplied structure, and specialised codes are expected to win [D001 pp. 4, 8, 11; H001 pp. 34, 134]; by 4.0 the GCG work in the release is credited to Lübbecke, Puchert and Witt [H006 p. 74]. (2) 2010–16: the SAP cooperation sets problems and measures [H009 pp. 4, 8, 19; D006 TR pp. 3–4, 16; H012 p. 3]. (3) 2012–20: branching predictions and how to measure them: propagation in strong branching (2012), multi-aggregations (2015), fair nodes (2017), lookahead (2018), degeneracy (2019) [D003 TR p. 4; D005 pp. 5–8; D009 TR pp. 3–7; H008 pp. 16–17; H010 pp. 3–6]. (4) 2016–20: release engineering with a credited share in every release, ending with the 7.0 report on which he is listed first and whose release I²DAMO hired him to manage [H011 p. 1; H012 p. 3]. (5) After 2020: co-authorships only, with no code credit in 8.0 [D012 pp. 1–2, 8; H013 pp. 82–83]; the COPT years have no card.
+- **Constant across the periods.** Two stages, the component's own task first and the default solver second, from 2010 to 2020 [H001 pp. 64–76, 115–123; D004 pp. 5–13; D010 pp. 11, 24–27; H010 pp. 16, 32; H012 p. 230]; information the solver already holds put to new use [H001 pp. 92–95; D004 pp. 3–8; D005 pp. 5–8; D010 pp. 5–6; H011 pp. 17–18]; losses and scope printed [D001 p. 11; D005 p. 13; H008 p. 21; H012 p. 194].
+- **What changed.** Replications: none stated in his 2012 report and the co-signed 2013 and 2015 reports, permutations in the 2014 article, seeds from 2017 on [D003 TR pp. 5, 7, 11; D006 TR pp. 16, 23; H004 TR pp. 11–14; D004 p. 9; D010 p. 25; H010 p. 32]; side-effects: raw nodes in 2012–14, fair nodes from 2017, applied back to the 2014 method in 2020 [D003 TR pp. 6–7; D009 TR pp. 3–7; H012 p. 78]; the measure: the partner's best primal bound at its limit in the SAP work [H009 p. 19] against solved counts and time over seeds in the thesis [H012 pp. 55–56].
+- **Topics he has no method on.** Cuts, conflict analysis, symmetry, restarts and parallel search: the release reports credit those sections to other authors [H011 pp. 22–26, 39–40; H013 pp. 16, 82–83; H007 pp. 13–21, 37; H006 pp. 40–42, 74]; in the studies he wrote or co-wrote they appear only as settings or side channels: restarts off [D006 TR p. 16], the root kept for its restart-triggering bound changes [H011 p. 18], conflicts from the start heuristics priced by a rerun [D010 p. 27], a massively parallel niche proposed without an experiment [D004 pp. 13–14].
+
+### 9.2 Collaboration pattern and code credits (08 §9, copied)
+
+| Period | Coauthors (cards) | His position |
+|---|---|---|
+| 2010 | Lübbecke (D001); acknowledgments: Lübbecke and Pfetsch steering the topic, Lübbecke supervising, Achterberg's implementation hints [H001 p. 5] | sole author of the diploma thesis; two-author paper |
+| 2011–14 | the MIPLIB 2010 team of sixteen (D002); Berthold, Gleixner, Heinz, Koch, Shinano (H002); Koch, Rehfeldt, Shinano (H003) | sole author of the strong-branching line (D003, D004); team member elsewhere |
+| 2015–19 | Berthold in four small-team works (D005, H004, D010, H010); Koch in three (D006, D008, H009); Salvagnin (D005, H010); Heinz and Winkler (H004, D010); Gleixner (D005, H009); Miltenberger, Martin and Weninger (D006, H009); Melchiori (D005); Hiller and Witzig (D007); Maher, Rehfeldt, Shinano (D008); Schubert (D009); SAP's Kniasew and Schlögel (H009); 20–24 coauthors on each of the 3.2–6.0 reports | lines of his own with stable partners; a code-credited share in each release |
+| 2020–23 | Berthold and Salvagnin (D011); the thesis chapters with Schubert, Berthold, Salvagnin, Gleixner, Melchiori, Heinz and Winkler [H012 pp. 53, 85, 129–130, 177, 195]; the 7.0 report with 27 coauthors [H011 p. 1]; the MIPLIB 2017 committee (third author of 16) [D012 pp. 1–2]; the 8.0 report and article with 34 coauthors each | first-listed author of 7.0; then co-authorships without a code share |
+
+Frequencies over the 17 small-team works and theses (release reports and libraries left out): Berthold 6, Koch 5, Gleixner 3, Heinz 3, Shinano 3, Salvagnin 3, Rehfeldt 2, Martin 2, Miltenberger 2, Weninger 2, Winkler 2, and one work each with Lübbecke, Melchiori, Hiller, Witzig, Maher, Schubert, Kniasew and Schlögel (coauthor lists on the cards).
+
+**Code credits by release.**
+- 3.2: presolving levels; the bound, clique and variable-bound heuristics; multi-aggregated branching; probing extensions; permutation of the original problem; buffer management with Hendel and Pfetsch; a contributor to SCIP-Jack [H005 p. 26].
+- 4.0: variable-bound cycle detection; the extension for independent components; presolve levels and stuffing; Locks; the propagation loop with Müller; relaxation enforcement with Gally and Müller [H006 p. 74].
+- 5.0: the clique-table presolve analysis; the rework of the clique and variable-bound pre-root heuristics [H007 p. 37].
+- 6.0: lookahead branching with Schubert; the SoPlex aggregation presolver with Miltenberger [H008 p. 37].
+- 7.0: the implementation of degeneracy-aware hybrid branching, whose method is Berthold, Gamrath and Salvagnin's, and the lookahead update [H011 pp. 18, 40].
+- 8.0: none [H013 pp. 82–83].
+
+The pattern: a sole-authored start (GCG, then strong branching), stable small teams around Berthold (heuristics, branching, degeneracy) and around Koch and the SAP project (presolve, the partner account), one student collaboration that produced the measure and lookahead, release reports whose credit sections separate his code from the team's, and after 2020 co-authorship of team works only.
+
+### 9.3 Additions and corrections to this note
+
+- **How the evidence was gathered.** The ZIB-Reports this note could not read are now carded from library copies (08 §1): 14-35 in part [H003], 17-34 in its July 2017 copy, in part [D009], 17-56 in its March 2019 revision [D010] and 19-17 [H010]; the CPAIOR 2015 paper (ZR 15-10) was read as the author manuscript [D005].
+- **T2.** MIPLIB 2010 as his first PhD project and SAP's funding of his position are on the card of the thesis's acknowledgements [H012 p. 3]; MIPLIB 2010 itself is committee work [D002 pp. 3, 6–7].
+- **T3.** The cards confirm the partner's measure and the release-over-release comparison [H009 pp. 19–21, 29], the reduced probing [H009 p. 20] and the guard runs with restarts off [D006 TR pp. 16, 18]. The three presolve techniques were switched on as a group, so the time figures are a combined effect [D006 TR pp. 16–18, 23–24], and the release comparison bundles code and settings changes [H009 pp. 19–21]. The five names of the presolve paper stand in alphabetical order [H009 pp. 10, 22]: first authorship there is a byline position, not a lead.
+- **T4.** The hard-instance gain of strong branching with propagation under hybrid branching is 9.8 % in thesis chapter 3 and 11 % in chapter 8 [H012 pp. 82, 230]; the 2014 article gives 4 % over all instances [D004 pp. 12–13]. Lookahead branching "was added by CS and GG." [H008 p. 37]; the 7.0 update is credited to him [H011 p. 40].
+- **T5.** Multi-aggregated branching: the scheduling win and the general-MIP loss [D005 pp. 11–13]; in SCIP since 3.2 for its classes [H005 p. 10; H012 p. 194]. Degeneracy-aware hybrid branching is the method of Berthold, Gamrath and Salvagnin, implemented by him in SCIP 7.0 [H011 pp. 18, 40]; on the same 521 affected pairs it saves 19.4 % in ZIB-Report 19-17 (stated there as a 24.1 % speedup) [H010 pp. 36–37] and 15.3 % in the thesis [H012 p. 173]. The reworked start heuristics are default from SCIP 5.0 [H007 p. 22; D010 p. 27; H012 p. 228]; earlier versions of the bound, clique and variable-bound heuristics are credited to him in the 3.2 report [H005 p. 26].
+- **T6.** The reoptimization research "was mainly carried out by JW." [H005 p. 26]; SCIP-Jack is led by Rehfeldt, with Gamrath among the contributors [H005 p. 26]; MIPLIB 2017: committee member, third of 16 authors, 76 instances from his submissions after cleanup [D012 pp. 1–2, 8].
+- **T7.** Both the 3.2 and the 7.0 reports list him first, the other authors in alphabetical order [H005 p. 1; H011 p. 1]; the 7.0 speedups measure the combined release [H011 pp. 5–6]; the per-release code credits are in 9.2.
+- **T8.** I²DAMO hired him to manage the 7.0 release, which also gave him months to finish the thesis [H012 p. 3].
+- **T9.** The SCIP 8.0 report credits no code to him [H013 pp. 82–83]. No card covers the COPT years: the 2024 talk has no transcript and the 2021–23 abstracts are not on the work list.
+
 ## Contradictions (kept, not reconciled)
 
 1. **Current employer.** ORCID shows ZIB employment from 2010-07-01 with no end date (S3); his homepage says research assistant at ZIB 2010–2019, then I²DAMO from October 2019 and COPT development from February 2020 (S1); the ZIB member page lists him as a guest (S2); OpenAlex's last known institution is ZIB (S5); the EURO 2022 author index gives I²DAMO GmbH / Cardinal Operations (S56); programmes of 2023–2026 give COPT GmbH or COPT (S33–S36).
