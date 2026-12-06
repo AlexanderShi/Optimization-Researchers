@@ -4,7 +4,7 @@
     "year": "2020",
     "title": "Enhanced Predictions and Structure Exploitation in Branch-and-Bound",
     "read_level": "partial",
-    "contribution": "The doctoral thesis brings together Gamrath and Schubert's fair-node accounting (pp. 53, 61–68), Gamrath's propagation within strong branching (pp. 13, 69), and joint SCIP branching and primal-start studies using richer predictions and existing solver structures (pp. 85, 129–130, 177, 195, 229–231).",
+    "contribution": "The doctoral thesis brings together Gamrath and Schubert's fair-node accounting (pp. 53, 61–68), Gamrath's propagation within strong branching, from his sole-authored 2014 EURO J. Comput. Optim. article (pp. 13, 69), and joint SCIP branching and primal-start studies using richer predictions and existing solver structures (pp. 85, 129–130, 177, 195, 229–231).",
     "problem_entry": "Measure the gap between predicted and realized child bounds, the work hidden by branching side-effects, and the useful structure missing from local branching or fixing decisions (pp. 59–61, 70–72, 85–86, 129–131, 177–181, 195–199).",
     "key_idea": "Reconstruct hidden nodes, then use propagation, lookahead, dual degeneracy, presolve substitutions and structural fixing policies to improve predictions and initialize the incumbent (pp. 61–65, 229–231).",
     "assumptions": "MILP with variable bounds that may be infinite and a designated integer subset (pp. 15–18), a branching rule with the modeled cutoff and domain-reduction side-effects for the fair-node argument (pp. 61–65), simplex optimal-face information for cloud rules (pp. 130–140), and integrality-preserving substitutions for aggregated splits (pp. 180–184).",

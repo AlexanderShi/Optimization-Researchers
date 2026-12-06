@@ -164,7 +164,7 @@ Six methods validated in Phase 2 (recurrence, say–do, executability, exclusivi
 
 **Applies to stage**: judging results; auditing claims.
 **Different from standard practice**: beyond raw nodes and time, a side-effect-corrected count, turned on his own, his student's and his co-authors' numbers.
-**Limitations**: counting covers strong branching and lookahead [H012 pp. 62–63, 96–97]; other side channels are not counted; the start heuristics' conflicts were priced by a rerun [D010 p. 27]; needs ν and ξ; a sandbox measure, not time; the sandbox suppresses only some side-effects [H012 pp. 62–65]. Machine-learning authors use it against strong-branching imitation (Scavuzzo et al. 2024, DOI 10.1007/s10107-024-02130-y; observed).
+**Limitations**: counting covers strong branching and lookahead; other side channels are not counted [H012 pp. 62–63, 96–97]; the start heuristics' conflicts were priced by a rerun [D010 p. 27]; needs ν and ξ; a sandbox measure, not time; the sandbox suppresses only some side-effects [H012 pp. 62–65]. Machine-learning authors use it against strong-branching imitation (Scavuzzo et al. 2024, DOI 10.1007/s10107-024-02130-y; observed).
 
 ### Method 2: A partner's models pick the problem; the remedy stays generic *(overturned)*
 **One line**: Take the bottleneck from a partner's real models, write the remedy as a general component (through a proxy any MIP shows), show it harmless where it finds nothing, and judge progress by the partner's measure.
@@ -185,7 +185,7 @@ Six methods validated in Phase 2 (recurrence, say–do, executability, exclusivi
 
 **Applies to stage**: problem choice; evaluation; industrial cooperation.
 **Different from standard practice**: the partner first, then a transfer shown harmless, instead of public benchmarks first.
-**Limitations**: needs a partner and funding (SAP as partner and funder [H009 p. 4; H012 p. 3]); the partner-set gains are measured as a bundle, without per-technique ablation [D006 TR pp. 16–18; H009 pp. 19–21]; small general-MIP gains (MMM 334.9 → 317.1 s [D006 TR p. 18]); Gurobi found its own dominated-columns reduction, for which it cites his 2015 paper, marginal (Achterberg et al. 2020, DOI 10.1287/ijoc.2018.0857; observed).
+**Limitations**: needs a partner and funding (SAP as partner [H009 p. 4] and funder [H012 p. 3]); the partner-set gains are measured as a bundle, without per-technique ablation [D006 TR pp. 16–18; H009 pp. 19–21]; small general-MIP gains (MMM 334.9 → 317.1 s [D006 TR p. 18]); Gurobi found its own dominated-columns reduction, for which it cites his 2015 paper, marginal (Achterberg et al. 2020, DOI 10.1287/ijoc.2018.0857; observed).
 
 ### Method 3: Show the ceiling with the full-cost version, then cut it to the affordable part *(new)*
 **One line**: Build the expensive full-information version first, measure its potential in fair nodes, then cut it down or replace it with a cheap signal, and ship the part the solver can afford.
@@ -214,10 +214,10 @@ Six methods validated in Phase 2 (recurrence, say–do, executability, exclusivi
 - Practice: "Therefore, the new method is used by default in SCIP 3.1." [D004 p. 14], after 4 % less time under the default hybrid rule [D004 pp. 12–13]; multi-aggregated branching, against the full strong branching it extends (not against the default hybrid rule): a scheduling win and a general-MIP time loss (figures in its anatomy) [D005 pp. 8–9, 11–12]; his 4.0 code: cycle detection ships off (only redundant bounds on standard sets), Locks ships on (72 against 70 solved, 3.7 % faster) [H006 pp. 9, 25–26, 74]; his 5.0 code: the clique-table analysis and the reworked start heuristics default, the latter with mean time flat but four more solves and 11 % less time to the first solution [H007 pp. 10, 22, 37]; degeneracy-aware hybrid branching (the joint method, his implementation) on below the root, the root kept for its restart-triggering bound changes [H011 pp. 18, 40].
 - Say–do: ✅ stated + practised 2010–2020; full texts: 12 cards (7 evidence, 5 variants), 8 studies, one a team line (PaPILO).
 - Variants/corrections:
-  - ✗ Correction: on the same 521 affected of 1,693 pairs the degeneracy-aware rule saves 19.4 % in the 2019 report (stated there as a 24.1 % speedup) [H010 pp. 36–37] and 15.3 % in the thesis [H012 p. 173]; the 7.0 report's 18.6 % speedup comes from separate runs without times, so its relation to these pairs is unconfirmed [H011 p. 18].
+  - ✗ Correction: on the same 521 affected of 1,693 pairs the degeneracy-aware rule saves 19.4 % in the 2019 report (stated there as a 24.1 % speedup) [H010 pp. 36–37] and 15.3 % in the thesis [H012 p. 173]; the 7.0 report's 18.6 % speedup comes from integration-time runs without times, so its relation to these pairs is unconfirmed [H011 p. 18].
 
 **Steps**:
-1. Test under default settings with the default rule (hybrid branching, not the sandbox rule) on merged public sets with permutations or seeds [D004 pp. 9–13; H010 p. 32].
+1. Test under default settings with the default rule (hybrid branching, not the sandbox rule) on merged public sets with permutations [D004 pp. 9–13] or seeds [H010 p. 32].
 2. Read hard first (oneopt instances on which some version needed at least 100 s [H012 p. 58]; this skill's order), then all and oneopt; structure-specific methods on the affected subset (PHD20 p. 50); check the untouched (Method 2 step 4) (EP7). For a primal heuristic read the primal integral, the time to the first solution and the solved count [H007 p. 22; D010 pp. 26–27]; a default can rest on them when mean time is flat (this skill's reading of the 5.0 case, where time fell 4 % on the COR@L instances [H007 p. 22]) (EP8).
 3. Broad gain → default, scoped by what the old rule still contributes: below the root only, when root side-effects matter [H011 p. 18]; separate root and non-root controls when the regimes differ, with equal defaults while results split by class [H001 pp. 119–122] (DM14).
 4. Average loss with a class win → an option, not the default ([04 E3](references/research/04-mentorship.md)): document the winning class [H005 p. 10] and the preconditions for broader use [D005 p. 13; H012 p. 194]; print the loss in its own section [D005 pp. 12–13] (WM3).
@@ -448,13 +448,13 @@ Decomposition is milp-team's field: the anatomy of Generic Branch-Cut-and-Price 
 | Period | Direction | Trigger | Representative work |
 |---|---|---|---|
 | 2006–2010 | The first GCG | Lübbecke and Pfetsch steered the topic [H001 p. 5] | DIP10; SEA10 |
-| 2010–2013 | SAP-funded at ZIB: MIPLIB 2010 (his first PhD project) [H012 p. 3], strong branching with propagation [D003 TR pp. 1, 4], presolve from SAP models [D006 TR pp. 1, 3–4; H009 p. 10] | The SAP cooperation, begun in 2010 [H012 p. 3; H009 p. 4] | CPAIOR 2013; EJCO14; MPC 2015 |
+| 2010–2013 | At ZIB from 2010 (HP), SAP-funded: MIPLIB 2010 (his first PhD project) [H012 p. 3], strong branching with propagation [D003 TR pp. 1, 4], presolve [D006 TR pp. 1, 3–4] from SAP models [H009 p. 10] | The SAP cooperation [H012 p. 3], begun in 2010 [H009 p. 4] | CPAIOR 2013; EJCO14; MPC 2015 |
 | 2014–2016 | Structure-based heuristics, multi-aggregated branching; credited in the SCIP 3.2 report with presolving levels, three start heuristics and multi-aggregated branching [H005 p. 26]; first-listed on that report [H005 p. 1] | SAP heuristics; project commitments | SBPH15; CPAIOR 2015; SC16 |
 | 2016–2020 | Measuring and predicting branching: fair nodes, lookahead, degeneracy; code credits in 4.0–7.0 [H006 p. 74; H007 p. 37; H008 p. 37; H011 p. 40]; MIPLIB 2017 committee, 76 instances from his submissions after cleanup [D012 pp. 2, 8] | Side-effects in branching comparisons | OR 2017; MPC 2019; EJCO20; PHD20 |
 | 2019–2020 | At I²DAMO from October 2019 (HP), hired to manage the 7.0 release, which also gave him months to finish the thesis [H012 p. 3]; first-listed on the 7.0 report [H011 p. 1] | Thesis unfinished | SCIP70; PHD20 |
 | 2020– | COPT: talks on COPT and its presolve; no code credit in SCIP 8.0 [H013 pp. 82–83]; eight MIPLIB 2017 solutions with COPT 6.5 (2023) | Not stated | OR21, EURO22, ICIAM23, MIP24 |
 
-Constant from 2010 to 2020: two stages, the component's own task first [H001 pp. 64–76; H012 p. 230]. Changed: seeds from 2017 [H006 p. 14]; fair nodes from 2017 [D009 TR pp. 1, 5], applied back to his 2014 method [D004 p. 1; H012 p. 78]. ([full evidence](references/research/09-evidence-ledger.md#trajectory))
+Constant from 2010 to 2020: two stages, the component's own task first [H001 pp. 64–76; H012 p. 230]. Changed: seeds from 2017 [H006 pp. 14, 16–17]; fair nodes from 2017 [D009 TR pp. 1, 5], applied back to his 2014 method [D004 p. 1; H012 p. 78]. ([full evidence](references/research/09-evidence-ledger.md#trajectory))
 
 ### Latest
 
@@ -511,7 +511,7 @@ This skill is distilled from public information, with these limits:
 ### Corrections from the full texts
 
 One line each where the correction changes advice; the others are in the [ledger](references/research/09-evidence-ledger.md#corrections).
-- Method 1: fair counting covers strong branching and lookahead [H012 pp. 96–97]; other side channels are not counted: the sandbox closes them (step 1) [H012 pp. 64–65], and the start heuristics' conflicts were priced by a rerun [D010 p. 27].
+- Method 1: fair counting covers strong branching and lookahead [H012 pp. 96–97]; other side channels are not counted: the sandbox suppresses only some of them (step 1) [H012 pp. 64–65], and the start heuristics' conflicts were priced by a rerun [D010 p. 27].
 - Method 2: the partner-set gains are a measured bundle, so step 4 reports each reduction's count apart from the bundled time [D006 TR pp. 16–18, 23–24; H009 pp. 19–21].
 - Method 4: the degeneracy-aware rule saves 19.4 % (stated as a 24.1 % speedup) or 15.3 % on the same pairs [H010 pp. 36–37; H012 p. 173]; the reworked start heuristics are default from 5.0 [H007 p. 22].
 
