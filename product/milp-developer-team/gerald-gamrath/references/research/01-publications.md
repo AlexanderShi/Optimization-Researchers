@@ -252,7 +252,7 @@ No rejected paper or retracted claim of his was found in public sources.
 ## 6. Era and resource context of the practices
 
 - 2009-2010: GCG 0.7.0 on SCIP 1.2.0.5 with CPLEX 12.1 as LP solver, on assorted single machines; one student (diploma thesis, pp. 35-36).
-- 2012-2020: ZIB clusters (Xeon X5672 3.2 GHz / 48 GB in 2013; Xeon E5-2670v2 2.5 GHz / 64 GB in 2017; Xeon Gold 5122 3.6 GHz / 92 GB for SCIP 7.0), one job per node for timing, hours-long limits (2 h to 8 h) and hundreds of instance-seed runs. Evaluation tooling came from colleagues (IPET by Hendel, thesis p. 50). A SCIP team of 21-35 report authors; funding by SAP, the Research Campus MODAL (BMBF 05M14ZAM, ZR 17-34 acknowledgments) and DFG TRR 154 (ZR 16-45 acknowledgments).
+- 2012-2020: ZIB clusters (Xeon `X5672` 3.2 GHz / 48 GB in 2013; Xeon E5-2670v2 2.5 GHz / 64 GB in 2017; Xeon Gold 5122 3.6 GHz / 92 GB for SCIP 7.0), one job per node for timing, hours-long limits (2 h to 8 h) and hundreds of instance-seed runs. Evaluation tooling came from colleagues (IPET by Hendel, thesis p. 50). A SCIP team of 21-35 report authors; funding by SAP, the Research Campus MODAL (BMBF 05M14ZAM, ZR 17-34 acknowledgments) and DFG TRR 154 (ZR 16-45 acknowledgments).
 - 2020-2026: commercial closed-source development (COPT); output limited to talks and service roles. What he does inside COPT cannot be checked from public material.
 - Seniority: he was a doctoral student for more than nine years while being one of SCIP's main developers ("the author has been a main developer for the last nine years", thesis p. 222). His methods are those of an embedded solver developer with cluster access and an industrial partner, not of a professor running a group [inferred].
 

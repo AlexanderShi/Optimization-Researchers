@@ -218,7 +218,7 @@
 | Period | Position and resources | Effect on the practices |
 |---|---|---|
 | 2007–2010 | Student assistant at ZIB; diploma at TU Berlin; desktop-class machines; SCIP 1.2 with CPLEX as LP solver | Per-class machines, no cross-class timing (E1); problem-specific instance sets from other authors |
-| 2010–2019 | Research assistant at ZIB, position funded by SAP; Berlin Mathematical School; ZIB clusters (Xeon X5672/E5672 3.2 GHz, E5-2670 v2, Gold 5122), one job per node; SCIP team spread over several institutions, among them ZIB, Darmstadt, Erlangen and Aachen (21 authors on the 3.2 report, 28 on the 7.0 report) | Seeds and permutations at scale, multi-hour limits, MMMC with 2,500–3,000 runs per experiment; customer branch and evaluation phases (E3) |
+| 2010–2019 | Research assistant at ZIB, position funded by SAP; Berlin Mathematical School; ZIB clusters (Xeon `X5672`/`E5672` 3.2 GHz, E5-2670 v2, Gold 5122), one job per node; SCIP team spread over several institutions, among them ZIB, Darmstadt, Erlangen and Aachen (21 authors on the 3.2 report, 28 on the 7.0 report) | Seeds and permutations at scale, multi-hour limits, MMMC with 2,500–3,000 runs per experiment; customer branch and evaluation phases (E3) |
 | 2019-10 – 2020-04 | I2DAMO GmbH (ZIB spin-off), SCIP 7.0 release manager | Release protocol, script unification, gatekeeping merges (E16) |
 | 2020-02 – | COPT developer with Cardinal Operations; closed code | Evidence only from talks (E17) |
 
