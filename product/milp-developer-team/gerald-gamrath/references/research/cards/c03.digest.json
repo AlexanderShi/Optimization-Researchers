@@ -1,0 +1,70 @@
+[
+  {
+    "id": "H006",
+    "year": "2017",
+    "title": "The SCIP Optimization Suite 4.0",
+    "read_level": "full",
+    "contribution": "The coauthors document SCIP 4.0 and benchmark it against SCIP 3.2.1 (pp. 3, 70–73), and the code credits name Gamrath for variable-bound cycle detection, the extension for independent components, presolve levels and stuffing, and Locks, plus joint work with Benjamin Müller on the propagation loop and with Tristan Gally and Müller on relaxation enforcement (p. 74).",
+    "problem_entry": "The authors enter through the growing implementation burden of practical MIP and MINLP and use the release to study how a flexible solver framework turns theory and technical fixes into measured behavior (pp. 3–6).",
+    "key_idea": "SCIP 4.0 reuses existing solver information: compose paths in the variable-bound graph (pp. 7–9), detect independence after local fixings and resume node- and gap-limited subsearches (pp. 11–12), and let directional locks drive pre-root primal search (pp. 25, 74).",
+    "assumptions": "The report assumes a linear objective in its CIP, MIP and MINLP framework (pp. 4–5). The additions credited to Gamrath use existing affine variable-bound relations for cycle detection (pp. 7–9), constraint–variable connectivity under local fixings for independent components (p. 11), and directional locks for stuffing and Locks (pp. 18–19, 25, 74). Gamrath, Tristan Gally and Benjamin Müller jointly contributed the relaxation-enforcement change, including the contract `RELAX_INCLUDESLP` for relaxators that include all LP rows (pp. 14–15, 74).",
+    "proof_devices": [
+      "Sign-aware substitution along DFS paths in the existing variable-bound graph yields a bound on the recurring variable or certifies infeasibility (pp. 7–9, 74).",
+      "The pre-existing components presolver uses an incidence graph and node-limited sub-SCIPs (p. 11). The new constraint handler adds resumable node search and a gap limit of half the component’s current gap after its first call (p. 12), along with additive component bounds for cutoff tests (pp. 12, 74).",
+      "Gamrath and Benjamin Müller’s propagation change saves and restores constraint markings around probing and coalesces bound-change events up to the new focus node’s parent (pp. 12–13, 74).",
+      "Gamrath, Tristan Gally and Benjamin Müller’s relaxation change guards non-LP enforcement by complete LP-row coverage and keeps LP enforcement on objective ties (pp. 14–15, 74).",
+      "Directional lock and rounding guards for stuffing (pp. 18–19). The new `FINAL` level runs once for terminal reductions (p. 20).",
+      "Locks ranks binaries by total locks and updates lock counts from redundant LP rows (p. 25). For general constraints represented by multiple rows, those updates can affect the fixing decision while the heuristic remains correct (p. 25).",
+      "The long-standing SoPlex row basis (p. 45) keeps its dimension when adding LP rows and is selected automatically at a configurable threshold of at least 20% more constraints than variables by default (`rowrepswitch`, p. 56)."
+    ],
+    "experiments": "On the MIPLIB 2010 Locks knock-out test (p. 25), the team reports 72 versus 70 solved out of 87 (p. 26) and 3.7% less time with Locks active (p. 26). On MMM with five seeds (p. 14), the jointly credited propagation package solves two more instances (p. 14), takes 2% less time (p. 14) and uses 5% fewer nodes on common solves by shifted geometric mean (p. 14). The 66-component supply-chain instance (p. 12) reaches a gap below 1% within a few seconds with in-tree splitting (p. 12), versus above 60% at 20 minutes with small-component presolve only (p. 12). General MIPLIB models saw overhead without a gain (p. 12). On all 87 release-test models (p. 71), SCIP 4.0 versus 3.2.1 takes 7% less time across five encodings (p. 71) and 1% more on the original alone (p. 71).",
+    "positioning": "Achterberg is cited for variable bounds and locks (pp. 7, 18). The presolve changes extend tiered scheduling from SCIP 3.2 (pp. 20, 78) and the components presolver from Gamrath and coauthors (pp. 11, 78). The report describes Locks as an LNS heuristic inspired by the clique and variable-bound heuristics of Gamrath, Berthold, Heinz and Winkler [62] (pp. 25, 78). The original Gamrath–Lübbecke GCG paper is background (pp. 59, 79), while the release’s GCG contributions are credited to Lübbecke, Puchert and Witt (p. 74).",
+    "writing": "The report groups changes by suite component and places feature-specific evidence beside mechanisms (pp. 3, 6–14). Separate release tables distinguish original and permuted encodings (pp. 70–73), and the code-contribution section names implementers by feature (p. 74).",
+    "limits_future": "In-tree splitting still needs tuning (p. 12) and is off by default because the general MIPLIB tests saw overhead without a gain (p. 12). Cycle detection is off by default because it found only redundant bounds on standard MIP benchmarks and including clique-derived arcs would expose more cycles at excessive DFS cost (p. 9). The report calls the release comparison a rough indication from limited benchmarks (p. 70) and proposes using multiple seeds to preserve model order in future comparisons (p. 71).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Supports the use of a general solver component for structure seen in supply-network planning (p. 11). The report gives two snapshots for one supply-chain instance and describes general-set overhead qualitatively (p. 12). It gives no affected-versus-untouched split for that check (p. 12).",
+        "pages": "pp. 11–12, 74"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "In-tree component handling is off by default after the MIPLIB comparison (p. 12). Cycle detection is off by default because it found only redundant bounds on standard MIP benchmarks and including clique-derived arcs would expose more cycles at excessive DFS cost (p. 9). Locks ships enabled and the team’s knock-out test reports a gain (pp. 25–26).",
+        "pages": "pp. 9, 12, 25–26, 74"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Locks uses pre-existing directional locks and propagation to construct a start (pp. 18, 25). The new cycle detection uses DFS paths in the existing variable-bound graph to derive bounds or certify infeasibility (pp. 7–9).",
+        "pages": "pp. 7–9, 18, 25, 74"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Restore propagation state after probing",
+        "evidence": "A pre-root heuristic could alter later search even without contributing a solution or updating data such as conflicts or inference scores (p. 12). Gamrath and Benjamin Müller’s change saves and restores propagation markings around probing and runs ordinary node propagation before the first heuristic (pp. 13, 74). Candidate inference: preserve pending work when a solver plugin temporarily enters a different search state.",
+        "pages": "pp. 12–14, 74"
+      }
+    ],
+    "transferable": [
+      "Reader suggestion based on the toy failure and path aggregation in pp. 7–9: record the variable-bound path in a minimal reproducer and check whether its aggregate derives infeasibility or a tighter bound before running broad benchmarks.",
+      "Reported practice: schedule terminal reductions in a one-shot final presolve tier (p. 20) and retain a presolve-exit cleanup callback for possible late changes (p. 20).",
+      "Reader suggestion based on the probing diagnosis and fix (pp. 12–13): compare the pending propagation set after an unsuccessful heuristic call with a run without the call. Reported practice: coalesce bound events up to the new focus node’s parent and deliver every bound event at the new focus itself (p. 13).",
+      "Reader suggestion based on the component comparison (p. 12): measure matched gap snapshots at preset times on the structural driver and quantify overhead on a broader public set.",
+      "Reported practice: publish original-encoding and permuted comparisons separately (pp. 70–73). Author suggestion for future comparisons: vary random seeds when model order may carry useful structure (p. 71)."
+    ],
+    "coauthors": "Stephen J. Maher, Tobias Fischer, Tristan Gally, Ambros Gleixner, Robert Lion Gottwald, Gregor Hendel, Thorsten Koch, Marco E. Lübbecke, Matthias Miltenberger, Benjamin Müller, Marc E. Pfetsch, Christian Puchert, Daniel Rehfeldt, Sebastian Schenker, Robert Schwarz, Felipe Serrano, Yuji Shinano, Dieter Weninger, Jonas T. Witt, and Jakob Witzig (pp. 1, 3)",
+    "quotes": [
+      {
+        "text": "To this end, all marked constraints are buffered when probing is started and this information is restored when probing ends.",
+        "page": 13
+      },
+      {
+        "text": "Consequently, the FINAL presolving level is always the last one and never triggers another round of presolving.",
+        "page": 20
+      }
+    ]
+  }
+]

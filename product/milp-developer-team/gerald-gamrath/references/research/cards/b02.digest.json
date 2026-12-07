@@ -1,0 +1,84 @@
+[
+  {
+    "id": "H012",
+    "year": "2020",
+    "title": "Enhanced Predictions and Structure Exploitation in Branch-and-Bound",
+    "read_level": "partial",
+    "contribution": "The doctoral thesis brings together Gamrath and Schubert's fair-node accounting (pp. 53, 61–68), Gamrath's propagation within strong branching, from his sole-authored 2014 EURO J. Comput. Optim. article (pp. 13, 69), and joint SCIP branching and primal-start studies using richer predictions and existing solver structures (pp. 85, 129–130, 177, 195, 229–231).",
+    "problem_entry": "Measure the gap between predicted and realized child bounds, the work hidden by branching side-effects, and the useful structure missing from local branching or fixing decisions (pp. 59–61, 70–72, 85–86, 129–131, 177–181, 195–199).",
+    "key_idea": "Reconstruct hidden nodes, then use propagation, lookahead, dual degeneracy, presolve substitutions and structural fixing policies to improve predictions and initialize the incumbent (pp. 61–65, 229–231).",
+    "assumptions": "MILP with variable bounds that may be infinite and a designated integer subset (pp. 15–18), a branching rule with the modeled cutoff and domain-reduction side-effects for the fair-node argument (pp. 61–65), simplex optimal-face information for cloud rules (pp. 130–140), and integrality-preserving substitutions for aggregated splits (pp. 180–184).",
+    "proof_devices": [
+      "Gamrath and Schubert's imitating oracle (p. 53) reconstructs hidden branches. Lemma 2.1 gives η + 2ν + 2ξ for reductions applied at the current node and η + 2ν + ξ when the surviving child is created (pp. 62–63).",
+      "Tightened relaxation bound dominance at LP optimality and interval hull of child reductions (pp. 71–72, 75–77).",
+      "Max of split-wise minimum bounds and reordered disjunction tree as a certificate for a lookahead reduction (pp. 93–97). In the fair count, a cutoff adds 2, 4 or 6 nodes when both, one or neither temporary child LPs are infeasible, respectively. Each child proved infeasible only by a pair of infeasible grandchildren adds two nodes to the base charge. A bound change adds 2 for direct child-LP infeasibility or 4 when grandchild information is needed (p. 96), including the cross-child case (pp. 96–97).",
+      "Reduced-cost restriction to the optimal face and convex interpolation as a zero-gain witness for a child (pp. 134, 139–144, 155–157).",
+      "Degeneracy-aware hybrid reweights the scores with ψω and disables strong branching at ψω ≥ 10 (p. 172). The factors activate at a degeneracy share of at least 0.8 and a variable-constraint ratio of at least 2, respectively (p. 172, Eqs. 5.10–5.11).",
+      "Integer affine substitution yields a valid disjunction, with the structural candidates evaluated after single-variable splits (pp. 178, 180–184).",
+      "Root fixing uses up to two propagation rounds (p. 202), a default cap of ten backtracks (p. 204), and LP and sub-MIP thresholds stated as 65% (p. 205). The prose specifies a total-variable reduction for β (p. 204). Algorithm 3 line 25 uses a remaining fraction (p. 203), so the code predicate remains unverified."
+    ],
+    "experiments": "In the sandbox, full lookahead with extended product used 40.2% fewer fair nodes (p. 105) at 348.0 versus 59.0 s against full strong branching (Table 4.1, p. 104) on 65 jointly solved MMMC instances with branching (p. 103). In the respective hard MMMC subsets, degeneracy-aware hybrid reduced shifted geometric time by 12.8% versus hybrid (p. 172), and combining all three start heuristics reduced it by 8.3% versus no structure heuristics (p. 227).",
+    "positioning": "Gamrath adds existing SCIP propagation to prior strong branching (pp. 69–72). Gamrath and Schubert extend Glankwamdee and Linderoth's 2011 lookahead (p. 86, DOI 10.1287/ics.2011.0010 on p. 242). Chapter 4 credits the preliminary rule in Schubert's 2017 master's thesis and corrects its weaker scoring method for the full strong branching baseline, which overstated lookahead's gains (p. 85). Gamrath supervised Schubert as a master's student at ZIB (p. 13). The joint cloud work builds on Berthold and Salvagnin's earlier approach (pp. 129–130), the joint multi-aggregation work credits Melchiori's prototype (p. 177), and the joint start heuristics combine existing fix-and-propagate and large neighborhood search schemes (pp. 195, 197–199).",
+    "writing": "Front-loads contributions and attribution (pp. 10–13). The introduction reports source-code availability in released versions of SCIP and says the default-enabled methods from three chapters each reduced average solving time by 8% to 13% on hard instances from standard MIP benchmark sets (p. 10). Chapters 3 and 4 ask about effort, prediction or decision quality, and overall performance or solvability (pp. 72, 86). Chapter 5 asks about dual degeneracy in the search and about using and generating alternative LP optima (p. 131). The chapters use counterexamples or motivating instances, comparator corrections and both favorable and adverse outcomes (pp. 70–72, 85–86, 99–100, 121–125, 129–130, 187–189).",
+    "limits_future": "Full lookahead and cloud sampling for hybrid are too costly in the tested forms (pp. 126, 170–174). The thesis proposes selective triggering or learned lookahead (pp. 126–127, 232), sharing cloud information (pp. 174–175), and better propagation and conflict analysis for general disjunctions and less simplex slowdown from row additions and removals (p. 194). It proposes instance-level criteria for activating multi-aggregated branching, starting with scheduling substructures, and argues that detection cheap enough to avoid slowing other models can make the rule useful on general MIP sets (p. 194).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Reconstruct hidden branches to separate the two sources of node savings, extend the count to lookahead and disclose earlier reference-score and implementation corrections.",
+        "pages": "pp. 60–68, 78, 85, 95–97, 129–130"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Start with full lookahead and complete cloud intervals, then cap or reuse auxiliary evaluations or switch to cheap pseudocosts and degeneracy measures.",
+        "pages": "pp. 103–124, 139–140, 155–174"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "SCIP 7.0 enables the three stated methods by default (p. 231). The thesis dates their inclusion separately (pp. 83–84, 174, 228) and reports the scheduling niche and the average cost of lookahead against hybrid. Results versus full strong branching pertain to that baseline.",
+        "pages": "pp. 83–84, 123–127, 170–174, 184–194, 228, 231"
+      },
+      {
+        "method": "Method 5",
+        "relation": "evidence",
+        "note": "Use shadow calls with basis restoration, equalize cloud-generation work for tree comparisons, and profile heuristics locally before integrated testing.",
+        "pages": "pp. 72–74, 77–82, 145, 207–211, 224–230"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Use existing node propagation, reduced costs, presolve records, cliques, variable bounds and locks to inform new decisions.",
+        "pages": "pp. 71–77, 133–144, 170–172, 180–184, 199–205"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Plot predicted and realized child bounds at the same search nodes, as Gamrath did on aflow30a (p. 70).",
+      "Evaluate temporary children before grandchildren so that child infeasibility or immediate tightening can avert deeper evaluation (pp. 91–92).",
+      "Suggested model check. Before using an eliminated variable as an integer split, trace nested substitutions to active variables and check coefficients, offset and variable types (based on pp. 180–184).",
+      "Reuse propagation before solving a temporary child LP (pp. 71–72), and cap backtracking at ten in the root fix-and-propagate heuristic (p. 204).",
+      "Profile the stages of a root heuristic and use fixing-rate, cost and success plots to set LP and sub-MIP call thresholds (pp. 207–211).",
+      "Suggested attribution practice. Name the precursor rule, distinguish a collaborator's prototype from later changes, and identify the comparator error before giving updated results (based on pp. 85–89, 129–130, 177).",
+      "State the earlier baseline error in the chapter introduction so readers can interpret the revised experiment, as in the lookahead chapter (p. 85).",
+      "Suggested deployment check. Test a structure-specific rule against the same baseline on a general set and one that exhibits the target structure before recommending broad use (based on pp. 184–194).",
+      "Run shadow strong branching on the same candidates with the same LP basis and report time and cutoff or bound strength before end-to-end runs (pp. 72–78).",
+      "Record child-level and grandchild-level proofs of cutoffs and domain reductions and report both raw and fair nodes (pp. 95–97, 103–106).",
+      "Execute cloud-generating LPs in both arms of a tree-size-only comparison to account for changes to LP state after restoration (p. 145).",
+      "Compare the frequency and depth at which presolve substitutions win branching, then benchmark on a class where those substitutions encode high-level decisions (pp. 186–194).",
+      "Run cheaper root heuristics first and repeat the integrated comparison with conflict generation disabled, as the joint heuristic study does (pp. 224–228)."
+    ],
+    "coauthors": "Sole thesis author (p. 1). Joint chapter work with Christoph Schubert (Chs. 2 and 4, pp. 53, 85), Timo Berthold and Domenico Salvagnin (Ch. 5, pp. 129–130), Timo Berthold, Ambros Gleixner, Anna Melchiori and Domenico Salvagnin (Ch. 6, p. 177), and Timo Berthold, Stefan Heinz and Michael Winkler (Ch. 7, p. 195).",
+    "quotes": [
+      {
+        "text": "Therefore, looking at the tree size alone, as the solver reports it, may lead to wrong conclusions.",
+        "page": 60
+      },
+      {
+        "text": "First, we measured the success in its immediate task.",
+        "page": 230
+      }
+    ]
+  }
+]

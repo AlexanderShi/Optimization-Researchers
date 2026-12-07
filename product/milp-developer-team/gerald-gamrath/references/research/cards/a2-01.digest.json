@@ -1,0 +1,208 @@
+[
+ {
+  "id": "H002",
+  "year": "2012",
+  "title": "Solving mixed integer linear and nonlinear problems using the SCIP Optimization Suite",
+  "read_level": "abstract",
+  "contribution": "An overview report on the SCIP Optimization Suite: how the modeling language Zimpl, the LP solver SoPlex and the CIP framework SCIP are used in concert to model and solve MILP and MINLP problems, with examples, an interface overview and plans for future development (abstract).",
+  "problem_entry": "Introduce the SCIP Optimization Suite and the capabilities of its three components, Zimpl, SoPlex and SCIP (abstract).",
+  "key_idea": "The three components used in concert to model and solve mixed integer linear and nonlinear problems, shown on selected examples (abstract).",
+  "assumptions": "Mixed integer linear and nonlinear problems (abstract).",
+  "proof_devices": [
+   "Zimpl, SoPlex and SCIP used in concert, with an overview of the available interfaces (abstract)"
+  ],
+  "experiments": "none",
+  "positioning": "Places SCIP among the fastest non-commercial MIP and MINLP solvers, without a test set or numbers (abstract).",
+  "writing": "Overview register: introduce, explain, demonstrate by examples, survey interfaces, outline plans (abstract).",
+  "limits_future": "Outlines plans for future development, which the abstract does not list; no limits stated (abstract).",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [],
+  "coauthors": "Timo Berthold, Ambros Gleixner, Stefan Heinz, Thorsten Koch, Yuji Shinano (authors listed alphabetically, works.json)",
+  "quotes": [
+   {
+    "text": "We explain how these can be used in concert to model and solve challenging mixed integer linear and nonlinear optimization problems.",
+    "page": "abstract"
+   },
+   {
+    "text": "SCIP is currently one of the fastest non-commercial MIP and MINLP solvers.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D003",
+  "year": "2013",
+  "title": "Improving Strong Branching by Propagation",
+  "read_level": "abstract",
+  "contribution": "Conference version of the strong-branching-with-propagation study (journal extension D004): domain propagation included into strong branching improves its dual bound predictions, with fewer LP iterations per strong branching call, fewer nodes and less solving time on standard MIP instances (abstract).",
+  "problem_entry": "Strong branching predicts child dual bounds by solving auxiliary LPs and is part of most variable selection rules; the entry is the quality of these predictions (abstract).",
+  "key_idea": "Include domain propagation into strong branching so that its dual bound predictions improve (abstract); no further mechanism named.",
+  "assumptions": "MILP solved by branch-and-bound with strong-branching-based variable selection; standard MIP instances (abstract).",
+  "proof_devices": [
+   "Domain propagation inside strong branching's auxiliary-LP predictions of child dual bounds (abstract)"
+  ],
+  "experiments": "Standard MIP instances, not named: fewer average LP iterations per strong branching call, fewer branch-and-bound nodes, less overall solving time; no numbers (abstract).",
+  "positioning": "Builds on strong branching as a component of most variable selection rules in branch-and-bound MILP solvers (abstract).",
+  "writing": "States the benefit as three named aspects without numbers (abstract).",
+  "limits_future": "No limits stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "When a look-ahead step predicts a child node's bound, give it the processing the child will actually receive (here domain propagation), and report the prediction's own cost (LP iterations per call) beside nodes and time (abstract)."
+  ],
+  "coauthors": "none (sole author)",
+  "quotes": [
+   {
+    "text": "In this paper, we describe how these dual bound predictions can be improved by including domain propagation into strong branching.",
+    "page": "abstract"
+   },
+   {
+    "text": "It helps to reduce the average number of LP iterations per strong branching call, the number of branch-and-bound nodes, and the overall solving time.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "H003",
+  "year": "2014",
+  "title": "SCIP-Jack - A massively parallel STP solver",
+  "read_level": "abstract",
+  "contribution": "An early SCIP-Jack report: a 15-year-old Steiner tree model embedded in a state-of-the-art MIP framework, run massively parallel and extended to many variants, gives a solver that solves previously unsolved instances and, unlike its predecessor, is freely available for academic research (abstract).",
+  "problem_entry": "What embedding a 15-year-old model for the Steiner tree problem in graphs in a state-of-the-art MIP framework achieves (abstract).",
+  "key_idea": "The old model inside a modern MIP framework, run in a massively parallel environment and extended to as many problem variants as possible (abstract).",
+  "assumptions": "Steiner tree problem in graphs and as many of its variants as possible (abstract).",
+  "proof_devices": [
+   "An old problem-specific model embedded in a general MIP framework, run massively parallel, extended to variants (abstract)"
+  ],
+  "experiments": "Previously unsolved instances solved; no instances, sets or numbers (abstract).",
+  "positioning": "Set against its predecessor, which was not freely available for academic research (abstract); D008 identifies the predecessor as Jack-III (D008 p. 1).",
+  "writing": "Frames the work as the impact of embedding an old model and closes on availability for academic research (abstract).",
+  "limits_future": "No limits stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Re-host an old problem-specific model in a state-of-the-art MIP framework that has a massively parallel version, extend it to the problem's variants, and test it on instances nobody had solved (abstract)."
+  ],
+  "coauthors": "Thorsten Koch, Daniel Rehfeldt, Yuji Shinano",
+  "quotes": [
+   {
+    "text": "In this article we describe the impact from embedding a 15 year old model for solving the Steiner tree problem in graphs in a state-of-the-art MIP-Framework, making the result run in a massively parallel environment and extending the model to solve as many variants as possible.",
+    "page": "abstract"
+   },
+   {
+    "text": "We end up with a high-perfomance solver that is capable of solving previously unsolved instances and, in contrast to its predecessor, is freely available for academic research",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D006",
+  "year": "2015",
+  "title": "Progress in presolving for mixed integer programming",
+  "read_level": "abstract",
+  "contribution": "Three presolving techniques in SCIP (continuous singleton column fixing, pairwise variable dominance, isolated subproblem detection) that together almost halve solving time on real-world supply chain problems and speed up affected MIPLIB instances by 20 % without degrading the rest (abstract).",
+  "problem_entry": "Presolving reduces problem size and strengthens the formulation by eliminating redundant information and exploiting structure; three new techniques for the academic MIP solver SCIP (abstract).",
+  "key_idea": "Fix continuous singleton columns (extending duality fixing), exploit pairwise dominance between variables, and detect isolated subproblems to solve them independently (abstract).",
+  "assumptions": "MIP; benchmark instances of the last three MIPLIB versions and real-world supply chain management problems (abstract).",
+  "proof_devices": [
+   "Fixing of continuous singleton columns, extending results known from duality fixing (abstract)",
+   "Pairwise dominance relations between variables (abstract)",
+   "Detection of isolated subproblems, solved independently (abstract)"
+  ],
+  "experiments": "Last three MIPLIB benchmark sets and real-world supply chain problems: supply chain solving time almost halved; MIPLIB 20 % faster on affected instances, the remaining ones not degraded; no time limit, hardware or variability control in the abstract (abstract).",
+  "positioning": "Extends results known from duality fixing (abstract).",
+  "writing": "Headline numbers in the abstract, with the affected/remaining split stated (abstract).",
+  "limits_future": "No limits stated in the abstract.",
+  "method_links": [
+   {
+    "method": "Method 2",
+    "relation": "evidence",
+    "note": "Steps 3-4: generic presolvers judged on a real-world supply chain set and on a public MIPLIB set split into affected and remaining instances, the remaining ones not degraded. The abstract does not say whose supply chain models these are, nor that they chose the problem.",
+    "pages": "abstract"
+   }
+  ],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Report a structure-exploiting technique's speedup on the instances where it acts, and show separately that the remaining instances are not slowed down (abstract)."
+  ],
+  "coauthors": "Thorsten Koch, Alexander Martin, Matthias Miltenberger, Dieter Weninger",
+  "quotes": [
+   {
+    "text": "The computational results show that the combination of all three presolving techniques almost halves the solving time for the considered supply chain management problems.",
+    "page": "abstract"
+   },
+   {
+    "text": "For the MIPLIB instances we obtain a speedup of 20 % on affected instances while not degrading the performance on the remaining problems.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "H004",
+  "year": "2015",
+  "title": "Structure-Based Primal Heuristics for Mixed Integer Programming",
+  "read_level": "abstract",
+  "contribution": "Two large neighbourhood search start heuristics that fix and propagate variables guided by global structures available within MIP solvers and solve the neighbourhood as a sub-MIP; they find solutions for about every third instance of standard MIP test sets and help average solving time (abstract). Extended later in D010.",
+  "problem_entry": "Primal heuristics help to reach optimality faster and give good solutions early; build feasible solutions at the start of the solve from global structures available within MIP solvers (abstract).",
+  "key_idea": "Neighbourhood defined by iterative fixing and propagation, each fixing chosen by its predicted impact on the following domain propagation; solved as a sub-MIP, solutions transferred back (abstract).",
+  "assumptions": "MIP; global structures available within MIP solvers; standard MIP test sets (abstract).",
+  "proof_devices": [
+   "Large neighbourhood search: iterative fix-and-propagate, fixings ranked by predicted propagation impact, sub-MIP solve with solution transfer (abstract)"
+  ],
+  "experiments": "Standard MIP test sets: solutions found for about every third instance; average solving time improved, not quantified (abstract).",
+  "positioning": "Follows the large neighbourhood search approach (abstract).",
+  "writing": "Hedges the neighbourhood claim twice, with high probability and hopefully (abstract).",
+  "limits_future": "Hedged: the neighbourhood is easier only with high probability and hopefully still contains good solutions; no other limits stated (abstract).",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "Build a start heuristic as fix-and-propagate over structures the solver already stores: rank each fixing by its predicted propagation impact, solve what remains as a sub-MIP, and transfer its solutions back (abstract).",
+   "Report a start heuristic's success as the share of instances where it finds a solution, beside its effect on average solving time (abstract)."
+  ],
+  "coauthors": "Timo Berthold, Stefan Heinz, Michael Winkler",
+  "quotes": [
+   {
+    "text": "Thereby, fixings are determined based on the predicted impact they have on the subsequent domain propagation.",
+    "page": "abstract"
+   },
+   {
+    "text": "Our computational experiments on standard MIP test sets show that the proposed heuristics find solutions for about every third instance and therewith help to improve the average solving time.",
+    "page": "abstract"
+   }
+  ]
+ },
+ {
+  "id": "D009",
+  "year": "2018",
+  "title": "Measuring the Impact of Branching Rules for Mixed-Integer Programming",
+  "read_level": "abstract",
+  "contribution": "Proposes a measure of branching-rule quality that separates tree-size reductions due to better branching decisions from those due to side-effects, and applies it to common branching rules (abstract); extended as thesis chapter 2 (H012 p. 13).",
+  "problem_entry": "Branching rules are compared by solving time and tree size; tree size is flawed for rules with side-effects beyond the branching decision (abstract).",
+  "key_idea": "A new measure that distinguishes tree-size reductions from better branching decisions from those from side-effects (abstract); not defined in the abstract.",
+  "assumptions": "MIP branch-and-bound; branching rules with side-effects beyond the branching decision (abstract).",
+  "proof_devices": [
+   "A branching-rule quality measure separating decision effects from side-effects (abstract; not defined there)"
+  ],
+  "experiments": "Applied to common branching rules, with new insights into the importance of strong branching claimed; no instances or numbers (abstract).",
+  "positioning": "Against the usual comparison of branching rules by solving time and tree size (abstract).",
+  "writing": "Names a flaw of the usual measure before proposing the new one (abstract).",
+  "limits_future": "No limits stated in the abstract.",
+  "method_links": [],
+  "new_pattern_candidates": [],
+  "transferable": [
+   "When a new branching rule shrinks the tree, ask whether the shrinkage comes from better branching decisions or from side-effects of the rule, and report a measure that separates the two beside time and raw tree size (abstract)."
+  ],
+  "coauthors": "Christoph Schubert",
+  "quotes": [
+   {
+    "text": "The latter, however, has some flaws when it comes to sophisticated branching rules that do not only try to take a good branching decision, but have additional side-effects.",
+    "page": "abstract"
+   },
+   {
+    "text": "We propose a new measure for the quality of a branching rule that distinguishes tree size reductions obtained by better branching decisions from those obtained by such side-effects.",
+    "page": "abstract"
+   }
+  ]
+ }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "D011",
+    "year": "2020",
+    "title": "An exploratory computational analysis of dual degeneracy in mixed-integer programming",
+    "read_level": "full",
+    "contribution": "The authors introduce an optimal-face variable–constraint ratio (pp. 5–6) and use full cloud intervals to measure how alternate LP optima affect branching candidates (pp. 11–12, 16–19).",
+    "problem_entry": "Test how common dual degeneracy is and how it changes in MIP search (pp. 4, 8), then measure how it affects integer-variable values (p. 11).",
+    "key_idea": "Combine the share of zero-reduced-cost nonbasics with the ratio of zero-reduced-cost variables to rows (pp. 5–6), and assess both against full cloud intervals (pp. 11–14, 16–18).",
+    "assumptions": "Generic MILP in equality standard form with nonnegative structural and slack variables and an integer subset (p. 2). The measures use an optimal simplex basis (p. 5), and the empirical degeneracy rate excludes fixed variables at the root (p. 6) and in the tree (p. 8).",
+    "proof_devices": [
+      "The reduced-cost objective identity (p. 2) justifies restricting the LP to the optimal face by fixing each nonzero-reduced-cost coordinate, including slacks, at its current value (p. 5).",
+      "LP coordinate extrema give full cloud intervals (p. 11). The reported count is 2m + n auxiliary LPs (p. 12). Its two-solves-per-basic and one-per-nonbasic breakdown (p. 12), with n total variables and m basics (p. 2), instead gives the tighter count derived as 2m + (n − m) = m + n (p. 12). Gleixner et al. supply filtering (p. 12). Computing all endpoints is usually too costly at every node (p. 12). The authors use the method for analysis because it gives the largest possible cloud interval for each variable (p. 12).",
+      "An interval containing an integer certifies an unchanged LP bound in at least one variable-branching child (pp. 11, 16–17). At ρ = 100% (p. 17), candidates have individual witnesses, with no simultaneous integrality guarantee (p. 18).",
+      "The authors average within each instance and depth before comparing instances (p. 8) and trace the rise in β from the root to depth one to dropping nontight root cuts (p. 10)."
+    ],
+    "experiments": "SCIP 5.0.1 build 0b5a1e8 with SoPlex 3.1.1 and reliability branching on 496 MMMC instances (p. 6), with a two-day job limit (p. 6) and one-million-node tree limit (p. 8). Dual degeneracy appears in 87.5% (p. 10) of 440 measured final root LPs (p. 7), and 79.4% of 63 cloud cases with β ≥ 2 have an integer point in every initial candidate's interval individually (p. 18). Reader checks: β reaches 120 in the root summary (p. 8) and 133 in the discussion of cloud intervals (p. 14). The root summary implies 66 β > 2 cases (derived: 440, p. 7, minus 374, p. 8), and the cloud analysis reports 63 β ≥ 2 cases (p. 12). The source leaves the sample differences unresolved (pp. 8, 12, 14).",
+    "positioning": "Credits the cloud interval to Berthold and Salvagnin (p. 11), fixing nonzero-reduced-cost variables to restrict the LP to its optimal face to work by Achterberg and by Berthold and Salvagnin (pp. 5, 20), and OBBT filtering to Gleixner et al. (pp. 11–12). Bajgiran et al.'s dual variable picking uses alternative dual solutions of primal-degenerate LPs for reduced cost fixings (p. 4). The paper points to ZIB-Report 19-17 and local rapid learning as applications (pp. 19–20).",
+    "writing": "Uses a two-variable illustration (p. 3), then definitions and prevalence (pp. 5–8), depth changes shown with instance scatter and aggregates (pp. 8–10), and branching implications (pp. 16–19).",
+    "limits_future": "Observations depend on solver and rule, and the authors expect transfer to other solvers and common branching rules (p. 6). Full intervals are typically too costly per node (p. 12). Within-instance changes motivate continued measurement in the tree (p. 19).",
+    "method_links": [
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Tests prevalence and calibrates two statistics available from the current optimal LP basis against movement of branching candidates on the face (pp. 4–6, 10–12, 17–19).",
+        "pages": "pp. 4–6, 10–12, 17–19"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Uses full-cost interval computation to establish the attainable candidate reduction and refers to cheaper sampling. The endpoints measure LP movement and candidate reduction in this study (pp. 11–12, 17–19).",
+        "pages": "pp. 11–12, 17–19"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Reader suggestion — Before choosing a branching trigger, log α and β together and check disagreements on unusually wide LPs. The study shows why the measures can disagree on such LPs (pp. 10, 14).",
+      "Reader suggestion — Use full intervals to label candidates for an offline branching test and log the affected fraction per node. The study defines the candidate label and uses it to analyze branching opportunities (pp. 11–12, 16–18).",
+      "Study procedure — Average within each instance at each depth before combining instances (p. 8). Check solver events that shift the measurements, as with the removal of nontight root cuts (p. 10)."
+    ],
+    "coauthors": "Timo Berthold, Domenico Salvagnin (p. 1)",
+    "quotes": [
+      {
+        "text": "While the average degeneracy rate is almost constant during the tree search across the testbed, it can evolve significantly on individual instances, in both directions.",
+        "page": 8
+      },
+      {
+        "text": "From a theoretical point of view, however, this method is interesting since it determines the largest possible cloud intervals for each variable.",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "H011",
+    "year": "2020",
+    "title": "The SCIP Optimization Suite 7.0",
+    "read_level": "full",
+    "contribution": "The team benchmarks the SCIP 7.0 release (pp. 4–6) and documents the degeneracy-aware hybrid method of Berthold, Gamrath and Salvagnin (p. 18; ref. [13], p. 40) and the lookahead update (p. 21), with both SCIP 7.0 implementations credited to Gamrath (p. 40).",
+    "problem_entry": "Compare out-of-the-box SCIP 7.0 and 6.0 (p. 4). The hybrid method from Berthold, Gamrath and Salvagnin (p. 18; ref. [13], p. 40) addresses weak product scores when a candidate can take an integer value in an alternative optimal LP solution at the same LP bound, giving zero dual-bound gain in at least one child (p. 17).",
+    "key_idea": "The joint hybrid method reweights existing scores with basis statistics and skips strong branching under high degeneracy below the root (pp. 17–18; ref. [13], p. 40). The lookahead update adds filtering, caching and reliable pseudocosts to economize the deeper evaluations (p. 21).",
+    "assumptions": "Plugin-based CIP (pp. 2–3) with bounded, one-sided or free MILP variables and an integer subset (p. 2), algebraic MINLP (p. 2) and SCIP-SDP (p. 37). The individual routines rely on simplex bases (pp. 16–17), a MIP matrix (pp. 7–9), bordered blocks (p. 12), pairs of continuous columns (p. 11) or binary symmetry (pp. 25–26).",
+    "proof_devices": [
+      "Hybrid method: Berthold, Gamrath and Salvagnin (p. 18; ref. [13], p. 40). SCIP implementation: Gamrath (p. 40). Query SCIPgetLPDualDegeneracy (p. 17), activate the factors at α ≥ 0.8 (p. 17) or β ≥ 2.0 (p. 18), divide the dual-bound weight and multiply conflict/inference/cutoff weights by their product (p. 18), and disable strong branching when the product is at least 10 (p. 18). Standard hybrid branching at the root retains restart-triggering reductions (p. 18).",
+      "Lookahead update implemented by Gamrath (p. 40) extends the rule introduced in SCIP 6.0 (p. 21). It scores grandchild-pair gains plus an infeasibility term, propagates, buffers, screens after child evaluation and uses reliable pseudocosts (p. 21). Its abbreviated default (p. 21) evaluates four candidates (p. 21) and two grandchild pairs per potential child (p. 21).",
+      "Gottwald implemented PaPILO (p. 39). Deterministic parallel presolve uses read-only matrices and ordered transactions with lock revalidation (pp. 7–8). The SCIP plugin uses postsolve records for variable reductions and defaults to rebuilding constraints when the constraint or nonzero count falls by at least 20% (p. 9).",
+      "The report credits the pair-presolve implementation to Chen, Gemander, Gottwald, Gleixner and Weninger (p. 39). It uses sign-hash screening and single-row LPs for two-row tightening (p. 10), substitution for column cancellation and complementary slackness for paired continuous columns (p. 11).",
+      "The new labeled decomposition data structure is credited to Hendel, Tawfik and Halbig (pp. 39–40). It supplies incumbent-restricted neighborhoods in Hendel's GINS update (pp. 15–16, 40) and feeds the PADM heuristic by Halbig and Weninger, which penalizes disagreement between copies of linking variables (pp. 15, 40).",
+      "The report credits Anderson and Le Bodic with the tree-model scoring implementation (p. 40), based on cited theory (pp. 18–19). It credits Gasse with vanilla strong branching, with controlled side effects (pp. 20–21, 40), and Vigerske with guarded midpoint shifts for external branching candidates (pp. 21–22, 40).",
+      "Witzig's local dual proofs attach at an ancestor with the required local rows (pp. 22–23, 40). Anderson, Le Bodic, Hendel and Pfetsch contributed tree-size estimation and clairvoyant restarts (p. 40). The restart trigger is forecast completion below 2% (p. 25) after at least 1,000 leaves (p. 25), with search information retained (p. 25).",
+      "Hojny and Pfetsch's symmetry extension combines orbitopes and orbital fixing by group component (pp. 25–26, 40) and tracks global fixings (p. 29). Vigerske's LP enforcement change allows tighter LP feasibility tolerance during a node and restores it at node completion (pp. 34, 40).",
+      "Maher's Benders framework updates split parallel subproblem solves from deterministic cut insertion (pp. 29, 40). Shinano's UG extension sends cuts with nodes and uses thread-safe copies (pp. 36–37, 40). Matter and Pfetsch's SCIP-SDP updates use zero principal minors to enforce rank-one conditions for nonzero PSD matrices (pp. 38, 40)."
+    ],
+    "experiments": "Release comparison on 514 MIPs under five seeds (p. 4) and a 7,200 s limit (p. 5), using shifted geometric means with shifts of 1 s and 100 nodes (p. 5). SCIP 7.0.0/SoPlex 5.0.0 with PaPILO 1.0 versus SCIP 6.0.0/SoPlex 4.0.0 (pp. 5–6) yielded 1,468 versus 1,441 solves among 2,557 retained observations (Table 1, p. 6), with old/new time ratios of 1.14 overall (p. 6) and 1.31 in [100,7200] (p. 6). The team reports an 18.6% speedup for the joint hybrid method on the roughly 30% of internal MIP observations affected (p. 18). On MMMC solves within two hours (p. 21), the new lookahead score improved mean time, tree size and fair nodes by more than 15% against the previous score (p. 21). Abbreviated lookahead on MMMC yielded more than 20% smaller mean trees and almost 20% higher mean time, with an implicit comparator (p. 21).",
+    "positioning": "Continues the SCIP 5.0 benchmark protocol using MIPLIB 2017 selection (p. 4). Credits the base hybrid rule to Achterberg and Berthold (p. 16; ref. [4], p. 40), the diagnostics to D011 (p. 17; ref. [33], p. 41), and the extension to Berthold, Gamrath and Salvagnin (p. 18; ref. [13], p. 40). The lookahead update extends the SCIP 6.0 rule and cites the thesis for details and Gamrath and Schubert for fair nodes (p. 21; refs. [28, 30], p. 41).",
+    "writing": "Presents comparative release tables (pp. 4–6), documents specific parameters and trade-offs (pp. 17–21, 25–26), and lists component implementers (pp. 39–40).",
+    "limits_future": "The joint hybrid extension defaults below the root (p. 18; ref. [13], p. 40) and the updated lookahead trades time for tree size (p. 21). The combined release gain includes other components (pp. 5–6). PaPILO omits parallel-column removal in the plugin pending postsolve support (p. 9). The MINLP rewrite is deferred (pp. 6, 39). Reader checks: 500 scheduled MINLP observations are stated in the setup (p. 4), while 1,000 are implied before exclusions (derived: 200 instances, p. 4, × five permutations, p. 6), and 919 are retained in Table 2 (p. 6). The prose gives 18 exclusive solves to SCIP 7.0, while Table 2 gives that version 11 and uses 18 for the total exclusive count (p. 6).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Berthold, Gamrath and Salvagnin's hybrid method withholds strong branching where its bound information is less useful (p. 18; ref. [13], p. 40). The lookahead update uses child filtering, cached grandchildren and reliable pseudocosts to control deeper evaluations (p. 21).",
+        "pages": "pp. 18, 21, 40"
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "For Berthold, Gamrath and Salvagnin's hybrid method (p. 18; ref. [13], p. 40), the release retains standard hybrid branching at the root for reductions and possible restarts and enables degeneracy-aware branching below the root by default (p. 18). The report publishes the lookahead time cost and tree-size gain together (p. 21).",
+        "pages": "pp. 18, 21, 40"
+      },
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Berthold, Gamrath and Salvagnin's hybrid method (p. 18; ref. [13], p. 40) combines existing LP-basis statistics with existing conflict, inference and cutoff scores (pp. 16–18).",
+        "pages": "pp. 16–18, 40"
+      },
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "note": "The lookahead scoring comparison includes fair nodes alongside tree size and time (p. 21). The release comparison also displays shifted geometric means of reported node counts for subsets including timeouts. Its both-solved row compares completed trees (pp. 5–6).",
+        "pages": "pp. 5–6, 21"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Release practice — Use the joint hybrid method's scoring gate with a root exception for strong-branching reductions (p. 18; ref. [13], p. 40) and report the affected subset (p. 18). Reader suggestion — Also log how often the gate fires at a node (inspired by pp. 17–18).",
+      "Release practice — Cache grandchild evaluations and screen candidates after child evaluations before doing deeper LP work. Report time and fair nodes together for score comparisons (p. 21).",
+      "Team practice — In PaPILO, record reduction dependencies as locks and apply revalidated transactions in deterministic order (pp. 7–8). Omit a reduction from the SCIP plugin until its postsolve handling is available (p. 9).",
+      "Release practice — Report old/new time ratios, both-solved node counts and solved counts by instance collection in the release table (p. 6). Give implementer credits separately (pp. 39–40)."
+    ],
+    "coauthors": "Daniel Anderson, Ksenia Bestuzheva, Wei-Kun Chen, Leon Eifler, Maxime Gasse, Patrick Gemander, Ambros Gleixner, Leona Gottwald, Katrin Halbig, Gregor Hendel, Christopher Hojny, Thorsten Koch, Pierre Le Bodic, Stephen J. Maher, Frederic Matter, Matthias Miltenberger, Erik Mühmer, Benjamin Müller, Marc E. Pfetsch, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Christine Tawfik, Stefan Vigerske, Fabian Wegscheider, Dieter Weninger, Jakob Witzig (p. 1)",
+    "quotes": [
+      {
+        "text": "In order to reduce the impact of performance variability [51], each instance is solved five times with different random seed initializations, including seed zero, with which SCIP is released.",
+        "page": 4
+      },
+      {
+        "text": "Degeneracy-aware hybrid branching is enabled by default in SCIP 7.0.",
+        "page": 18
+      }
+    ]
+  }
+]

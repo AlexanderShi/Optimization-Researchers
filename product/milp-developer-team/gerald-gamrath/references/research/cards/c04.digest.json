@@ -1,0 +1,104 @@
+[
+  {
+    "id": "H007",
+    "year": "2017",
+    "title": "The SCIP Optimization Suite 5.0",
+    "read_level": "full",
+    "contribution": "The SCIP 5.0 team reports a 1.41 old/new time ratio on the all-MIP subset (p. 8). Gamrath is credited for the new clique-table presolve analysis (pp. 9–10, 37) and the rework of two pre-root heuristics (pp. 22, 37).",
+    "problem_entry": "The team benchmarks out-of-the-box performance against SCIP 4 (pp. 6–9). Gamrath’s credited changes build on the existing clique table (pp. 10, 37) and existing pre-root heuristics that can fall back to a sub-MIP (pp. 22, 37).",
+    "key_idea": "Use mutual implications and complement paths in clique-table presolve for aggregation and fixing (p. 10). Use cliques and variable bounds to guide fixings and continue after backtracking in the two revised pre-root heuristics (p. 22).",
+    "assumptions": "General MIPs allow continuous and integer variables with finite or infinite bounds (p. 4). Clique deductions use binary literals and at-most-one relations (p. 10). The variable-bound heuristic includes cliques in its topological order (p. 22).",
+    "proof_devices": [
+      "Mutual reachability gives equality and a path to the complement forces zero (p. 10). SCIP uses a second Tarjan traversal starting from the last node of the topological order and exploits Achterberg’s implicit clique-traversal observation (p. 10).",
+      "Fix-and-propagate with backtracking, a dynamic largest-unfixed-clique choice, topological order of variable bounds and cliques, and reduced-LP rounding before a sub-MIP (p. 22).",
+      "Team implementations include subgroup containment for orbital fixing (pp. 15–16) and dual cutoff certificates for conflict propagation (p. 21)."
+    ],
+    "experiments": "The MIP screen ran SCIP 4.0.0, SCIP 4.0.1 and intermediate SCIP 5 development versions with five random seeds (p. 6). It retained every model that at least one version solved on at least one seed, yielding 417 models, including 19 known infeasible (p. 6). Five MIP seeds or MINLP permutations and 1 s/100-node shifts (p. 7). Time limits are 7,200 s for MIP and 3,600 s for MINLP (p. 8). Across 2,069 all-MIP observations, the time ratio is 1.41 and timeouts fall from 403 to 217 (p. 8). Clique-table presolve reports 1.8% speedup on the MIP set and 5.7% in [100,7200] (p. 10). Across the MIP set, the two heuristic revisions leave average solve time unchanged and reduce time to first solution by 11% (p. 22).",
+    "positioning": "Uses the existing centralized seed (p. 6), Achterberg–Wunderling brackets (pp. 7–8), and Tarjan’s algorithm with Achterberg’s implicit clique-traversal observation (p. 10). Refers to Gamrath, Berthold, Heinz and Winkler for heuristic details (pp. 22, 39).",
+    "writing": "The abstract leads with overall and hard-instance effects (p. 3). The benchmark section documents screening and component-test limitations (pp. 6, 9). The code credits assign implementation by component (pp. 37–38).",
+    "limits_future": "The new default-enabled clique-table presolve analysis reuses a table already serving propagation and separation (p. 10). The two revised pre-root heuristics are enabled by default (p. 22). The solvable-set screen may miss newly solvable models (p. 6), MINLP coverage is narrower, and some component runs used interim builds, different sets or fewer seeds (p. 9).",
+    "method_links": [
+      {
+        "method": "Method 6",
+        "relation": "evidence",
+        "note": "Gamrath’s credited code uses the existing clique table for aggregation and fixing (pp. 10, 37) and for ordering variable-bound fixing (pp. 22, 37).",
+        "pages": "pp. 10, 22, 37"
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "note": "The revised pre-root heuristics are enabled by default despite unchanged overall MIP time in the team’s component test, which reports better primal metrics, solve count and COR@L time (p. 22). Implementation credit goes to Gamrath (p. 37).",
+        "pages": "pp. 22, 37"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Make the SCC pass return a topological order and use its last node as the start of a second traversal to find additional complement paths (p. 10).",
+      "When a clique heuristic reaches each new fixing step, choose by the current number of unfixed members, then let the existing propagator apply the implied zero fixings (p. 22).",
+      "Suggestion: Report component integration settings alongside the release benchmark protocol, especially when test sets or seed counts differ. The report flags these differences in its development experiments (p. 9).",
+      "Suggestion: Track successful rounding of the reduced LP and the frequency of sub-MIP calls. The release describes both paths and reports end-to-end heuristic performance (p. 22)."
+    ],
+    "coauthors": "Ambros Gleixner, Leon Eifler, Tristan Gally, Patrick Gemander, Robert Lion Gottwald, Gregor Hendel, Christopher Hojny, Thorsten Koch, Matthias Miltenberger, Benjamin Müller, Marc E. Pfetsch, Christian Puchert, Daniel Rehfeldt, Franziska Schlösser, Felipe Serrano, Yuji Shinano, Jan Merlin Viernickel, Stefan Vigerske, Dieter Weninger, Jonas T. Witt, Jakob Witzig (p. 3)",
+    "quotes": [
+      {
+        "text": "The clique table analysis is enabled by default in SCIP 5.0.",
+        "page": 10
+      },
+      {
+        "text": "The updated clique and variable bounds heuristic are both enabled by default in SCIP 5.0.",
+        "page": 22
+      }
+    ]
+  },
+  {
+    "id": "H008",
+    "year": "2018",
+    "title": "The SCIP Optimization Suite 6.0",
+    "read_level": "full",
+    "contribution": "SCIP 6.0 introduces a generic Benders framework (p. 2) and the team reports a 1.08 old/new time ratio on the all-MIP subset (p. 12). The report credits Schubert and Gamrath for adding lookahead branching and Miltenberger with Gamrath for the new SoPlex aggregation presolver (p. 37).",
+    "problem_entry": "Compare standalone releases (pp. 11–13) and replace custom Benders constraint-handler work with reusable plugins (pp. 6, 8). Glankwamdee and Linderoth proposed using grandchild LP bounds (p. 16). Schubert and Gamrath added the lookahead rule (p. 37). Miltenberger with Gamrath added two-variable equality aggregation (pp. 21, 37), whose performance effect is confined to standalone SoPlex because SCIP already has the reduction (p. 21).",
+    "key_idea": "Back up deeper LP bounds into SCIP’s product scoring rule (p. 16) and shortlist candidates by strong branching to cap recursive work (p. 17). Standalone SoPlex gains two-variable equality elimination (p. 21).",
+    "assumptions": "General MIP/CIP modelling (pp. 2–3). Lookahead considers fractional integer node-LP candidates (p. 16) and SoPlex aggregation applies to two-variable equalities (p. 21). Bordered block structure motivates Benders (p. 4).",
+    "proof_devices": [
+      "Recursive bound backup with SCIP’s product score (p. 16). The abbreviated rule ranks and explores a shortlist, reuses scores and can collect branching side products (p. 17).",
+      "Two-variable equality substitution chosen by coefficient sizes and potentially tightened bounds (p. 21).",
+      "Classical Benders cuts use LP dual solutions or rays (p. 5). The team implementation checks convex subproblems or relaxations before CIPs and can transfer a subproblem to the master if cuts fail (p. 10)."
+    ],
+    "experiments": "Five seeds (p. 11), 1 s/100-node shifts and 7,200/3,600 s MIP/MINLP limits (p. 12). The old/new time ratios are 1.08 on 2,113 all-MIP observations (p. 12) and 1.23 on 561 all-MINLP observations (p. 13). The preliminary k=4 experiment reports nearly 40% fewer raw nodes and 35% fewer fair nodes on instances from the last three MIPLIB benchmark sets solved with some branching within five hours (p. 17). The separate hybrid comparison reports three additional solves and a slight speedup over full strong branching (p. 17). The standalone SoPlex LP example drops from 718 to 22 s (p. 21).",
+    "positioning": "Extends the SCIP 5.0 comparison protocol (p. 11). Credits Glankwamdee and Linderoth’s use of grandchildren (p. 16), Gamrath and Schubert for fair nodes (pp. 17, 38), and Schubert’s thesis for evaluation details (pp. 17, 40).",
+    "writing": "Leads with decomposition (pp. 1–3), illustrates a two-level lookahead tree (p. 16), labels results preliminary (p. 17), and names both joint implementation credits (p. 37).",
+    "limits_future": "Lookahead LP count grows exponentially with depth (p. 16). The MIPLIB results are preliminary and the suggested memory and parallel uses lack corresponding experiments in §2.4 (pp. 16–17). The SoPlex timing covers one LP (p. 21). More Benders cut methods and detection work are proposed (p. 36).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "The preliminary abbreviated-lookahead experiment reports both raw and fair-node reductions on its chosen MIPLIB subset to distinguish decision quality from side-effects (p. 17).",
+        "pages": "p. 17"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Schubert and Gamrath’s joint implementation (p. 37) shortlists candidates by strong-branching score to make recursion cheaper (p. 17). The team also tests limiting lookahead to the upper tree (p. 17).",
+        "pages": "pp. 17, 37"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Suggestion: Compare upper-tree lookahead with its cheaper fallback on solve time, solved count, raw nodes and fair nodes in a single test. The report gives raw and fair-node reductions for abbreviated lookahead, and solve count and a qualitative time comparison for the hybrid (p. 17).",
+      "Benchmark an LP presolver in the standalone engine when the MIP host already applies the same reduction. Report original and presolved dimensions (p. 21).",
+      "Repeat parallel runs under the same configuration and count completions during racing (pp. 34–35). Suggestion: Measure post-racing performance separately to quantify the effect of tree distribution (p. 35 describes the switch to distributed search).",
+      "Suggestion: Compare aggregate and class-specific effects when reevaluating a default. The release describes an average-versus-instance trade-off for two quadratic features (p. 13)."
+    ],
+    "coauthors": "Ambros Gleixner, Michael Bastubbe, Leon Eifler, Tristan Gally, Robert Lion Gottwald, Gregor Hendel, Christopher Hojny, Thorsten Koch, Marco E. Lübbecke, Stephen J. Maher, Matthias Miltenberger, Benjamin Müller, Marc E. Pfetsch, Christian Puchert, Daniel Rehfeldt, Franziska Schlösser, Christoph Schubert, Felipe Serrano, Yuji Shinano, Jan Merlin Viernickel, Fabian Wegscheider, Matthias Walter, Jonas T. Witt, Jakob Witzig (p. 1)",
+    "quotes": [
+      {
+        "text": "The lookahead branching rule (Section 2.4) was added by CS and GG.",
+        "page": 37
+      },
+      {
+        "text": "Hence, this improvement only impacts performance when using SoPlex as a standalone LP solver.",
+        "page": 21
+      }
+    ]
+  }
+]
