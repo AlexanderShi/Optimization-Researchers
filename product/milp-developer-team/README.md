@@ -124,9 +124,27 @@ Each researcher has a folder that keeps track of the resources behind that skill
 ```
 <researcher>/
 ├── SKILL.md                             # the research skill (links into the evidence ledger)
+├── layout.json                          # reconstruction manifest (members with a Parts Map)
 └── references/
     ├── technique-catalog.md             # transferable devices from the papers, each with card pages
     ├── solver-developer-playbook.md     # Rothberg and Gamrath: components as built, gains, costs, pitfalls, tests
+    ├── component-presolve.md            # layout members: presolve playbook and work anatomies
+    ├── component-node-processing.md
+    ├── component-branching.md
+    ├── component-start-heuristics.md
+    ├── component-partner-numerics.md
+    ├── component-branch-and-price.md
+    ├── component-lp-engines.md
+    ├── component-root-cuts.md
+    ├── component-conflicts.md
+    ├── component-primal-heuristics.md
+    ├── component-search-control.md
+    ├── component-symmetry.md
+    ├── component-parallelism.md
+    ├── component-numerics.md
+    ├── method-records.md                # evidence for each method
+    ├── profile.md                       # research trajectory, lineage and mentor voice
+    ├── sources.md                       # sources appendix
     ├── research/
     │   ├── 01- … 06-*.md                # six research notes (publications, stated method, process
     │   │                                #   evidence, mentorship, critique, trajectory)

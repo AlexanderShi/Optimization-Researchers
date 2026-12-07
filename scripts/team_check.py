@@ -81,6 +81,7 @@ sys.path.insert(0, str(HERE))
 import team_status as ts  # noqa: E402
 import check_links as cl  # noqa: E402  prose_lines / LINK_RE / CODE_SPAN_RE：与链接检查同一套正文规则
 import new_team  # noqa: E402  team.json 校验与客座解析（resolve_guests / seated_guests）
+from skill_layout import logical_text, member_parts  # noqa: E402
 
 CARD_LABELS = ["Lens", "Leads when", "First questions asked", "Default recommendation", "Will push back on",
                "Likely disagreements", "Blind spots"]
@@ -93,10 +94,16 @@ SEALED_NAMES = {"holdout.md", "fidelity.md"}
 
 
 def sealed_links(team: Path) -> list[str]:
-    """团队里各 SKILL.md 指向封存件（holdout.md、FIDELITY.md）的 Markdown 链接，返回「文件:行」；只看正文和链接目标。"""
+    """Find links to sealed files in physical skills and their layout parts."""
     hits = []
-    for f in sorted(team.rglob("SKILL.md")):
-        if "/private/" in f.as_posix():
+    skills = sorted(team.rglob("SKILL.md"))
+    files = list(skills)
+    for skill in skills:
+        if (skill.parent / "layout.json").exists():
+            files.extend(member_parts(skill.parent))
+            files.append(skill.parent / "references/solver-developer-playbook.md")
+    for f in files:
+        if "/private/" in f.as_posix() or not f.is_file():
             continue
         for n, line in enumerate(cl.prose_lines(f.read_text(encoding="utf-8", errors="replace")), 1):
             for mm in cl.LINK_RE.finditer(cl.CODE_SPAN_RE.sub("", line)):
@@ -394,7 +401,11 @@ def check_guests(rep: Report, team: Path, cfg: dict):
         if not skill.is_file():
             probs.append(f"{g['slug']}: SKILL.md missing in {new_team.display(Path(g['_dir']))} (the home team's T1)")
             continue
-        card = section(skill.read_text(encoding="utf-8"), "## Roundtable Card", re.compile(r"^## ", re.M))
+        try:
+            card = section(logical_text(skill.parent), "## Roundtable Card", re.compile(r"^## ", re.M))
+        except (OSError, ValueError, KeyError, re.error) as error:
+            probs.append(f"{g['slug']}: cannot read Roundtable Card: {error}")
+            continue
         lost = [l for l in CARD_LABELS if l.lower() not in card.lower()]
         if not card:
             probs.append(f"{g['slug']}: no ## Roundtable Card in {new_team.display(skill)} (fix it in the home team)")
@@ -450,6 +461,9 @@ def check_member(rep: Report, team: Path, m: dict, deep: bool, skip_quality: boo
     sk = team / m["slug"]
     skill = sk / "SKILL.md"
     scope = m["slug"]
+    if (sk / "layout.json").exists():
+        rc, out = run([sys.executable, str(HERE / "skill_layout.py"), "check", "--member", str(sk)])
+        rep.add(scope, "layout", rc == 0, last_line(out))
     if not skill.exists():
         rep.add(scope, "skill", False, "SKILL.md missing (team-base-skills.js, T1)")
         return
@@ -458,13 +472,17 @@ def check_member(rep: Report, team: Path, m: dict, deep: bool, skip_quality: boo
         q = ts.quality(skill)
         if q != "12/12":
             probs.append(f"quality_check.py {q}")
-    card = section(skill.read_text(encoding="utf-8"), "## Roundtable Card", re.compile(r"^## ", re.M))
-    if not card:
-        probs.append("no ## Roundtable Card")
+    try:
+        card = section(logical_text(sk), "## Roundtable Card", re.compile(r"^## ", re.M))
+    except (OSError, ValueError, KeyError, re.error) as error:
+        probs.append(f"cannot read Roundtable Card: {error}")
     else:
-        lost = [l for l in CARD_LABELS if l.lower() not in card.lower()]
-        if lost:
-            probs.append(f"Roundtable Card lacks: {', '.join(lost)}")
+        if not card:
+            probs.append("no ## Roundtable Card")
+        else:
+            lost = [l for l in CARD_LABELS if l.lower() not in card.lower()]
+            if lost:
+                probs.append(f"Roundtable Card lacks: {', '.join(lost)}")
     rep.add(scope, "skill", not probs, "; ".join(probs) or ("12/12, Roundtable Card complete" if not skip_quality
                                                             else "Roundtable Card complete (quality check skipped)"))
     if not deep:
@@ -557,7 +575,7 @@ def main():
                 f"team.json names convener {conv}, but {cfg['roundtable']}/SKILL.md has no convener rules naming `{conv}` "
                 "(team-layer.js, T2, keeps them)")
     sl = sealed_links(team)
-    rep.add("team", "sealed", not sl, f"SKILL.md links to holdout.md / FIDELITY.md (write the name as code, not a link): "
+    rep.add("team", "sealed", not sl, f"links to holdout.md / FIDELITY.md (write the name as code, not a link): "
             f"{', '.join(sl[:8])}" + (" …" if len(sl) > 8 else "") if sl else "no SKILL.md links to holdout.md or FIDELITY.md")
     hits = []
     for f in sorted(team.rglob("*.md")):

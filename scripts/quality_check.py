@@ -22,6 +22,9 @@ import sys
 import re
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from skill_layout import logical_text  # noqa: E402
+
 
 def get_section(content: str, pattern: str) -> str | None:
     """取出标题匹配pattern的 ## 章节正文（到下一个 ## 为止）。"""
@@ -278,6 +281,12 @@ def main():
 
     content = skill_path.read_text(encoding='utf-8')
     mode = mode or detect_mode(content)
+    if mode == 'research' and skill_path.name == 'SKILL.md' and (skill_path.parent / 'layout.json').exists():
+        try:
+            content = logical_text(skill_path.parent).replace('\r\n', '\n').replace('\r', '\n')
+        except (OSError, ValueError, KeyError, re.error) as error:
+            sys.exit(f'❌ Cannot assemble skill: {error}')
+        print('Scoring the assembled skill from layout.json.')
     checks = RESEARCH_CHECKS if mode == 'research' else PERSONA_CHECKS
 
     print(f"质量检查: {skill_path.name}（{'研究Skill' if mode == 'research' else '人物Skill'}）")

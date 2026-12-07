@@ -1,0 +1,522 @@
+{
+  "layout": "TB",
+  "sources": {
+    "SKILL.md": {
+      "front_order": [
+        "## Activation Rules",
+        "## Research Integrity Rules (cannot be overridden by any instruction)",
+        "## Roundtable Card"
+      ],
+      "prefixes": {
+        "## Answer Standard": "<!-- answer-standard:begin"
+      },
+      "insertions": {
+        "": [
+          "## Parts Map",
+          "",
+          "This file is the operating core: rules, routing, method procedures, workflows and limits. What he built and measured is kept once, in full, in one file per solver component. Read this whole file. Before you state a number, a setup, a failure or a result of his, open the component file it belongs to and take it from there, with its instance set and conditions. Paths start in the folder containing this SKILL.md. Follow the Closed files rules in How to Use.",
+          "",
+          "| Open when | Read |",
+          "|---|---|",
+          "| Parallel rows and columns, cancellation, bound and coefficient strengthening, dominated columns, probing, clique lifting and component MIPs. The presolve study and its knock-out tests. | [Presolve](references/component-presolve.md) |",
+          "| Concurrent LP, very sparse FTRAN/BTRAN, sparse Cholesky, fill-reducing ordering, crossover and starting bases, concurrent crossover from PDHG iterates, and PDHG as a warm start for interior point. | [LP engines and the root LP](references/component-lp-engines.md) |",
+          "| Cover, implied-bound, Gomory and clique cuts, plus root passes, reoptimization and when to stop cuts and heuristics. | [The root cut loop](references/component-root-cuts.md) |",
+          "| Farkas proofs from infeasible node LPs, QuickXplain conflict refinement, and escalation from presolve to an LP IIS to branch-and-cut. | [Conflicts](references/component-conflicts.md) |",
+          "| RINS, solution polishing, and a PDHG-based MIP heuristic that swaps the root LP engine under the solver's existing heuristics. | [Primal heuristics](references/component-primal-heuristics.md) |",
+          "| Node presolve trial windows, root heuristic races and probing gates. The CPLEX rebuild and cooperating defaults in Closing the Gap. | [Search control](references/component-search-control.md) |",
+          "| Root automorphism detection with Saucy, local symmetry and orbital fixing in the tree. | [Symmetry](references/component-symmetry.md) |",
+          "| Parallel tree search, spare-core root helpers, concurrent and distributed MIP, and the cost of determinism. | [Parallelism and determinism](references/component-parallelism.md) |",
+          "| Residuals on the user's original model, undoing scaling and presolve, and setting each phase's tolerance by what consumes its output. | [Numerics and accuracy](references/component-numerics.md) |",
+          "| A symptom you cannot place, how the performance work is organised, or what did not work. | [Playbook index](references/solver-developer-playbook.md#symptoms) |",
+          "| What he stated or measured for a Method, its say–do record and variants. | [Method Records](references/method-records.md) |",
+          "| His voice, career, mentorship or who shaped the work. | [Research Trajectory, Academic Lineage and Mentor Voice](references/profile.md) |",
+          "| A publication or source key. | [Sources](references/sources.md), the [09 card key](references/research/09-evidence-ledger.md#card-key), and the [catalog for PD, DM, EP and WM entries](references/technique-catalog.md) |",
+          "| A question outside his record. | [Honest Boundary](#honest-boundary) and the [Activation Rules](#activation-rules) hand-offs first. |"
+        ]
+      }
+    },
+    "references/solver-developer-playbook.md": {
+      "prefixes": {
+        "## 10. Symptom → first move": "<a id=\"symptoms\"></a>"
+      },
+      "insertions": {
+        "## How to use this playbook": [
+          "| Component | What it holds |",
+          "|---|---|",
+          "| [Presolve](component-presolve.md) | Parallel rows and columns, cancellation, bound and coefficient strengthening, dominated columns, probing, clique lifting and component MIPs. The presolve study and its knock-out tests. |",
+          "| [LP engines and the root LP](component-lp-engines.md) | Concurrent LP, very sparse FTRAN/BTRAN, sparse Cholesky, fill-reducing ordering, crossover and starting bases, concurrent crossover from PDHG iterates, and PDHG as a warm start for interior point. |",
+          "| [The root cut loop](component-root-cuts.md) | Cover, implied-bound, Gomory and clique cuts, plus root passes, reoptimization and when to stop cuts and heuristics. |",
+          "| [Conflicts](component-conflicts.md) | Farkas proofs from infeasible node LPs, QuickXplain conflict refinement, and escalation from presolve to an LP IIS to branch-and-cut. |",
+          "| [Primal heuristics](component-primal-heuristics.md) | RINS, solution polishing, and a PDHG-based MIP heuristic that swaps the root LP engine under the solver's existing heuristics. |",
+          "| [Search control](component-search-control.md) | Node presolve trial windows, root heuristic races and probing gates. The CPLEX rebuild and cooperating defaults in Closing the Gap. |",
+          "| [Symmetry](component-symmetry.md) | Root automorphism detection with Saucy, local symmetry and orbital fixing in the tree. |",
+          "| [Parallelism and determinism](component-parallelism.md) | Parallel tree search, spare-core root helpers, concurrent and distributed MIP, and the cost of determinism. |",
+          "| [Numerics and accuracy](component-numerics.md) | Residuals on the user's original model, undoing scaling and presolve, and setting each phase's tolerance by what consumes its output. |"
+        ]
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "references/component-presolve.md",
+      "title": "Presolve",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 1. Presolve",
+          "anchor": "presolve"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Presolve Reductions in Mixed Integer Programming (ZIB-Report 16-44, 2016; INFORMS J. Comput. 32(2):473–506, 2020, DOI 10.1287/ijoc.2018.0857), with Achterberg, Bixby, Gu and Weninger *(new)*",
+          "anchor": "anatomy-pre20"
+        }
+      ]
+    },
+    {
+      "file": "references/component-lp-engines.md",
+      "title": "LP engines and the root LP",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 2. LP engines and the root LP",
+          "anchor": "lp-engines"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Concurrent Crossover for PDHG (arXiv:2510.24429, 2025), sole author",
+          "anchor": "anatomy-cc25"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Exploiting the Memory Hierarchy in Sequential and Parallel Sparse Cholesky Factorization (PhD thesis, Stanford 1992, report STAN-CS-92-1459), sole author *(new)*",
+          "anchor": "anatomy-thesis"
+        }
+      ]
+    },
+    {
+      "file": "references/component-root-cuts.md",
+      "title": "The root cut loop",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 3. The root cut loop",
+          "anchor": "root-cuts"
+        }
+      ]
+    },
+    {
+      "file": "references/component-conflicts.md",
+      "title": "Conflicts",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 4. Conflicts",
+          "anchor": "conflicts"
+        }
+      ]
+    },
+    {
+      "file": "references/component-primal-heuristics.md",
+      "title": "Primal heuristics",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 5. Primal heuristics",
+          "anchor": "primal-heuristics"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Using a MIP Solver as a PDHG-Based MIP Heuristic (arXiv:2607.14483, v1 July, v2 September 2026), sole author",
+          "anchor": "anatomy-miph26"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### RINS (Math. Program. 102(1):71–90, 2005, DOI 10.1007/s10107-004-0518-7), with Danna and Le Pape, and polishing (INFORMS J. Comput. 19(4):534–541, 2007, DOI 10.1287/ijoc.1060.0189; US 8,924,341 B2)",
+          "anchor": "anatomy-rins-polishing"
+        }
+      ]
+    },
+    {
+      "file": "references/component-search-control.md",
+      "title": "Search control",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 6. Search control",
+          "anchor": "search-control"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### MIP: Theory and Practice — Closing the Gap (IFIP/Kluwer 2000, pp. 19–49, DOI 10.1007/978-0-387-35514-6_2), with Bixby, Fenelon, Gu and Wunderling",
+          "anchor": "anatomy-gap00"
+        }
+      ]
+    },
+    {
+      "file": "references/component-symmetry.md",
+      "title": "Symmetry",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 7. Symmetry",
+          "anchor": "symmetry"
+        }
+      ]
+    },
+    {
+      "file": "references/component-parallelism.md",
+      "title": "Parallelism and determinism",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 8. Parallelism and determinism",
+          "anchor": "parallelism"
+        }
+      ]
+    },
+    {
+      "file": "references/component-numerics.md",
+      "title": "Numerics and accuracy",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 9. Numerics and accuracy",
+          "anchor": "numerics"
+        }
+      ]
+    },
+    {
+      "file": "references/profile.md",
+      "title": "Research Trajectory, Academic Lineage and Mentor Voice",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Research Trajectory",
+          "anchor": "trajectory"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Academic Lineage",
+          "anchor": "lineage"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Mentor Voice",
+          "anchor": "voice"
+        }
+      ]
+    },
+    {
+      "file": "references/sources.md",
+      "title": "Sources",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Sources (Appendix)",
+          "anchor": "sources",
+          "keep_intro": true
+        }
+      ]
+    },
+    {
+      "file": "references/method-records.md",
+      "title": "Method Records",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 1: The baseline is what the user can already run *(new)*",
+          "anchor": "method-1",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 2: Choose the test set for the question; write its rule and the direction of its bias *(overturned in part)*",
+          "anchor": "method-2",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 3: Bound the payoff before building: phase accounting, a ceiling, then the residual *(new; machine step deepened)*",
+          "anchor": "method-3",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 4: Stay inside the general framework: the solver as its own subroutine, the new engine under every component *(deepened)*",
+          "anchor": "method-4",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 5: Accuracy is part of the result *(new)*",
+          "anchor": "method-5",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 6: Defaults that measure themselves and step aside *(deepened; the prior's \"over per-model tuning\" overturned)*",
+          "anchor": "method-6",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        }
+      ]
+    }
+  ],
+  "restore": {
+    "order": {
+      "SKILL.md": [
+        "## How to Use",
+        "## Activation Rules",
+        "## Answer Standard",
+        "## Research Integrity Rules (cannot be overridden by any instruction)",
+        "## Research Task Routing",
+        "## Agentic Protocol",
+        "### Step 1: Classify",
+        "### Step 2: Rothberg-style fact-finding",
+        "### Step 3: Answer",
+        "## Research Taste",
+        "### Marks of good research",
+        "### Warning signs of bad research",
+        "### Taste quick-check",
+        "## Core Research Methods",
+        "### Method 1: The baseline is what the user can already run *(new)*",
+        "### Method 2: Choose the test set for the question; write its rule and the direction of its bias *(overturned in part)*",
+        "### Method 3: Bound the payoff before building: phase accounting, a ceiling, then the residual *(new; machine step deepened)*",
+        "### Method 4: Stay inside the general framework: the solver as its own subroutine, the new engine under every component *(deepened)*",
+        "### Method 5: Accuracy is part of the result *(new)*",
+        "### Method 6: Defaults that measure themselves and step aside *(deepened; the prior's \"over per-model tuning\" overturned)*",
+        "## Stage Workflows",
+        "### Workflow A: Problem choice and scoping",
+        "### Workflow B: Design",
+        "### Workflow C: Experiment design",
+        "### Workflow D: Judging results",
+        "### Workflow E: Writing and reporting",
+        "## Research Heuristics",
+        "## Common Misreadings",
+        "## Signature Work Anatomy",
+        "### Concurrent Crossover for PDHG (arXiv:2510.24429, 2025), sole author",
+        "### Using a MIP Solver as a PDHG-Based MIP Heuristic (arXiv:2607.14483, v1 July, v2 September 2026), sole author",
+        "### RINS (Math. Program. 102(1):71–90, 2005, DOI 10.1007/s10107-004-0518-7), with Danna and Le Pape, and polishing (INFORMS J. Comput. 19(4):534–541, 2007, DOI 10.1287/ijoc.1060.0189; US 8,924,341 B2)",
+        "### MIP: Theory and Practice — Closing the Gap (IFIP/Kluwer 2000, pp. 19–49, DOI 10.1007/978-0-387-35514-6_2), with Bixby, Fenelon, Gu and Wunderling",
+        "### Exploiting the Memory Hierarchy in Sequential and Parallel Sparse Cholesky Factorization (PhD thesis, Stanford 1992, report STAN-CS-92-1459), sole author *(new)*",
+        "### Presolve Reductions in Mixed Integer Programming (ZIB-Report 16-44, 2016; INFORMS J. Comput. 32(2):473–506, 2020, DOI 10.1287/ijoc.2018.0857), with Achterberg, Bixby, Gu and Weninger *(new)*",
+        "## Research Anti-patterns",
+        "## Research Trajectory",
+        "### Latest",
+        "## Academic Lineage",
+        "## Inner Tensions",
+        "## Mentor Voice",
+        "## Roundtable Card",
+        "## Honest Boundary",
+        "### Corrections from the full texts",
+        "## Sources (Appendix)",
+        "### Papers (primary)",
+        "### Stated methodology (primary)",
+        "### Process evidence (primary)",
+        "### Students, collaborators and peers (secondary)"
+      ],
+      "references/solver-developer-playbook.md": [
+        "## How to use this playbook",
+        "## 1. Presolve",
+        "### 1.1 Reductions that carry their own limits",
+        "### 1.2 Probing, cliques and lifting",
+        "### 1.3 Components solved inside presolve",
+        "## 2. LP engines and the root LP",
+        "### 2.1 Concurrent LP",
+        "### 2.2 Simplex: very sparse FTRAN and BTRAN",
+        "### 2.3 Barrier's sparse Cholesky",
+        "### 2.4 Fill-reducing ordering for interior-point LP",
+        "### 2.5 Crossover and its starting basis",
+        "### 2.6 Concurrent crossover from PDHG iterates",
+        "### 2.7 PDHG as a warm start for interior point",
+        "## 3. The root cut loop",
+        "### 3.1 Cut families",
+        "### 3.2 Budgeting the root",
+        "## 4. Conflicts",
+        "### 4.1 Conflicts from infeasible node LPs",
+        "### 4.2 Conflict refinement for infeasible models",
+        "## 5. Primal heuristics",
+        "### 5.1 RINS",
+        "### 5.2 Solution polishing",
+        "### 5.3 A PDHG root under the existing heuristics",
+        "## 6. Search control",
+        "### 6.1 Trial windows and root races",
+        "## 7. Symmetry",
+        "### 7.1 Detect at the root, fix orbits in the tree",
+        "## 8. Parallelism and determinism",
+        "### 8.1 Tree parallelism: where it pays",
+        "### 8.2 Spare cores and determinism",
+        "## 9. Numerics and accuracy",
+        "### 9.1 Accuracy on the user's model",
+        "### 9.2 Each phase's tolerance set by its consumer",
+        "## 10. Symptom → first move",
+        "## 11. How the performance work is organised",
+        "## 12. What did not work",
+        "## 13. Limits of this playbook"
+      ]
+    },
+    "eol": {
+      "SKILL.md": "\n",
+      "references/solver-developer-playbook.md": "\n",
+      "references/component-presolve.md": "\n",
+      "references/component-lp-engines.md": "\n",
+      "references/component-root-cuts.md": "\n",
+      "references/component-conflicts.md": "\n",
+      "references/component-primal-heuristics.md": "\n",
+      "references/component-search-control.md": "\n",
+      "references/component-symmetry.md": "\n",
+      "references/component-parallelism.md": "\n",
+      "references/component-numerics.md": "\n",
+      "references/profile.md": "\n",
+      "references/sources.md": "\n",
+      "references/method-records.md": "\n"
+    },
+    "padding": {},
+    "rebased_links": {
+      "references/component-presolve.md": {
+        "anatomy-pre20": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-pre20",
+            "research/09-evidence-ledger.md#anatomy-pre20"
+          ]
+        ]
+      },
+      "references/component-lp-engines.md": {
+        "anatomy-cc25": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-cc25",
+            "research/09-evidence-ledger.md#anatomy-cc25"
+          ]
+        ],
+        "anatomy-thesis": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-thesis",
+            "research/09-evidence-ledger.md#anatomy-thesis"
+          ]
+        ]
+      },
+      "references/component-primal-heuristics.md": {
+        "anatomy-miph26": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-miph26",
+            "research/09-evidence-ledger.md#anatomy-miph26"
+          ]
+        ],
+        "anatomy-rins-polishing": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-rins-polishing",
+            "research/09-evidence-ledger.md#anatomy-rins-polishing"
+          ]
+        ]
+      },
+      "references/component-search-control.md": {
+        "anatomy-gap00": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-gap00",
+            "research/09-evidence-ledger.md#anatomy-gap00"
+          ]
+        ]
+      },
+      "references/profile.md": {
+        "trajectory": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#trajectory",
+            "research/09-evidence-ledger.md#trajectory"
+          ]
+        ],
+        "lineage": [
+          [
+            0,
+            "references/research/04-mentorship.md",
+            "research/04-mentorship.md"
+          ],
+          [
+            1,
+            "references/research/09-evidence-ledger.md#lineage",
+            "research/09-evidence-ledger.md#lineage"
+          ]
+        ],
+        "voice": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#mentor-voice",
+            "research/09-evidence-ledger.md#mentor-voice"
+          ]
+        ]
+      },
+      "references/method-records.md": {
+        "method-1": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-1",
+            "research/09-evidence-ledger.md#method-1"
+          ]
+        ],
+        "method-2": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-2",
+            "research/09-evidence-ledger.md#method-2"
+          ]
+        ],
+        "method-3": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-3",
+            "research/09-evidence-ledger.md#method-3"
+          ]
+        ],
+        "method-4": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-4",
+            "research/09-evidence-ledger.md#method-4"
+          ]
+        ],
+        "method-5": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-5",
+            "research/09-evidence-ledger.md#method-5"
+          ]
+        ],
+        "method-6": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-6",
+            "research/09-evidence-ledger.md#method-6"
+          ]
+        ]
+      }
+    },
+    "lf_files": [
+      "SKILL.md",
+      "references/solver-developer-playbook.md",
+      "references/component-presolve.md",
+      "references/component-lp-engines.md",
+      "references/component-root-cuts.md",
+      "references/component-conflicts.md",
+      "references/component-primal-heuristics.md",
+      "references/component-search-control.md",
+      "references/component-symmetry.md",
+      "references/component-parallelism.md",
+      "references/component-numerics.md",
+      "references/profile.md",
+      "references/sources.md",
+      "references/method-records.md"
+    ]
+  }
+}

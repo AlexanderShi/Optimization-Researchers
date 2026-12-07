@@ -39,7 +39,8 @@ fault line 的卡片 ID）。本脚本把这些变成确定性检查：引用必
 认得的版本词：TR、v<数字>、arXiv、preprint、report、manual、draft、precursor、substitute。
 
 扫描的文件（成员）：SKILL.md；references/*.md（technique-catalog、proof-playbook、open-problems、reading-path、
-solver-developer-playbook（求解器开发手册，2026-12 起，格式见 references/developer-playbook-template.md））；
+solver-developer-playbook（求解器开发手册，2026-12 起，格式见 references/developer-playbook-template.md），
+component-*.md、method-records.md、profile.md、sources.md（分文件布局））；
 references/research/0[1-9]-*.md（不含 cards/：卡片本身是证据，不是引用）；references/domains/*.md（按优化领域分的
 领域文件，有的成员才有）。团队目录时还查圆桌 SKILL.md 的 [<slug> card …] 引用；team.json 有 guest_teams（理事会）时，
 别队成员的 slug 到 product/<guest 队>/ 里解析；有 guests（客座：别队的单个成员）时，客座的 slug 到 product/<home>/<slug>/
@@ -87,6 +88,7 @@ from talk_markers import TIMES, is_talk_id, minutes_of, times_in  # noqa: E402  
 from check_links import prose_lines  # noqa: E402  front matter / 围栏代码块换成空行，行号不变
 import team_status as ts  # noqa: E402  INDEX.md 解析
 import new_team  # noqa: E402  入座的别队成员与客座（seated_guests）
+from skill_layout import logical_text, member_parts  # noqa: E402
 
 LEVEL_RANK = {"full": 4, "partial": 3, "abstract": 2, "metadata": 1, "unreadable": 0}
 UNREAD = {"abstract", "metadata", "unreadable"}
@@ -366,7 +368,7 @@ def method_audit(mem: Member, min_ev: int) -> list[dict]:
     skill = mem.dir / "SKILL.md"
     if not skill.exists():
         return []
-    text = skill.read_text(encoding="utf-8")
+    text = logical_text(mem.dir).replace("\r\n", "\n").replace("\r", "\n")
     heads = list(METHOD_HEAD_RE.finditer(text))
     links: dict[int, dict[str, set]] = {}
     for dj in sorted(mem.cards_dir.glob("*.digest.json")) if mem.deep else []:
@@ -411,7 +413,7 @@ def check_member(team: Path, m: dict, args, others: dict[str, Member] | None = N
             report["files"]["SKILL.md"] = {"dois": len(set(DOI_RE.findall(joined))), "arxiv": len(set(ARXIV_RE.findall(joined)))}
         return report
     # 07-paper-cards.md 不扫：它是 digest 的投影（build_card_index.py），单元格里的页码是书目页，不是读到的页
-    files = [mem.dir / f for f in MEMBER_FILES] + sorted(
+    files = [mem.dir / f for f in MEMBER_FILES] + member_parts(mem.dir) + sorted(
         p for p in (mem.dir / "references/research").glob("0[1-9]-*.md") if not p.name.startswith("07-")) + sorted(
         (mem.dir / "references/domains").glob("*.md"))  # 按优化领域分的领域文件（有的成员才有）
     for f in files:
