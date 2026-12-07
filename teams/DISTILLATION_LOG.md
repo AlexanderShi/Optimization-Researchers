@@ -5,7 +5,7 @@
 - 用户在 (41) 之后选了 "Restore cut content"。清单取自当时的复核记录：`70244df` 修手册时为守 6,500 词所做的 30 处改动（其中 4 处被判为删掉了别处没有的正确内容），加上 `5894947` 因预算挪进账本的两处措辞。
 - Codex gpt-6.2-sol（xhigh）逐条对卡片和原文页核实后放回新结构里的对应位置：30 项里恢复 23 项（11 项纯删节、12 项混合改动里的删节部分），7 项不动（3 项内容已在别处、2 项是当时的更正、1 项混合改动无可恢复、1 项不是删节）；两处措辞放回 `component-branching.md` 的 multi-aggregated 解剖和 `profile.md` 的 Academic Lineage。四处当时判错的删节都已恢复：dominance 3.53% 与 stuffing 0.86% [D006 TR p. 24]、shadow call 的 81.0 → 77.5 次 LP 迭代 [D004 p. 6]、五个 cpmp200 无解算 100% gap 的说明 [H001 pp. 43, 128]、SCIP 3.2 的 buffer memory（与 Hendel、Pfetsch）[H005 pp. 16–17, 26]。没有一条与封存题 H1–H4 重合。之后的声明审计所做的收窄和更正都保留。
 - 另一个零上下文的 Sol 会话独立审计全部改动：48 条里 42 supported、4 partial、2 wrong-citation、0 unsupported，没有丢失的文字，没有封存内容。6 条由主会话按审计给的写法改好（补上实验条件、把引用页码改对：全树 Farkas 变体的设定、五项加速的联合消融、根节点与之后的列数、aflow30a 的页码、211 对 200 的页码、+602% 量的是什么）。各文件头的 "nothing reworded" 改为 "later edits are in the git history"（`skill_layout.py` 的生成与校验同步改）。
-- 结果：卡片引用 3,865 → 3,898 条；组件文件与手册索引共 8,865 词（原手册上限 6,500），SKILL.md 仍为 9,734 预算词。闸门：layout check、quality 12/12（拼回全文）、citations 0 problems、links 0 断链、selftest 通过；team_check 仍只有两个 T0 脚手架的 4 项失败。
+- 结果：卡片引用 3,865 → 3,898 条；组件文件与手册索引共 8,895 词（原手册上限 6,500），SKILL.md 仍为 9,734 预算词。闸门：layout check、quality 12/12（拼回全文）、citations 0 problems、links 0 断链、selftest 通过；team_check 仍只有两个 T0 脚手架的 4 项失败。
 - 没做的：Rothberg 手册的 37 条受限记录要等他迁到新结构后再放回；重复出现的数字（同一文件里手册条目和解剖各有一份）按用户「不要压缩」的要求都保留，是否去重由用户定。
 
 ## 2026-12-06 (41) · skill 结构：操作核心 + 按组件的记录文件（Gamrath 先行），不再靠压缩守上限
