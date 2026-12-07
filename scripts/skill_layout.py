@@ -18,6 +18,7 @@ from urllib.parse import quote, unquote
 
 
 HEADING = re.compile(r'^ {0,3}(#{1,6})[ \t]+([^\r\n]+)', re.M)
+INTRO_HEADING = re.compile(r'^[^\r\n]+(?:\r?\n)+')
 FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})')
 COMMENT = re.compile(r'<!--.*?-->', re.S)
 CODE_SPAN = re.compile(r'(`+)(?!`).*?(?<!`)\1(?!`)')
@@ -41,6 +42,7 @@ class Move:
     anchor: str
     start: str | None = None
     end: str | None = None
+    keep_intro: bool = False
 
 
 def blank(match):
@@ -144,6 +146,8 @@ def allocations(manifest, order):
                 raise ValueError(f'Unknown heading in {move.source}: {move.heading!r}')
             if not ANCHOR_NAME.fullmatch(move.anchor) or move.anchor in anchors:
                 raise ValueError(f'Invalid or duplicate anchor in {path}: {move.anchor!r}')
+            if move.keep_intro and (not level_two(move.heading) or move.start is not None or move.end is not None):
+                raise ValueError(f'keep_intro requires a whole level-two section: {move}')
             anchors.add(move.anchor)
             parts[path].append(move)
             if move.start is not None and move.end is not None:
@@ -298,7 +302,7 @@ def pointer(move, title, eol):
         line = f'**Evidence**: moved verbatim to {link}; open it before citing what he stated or measured.'
     else:
         line = f'Moved verbatim to {link}; open it before using its steps, quotations or numbers.'
-    return line + eol * 2
+    return line + eol * (1 if move.keep_intro else 2)
 
 
 def inserted(lines, eol):
@@ -364,12 +368,20 @@ def build(src, manifest):
         for heading, (offset, block) in sections[path].items():
             move = owned.get((path, heading))
             if move is not None:
-                payloads[move] += block
-                spans[move].append((offset, offset + len(block)))
+                payload = block
+                if heading == move.heading and move.keep_intro:
+                    # Keep the introduction with the source, but title the part with the original heading.
+                    opening = INTRO_HEADING.match(block)
+                    if not opening or not block[opening.end():].strip() or not block.endswith(eol * 2):
+                        raise ValueError(f'Expected an introduction ending with a blank line: {path}: {heading!r}')
+                    payload = opening[0]
+                payloads[move] += payload
+                spans[move].append((offset, offset + len(payload)))
                 if heading != move.heading:
                     continue
-                heading_line = block.splitlines(keepends=True)[0]
-                block = (heading_line if heading_line.endswith('\n') else heading_line + eol)
+                if not move.keep_intro:
+                    heading_line = block.splitlines(keepends=True)[0]
+                    block = (heading_line if heading_line.endswith('\n') else heading_line + eol)
                 block += pointer(move, titles[move.file], eol)
             previous = len(block)
             edits = sorted(((*marker_range(block, item), item) for item in ranges[path, heading]),
@@ -593,11 +605,19 @@ def reassemble(layout, manifest):
                 fallback = block.splitlines(keepends=True)[0] if block else ''
                 original = recovered.get((path, heading), fallback)
                 if heading == move.heading:
-                    heading_line = original.splitlines(keepends=True)[0] if original else ''
-                    if heading_line and not heading_line.endswith('\n'):
-                        heading_line += eol
-                    if block != heading_line + pointer(move, titles[move.file], eol):
-                        problems.append(f'{path}: pointer differs under {heading!r}')
+                    line = pointer(move, titles[move.file], eol)
+                    if move.keep_intro:
+                        intro = block.removesuffix(line)
+                        opening = INTRO_HEADING.match(intro)
+                        if intro == block or not opening or opening[0] != original:
+                            problems.append(f'{path}: introduction or pointer differs under {heading!r}')
+                        original = intro
+                    else:
+                        heading_line = original.splitlines(keepends=True)[0] if original else ''
+                        if heading_line and not heading_line.endswith('\n'):
+                            heading_line += eol
+                        if block != heading_line + line:
+                            problems.append(f'{path}: pointer differs under {heading!r}')
                 block = original
             else:
                 for item in ranges[path, heading]:
