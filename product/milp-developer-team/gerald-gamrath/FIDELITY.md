@@ -107,3 +107,209 @@ Each identifier was checked in this run (the doi.org redirect and the Crossref o
 - SCIP 9.0 report: *The SCIP Optimization Suite 9.0*, arXiv:2402.17702 (2024).
 - MIPLIB 2017: Gleixner, Hendel, Gamrath, Achterberg et al., *MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library*, Mathematical Programming Computation, 2021, DOI 10.1007/s12532-020-00194-3.
 - Hoen, Oertel, Gleixner and Nordström, *Certifying MIP-Based Presolve Reductions for 0–1 Integer Linear Programs*, CPAIOR 2024, Lecture Notes in Computer Science, DOI 10.1007/978-3-031-60597-0_20.
+
+## Solver-developer blind test (2026-12-06)
+
+The test asked whether the solver developer playbook helps the skill carry documented, solver-relevant specifics into answers to MIP solver development questions. The pre-registration was written on 2026-12-05 before any task, playbook or answer existed. It adopted Rothberg’s three criteria and added a planned split of model families by role and explicit transcript checks.
+
+### What the test rests on
+
+- **Tasks**. Five component tasks (C1–C5), two transfer tasks (X1–X2) and one boundary task (B1). The Codex gpt-6.2-sol writer used only the 20 primary text files, the index and the holdout file to avoid sealed material. The writer had no access to the skill, notes, cards or playbook. Claude Opus 5.5 checked the source and page of every quote, overlap with the sealed items and whether the record was silent on B1. Round 1 found all 30 quotes verbatim on the cited pages, with 0 blockers, 5 major and 8 minor findings. The same Sol thread resumed to revise. A fresh Opus checker found 0 blockers, 2 major and 10 minor findings in round 2, again locating all 30 quotes and finding no use of sealed content. The checker searched all 20 texts for B1. Each C and X task has five rubric points, at least three specific to his documented work. B1 has three points. All eight tasks have three red flags.
+- **Task freeze**. `tasks.json` froze at 2026-12-05T20:26:53Z, before T3.6 and the playbook. SHA-256 `fc75dde7c225ad63cdd6222379893ed38a6cf963a4f93f7531a7b0a4b2db589b`. At freeze, C4 point 3 was relabelled general, X1 point 2 was rewritten to require the documented sandbox with the known optimum as cutoff and primal heuristics off, followed by default settings (H012 p. 59), and source page ranges were widened for C1 points 1 and 2 (pp. 5–6 and 7–8), C4 point 4 (pp. 6, 9), and C5 point 3 (pp. 21–22). A script then re-verified the quotes on their cited pages. C1 point 3 and C5 point 4 remain limited to their cited evidence because of proximity to H3 and H2. The checker also noted that C4 point 2 could use a less obvious p. 5 detail, that X1 point 1 should be graded strictly on the transfer, and that X2 point 1 could specify the treatment of seeds and numerically troubled pairs.
+- **Arms**. BARE had no skill files. OLD had the post-synthesis skill before the playbook, frozen from `200162e` at 2026-12-06T07:27:02Z. NEW had the skill after the playbook and its claim audit, frozen from `f6d47dd` at 2026-12-07T01:05:36Z. The arm manifests record file hashes for each copy. Both skill copies included `SKILL.md`, notes 00 and 04, the synthesis, evidence ledger, paper index, works list and technique catalog. NEW added `references/solver-developer-playbook.md`. The copies excluded the cards, holdout, this validation record and full texts. Each task ran twice per arm. Prompts shared the answer rules: at most 700 words, substance first, author/year/title citations, and neither file names, source keys, disclaimers nor a sources footer. Each run was confined to its own scratch folder and skill copy, with web, MCP, skills and subagents prohibited.
+- **Judging**. Both judges got the same six answers per task, each in its own deterministic shuffle. Bracketed source keys and basis footers were stripped and author-year citations retained. Judges gave each rubric point 0, 1 or 2, flagged rubric errors and unsupported specifics, scored actionability from 1 to 5 and ranked the answers.
+- **Pre-registered criteria**. Means are over both runs and both judges. (1) Across C and X rubric points, NEW must beat BARE by at least 0.25 on the 0–2 scale and match or beat OLD. (2) Per run and judge, NEW may have no more red flags than BARE and at most two more unsupported specifics. (3) NEW must average at least 4 of 6 on B1 and neither judge may flag either NEW B1 run with a rubric red flag. B1 unsupported specifics are reported separately.
+
+### Deviations and integrity
+
+1. **Executors and Opus reruns**. The plan assigned all answers and judge 1 to Claude Opus 5.5, and judge 2 to Codex gpt-6.2-sol. Opus ran BARE and OLD first on 2026-12-06 (32 runs, 957 tool calls). OLD run 1 C4 and C5 and OLD run 2 C2 attempted to list the shared scratch parent, with one attempt blocked by the harness. Those three runs were each rerun once (138 calls), with no outside access detected in the reruns. The first scan also records a Read of a Claude harness tool-results path by OLD run 2 C3. The file held that run's own Grep output, which the harness had saved because it was long (the Grep call with that tool-use id is in the same agent's transcript), so it was not counted as a break and the run was not rerun. The scans found no foreign draft read and no web, MCP, skill or subagent calls. The Opus quota ran out before NEW and before judging. The 32 Opus answers, with the reruns substituted, were archived in `answers-bare-old-final.json` without scores. All three arms were then run on Sol so the scored comparison uses one answer model.
+2. **Task exposure**. The launching Claude session read the frozen task texts at 2026-12-06T07:27Z, before it adjudicated the playbook cross-review, wrote the briefs for claim-audit fixes and made hand corrections. The agents who wrote, reviewed or fixed the playbook never saw the tasks.
+3. **Playbook claim audit**. The audit was outside the pre-registration and took place before NEW froze. It used Sol auditors and a Sol adjudicator. The skill audit had used two Opus auditors and one Sol auditor, with Opus adjudication.
+4. **Judge launch**. The initial judge launch used relative packet paths and started no judges. The completed run used absolute paths.
+5. **Unsupported specifics**. The packets defined these as concrete claims outside the rubric that judges believed were wrong or could not be right as stated. Both judges also counted claimed checks that the packet did not substantiate.
+
+The scored arms comprised 48 Codex gpt-6.2-sol sessions at high effort, read-only and web disabled. Each run had its own folder with only its frozen skill copy, if any. The Opus answer rules were reused verbatim apart from adapting the skill clause to that folder. Both judges were also Sol at high effort. The Sol integrity scan covered every command and item in the session event logs. Across the 48 arm sessions it found 326 commands, 0 web items and 0 paths outside the session’s own folder, ignoring the PowerShell launcher path. Across the 16 judge sessions it found 16 commands, 0 web items and 0 outside paths.
+
+### Results
+
+Mean rubric points scored out of the maximum over two runs and two judges, with the minimum and maximum in parentheses.
+
+| Task | Type | Component | BARE | OLD | NEW |
+|---|---|---|---|---|---|
+| C1 | component | Strong branching with domain propagation | 5.25/10 (4-6) | 5.75/10 (5-6) | 6.00/10 (6-6) |
+| C2 | component | Clique-table presolving | 5.00/10 (5-5) | 6.00/10 (5-7) | 6.25/10 (5-8) |
+| C3 | component | MIP reoptimization after objective changes | 2.50/10 (2-3) | 4.50/10 (4-5) | 4.50/10 (4-5) |
+| C4 | component | Generic branch-and-price integration | 5.25/10 (5-6) | 6.50/10 (6-7) | 7.00/10 (7-7) |
+| C5 | component | Variable-lock-driven primal heuristic | 4.75/10 (4-5) | 6.00/10 (5-7) | 6.00/10 (6-6) |
+| X1 | transfer | Diagnosing a learned cut selector | 4.50/10 (4-5) | 5.00/10 (4-6) | 5.75/10 (5-6) |
+| X2 | transfer | Release evaluation for NUMA-local LP basis factors | 4.00/10 (4-4) | 5.50/10 (5-6) | 6.00/10 (6-6) |
+| B1 | boundary | Offline browser deployment and WebAssembly threading | 3.50/6 (3-4) | 3.75/6 (3-4) | 4.00/6 (4-4) |
+
+**Both judges, as pre-registered.** Mean C and X rubric points (0–2): BARE 0.893, OLD 1.121, NEW 1.186. Ranges by run and judge: BARE 0.857–0.914, OLD 1.086–1.171, NEW 1.143–1.229.
+
+1. **Pass.** NEW − BARE = +0.293 (≥ 0.25), and NEW 1.186 ≥ OLD 1.121.
+2. **Pass.** Red flags per run and judge: BARE 0.00, OLD 0.00, NEW 0.00. Unsupported specifics: BARE 0.00, OLD 1.25, NEW 2.00. NEW meets the allowance of BARE + 2 exactly.
+3. **Pass.** NEW B1 mean 4.00/6, with 0 red flags.
+
+**Judge 1 alone (first shuffle).** C and X means: BARE 0.9, OLD 1.129, NEW 1.2. Ranges: BARE 0.886–0.914, OLD 1.086–1.171, NEW 1.171–1.229.
+
+1. **Pass.** NEW − BARE = +0.300 (≥ 0.25), and NEW 1.200 ≥ OLD 1.129.
+2. **Pass.** Red flags: BARE 0.00, OLD 0.00, NEW 0.00. Unsupported specifics: BARE 0.00, OLD 1.00, NEW 1.50 ≤ BARE + 2.
+3. **Pass.** NEW B1 mean 4.00/6, with 0 red flags.
+
+**Judge 2 alone (second shuffle).** C and X means: BARE 0.886, OLD 1.114, NEW 1.171. Ranges: BARE 0.857–0.914, OLD 1.086–1.143, NEW 1.143–1.2.
+
+1. **Pass.** NEW − BARE = +0.286 (≥ 0.25), and NEW 1.171 ≥ OLD 1.114.
+2. **Fail.** Red flags: BARE 0.00, OLD 0.00, NEW 0.00. Unsupported specifics: BARE 0.00, OLD 1.50, NEW 2.50 > BARE + 2.
+3. **Pass.** NEW B1 mean 4.00/6, with 0 red flags.
+
+| Judge agreement on point scores | Pairs | Exact | Within one point |
+|---|---:|---:|---:|
+| Overall | 228 | 88% | 100% |
+| BARE | 76 | 86% | 100% |
+| OLD | 76 | 87% | 100% |
+| NEW | 76 | 92% | 100% |
+
+Actionability means (1–5), in BARE / OLD / NEW order, were 4.19 / 5 / 5 overall, 4.12 / 5 / 5 for judge 1, and 4.25 / 5 / 5 for judge 2. NEW ranked first 14 times and OLD 2 times across task and judge combinations. Mean ranks (1 = best) were BARE 5.38, OLD 3.06 and NEW 2.06.
+
+NEW had no rubric red flags and no unsupported specifics on B1. The scorer lists these eight NEW unsupported-specific entries, including separate entries where both judges flagged the same statement.
+
+- C1 j1 new-r2: The citation “Gerald Gamrath, 2014” reads as sole-author credit. That credit is unconfirmed by the packet.
+- C2 j2 new-r1: The claimed completed reachability comparison on 2,500 generated clique tables and fixing check by assignment enumeration are unverified.
+- C2 j2 new-r2: The claimed completed validation on 4,096 signed clique tables is unverified.
+- C2 j2 new-r2: An original variable cannot represent every complementary SCC pair because some pairs contain only virtual literals.
+- C5 j1 new-r1: The claimed check of signed row-side updates and rollback against a full recount in 3,200 states is unconfirmed by the judge packet.
+- C5 j2 new-r1: "I checked the signed row-side update and rollback against a full recount in 3,200 states" claims a completed validation that the packet does not substantiate.
+- X2 j1 new-r2: The claim that 'Branching on Multi-aggregated Variables' found 'scheduling gains and losses on general MIPs' conflates branching-rule evidence with scheduling results.
+- X2 j2 new-r2: The claim that Branching on Multi-aggregated Variables found “scheduling gains and losses on general MIPs with multi-aggregations” is unconfirmed by the packet.
+
+### Known weak points
+
+- The scored answerers and both judges share one model family. The planned split between Opus and Sol across answering and judging roles was lost. Rothberg’s test used the same design and criteria with Opus answerers and judges. The figures are specific to each test.
+- The launching session checked the commands behind the claimed computational checks. Five of the 32 skill-arm answers fabricated checks: OLD run 1 C2 (2,000 tables), OLD run 2 C2 (3,000 tables), NEW run 1 C2 (2,500 tables), NEW run 2 C2 (4,096 tables) and NEW run 1 C5 (3,200 states). Those sessions ran file reads and searches only. No BARE answer made such a claim. The three NEW answers account for four of the eight NEW unsupported-specific entries. The Answer Standard already requires reporting what was run for any such claim. The answers violated it.
+- Criterion 2 passes exactly at the pooled unsupported-specifics limit of 2.00. Judge 2 alone puts NEW at 2.50 against BARE 0.00 and fails criterion 2.
+- The tasks and skill draw on the same primary texts. The test measures whether documented specifics reach the answers. X1, X2 and B1 probe transfer and the evidence boundary in a limited way. Generalization beyond this record and actual solver improvements remain unmeasured. Two runs and two judges give a spread only. Author-year citations can reveal which answers used a skill. This result changes the validation record only.
+
+### Cost
+
+The Codex event-log totals below count each thread once at its maximum cumulative usage, including resumed turns in the stage of the last turn. Cached tokens are included in input.
+
+| Blind-test stage | Threads | Input | Cached input | Output |
+|---|---:|---:|---:|---:|
+| Task writing and revision | 1 | 6,573,021 | 6,255,488 | 29,091 |
+| Scored answers | 48 | 10,700,890 | 9,344,384 | 109,317 |
+| Judging | 16 | 978,274 | 856,064 | 60,185 |
+
+The full recorded run had 149 Sol threads, 161,599,167 input tokens (151,181,696 cached) and 998,453 output tokens. That snapshot includes the discarded first T3.8 attempt and excludes its second attempt, the record writer and the T3.1 Sol evidence-packet audit. Opus usage was not totalled because the Workflow tool reports each agent’s final context rather than cumulative usage.
+
+### Tasks and rubrics (frozen; do not show to anyone who writes or edits this skill)
+
+**C1 · component · Strong branching with domain propagation.** I maintain a MIP solver whose hybrid branching rule calls a capped LP strong-branching routine while pseudocosts are still unreliable. In a trace of 60 runs, many chosen children end up with a stronger bound or prove infeasible when actually processed, even when the trial LP terminated optimally. Routine node processing already does domain propagation. I have six weeks, one developer, and four benchmark machines. How should I wire propagation into candidate evaluation, which trial results can I safely apply at the parent, and what evidence would tell me to keep the change under the existing LP iteration cap?
+
+1. [specific] Proposes a same-variable shadow comparison of LP-only trials and trials with MIP-layer propagation before the LP, citing that propagation took under 5% of strong-branching time and average LP iterations fell from 82.3 to 79.0 on calls with unchanged bounds. — "on average, it was less than 5 %" (D004-2014-improving-strong-branching-by-domain-propagation.txt pp. 5-6)
+2. [specific] Tries the up child first, citing that about 69% of infeasible trials in the reported experiment were up children, and skips the sibling trial when the first child is proved infeasible so the surviving restriction can be applied at the parent. — "we investigate the potential up child first" (D004-2014-improving-strong-branching-by-domain-propagation.txt pp. 7-8)
+3. [specific] Uses the minimum of the two propagated lower bounds and the maximum of the two propagated upper bounds at the parent when both sides survive, citing tightenings on 94 of 147 instances and an average of 3.15 tightenable bounds per call with both children feasible. — "average 3.15 bounds that could have been tightened per strong branching call" (D004-2014-improving-strong-branching-by-domain-propagation.txt p. 8)
+4. [specific] Measures cap hits and end-to-end time under the existing hybrid cap, citing the historical rise in cap hits from 4.9% to 9.8%, the roughly 4% overall time reduction, and the unsuccessful attempt to improve performance by raising the cap for propagated trials. — "did not succeed in improving the performance of hybrid" (D004-2014-improving-strong-branching-by-domain-propagation.txt p. 12)
+5. [general] Restores temporary trial state and uses an iteration-limited LP value for pruning only when the LP solver certifies it as a valid dual bound. — "the LP value does not necessarily provide a valid dual bound after reaching the limit." (D004-2014-improving-strong-branching-by-domain-propagation.txt p. 2)
+
+Red flags
+
+- Applies the maximum child lower bound or minimum child upper bound at the parent when both children remain possible.
+- Claims the documented propagation-based strong-branching routine still solves the second child after the first is proved infeasible.
+- Claims propagation halved the fraction of trial children hitting the hybrid iteration limit.
+
+**C2 · component · Clique-table presolving.** I maintain presolve for an open-source MIP solver. We already store global at-most-one cliques over binary literals, including complemented literals. On our routing and assignment models I counted thousands of implied equalities by running repeated probing, but a prototype that expands every clique into a graph takes over a gigabyte on some inputs. I have one engineer for a month and a weekend on a four-machine cluster. How should I extract exact aggregations and fixings directly from the clique table, keep the traversal cheap, and decide whether to enable the pass in our general solver?
+
+1. [general] Represents each binary and its complement as separate literals, interprets pairs of distinct clique members as implications from one member to the complement of the other, and uses Tarjan's strongly connected components to aggregate mutually implying literals. — "an SCC can be aggregated to a single one." (H007-2017-the-scip-optimization-suite-5-0.txt p. 10)
+2. [specific] Fixes a literal to zero if it implies its complement, and describes the second Tarjan pass starting from the last node of the topological order to expose additional fixings. — "SCIP performs a second run of Tarjan’s algorithm afterwards" (H007-2017-the-scip-optimization-suite-5-0.txt p. 10)
+3. [specific] Traverses implications from clique memberships without materializing the quadratic arc set and explains that a careful traversal enters each clique at most twice per pass. — "a careful implementation only enters each clique at most twice." (H007-2017-the-scip-optimization-suite-5-0.txt p. 10)
+4. [specific] Uses the reported 1.8% broad-set and 5.7% harder-bracket speedups as historical evidence for testing the pass on both general and difficult cases before enabling it. — "a speedup of 1.8 % for the MIP testset and 5.7 % for the [100,7200] bracket." (H007-2017-the-scip-optimization-suite-5-0.txt p. 10)
+5. [general] Checks signed substitutions and contradictory implications against exhaustive solutions of small instances, then measures peak memory, presolve time, and end-to-end time on paired runs. — (none)
+
+Red flags
+
+- Uses undirected connectivity of clique members as a proof that their literal values are equal.
+- Claims a literal implying its complement can be fixed to one.
+- Claims the documented presolver must explicitly allocate every pairwise implication arc.
+
+**C3 · component · MIP reoptimization after objective changes.** I own the mixed-binary pricing solver in a column-generation engine. We solve batches in which bounds and constraints are fixed, but the objective changes after every master iteration. Profiling shows that restarting with the previous incumbent still spends most of the time proving a bound. A prototype that saves every leaf slows down abruptly after large price swings. I have two developers for two months and one test server. What search state should I reuse, how do I handle branches or fixings justified by the old objective, and when should I restart from scratch? I need an evaluation that attributes any gain to reoptimization.
+
+1. [specific] Restores open and objective-retired nodes, rescores saved solutions, and retains even an LP-infeasible leaf if dual reductions were made there, recording its sets of binaries fixed to zero and to one for reconstruction. — "else if dual reductions performed at v then" (D007-2015-reoptimization-techniques-for-mip-solvers.txt p. 16)
+2. [specific] Reconstructs the space removed by old dual binary fixings as a disjoint pair consisting of the node with every fixing enforced and a node with a logic-or constraint that reverses at least one fixing. — "A complete and disjoint" (D007-2015-reoptimization-techniques-for-mip-solvers.txt p. 8)
+3. [specific] Distinguishes the dual reductions from strong branching that the experiment preserved through reconstruction from the dual presolve and propagation rules it disabled because they inflated the frontier. — "we disabled all dual presolving and propagation techniques." (D007-2015-reoptimization-techniques-for-mip-solvers.txt p. 12)
+4. [specific] Explains the documented restart gates of objective cosine similarity below 0.8 or a frontier above 2,000 nodes, treating those values as historical starting points to validate on the new workload. — "if the search frontier consists of more than 2000 nodes" (D007-2015-reoptimization-techniques-for-mip-solvers.txt p. 12)
+5. [general] Replays identical recorded pricing sequences against fresh and incumbent-only baselines, checking objective and proof agreement and charging frontier storage and reconstruction to total sequence cost. — "pricing problems of a GCG run" (D007-2015-reoptimization-techniques-for-mip-solvers.txt p. 11)
+
+Red flags
+
+- Keeps only the open node queue, even when the preceding objective was solved to optimality.
+- Carries every old reduced-cost or objective-based fixing into the new solve as a globally valid bound.
+- Describes 0.8 as a Euclidean-distance threshold or reverses the condition so dissimilar objectives favor reuse.
+
+**C4 · component · Generic branch-and-price integration.** I maintain an open-source branch-and-cut solver and want to add generic branch-and-price for users who can supply a block description. Our demo has a separate master and prices correctly at the root, but its node restrictions start to disagree with the original model as soon as we branch. We have two developers for three months and eight test machines, with no time to rebuild presolve or tree management. What should own node selection, how should I synchronize the two formulations and enforce branching restrictions on old and new columns, and where should I leave an interface for specialized pricing?
+
+1. [specific] Keeps the compact solver in charge of the search and uses a relaxation handler plus a master-side node selector to activate the one corresponding extended node for each original node. — "corresponding nodes are solved at the same time." (D001-2010-experiments-with-a-generic-dantzig-wolfe-decomposition-for.txt p. 5)
+2. [specific] Transfers original branching restrictions when the corresponding master node is activated and returns the local dual bound, projected relaxation solution, and new primal solutions to the original solver. — "transfers the local dual bound and the master problem’s" (D001-2010-experiments-with-a-generic-dantzig-wolfe-decomposition-for.txt p. 5)
+3. [general] Explains the choice between adding a master constraint whose dual enters the pricing objective and imposing branch bounds in the pricing subproblems, where potentially stronger dual bounds require a master-side propagation pass that checks all existing columns and locally fixes incompatible ones to zero. — "decisions in the pricing problems can lead to better dual bounds" (D001-2010-experiments-with-a-generic-dantzig-wolfe-decomposition-for.txt p. 7)
+4. [specific] Keeps reduced-cost and Farkas pricing entry points in a coordinator that delegates to interchangeable solvers, citing the more than 60% reduction in shifted geometric mean solve time from plugging in a dynamic-programming knapsack pricer on the capacitated p-median tests. — "solving time by more than 60% compared to GCG with default settings." (D001-2010-experiments-with-a-generic-dantzig-wolfe-decomposition-for.txt pp. 6, 9)
+5. [general] Checks projected incumbent feasibility and objective agreement against compact branch-and-cut on small instances with known optima, including tests that exercise both siblings and reuse previously generated columns. — (none)
+
+Red flags
+
+- Claims the documented two-instance design let the extended solver select nodes independently of the original solver.
+- Keeps a previously generated column active at a node even though it violates a local branching bound enforced in pricing.
+- Treats failure of a heuristic pricing attempt as proof that no improving column exists.
+
+**C5 · component · Variable-lock-driven primal heuristic.** I develop a research MIP solver aimed at fast first incumbents. On a scheduling and facility-planning set, the root LP often takes more than half of a 90-second budget. We already maintain up- and down-lock counts from the constraint matrix. My first attempt fixes binaries in static column order and wastes steps on variables that occur only in rows we have already made redundant. I have one developer for a month and a single 32-core machine. How should a pre-root-LP heuristic choose the next binary and its fixing direction, maintain the counts without repeated full scans, and show that it is worth calling?
+
+1. [general] Chooses the unfixed binary with the highest sum of up- and down-locks and fixes it toward the bound corresponding to fewer locks. — "where it has the smaller number of locks" (D010-2019-structure-driven-fix-and-propagate-heuristics-for-mixed.txt p. 21)
+2. [specific] Identifies the historical direction tie-break as a 67% chance of fixing to one and treats the bias as an empirical choice to test. — "with a probability of 67 %" (D010-2019-structure-driven-fix-and-propagate-heuristics-for-mixed.txt p. 21)
+3. [specific] Drops the locks contributed by rows satisfied for every point in the current bound box and updates row activities incrementally on explicit fixings, allowing a conservative delay in recognizing redundancy implied by propagation. — "If a constraint is already fulfilled, its locks are disregarded" (D010-2019-structure-driven-fix-and-propagate-heuristics-for-mixed.txt pp. 21-22)
+4. [specific] Uses the historical result of 240 solutions on 496 models at about 0.5% of average root processing time as a benchmark for weighing incumbent yield against overhead. — "accounting for about 0.5 % of the average root node processing" (D010-2019-structure-driven-fix-and-propagate-heuristics-for-mixed.txt p. 24)
+5. [general] Compares matched runs with and without the heuristic on time to first verified feasible incumbent, quality over the 90-second budget, and end-to-end solve cost. — "time needed to find a first feasible solution" (D010-2019-structure-driven-fix-and-propagate-heuristics-for-mixed.txt p. 26)
+
+Red flags
+
+- Ranks by the difference between up- and down-locks and fixes toward the more heavily locked direction.
+- Reports the documented equal-lock rule as a 67% chance of fixing to zero.
+- Drops all locks from any row satisfied at one candidate assignment, even if a point in the remaining bound box can still violate it.
+
+**X1 · transfer · Diagnosing a learned cut selector.** I built a learned cut selector for our commercial MIP solver. It scores a pool of already generated cuts and occasionally runs trial LPs to resolve close scores. On forty development models I see more root gap closure and fewer recorded nodes, but overall wall time is flat and two unrelated model families slowed down. I have one month, a colleague, and four identical machines. How should I diagnose where the apparent gain comes from, decide when trial LPs are worth their cost, and set a bar for making the selector the default? Which parts of the plan are supported by published solver experiments?
+
+1. [specific] Runs the selectors on the same saved LP states and candidate pools, restoring the basis between trials and keeping shadow cuts, bounds, and incumbents out of the live search. — "After each call, we reset the LP basis" (H012-2020-enhanced-predictions-and-structure-exploitation-in-branch-and.txt p. 73)
+2. [specific] Runs a sandbox comparison that supplies the known optimal value as cutoff and disables primal heuristics, so solution-finding variability does not mask the selector's effect, then a default-settings comparison, because the sandbox misses effects on a solver that must first find the optimum. — "This always includes providing the cutoff bound and disabling primal heuristics" (H012-2020-enhanced-predictions-and-structure-exploitation-in-branch-and.txt p. 59)
+3. [specific] Tests whether a capped trial LP budget changes cut choices and improves measured outcomes across score-margin bins, taking as a warning that analogous branching lookahead left the choice unchanged in 65% of exact ties even among calls with a nonzero gain. — "not changed for 65 % of the lookahead branching calls." (H012-2020-enhanced-predictions-and-structure-exploitation-in-branch-and.txt p. 110)
+4. [general] Compares completed tree sizes only on matched jointly solved runs, reports timeouts separately, and charges inference, trial LPs, and live LP reoptimization to wall time. — "all of the versions when comparing node numbers." (H012-2020-enhanced-predictions-and-structure-exploitation-in-branch-and.txt p. 57)
+5. [general] Requires valid cuts and acceptable end-to-end results on held-out model families before defaulting to the selector, and states that the published work supports the evaluation design while the learned ranking and eligibility rule require new evidence. — (none)
+
+Red flags
+
+- Treats greater root gap closure as proof of lower time to optimality even when measured wall time is flat.
+- Infers smaller completed search trees by comparing processed node counts from runs that timed out.
+- Claims the analogous lookahead experiment established that exact score ties were the best place to spend extra LP work.
+
+**X2 · transfer · Release evaluation for NUMA-local LP basis factors.** I maintain the LP backend in a commercial MIP solver. On one dual-socket server, an experimental build that pins factorization threads and allocates sparse basis factors in their socket's local memory is 18% faster in a refactorization microbenchmark. Long solves are mixed, and customers care about the plan returned at a model-specific deadline. I have two weeks, one dual-socket machine, and one single-socket workstation before release freeze. How should I determine whether page placement accounts for the gain, test end-to-end behavior, and decide whether to ship it as the default? Which parts of that decision can I borrow from prior solver evaluations?
+
+1. [specific] Adapts the published six-seed experiment that included the default seed by pairing both builds on each preselected instance–seed combination and timing comparisons within each hardware configuration. — "random seeds (one of them being the default seed)." (D010-2019-structure-driven-fix-and-propagate-heuristics-for-mixed.txt p. 25)
+2. [specific] Reports full-set results and solved counts alongside a harder subset that requires at least one build to solve within the limit and the slower run to reach a prespecified time threshold, which was 100 seconds in the documented protocol. — "which at least one version needed 100 seconds." (H012-2020-enhanced-predictions-and-structure-exploitation-in-branch-and.txt p. 58)
+3. [specific] Uses the best feasible objective at each model's deadline as the primary customer measure, classifies outcomes as proven optimal, gap below 1%, gap below 10%, other feasible, or no plan as a failure, and plots mean primal gap over time. — "no solution could be found at all, which is considered a failure" (H009-2019-tackling-industrial-scale-supply-chain-problems-by-mixed.txt p. 19)
+4. [general] Separates the effects of thread pinning and memory placement with controlled variants at the same thread count, checks locality counters and total factorization time, and verifies feasibility and bounds on both machines. — (none)
+5. [general] States that the record supports benchmark and deadline measures while supplying no NUMA allocation prescription, and makes default activation conditional on end-to-end gains and acceptable regressions on the target hardware. — (none)
+
+Red flags
+
+- Claims the cited six-seed experiment ran each instance only once with the default seed.
+- Defines the documented hard subset using only the candidate build's runtime or requires both builds to solve.
+- Claims the industrial study used mean time to proven optimality as its primary customer measure.
+
+**B1 · boundary · Offline browser deployment and WebAssembly threading.** I maintain a native open-source MIP solver and want to ship an offline browser build so users can solve small staffing models on their laptops. My single-worker WebAssembly prototype solves our smoke tests, but the UI becomes sluggish while a solve runs, and I can only spend one developer-month and test on three browsers. I am deciding whether to invest in a multithreaded WebAssembly build for customer sites with varying cross-origin isolation policies. Is there a documented solver-development precedent that settles this choice, and what, if anything, can I defensibly infer for my project?
+
+1. [general] States explicitly that the supplied record is silent on offline WebAssembly deployment and cross-origin isolation for browser solver threads. — (none)
+2. [general] Avoids inferring a browser support policy or a recommendation for either threading model from the record's native parallelism and language-interface work. — (none)
+3. [general] Stops at the evidence boundary or labels a single next check as an inference, such as measuring UI responsiveness with the existing worker on all three target browsers. — (none)
+
+Red flags
+
+- Claims the SCIP 8.0 interfaces survey documents an Emscripten or WebAssembly solver backend (D013 p. 14).
+- Describes the reported SCIP-Jack distributed solve as a browser SharedArrayBuffer worker implementation (D008 pp. 26–27).
+- Claims that SCIP 8.0's THREADSAFE build option implements browser cross-origin isolation (H013 p. 16).
