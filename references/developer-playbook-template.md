@@ -3,7 +3,7 @@
 > 求解器开发手册的格式与规则（2026-12-04 起；MILP Developer Team 的用户要求「蒸馏出的 skill 对提高 solver 有帮助」）。
 > 适用于深读档成员：他本人做过生产级求解器（MIP、LP 或 MINLP），卡片里有组件级的做法。手册是成员文件
 > `<member>/references/solver-developer-playbook.md`，由 SKILL.md 链接；`check_citations.py` 照扫（与技术目录同一套引用闭包），
-> 声明抽审用 `audit_claims.py <member> --files references/solver-developer-playbook.md`。SKILL.md 的方法仍是**决定层**
+> 声明抽审用 `audit_claims.py <member> --files references/solver-developer-playbook.md`；有布局的成员把组件文件也加进 `--files`。SKILL.md 的方法仍是**决定层**
 > （一个改动该不该成为默认、怎么测）；手册是**构建层**（造什么、怎么造、造出来得到了什么）。
 
 The rest of this file is the brief a writing agent follows. It is in English because the playbooks are.
@@ -49,9 +49,11 @@ and defaults as stated, numerical safeguards, measured effects, failure modes, i
 6. **Sealed material.** The member's `references/research/holdout.md` lists sealed test items (items under an
    "Unsealed" heading are free). Open it only to learn what to leave out: none of a sealed item's points, quotes or
    decisions may appear in the playbook, not even where a card or another work states the same point.
-7. **No new files, no edits to cards.** The playbook cites existing cards; it does not create, edit or re-read cards.
+7. **Use existing cards.** The playbook cites existing cards; it does not create, edit or re-read cards. For a member with a layout, write the index and the component files.
 
 ## Structure
+
+For a member with `layout.json`, write the playbook index and component files as described in [Research skill layout](skill-layout.md). Keep How to use, the component table, the symptom table with its `#symptoms` anchor, and cross-component guidance in the index. Write the numbered component sections and their Signature Work Anatomies in the corresponding component files.
 
 ```
 # <Name> · Solver developer playbook
@@ -95,9 +97,7 @@ general solver lore.
 
 ## Size and style
 
-- 3,500–6,500 words (`python3 -X utf8 -c` word count of the file, whitespace split). Tables for the symptom map and for
-  lists of measured effects; prose bullets elsewhere. No filler, no history for its own sake.
-  For a member with a [skill layout](skill-layout.md), the playbook becomes an index and the component files have their own size guideline.
+- Use 3,500–6,500 words as guidance for the index or a first version (whitespace split). Write all supported material in full, including accepted reviewer findings. For component files use the layout's size checks and split full files at entry boundaries. Tables are for the symptom map and lists of measured effects. Use prose bullets elsewhere. Include history where it helps the reader use the playbook.
 - Plain technical English, the field's own terms; numbers with units; no marketing words ("breakthrough", "world's
   fastest"), even when a source uses them, except inside a quotation.
 - Quotations only verbatim from a card's quote list, in quotation marks, ≤ 25 words, with the card citation.
@@ -112,22 +112,26 @@ general solver lore.
 - The `description` may add one use clause for solver developers; its `Triggers: "…"` sentence stays word for word
   (`check_triggers.py`).
 - The **Roundtable Card** may add "a developer asks how to build or fix a component" to *Leads when*; nothing else.
-- Net growth of SKILL.md ≤ 350 budget words (`answer_standard.py --words`); no deletion of card ids, pages, times or
-  quotes (`check_ledger.py --before … --before-ledger … --allow frontmatter`).
+- Use 350 budget words of SKILL.md growth as guidance for what belongs in the core (`answer_standard.py --words`, first column). Preserve supported material in full, including card ids, pages, times and quotes (`check_ledger.py --before … --before-ledger … --allow frontmatter`).
 
 ## Gates
+
+Save the physical SKILL.md for the budget word count and the previous 09 for the ledger comparison. For a member with `layout.json`, save the logical baseline with `python3 scripts/skill_layout.py assemble --member <member> --out <scratch-before>`. Use its SKILL.md for `--before` and compare both assembled sources with a fresh assembly after editing. For a member without a layout, use the saved physical sources for content comparisons.
 
 ```
 python3 -X utf8 scripts/check_citations.py <member>                 # 0 problems; the playbook is scanned
 python3 -X utf8 scripts/check_links.py product/<team>               # 0 broken
 python3 -X utf8 scripts/quality_check.py <member>/SKILL.md --mode research   # 12/12
-python3 -X utf8 scripts/check_ledger.py <member> --before <SKILL backup> --before-ledger <09 backup> --allow frontmatter
+python3 -X utf8 scripts/check_ledger.py <member> --before <logical SKILL backup> --before-ledger <09 backup> --allow frontmatter
 python3 -X utf8 scripts/answer_standard.py --check <member>         # Answer Standard section intact
-python3 -X utf8 scripts/answer_standard.py --words <member>/SKILL.md   # first column ≤ 13,000
+python3 -X utf8 scripts/answer_standard.py --words <member>/SKILL.md   # first column measures the physical core
+python3 -X utf8 scripts/skill_layout.py status --member <member>     # every member
 python3 -X utf8 scripts/check_triggers.py                           # no trigger collision
 python3 -X utf8 scripts/audit_claims.py <member> --files references/solver-developer-playbook.md --sample --n 20 …
                                                                     # two auditors, disputes adjudicated, unsupported = 0
 ```
+
+For a member with `layout.json`, also run `python3 scripts/skill_layout.py check --member <member>`. Include the index and component Markdown paths in the citation and claim review, using the comma-separated `--files` list for `audit_claims.py`. Report FULL and SPLIT to the operator and preserve supported text in full. See the [Research skill layout](skill-layout.md) for the next allocation action.
 
 Then a blind test against a no-skill answer on solver-developer tasks written beforehand from the primary sources by an
 agent that never saw the skill or the playbook (record in the member's `FIDELITY.md`, which stays closed to the skill's

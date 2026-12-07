@@ -13,7 +13,7 @@
     cards     卡片批次文件数 · 卡片数 · 摘录数 · INDEX 里还没读的行（Read 列为 —，不含 skip）
     synth     07 / 08 / 09 / technique-catalog 是否存在
     stage     推断的当前阶段（T0 骨架 → T1 基础Skill → T3.1 发表列表 → T3.2 全文 → T3.5 卡片 → T3.6 汇总；
-              汇总后 SKILL.md 超过 --max-words 时注明要跑 T3.7。T3.6 与 T3.7 都写 09，所以不单列「T3.7 已跑」。
+              汇总后 SKILL.md 超过 --max-words 时提示迁移布局或移出记录，布局取代 T3.7。
               词数不算 Answer Standard 一节，与 answer_standard.py --words 的第一列相同）
     next      下一步该跑什么（团队层：T2 看圆桌里还有没有标 T2 的 TODO；T3.8 看 DEEP-READING.md 的覆盖表是否等于 --coverage）
 
@@ -65,6 +65,7 @@ import argparse
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -180,7 +181,15 @@ def member_status(team: Path, m: dict, with_quality: bool, max_words: int = 1300
     st["index_complete"] = st["index_exists"] and st["indexed"] == st["works_distinct_research"]
     st["over_budget"] = st["has_08"] and skill_words > max_words
     if st["has_08"]:
-        stage = f"T3.6 synthesized ({skill_words} words" + (f" > {max_words}: run T3.7)" if st["over_budget"] else ")")
+        stage = f"T3.6 synthesized ({skill_words} words"
+        if st["over_budget"]:
+            if (sk / "layout.json").exists():
+                action = "move records out per references/skill-layout.md"
+            else:
+                action = f"run `python3 scripts/skill_layout.py migrate --member {shlex.quote(sk.as_posix())}`"
+            st["next"] = f"{action} (layout replaces T3.7)"
+            stage += f" > {max_words}: {action}"
+        stage += ")"
     elif st["cards"]:
         stage = f"T3.5 reading ({st['unread']} rows unread)" if st["unread"] else "T3.5 carded"
     elif st["full_text"] or st["index_exists"]:
@@ -236,7 +245,7 @@ def _next_step(s: dict, t2: bool, t38: bool) -> str:
         return "team-chase.js (T3.3), then plan_reading_batches.py --out-dir <scratch> (T3.4)"
     if s["has_08"]:
         if s["over_budget"]:
-            return "team-tighten.js (T3.7)"
+            return s["next"]
         return "done; T4 team-increment.js when new material appears" if t38 else "team-integrate.js with all members (T3.8)"
     if s["unread"]:
         return "plan_reading_batches.py --out-dir <scratch>, then team-read.js (next round)"
@@ -424,7 +433,7 @@ def main():
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--cards", action="store_true", help="只输出选座资料：每位入座者 Roundtable Card 的词数与总量")
     ap.add_argument("--no-quality", action="store_true", help="不跑 quality_check.py（更快）")
-    ap.add_argument("--max-words", type=int, default=13000, help="汇总后 SKILL.md（不算 Answer Standard 一节）超过这个词数就提示跑 T3.7（默认 13000）")
+    ap.add_argument("--max-words", type=int, default=13000, help="汇总后 SKILL.md（不算 Answer Standard 一节）超过这个词数就提示迁移布局或移出记录（默认 13000）")
     a = ap.parse_args()
     if a.short and not a.coverage:
         ap.error("--short goes with --coverage")

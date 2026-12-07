@@ -19,10 +19,14 @@
 | T3.1 | `team-harvest.js` | Google Scholar（WebFetch，逐字行 prompt + TOTAL）+ DBLP（SPARQL，`dblp_works.py`）+ Crossref/DataCite → 发表全表；再按年份排序独立审计一遍 | 一位 | `publications/works.json`、`scholar.md`、整行重写的 `RESOURCES.md` 第 1 行（没有 Scholar 主页时 Link 写 DBLP 个人页或主页列表）；`acquire: true` 时还有 `papers/INDEX.md` 等 | `validate_works.py` 0 errors；第 1 行不剩 `[TODO`、`{{` | DFO 实测每人 3 个 / 40 万 token |
 | T3.3 | `team-chase.js` | 计划 agent 跑 `chase_chunks.py` 切块（算好每篇的目标路径）；获取脚本没拿到全文的作品，每 20 篇一个 agent，按 `chase_hints` → 通用开放来源去找合法全文和逐字摘要；最后合并、重建索引，书的开放部分线索记进 `book-leads.json` | 一位 | 放在精确目标路径的 PDF（不进 git）、`abstracts-chase-<date>-r<run>-<块>.json`（同一天重跑 run 加 1，不覆盖没合并的文件）→ `abstracts.json`；`works.json` 的 `urls`；`papers/book-leads.json` | `merge_chase.py`、`validate_works.py` | DFO 实测每人 5 个 / 90 万 |
 | T3.5 | `team-read.js` | 按 `plan_reading_batches.py` 的批次文件，一批一个 agent 写 D1–D8 卡片（core / supplement / book / talk / abstract 五种读法；talk 是演讲录像的转写稿，按时间引）；失败的批次重试一次；闸门 agent 合并摘要、修摘录、回填 Read 列 | 一位 | `cards/<bid>.md` + `<bid>.digest.json`；`INDEX.md` 的 Read 列 | `verify_card_quotes.py` 全部通过、`mark_read_from_cards.py`、`merge_chase.py`、`team_status.py` | DFO 实测每人 22 个 / 580 万（约 3.6 万 token 一张卡片） |
-| T3.6 | `team-synthesize.js` | 卡片 → 07 卡片索引（`build_card_index.py` 生成）、08 深读汇总；在字数预算内保守更新 SKILL.md，同时写 `09-evidence-ledger.md` 和 technique catalog；三个质疑者复核（删改检测用 `check_ledger.py --before … --before-ledger … --allow frontmatter,activation-disclaimer`，激活规则只放行首次激活免责声明引号内的文字）；修到闸门通过 | 一位 | `07`、`08`、`09`、`technique-catalog.md`、SKILL.md、`01`/`06`；`RESOURCES.md` 的深读档占位行（第 3 行）换成真实各行 | 摘录没全部通过就整人拦下；`quality_check.py` 12/12、`check_ledger.py`、`check_citations.py`（引用闭包）、`check_links.py`、字数；`RESOURCES.md` 不剩 `[TODO`、`{{` | DFO 实测每人 6 个 / 240 万 |
-| T3.7 | `team-tighten.js` | SKILL.md 仍超预算时，把长证据无损移进 `09-evidence-ledger.md`；已在预算内的成员跳过 | 一位 | SKILL.md、`09-evidence-ledger.md`；scratch 里的精简前备份 | `check_ledger.py --before … --before-ledger …`（不加 `--allow`）、12/12、`check_links.py`、字数 | DFO 实测每人 3 个 / 70 万 |
+| T3.6 | `team-synthesize.js` | 卡片 → 07 卡片索引（`build_card_index.py` 生成）、08 深读汇总。保守更新 skill，同时写 `09-evidence-ledger.md` 和 technique catalog；有布局的成员把证据写足到布局文件，按需更新核心的操作、路由和边界。三个质疑者复核，修复员落实确认的发现 | 一位 | `07`、`08`、`09`、`technique-catalog.md`、SKILL.md、`01`/`06` 和改动的布局文件；`RESOURCES.md` 的深读档占位行（第 3 行）换成真实各行 | 摘录必须全部通过。跑 `quality_check.py`（12/12）、`check_ledger.py --before … --before-ledger … --allow frontmatter,activation-disclaimer`（激活规则只放行首次激活免责声明引号内的文字）、`check_citations.py`、`check_links.py`、每位成员跑 `skill_layout.py status`，有 `layout.json` 的成员再跑 `check`；`RESOURCES.md` 不剩 `[TODO`、`{{` | DFO 实测每人 6 个 / 240 万 |
+| T3.7 | `team-tighten.js` | 只在用户要求时把证据原样移进 `09-evidence-ledger.md`。文件写满时先按布局处理 | 一位 | SKILL.md、`09-evidence-ledger.md` 和 scratch 里的备份 | `check_ledger.py --before … --before-ledger …`（不加 `--allow`）、12/12、`check_links.py`，并报告预算词数 | DFO 实测每人 3 个 / 70 万 |
 | T3.8 | `team-integrate.js` | 用 `team_status.py` 的覆盖表和各人的 08 刷新团队 README、DEEP-READING.md 和圆桌 fault line（两边都要有卡片证据）；解决模板里写给 T3.8 的全部 TODO | 全体 | 团队 `README.md`、`DEEP-READING.md`、圆桌 SKILL.md（可选：根 README 的一行） | DEEP-READING 覆盖表 = `team_status.py --coverage`，README 五列摘要 = `--coverage --short`；`check_links.py` 0；fault line 双方卡片 ID 都存在、页码在范围内（`check_citations.py --roundtable`）；`grep -rn --include='*.md' -e '{{' -e '\[TODO' <team>` 没有输出（还没做完的成员自己文件夹里的除外）；圆桌不跑 `quality_check.py` | 团队一次 6–7 个；DFO 实测 4 个 / 100 万（旧版） |
-| T4 | `team-increment.js` | 以后有新材料时：（可选）找书的开放部分和新论文并登记 → 写卡片 → 保守并入 07/08/09 和 SKILL.md（限制增长）→ 复核 → 修 | 一位 | 新的 `works.json` 行与文件、新卡片、08 的「Increment <label>」一节、SKILL.md 等 | 同 T3.5–T3.7；删改检测用 `check_ledger.py --before … --before-ledger … --allow frontmatter-date,activation-numbers`，激活规则只放行首次激活免责声明引号内已有数值的更新 | DFO 实测每位书作者 4 个 / 100 万（旧版；现在多一个复核，一批时每人 5–6 个） |
+| T4 | `team-increment.js` | 有了新材料，可先找并登记，再写卡片，保守更新 07/08/09、SKILL.md 和布局文件。完整写入有据的增量，增长建议只用于 SKILL.md 的内容分配，之后复核和修复 | 一位 | 新的 `works.json` 行与文件、新卡片、08 的「Increment <label>」一节、SKILL.md 和改动的布局文件 | 摘录、质量、引用和链接闸门。每位成员跑 `skill_layout.py status`，有 `layout.json` 的成员再跑 `check`。删改检测用 `check_ledger.py --before … --before-ledger … --allow frontmatter-date,activation-numbers`（激活规则只放行首次激活免责声明引号内已有数值的更新） | DFO 实测每位书作者 4 个 / 100 万（旧版；现在多一个复核，一批时每人 5–6 个） |
+
+T3.6 和 T4 在 SKILL.md 超过上限（默认 13,000 预算词）时报 FULL。成员没有布局时，先提交已复核的全文，再跑 `python3 scripts/skill_layout.py migrate --member <成员目录>` 原样搬动；已有布局时把记录原样移出核心，组件、方法记录或解剖文件过长时用 `split` 分页。分件超过 20,000 估算 token 报 SPLIT 警告，超过 25,000 闸门不过。有据内容全部保留。T2 和 T3.8 的资源树列出布局文件，成员简报保留 Parts Map 指引。T3.8 原位增量更新团队文件，保留仍正确的原文。[布局说明](../../references/skill-layout.md)
+
+T3.6 和 T4 缺 `status` 结果，或缺 `check` 结果且未核实没有布局时，成员闸门不过。修复员保留有据内容，结束说明给出 FULL 或 SPLIT 的操作命令。`profile.md` 或 `sources.md` 报 SPLIT 时由人工分配。T3.6 和 T4 在完整成员目录内编辑，新增条目、分文件或修改引用定义后运行 `python3 scripts/skill_layout.py refresh --member <member>`。T3.6、T3.7 和 T4 用 `assemble` 保存有布局成员的逻辑原文，与改动后的逻辑原文比较。预算词用物理 SKILL.md 比较。`scripts/quality_check.py` 要求核心方法有 3–7 个。核心已有七个方法时，把符合条件的新方法的步骤和证据完整写进 08，列为因方法数上限暂缓的候选，并汇报。
 
 **实跑状态（2026-09-27）**：`team-read.js` 在一位 DFO 成员的 scratch 副本上对一篇 4 页论文实跑通过：计划 → 读卡 → 闸门，3 个 agent、约 22 万 token、5 分钟，摘录 234/234 逐字通过，还认出这篇论文已在早先批次里读过。其余八个工作流只跑过 `dry_run.mjs` 预览和 `selftest.sh`。上表的「DFO 实测」是它们的前身（DFO 构建时的一次性脚本）实跑时的计量。在新团队上第一次用某个工作流时，先拿一位成员、一小批试跑，看过返回值再放开。
 
@@ -60,9 +64,9 @@ T3.2（`acquire_fulltexts.py`）和 T3.4（`plan_reading_batches.py --out-dir <s
 | `team-harvest.js` | `audit`（true）；`acquire`（false；true 时在全部审计之后按成员依次再跑一次 `acquire_fulltexts.py`，下载不并行，很慢；harvest 没能确认主页身份的成员跳过，结果里写明下载前先查什么；这时只起一个工作流、放全体成员）；`search_budget`（每人 2） |
 | `team-chase.js` | `chunk_size`（20）；`max_searches`（每篇最多搜几次，4）；`skip_ids`：`{"<slug>": ["S012", …]}`；`only_chunks`：`{"<slug>": [1, 3]}`，只（重）跑这几块；`merge`（true）；`search_budget`（每人 24，按块均分） |
 | `team-read.js` | `round`（1；`plan_reading_batches.py --out-dir` 打印的轮次）；`batch_files`：`{"<slug>": "<绝对路径>"}`（默认 `<scratch>/batches-<slug>-r<round>.json`）；`batches`：`{"<slug>": [{"bid","mode"}]}`，只跑这几批，不跑批次文件里的全部；计划 agent 照样对这几批清点磁盘，与不给 `batches` 时同一套（卡片和 digest 都在的跳过；只有卡片、没有 digest 的报「cards present, digest missing」，不重读；缺 txt 的报 MISSING-TXT、不读），批次文件里没有的 bid 算失败；`only`：`{"<slug>": ["c01", …]}`；`overwrite`（false：`<bid>.md` 和 `<bid>.digest.json` 都在的批次跳过，可续跑；只有 `<bid>.md`、没有 digest 的批次也不重读（重读会覆盖卡片），结果里逐批列出，写明怎么从卡片补 digest；true：两种都重读）；`retry`（true）；`search_budget`（每人 8，只给摘要批次） |
-| `team-synthesize.js` | `word_budget`（11500，09 同时写；词数不算 Answer Standard 一节，按 `answer_standard.py --words` 的第一列）；`max_words`（预算 + 1500，同一个数）；`notes`：`{"<slug>": "给汇总 agent 的提醒"}`；`from`：`mine`（默认）、`edit`、`verify`（别名 `review`：人工改过 SKILL.md 之后只重跑三位复核员和修复，不重新挖卡片）、`fix`（只跑闸门和修复） |
-| `team-tighten.js` | `target_words`（11500，与 T3.6 一样不算 Answer Standard 一节）；`max_words`（目标 + 1500）；`force`（false） |
-| `team-increment.js` | `label`（`inc-<date>`）；`find`：`["book-parts", "new-papers", "talks"]` 的子集（`[]`：不搜，只读手工准备的批次文件；`book-parts` 先看补搜留下的 `papers/book-leads.json`；`talks`：演讲录像，`find_talks.py` 列候选、核对讲者、登记 `T` 行、`acquire_talks.py` 取字幕，读成 `t` 批次）；`talk_cap`（每人一次最多登记约几场演讲，12）；`batch_files`（默认 `<scratch>/batches-<slug>-<label>.json`；给了就不搜）；`round`；`since`（默认 `works.json` 的 `harvested`）；`what`：`{"<slug>": "新材料是什么"}`；`max_growth`（400 词）；`search_budget`（每人 10，给找材料的 agent）；`from`：`prepare`（默认）、`read`、`integrate`、`verify`（别名 `review`）、`fix`，同一个 `label` 续跑 |
+| `team-synthesize.js` | `word_budget`（11500，指导操作核心的内容分配，取 `answer_standard.py --words` 的第一列，扣除 Answer Standard）；`max_words`（硬上限，预算 + 1500，同一量法）；`notes`：`{"<slug>": "给汇总 agent 的提醒"}`；`from`：`mine`（默认）、`edit`、`verify`（别名 `review`：人工改过 SKILL.md 之后只重跑三位复核员和修复，不重新挖卡片）、`fix`（只跑闸门和修复） |
+| `team-tighten.js` | `target_words`（11500 预算词，参考长度）；`max_words`（目标 + 1500，超过就报 FULL）；兼容旧调用的 `force` 参数。用户要求搬动时，任何长度都可处理 |
+| `team-increment.js` | `label`（`inc-<date>`）；`find`：`["book-parts", "new-papers", "talks"]` 的子集（`[]`：不搜，只读手工准备的批次文件；`book-parts` 先看补搜留下的 `papers/book-leads.json`；`talks`：演讲录像，`find_talks.py` 列候选、核对讲者、登记 `T` 行、`acquire_talks.py` 取字幕，读成 `t` 批次）；`talk_cap`（每人一次最多登记约几场演讲，12）；`batch_files`（默认 `<scratch>/batches-<slug>-<label>.json`；给了就不搜）；`round`；`since`（默认 `works.json` 的 `harvested`）；`what`：`{"<slug>": "新材料是什么"}`；`max_growth`（默认 400 预算词，只用于 SKILL.md 的增长建议，前后均取 `answer_standard.py --words` 第一列）；`search_budget`（每人 10，给找材料的 agent）；`from`：`prepare`（默认）、`read`、`integrate`、`verify`（别名 `review`）、`fix`，同一个 `label` 续跑 |
 | `team-integrate.js` | `root_readme`（false）；`new_fault_lines`（2） |
 
 每个脚本开头的注释里有同样的说明，以脚本为准。
@@ -85,7 +89,7 @@ Workflow({ scriptPath: "<repo>/scripts/workflows/team-read.js", args: { /* make_
 
 - **带上用户的原话（`--request`）。** 工作流里的 agent 看不到整段对话，只看得到自己的 prompt 和用户的最新一条消息；用户中途问了别的，所有 agent 都可能拒做或去答那个问题。每次生成参数都加 `--request "<用户的请求原话>"`，每个 prompt 开头就会写明这一步是替用户的哪个请求干的。
 - **`args` 传 JSON 对象。** 传字符串脚本也能解析，但一不小心就会变成整段字符串。
-- **每人一个工作流，并行启动。** 每个工作流的并发上限是 min(16, CPU 数 − 2)，4 核容器只有 2。按成员的工作流（T1、T3.1–T3.7、T4）给每人各起一个，`members` 只放这一位，在同一条消息里一起发出。T2 和 T3.8 要等全体，只起一个。
+- **每人一个工作流，并行启动。** 每个工作流的并发上限是 min(16, CPU 数 − 2)，4 核容器只有 2。按成员的工作流（T1、T3.1–T3.6、T4，以及用户要求时的 T3.7）给每人各起一个，`members` 只放这一位，在同一条消息里一起发出。T2 和 T3.8 要等全体，只起一个。
 - **续跑。** 工作流中断、被停或改了脚本以后，用同样的 `scriptPath` 和 `args` 加上一次结果里的 `runId`：`Workflow({scriptPath, args, resumeFromRunId: "<runId>"})`。没改过的 agent 调用直接返回缓存结果，从第一个改动过的调用开始重新跑。脚本自己也有续跑的办法：T1 的 `from`/`to`，T3.5 的 `overwrite: false` 与 `only`，T3.3 的 `only_chunks`，T3.6 和 T4 的 `from`（人工修好 SKILL.md 后用 `from: "verify"` 只重跑复核和修复，每人省下约 240 万 token 的重新挖卡片）。
 - **人工检查点。** T1 先用 `to: "review"` 跑，把调研摘要给用户看；再用 `from: "holdout", to: "synthesis"`（先封存 3–5 件一手材料当考题，再提炼），看封存清单、提炼结果和 Roundtable Card；最后 `from: "build"` 跑完，最后一步 `validate` 在精修之后的 `SKILL.md` 上做两臂增量测试：看 `members[].increment` 和每人的 `FIDELITY.md`（封存题带 Skill 与不带的总分，差 2 分以内算打平；工作流不按这项测试去修 Skill，结果不好由用户决定）。以后手工改过 Skill，重跑 `from: "validate"`。`prior`、`holdout`、`validate` 三步是 2026-11 从女娲 v2 移植的，都是可选的：`from: "research"` 不写先验，`from: "synthesis"` 不封存（`validate` 就没有封存题，`FIDELITY.md` 会写明），`to: "refine"` 不验证。调研笔记在移植之前就写好的成员：先 `from: "prior", to: "prior"`（那个 agent 不读任何文件，先验仍是盲写的），再 `from: "holdout"`。规则见 `references/research-extraction-framework.md` 第十三节。
 - **每一步做完就 commit，长阶段中途也 commit。** 容器是临时的：`bash scripts/team_commit.sh <路径> "<说明>"`（先暂存，暂存区里有 PDF、PostScript、DjVu、EPUB、`txt/` 或 `private/` 下的文件就停下，退出码 3）。T3.2、T3.5、T3.6 这种一跑几小时的阶段，每 30–60 分钟提交一次检查点（已完成批次的卡片可以先提交）。每个工作流的返回值里有 `next`，写着该 commit 什么、下一步跑什么。
@@ -151,8 +155,8 @@ T3.2 开放全文  acquire_fulltexts.py（全体一个后台进程，按成员�
 T3.3 补搜      team-chase.js（每人）
 T3.4 切批      plan_reading_batches.py <team> --out-dir <scratch> --no-abstract（每轮一行：自动定轮次、自动排除其他轮的计划）
 T3.5 读卡      team-read.js（每人，每轮一次）             闸门：verify_card_quotes 全部通过
-T3.6 汇总      team-synthesize.js（每人）                 闸门：12/12、字数、check_ledger
-T3.7 精简      team-tighten.js（只给仍超预算的人）        闸门：check_ledger --before … --before-ledger …
+T3.6 汇总      team-synthesize.js（每人）                 闸门：12/12、check_ledger、布局 status 和 check
+T3.7 搬证据    team-tighten.js（仅用户要求时）             闸门：check_ledger --before … --before-ledger …
 T3.8 整合      team-integrate.js（全体）                  闸门：team_check.py <team> 退出码 0
 T4 增量        team-increment.js（以后有新材料时），之后再跑一次 team-integrate.js
 ```
@@ -171,7 +175,10 @@ T4 增量        team-increment.js（以后有新材料时），之后再跑一�
 
 改完任何一个工作流或套件脚本，先跑自检，全部 `✓` 再提交：
 
+布局闸门的回归预览覆盖缺 `status`、缺 `check`、有布局和无布局的 FULL、SPLIT 警告及错误。
+
 ```bash
+node scripts/workflows/examples/layout-gates.mjs
 bash scripts/workflows/selftest.sh product/dfo-team    # 参数是一支已完成的团队（这里用实例）；不给就跳过第 2 部分和第 3 部分对已完成团队的检查，其余照跑（示例预览不带 --forbid）
 ```
 

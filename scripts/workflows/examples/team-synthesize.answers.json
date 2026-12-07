@@ -1,5 +1,5 @@
 {
-  "_comment": "Fake agent results for dry_run.mjs --answers (fictional example team). Keys are regular expressions on the agent label; the first matching key wins; an object is merged over the schema-shaped fake, null means the agent died, and an array gives one value per successive call. Ada's first fix leaves the word gate failing, so a second fix round runs; Bo is blocked at the quote gate.",
+  "_comment": "Fake agent results for the example team. Ada's initial ledger gate fails and the retry passes. Bo is blocked at the quote gate.",
   "^mine:ada-example$": {
     "cards_total": 60,
     "full_cards": 22,
@@ -42,19 +42,67 @@
   },
   "^fix:ada-example$": {
     "applied": 1,
-    "words_after": 13400,
+    "words_after": 11600,
     "gates": [
       {
         "name": "quality_check",
-        "command": "python3 scripts/quality_check.py <skill>/SKILL.md",
+        "command": "example quality_check",
         "passed": true,
-        "detail": "12/12"
+        "detail": "example: passed"
       },
       {
-        "name": "words",
-        "command": "wc -w <skill>/SKILL.md",
+        "name": "quotes",
+        "command": "example quotes",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "ledger",
+        "command": "example ledger",
         "passed": false,
-        "detail": "fictional: 13400 > 13000"
+        "detail": "example: layout evidence needs restoration"
+      },
+      {
+        "name": "citations",
+        "command": "example citations",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "links",
+        "command": "example links",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "answer_standard",
+        "command": "example answer_standard",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "templates",
+        "command": "example templates",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "index",
+        "command": "example index",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "layout_absent",
+        "command": "example layout_absent",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "status",
+        "command": "python3 scripts/skill_layout.py status --member <member> --json",
+        "passed": true,
+        "detail": "{\"SKILL.md\":{\"words\":11700,\"budget_words\":11600,\"estimated_tokens\":16000,\"verdict\":\"OK\",\"severity\":\"ok\"}}"
       }
     ]
   },
@@ -63,10 +111,64 @@
     "words_after": 11600,
     "gates": [
       {
-        "name": "words",
-        "command": "wc -w <skill>/SKILL.md",
+        "name": "quality_check",
+        "command": "example quality_check",
         "passed": true,
-        "detail": "11600"
+        "detail": "example: passed"
+      },
+      {
+        "name": "quotes",
+        "command": "example quotes",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "ledger",
+        "command": "example ledger",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "citations",
+        "command": "example citations",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "links",
+        "command": "example links",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "answer_standard",
+        "command": "example answer_standard",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "templates",
+        "command": "example templates",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "index",
+        "command": "example index",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "layout_absent",
+        "command": "example layout_absent",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "status",
+        "command": "python3 scripts/skill_layout.py status --member <member> --json",
+        "passed": true,
+        "detail": "{\"SKILL.md\":{\"words\":11700,\"budget_words\":11600,\"estimated_tokens\":16000,\"verdict\":\"OK\",\"severity\":\"ok\"}}"
       }
     ]
   }
