@@ -66,10 +66,58 @@
     "applied": 1,
     "gates": [
       {
-        "name": "quotes",
-        "command": "python3 scripts/verify_card_quotes.py <skill>",
+        "name": "quality_check",
+        "command": "example quality_check",
         "passed": true,
-        "detail": "all exact"
+        "detail": "example: passed"
+      },
+      {
+        "name": "quotes",
+        "command": "example quotes",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "ledger",
+        "command": "example ledger",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "citations",
+        "command": "example citations",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "links",
+        "command": "example links",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "answer_standard",
+        "command": "example answer_standard",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "growth",
+        "command": "example growth",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "layout",
+        "command": "python3 scripts/skill_layout.py refresh --member <member>",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "status",
+        "command": "python3 scripts/skill_layout.py status --member <member> --json",
+        "passed": true,
+        "detail": "{\"SKILL.md\":{\"words\":11700,\"budget_words\":11600,\"estimated_tokens\":16000,\"verdict\":\"OK\",\"severity\":\"ok\"}}"
       }
     ]
   }

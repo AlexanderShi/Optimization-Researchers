@@ -1,5 +1,15 @@
 # 蒸馏记录
 
+## 2026-12-07 (44) · kit：skill 满了按结构分配（status / migrate / split / refresh），工作流提示不再为字数删内容
+
+- 用户问「现在Skill满了会自动翻页吗」，答案是还不会（读的时候靠模型自己翻页；写的时候只有规则文档，工作流提示仍是旧的），用户说「现在做吧」。分支 `layout-workflows`（worktree `../Optimization-Researchers-layout-kit`），从 PR 18、19 合入后的 main `c4a26a4` 开出。全部由 Codex gpt-6.2-sol（xhigh，Fast 档）实施，主会话写契约、调度、本机实测。
+- **工具** `scripts/skill_layout.py` 新增：`status`（逐文件报词数、估算 token、核心预算词；核心超 13,000 报 FULL，其他文件超 2 万估算 token 报 SPLIT 警告、超 2.5 万报错；profile 和 sources 超限时说明需要人来分配）；`propose`（按固定规则起草清单：方法的 Evidence 块进 method-records.md，生平师承进 profile.md，来源进 sources.md 并把开头段落留在核心；有手册的按组件拆、作品解剖按共同的卡片引用归到组件，平局或零重合留在核心并说明；没手册的前两个解剖留核心，其余进 anatomies.md）；`migrate`（起草、应用、对 git HEAD 逐字节校验、check，一步完成；有未提交改动就拒绝；任何失败把成员目录恢复原样）；`split`（超限文件按 `###` 条目拆成连续几页，更新清单、Parts Map 和组件表）；`refresh`（工作流或手工加了新方法、新条目、新文件后，一条命令对齐清单、移走新方法的 Evidence、补路由行）。`check` 另查：布局文件名的文件必须登记且有路由；引用式链接的副本与原定义一致；链接只在搬动后新断时判错，原来就不通的（比如指向未入库 PDF）只提示。
+- **闸门**：`team_check.py` 给每位成员加 size 一行（核心超限即失败，SPLIT 警告只显示；圆桌和总入口不在 13,000 词预算内，不查），有 `layout.json` 的另有 layout 一行；`team_status.py` 超预算时提示 `skill_layout.py migrate`，不再提示 T3.7。
+- **工作流提示与文档**：T3.6（`team-synthesize.js`）、T4（`team-increment.js`）对有布局的成员把新证据、实测结果、限定条件、更正、解剖完整写进布局文件（更正改在拥有该句的文件里，新方法的步骤在核心、证据在 method-records.md），写完跑 `refresh`、`check`、`status`；没布局的成员核心写满时不删不压，报 FULL，收尾说明给出 `migrate` 命令；size 和 layout 结果缺失时工作流不再判成功；大小问题不进通用修复循环。T4 的增长量改用 `answer_standard.py --words`。T3.7（`team-tighten.js`）只在用户要求把证据挪进账本时才跑，不得为凑数字缩短。T3.8、T2 的文件清单含布局文件；T3.8 写明原位增量、不压缩仍然正确的文字。方法数 3–7 仍是 `quality_check.py` 的闸门：合格而排不进的候选记在 08 并上报，不丢。`references/developer-playbook-template.md`（有布局时手册写成组件文件加索引，3,500–6,500 词说的是索引和初版，被采纳的评审意见要写进去）、`references/skill-layout.md`（新增 “When a file is full”）、`research-team-playbook.md`、`TEAM-KIT.md`、`RUNBOOK.md`、`scripts/workflows/README.md` 与 `README.en.md` 同步。
+- **审查**。实现后一个零上下文的 Sol 会话独立审查整份改动：18 条（6 blocker、10 major、2 minor），包括迁移会弄断引用式链接而两道检查都不报、混合换行被改成统一 CRLF、没布局的成员不查大小、修复员漏报大小结果时工作流仍判成功、未登记的新组件文件拼回时丢失、status 对 profile 和 sources 推荐了会被拒绝的拆分命令。两个修复会话全部改正。再由一个会话在完整副本里本机复验：15 条已修好、3 条部分修好，另发现 3 个新问题（成员里有指向未入库 PDF 的旧链接时迁移被拒；重放拆分页时漏带未改文件；引用定义的副本会漂移）。第二轮修复后主会话本机实测：从 `git archive HEAD` 的副本里对 Achterberg（12,157 → 10,019）、Bertsimas（13,001 → 10,706）、Scheinberg（11,803 → 10,013）各跑一条 `migrate`，都逐字节可还原，quality 12/12，citations 0 problems；有未提交改动时拒绝且目录不变；Achterberg 最大的组件文件拆成两页后 check 通过。Gamrath 用 `f34c611` 的清单对 `2ca8e78`、Rothberg 用 `7b08ded` 的清单对 `56519ac` 的逐字节校验仍通过。
+- **现状与没做的**。全库 42 个 skill 里只有 Bertsimas（13,001 预算词）被报 FULL，`team_check.py product/optimization-council` 因此多一项失败，命令已给出；没有替他迁移（他是总入口的召集人，没有手册的成员用的那种拆法只在 Gamrath 上分项测过，没在他身上做过对比）。其余成员没有迁移。08、09 仍未分页。工作流的改动只跑过 dry run 和夹具，没有在真实成员上完整跑过一次 T3.6 或 T4。读取端的翻页仍靠模型自己（探针里都翻了）。
+- 闸门：两位已迁移成员 layout check、quality 12/12、citations 0 problems、status 通过；team_check 七个团队里只有 milp-developer-team 的 4 项 T0 失败和 optimization-council 的 Bertsimas size；selftest 通过；九个工作流 dry run 通过；kit 文档 21 个文件 0 断链。
+
 ## 2026-12-07 (43) · Rothberg 迁到新结构，手册当初因字数上限没写进去的内容补写并审计
 
 - 用户在 (42) 之后选了 "Migrate Rothberg"。分支仍是 `skill-structure`。实施全部由 Codex gpt-6.2-sol（xhigh，Fast 档）完成，主会话调度、复跑闸门、按审计意见做最后几处手改。

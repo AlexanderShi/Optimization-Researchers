@@ -81,7 +81,8 @@ sys.path.insert(0, str(HERE))
 import team_status as ts  # noqa: E402
 import check_links as cl  # noqa: E402  prose_lines / LINK_RE / CODE_SPAN_RE：与链接检查同一套正文规则
 import new_team  # noqa: E402  team.json 校验与客座解析（resolve_guests / seated_guests）
-from skill_layout import logical_text, member_parts  # noqa: E402
+from skill_layout import (LayoutLinkChecker, forbidden, logical_text, member_parts, physical_markdown,
+                          status as layout_status)  # noqa: E402
 
 CARD_LABELS = ["Lens", "Leads when", "First questions asked", "Default recommendation", "Will push back on",
                "Likely disagreements", "Blind spots"]
@@ -103,7 +104,7 @@ def sealed_links(team: Path) -> list[str]:
             files.extend(member_parts(skill.parent))
             files.append(skill.parent / "references/solver-developer-playbook.md")
     for f in files:
-        if "/private/" in f.as_posix() or not f.is_file():
+        if not f.is_file() or forbidden(f.as_posix()) or forbidden(f.resolve().as_posix()):
             continue
         for n, line in enumerate(cl.prose_lines(f.read_text(encoding="utf-8", errors="replace")), 1):
             for mm in cl.LINK_RE.finditer(cl.CODE_SPAN_RE.sub("", line)):
@@ -457,16 +458,35 @@ def check_hosts(rep: Report, team: Path, cfg: dict):
                                        "team-integrate.js after changing these members")
 
 
+def check_layout(rep: Report, sk: Path, sized: bool = True):
+    """layout 行：有 layout.json 才查；size 行：只给成员的研究 skill（圆桌和总入口不在 13,000 词预算内，见 DISTILLATION_LOG (21)）。"""
+    scope = sk.name
+    if (sk / "layout.json").exists():
+        rc, out = run([sys.executable, str(HERE / "skill_layout.py"), "check", "--member", str(sk)])
+        rep.add(scope, "layout", rc == 0, last_line(out))
+    if not sized:
+        return
+    try:
+        sizes = layout_status(sk)
+        details = [f"SKILL.md: {sizes['SKILL.md']['budget_words']} budget words"]
+        for path, info in sizes.items():
+            if info["severity"] != "ok":
+                details.append(f"{path} ({info['estimated_tokens']:.2f} estimated tokens): {info['verdict']}")
+        size_ok = all(info["severity"] != "error" for info in sizes.values())
+    except (OSError, ValueError, KeyError) as error:
+        details = [str(error)]
+        size_ok = False
+    rep.add(scope, "size", size_ok, " · ".join(details))
+
+
 def check_member(rep: Report, team: Path, m: dict, deep: bool, skip_quality: bool, st: dict):
     sk = team / m["slug"]
     skill = sk / "SKILL.md"
     scope = m["slug"]
-    if (sk / "layout.json").exists():
-        rc, out = run([sys.executable, str(HERE / "skill_layout.py"), "check", "--member", str(sk)])
-        rep.add(scope, "layout", rc == 0, last_line(out))
     if not skill.exists():
         rep.add(scope, "skill", False, "SKILL.md missing (team-base-skills.js, T1)")
         return
+    check_layout(rep, sk)
     probs = []
     if not skip_quality:
         q = ts.quality(skill)
@@ -564,8 +584,17 @@ def main():
 
     check_guests(rep, team, cfg)
     check_hosts(rep, team, cfg)
-    rc, out = run([sys.executable, str(HERE / "check_links.py"), str(team)])
-    rep.add("team", "links", rc == 0, last_line(out))
+    readable = physical_markdown(team)
+    readable_set = set(readable)
+    link_files = [f for f in cl.collect([str(team)], cl.DEFAULT_EXCLUDES) if f in readable_set]
+    link_checker = LayoutLinkChecker()
+    link_issues = [reason for f in link_files for _, reason in link_checker.check_file(f)]
+    pending = sum(reason.startswith(cl.PENDING) for reason in link_issues)
+    broken = len(link_issues) - pending
+    link_summary = f"{len(link_files)} files checked, {broken} broken links"
+    if pending:
+        link_summary += f" · {pending} pending"
+    rep.add("team", "links", not broken, link_summary)
     conv = cfg.get("convener")
     if conv:
         rtf = team / cfg["roundtable"] / "SKILL.md"
@@ -578,8 +607,8 @@ def main():
     rep.add("team", "sealed", not sl, f"links to holdout.md / FIDELITY.md (write the name as code, not a link): "
             f"{', '.join(sl[:8])}" + (" …" if len(sl) > 8 else "") if sl else "no SKILL.md links to holdout.md or FIDELITY.md")
     hits = []
-    for f in sorted(team.rglob("*.md")):
-        if "/private/" in f.as_posix() and f.name != "README.md":
+    for f in readable:
+        if f.suffix != ".md":
             continue
         for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if "{{" in line or "[TODO" in line:
@@ -635,6 +664,9 @@ def main():
     for m in cfg["members"]:
         if not only or m["slug"] in only:
             check_member(rep, team, m, m["slug"] in deep_members, a.skip_quality, sts[m["slug"]])
+    for skill in sorted(team.glob("*/SKILL.md")):
+        if skill.parent.name not in sts and not forbidden(skill.resolve().as_posix()):
+            check_layout(rep, skill.parent, sized=False)
 
     if a.json:
         print(json.dumps({"team": cfg["team"], "tier": tier_label, "checks": rep.rows,
