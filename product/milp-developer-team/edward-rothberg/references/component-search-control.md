@@ -23,8 +23,57 @@ Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); late
 
 **Test it** — *Defaults that measure themselves and step aside* (Method 6), with deterministic decisions.
 
+- *inferred.* Compare changes to the local probing work gates against the same fixed baseline, holding root probing and the heuristic schedule constant. [D047 pp. 65–66]
+- *inferred.* Record probing's share of total work, the fraction of probing calls that cut off the current LP solution, the number of nodes, solve time and time-limit hits. [D047 pp. 65–66]
+- *inferred.* Against that same baseline, vary the tree heuristic's call interval with the probing gates fixed and, for RINS, hold the sub-MIP node limit fixed. [D047 p. 66; D037 p. 7]
+- *inferred.* Compare incumbent quality at a common time limit, how many instances are proved optimal, and time to prove optimality on the instances solved by both configurations. [D037 pp. 8–10]
+- *co-signed.* On the random job-shop instances with earliness and tardiness costs, the modified CPLEX 8.1 study called RINS every 100 nodes with a 1,000-node sub-MIP limit and ran on a 1.5 GHz Pentium IV under Linux with a 20-minute CPU limit. [D037 pp. 7–8]
+
 **Not in the record** — CPLEX's effectiveness measure.
 
+### 6.2 Integral-objective stopping at the root
+
+**What and when** — *co-signed.* In a 2000 CPLEX 6.5 example, proof that the objective took only integer values let the solver certify optimality at the root. [D035 p. 24]
+
+**Build it**
+
+1. Establish that every feasible objective value is integral. [D035 p. 24]
+2. *inferred.* For a minimization problem, stop when the ceiling of the valid global lower bound reaches the incumbent objective value. [D035 p. 24]
+
+**What it gained, what it cost** — On the single model logged as `unnamed.lp.gz`, probing at its highest setting (2) generated root clique cuts that raised the root lower bound from 1.0 to 20.8. [D035 p. 24]
+One of the five root heuristics found a feasible solution of value 21, and CPLEX proved it optimal with zero branch-and-cut nodes. [D035 p. 24]
+The log showed a 0.95% gap at the root just before termination. [D035 p. 24]
+The run logged 21.53 s for probing, 142.18 s for the root relaxation and 792.62 s overall. [D035 p. 24]
+
+**Not in the record** — The rule for detecting objective integrality, the numerical tolerance for the stopping check and the hardware used for the run. [D035 pp. 23–24]
+
+### 6.3 Dynamic choices for branching, heuristics and node LPs
+
+**What and when** — *team, caption.* An unnamed panelist in a 2020 Gurobi R&D webinar described choices the solver adapts during a run. [T005 32:17–33:48]
+
+**Build it**
+
+1. The panelist cites branching pseudocosts as an example of learning during the solve. Adapt the effort spent across heuristics. [T005 32:17–33:12]
+2. Adapt the pricing strategy for dual simplex when solving node LP relaxations. [T005 32:34–33:12]
+3. Choose dynamically among primal simplex, dual simplex and barrier for node LPs. [T005 32:34–33:12]
+
+**Not in the record** — The panelist gives no decision rules, thresholds, version, or measured effects for these choices. [T005 32:17–33:48]
+
+### 6.4 Root LP solves and child-node reoptimization
+
+**What and when** — *stated.* At Simons in 2013, Rothberg explained why the initial root LP solve is more expensive than reoptimizing a child LP after branching changes one bound. [T001 40:30–41:03]
+
+**Build it**
+
+1. When using root presolve, apply it before solving the root relaxation as an LP from scratch. [D047 p. 4; T001 40:40–40:53]
+2. At a child reached by changing one bound, use simplex to reoptimize the LP. [T001 40:44–41:03]
+
+**Pitfalls and interactions** — Re-solve the root LP after each round of added cuts. [T001 43:06–43:22]
+Rothberg identifies simplex reoptimization as the expensive step in the root cut loop. [T001 43:28–43:34]
+
+**Test it** — *inferred.* Use *Bound the payoff before building: phase accounting, a ceiling, then the residual* (Method 3) to time the initial root LP solve, each re-solve after adding cuts, and child-node reoptimization. [T001 40:30–41:03; T001 43:06–43:34]
+
+**Not in the record** — This passage gives no timings, LP basis storage or restoration details, or simplex variant for child-node reoptimization. [T001 40:30–45:17]
 
 
 <a id="anatomy-gap00"></a>

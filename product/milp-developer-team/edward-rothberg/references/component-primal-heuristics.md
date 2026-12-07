@@ -15,11 +15,26 @@ Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); late
 2. Call it every 100 nodes rather than at every node, so that consecutive sub-MIPs differ. [D037 pp. 6–7]
 3. Remove the fixed variables so the sub-MIP shrinks. [D037 p. 12] [D047 p. 21]
 
+*Patent*, the 2019 application US 2019/0286993 A1 describes an enhanced RINS for security-constrained unit commitment. [D057 pp. 28–29]
+
+1. Run each RINS sub-MIP in a separate process while the main branch-and-bound tree continues, with multiple sub-MIP processes able to run in parallel. [D057 pp. 28–31] The main process sends a feasible solution and the current relaxation solution to an idle worker, and workers return new incumbents to the main process. [D057 pp. 30–31]
+2. Make a security constraint lazy when the relative slack at the feasible solution used to construct the sub-MIP reaches a configurable threshold, typically 20% in the application. [D057 p. 30] Bring the constraint into the sub-MIP if a candidate incumbent violates it. [D057 p. 30]
+3. In the relaxed subproblem, fix a generator’s commitment binary at time t only when the feasible solution and the relaxation agree with each other at all three times t−1, t and t+1 for that generator. [D057 p. 30] This can let a generator’s startup or shutdown move by one time period. [D057 p. 30]
+4. Use the feasible solution that defines the neighborhood as the sub-MIP’s MIP start and set time, node and thread limits. [D057 pp. 30–31] The application gives typical limits of 180 seconds, one node and four threads. [D057 p. 30]
+5. The minor subproblems reuse those limits. [D057 p. 30] Start the first from the feasible solution that defines the neighborhood and each subsequent one from the preceding subproblem’s incumbent. [D057 pp. 30–31] At level 1, fix every discrete or continuous variable on which the minor subproblem’s MIP start and the current relaxation agree. [D057 p. 30] At level 2, fix discrete variables and virtual or dispatchable demand bid energy variables whose values agree between the minor subproblem’s MIP start and the original neighborhood-defining feasible solution. [D057 p. 30] At level 3, compare the minor subproblem’s MIP start with the original neighborhood-defining feasible solution. Fix agreeing discrete variables and agreeing virtual or dispatchable demand bid energy variables whose bound widths are at most the configured tolerance. [D057 p. 30] At level 4, fix all discrete variables. [D057 p. 30] The application gives 1.0 as a typical bound-width tolerance and lets the user choose the sequence of minor subproblems. [D057 p. 30] It reports that the sequence 1, 2, 3, 4 worked best in certain example subproblems. [D057 p. 30]
+6. When a worker becomes idle, choose the next feasible solution to pair with the current relaxation by objective value, by a diversity score based on distance to previously searched solutions, or by combining ranks on the two criteria. [D057 pp. 30–31]
+
 **What it gained, what it cost** — Modified CPLEX 8.1 on job-shop models: ratio of the upper bound reached to the best known, 1.110 against 1.304 for default CPLEX on 12 instances; best on 49 of 58 makespan instances. [D037 pp. 10–11, 13] In 2026 he calls RINS by far Gurobi 13's most effective heuristic. [D055 p. 9]
 
 **Pitfalls and interactions** — The sub-MIP's expense does not pay off when solutions are easy to find; it runs at a fixed frequency with no per-model switch-off. [D037 pp. 7, 9]
 
 **Test it** — *The baseline is what the user can already run* (Method 1): the rival at its best, as local branching was re-implemented [D037 p. 6]; score best solution in a time limit, improvement of a given solution and time to diversify. [D040]
+
+*Co-signed*, the random earliness/tardiness tests ran the MIP variants in modified ILOG CPLEX 8.1 on a 1.5 GHz Pentium IV running Linux, with a 20-minute CPU limit and 30 instances at each due-date looseness. [D037 pp. 7–8] At looseness 1.5, RINS took longer on average than default CPLEX on the 13 easiest instances proved optimal by all four MIP variants, with mean proof times of 8.26 s for RINS, 4.83 s for default CPLEX, 4.28 s for guided dives and 275.77 s for the authors’ local branching implementation. [D037 pp. 6, 8–9] On the larger common set of 26 proofs by default CPLEX, RINS and guided dives at looseness 1.5, the means were 65.32 s, 22.45 s and 14.33 s, respectively. [D037 pp. 8–9]
+
+At looseness 1.3, RINS proved 24 of 30 optimal, compared with 7 for the authors’ local branching implementation. [D037 pp. 6, 8] On the seven instances at that looseness proved by all four MIP variants, mean proof time was 28.36 s for RINS, 134.93 s for default CPLEX, 112.79 s for guided dives and 456.86 s for local branching. [D037 pp. 8–10] On the 23 still-open instances at looseness 1.0, the geometric mean of attained cost divided by best known upper bound was 1.374 for RINS, 2.106 for default CPLEX, 1.437 for guided dives, 4.115 for local branching and 3.579 for CRS-All. [D037 pp. 8–9]
+
+For an unfamiliar job-shop instance with earliness and tardiness costs, the authors propose running CRS-All, a hybrid of constraint programming and MIP, briefly at the root to see whether it can solve the cost-relevant subproblem and extend that solution to a full feasible schedule. [D037 pp. 7, 13] If optimality remains unproved, they propose running RINS on the job-shop MIP. [D037 p. 13] In the 20-minute random-set runs, CRS-All proved optimality on 7 of 30 instances at looseness 1.0, where the other tested proof-capable methods proved none, and on all 30 instances at each of looseness 1.3 and 1.5. [D037 pp. 7–8] Every CRS-All proof finished at the root. [D037 p. 9]
 
 **Not in the record** — The 2005 paper's protocol (abstract only). [D040]
 
@@ -31,17 +46,27 @@ Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); late
 
 1. Pool the best distinct solutions (15, say), optionally only those differing in at least k integer variables. [D058 pp. 9–10]
 2. Mutation: fix a random fraction f of a seed's integer variables; solve the sub-MIP under a node limit L. [D058 p. 10]
+   Draw a mutation seed at random, or draw two or more candidates at random and use the one with the best objective. [D058 p. 10]
 3. Adapt f from 50%: nothing or worse, raise it; only the seed's value, lower it; better, keep it; carry f across calls. [D058 pp. 10–11]
 4. Combination: fix what two parents agree on, the second drawn among better solutions. [D058 pp. 10–11]
-5. New solutions join at once; call about every 100 nodes, mutation first, so one incumbent suffices. [D058 pp. 10–12]
+   Draw the first parent at random from the pool. [D058 pp. 10–11]
+5. Admitted solutions join at once. Call about every 100 nodes, mutation first, so one incumbent suffices. [D058 pp. 10–12]
+   In the preferred embodiment, the user sets M mutation steps and C combination steps per pass. [D058 pp. 10–12]
+6. Reject an offspring already in the pool. [D058 pp. 10–11] If the pool is full, admit a distinct offspring with a better objective than the worst member and normally replace that member. [D058 pp. 10–11] If the pool is full and a distinct offspring ties the worst objective, either replace a pool member or discard the offspring. [D058 p. 11]
 
-**What it gained, what it cost** — The patent has no runs [D058 pp. 7–14]; the abstract says it often finds significantly better solutions on very difficult MIPs. [D042]
+*Patent*, the 2019 security-constrained unit commitment application generates neighboring security-constrained economic dispatch problems by changing one out-of-money generator at a time to its profit-maximizing commitment while keeping the other commitments fixed. [D057 p. 35] Take the union of the original and neighboring out-of-money sets to identify which generators may change commitment in the reduced MIP. [D057 pp. 35–36] Take the intersection of the original and neighboring lazy transmission-constraint sets, so a row stays lazy only if every dispatch in the neighborhood marks it lazy. [D057 pp. 35–36]
+
+**What it gained, what it cost** — The solution-polishing patent US 8,924,341 B2 reports no runs. [D058 pp. 7–14] The abstract of the 2007 polishing paper says that the heuristic often finds significantly better solutions on very difficult MIPs. [D042]
 
 **Pitfalls and interactions** — With too few fixed, the sub-MIP may be no easier than the original; it needs a feasible solution. [D058 pp. 7, 10]
 
+Infrequent calls give the tree time to perform substantial search between polishing passes and let the two work together. [D058 p. 10] Frequent calls make polishing operate increasingly independently of standard MIP tree search. [D058 pp. 10, 12]
+
 **Test it** — *Score an optional heuristic by the quality-time frontier* (Heuristic 3).
 
-**Not in the record** — Its evaluation; whether it shipped.
+*Inferred* from the polishing choices in the patent, compare call intervals and mutation and combination counts on the same instances under the same runtime limit, using incumbent objective versus elapsed time. [D058 pp. 10–12] Record the source and time of each new incumbent, following the logging described for the unit commitment optimizer, so the curves can show when the main tree or a polishing pass supplied an improvement. [D057 p. 26]
+
+**Not in the record** — The 2007 polishing paper’s computational evaluation [D042] and whether polishing shipped.
 
 ### 5.3 A PDHG root under the existing heuristics
 
@@ -61,7 +86,32 @@ Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); late
 
 **Test it** — *Accuracy is part of the result* (Method 5): the degraded baseline isolates accuracy. [D055 p. 14]
 
+*Stated*, several Gurobi heuristics found solutions in the integrated PDHG approach, and a heuristic Rothberg describes as obscure found the best solution on the customer model. [D055 p. 15] Rothberg took that spread of sources as evidence that a monolithic PDHG heuristic would likely miss many of the incumbents. [D055 p. 15] *Inferred* from that attribution, log the heuristic that finds each incumbent and tabulate the sources to see how broadly the integrated approach draws on its heuristics. [D055 p. 15]
+
 **Not in the record** — How many models PDHG speeds up at the root. [D055 p. 15]
+
+### 5.4 Guided dives
+
+**What and when** — *Co-signed*, Danna, Rothberg and Le Pape studied guided dives with ILOG CPLEX on job-shop scheduling in 2003 and described the method in their 2005 RINS paper. [D037 pp. 1, 6–7] [D040]
+
+**Build it**
+
+1. After selecting the branching variable and creating its two children, visit the child whose bounds allow that variable to take its incumbent value. [D037 p. 6]
+2. Apply the rule within the existing MIP tree, without constructing or recursively solving a sub-MIP. [D037 p. 6] [D040]
+
+**What it gained, what it cost** — In the 2003 job-shop study, guided dives ran with otherwise-default settings in modified ILOG CPLEX 8.1 on a 1.5 GHz Pentium IV running Linux. [D037 pp. 6–7] On the 30 random earliness/tardiness instances at looseness 1.0, after 20 minutes of CPU time the geometric mean of the ratio of attained cost to best known upper bound was 2.543 with guided dives and 4.503 with default CPLEX. [D037 pp. 7–9]
+
+On the 12 job-shop instances from the genetic algorithms literature, the geometric mean of the attained upper bound divided by the best known upper bound was 1.182 with guided dives under a two-hour limit, between the values for RINS and default CPLEX. [D037 pp. 7, 10–11] On 58 OR-Library job-shop makespan instances under a 20-minute limit, the geometric mean of the upper bound divided by the best known lower bound was 1.058 with guided dives, 1.078 with default CPLEX and 1.045 with RINS. [D037 pp. 7, 13] Across the job-shop benchmarks, the authors concluded that guided dives and RINS improved on pure MIP and local branching, with RINS the strongest MIP strategy overall. [D037 p. 14]
+
+The 2005 journal abstract reports that both guided dives and RINS outperform default CPLEX MIP and local branching across several metrics on very difficult MIPs, and identifies RINS as the more effective of the two. [D040]
+
+**Pitfalls and interactions** — Changing the order of node exploration can reduce the number of proofs. [D037 p. 10] At looseness 1.3, guided dives proved 13 of 30 optimal within the 20-minute CPU limit, compared with 14 for default CPLEX. [D037 pp. 7–8, 10]
+
+*Patent*, the background to Rothberg’s polishing patent identifies guided dives, RINS and local branching as methods that often yield pools with limited diversity because they explore around a given feasible solution. [D058 p. 8]
+
+**Test it** — *The baseline is what the user can already run* (Method 1). Against default CPLEX MIP and local branching, measure the best integer solution quality within a time limit, the ability to improve a given integer solution of either good or poor quality, and the time to diversify to a new solution. [D040]
+
+**Not in the record** — The journal abstract gives no per-metric figures, instance list, hardware or benchmark protocol. [D040]
 
 
 

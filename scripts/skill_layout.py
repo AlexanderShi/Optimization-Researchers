@@ -6,6 +6,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
 import html
+from itertools import groupby
 import json
 from pathlib import Path, PurePosixPath
 import posixpath
@@ -31,7 +32,10 @@ REFERENCE_LINK = re.compile(r'^ {0,3}\[[^\]\r\n]+\]:[ \t]*' + DESTINATION, re.M)
 EXTERNAL = re.compile(r'^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/)')
 HTML_ANCHOR = re.compile(r'''<[a-zA-Z][\w-]*\b[^>\r\n]*?\s(?:id|name)\s*=\s*["']([^"']+)["']''', re.I)
 ANCHOR_NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
-PART_NOTE = re.compile(r'^# [^\r\n]+\r?\nMoved verbatim from (.+?) \([^\r\n]+\); later edits are in the git history\.$')
+PART_NOTE = re.compile(
+    r'^# [^\r\n]+\r?\nMoved verbatim from (.+?) \([^\r\n]+\); '
+    r'(?:later edits are in the git history|nothing reworded)\.$'
+)
 
 
 @dataclass(frozen=True)
@@ -70,13 +74,15 @@ def prose(text):
     return ''.join(lines)
 
 
-def headings(text, prefixes):
+def headings(text, prefixes, *, only=None):
     """Return the original offset and text of each ##/### section, plus the preamble."""
     starts = {'': 0}
     for match in HEADING.finditer(prose(text)):
         if len(match[1]) not in (2, 3):
             continue
         heading = text[match.start():match.end()]
+        if only is not None and heading not in only:
+            continue
         if heading in starts:
             raise ValueError(f'Duplicate section heading: {heading!r}')
         start = match.start()
@@ -267,6 +273,18 @@ def undo_links(text, edits, label, problems):
     return text
 
 
+def restore_live_links(text, edits, path, destination):
+    """Rebase current links, including links added since the migration."""
+    originals = {new: old for _, old, new in edits}
+    for start, end in reversed(link_spans(text)):
+        current = text[start:end]
+        target = originals.get(current)
+        if target is None:
+            target = rebase_target(current, path, destination, {})
+        text = text[:start] + target + text[end:]
+    return text
+
+
 def marker_range(text, move):
     starts, ends = [], []
     start_pattern, end_pattern = re.compile(move.start), re.compile(move.end)
@@ -290,9 +308,9 @@ def block_title(move, eol):
     return move.heading + eol * 2 if move.start is not None else ''
 
 
-def part_header(title, layout, moves, eol):
+def part_header(title, layout, moves, eol, *, note='later edits are in the git history.'):
     sources = ', '.join(dict.fromkeys(move.source for move in moves))
-    return f'# {title}{eol}Moved verbatim from {sources} ({layout}); later edits are in the git history.{eol}{eol}'
+    return f'# {title}{eol}Moved verbatim from {sources} ({layout}); {note}{eol}{eol}'
 
 
 def pointer(move, title, eol):
@@ -494,7 +512,7 @@ def apply(src, manifest, out):
     print(f"Applied {manifest['layout']}: {len(files)} files, {count} rebased links")
 
 
-def read_blocks(layout, manifest, parts, problems):
+def read_blocks(layout, manifest, parts, problems, *, strict):
     receipt = manifest['restore']
     titles = {part['file']: part['title'] for part in manifest['parts']}
     payloads = {}
@@ -506,6 +524,9 @@ def read_blocks(layout, manifest, parts, problems):
             problems.append(f'Missing part {path}')
             continue
         header = part_header(titles[path], manifest['layout'], moves, eol)
+        legacy_header = part_header(titles[path], manifest['layout'], moves, eol, note='nothing reworded.')
+        if text.startswith(legacy_header):
+            header = legacy_header
         anchors = '|'.join(re.escape(move.anchor) for move in moves)
         pattern = re.compile(r'^<a id="(' + anchors + r')"></a>' + re.escape(eol * 2), re.M)
         matches = list(pattern.finditer(prose(text)))
@@ -531,14 +552,28 @@ def read_blocks(layout, manifest, parts, problems):
                 problems.append(f'{path}#{move.anchor}: method heading differs')
             block = block.removeprefix(title)
             edits = receipt['rebased_links'].get(path, {}).get(move.anchor, [])
-            payloads[move] = undo_links(block, edits, f'{path}#{move.anchor}', problems)
+            if strict:
+                block = undo_links(block, edits, f'{path}#{move.anchor}', problems)
+            else:
+                block = restore_live_links(block, edits, path, move.source)
+            payloads[move] = block
     return payloads
 
 
-def remove_insertions(document, path, config, eol, problems, mapped):
+def remove_insertions(document, path, config, eol, problems, mapped, *, strict):
     for heading, lines in config.get('insertions', {}).items():
+        routing = lines and (
+            (path == 'SKILL.md' and lines[0] == '## Parts Map')
+            or (path == 'references/solver-developer-playbook.md' and lines[0].startswith('| Component |'))
+        )
         snippet = inserted(lines, eol)
-        if document.count(snippet) != 1:
+        if routing and not strict:
+            table = next(i for i, line in enumerate(lines) if line.startswith('|'))
+            opening = eol.join(lines[:table + 2]) + eol
+            pattern = re.escape(opening) + r'(?:\|[^\r\n]*\|' + re.escape(eol) + r')+' + re.escape(eol)
+            matches = list(re.finditer('^' + pattern, prose(document), re.M))
+            snippet = document[matches[0].start():matches[0].end()] if len(matches) == 1 else ''
+        if not snippet or document.count(snippet) != 1:
             problems.append(f'{path}: missing, changed or duplicate insertion after {heading or "preamble"}')
             continue
         before, _, after = document.partition(snippet)
@@ -546,8 +581,7 @@ def remove_insertions(document, path, config, eol, problems, mapped):
         start, block = headings(document, config.get('prefixes', {})).get(heading, (-1, ''))
         if start + len(block) != len(before):
             problems.append(f'{path}: misplaced insertion after {heading or "preamble"}')
-        if lines and ((path == 'SKILL.md' and lines[0] == '## Parts Map')
-                      or (path == 'references/solver-developer-playbook.md' and lines[0].startswith('| Component |'))):
+        if routing:
             for start, end in link_spans(snippet):
                 url, target, _, _, _ = split_target(snippet[start:end])
                 if target and not EXTERNAL.match(url):
@@ -555,7 +589,7 @@ def remove_insertions(document, path, config, eol, problems, mapped):
     return document
 
 
-def reassemble(layout, manifest):
+def reassemble(layout, manifest, *, strict=False):
     """Recover each source using only layout files and inverse-edit metadata."""
     layout = layout.resolve()
     receipt = manifest['restore']
@@ -563,15 +597,22 @@ def reassemble(layout, manifest):
     parts, owned, members, ranges = allocations(manifest, order)
     titles = {part['file']: part['title'] for part in manifest['parts']}
     problems, mapped = [], set()
-    payloads = read_blocks(layout, manifest, parts, problems)
+    payloads = read_blocks(layout, manifest, parts, problems, strict=strict)
+    if not strict:
+        # Keep each moved run intact, splitting only where the original had intervening sections.
+        members = defaultdict(list)
+        for path, sequence in order.items():
+            for move, run in groupby(sequence, key=lambda heading: owned.get((path, heading))):
+                if move is not None:
+                    members[move].append(next(run))
     recovered = {}
     for move, member_headings in members.items():
         if move not in payloads:
             continue
-        chunks = headings(payloads[move], {})
+        chunks = headings(payloads[move], {}, only=None if strict else member_headings)
         if list(chunks)[1:] != member_headings or chunks[''][1]:
             problems.append(f'{move.file}#{move.anchor}: moved headings differ')
-            if len(member_headings) == 1:
+            if strict and len(member_headings) == 1:
                 recovered[move.source, move.heading] = payloads[move]
                 continue
         for heading in member_headings:
@@ -588,8 +629,11 @@ def reassemble(layout, manifest):
             rebuilt[path] = b''
             continue
         edits = receipt['rebased_links'].get(path, {}).get('', [])
-        document = undo_links(document, edits, path, problems)
-        document = remove_insertions(document, path, config, eol, problems, mapped)
+        if strict:
+            document = undo_links(document, edits, path, problems)
+        document = remove_insertions(document, path, config, eol, problems, mapped, strict=strict)
+        if not strict and edits:
+            document = restore_live_links(document, edits, path, path)
         chunks = headings(document, config.get('prefixes', {}))
         sequence = front_order(order[path], config.get('front_order', []))
         expected = [heading for heading in sequence
@@ -603,15 +647,19 @@ def reassemble(layout, manifest):
             move = owned.get((path, heading))
             if move is not None:
                 fallback = block.splitlines(keepends=True)[0] if block else ''
-                original = recovered.get((path, heading), fallback)
+                original = recovered.get((path, heading), fallback if heading == move.heading else '')
                 if heading == move.heading:
                     line = pointer(move, titles[move.file], eol)
                     if move.keep_intro:
                         intro = block.removesuffix(line)
                         opening = INTRO_HEADING.match(intro)
-                        if intro == block or not opening or opening[0] != original:
+                        part_opening = original
+                        if not strict:
+                            match = INTRO_HEADING.match(original)
+                            part_opening = match[0] if match else ''
+                        if intro == block or not opening or opening[0] != part_opening:
                             problems.append(f'{path}: introduction or pointer differs under {heading!r}')
-                        original = intro
+                        original = intro + original[len(part_opening):]
                     else:
                         heading_line = original.splitlines(keepends=True)[0] if original else ''
                         if heading_line and not heading_line.endswith('\n'):
@@ -632,7 +680,12 @@ def reassemble(layout, manifest):
                 block = block.removesuffix(eol)
             restored.append(block)
         rebuilt[path] = ''.join(restored).encode('utf-8')
-    return rebuilt, problems, mapped
+    required_parts = set(parts)
+    if not strict:
+        required_parts.update(path.relative_to(layout).as_posix() for path in member_parts(layout))
+        for path in sorted(required_parts - mapped):
+            problems.append(f'No Parts Map or component table link to {path}')
+    return rebuilt, problems, len(required_parts)
 
 
 def assembled(member_dir, manifest):
@@ -676,7 +729,7 @@ def first_difference(expected, actual):
 
 
 def verify(src, layout, manifest):
-    rebuilt, problems, _ = reassemble(layout, manifest)
+    rebuilt, problems, _ = reassemble(layout, manifest, strict=True)
     for path, restored in rebuilt.items():
         expected = (src / path).read_bytes()
         original_hash, rebuilt_hash = sha256(expected).hexdigest(), sha256(restored).hexdigest()
@@ -690,17 +743,13 @@ def verify(src, layout, manifest):
 
 
 def check(layout, manifest):
-    _, problems, mapped = reassemble(layout, manifest)
-    parts = {part['file'] for part in manifest['parts']}
-    parts.update(path.relative_to(layout).as_posix() for path in member_parts(layout))
-    for path in sorted(parts - mapped):
-        problems.append(f'No Parts Map or component table link to {path}')
+    _, problems, part_count = reassemble(layout, manifest)
     if problems:
         for problem in problems:
             print(problem, file=sys.stderr)
         return 1
     count = sum(len(part['blocks']) for part in manifest['parts'])
-    print(f"{len(parts)} parts mapped; {count} pointers resolve")
+    print(f"{part_count} parts mapped; {count} pointers resolve")
     return 0
 
 
