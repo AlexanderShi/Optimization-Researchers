@@ -1,5 +1,19 @@
 # 蒸馏记录
 
+## 2026-12-06 (41) · skill 结构：操作核心 + 按组件的记录文件（Gamrath 先行），不再靠压缩守上限
+
+- **用户请求**。Gamrath 的 SKILL.md 卡在 13,000 预算词，验证记录行被压短，手册也有因 6,500 词上限删掉的有据内容。用户问能不能超了就另起一个 skill 接上，随后说「好好的规划一下Skill怎么分配 不要盲目的压缩」，选了 "Test both layouts"，又说「优化一下这个skill结构 使得不用大量压缩导致失真」。分支 `skill-structure`（worktree `../Optimization-Researchers-structure`），从 `gamrath-deep` 的 `2ca8e78` 开出。
+- **不另起注册 skill 的理由**。圆桌、optimization-lead 和盲测都按绝对路径读成员的 SKILL.md，不经过 Skill 工具；Claude Code 文档没有 skill 之间交接的机制，`user-invocable: false` 的 skill 仍可被模型单独调用（Sol 联网对 code.claude.com/docs/en/skills 核过）。接续放在同一 skill 文件夹里。
+- **上限的来历与真正的限制**。13,000 是 kit 自定的（`team_status.py --max-words`），写下的理由只有激活时的上下文成本。本环境 Read 单次上限 25,000 token，Gamrath 原 SKILL.md 约 3.6 万 token；Sonnet 子 agent 遇到后 4/4 自己翻页读完。`check_ledger.py` 证明不了搬动无损：在副本里删掉约 1,700 词正文它照样通过。
+- **两轮预注册试点**（冻结的 `f6d47dd` skill，冻结 8 题 sha256 `fc75dde7…`；答题和两位评委都是 Codex gpt-6.2-sol effort high，读取探针用 Claude Sonnet 5.5；内容一律原文搬动，逐字节还原比对）。
+  - 第一轮（预注册 sha256 `16d9b049…`）：FULL（方法、启发式、全部解剖按类型移出，核心 6,787 词）不通过：需要分节的 12 次只开对 10 次，对照题多开，正文已在上下文时 6 份回答无一完整；CONS（只移生平、解剖 3–6、来源，核心 11,179 词）除 B1 ≥ 4/6 一条外全过，而未拆分的原版同样是 3.5。结论：按内容类型拆方法不行。
+  - 第二轮（预注册 sha256 `19ff7a85…`；A5 改为不低于同批 PRE）：TA（按组件分文件，方法整节留核心，10,785 词）与 TB（另把每个方法的 Evidence 块移到 `method-records.md`，9,542 词）。C 与 X 题均值 PRE 1.171、TA 1.186、TB 1.129；无据细节每（运行，评委）1.25、0.25、0.25；红旗全 0；声称做过而没跑的计算各 2 份；B1 为 3.5、2.5、3.5，TA 因一份回答拿原生求解器的先例支持浏览器策略而不过 A5。Sonnet 探针：TA 4/4、TB 5/6 开对所需文件（漏的一次从组件文件答对），对照题都没开组件文件；Sol 答题会话 16/16 打开了组件或记录文件。同一批 PRE 回答在两轮判卷包里得 1.200 和 1.171，所以 0.03 左右的差是评委噪声；两轮里稳定的差别是无据细节：未拆分 1.50、1.25，拆分后 0.50、0.25、0.25。按预注册规则采用 TB。
+- **落地**（`f34c611`，Sol xhigh 实施，主会话复跑闸门）。Gamrath 的 SKILL.md 成为操作核心（规则、路由、方法步骤、工作流、启发式、边界），13,000 → 9,561 预算词；`references/component-*.md` 六个组件文件（手册对应章节 + 该组件的作品解剖）、`method-records.md`、`profile.md`、`sources.md`；手册文件留作索引（用法、组件表、症状表、8–10 节）；SKILL.md 开头的 Parts Map 按问题指路。纯搬动：`scripts/skill_layout.py verify` 用新文件逐字节重建出 `2ca8e78` 的 SKILL.md 和手册；卡片引用搬动前后都是 3,865 条。kit：新增 `scripts/skill_layout.py`（apply、verify、check、stats、assemble）和 `references/skill-layout.md`（分配规则）；`quality_check.py`、`check_ledger.py` 对有 `layout.json` 的成员读拼回的全文；`check_citations.py` 扫新文件；`team_check.py` 加 layout 一行；圆桌成员简报（本队和模板）加一句「有 Parts Map 就先打开它指的文件」。
+- **撤回压缩**（本提交）。Honest Boundary 的验证记录恢复成两行完整写法（T1 的原句照 `f6d47dd`，盲测一行照 Rothberg 的写法），另加一行记这次布局试点；SKILL.md 9,734 预算词。尚未恢复：`70244df` 因手册上限删去的 4 处、`5894947` 因预算挪走的两处措辞、Rothberg 手册的 37 条受限记录；逐条要对卡片和原文核过才放回组件文件。
+- **偏离与完整性**。Sol 在沙箱里用命令新建的文件主会话读不了（ACL），第一轮的布局由主会话用同一工具和清单重建（往返 sha256 与统计一致），第二轮起让 Sol 只用补丁工具写文件、由主会话执行。第二轮 PRE 的 16 份回答沿用第一轮的。Sol 会话 0 联网、0 越界；Sonnet 探针只用 Read/Grep/Glob，都在各自目录内。
+- **没做的**。T3.6、T3.7、T4 和手册步骤的工作流提示还没改成按这个布局写（现在只有 `references/skill-layout.md` 的规则和两处指针）；其余 33 个研究者 skill 没迁移；08（约 3.5 万 token）和 09（约 10 万 token）的分页没做；真实安装后经 Skill 工具激活的行为没测（探针走的是按路径读取）。
+- 闸门：quality 12/12（Gamrath 拼回全文、Rothberg），citations 0 problems，ledger 41 个锚点引用，links 0 断链，answer-std 3/3，triggers 无冲突，selftest 通过；team_check 26 项里 4 项失败，都是 Perregaard 和 Berthold 的 T0 脚手架；milp-team 36 项 0 失败。
+
 ## 2026-12-06 (40) · Gerald Gamrath 深读档（Claude Opus 5.5 工作流与 Codex gpt-6.2-sol 协作、全量声明审计、求解器开发手册、预注册盲测）
 
 - **用户请求与分支**。2026-12-04「继续强化MILP DEVELOPER team 按照顺序做细致蒸馏」。2026-12-05 轮到 Gamrath 的深读档，用户答「yes you can start now」，又说「This time try to use some codex 6.2 Sol agent as subagent and find a good way to collaborate」。ZIB OPUS 对脚本返回机器人验证页，问是否用 Internet Archive 后，用户答「Yes, use the archive」。2026-12-06「这轮做完停一下」，会话停在 `70244df`。用户当地同日又说「我Opus的额度不够了 可以接着用Sol来做么 执行完就行」。分支 `gamrath-deep`，worktree `../Optimization-Researchers-gamrath`，从 PR 17 合入后的 main `d344da5` 开出。
