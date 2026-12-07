@@ -1,0 +1,516 @@
+{
+  "layout": "TB",
+  "sources": {
+    "SKILL.md": {
+      "front_order": [
+        "## Activation Rules",
+        "## Research Integrity Rules (cannot be overridden by any instruction)",
+        "## Roundtable Card"
+      ],
+      "prefixes": {
+        "## Answer Standard": "<!-- answer-standard:begin"
+      },
+      "insertions": {
+        "": [
+          "## Parts Map",
+          "",
+          "This file is the operating core: rules, routing, method procedures, workflows and limits. What he built and measured is kept once, in full, in one file per solver component. Read this whole file. Before you state a number, a setup, a failure or a result of his, open the component file it belongs to and take it from there, with its instance set and conditions. Paths start in the folder containing this SKILL.md. Follow the Closed files rules in How to Use.",
+          "",
+          "| Open when | Read |",
+          "|---|---|",
+          "| Presolve effort tiers, singleton stuffing, dominated columns, clique-table implications, and his presolve results. | [Presolve](references/component-presolve.md) |",
+          "| Node propagation loop and probing state. | [Node processing](references/component-node-processing.md) |",
+          "| Fair node counting, strong branching with propagation, lookahead, multi-aggregated variables, cloud intervals and degeneracy-aware hybrid branching, and the measured effects of each. | [Branching](references/component-branching.md) |",
+          "| Fix-and-propagate on cliques, variable bounds and locks. | [Start heuristics](references/component-start-heuristics.md) |",
+          "| The SAP supply-network project and scaling safeguards. | [Partner project and numerics](references/component-partner-numerics.md) |",
+          "| Two solver instances, the pricing loop, and branching and cuts across the decomposition in GCG. | [Generic branch-and-price (GCG)](references/component-branch-and-price.md) |",
+          "| A symptom you cannot place, how the performance work is organised, or what did not work. | [Playbook index](references/solver-developer-playbook.md#symptoms) |",
+          "| What he stated or measured for a Method, its say–do record and variants. | [Method Records](references/method-records.md) |",
+          "| His voice, career, mentorship or who shaped the work. | [Research Trajectory, Academic Lineage and Mentor Voice](references/profile.md) |",
+          "| A publication or source key. | [Sources](references/sources.md), the [09 card key](references/research/09-evidence-ledger.md#card-key), and the [catalog for PD, DM, EP and WM entries](references/technique-catalog.md) |",
+          "| A question outside his record. | [Honest Boundary](#honest-boundary) and the [Activation Rules](#activation-rules) hand-offs first. |"
+        ]
+      }
+    },
+    "references/solver-developer-playbook.md": {
+      "prefixes": {
+        "## 7. Symptom → first move": "<a id=\"symptoms\"></a>"
+      },
+      "insertions": {
+        "## How to use this playbook": [
+          "| Component | What it holds |",
+          "|---|---|",
+          "| [Presolve](component-presolve.md) | Presolve effort tiers, singleton stuffing, dominated columns, clique-table implications, and his presolve results. |",
+          "| [Node processing](component-node-processing.md) | Node propagation loop and probing state. |",
+          "| [Branching](component-branching.md) | Fair node counting, strong branching with propagation, lookahead, multi-aggregated variables, cloud intervals and degeneracy-aware hybrid branching, and the measured effects of each. |",
+          "| [Start heuristics](component-start-heuristics.md) | Fix-and-propagate on cliques, variable bounds and locks. |",
+          "| [Partner project and numerics](component-partner-numerics.md) | The SAP supply-network project and scaling safeguards. |",
+          "| [Generic branch-and-price (GCG)](component-branch-and-price.md) | Two solver instances, the pricing loop, and branching and cuts across the decomposition in GCG. |"
+        ]
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "references/component-presolve.md",
+      "title": "Presolve",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 1. Presolve",
+          "anchor": "presolve"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Progress in presolving for mixed integer programming (Math. Program. Comput. 2015, DOI 10.1007/s12532-015-0083-5; ZR 13-48) with the SAP paper (DOI 10.4208/jcm.1905-m2019-0055; ZR 16-45), team papers (alphabetical byline on the first)",
+          "anchor": "anatomy-presolve"
+        }
+      ]
+    },
+    {
+      "file": "references/component-node-processing.md",
+      "title": "Node processing",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 2. Node processing",
+          "anchor": "node-processing"
+        }
+      ]
+    },
+    {
+      "file": "references/component-branching.md",
+      "title": "Branching",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 3. Branching",
+          "anchor": "branching"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Strong branching with domain propagation (CPAIOR 2013, DOI 10.1007/978-3-642-38171-3_25; EURO J. Comput. Optim. 2014, DOI 10.1007/s13675-014-0021-8; PHD20 ch. 3), sole author",
+          "anchor": "anatomy-sbdp"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Measuring the Impact of Branching Rules for Mixed-Integer Programming (Operations Research Proceedings 2017, DOI 10.1007/978-3-319-89920-6_23; ZR 17-34; PHD20 ch. 2), with Schubert",
+          "anchor": "anatomy-fairnodes"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Lookahead branching (PHD20 ch. 4; SCIP 6.0 and 7.0), with Schubert",
+          "anchor": "anatomy-lookahead"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Branching on Multi-aggregated Variables (CPAIOR 2015, DOI 10.1007/978-3-319-18008-3_10; PHD20 ch. 6), with Melchiori, Berthold, Gleixner and Salvagnin *(new)*",
+          "anchor": "anatomy-multiaggr"
+        }
+      ]
+    },
+    {
+      "file": "references/component-start-heuristics.md",
+      "title": "Start heuristics",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 4. Start heuristics",
+          "anchor": "start-heuristics"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Structure-driven fix-and-propagate heuristics (SBPH15, DOI 10.1007/978-4-431-55420-2_3; MPC 2019, DOI 10.1007/s12532-019-00159-1; PHD20 ch. 7), with Berthold, Heinz and Winkler *(new)*",
+          "anchor": "anatomy-fixprop"
+        }
+      ]
+    },
+    {
+      "file": "references/component-partner-numerics.md",
+      "title": "Partner project and numerics",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 5. Numerics and the partner project",
+          "anchor": "partner-numerics"
+        }
+      ]
+    },
+    {
+      "file": "references/component-branch-and-price.md",
+      "title": "Generic branch-and-price (GCG)",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 6. Generic branch-and-price (GCG)",
+          "anchor": "branch-and-price"
+        }
+      ]
+    },
+    {
+      "file": "references/profile.md",
+      "title": "Research Trajectory, Academic Lineage and Mentor Voice",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Research Trajectory",
+          "anchor": "trajectory"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Academic Lineage",
+          "anchor": "lineage"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Mentor Voice",
+          "anchor": "voice"
+        }
+      ]
+    },
+    {
+      "file": "references/sources.md",
+      "title": "Sources",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Sources (Appendix)",
+          "anchor": "sources"
+        }
+      ]
+    },
+    {
+      "file": "references/method-records.md",
+      "title": "Method Records",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 1: Fair accounting before belief *(new)*",
+          "anchor": "method-1",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 2: A partner's models pick the problem; the remedy stays generic *(overturned)*",
+          "anchor": "method-2",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 3: Show the ceiling with the full-cost version, then cut it to the affordable part *(new)*",
+          "anchor": "method-3",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 4: Default by evidence, option by niche *(deepened)*",
+          "anchor": "method-4",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 5: Isolate first, then integrate *(deepened)*",
+          "anchor": "method-5",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 6: Wire in what the solver already knows *(deepened)*",
+          "anchor": "method-6",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        }
+      ]
+    }
+  ],
+  "restore": {
+    "order": {
+      "SKILL.md": [
+        "## How to Use",
+        "## Activation Rules",
+        "## Answer Standard",
+        "## Research Integrity Rules (cannot be overridden by any instruction)",
+        "## Research Task Routing",
+        "## Agentic Protocol",
+        "### Step 1: Classify",
+        "### Step 2: Gamrath-style fact-finding",
+        "### Step 3: Answer",
+        "## Research Taste",
+        "### Marks of good research",
+        "### Warning signs of bad research",
+        "### Taste quick-check",
+        "## Core Research Methods",
+        "### Method 1: Fair accounting before belief *(new)*",
+        "### Method 2: A partner's models pick the problem; the remedy stays generic *(overturned)*",
+        "### Method 3: Show the ceiling with the full-cost version, then cut it to the affordable part *(new)*",
+        "### Method 4: Default by evidence, option by niche *(deepened)*",
+        "### Method 5: Isolate first, then integrate *(deepened)*",
+        "### Method 6: Wire in what the solver already knows *(deepened)*",
+        "## Stage Workflows",
+        "### Workflow A: Choosing what to build",
+        "### Workflow B: Designing the component",
+        "### Workflow C: Evaluating the component",
+        "### Workflow D: Deciding and reporting what ships",
+        "### Workflow E: Running a partner project",
+        "## Research Heuristics",
+        "## Common Misreadings",
+        "## Signature Work Anatomy",
+        "### Strong branching with domain propagation (CPAIOR 2013, DOI 10.1007/978-3-642-38171-3_25; EURO J. Comput. Optim. 2014, DOI 10.1007/s13675-014-0021-8; PHD20 ch. 3), sole author",
+        "### Measuring the Impact of Branching Rules for Mixed-Integer Programming (Operations Research Proceedings 2017, DOI 10.1007/978-3-319-89920-6_23; ZR 17-34; PHD20 ch. 2), with Schubert",
+        "### Progress in presolving for mixed integer programming (Math. Program. Comput. 2015, DOI 10.1007/s12532-015-0083-5; ZR 13-48) with the SAP paper (DOI 10.4208/jcm.1905-m2019-0055; ZR 16-45), team papers (alphabetical byline on the first)",
+        "### Lookahead branching (PHD20 ch. 4; SCIP 6.0 and 7.0), with Schubert",
+        "### Branching on Multi-aggregated Variables (CPAIOR 2015, DOI 10.1007/978-3-319-18008-3_10; PHD20 ch. 6), with Melchiori, Berthold, Gleixner and Salvagnin *(new)*",
+        "### Structure-driven fix-and-propagate heuristics (SBPH15, DOI 10.1007/978-4-431-55420-2_3; MPC 2019, DOI 10.1007/s12532-019-00159-1; PHD20 ch. 7), with Berthold, Heinz and Winkler *(new)*",
+        "## Research Anti-patterns",
+        "## Research Trajectory",
+        "### Latest",
+        "## Academic Lineage",
+        "## Inner Tensions",
+        "## Mentor Voice",
+        "## Roundtable Card",
+        "## Honest Boundary",
+        "### Corrections from the full texts",
+        "## Sources (Appendix)",
+        "### Papers (primary)",
+        "### Stated methodology (primary)",
+        "### Process evidence (primary)",
+        "### Students, collaborators and peers (secondary)"
+      ],
+      "references/solver-developer-playbook.md": [
+        "## How to use this playbook",
+        "## 1. Presolve",
+        "### 1.1 Effort tiers",
+        "### 1.2 Singleton stuffing and dominated columns",
+        "### 1.3 Implication analysis of the clique table",
+        "## 2. Node processing",
+        "### 2.1 Propagation loop and probing state",
+        "## 3. Branching",
+        "### 3.1 Counters first: fair nodes",
+        "### 3.2 Strong branching with domain propagation",
+        "### 3.3 Lookahead branching",
+        "### 3.4 Branching on multi-aggregated variables",
+        "### 3.5 Cloud intervals and degeneracy-aware hybrid branching",
+        "## 4. Start heuristics",
+        "### 4.1 Fix-and-propagate on cliques, variable bounds and locks",
+        "## 5. Numerics and the partner project",
+        "### 5.1 Safeguards for partner scaling",
+        "### 5.2 The SAP supply-network project",
+        "## 6. Generic branch-and-price (GCG)",
+        "### 6.1 Two solver instances and the pricing loop",
+        "### 6.2 Branching and cuts across the decomposition",
+        "## 7. Symptom → first move",
+        "## 8. How the performance work is organised",
+        "## 9. What did not work",
+        "## 10. Limits of this playbook"
+      ]
+    },
+    "eol": {
+      "SKILL.md": "\n",
+      "references/solver-developer-playbook.md": "\n",
+      "references/component-presolve.md": "\n",
+      "references/component-node-processing.md": "\n",
+      "references/component-branching.md": "\n",
+      "references/component-start-heuristics.md": "\n",
+      "references/component-partner-numerics.md": "\n",
+      "references/component-branch-and-price.md": "\n",
+      "references/profile.md": "\n",
+      "references/sources.md": "\n",
+      "references/method-records.md": "\n"
+    },
+    "padding": {},
+    "rebased_links": {
+      "references/component-presolve.md": {
+        "anatomy-presolve": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-presolve",
+            "research/09-evidence-ledger.md#anatomy-presolve"
+          ]
+        ]
+      },
+      "references/component-branching.md": {
+        "anatomy-sbdp": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-sbdp",
+            "research/09-evidence-ledger.md#anatomy-sbdp"
+          ]
+        ],
+        "anatomy-fairnodes": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-fairnodes",
+            "research/09-evidence-ledger.md#anatomy-fairnodes"
+          ]
+        ],
+        "anatomy-lookahead": [
+          [
+            0,
+            "references/research/04-mentorship.md",
+            "research/04-mentorship.md"
+          ],
+          [
+            1,
+            "references/research/09-evidence-ledger.md#anatomy-lookahead",
+            "research/09-evidence-ledger.md#anatomy-lookahead"
+          ]
+        ],
+        "anatomy-multiaggr": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-multiaggr",
+            "research/09-evidence-ledger.md#anatomy-multiaggr"
+          ]
+        ]
+      },
+      "references/component-start-heuristics.md": {
+        "anatomy-fixprop": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-fixprop",
+            "research/09-evidence-ledger.md#anatomy-fixprop"
+          ],
+          [
+            1,
+            "references/research/09-evidence-ledger.md#anatomy-gcg",
+            "research/09-evidence-ledger.md#anatomy-gcg"
+          ]
+        ]
+      },
+      "references/profile.md": {
+        "trajectory": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#trajectory",
+            "research/09-evidence-ledger.md#trajectory"
+          ]
+        ],
+        "lineage": [
+          [
+            0,
+            "references/research/04-mentorship.md",
+            "research/04-mentorship.md"
+          ],
+          [
+            1,
+            "references/research/04-mentorship.md",
+            "research/04-mentorship.md"
+          ],
+          [
+            2,
+            "references/research/09-evidence-ledger.md#lineage",
+            "research/09-evidence-ledger.md#lineage"
+          ]
+        ],
+        "voice": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#mentor-voice",
+            "research/09-evidence-ledger.md#mentor-voice"
+          ]
+        ]
+      },
+      "references/sources.md": {
+        "sources": [
+          [
+            0,
+            "references/sources/papers/INDEX.md",
+            "sources/papers/INDEX.md"
+          ],
+          [
+            1,
+            "references/research/08-deep-reading-synthesis.md",
+            "research/08-deep-reading-synthesis.md"
+          ],
+          [
+            2,
+            "references/research/09-evidence-ledger.md",
+            "research/09-evidence-ledger.md"
+          ],
+          [
+            3,
+            "references/technique-catalog.md",
+            "technique-catalog.md"
+          ],
+          [
+            4,
+            "references/research/09-evidence-ledger.md#sources",
+            "research/09-evidence-ledger.md#sources"
+          ],
+          [
+            5,
+            "references/research/04-mentorship.md",
+            "research/04-mentorship.md"
+          ]
+        ]
+      },
+      "references/method-records.md": {
+        "method-1": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-1",
+            "research/09-evidence-ledger.md#method-1"
+          ],
+          [
+            1,
+            "references/research/04-mentorship.md",
+            "research/04-mentorship.md"
+          ]
+        ],
+        "method-2": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-2",
+            "research/09-evidence-ledger.md#method-2"
+          ]
+        ],
+        "method-3": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-3",
+            "research/09-evidence-ledger.md#method-3"
+          ]
+        ],
+        "method-4": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-4",
+            "research/09-evidence-ledger.md#method-4"
+          ]
+        ],
+        "method-5": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-5",
+            "research/09-evidence-ledger.md#method-5"
+          ]
+        ],
+        "method-6": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-6",
+            "research/09-evidence-ledger.md#method-6"
+          ]
+        ]
+      }
+    },
+    "lf_files": [
+      "SKILL.md",
+      "references/solver-developer-playbook.md",
+      "references/component-presolve.md",
+      "references/component-node-processing.md",
+      "references/component-branching.md",
+      "references/component-start-heuristics.md",
+      "references/component-partner-numerics.md",
+      "references/component-branch-and-price.md",
+      "references/profile.md",
+      "references/sources.md",
+      "references/method-records.md"
+    ]
+  }
+}

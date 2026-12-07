@@ -142,18 +142,7 @@ class Checker:
     def anchors(self, path: Path) -> set[str]:
         key = path.resolve()
         if key not in self.anchor_cache:
-            lines = prose_lines(path.read_text(encoding="utf-8", errors="replace"))
-            found: set[str] = set()
-            occurrences: dict[str, int] = {}
-            for h in heading_texts(lines):
-                base = slug = slugify(h)
-                while slug in occurrences:                    # 与 github-slugger 相同的重名处理
-                    occurrences[base] += 1
-                    slug = f"{base}-{occurrences[base]}"
-                occurrences[slug] = 0
-                found.add(slug)
-            found.update(HTML_ANCHOR_RE.findall("\n".join(lines)))
-            self.anchor_cache[key] = found
+            self.anchor_cache[key] = anchors_in(path.read_text(encoding="utf-8", errors="replace"))
         return self.anchor_cache[key]
 
     def repo_root(self, path: Path) -> Path:
@@ -192,6 +181,21 @@ class Checker:
                     if frag not in known and frag.lower() not in known:
                         bad.append((target, "missing anchor"))
         return bad
+
+
+def anchors_in(text: str) -> set[str]:
+    lines = prose_lines(text)
+    found: set[str] = set()
+    occurrences: dict[str, int] = {}
+    for h in heading_texts(lines):
+        base = slug = slugify(h)
+        while slug in occurrences:  # 与 github-slugger 相同的重名处理
+            occurrences[base] += 1
+            slug = f"{base}-{occurrences[base]}"
+        occurrences[slug] = 0
+        found.add(slug)
+    found.update(HTML_ANCHOR_RE.findall("\n".join(lines)))
+    return found
 
 
 def collect(paths: list[str], excludes: list[str]) -> list[Path]:

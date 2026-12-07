@@ -97,6 +97,7 @@ general solver lore.
 
 - 3,500–6,500 words (`python3 -X utf8 -c` word count of the file, whitespace split). Tables for the symptom map and for
   lists of measured effects; prose bullets elsewhere. No filler, no history for its own sake.
+  For a member with a [skill layout](skill-layout.md), the playbook becomes an index and the component files have their own size guideline.
 - Plain technical English, the field's own terms; numbers with units; no marketing words ("breakthrough", "world's
   fastest"), even when a source uses them, except inside a quotation.
 - Quotations only verbatim from a card's quote list, in quotation marks, ≤ 25 words, with the card citation.

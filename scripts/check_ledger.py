@@ -62,7 +62,8 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_links import HTML_ANCHOR_RE, Checker, prose_lines  # noqa: E402  同一套 GitHub slug / <a id> 规则
+from check_links import HTML_ANCHOR_RE, Checker, anchors_in, prose_lines  # noqa: E402  同一套 GitHub slug / <a id> 规则
+from skill_layout import logical_text  # noqa: E402
 from talk_markers import TIMES  # noqa: E402  演讲引用的时间写法
 
 LEDGER_REL = Path("references/research/09-evidence-ledger.md")
@@ -327,7 +328,10 @@ def main():
         print(f"❌ no such file: {before_path}", file=sys.stderr)
         sys.exit(2)
 
-    new = skill_md.read_text(encoding="utf-8")
+    try:
+        new = logical_text(sk, skill_md.name).replace("\r\n", "\n").replace("\r", "\n")
+    except (OSError, ValueError, KeyError, re.error) as error:
+        sys.exit(f"❌ Cannot read logical skill: {error}")
     if a.report_activation:
         sys.exit(report_activation(new))
     led = ledger.read_text(encoding="utf-8") if ledger.is_file() else ""
@@ -341,7 +345,7 @@ def main():
     checker = Checker()
     refs = ledger_refs(new, ledger.name)
     have = checker.anchors(ledger) if ledger.is_file() else set()
-    own = checker.anchors(skill_md)
+    own = anchors_in(new)
     used: set[str] = set()
     for no, anc in refs:
         if is_placeholder(anc):
