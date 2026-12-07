@@ -1,5 +1,5 @@
 # Presolve
-Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); nothing reworded.
+Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); later edits are in the git history.
 
 <a id="presolve"></a>
 
@@ -33,9 +33,9 @@ Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); noth
 4. Search pairs from equality rows (Bixby and Wagner's parallel detection), then rows by support size, retiring processed columns; stop a row after ν fruitless comparisons, ν adapting to yield. [D006 TR pp. 14, 20]
 5. Stuffing shares the dominance presolver's data structures [D006 TR p. 16]; 4.0 moved it to the linear handler (no matrix overhead) and added single-variable stuffing on covering rows (a_j, b > 0; c_j, x_j ≥ 0): if x_k, cheapest per unit of coverage, has b/a_k ≤ u_k and no up-locks, every alternative's only down-lock is this row, and an integer x_k has b/a_k ∈ ℤ or c_k ≤ (c_j/a_j)(b − ⌊b/a_k⌋a_k) for every alternative j, raise x_k's lower bound to b/a_k and fix all alternatives to zero (generalised to nonzero lower bounds and negative coefficients with nonpositive objective). [H006 pp. 18–19]
 
-**What it gained, what it cost** — *Co-signed*, basic vs advanced presolve (all three techniques), SCIP 3.0.1.2/SoPlex 1.7.0.4, 2 h, restarts off, seeds not stated [D006 TR pp. 16, 23]: 41 supply-chain models, 15 → 17 solved, tabulated presolve 2.22 → 3.18 s, time 1,000.8 → 527.0 s, most new fixings by the third technique (withheld) [D006 TR pp. 16, 18, 24]; 168 MMM, 334.9 → 317.1 s; its 129 with equal reductions 346.4 vs 346.6 s; its 39 with more, presolve 0.42 → 0.63 s, solve 299.4 → 235.9 s. [D006 TR p. 18]
+**What it gained, what it cost** — *Co-signed*, basic vs advanced presolve (all three techniques), SCIP 3.0.1.2/SoPlex 1.7.0.4, 2 h, restarts off, seeds not stated [D006 TR pp. 16, 23]: 41 supply-chain models, 15 → 17 solved, tabulated presolve 2.22 → 3.18 s, time 1,000.8 → 527.0 s, most new fixings by the third technique (withheld) [D006 TR pp. 16, 18, 24], dominance fixing 3.53% and stuffing 0.86% of the original variables on average [D006 TR p. 24]; 168 MMM, 124 → 125 solved, 334.9 → 317.1 s [D006 TR p. 18]; its 129 with equal reductions 346.4 vs 346.6 s; its 39 with more, presolve 0.42 → 0.63 s, solve 299.4 → 235.9 s. [D006 TR p. 18]
 
-**Pitfalls and interactions** — Stuffing preserves an optimum [H009 pp. 10–11]. Dominance fixes do too [D006 TR pp. 10–13]. Fixings can cascade, as on bley_xl1. [D006 TR pp. 18, 25]
+**Pitfalls and interactions** — Stuffing preserves an optimum [H009 pp. 10–11]. Dominance fixes do too [D006 TR pp. 10–13]. Fixings can cascade: on bley_xl1, 76 direct dominance reductions led to over 4,200 additional variables and 135,000 additional constraints removed. [D006 TR pp. 18, 25]
 
 **Test it** — *A partner's models pick the problem* (Method 2): driver, affected and untouched sets [D006 TR pp. 16–18, 23–24], one-reduction-off reruns (*inferred*); a debug solution the fixings keep (*State what each deduction certifies*, Hh10).
 
@@ -47,10 +47,10 @@ Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); noth
 
 **Build it**
 
-1. Read the clique table as an implication graph on literals and complements; a size-k clique stands for k(k−1) arcs u → v̄ (members u ≠ v). [H007 p. 10]
-2. Tarjan's SCCs: aggregate mutually reachable literals; a path to a literal's complement fixes it to zero; fixings depend on traversal order, so run a second pass from the last node in topological order, entering each clique at most twice to keep arcs implicit (Achterberg's observation). [H007 p. 10]
+1. Read the clique table, already used by separation and propagation [H007 p. 10], as an implication graph on literals and complements; a size-k clique stands for k(k−1) arcs u → v̄ (members u ≠ v). [H007 p. 10]
+2. Tarjan's SCCs: aggregate mutually reachable literals; a path to a literal's complement fixes it to zero; fixings depend on traversal order, so run a second pass from the last node in topological order, entering each clique at most twice to keep arcs implicit (Achterberg's observation). [H007 p. 10] Entry 4.1 step 4 uses a related implicit clique traversal (*inferred* from [D010 pp. 15–16]).
 
-**What it gained, what it cost** — *Team*, an integration test (setups vary) [H007 p. 9]: 1.8% faster on the MIP test set, 5.7% in its [100,7200] s bracket, default in 5.0. [H007 p. 10]
+**What it gained, what it cost** — *Team*, an integration test (the report's integration tests may use interim builds, other test sets or fewer replications across seeds or permutations) [H007 p. 9]: 1.8% faster on the MIP test set, 5.7% in its [100,7200] s bracket, default in 5.0. [H007 p. 10]
 
 **Test it** — *Wire in what the solver already knows* (Method 6); *Default by evidence* (Method 4), hard bracket first.
 

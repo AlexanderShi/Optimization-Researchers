@@ -30,7 +30,7 @@ REFERENCE_LINK = re.compile(r'^ {0,3}\[[^\]\r\n]+\]:[ \t]*' + DESTINATION, re.M)
 EXTERNAL = re.compile(r'^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/)')
 HTML_ANCHOR = re.compile(r'''<[a-zA-Z][\w-]*\b[^>\r\n]*?\s(?:id|name)\s*=\s*["']([^"']+)["']''', re.I)
 ANCHOR_NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
-PART_NOTE = re.compile(r'^# [^\r\n]+\r?\nMoved verbatim from (.+?) \([^\r\n]+\); nothing reworded\.$')
+PART_NOTE = re.compile(r'^# [^\r\n]+\r?\nMoved verbatim from (.+?) \([^\r\n]+\); later edits are in the git history\.$')
 
 
 @dataclass(frozen=True)
@@ -288,7 +288,7 @@ def block_title(move, eol):
 
 def part_header(title, layout, moves, eol):
     sources = ', '.join(dict.fromkeys(move.source for move in moves))
-    return f'# {title}{eol}Moved verbatim from {sources} ({layout}); nothing reworded.{eol}{eol}'
+    return f'# {title}{eol}Moved verbatim from {sources} ({layout}); later edits are in the git history.{eol}{eol}'
 
 
 def pointer(move, title, eol):

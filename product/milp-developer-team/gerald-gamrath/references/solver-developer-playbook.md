@@ -1,6 +1,6 @@
 # Gerald Gamrath · Solver developer playbook
 
-> 2026-12-06, deep-reading tier. Build branching rules, presolve, start heuristics and branch-and-price in a MIP solver from 22 cited works (two theses, 12 papers, eight ZIB-Reports) ([card key](research/09-evidence-ledger.md#card-key)). `[D004 p. 8]` names card D004 and file page 8. `TR` marks report versions (D002, D010, H009 omit it).
+> 2026-12-06, deep-reading tier. Build branching rules, presolve, start heuristics and branch-and-price in a MIP solver from 22 cited works (two theses, 12 papers, eight ZIB-Reports, six of them release reports [H005 p. 1; H006 p. 1; H007 p. 1; H008 p. 1; H011 p. 1; H013 p. 1]) ([card key](research/09-evidence-ledger.md#card-key)). `[D004 p. 8]` names card D004 and file page 8. `TR` marks report versions (D002, D010, H009 omit it).
 >
 > *Stated* marks sole-authored work [H001 p. 1; D003 TR p. 3; D004 p. 1; H012 p. 1]. Thesis chapters 2 and 4–7 credit joint work [H012 pp. 53, 85, 129–130, 177, 195]. Other voices are *co-signed*, *team* (release, tutorial or library report, *credited* where it names him), and *inferred* (this playbook's). [SKILL.md](../SKILL.md) methods decide defaults. This playbook describes implementations and results.
 
@@ -57,8 +57,9 @@ Moved verbatim to [Generic branch-and-price (GCG)](component-branch-and-price.md
 ## 8. How the performance work is organised
 
 - *Stated* (joint chapter): MMM (168), MMMC (496); instance–seed pairs as runs; nodes only on jointly solved runs; oneopt (solved by some variant), hard (oneopt, ≥ 100 s for one) [H012 pp. 54–58]; the immediate task first, then defaults. [H012 p. 230]
-- *Team*: Release comparisons exclude inconsistent pairs and bracket slower runs when either solved [H007 pp. 6–8; H008 p. 12; H011 pp. 4–6]. SCIP 5.0 floored times at 0.5 s [H007 p. 7]. Tables measure whole releases. [H011 pp. 5–6]
+- *Team*: Release comparisons (SKILL.md Hh8) exclude inconsistent pairs and bracket slower runs when either solved [H007 pp. 6–8; H008 p. 12; H011 pp. 4–6]. SCIP 5.0 floored times at 0.5 s [H007 p. 7]. Tables measure whole releases. [H011 pp. 5–6]
 - *Team*: 4.0 reported the original encoding apart from permutations [H006 pp. 70–71]; `misc/permutationseed` (3.2, credited) [H005 pp. 17, 26]; debug builds with a known optimum, settings-based regression tests. [H002 pp. 18–19, 22]
+- *Team, credited*: SCIP 3.2 buffer memory (with Hendel and Pfetsch). [H005 p. 26] Allocation sizes are checked for overflow. [H005 pp. 16–17] Clear buffers start zeroed and must be returned zeroed, so callers that track modified indices can reset just the nonzero entries. [H005 pp. 16–17]
 - *Team*: MIPLIB 2010, his first PhD project [H012 p. 3]: 100 permutations of 67 models, max/min time ratios up to 915 [D002 p. 14]; returned solutions checked outside the solver [D002 p. 10]; MIPLIB 2017's Table 1: 76 new instances from his submissions after cleanup. [D012 p. 8]
 - *Co-signed*: faster or slower at a 10% threshold [D005 p. 10]; the cards give no numeric pass mark for a default.
 
@@ -67,16 +68,16 @@ Moved verbatim to [Generic branch-and-price (GCG)](component-branch-and-price.md
 - *Stated*: a higher trial-LP iteration cap in hybrid branching (entry 3.2). [D004 p. 12]
 - *Co-signed*: multi-aggregated branching on general MIPs (3.4) [D005 p. 12]; *stated* (joint chapter): allopt +5.6% with five orderings. [H012 pp. 188–189]
 - *Stated* (joint chapter): full lookahead (3.3), near-tie triggers, and a candidate filter (+13.4% fair nodes versus reuse alone). [H012 pp. 104, 109–111, 114]
-- *Team, credited*: variable-bound cycle detection (4.0; [catalog PD6](technique-catalog.md)): only redundant bounds on standard sets, clique arcs too costly; shipped off (`propagating/vbounds/detectcycles`). [H006 pp. 7–9, 74]
+- *Team, credited*: variable-bound cycle detection (4.0; [catalog PD6](technique-catalog.md)): only redundant bounds on standard sets, clique arcs too costly; shipped off (`propagating/vbounds/detectcycles`). [H006 pp. 7–9, 74] The search detects cycles at DFS back edges and composes the paths by sign-aware substitution to derive bounds or infeasibility certificates. [H006 pp. 8–9]
 - *Co-signed*: cloud sampling inside hybrid branching; fuller domain tightening before sampling. [H010 pp. 29, 34–35]
 - *Co-signed*: the conservative, objective-free variable-bound strategy. [D010 p. 20]
-- *Stated*: GCG's reused separators, no cuts on four classes [H001 pp. 110–111]; at the root, all columns of all problems (time +602%), unsorted one-column Farkas pricing, one best reduced-cost column, one productive problem per round on p-median and resource allocation. [H001 pp. 67–68, 71–74]
+- *Stated*: GCG's reused separators, no cuts on four classes [H001 pp. 110–111]; in root Farkas pricing, solving all pricing problems and adding every column that cuts off the dual ray (shifted geometric mean time to a feasible restricted master +602% against the default) [H001 pp. 65–67], unsorted one-column Farkas pricing (95 of 198 instances at the 5 min limit [H001 pp. 66, 68]), one best reduced-cost column (101 of 198 instances timed out, with a 5 min limit or 30 min for resource allocation [H001 p. 71]), one productive problem per round on p-median and resource allocation. [H001 pp. 72–74]
 
 ## 10. Limits of this playbook
 
 - **Not in the record** means not on the cards behind the [card key](research/09-evidence-ledger.md#card-key) (his 2023–24 COPT presolve talks are uncarded abstracts); entries are SCIP and GCG code of 2010–2020, not current defaults.
 - Read in part: both theses, D003, D006, D009, H013; nine papers only as reports, preprints or manuscripts (card key).
 - SCIP 3.2 and 7.0 name Gamrath's contributions by component. [H005 p. 26; H011 pp. 39–40]
-- Left out: 4.0's enforcement of non-LP relaxations (with Gally and Müller; [catalog DM16](technique-catalog.md)) [H006 pp. 14–15, 74] and the 3.2 bound heuristic (integers at lower or upper bounds, then an LP) [H005 pp. 8, 26], unmeasured. SoPlex 4.0's two-variable-equality presolver (with Miltenberger) helps standalone solves because SCIP already implements the reduction [H008 pp. 21, 37]. Reoptimization (mainly Witzig's) and SCIP-Jack (mainly Rehfeldt's) [H005 p. 26].
-- Credits to others: 4.0 conflict experiments and parallelization [H006 p. 74], 6.0 separation and symmetry [H008 p. 37], 7.0 clairvoyant restarts [H011 p. 40], 8.0 cut selection and UG [H013 pp. 82–83]. Gamrath's integrations: probing cuts (2.1) [H005 pp. 16, 26] and GCG's separator adapter (6.2) [H001 pp. 109–110]. SKILL.md's hand-offs apply.
-- Four items of his record are sealed; none of their points appear here, nor designs resting only on them (*withheld* marks where an entry stops).
+- Left out: 4.0's enforcement of non-LP relaxations (with Gally and Müller; [catalog DM16](technique-catalog.md)) [H006 pp. 14–15, 74] and the 3.2 bound heuristic (integers at lower or upper bounds, then an LP) [H005 pp. 8, 26], unmeasured. SoPlex 4.0's two-variable-equality presolver (with Miltenberger) helps standalone solves because SCIP already implements the reduction [H008 pp. 21, 37]. On the standalone LP sgpf5y6, total solve time went from 718 s in SoPlex 3.1 to 22 s in SoPlex 4.0. [H008 p. 21] Reoptimization (mainly Witzig's) and SCIP-Jack (mainly Rehfeldt's) [H005 p. 26].
+- Credits to others: 4.0 conflict experiments and parallelization [H006 p. 74], 6.0 separation and symmetry [H008 p. 37], 7.0 clairvoyant restarts [H011 p. 40], 8.0 cut selection and UG [H013 pp. 82–83]. Gamrath's integrations: probing cuts (2.1) [H005 pp. 16, 26] and GCG's separator adapter (6.2) [H001 pp. 109–110]. Entries 5.1–5.2 record the SAP partner project. [H009 pp. 4, 18–21] SKILL.md's hand-offs apply.
+- Four items of his record are sealed for a later validation; none of their points appear here, nor designs resting only on them (*withheld* marks where an entry stops).

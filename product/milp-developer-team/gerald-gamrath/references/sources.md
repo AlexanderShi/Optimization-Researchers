@@ -1,5 +1,5 @@
 # Sources
-Moved verbatim from SKILL.md (TB); nothing reworded.
+Moved verbatim from SKILL.md (TB); later edits are in the git history.
 
 <a id="sources"></a>
 

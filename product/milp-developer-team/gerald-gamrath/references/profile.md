@@ -1,5 +1,5 @@
 # Research Trajectory, Academic Lineage and Mentor Voice
-Moved verbatim from SKILL.md (TB); nothing reworded.
+Moved verbatim from SKILL.md (TB); later edits are in the git history.
 
 <a id="trajectory"></a>
 
@@ -26,7 +26,7 @@ Constant from 2010 to 2020: two stages, the component's own task first [H001 pp.
 
 ## Academic Lineage
 
-Lübbecke and Pfetsch steered the diploma topic [H001 p. 5] (TU Berlin 2010, under Lübbecke, with Grötschel; [04 C1](research/04-mentorship.md)) → doctorate under Grötschel, then Koch (referees Koch and Salvagnin; PHD20 title page and p. i) → apprenticeship in the code: Achterberg's implementation hints [H001 p. 5]; Berthold, Jarck, Heinz and Winkler introduced him to SCIP (PHD20 p. i) → long-term collaborators (small-team works carded): Berthold 6, Koch 5, Gleixner, Heinz, Salvagnin and Shinano 3 each, then Rehfeldt, Winkler, Miltenberger, Weninger and Martin 2 each → downstream: Christoph Schubert (master's, day to day; Koch formal supervisor); Anna Melchiori's prototype integrated; no doctoral students; GCG handed to Lübbecke's Aachen group (2011–2014). Full map: [04 mentorship](research/04-mentorship.md); co-author counts in the ledger ([full evidence](research/09-evidence-ledger.md#lineage)).
+Lübbecke and Pfetsch steered the diploma topic [H001 p. 5] (TU Berlin 2010, under Lübbecke per the title page [H001 p. 1], with Grötschel; [04 C1](research/04-mentorship.md)) → doctorate under Grötschel, then Koch (referees Koch and Salvagnin; PHD20 title page and p. i) → apprenticeship in the code: Achterberg's implementation hints [H001 p. 5]; Berthold, Jarck, Heinz and Winkler introduced him to SCIP (PHD20 p. i) → long-term collaborators (small-team works carded): Berthold 6, Koch 5, Gleixner, Heinz, Salvagnin and Shinano 3 each, then Rehfeldt, Winkler, Miltenberger, Weninger and Martin 2 each → downstream: Christoph Schubert (master's, day to day; Koch formal supervisor); Anna Melchiori's prototype integrated; no doctoral students; GCG handed to Lübbecke's Aachen group (2011–2014). Full map: [04 mentorship](research/04-mentorship.md); co-author counts in the ledger ([full evidence](research/09-evidence-ledger.md#lineage)).
 
 
 

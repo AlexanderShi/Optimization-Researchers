@@ -1,5 +1,5 @@
 # Partner project and numerics
-Moved verbatim from references/solver-developer-playbook.md (TB); nothing reworded.
+Moved verbatim from references/solver-developer-playbook.md (TB); later edits are in the git history.
 
 <a id="partner-numerics"></a>
 

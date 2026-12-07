@@ -1,5 +1,5 @@
 # Node processing
-Moved verbatim from references/solver-developer-playbook.md (TB); nothing reworded.
+Moved verbatim from references/solver-developer-playbook.md (TB); later edits are in the git history.
 
 <a id="node-processing"></a>
 
@@ -19,7 +19,7 @@ Moved verbatim from references/solver-developer-playbook.md (TB); nothing reword
 
 **Pitfalls and interactions** — A pre-root heuristic could change the later search without finding a solution. [H006 pp. 12–13]
 
-**Test it** — *Instrument, parametrize, revert, assert, revalidate* (Hh3); seed spread as an outcome (*Control variability*, Hh1).
+**Test it** — *Instrument, parametrize, revert, assert, revalidate* (Hh3): compare pending propagation marks after an unsuccessful probing heuristic call with a run without the call (*inferred* from [H006 pp. 12–13]); seed spread as an outcome (*Control variability*, Hh1).
 
 **Not in the record** — How the gain splits among the changes; the probing extensions' effect.
 

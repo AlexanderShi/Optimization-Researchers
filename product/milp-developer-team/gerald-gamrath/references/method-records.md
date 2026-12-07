@@ -1,5 +1,5 @@
 # Method Records
-Moved verbatim from SKILL.md (TB); nothing reworded.
+Moved verbatim from SKILL.md (TB); later edits are in the git history.
 
 <a id="method-1"></a>
 
