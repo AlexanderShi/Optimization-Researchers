@@ -152,6 +152,11 @@ def solve(scip, file, key, fixed, setting, out, serial, counters):
         if model.getParam(k) != value:
             raise ValueError(f"{k} was not applied as requested")
     model.readProblem(str(file))
+    # SCIP 10.0.2 can embed the LP file path unescaped in statistics JSON on Windows.
+    # Use the same temporary label in each arm. Real keys remain in the schedule.
+    problem = model.getProbName()
+    if problem != json.dumps(problem, ensure_ascii=False)[1:-1] or problem == str(file):
+        model.setProbName("paired_model_" + file.stem)
     variables, specs, rows, offset = capture(model)
     before = model.getParams()
     option, initial, candidate = setting

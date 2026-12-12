@@ -1,4 +1,6 @@
 """Exercise the committed skill export without touching the user's installation."""
+import importlib.util
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -53,6 +55,15 @@ class PortableBundle(unittest.TestCase):
             self.assertTrue((skill / "assets/cycle.lp").is_file())
             subprocess.run([sys.executable, skill / "scripts/run_scip_pair.py", "--help"],
                            cwd=work, check=True, capture_output=True)
+            if importlib.util.find_spec("pyscipopt"):
+                outputs = work / "paired"
+                subprocess.run([sys.executable, skill / "scripts/run_scip_pair.py", skill / "assets/cycle.lp",
+                                "--out", outputs, "--seeds", "0", "--stats",
+                                "--param", "separating/maxroundsroot", "--value", "0"],
+                               cwd=work, check=True, capture_output=True, timeout=45)
+                native = json.loads((outputs / "stats-0001.json").read_bytes())
+                self.assertNotIn(str(work), native["origprob"]["problem_name"])
+                self.assertEqual(json.loads((outputs / "attempt-0001.json").read_bytes())["run"]["primal"], 2.25)
             run = subprocess.run([sys.executable, skill / "scripts/check_witness.py",
                                   skill / "assets/witness.json"], cwd=work, capture_output=True)
             self.assertEqual(run.returncode, 1, run.stderr)
