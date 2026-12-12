@@ -294,6 +294,12 @@ class Replays(unittest.TestCase):
         return subprocess.run([sys.executable, script, *args], check=True, timeout=60,
                               capture_output=True, text=True).stdout
 
+    def test_two_direction_bounds(self):
+        out = self.exercise(SCRIPTS / "check_branch_bounds.py", "--sweep")
+        self.assertIn("Wrong bound 11 loses direction 1", out)
+        self.assertIn("Repaired bound 3, live [(1, 14, 3)], optimum 5", out)
+        self.assertIn("81920 probe combinations", out)
+
     def test_pricing_oracle(self):
         out = self.exercise(self.pricer)
         self.assertIn("misses C at -2", out)

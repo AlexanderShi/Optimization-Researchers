@@ -27,6 +27,7 @@ python -X utf8 "$skill/scripts/compare_runs.py" "$skill/assets/root-rounds/runs.
 
 - [实测方法、模型出处和复跑结果](pairs.md#measured-example)提供输入哈希和逐项数据。把命令里的 `runs.csv` 换成 `repeat.csv` 可复查第二遍。
 - [日志格式](measurements.md#supply-matched-evidence)说明怎样替换为自己的数据。运行状态、最大化与最小化方向、常数项和限时必须对得上。
+- 遇到分支误剪，运行 `python -X utf8 "$skill/scripts/check_branch_bounds.py" --sweep`，复现受限列集给出 14、实际子问题可达到 5 的情况。示例会分别检查队列优先级、子节点下界与剪枝条件。
 - [反例日志](witness.md)可以检查一条割是否误删已知解。运行 `python -X utf8 "$skill/scripts/check_witness.py" "$skill/assets/witness.json"` 时，演示会找到第 3 条事件并返回 1。退出码 0 只说明这个解没被排除。退出码 2 表示输入不合格。
 
 ## 在本机跑一次组件实验
