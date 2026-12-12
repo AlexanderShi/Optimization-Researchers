@@ -1,5 +1,34 @@
 # 蒸馏记录
 
+## 2026-12-12 (47) · MILP Developer 四人增量、回代与冲突证明回放
+
+- 用户原话「继续强化MILP Developer的技能 没蒸馏的继续蒸馏」。沿用第 45 条的 `milp-solver-practice` 工作树，以 `74aae7c` 为阅读基线。按 team-kit 深读档手工做 T4 与 T3.8。`720bd79` 补读四位成员并更新手册、圆桌和工程入口。合入本地 main 的 `6003a6b` 后又核对团队路由、证据与分歧，`b17cf75` 补入子问题未决时的处理和整除性回归。未改另一个 checkout 上的 MINLP 工作。
+- **新增证据。** [阅读增量与出处](../product/milp-developer-team/DEEP-READING.md#increment-2026-12-12)按每人去重，合著可跨成员重复。125 → 131 项，全文或部分阅读 72 → 82 项，其中全文 63、部分 19。仍有摘要 23、题录 6，另跳过 20 项，七份有卡的录音另计。Berthold 加 R005 部分和 R006–R009 全文，覆盖局部学习、受限原始积分、树内分离、可行性泵和冲突消解。Perregaard 补 D005 全文及 D001、D003 TR、D010 TR 选页，核对二次算界、重启时未完搜索域及组合调参。D001、D005 有重复实验。Rothberg 新读 X001 中本人回顾，区分获取 LP 的成本和错误固定，出版方网页与 PDF 核对，直接下载返回 403，未留原文或摘录。D040、D042 仍仅摘要。Gamrath 重读 H012 选页，分清辅助问题限制与真实分支，附表 459 组中 331 组有精确整数且复算一致，另 128 组数字缩写，未作相等断言。
+- **抽审。** 两位独立审查者按卡片核对改动中的 63 项，另裁决一处分歧。初判充分支持 57、部分支持 6、无支持及无法核对均为 0。四份 `10-claim-audit.md` 保留初判和修订。另两人复核涉及六项修正及相邻叙述的八处引证，七处通过，含原六项。剩下 R008 旧目标的排序依据经裁决后对原文第 9 页补入卡片与摘要。独立复核发现使用手册仍未写清取前两名，已将按全部约束违反量之和取最小两项的条件写入手册并复核一致。 未重跑历史封存题，未作普遍效果或求解速度提升的推断。
+- **实现与试用。** [中文指南](../product/milp-developer-team/milp-solver-developer/references/quickstart-zh.md)给出回放命令。有限整数枚举定位最优值 7 不变而最优解从 2 个变成 1 个的步骤。独立试用另外构造了消元丢失奇偶约束、最大化撤回目标界两题，均能定位。对偶脚本依赖完整导出行列和适用条件。PySCIPOpt 6.3.0 / SCIP 10.0.2 / SoPlex 8.0.2 的真实 LP 回调给出射线 (1, −1)，放宽上界后余量 1 → 0，恢复可行点 (1, 2, 1)。对过 SCIP 源文件与 `b8eaf989` 的对象哈希，没有编译 C 库。独立代码复查发现积分 5.8 和 5.800000000000001 误报排名反转，已加入容差判断及平局和反转回归。成员示例另核对 720 种任务分配、1,000 条积分曲线和 1,536 组冲突消解枚举。
+- **检查与提醒。** `uv run --no-project --isolated --with pyscipopt==6.3.0 python -X utf8 -m unittest discover -s tests -p 'test_milp*.py'` 通过 47 项。开发队 41/41，四位各 12/12，199 条摘录中 198 条精确匹配，1 条忽略空格或符号匹配。书目提醒含 Rothberg、Gamrath、Perregaard 各 5、5、1 处相近版本，保留版本映射。Rothberg 的 D044 和 Gamrath 的 14 条缺外链记录保留原状，未补猜测网址。Rothberg 的四条 D019 引用只标记跳过的历史条目。回答标准检查保留独立工程入口的跳过。客座所在 MILP Team 41 项零失败，唯一跳过是客座联动提示，开发队已复核。产品区 594 份文档无断链，48 个技能共 274 条触发语无冲突。
+- **本机与分发。** `export_milp_skills.py --developer-only` 导出七个技能、170 个文件，含客座 Achterberg。七个入口通过 `quick_validate.py`，39 条触发语无冲突，117 份文档无断链。完整双队包另验 170 份文档。安装前逐项比对旧包，仅开发圆桌有第 46 条的三处差异，均已保留。原 124 个文件和校验清单备份在 `~/.agents/backups/milp-developer-20261212-b17cf75`。本机只更新六个开发队目录，沿用双队包的跨队链接，54 个文件改动、18 个新增，安装后 142 个文件逐字节相符，客座不变。安装目录和解包目录分别复跑回代、对偶、配对与 SCIP 回调，两个故意出错的样例都按约定返回 1。
+- **运行教训。** 对照测试要覆盖相同最优值下的不同解集、撤回局部前提和舍入平局。新证据应核对同一实验的不同报告，局部试验不能确定组合调参中每一项的贡献。执行使用 Codex（GPT-6）及独立资料、抽审、裁决、试用和复核会话。没有可核对的 token 数和费用。
+
+### 2026-12-12 · Activation Rules 变动原文
+
+仅同步三位成员首次激活的公开阅读量与日期，保留适用范围、身份说明和回答位置。对照 `74aae7c` 逐项核过保护段落，未改 Research Integrity Rules、Student Mode 或 Gamrath 的激活规则。Rothberg 仅许可描述元数据与激活数字，Perregaard 和 Berthold 的英文数词改成数字，逐行检查了首次声明，Berthold 同时更新描述元数据。
+
+**edward-rothberg**
+
+- 改前 `- On first activation say once: "This is distilled from Edward Rothberg's public work, not his own advice: 32 of his 57 indexed works read in full or in part, 24 known only from abstracts or metadata (the RINS and polishing journal papers among them), seven of his eight recorded talks read in full (six only as automatic captions, not checked against the audio) and colleagues' accounts, researched on 2026-12-05." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+- 改后 `- On first activation say once: "This is distilled from Edward Rothberg's public work, not his own advice: 33 of his 58 indexed works read in full or in part, 24 known only from abstracts or metadata (the RINS and polishing journal papers among them), seven of his eight recorded talks read in full (six only as automatic captions, not checked against the audio) and colleagues' accounts, researched on 2026-12-12." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+
+**michael-perregaard**
+
+- 改前 `- On first activation: "This reconstruction of public work draws on three full readings including one slide deck and three partial readings without claiming to represent Michael Perregaard's own advice." In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+- 改后 `- On first activation: "This reconstruction of public work draws on 4 full readings including one slide deck and 6 partial readings without claiming to represent Michael Perregaard's own advice." In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+
+**timo-berthold**
+
+- 改前 `- On first activation say once: "This advice is distilled from Timo Berthold’s public work and a SCIP source check, with five selected texts read in full and three in part, and is not his personal advice." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+- 改后 `- On first activation say once: "This advice is distilled from Timo Berthold’s public work and a SCIP source check, with 9 selected texts read in full and 4 in part, and is not his personal advice." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+
 ## 2026-12-12 (46) · 按需展开技术答复，已有证据默认原样保留
 
 - 用户原话「优化一下Optimization Researchers的技能结构 使得不该压缩的时候就不要压缩」。在 `preserve-skill-depth` 工作树从本地 main `74aae7c` 开始。属于 team-kit 结构与协议维护。没有新蒸馏、修改论文卡或重写语料结论。

@@ -143,3 +143,5 @@ The two uncheckable items remain in the original audit. A follow-up compared the
 **Follow-up on 2026-12-12.** Item 8. Rechecked the R008 report file pp. 5–6 and 8–9. Added the two stage domains, the interior-coordinate linearization and the risk of a fractional target under averaging to the card and digest. Extended the playbook citation to include the second stage. The table records the original judgments.
 
 **Separate follow-up review.** The reviewers supported the stage and projection claim after correction. They also checked the adjacent weighting claim. The adjudicator found the criterion for selecting prior vectors under-specified in the card. File p. 9 of R008 explicitly ranks prior vectors by summed violation across all constraints. Added that criterion to the card and digest after the review.
+
+**Implementation detail rechecked.** A fresh reviewer found that the playbook still said only to use earlier targets with small violations. After checking R008 file p. 9 again, the playbook now ranks earlier integer targets by the sum over all constraints and takes the two lowest totals. No tie-breaking rule is attributed to the authors.
