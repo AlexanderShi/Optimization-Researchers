@@ -53,7 +53,7 @@ export const TEAM_LEVEL = new Set(['team-layer', 'team-integrate'])
 // args keyed by member slug in the workflows (the old camelCase alias batchFiles included)
 export const MAP_ARGS = ['only', 'only_chunks', 'skip_ids', 'batch_files', 'batchFiles', 'batches', 'notes', 'what']
 // values in the examples/ args files that describe the fictional example team, not yours
-export const EXAMPLE_ONLY = ['request', 'user_context', 'notes', 'what', 'skip_ids', 'batch_files', 'batchFiles', 'batches', 'only', 'only_chunks', 'since', 'label', 'roundtable']
+export const EXAMPLE_ONLY = ['request', 'move_to_ledger', 'user_context', 'notes', 'what', 'skip_ids', 'batch_files', 'batchFiles', 'batches', 'only', 'only_chunks', 'since', 'label', 'roundtable']
 
 export function today() {
   const d = new Date()

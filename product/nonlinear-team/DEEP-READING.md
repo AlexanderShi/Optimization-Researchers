@@ -117,8 +117,10 @@ python3 scripts/build_card_index.py $T/$R                             # regenera
 python3 scripts/quality_check.py $T/$R/SKILL.md
 python3 scripts/check_ledger.py $T/$R
 python3 scripts/check_citations.py $T --member $R
-# T3.7 after team-tighten.js (it saves the pre-tighten copy itself)
-python3 scripts/check_ledger.py $T/$R --before "$S/$R-SKILL.before-tighten-$D.md"
+# Handle FULL and SPLIT by following references/skill-layout.md and retaining all supported text.
+python3 scripts/skill_layout.py status --member "$T/$R"
+# Only after a user-requested T3.7 ledger move (move_to_ledger: true and the original request):
+# python3 scripts/check_ledger.py "$T/$R" --verbatim --before "$S/$R.before-tighten-$D/logical/SKILL.md" --before-ledger "$S/$R.before-tighten-$D/09.md"
 # T4 after team-increment.js: the T3.5 checks again, then build_card_index.py
 # T3.8 team level, after team-integrate.js
 python3 scripts/team_status.py $T --coverage           # paste into Coverage below, unchanged

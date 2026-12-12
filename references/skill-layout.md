@@ -14,6 +14,12 @@ Correct the sentence that owns the claim. Follow the pointer from `SKILL.md` to 
 
 Write a new method in `SKILL.md` with its full Evidence block before Steps. Run `python3 scripts/skill_layout.py refresh --member <member>` to move that block verbatim into `references/method-records.md` and insert the standard pointer. `scripts/quality_check.py` requires 3–7 core methods. When the core already has seven, record a qualifying candidate’s procedure and evidence in 08 as a qualified candidate held for the method count and report it to the operator. The playbook’s 3,500–6,500 word range guides the index and a first version. Preserve supported material in full.
 
+## When to leave the text in place
+
+For a routine update, keep the existing allocation while it fits. Change the passages affected by new evidence. Leave unrelated procedures, exceptions and sources intact. If a read stops early, resume at the next line or heading. A short routing card, a brief reply or a smaller draft target has no bearing on stored evidence.
+
+After synthesis, continue to integration by default. For an explicit request to move existing evidence to the ledger, pass the user's words in `request` and set `move_to_ledger: true` for the named members only. Use `check_ledger.py --verbatim` with the logical `--before` and the `--before-ledger` snapshot (an empty file if there was no ledger). Add pointers on separate lines. The gate counts every nonblank line, including repeated ones. Review alignment of claims with their conditions, order and scope separately.
+
 ## When a file is full
 
 ```bash

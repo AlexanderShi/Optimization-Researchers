@@ -166,6 +166,7 @@ If team.json has "card_dimensions" (e.g. {"D3": "...", "D4": "...", "D5": "..."}
 }
 
 const RULES = `House rules (non-negotiable):
+- Preserve supported passages in place on reruns. Add new evidence where it belongs. If a read is truncated, resume at the next line or heading. A growth target or FULL result never calls for rewriting to fit or transferring existing evidence to the ledger.
 - Evidence: every claim carries a page ("p. 7") or section reference from the [[page N]] markers of the extracted text ("abstract" for an abstract; a talk: a time "12:34" from the [[t M:SS]] markers of its transcript), or card ids with pages (a talk: [T003 12:34]) in the skill files. Quotes are copied verbatim (line breaks collapsed to single spaces); never put a paraphrase inside quotation marks. If you did not read something, write "not read"; never guess.
 - Sources: only public, legitimate material (open access, author-hosted copies, institutional repositories, free proceedings, publisher pages that are openly served). Never Sci-Hub, LibGen, any paywall circumvention, or scraping behind a login. Book bodies are almost never open: use only their legitimately open parts.
 - Privacy: never open, read or quote anything under a references/sources/private/ folder. Never put the user's e-mail address (or any personal address) into a request to an outside service; Crossref needs none, and where a service insists on one (Unpaywall) use nuwa-skill@users.noreply.github.com, the address scripts/acquire_fulltexts.py uses.
