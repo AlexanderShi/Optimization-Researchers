@@ -9,7 +9,9 @@
 
 This is the record of how the skills of Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg, Matteo Fischetti are deepened. Each researcher's publications are read in full or in part wherever an open copy exists, and not just as search snippets. Cards and syntheses are written in English. Guests are read by their home teams: John J. H. Forrest and Robert E. Bixby in [../lp-team/DEEP-READING.md](../lp-team/DEEP-READING.md).
 
-## Status (2026-12-04)
+## Status (2026-12-12)
+
+Developer update, 2026-12-12. The four members' paper coverage is unchanged. The [replay guide](milp-roundtable/references/replay.md) links the pricing, validity and cut-loop tests to their methods. Achterberg's [component index](tobias-achterberg/references/solver-developer-playbook.md) now routes to ten component files. The layout migration reproduced both prior logical files byte for byte and reduced the operating core from 12,157 to 10,019 budget words. A subsequent description edit for skill discovery brought it to 9,963 without changing the method text. The dated research record below describes the 2026-12-04 increment.
 
 **Complete for all four members: Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg and Matteo Fischetti.** The coverage tables and current member status come from `team_status.py` on 2026-12-04. The November pipeline figures come from `python3 scripts/team_status.py product/milp-team` (with `--coverage`), `validate_works.py` and `verify_card_quotes.py`, all run on 2026-11-28, from INDEX.md at the stage commits, and from counts made on 2026-11-28 over the current `works.json` (its `sources` tags and the hosts in its urls), INDEX.md (Source and Read columns, open and closed rows per decade), the card digests (cards per batch, read levels), `abstract-sources.json` and `book-leads.json`. Stage contents that no script prints come from the stage commits and from each member's `08-deep-reading-synthesis.md` and `10-claim-audit.md`. Forrest and Bixby each have a T1 base skill in the LP Team. Their home-team records are linked under [Coverage](#coverage). Progress at any time: `python3 scripts/team_status.py product/milp-team`.
 
@@ -170,7 +172,7 @@ Workflows in `scripts/workflows/`: `team-harvest.js` (T3.1), `team-chase.js` (T3
 
 ## Coverage
 
-On 2026-12-04 `python3 scripts/team_status.py product/milp-team --coverage` counted Scholar rows from each member’s `publications/works.json`, indexed works, reading status and talks from `papers/INDEX.md`, and quote entries from `research/cards/*.digest.json`. The “Quotes verified” column reports the digest counts. Source-text verification is recorded under [Status](#status-2026-12-04). Paste its output here; never edit a number by hand.
+On 2026-12-04 `python3 scripts/team_status.py product/milp-team --coverage` counted Scholar rows from each member’s `publications/works.json`, indexed works, reading status and talks from `papers/INDEX.md`, and quote entries from `research/cards/*.digest.json`. The “Quotes verified” column reports the digest counts. Source-text verification is recorded under [Status](#status-2026-12-12). Paste its output here; never edit a number by hand.
 
 | Researcher | Scholar rows | Distinct works indexed | Open full text | Read in full | Read in part | Abstract only | Metadata only (incl. unreadable) | Skipped (not the author's / non-research) | Book material carded | Talks carded | Quotes verified |
 |---|---|---|---|---|---|---|---|---|---|---|---|

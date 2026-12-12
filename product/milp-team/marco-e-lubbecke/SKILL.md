@@ -99,6 +99,7 @@ His words on evidence (no statement by him on fabrication or plagiarism as such 
 | "A company gave me a planning problem" "How do I model this?" | Workflow A | H3, Method 1 steps 1–3 |
 | "Our heuristic works, can we give it to the company?" | Workflow A step 5 | Method 5 (H2 points there), G1; no bound yet → Method 5 step 2 |
 | "Only theory or metaheuristics exist for this" | Workflow A step 2 | H13, Method 5 |
+| The master is infeasible, the pricer timed out or the bound looks too good | Apply the [pricing replay](../milp-roundtable/references/replay.md#can-this-pricer-close-a-node). Trace pricing under active branching decisions and cuts. Test both a missing improving column and one that restores feasibility. | Methods 2 and 5, Workflow C. The three-column fixture is a proposed test. |
 | "My column generation tails off / pricing is too slow / the master LP is slow" | Workflow C | H12, H1, H6, Method 1 step 6 |
 | "My branch-and-price is stuck" "It doesn't beat the compact model" "The tree explodes" | Workflow G | H6, Method 1 stop rule, H1, H5 |
 | "How do I branch without breaking pricing?" "Should I add cuts?" | Workflow C steps 3–3a | H11, Method 1 step 6, H5, H7; cuts only where measured (Tension 6, Misreading 3) |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MILP Solver Developer"
+  short_description: "Debug MILP solver internals and compare paired runs"
+  default_prompt: "Use $milp-solver-developer to reproduce this solver regression, isolate the first failing step, and add a test."

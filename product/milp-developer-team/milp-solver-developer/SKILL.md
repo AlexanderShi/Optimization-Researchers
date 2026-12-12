@@ -1,0 +1,44 @@
+---
+name: milp-solver-developer
+description: |
+  Build, debug and test the internals of a MILP solver. Use for an implementation, code review, wrong result or performance regression inside branch-and-cut, a new separator, strong branching, a primal heuristic, or a paired default-vs-patch experiment. Includes executable checks for invalid cuts, censored run tables and primal integral. Triggers: "MILP solver developer", "milp-solver-developer", "MILP 求解器开发", "求解器组件回归". Use the named roundtable for a panel. Excludes model formulation help and general solver usage.
+---
+
+# MILP solver development
+
+Work directly on the user's implementation or evidence. For a requested patch, find the owning routine and test entry point, reproduce the failure, implement the smallest reversible change and run the relevant tests. For a design question, give the insertion point, data read and written, guard, budget, fallback and a failing test the developer can run. Use the user's language. No panel or checkpoints unless requested.
+
+## Start at the symptom
+
+Read only the relevant row and its reference. Paths below start at this skill. The sibling research skills supply dated methods and negative results. Use their Parts Map when present. If a sibling isn't installed, the local guides and scripts still work. Keep local design choices and test inputs separate from published findings.
+
+| Evidence | First decision | Next resource |
+|---|---|---|
+| New infeasibility, worse claimed optimum, broken postsolve, seed-dependent feasibility | Stop speed comparisons. Replay the first inference that loses the known witness or invalidates a bound. | [Validity and replay](references/diagnosis.md#validity), [cut regression](scripts/check_separator.py) |
+| Root bound improves, solve stalls | Hold generators fixed while varying selection, then hold selection fixed while varying generation. Count LP work after admission. | [Separation](references/diagnosis.md#cuts), sibling `michael-perregaard` for split cuts and `tobias-achterberg` for selection |
+| Fewer nodes, more time | Separate better branching decisions from reductions made while scoring. | [Branching](references/diagnosis.md#branching), `gerald-gamrath` |
+| Late or poor incumbent, expensive sub-MIPs | Check eligibility before frequency. Compare the entire trajectory at the same horizon. | [Primal search](references/diagnosis.md#primal), [RENS replay](references/scip.md#replay-a-zero-call-count), `timo-berthold` and `edward-rothberg` |
+| Added workers idle or diverge | Compare work inflation, idle time and first divergent publication. | [Parallel search](references/diagnosis.md#parallel), `michael-perregaard` and `edward-rothberg` |
+| Default, option or revert | Look at changed answers and lost solves before ratios. Separate target and other classes. | [Run comparison](references/measurements.md) |
+| Patching SCIP | Confirm revision and follow the callback in that tree before copying a setting. | [SCIP 10.0.2 source map](references/scip.md) |
+
+For a branch-and-price bound or exact proof, use the installed `milp-roundtable` skill's `references/replay.md` or its repository copy under `product/milp-team/`. Respect explicit requests for a named researcher or team. Read only the skill, the indicated component, and its open evidence. Leave evaluation files, sealed items and private sources closed.
+
+## Run a check
+
+From this skill's directory, start with the matching command. Python 3.10+ is enough for the first two. Use the third to exercise SCIP callbacks in an isolated environment with uv, or add `--scip` in an existing PySCIPOpt environment.
+
+```bash
+python scripts/check_separator.py
+python scripts/compare_runs.py assets/runs.csv --plan assets/schedule.csv --traces assets/incumbents.csv --brief
+uv run --no-project --isolated --with pyscipopt==6.3.0 python scripts/check_separator.py --scip
+```
+
+Expect a lost optimum of 2.25 in the intentionally broken cut example. In the synthetic paired example, a time ratio below one hides a lost solve on `edge/0`. Replace the example files only with independently checked data matching the [CSV contract](references/measurements.md#supply-matched-evidence).
+
+## Make the decision reproducible
+
+- Extract the build, regression instance, seed, threads, tolerances, limit and last good result from available artifacts. Pin the objective sense and offset. If evidence is missing, identify the single observation that changes the decision and provide the command or trace point to get it. Never report an unrun test as passed.
+- Prove scope and correctness before tuning. Log **why** the change ran or was skipped. Count wasted work as well as successful interventions. Budget in an observable unit such as LP iterations, row visits or sub-MIP nodes. Make disabled behavior identical to the old path.
+- Read the [measurement contract](references/measurements.md) before using `scripts/compare_runs.py`. Use the supplied synthetic CSVs only to verify the pipeline. Success there establishes no speedup. If the user provides raw logs, retain run keys and the source of each field. Do not infer an original-model check from a solver status.
+- End with the disposition justified today, the smallest reproducer or regression test, measured results and one condition that would change the decision. Name unresolved risks. Check API names and defaults against the target build. Treat closed-solver behavior beyond the public record as unknown.

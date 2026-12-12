@@ -1,0 +1,66 @@
+[
+  {
+    "id": "H002",
+    "year": "2014",
+    "title": "Heuristic algorithms in global MINLP solvers",
+    "read_level": "partial",
+    "contribution": "Use a full rounding subproblem to diagnose the point, then test a deliberately limited plugin both alone at root and repeatedly in the tree (pp. 107–116, 123–125).",
+    "problem_entry": "Even if cheap rounding fails, a specific relaxation optimum can be roundable. A search through all its roundings answers a different question from a plugin competing with earlier heuristics (pp. 107–110, 114–116, 124).",
+    "key_idea": "Restrict each integer coordinate to the floor and ceiling of its relaxation value. Studying the resulting subproblem separates absence of a feasible rounding from a weak rounding rule. Later spend only a fraction of that effort in the solver (pp. 107–112, 114–116).",
+    "assumptions": "Keep the original constraints, continuous domains and objective. For the same relaxation point RENS fixes all integral discrete coordinates, hence at least as many as RINS. RINS fixes agreements with an incumbent and the basic neighborhood contains that incumbent before extra restrictions. RENS requires no incumbent. All-fractional binaries alone may leave the whole model. With general integers even an unfixed coordinate can lose many values (pp. 107–110, 115).",
+    "proof_devices": [
+      "An optimum of this restriction is the best rounding of this point. Infeasibility rules out only its pure roundings. A child with an improvement cutoff answers a narrower question (editorial qualification of pp. 107–110, 116). In the diagnostic, no node cap or fixing threshold, two hours per child and one SoPlex optimum for each of the before and after cuts relaxations. No alternative optimal bases examined (pp. 114–116).",
+      "For embedding, check the discrete fixed fraction before committing to a large copy. Check the fraction of all variables fixed after child presolve, since propagation may also fix continuous variables. Fixing half of 20 integers among 10,000 continuous variables can leave costly LPs. Reduce or disable separation, strong branching, conflicts, pairwise presolve, probing and nested LNS. The thesis uses inference branching and best estimate search (pp. 111–112).",
+      "The stall allowance is 0.3 N (I+1)/(C+1) − U + 500 − 100 C. N counts parent nodes processed, I counts prior improving contributions, C previous calls, U cumulative child nodes. A setup debit survives even a trivial solve. Start only with sufficient allowance. It limits nodes since a child improvement, distinct from the absolute cap. Page 112 gives no exact launch threshold. Similar successive LPs motivate spacing by depth (pp. 112–113).",
+      "The embedded MIP trial uses a post-cut LP, thresholds 50% discrete and 25% all, hard limit 5,000 nodes, off versus once at root versus every tenth depth. Of eleven root heuristics only Undercover has lower priority. Earlier solutions may already beat this rounding, trigger dual fixings that change the LP or end the entire solve (pp. 123–124)."
+    ],
+    "experiments": "SCIP 2.1.1.1 with SoPlex 1.6.0, 3.20 GHz Xeon X5672, 48 GB, one job per node, hyperthreading and turbo off. MIPLIB 3.0, 2003 and 2010 benchmark, 159 left after six integral LPs, one slow LP and two LP failures. Charge limits at the cap and nodes at termination. Shifted geometric means use 10 seconds and 100 nodes (pp. 113, 116). After versus before cuts the mean integral fractions are 71.7% versus 73.6%, feasible roundings 95 versus 80, global optima 34 versus 20, shifted summaries 814.4 versus 719.9 nodes and 22.6 versus 21.7 s, with separation affecting time. Simple Rounding, Rounding and ZI Round find 27, 36 and 37 feasible against 95 for post-cut RENS. The slowest cheap rounding takes only 0.09 s (pp. 117–119, 122–123). Recount of 159 rows by Solution missing and Time equal to limit per p. 116, Table B.6. After cuts 80 optimal roundings, 15 feasible at limit, 63 missing answers without limit, one missing at limit (neos-1601936). The prose groups 64 as infeasible yet acknowledges an unknown. Before cuts Table B.7 gives 67, 13, 76 and 3 in those same cells. Keep the unknowns (pp. 117–119, 275–277, 279–281). Table 7.2 labels MIP as 160. Table B.13 has 159 instance rows matching B.6. Report its raw counts without resolving the discrepancy. At least one call and at least one find occur on 124 and 63 instances at root, 154 and 87 in tree. Of the 63, 61 are best at root. Table 7.3 shifted means off/root/tree are 11,248/10,390/10,346 nodes and 377.2/366.3/365.8 s. Timeout primal bounds better/worse versus off are 8/2 for root, 9/2 for tree. The larger 8% tree time effect is for MINLP, sensitive to outliers (pp. 123–125, 295–297). The thesis also repeats the incumbent-gap integral and credits the earlier article (pp. 41–45). The five-minute separate LNS comparison uses SCIP 3.1 with SoPlex 2.0 versus LocalSolver 4.0. Its early advantage for the latter changes with the horizon. Keep this study separate from Chapter 7 (pp. 104–105).",
+    "positioning": "Page 3 reports a SCIP development role. Page 51 credits Gregor Hendel’s bachelor work and a joint paper. The thesis repeats earlier projects, so these chapters cannot count as independent replications (pp. 3, 41, 51).",
+    "writing": "Set out three questions before showing three kinds of evidence. Keep input quality, cheap heuristic performance and embedded impact separable (pp. 113–116).",
+    "limits_future": "The modified signed-rank analysis excludes changes below a second or 1%. The published advantage depends on the benchmark and interaction with other heuristics. Neither a new default nor the behavior of a later SCIP build follows from this experiment (pp. 124–126).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "pages": "pp. 107–110, 115",
+        "note": "Distinguish the one-point rounding neighborhood from incumbent agreement."
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "pages": "pp. 111–113, 123–124",
+        "note": "Separate eligibility, work, stalling and absolute limits."
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "pages": "pp. 114–116, 123–125",
+        "note": "Compare a diagnostic with off/root/tree in context."
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "pages": "pp. 41–45, 115–116, 123–125",
+        "note": "Keep primal quality, proof cost and timeouts side by side."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Ask which LP optimum and model state failed.",
+      "Use a bounded diagnostic before rewriting rounding.",
+      "Test all-fractional binaries and wide integer domains separately.",
+      "Log parent work, child setup, hard cap, stall counter and depth.",
+      "Publish explicit counts of unknown and limited outcomes.",
+      "Avoid counting reports and thesis chapters as independent evidence.",
+      "Give each experiment one question.",
+      "Label historical settings by version and check the target solver."
+    ],
+    "coauthors": "None",
+    "quotes": [
+      {
+        "text": "setup costs for the subproblem",
+        "page": 112
+      }
+    ]
+  }
+]

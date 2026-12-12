@@ -1,0 +1,299 @@
+[
+  {
+    "id": "R001",
+    "year": "2007",
+    "title": "Heuristics of the Branch-Cut-and-Price-Framework SCIP",
+    "read_level": "full",
+    "contribution": "Classifies SCIP searches by what changes in the LP or neighborhood, then tests removals at the portfolio level (pp. 2–6).",
+    "problem_entry": "An incomplete search can supply a feasible point and redirect the remainder of branch-and-cut even when it has no performance guarantee (p. 2).",
+    "key_idea": "Separate cost levels within rounding, bound-changing dives, objective-changing dives and sub-MIP neighborhoods before assessing interactions (pp. 2–4).",
+    "assumptions": "The overview counts 23 heuristics in SCIP 1.00. A fractional LP point supports rounding and diving. Four of the five LNS routines discussed use a feasible reference, whereas RENS starts at a relaxation optimum (pp. 2–4).",
+    "proof_devices": [
+      "Simple rounding protects feasibility. More general rounding can introduce violations it tries to fix. Shifting can move integers or continuous variables. Integer shifting leaves the continuous completion for a final LP, and the costlier variants run less often (p. 3).",
+      "Bound-based dives reoptimize after individual decisions. Guided diving uses a known integral solution. Vectorlength uses objective change per affected constraint. Objective dives change penalties on the LP rather than hard fixing. The objective-aware pump keeps original cost information (pp. 3–4).",
+      "For an incumbent, local branching adds a distance restriction, RINS fixes agreements with the LP, mutation fixes a random subset and crossover fixes agreements among feasible references. RENS uses only the relaxation, restricting integer domains to adjacent integers. Its complete solve tests existence and best rounding, its limited form supplies starts (p. 4)."
+    ],
+    "experiments": "Computations used SCIP 0.82b and CPLEX 10.0 on a 3.80 GHz Pentium 4 with 2 GB RAM. Removing each of 15 default plugins and then all heuristics on 129 MIPLIB 3.0, MIPLIB 2003 and Mittelmann cases, the author compares geometric time and nodes for the 97 default one-hour solves and the one-hour gap on the rest. Removing all roughly doubles time and nodes, and increases remaining gap by about half. The aflow30a example traces earlier first and optimal solutions, proof, dual movement and the first improving node LP solution (pp. 4–6).",
+    "positioning": "The survey attributes the pump modification to Achterberg and Berthold, RINS to Danna, Rothberg and Le Pape, and draws on Berthold’s 2006 thesis (pp. 3–4, 6).",
+    "writing": "After the summary comparison, Figure 1 labels the source of improvements on one trajectory. The proposed explanation connects better cutoffs to pruning, fixing and stronger cuts (pp. 5–6).",
+    "limits_future": "The example shows an interaction, not a decomposition of causal shares (pp. 5–6, editorial reading). The report’s generalization that every individual removal except the pump changes both means by less than 5% (p. 5) conflicts with the RENS node ratio in the diploma Table 5.1 (H001 p. 79). Do not generalize it or count these closely related results twice.",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "pages": "pp. 2–4",
+        "note": "Give expensive repairs fewer opportunities."
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "pages": "p. 4",
+        "note": "Use the reference that can actually define the neighborhood."
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "pages": "pp. 4–6",
+        "note": "Compare removals singly and together."
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "pages": "pp. 5–6",
+        "note": "Read the timed bound path before reducing it to an aggregate."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Count early solutions even when another component finishes.",
+      "Classify a proposal by the state it modifies.",
+      "Label the tested build separately from the software overview.",
+      "Order cheap repairs ahead of repeated LP work unless the target needs a different opening.",
+      "Distinguish attributable changes in a controlled removal from the winner recorded in the log.",
+      "Keep implementation lineage visible.",
+      "Annotate bound trajectories with producing components.",
+      "Trace precise numbers to a table."
+    ],
+    "coauthors": "None",
+    "quotes": [
+      {
+        "text": "the importance of the interaction between different heuristics",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "R002",
+    "year": "2013",
+    "title": "Shift-And-Propagate",
+    "read_level": "partial",
+    "contribution": "A pre-root propagation search exchanges some objective quality for early coverage, then earns a place alongside rounding and improvement in a controlled root comparison (pp. 8–17).",
+    "problem_entry": "Root LP latency can consume the early solution budget. Conventional rounding starts from LP feasibility. Propagation offers a start without that point (pp. 3–4, 8).",
+    "key_idea": "Assign integers by their effect on the number of violated rows, propagate the tentative domain changes, backtrack only one level, then recover the original model variables (pp. 8–14).",
+    "assumptions": "For rows Ax ≤ b, shift finite lower bounds to zero, negate and shift upper-bounded variables lacking a lower bound, split free variables, relax each row using the minimum contribution of continuous variables. Per-row feasibility need not give a common continuous completion (pp. 9–10, 14).",
+    "proof_devices": [
+      "Order integer columns by descending initial violated-row incidence. Maintain residual right-hand sides, update affected rows and restore the zero origin as propagation alters bounds. For a violated row with negative coefficient a, emit a repair of −1 at ceil(b/a). For a satisfied row and positive a, emit a new violation +1 at floor(b/a)+1. Here b is residual. Keep steps in the domain (pp. 9–12).",
+      "Sort, aggregate simultaneous changes, minimize the prefix sum including zero and the last group, taking the earliest strict improvement. A tie with zero keeps zero. Example 4.2 has net change zero at 1 but −1 at 2, and finishes at (2,2,1) after propagation and retransformation (pp. 10–13).",
+      "Probe the assignment and propagate. If a domain empties, undo the trial, and only for an endpoint remove that value locally and propagate again. Abort on renewed contradiction. Otherwise defer the failed variable and avoid another best-shift search for it. Limit backtracks. Finish with remaining variables at transformed zero when feasible, undo the transforms and, for mixed models, solve the continuous LP at fixed integers. Reject failure (pp. 11–14)."
+    ],
+    "experiments": "SCIP 3.0, SoPlex 1.7.0, 3.20 GHz Xeon X5672 with 48 GB and one job per node. MIPLIB 3.0, 2003, 2010. The 168 candidates less three infeasible and a root-LP solve give 164. Recounted Table 4 using its three time pairs per row and presence of each primal objective. No solution receives 100% gap (pp. 13, 24–27). With cuts disabled for the sorting comparison, descending violation count gets 88, gap 84.73%, geometric heuristic time 1.21 s versus random 84, 85.95%, 1.17 s. Best of five in hindsight gets 102. On rail507 the descending rule times out at 3,600 s against about 10 s for the LP. A cutoff limit of ten costs 8.25 s and still gives no standalone solution there. Propagation/backtracks and continuous LP iterations can each dominate (pp. 15–16, 24–27). After root, Shift-and-Propagate alone, three rounding plus two improvement heuristics, and both yield 85/60/96 instances with solutions, average gaps 85.05/81.40/70.27% and geometric total root times 2.40/2.36/2.41 s including presolve. The joint setting adds 36 hits versus the existing group at 0.05 s extra in this summary (pp. 5–6, 16–18, 24–27).",
+    "positioning": "An embedded component can sacrifice isolated hits to keep its charge small. The solver’s own propagation, including constraint-specific handlers, supplies the deductions (pp. 4, 7–8).",
+    "writing": "Show a worked three-integer trace including the bound shift, compare five orders, then isolate the complementary contribution of the earlier start (pp. 12–17).",
+    "limits_future": "One mixed-model LP at completion can still be expensive. Nine readable XXL models at a 24-hour limit only motivate further testing. The default claim is contemporary to the report (pp. 9–10, 15–18).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "pages": "pp. 3–4, 8–14",
+        "note": "Construct a point when no LP optimum exists yet."
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "pages": "pp. 11–12, 15–16",
+        "note": "Pay attention to futile backtracking and completion."
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "pages": "pp. 16–17",
+        "note": "Run existing group, candidate alone and both."
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "pages": "pp. 13, 16–17",
+        "note": "Keep coverage, objective and cost. This is a snapshot."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Measure delay before the first usable LP point.",
+      "Keep every speculative fixing reversible.",
+      "Test conflicting continuous slacks.",
+      "Use tied events, the final group, a failed endpoint and an interior failure as unit cases.",
+      "Publish local work and total root cost separately.",
+      "Observe local domains and restore them on exit.",
+      "Include the long failure tail in the selection rule.",
+      "Cap completion work too."
+    ],
+    "coauthors": "Gregor Hendel",
+    "quotes": [
+      {
+        "text": "a final LP with all integer variables fixed",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "R003",
+    "year": "2013",
+    "title": "Measuring the impact of primal heuristics",
+    "read_level": "full",
+    "contribution": "Measures when solutions become useful by integrating a bounded incumbent-to-reference gap over a fixed horizon (pp. 4–6).",
+    "problem_entry": "Time to first solution ignores quality and may mostly measure presolve plus the root LP. Time to an optimum loses useful intermediate incumbents. A single target gap imposes an arbitrary threshold (pp. 3–4).",
+    "key_idea": "Record the full sequence of improving feasible objective values and discovery times, then integrate their stepwise gap to one optimal or best-known feasible reference over the time budget (pp. 4–5).",
+    "assumptions": "The comparison fixes solver, model and environment per run. For incumbent objective z and feasible reference r, the gap is zero for two zeros, one when the signs oppose, otherwise |z−r|/max(|z|,|r|). With exactly one zero the last expression gives one. Before any incumbent p(t)=1. The measure is bounded in [0,1] (pp. 4–5).",
+    "proof_devices": [
+      "Definition 2.3 uses the old gap on the interval leading to each new incumbent event. Start at zero time, end at T, sum interval length times left-end gap. Lower is better. P(T)/T for positive T is the average gap. An optimum matching the reference contributes zero thereafter. Without any incumbent, the charge is T. With zero objective on a feasibility problem, the charge is time to the first solution up to T (p. 5).",
+      "Editorial consequences of the formula on p. 5. Charge the tail to the common horizon. Events sharing a timestamp have zero elapsed width between them. Retain raw objectives because all opposite-sign values score one. If an improved solution beats a stale best-known reference, the absolute difference may rise, so the monotonic interpretation needs rechecking. A common updated reference and rescoring avoids inconsistent arms.",
+      "Section 4 distinguishes an area using dual reference values and a primal-dual integral using contemporaneous bounds, which needs no external optimum. A gap snapshot can change abruptly around 3,599 versus 3,601 s at a one-hour limit. Logarithmic variants are suggestions (pp. 8–9)."
+    ],
+    "experiments": "Five-way comparison includes CBC 2.7.0, Xpress 23.01.06, Gurobi 5.1.0, CPLEX 12.5.0 and SCIP 3.0.1 with SoPlex 1.7.1. The MIPLIB 2010 benchmark subset has 83 cases after removing three infeasible and one memory failure. Default logs from Mittelmann and additional heuristics-off trials on the same 3.20 GHz Xeon X5680, 32 GB, turbo disabled, one job at a time. One job does not specify thread count (p. 6). Default versus no primal heuristics gives mean P(T)/T of 9.05% versus 16.18% in SCIP and 1.92% versus 3.58% in CPLEX. Time to optimality is reported as 819.0 versus 910.5 s and 181.1 versus 239.9 s. Both solve four fewer without heuristics. The report gives percentage comparisons using a different denominator than a reduction relative to off. Cite the raw pairs (pp. 6–8). The virtual best uses the lowest available primal bound at every time on every instance. The plots give it 0.48% against 1.92% for the best individual mean. Solver ranking by mean area differs from ranking by mean proof time. The benchmark discussion uses an hour and a gap threshold of 10⁻⁶ when counting optimal hits on p. 8 (pp. 6–8).",
+    "positioning": "Unlike relative time spent beating another run, this area uses the magnitudes of the solutions. The acknowledgments credit Gregor Hendel for computation and plotting scripts and Hans Mittelmann for logs (pp. 5–6, 9).",
+    "writing": "Expose the weakness of endpoint metrics, state a bounded definition, then show the paired shaded areas before the virtual comparison (pp. 4–8).",
+    "limits_future": "The integral still depends on the time limit. It complements proof measures and depends on a reference, unlike a primal-dual integral (pp. 8–9). The 2013 report already introduces the measure, so dating its introduction solely to a 2014 dissertation would misstate the chronology (pp. 1, 3–5).",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "pages": "pp. 6–8",
+        "note": "Measure default versus the whole family removed."
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "pages": "pp. 4–9",
+        "note": "Accumulate the timed gap and preserve separate proof measures."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Decompose root latency before crediting a first-solution improvement.",
+      "Keep the event stream to rescore at different horizons.",
+      "Test both zero and sign reversal explicitly.",
+      "Replay the old gap, then update and close the final interval.",
+      "Report raw pairs and denominators. Treat the virtual envelope as an offline comparison.",
+      "Credit who supplied the logs independently of who measured them.",
+      "Show a reversal between metrics.",
+      "Keep timing, quality and proof outcomes distinct."
+    ],
+    "coauthors": "None",
+    "quotes": [
+      {
+        "text": "the primal integral favors finding good solutions early",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "R004",
+    "year": "2017",
+    "title": "Four good reasons to use an Interior Point solver within a MIP solver",
+    "read_level": "full",
+    "contribution": "Guide a scarce first-feasibility search with a full-region analytic center and charge its computation across several consumers (pp. 4–7).",
+    "problem_entry": "A simplex vertex and a central point suggest different moves. Simultaneously fixing every near-bound binary can leave no feasible assignment (pp. 4–6).",
+    "key_idea": "Use the center as a soft preference with a few tentative near-bound fixings in a work-limited auxiliary MIP. Reserve this expensive use for hard first feasibility (p. 6).",
+    "assumptions": "Distinguish the whole relaxation’s center from the point on its optimal face. The latter can be available when barrier finishes even if another method wins before crossover. The former is the guide in Section 4. A heuristic hint carries weaker requirements than a deduction valid on the full region (pp. 4–7).",
+    "proof_devices": [
+      "The period Xpress account runs primal and dual simplex in one thread apiece, barrier with crossover on the remainder, stopping at LP optimality. This is a separate mechanism from computing the whole-region center (pp. 4–5).",
+      "Use a surrogate objective favoring binaries according to center proximity, set a few tentative bounds and strictly limit the second solve. It discards the original objective for that search. The child can approach the size of the parent. No exact scoring formula or numeric work cap here (p. 6).",
+      "The other applications include presolve and a top-of-tree branch preference for extreme dual degeneracy. Share the center cost across consumers. Other interior points are suggested as possible guides for branching or search. Do not promote approximate proximity to a presolve certificate (pp. 5–7)."
+    ],
+    "experiments": "The report separates 36% initial LP improvement, roughly 4% first MIP solution and 2% overall on MIPLIB for concurrency. Reduced costs from barrier are neutral in the reported experiment (p. 5). It reports 40% overall speedup on Mittelmann’s Feasibility benchmark, driven by a few sole hits before timeout. The bundle reports 10% proof speedup, three more solved MIPLIB 2010 cases, 6% fewer nodes and 9% lower primal-dual integral. The latter compares both bounds. These effects are neither additive nor all attributable to this heuristic (pp. 6–7).",
+    "positioning": "The authors contrast soft preferences with recursive central rounding, and identify related work on proximity search (pp. 6, 8).",
+    "writing": "Separate cost and incremental value of each use before arguing for shared acquisition (pp. 4–7).",
+    "limits_future": "Benchmark claims lack the run manifest needed for reproduction. The 2017 paper gives no license to infer a current proprietary trigger from the published effects (pp. 4–7).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "variant",
+        "pages": "pp. 5–6",
+        "note": "The point can guide a soft search too."
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "pages": "pp. 6–7",
+        "note": "Limit a costly child and account for a shared setup."
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "pages": "pp. 5–7",
+        "note": "Consumer effects and combined effect have different denominators."
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "pages": "pp. 5–7",
+        "note": "First feasible, proof and primal-dual area are distinct."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Check whether every preferred value can coexist.",
+      "Apply hints in a disposable copy.",
+      "Tag point provenance and proof scope.",
+      "Charge generation once and count every use.",
+      "Break out sole hits before interpreting a percentage.",
+      "Compare against direct rounding of the same point.",
+      "Compare producer alone, consumers separately and bundle.",
+      "Report absent settings as unknown."
+    ],
+    "coauthors": "Michael Perregaard, Csaba Mészáros",
+    "quotes": [
+      {
+        "text": "MIP solve with strict working limits",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "D001",
+    "year": "2021",
+    "title": "Learning To Scale Mixed-Integer Programs",
+    "read_level": "full",
+    "contribution": "Use a numerical-risk label to pick between two scalings and withhold speed results where the runs are inconsistent (pp. 2–7).",
+    "problem_entry": "Wrong early cutoffs can mimic speed. A feasible point in the presolved space may violate original constraints. Even a correct incumbent can conceal an unjustified proof if numerics close the gap too early (pp. 1–3).",
+    "key_idea": "Learn the difference in square roots of the attention levels for Curtis–Reid versus standard scaling. Use a conservative switching threshold, then evaluate actual numerical outcomes (pp. 3–7).",
+    "assumptions": "This account of Xpress 8.9 concerns LP and MIP scaling. It uses powers of two and leaves integer columns unscaled. The two scalings have different costs. Always using Curtis–Reid reportedly costs about 2–3% on average (pp. 1–2, 6).",
+    "proof_devices": [
+      "At optimal node LPs classify basis condition numbers in four successive bins separated by 10⁷, 10¹⁰, 10¹⁴. Attention weights the bin frequencies by 0, 0.01, 0.3, 1 in that order. Treat as a risk indicator. Record dual and primal failures, singular refactorizations, original-space issues and inconsistencies separately (pp. 2–3, 6–7).",
+      "Calculate differences of post-presolve log ranges for nonzero matrix coefficients, objective and RHS, including finite bounds for RHS and assigning zero to an all-zero component. Unpresolved features did worse. Predict the transformed difference, switch to Curtis–Reid below or at threshold. The text gives a linear training-grid threshold −0.05 and a final implementation threshold −0.054 (pp. 3–5).",
+      "The forest reduces test regression MSE to 0.014 against roughly 0.030. On records with at least one nonzero attention value, the reported test means after actual classification are 0.089 versus 0.090, oracle 0.087. The authors choose the smaller, interpretable linear model (p. 5)."
+    ],
+    "experiments": "Offline set 1,199 public and customer models by three permutation seeds with both scalings. Filtering 362 pairs without usable measurements leaves 3,235. Random split 1,941/1,294 explicitly allows the same problem on both sides with different seeds (p. 4). One-hour evaluations use three seeds. LP 348 problems up to 8 threads, MIP 1,100 benchmark and 619 numerically challenging problems up to 20 threads. Most summaries are shifted geometric means with shift 1. Inconsistencies count problems. Dense condition measurements on the challenging set cost about 10% (pp. 6–7). Table 1 standard versus automatic LP times 157.9/151.3 s, MIP benchmark 28.7/28.5 s with 109/112 nodes. Challenging MIPs show 57/40 inconsistent problems and 1,575/1,974 nodes. Authors suppress the challenging time comparison given inconsistent outcomes. These are raw pairs, avoiding ambiguity over percentage denominators (pp. 6–7).",
+    "positioning": "Credit the earlier CPLEX attention metric and the danger of optimizing a false success. The label is for scaling. It does not assign credit to a primal scheduler (pp. 2–4).",
+    "writing": "Show a difference in proxy fit that almost vanishes when evaluating the induced decision. Publish both numerical and performance outcomes (pp. 5–7).",
+    "limits_future": "The authors discuss tolerance-dependent disagreements. The study includes nonpublic problems and a non-disjoint split by model, so generalization to unseen model families needs separate testing (pp. 3–4, 6–7).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "pages": "pp. 3–6",
+        "note": "Use a conservative gate for an expensive intervention."
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "pages": "pp. 4–7",
+        "note": "Evaluate the deployed decision beside the regression metric."
+      },
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "pages": "pp. 2–3, 6–7",
+        "note": "Investigate contradictory answers before rewarding time."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Verify the returned point and the reason the solver stopped.",
+      "Gate performance claims on credible answers.",
+      "Keep the decision stage and solver version explicit.",
+      "Compare decision outcomes with the loss used to train.",
+      "Pair permutations, group by original model, price diagnostic overhead.",
+      "Treat transfer to heuristic selection as a new hypothesis.",
+      "Include both raw pairs and failure counts.",
+      "Investigate disputes before ranking speed."
+    ],
+    "coauthors": "Gregor Hendel",
+    "quotes": [
+      {
+        "text": "we do not report time results",
+        "page": 7
+      }
+    ]
+  }
+]

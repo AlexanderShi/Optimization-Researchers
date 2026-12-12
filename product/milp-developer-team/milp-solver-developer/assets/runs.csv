@@ -1,0 +1,13 @@
+instance,seed,arm,group,limit_s,status,seconds,nodes,sense,primal,dual,check,lp_iterations,reference
+fast,0,base,target,60,optimal,20,123,min,100,100,ok,500,100
+fast,0,test,target,60,optimal,10,80,min,100,100,ok,320,100
+fast,1,base,target,60,optimal,20,120,min,100,100,ok,512,100
+fast,1,test,target,60,optimal,11,77,min,100,100,ok,311,100
+edge,0,base,other,60,optimal,55,1000,max,8,8,ok,4217,8
+edge,0,test,other,60,timeout,60,850,max,7,9,ok,4572,8
+edge,1,base,other,60,optimal,55,1000,max,8,8,ok,4217,8
+edge,1,test,other,60,optimal,56,1000,max,8,8,ok,4217,8
+hard,0,base,other,60,timeout,60,1101,min,,-3,none,8324,0
+hard,0,test,other,60,timeout,60,820,min,4,-1,ok,8358,0
+hard,1,base,other,60,timeout,60,1101,min,,-3,none,8324,0
+hard,1,test,other,60,timeout,60,830,min,5,-2,ok,8251,0

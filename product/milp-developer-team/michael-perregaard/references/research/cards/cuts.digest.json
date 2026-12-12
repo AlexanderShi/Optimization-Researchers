@@ -1,0 +1,173 @@
+[
+  {
+    "id": "R001",
+    "year": "1997",
+    "title": "Enhancements of Lift-and-Project Cuts",
+    "read_level": "partial",
+    "contribution": "In a controlled separator swap, recovering many more rows can lower the final LP bound and reduce nodes without saving time.",
+    "problem_entry": "Obtaining the first deep cut from a disjunction already costs an LP. Can a set produced for the same disjunction amortize that cost (p. 1)?",
+    "key_idea": "Follow adjacent bases in the cut generating LP (CGLP), or repeatedly separate a working relaxation whose minimizer moves. The first exploits a tight face. The second changes the target after adding a violated cut (pp. 9–11).",
+    "assumptions": "The reduced-space experiment uses a mixed binary model, valid source rows and lifting back to the original coordinates (pp. 4–7). Bounding the cut RHS alone can leave the separation problem unbounded. Normalization 4 controls the nonnegative multipliers together (p. 6). For the experiment rank fractional binaries by min(x, 1−x), partition into groups of one to three and solve the 2^|J| possible bound patterns on the same LP with reoptimization (pp. 12, 14).",
+    "proof_devices": [
+      "In the pivot procedure use depth-first traversal of productive columns, undo each pivot on return, and account for degeneracy and different solutions mapping to a proportional cut (pp. 9–10, 14). In the iterative procedure minimize α·x−β in the CGLP at the new LP point, append the separating inequality, reoptimize and repeat (pp. 10–11). Dominance by combinations was checked before lifting. The author suggests a subspace dominance relation can disappear on lifting (pp. 14–15). Alternative starts blend the original point with term optima and can return the same cut. The parallelism screen uses an angle near 5.7 degrees, but the inequality glyph is damaged (pp. 15–17). Compare S1, using the LP point and a best disjunctive optimum, with S2, taking account of all the term optima, and the full space. The five-iteration comparison drops cuts with basic slack at the end (pp. 17–18). A common minimal subspace avoids repeated setup. Limiting rows to those tight at a reference LP or disjunctive optimum while retaining bounds is a separate restriction (pp. 18–21)."
+    ],
+    "experiments": "Only the separator changed in MIPO 0.91 on an HP Apollo 720. The exploratory preprocessed MIPLIB runs used 1,000 seconds, separation once per eight nodes, up to 40 most fractional binaries and strengthening unless stated otherwise (p. 12). Table 2, one binary, depth 0 to 1, shows BM23 going from 6 to 142 cuts found and 21.11 to 21.04 in lower bound. FXCH3 goes from 17 to 85 and 156.78 to 156.36 (pp. 14–15). Table 5, two binaries on FXCH3, gives S1 41 variables and 63%, S2 49 and 98%, full 282 and 100% of the LP-to-disjunction gap. This denominator differs from a global integer gap (pp. 17–18). The experiments distinguish a 5,000-iteration inner CGLP limit, five outer rounds and numerical failures (pp. 18–20). Table 10 uses 2,000 seconds, one binary, normalization 4 and the same one-in-eight frequency. Compare the common one-round baseline against common five, separate iterative five, multistart depth-one pivots and plain branch-and-bound. P0201 baseline 445 nodes in 283.86 seconds, separate iterative 191 in 625.34, pivot 265 in 278.87. P0291 baseline 73 in 8.57, pivot 39 in 14.01. P2756 baseline 581 in 1,712.68, common five 551 in 1,839.40, two alternative runs unfinished. TSP43 baseline 565 in 657.67, common five 105 in 132.98. Parentheses indicate bounds and the table marks inner limits, instability and nontermination separately (pp. 21–22).",
+    "positioning": "The comparator is the original single-round lift-and-project approach implemented through the common subspace. Plain tree search answers a second question about the whole cutting component (pp. 21–22).",
+    "writing": "The discussion explains the disappointing return through cut handling and where the experiment spent its pivot work. The code used an LP solver to perform the pivots (pp. 23–24).",
+    "limits_future": "The pivot approach produced roughly five times as many rows as the iterative alternative, with corresponding management cost. Computing depth-one rows directly and changing frequency or search depth are proposals for a new experiment (pp. 23–24).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Track lifted quality against the original point.",
+        "pages": "pp. 14–18"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Run the full tree at the same frequency.",
+        "pages": "pp. 21–24"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Reuse a common subspace or recompute from term optima.",
+        "pages": "pp. 14, 17–21"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Audit dominance twice",
+        "evidence": "Discarding before lifting can harm the final bound.",
+        "pages": "pp. 14–15"
+      }
+    ],
+    "transferable": [
+      "Start a cost log before the first cut, then record the marginal cost of each extra round.",
+      "Record both the basis space traversed and whether the point being separated changes.",
+      "Distinguish original bounds from branch fixings, plus the outer round cap from every individual LP limit.",
+      "Preserve discarded candidate IDs and rerun the filter on the final lifted coefficients before blaming the separator.",
+      "Keep an instance-level counterexample for every aggregate recommendation.",
+      "Include both an incumbent implementation and an off switch in the baseline design.",
+      "Describe an implementation artifact that might change the result before promoting a mathematical conclusion.",
+      "Make a direct depth-one implementation compete with the same accepted rows and measure end-to-end time."
+    ],
+    "coauthors": "none",
+    "quotes": [
+      {
+        "text": "it is not worth the extra effort",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "D008",
+    "year": "2002",
+    "title": "Lift-and-project for Mixed 0-1 programming: recent progress",
+    "read_level": "partial",
+    "contribution": "A tableau seed reduces the multiplier search, while adjacent LP solutions change the separator objective to obtain additional rows.",
+    "problem_entry": "Having a cut generator leaves two expensive choices. How much of its LP must be solved, and how to extract several useful cuts per split (TR pp. 23–27)?",
+    "key_idea": "Build a starting solution from a fractional tableau row. Price the two multiplier families and restrict the nonbasic candidates. To diversify, move to an adjacent original LP point and solve a new separation objective (TR pp. 23–27).",
+    "assumptions": "With Ax ≥ b, nonnegative variables and fractional binary x_j use x_j ≤ 0 or x_j ≥ 1. In the shortened model choose nonnegative u,v,u₀,v₀, sum all these multipliers to one in normalization (iii), set β = ub = vb + v₀ and minimize α·x̄−β. Use α_h = max(u a_h, v a_h) for h ≠ j and α_j = max(u a_j−u₀, v a_j+v₀), with a_h the h-th column. A restriction keeps fractional binaries and positive continuous coordinates. Lifting an omitted zero coordinate uses the same maximum. That guarantee does not imply equality to a full-space optimum. Bounding the RHS alone can fail. A bounded objective for nonnegative x̄ gives no automatic facet guarantee (TR pp. 14–17, 19–20).",
+    "proof_devices": [
+      "Restore the original domain when lifting. To strengthen an eligible other binary h, let m = (v a_h−u a_h)/(u₀+v₀) with positive denominator. Use min(u a_h+u₀ ceil(m), v a_h−v₀ floor(m)) in this convention (TR pp. 16–17, cross-check D009 pp. 4–5). The earlier MIPO loop restores a node LP, brings back tight or violated pooled rows, reoptimizes, then decides whether to separate. After the root it spaces rounds according to average depth, often eight. Filter angles on lifted, strengthened rows, reoptimize and branch. Repeated cutting can flatten progress or introduce numerical trouble (TR pp. 18–19). In the reduced CGLP derivation, start with a tableau of basic structural variables and nonbasic surpluses after suppressing nonbasic structural variables and nonbinding basic surpluses. For split RHS f, equation (7) sets u₀ = 1−f and v₀ = f before scaling. These two sum to one but all multipliers need not. Keep basic columns and screen nonbasic u_i,v_i by negative reduced cost (TR pp. 23–26). Zero reduced costs may lead through severe degeneracy. Forcing a multiplier to zero made little progress. The alternative varies the original LP point by one pivot (TR pp. 26–27)."
+    ],
+    "experiments": "Table 2, 13 hard preprocessed MIPLIB instances, one CGLP per fractional binary, normalization (iii) and no variable-subspace reduction. On p2756 the full and reduced LPs average 1,984 and 313.4 columns, 5.39 and 0.08 pivots, with the same resulting bound 2,880. Bounds differ on p0548 (5,713 to 5,709) and mod010 (6,533 to 6,543). No timing ratio follows (TR pp. 30–31). Table 3 uses the MIPO comparison at matched frequency, single target versus q+1 targets with q capped at half the basic count. Of seven longer cases, five are faster. CPU seconds go from 413 to 113 on c-fat-200-1, from 2,358 to 1,751 on san200-0.9-3 despite 495 to 609 nodes, and from 1,335 to 1,789 on stein45. The 10teams baseline took 1,490 seconds and its alternative reached a time or memory limit (TR pp. 30–32).",
+    "positioning": "The survey separates the earlier MIPO integration from additional attempts to reduce the LP and to diversify cuts. A failed search among alternate optima motivates the latter (TR pp. 18–19, 26–27).",
+    "writing": "Nearly equal overall quality is reported alongside nonidentical per-instance bounds (TR pp. 30–31).",
+    "limits_future": "The reduced search is heuristic. The extra-target table contains gains and a limit hit, and the paper supplies no portable frequency rule (TR pp. 25–27, 30–32).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Hold the split and variable space fixed in a multiplier restriction.",
+        "pages": "TR pp. 23–26, 30–31"
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Price extra targets in a matched tree experiment.",
+        "pages": "TR pp. 30–32"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Move the separator target",
+        "evidence": "An adjacent LP point replaces a search among alternate optima.",
+        "pages": "TR pp. 26–27"
+      }
+    ],
+    "transferable": [
+      "Treat reducing the first LP and changing the objective for a second row as distinct switches.",
+      "Count restricted columns, objective changes, and delivered rows independently.",
+      "Store the exact normalization with the objective and both term certificates.",
+      "Compare a seeded full model against the screened version with identical original columns, bounds and split.",
+      "Separate a bound comparison from a tree timing comparison. Preserve exhausted resources as censored outcomes.",
+      "Identify the failed mechanism before explaining a replacement.",
+      "State the resolution of the equality claim and give the worst visible exception.",
+      "Reject an unpriced extension from one split or one historical solver to a default."
+    ],
+    "coauthors": "Egon Balas",
+    "quotes": [
+      {
+        "text": "These coeﬃcients always yield a valid lifted inequality",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "D009",
+    "year": "2003",
+    "title": "A precise correspondence between lift-and-project cuts, simple disjunctive cuts, and mixed integer gomory cuts for 0-1 programming",
+    "read_level": "partial",
+    "contribution": "The normalized split separation LP can be explored through original tableau pivots, but fewer pivots can still cost more seconds.",
+    "problem_entry": "A first mixed-integer Gomory row is cheap. Is it a starting point for a better cut from the corresponding disjunction (pp. 2–5)?",
+    "key_idea": "Represent a basic normalized CGLP solution by a tableau and a sign partition of the nonbasics. Use the latter representation to compute reduced costs and price candidate pivots without assembling the whole CGLP (pp. 5–9, 16, 18–20).",
+    "assumptions": "The base form uses Ax ≥ b, x ≥ 0 including binary upper bounds. With basic binary k and row x_k + Σ a_kj s_j = f, 0 < f < 1, s_j ≥ 0 covering nonbasic structural variables and slacks, take π_j = max((1−f)a_kj, −f a_kj), RHS f(1−f). For another eligible binary use r = a_kj−floor(a_kj) and min((1−f)r, f(1−r)) instead. Equation (10) includes the identity-row multipliers in the normalization, unlike the shortened presentation (pp. 2–5). Theorems 4A and 4B concern nonsingular tableau bases, the fractional split, and the associated CGLP bases with basic α,β and positive split multipliers. A zero coefficient can change the basis choice without changing the row (pp. 5–9).",
+    "proof_devices": [
+      "At each basis use its current nonbasic set J and the fixed original LP optimum (x̄,s̄) expressed in those coordinates. Let f = a_k0. For a row i ≠ k, put negative a_kj in M1, positive in M2. Assign a zero to M1 if a_ij > 0 for the u price, or if a_ij < 0 for the v price, otherwise M2. With d = Σ_M2 a_ij−Σ_M1 a_ij and σ = (Σ_M2 a_kj s̄_j−f(1−x̄_k))/(1+Σ_J |a_kj|), equation (25) gives r_u = σ(d−1)−Σ_M2 a_ij s̄_j+a_i0(1−x̄_k) and r_v = σ(−d−1)−Σ_M1 a_ij s̄_j+a_i0 x̄_k, with the appropriate partition for each (pp. 16, 20). Choose a row with a negative price. For each nonzero a_iℓ consider γ = −a_kℓ/a_iℓ with positive or negative sign and 0 < f′ = f+γa_i0 < 1. In the composite row the entering coefficient vanishes, the departing variable i has coefficient γ, and J has a_kj+γa_ij. Score the simple unstrengthened cut at (x̄_i,s̄_J) with its signed margin divided by 1+|γ|+Σ_J |a_kj+γa_ij|. The most negative of the two sign searches wins, then pivot and reprice. The working basis may lose LP feasibility (pp. 18–21). Step 5 assigns different powers of a small ε to zero entries, retries and removes perturbations before generating a cut. The implementation omits this slow step. Passing the tried partitions alone cannot certify global optimality (pp. 20–21)."
+    ],
+    "experiments": "Table 1 uses 20 selected MIPLIB cases screened for individual CGLPs solvable within 2,000 iterations. This was a selection rule. One root round per fractional binary compared custom C implicit pivots and equivalently seeded explicit CGLPs with CPLEX 6.5 preprocessing and LP solves on a Sun Ultra 60, 360 MHz UltraSPARC-II and 512 MB. The reported average pivot advantage was about seven to eightfold. On p2756 with 63 cuts, implicit versus explicit yielded 55 versus 12,231 pivots, 1.96 versus 60.55 seconds, bounds 2,933.11 versus 2,915.78. On genova6xs the figures were 4,621 versus 37,794, 152.04 versus 87.05 and 10,220 for both. On stein45 they were 830 versus 4,783, 3.88 versus 1.48 and 18.83 versus 18.99. Seven cases favored each method on bound (pp. 21–23). The altered stein15 objective Σ j x_j breaks symmetry, LP 35 and integer optimum 45. In round one the five initial mixed-integer Gomory cuts reach 39, five improved rows reach 41.41, and all 17 initial and intermediate rows give the same solution as the final five. After ten rounds the bounds are 42.73 and 44.85 (pp. 23–25).",
+    "positioning": "The equivalence connects three named families within this binary split formulation. It does not license a general multi-term claim (pp. 2–9).",
+    "writing": "A small, deliberately modified instance follows the wider comparison and makes an otherwise hidden cost question testable (pp. 21–25).",
+    "limits_future": "The measured root results leave the net cost in a full tree open. Omitting the perturbation also narrows the optimization claim (pp. 20–25).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "note": "Represent the same normalized split through tableau or explicit LP.",
+        "pages": "pp. 3–9, 16, 18–23"
+      },
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "The implementation test ends at root cuts.",
+        "pages": "pp. 21–25"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Score against the initial point",
+        "evidence": "Carry the optimum through changes of basis.",
+        "pages": "pp. 16, 18–21"
+      }
+    ],
+    "transferable": [
+      "Match the same row, split, target and normalization before comparing algorithms.",
+      "Write the map in both directions and list where several representations produce the same row.",
+      "Exercise a negative fractional coefficient, an exact zero and a continuous column in the same test.",
+      "Retain the original point independently of the moving tableau. Use the normalized margin to replay one pivot before adding strengthening.",
+      "Pair original and improved rows at the same point, then measure the solver with only final rows and with every intermediate one.",
+      "Keep the eligibility statement attached to a theorem when turning it into a separator.",
+      "Publish any objective change with the instance ID and give both initial and final sets.",
+      "Reserve an end-to-end decision for a separate tree experiment."
+    ],
+    "coauthors": "Egon Balas",
+    "quotes": [
+      {
+        "text": "in practice we run it without step 5",
+        "page": 21
+      }
+    ]
+  }
+]

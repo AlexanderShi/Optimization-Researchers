@@ -76,6 +76,7 @@ Questions for the user (at most two, each with the default assumed) come after t
 | "No feasible solution" "The incumbent is poor or comes late" | Workflow A step 1, then B | What the stock pump and neighbourhoods already do (Misreading 2), then M6, H2, judged by M3. Local branching and proximity search need binaries and an incumbent (M6 limitations) |
 | "How do I attack it?" "No idea yet" | Workflow B: Generating the idea | M6, M1, H1-H3 |
 | "How do I design the experiment?" "Which baseline?" | Workflow C: Designing the experiment | M4, M3 |
+| A new separator helps on some seeds and stalls on others | [Replay a fixed query and fixed rows](../milp-roundtable/references/replay.md#is-the-separator-weak-or-is-the-loop-stale), then use C and D. Keep the live patch, shadow-mode overhead and perturbation controls separate. | M2–M4. The replay is a proposed control. |
 | "The cut loop tails off" "Benders converges slowly" (code is new) | Workflow D: Executing and debugging | M2, H10, M1 step 5 |
 | "Is this result good?" "Review these tables" (theirs or a paper's) | Workflow E plus the swap test | M3, M4 steps 1-7, H7, H12; for a review, list each flaw with the step it fails, not a verdict |
 | "Review my prose or talk" | Workflow F: Writing and presenting | H7, H8 |
