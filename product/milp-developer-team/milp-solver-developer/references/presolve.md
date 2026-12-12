@@ -18,6 +18,8 @@ The [example](../assets/presolve.json) minimizes x + 2y + 5 with x + y = 2, inte
 - For an ordinary optimization requiring only one optimum, test a copy with `preserve` set to `one_optimum` on that step. It passes. Do not silently weaken the user's contract.
 - Replace 7 with 5 in the first reduced objective. The first error now moves to `substitute_x`. Inspect the constant contribution before blaming the fixing.
 
+A different fault can escape **both** optimum checks. Minimize 3x + 2y + 1 with 2x + y = 4 and integer x,y in [0,2]. Naive substitution leaves y in {0,1,2} with cost 7 + y/2. At y = 1 both objective calculations give 15/2, but the lift gives x = 3/2. The unique optimum is unchanged. Preserve the parity restriction, for example by using binary t with y = 2t, x = 2 − t and cost 7 + t. Otherwise keep the original equation.
+
 ## Export an isolated trace
 
 The input is a JSON object with `sense` (min or max), `original` and nonempty chronological `steps`. Use exact decimals or quoted fractions. Extract both models and the actual inverse from the implementation. Independently recompute what the substitution should produce. For x = d + w·y, a term a x contributes a w to coefficients, subtracts a d from each finite row side and adds a d to the objective constant when a is the objective coefficient. Carry x's bounds and integrality through the substitution.

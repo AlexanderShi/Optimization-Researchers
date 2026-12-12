@@ -63,6 +63,25 @@ class Replay(unittest.TestCase):
         self.assertEqual((bad["reason"], bad["previous_cost"], bad["reduced_cost"]),
                          ("objective mismatch", "7", "8"))
 
+    def test_divisibility_can_fail_with_identical_optima(self):
+        self.p["original"] = {
+            "variables": {"x": [0, 2], "y": [0, 2]},
+            "rows": {"eq": {"a": {"x": 2, "y": 1}, "lhs": 4, "rhs": 4}},
+            "objective": {"a": {"x": 3, "y": 2}, "offset": 1},
+        }
+        step = {"id": "eliminate", "preserve": "one_optimum",
+                "model": {"variables": {"y": [0, 2]}, "rows": {}, "objective": {"a": {"y": "1/2"}, "offset": 7}},
+                "lift": {"x": {"a": {"y": "-1/2"}, "offset": 2}, "y": {"a": {"y": 1}, "offset": 0}}}
+        self.p["steps"] = [step]
+        report = self.run_case("presolve", self.p, 1)["steps"][0]
+        self.assertTrue(report["equal_optimum"])
+        self.assertEqual(report["missing_optima"], 0)
+        self.assertEqual(report["first_bad_lift"]["lifted"]["x"], "3/2")
+        step["preserve"] = "all_feasible"
+        step["model"] = {"variables": {"t": [0, 1]}, "rows": {}, "objective": {"a": {"t": 1}, "offset": 7}}
+        step["lift"] = {"x": {"a": {"t": -1}, "offset": 2}, "y": {"a": {"t": 2}, "offset": 0}}
+        self.run_case("presolve", self.p, 0)
+
     def test_empty_models(self):
         small = {"variables": {}, "rows": {}, "objective": {"a": {}, "offset": "1/3"}}
         data = {"sense": "min", "original": small,

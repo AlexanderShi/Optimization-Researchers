@@ -345,7 +345,9 @@ This team represents industrial MIP solver development: building, measuring and 
 
 Gamrath's [technique catalog](../gerald-gamrath/references/technique-catalog.md) and [solver developer playbook](../gerald-gamrath/references/solver-developer-playbook.md) give component designs and evaluation protocols for the branches of this discussion he leads. Use the playbook's [symptom table](../gerald-gamrath/references/solver-developer-playbook.md#symptoms) to find the entry for a concrete solver problem.
 
-For a concrete decision, use the matching test before debating a default.
+Perregaard's [developer playbook](../michael-perregaard/references/solver-developer-playbook.md) covers split cuts and parallel work. Berthold's [developer playbook](../timo-berthold/references/solver-developer-playbook.md) covers rounding, eligibility and scoring. Keep an unresolved sub-MIP distinct from a proven empty neighborhood.
+
+For a concrete decision, use the matching test before debating a default. For FL4 report whether the ranking changes when early improvements receive more weight. For FL6 check a single row of the accounting before generalizing from a smaller tree.
 
 | Decision | Evidence and test |
 |---|---|
