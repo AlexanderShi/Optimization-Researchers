@@ -23,3 +23,26 @@ Moved verbatim from references/solver-developer-playbook.md (TB); later edits ar
 
 **Not in the record** — How the gain splits among the changes; the probing extensions' effect.
 
+### 2.2 Replaying a node selector
+
+**What and when** — *Thesis setup and survey.* In a minimization tree with deferred LP evaluation, a newly queued child may have only an inherited or strong-branching lower bound. Its estimate predicts the quality of a reachable integer solution. Selecting successive children can save basis and factorization work [H012 pp. 42–44].
+
+**Build the trace** — *Inferred.* At node creation save the parent, depth, bound and provenance, estimate, pseudocost state and tie key. At selection distinguish three events.
+
+| Event | Thesis setup | Replay question |
+|---|---|---|
+| Return to the open queue | Best estimate, with best bound every tenth post-plunge selection [H012 p. 45] | Does the counter advance only on such selections? Record it before and after each event. |
+| Continue or end a plunge | The survey describes limits on length and a gap test in Achterberg’s approach [H012 p. 45] | Which eligibility or stopping test fired? Keep the same child order while changing this test. |
+| Pick a child | The reported rule combines movement relative to the root with inference history by product [H012 p. 46] | Does changing child preference alone alter the start of the next plunge? |
+
+**Regression** — *Inferred.* Queue A and B with certified bounds 3 and 4 and estimates 9 and 6. Best bound selects A. Best estimate selects B. Change the pseudocosts so A would now score 5. Under the thesis’s creation-time convention [H012 p. 45], the stored 9 persists. A live rescore implements a different policy. Snapshot both scores, keep the bound separate, and compare the first divergent selection before comparing whole trees.
+
+**What to measure** — *Inferred.* Hold branch generation and ties fixed for that replay. Then compare the full policies by time to first incumbent, bound trajectory, open-node peak, parent-to-child transitions, LP iterations and refactorizations. A smaller tree can cost more per node. The thesis describes these controls in a survey and uses a hybrid. It provides no isolated speedup for refreshing estimates in this setup [H012 pp. 43–46]. Verify the event counter and update policy in the target revision.
+
+### 2.3 When a heuristic search would close a real node
+
+**Scope** — *Survey.* A learned deletion rule can discard the branch containing an optimum, even if its ranking works well [H012 p. 47]. In the restrict-and-relax search of Guzelsoy and collaborators, extra binary fixings speed up LPs. They can also make the LP value invalid as a bound on the entire node. Branching restrictions stay in force. Limiting the work to undo extra fixings can turn the procedure into a heuristic [H012 p. 51]. These are examples reviewed by Gamrath.
+
+**Counterexample** — *Local construction.* Minimize `x + 2y` with binary variables. A genuine branch sets `y = 0`. The incumbent `(1,0)` costs 1. Temporarily fix `x = 1`. The restricted minimum equals the cutoff, yet restoring `x` admits `(0,0)` with value 0. For the infeasible variant add `x ≤ y` and take the feasible incumbent `(0,1)`. The restricted node is infeasible and the restored node still contains the optimum.
+
+**Test it** — *Inferred.* Give every bound change an owner and lifetime. On a proposed cutoff, require a bound or infeasibility proof for the whole real node. Without one, roll back the heuristic restrictions and dependent inferences, retain valid branch bounds and re-solve. On interruption keep the real node open under its last valid bound. A feasible point can still be submitted after original-space checks. Test a learned ranker first with deletion disabled. Log how many of its proposed deletions would have removed the known witness.

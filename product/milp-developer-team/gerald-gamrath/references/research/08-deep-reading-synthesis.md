@@ -1,5 +1,16 @@
 # Gerald Gamrath · Deep-reading synthesis (08)
 
+## 2026-12-12 · Extension to the doctoral thesis reading
+
+Read §§1.4–1.5 and checked Table B.1 in [H012 pp. 42–51, 265–269]. The single thesis card in b02 remains partial. Counts below are unchanged. The prior unread list now excludes those sections and that table.
+
+Method 1 gains a per-instance check. The thesis’s 153-instance experiment uses separate shifted means [H012 pp. 65–67]. Two appendix rows reverse the apparent advantage after charging the strong-branching reductions and cutoffs [H012 pp. 267–268]. The correction must precede the mean. The appendix cannot supply exact arithmetic for all rows because some values are shortened [H012 p. 265].
+
+The thesis describes creation-time estimates and interleaved post-plunge node choice, separately from the rule that chooses between children [H012 pp. 44–46]. Its survey also identifies ways to lose completeness through learned pruning or incomplete reversal of extra fixings [H012 pp. 47, 51]. EP14–16 turn these into tests. No authorship of the surveyed rules or new personal method is inferred.
+
+## Original synthesis
+
+
 > Synthesis of all 32 card entries on 26 works in `cards/` (index: `07-paper-cards.md`), written 2026-12-05 for the team-synthesize stage (T3.6). This is the first round of this note. It proposes a conservative update of `SKILL.md` under the house rules (paper-reading-card.md §3; research-extraction-framework.md §3 and §11): only add; mark contradictions instead of deleting; existing methods get evidence, not duplicates; a new core method needs at least three distinct works read in full or in part plus the four-way validation; updates that add no explanatory power are rejected. `SKILL.md` itself is not edited here.
 >
 > **Citation form.** `[D004 p. 5]` is the `[[page N]]` page of the file listed for that ID in `../sources/papers/INDEX.md`. The round-3 cards read ZIB-Report versions and cite them with the version word: `[D003 TR p. 5]`, `[D006 TR p. 16]`, `[D009 TR p. 6]`, `[H004 TR p. 13]`; the round-1 card for D007 also cites its report as `[D007 TR p. 11]`; the round-1 cards for D010, H009 and H010 cite bare pages of their report files. Both forms are kept as the cards give them. The six abstract cards of batch a2-01 are superseded by the full-text cards in c3-01 and c3-02; an abstract is cited by ID only, e.g. `[D006] (abstract)`. File pages differ from the printed pages that SKILL.md's source keys use: §1 gives each file's offset and §3.3 maps the keys. Quotation marks enclose only text that a card copied verbatim from a work (its Quotes list, checked by `verify_card_quotes.py`); wording of SKILL.md and text proposed here are set in italics.
@@ -464,7 +475,7 @@ The pattern: a sole-authored start (GCG, then strong branching), stable small te
 
 - **Works without an open text.** None among the research works: all 26 have a full or partial card. The 19 talk rows (2010–2024) have no transcript and no card, among them the MIP Workshop 2024 talk on COPT presolve; the OR 2021, EURO 2022 and ICIAM 2023 abstracts are not on the work list. The COPT years therefore rest on nothing in the cards: what changed inside COPT, its defaults, test sets and his role stay unknown here.
 - **Versions.** The published versions of D001, D002, D003, D005, D006, D007, D008, D009 (the 6-page proceedings paper and the revised report), D010, H004, H009 and D013 were not read; their page citations refer to the files of §1, and a journal page needs the offset.
-- **Parts not read.** Most of thesis chapter 1, its bibliography and the appendix tables beyond their openings [H012 pp. 5–8, 253, 265]; the diploma thesis's detailed tables [H001 pp. 153–154]; the sections of the 8.0 report beyond those skimmed for its card [H013 pp. 1–6, 11–13, 16, 70–75, 81–83, 113–114]; the multi-aggregation paper's separate instance appendix [D005 p. 10]; appendix rows skimmed in D003, D006, H003 and D009.
+- **Parts not read.** Parts of thesis chapter 1, most of its bibliography and the appendix tables beyond their openings other than B.1 [H012 pp. 5–8, 253, 265–269]; the diploma thesis's detailed tables [H001 pp. 153–154]; the sections of the 8.0 report beyond those skimmed for its card [H013 pp. 1–6, 11–13, 16, 70–75, 81–83, 113–114]; the multi-aggregation paper's separate instance appendix [D005 p. 10]; appendix rows skimmed in D003, D006, H003 and D009.
 - **Divisions of labour.** No split is stated in D005, D006, D010, H004, H009, H010 or D011 beyond their bylines; the release reports name his code only by component (§9).
 - **Variability.** His 2012 report and the co-signed 2013 and 2015 reports state no seed or permutation replications [D003 TR pp. 5, 7, 11; D006 TR pp. 16, 23; H004 TR pp. 11–14]; their effect sizes carry no stated variance.
 - **Spoken voice.** No talk is transcribed; his voice on the cards is written only.

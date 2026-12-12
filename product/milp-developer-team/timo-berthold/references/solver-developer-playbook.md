@@ -1,6 +1,6 @@
 # Timo Berthold · Solver developer playbook
 
-> 2026-12-12 · Targeted engineering pass on two theses, four reports, a conference paper and a preprint. Five full readings and three partial readings. No talk, deck or patent evidence. The [card key](research/09-evidence-ledger.md#card-key) resolves IDs and file pages. *Stated* identifies a solo account, *co-signed* a joint publication, *practice* a reported implementation or comparison and *inferred* an editorial test or qualification. The [research methods](../SKILL.md#core-research-methods) decide whether to adopt a change. This file gives the construction and failure evidence.
+> 2026-12-12 · Targeted engineering pass on two theses, six reports, a conference paper and four preprints. Nine full readings and four partial readings. No talk, deck or patent evidence. The [card key](research/09-evidence-ledger.md#card-key) resolves IDs and file pages. *Stated* identifies a solo account, *co-signed* a joint publication, *practice* a reported implementation or comparison and *inferred* an editorial test or qualification. The [research methods](../SKILL.md#core-research-methods) decide whether to adopt a change. This file gives the construction and failure evidence.
 
 ## How to use this playbook
 
@@ -9,6 +9,8 @@
 - For a first incumbent choose [pre-root propagation](#pre-root), [rounding and diving](#dives), [the pump](#pump) or [a center-guided start](#center) by what information is already available.
 - Separate [a diagnostic RENS solve](#rens) from [a scheduled call](#budget). Use [incumbent neighborhoods](#improve) once their input exists.
 - For repair across workers open [the portfolio](#workers). For claims about performance start with [incumbent trajectories](#integral) and [reliability](#numerics).
+- For a stalled pump use [multiple references](#multi-pump). For a child returning both solutions and conflicts use [local Rapid Learning](#local-learning).
+- For early quality use [the confined integral](#confined). For tree separation use [the decision after root](#tree-cuts). For a contradiction that vanishes on aggregation use [reason reduction](#cut-conflicts).
 - For an unexplained failure, start with [the symptom table](#symptoms). Read the cost and the negative case before proposing a default.
 - Each **Test it** is an inferred experiment linked to a named skill method. **Not in the record** means absent from the cited public material reviewed here. Recheck the target revision for production behavior.
 
@@ -97,6 +99,26 @@
 
 **Not in the record** — Exact trigger, coefficients, near-bound tolerance, numerical work cap, complete benchmark manifest or current closed implementation [R004 pp. 4–7].
 
+<a id="multi-pump"></a>
+### 2.4 Separate pump projection, scaling and multi-reference RENS
+
+**What and when** — *Co-signed.* A pump has two histories. Integer targets can violate the LP, while LP-feasible points can be fractional [R008 pp. 4–5]. Use them for different jobs.
+
+**Build it**
+
+1. For projection in Stages 1–2, minimize a weighted sum of individual L1 distances over the active integer coordinates, optionally blended with the original objective. Keep a separate absolute-distance term for each interior target and coordinate. Averaging targets first can yield a fractional target [R008 pp. 5–6, 8–9]. The authors consider weights 0.5, 0.25, 0.125 for the current target and two earlier ones with small total constraint violation [R008 p. 9].
+2. A repeat can trigger reweighting, or one iteration with just the current target before restarting [R008 p. 9]. For the separate scaling trial, equation (9) multiplies the original objective by `α × distance(previous LP, current target) / abs(previous LP objective)`, with distance term weight `1−α` [R008 p. 10]. *Inferred.* If the denominator is numerically zero, use a predeclared finite fallback such as distance alone and count the event.
+3. For mRENS after a stalled pump, select **LP-feasible** points. For integer j intersect the input domain with `[floor(min x_j), ceil(max x_j)]` over those points. Preserve continuous freedom, model rows and original objective. If the initial LP point participates, this contains its RENS box [R008 p. 7].
+4. A successful child skips ordinary Stage 3. On failure charge the child and give Stage 3 only the remaining time. The embedded experiment uses 20 pump iterations and a 500-node limit for each child stage [R008 pp. 10–12].
+
+**What it gained, what it cost** — In the Xpress study with 283 instances and three seeds, 153 instances had no pump hit within the short budget. Among those failures the mRENS chain changed the reported gap from 35.88% to 20.87% and time from 5.54 to 5.78 seconds versus Stage 3 alone. The reported 0.67 seconds times mRENS alone. The means use shift one on the subset solved by at least one comparator [R008 pp. 11–12]. Table 3’s scaling plus mRENS comparison across the full set increased all-seed hits from 256 to 259 and zero-hit cases from 10 to 13 [R008 p. 13].
+
+**Pitfalls and interactions** — The weighted-distance integrality result concerns minimization over unrestricted real space [R008 pp. 8–9]. *Inferred.* Add the relaxation row `x ≥ 0.5` to a one-binary model targeting zero and the nearest LP point is fractional. A broader box can still fail [R008 pp. 7, 12].
+
+**Test it** — *Inferred, Methods 1–3.* With initial coordinate 1.2 and later 3.1, check for [1,2] versus [1,4]. With just the later point the box becomes [3,4]. Preserve original bounds in every case. Freeze the trajectory for this test. Then compare projection changes without enumeration, Stage 3 alone and the fallback chain under one end-to-end budget [R008 pp. 7, 12–14].
+
+**Not in the record** — Equation (9) supplies no zero-denominator policy [R008 p. 10]. A solver-wide proof-time benefit cannot be read off these heuristic tables [R008 pp. 11–14].
+
 ## 3. Restricted solves before or after the first solution
 
 <a id="rens"></a>
@@ -154,6 +176,25 @@
 **Test it** — *Inferred.* Use **Price the restricted solve before launching it** and **Knock out the plugin and its family** to separate budget skips, child costs, finds, parent improvements and proof regressions in off/root/tree runs [H002 pp. 112–116, 123–125].
 
 **Not in the record** — The exact integer rounding rule and minimum launch threshold for the expression on page 112, or a guarantee of the same accounting in another version [H002 p. 112].
+
+<a id="local-learning"></a>
+### 3.3 Local Rapid Learning on a pure integer subproblem
+
+**What and when** — *Co-signed.* A small propagation search can return a solution, conflicts, bound changes and inference history. The joint study targets pure integer problems, including general integers [R005 pp. 3–4, 14, 17].
+
+**Build it**
+
+1. At an eligible node copy its problem to a child. The study disables LP solving and uses depth-first inference branching, value-specific history and one UIP. The child node cap is `min(5000, max(500, parent simplex iterations so far))` [R005 pp. 9–10].
+2. Treat the root as a separate scheduling case. The tested sequence continues at depths 5, 20, 80, 320, … . For the degeneracy strategy, activate when more than 80% of nonbasics are dual degenerate or the variable-to-constraint ratio of the optimal face exceeds 2 [R005 pp. 12–14]. These are study parameters.
+3. Collect conflicts spanning at most 5% of variables and transfer at most ten, favoring short and linearly representable ones [R005 pp. 10, 14]. The child starts with the parent path already in force. Its reasons can omit those assumptions. Attach the resulting bounds and conflicts locally [R005 p. 11]. *Inferred.* Recheck any candidate on the parent model before making it a global incumbent.
+
+**What it gained, what it cost** — SCIP 6.0, 71 pure integer models × five seeds, one hour. The strategy without eligibility checks explored fewer nodes than default (ratio 0.781) but was slower (1.200), solving 299 versus 304 cases. The degeneracy strategy solved 306 with time ratio 0.943. Time and node shifts were 1 and 100 [R005 pp. 14–16]. Switching to the degeneracy baseline, suppressing primal transfer raised time by 9.9%, suppressing conflict transfer by 4.4% [R005 pp. 16–17].
+
+**Pitfalls and interactions** — Node switching incurs costs even after the child returns [R005 p. 11]. A node reduction does not pay for those costs automatically [R005 pp. 15–16].
+
+**Test it** — *Inferred, Methods 2–3.* Give a sibling a feasible witness that violates the child-only deduction. Verify that leaving the subtree restores its bounds and removes that restriction. Then vary transfers individually. Log child work, import size, switching time, propagation, accepted solutions and proof time [R005 pp. 11, 16–17].
+
+**Not in the record** — General lifting of these local conflicts and extension to mixed continuous models were future work [R005 pp. 11, 17].
 
 ## 4. When feasible references exist
 
@@ -260,6 +301,64 @@
 
 **Not in the record** — A validated general heuristic scheduler learned from this scaling label, or a guarantee that a smaller attention score certifies correctness [D001 pp. 2–4, 6–7].
 
+<a id="confined"></a>
+### 6.3 Replay the confined primal integral
+
+**What and when** — *Co-signed.* Use this variant when early improvements have higher value, especially if a heuristic terminates before its comparator. State that preference before inspecting results [R006 pp. 2–6].
+
+**Build it**
+
+1. Keep the [ordinary integral](#integral) trace, reference and horizon T. Pick terminal importance ι strictly between zero and one. Set `α = T / log(ι) < 0`. Time t carries weight `exp(t/α)` [R006 pp. 4–6].
+2. For every interval [a,b) with previous gap g add `g × α × (exp(b/α) − exp(a/α))`. Keep the last gap through T after an early exit. No incumbent through T costs `−α × (1−ι)` [R006 pp. 5–6].
+3. Rescore against the same verified reference. The bound of −α is independent of the time limit only for fixed α. Holding ι fixed while changing T changes α [R006 pp. 5–8].
+
+**What it gained, what it cost** — For a local nonlinear solver on an initial 795 models, with unchanged paths excluded, the report shows enabling MIP cuts changing shifted time from 54.81 to 11.67 seconds and CPI from 10.94 to 16.06. Shift 10, 1800 seconds, ι = 0.1 [R006 pp. 11–13]. This illustrates conflicting objectives. It supplies no permission to use invalid cuts in a global MIP solver.
+
+**Pitfalls and interactions** — *Inferred.* The appendix’s sign-change shortcut disagrees with direct integration [R006 pp. 5–6, 16]. For α = −1, a first negative reference attained at one second after a positive incumbent charges `1−exp(−1)` through that second. [Arithmetic notes](research/09-evidence-ledger.md#corrections) flag a second discrepancy in the example [R006 p. 7].
+
+**Test it** — *Inferred, Method 4.* From this skill run [`python scripts/check_confined_integral.py`](../scripts/check_confined_integral.py) for the ranking reversal and sign change. For a custom trace use `python scripts/check_confined_integral.py --horizon 10 --importance 0.5 --reference 1 --event 1 2 --event 9 1`. Expect PI 5 and CPI about 3.830934 seconds. Use `--sense max` for maximization. Supply only independently checked improving objectives.
+
+**Not in the record** — The exponential weight is a choice. The weighted integral divided by T no longer gives ordinary mean gap [R006 pp. 5, 13].
+
+## 6A. Tree separation and conflict analysis
+
+<a id="tree-cuts"></a>
+### 6A.1 Decide whether to keep separating beyond the root
+
+**What and when** — *Co-signed.* The paper uses “local” for cuts generated inside the tree [R007 p. 2]. *Inferred.* Store the generation node and mathematical validity scope separately. This switch decides when to call separation and cannot prove a row valid.
+
+**Build it**
+
+1. Pair separation throughout the tree (LC) with root-only separation (NLC). Capture features before the choice including presolve reductions and root progress. Label completed pairs with `log2((timeLC+1)/(timeNLC+1))` [R007 pp. 3–6]. *Inferred.* Retain timeout flags and solved counts when comparing capped times.
+2. The research forest uses 32 features and 500 trees. A positive prediction selects NLC and ties retain LC [R007 pp. 3–6]. The separate internal model restricts size to seven features and 50 trees at most and adds a vote requirement. The final phrasing on p. 9 requires more than 70% in favor of NLC alongside the aggregate prediction [R007 p. 9].
+
+**What it gained, what it cost** — The Xpress 8.9 public study retains 1155 of 1440 observations after exclusions. Test shifted time for RF versus always separating was 420.09 versus 434.61 seconds. Nodes increased from 19903.08 to 21243.26. Shifts were 10 seconds and 1000 nodes [R007 pp. 6–8]. The separate 8.13 prerelease check on 5530 internal instances included root solves and reported a 1.44% time gain [R007 p. 9].
+
+**Pitfalls and interactions** — Training on permutations 1–5 and testing on identity 0 reuses underlying problems. The 26.67% reported on 310 affected observations combines the public dataset’s splits and selects cases solved by at least one policy [R007 pp. 5–8].
+
+**Test it** — *Inferred, Methods 2–3.* A pair of 7 and 3 seconds yields +1 and selects root-only under the research threshold if predicted exactly. Test the reverse and a tie. Check feature availability before the first child, including a root without an incumbent. Hold out entire model families, compare fixed policies and the fallback, then charge prediction time in a full run [R007 pp. 3–9].
+
+**Not in the record** — The model details of a current build and a demonstrated learned depth limit [R007 pp. 9–10].
+
+<a id="cut-conflicts"></a>
+### 6A.2 Preserve a contradiction when eliminating a propagated bound
+
+**What and when** — *Co-signed.* Start from a propagation trail. An LP dual proof uses different evidence [R009 p. 3]. Test both validity under all required premises and violation over the local box before the pivot change [R009 pp. 8–10].
+
+**Build it**
+
+1. Locate the earliest state where the conflicting row is impossible. Recover the reason for its propagated pivot. If the reason gives the bound tightly over the reals, elimination preserves the contradiction under Proposition 1. If it needs integer rounding, the sum can be attainable [R009 pp. 8–10].
+2. In the pure binary case of Assumption 1, write a nonnegative ≥ reason with pivot coefficient one. Complement the other coordinates with local upper bound one. With shifted RHS f strictly between zero and one, apply `ψ(a) = floor(a) + min(1,(a−floor(a))/f)` to coefficients and round the RHS up to one. Undo complementation [R009 pp. 11–12]. Resolve and retest the local activity before continuing.
+3. For mixed binary problems branching only on binary variables, find each continuous bound whose replacement by the global bound changes the reason’s maximum activity [R009 pp. 4–5]. Trace those bounds through their earlier reasons and eliminate the variables. An earlier contradiction can terminate reduction [R009 pp. 15–17]. General integer interior bounds may defeat this process. The study falls back to graph analysis on failure [R009 pp. 17–19]. *Inferred.* If no explanation checks out, skip learning that row.
+
+**What it gained, what it cost** — SCIP 9.0, one thread, two hours, MIPLIB 2017 with five permutations. The isolated experiment retains 704 observations. Reported propagation use rises from 31.2% to 45.4% with cMIR, while average length rises from 27.5 to 59.7 [R009 pp. 18–20]. The integrated experiment adds cMIR to graph analysis on 794 retained observations. Of the 50 different solve outcomes, 21 favor baseline and 29 favor the combination. The node comparison covers 615 common solves [R009 pp. 21–22].
+
+**Pitfalls and interactions** — Dense rows and aging matter. A preliminary uncapped-length variant lost 4–5% in time despite 2% fewer nodes [R009 p. 21]. Use [the ledger](research/09-evidence-ledger.md#corrections) for the isolated table discrepancy [R009 p. 20].
+
+**Test it** — *Inferred, Methods 3–4.* Run [`python scripts/check_conflict_resolution.py`](../scripts/check_conflict_resolution.py) for Example 1 [R009 p. 8]. Both rows preserve all six feasible assignments. With x₁ fixed to zero the raw row’s maximum equals its RHS. The reduced row falls short by one. For a policy test, collect without propagation or branching feedback, compare matching infeasibilities, and replay only at valid scope. The study capped generation at 50,000 nodes and 5,000 calls [R009 pp. 19–20]. Test the normal integrated solver separately.
+
+**Not in the record** — Universal success for general integers or a performance prediction from a single replay [R009 pp. 17–22].
+
 <a id="symptoms"></a>
 ## 7. Symptom → first move
 
@@ -267,6 +366,11 @@ The symptom wording and first measurements are editorial. The documented moves a
 
 | Symptom (in a developer's words) | Likely component | First measurement | His documented move | Evidence |
 |---|---|---|---|---|
+| My pump’s enumeration is too expensive | [mRENS](#multi-pump) | Box width and total fallback work | Try the LP-history box before enumeration | [R008 pp. 7, 11–12] |
+| A CP child cuts nodes but costs time | [Local learning](#local-learning) | Switching time and imports by channel | Gate on degeneracy and ablate transfers | [R005 pp. 11–17] |
+| The heuristic stops early and rankings flip | [Confined integral](#confined) | Terminal weight, reference and horizon | Discount the gap while retaining the tail | [R006 pp. 4–7] |
+| Shall we stop separating after root? | [Tree cuts](#tree-cuts) | Matched cost of each fixed policy | Predict the shifted ratio before entering the tree | [R007 pp. 2–7] |
+| I eliminated the pivot and lost the conflict | [Reason reduction](#cut-conflicts) | Real and rounded implications and local activity | Reduce first, test the resolvent and keep graph fallback | [R009 pp. 8–12, 17–19] |
 | My first solution waits on the root LP | [Propagation](#pre-root) | Time to the first usable relaxation | Start from transformed zero, propagate, complete later | [R002 pp. 3–4, 8–10] |
 | My cheap start takes longer than solving the LP | [Backtracking](#pre-root) | Cutoffs and completion LP work separately | Limit cutoffs and inspect rail507 | [R002 pp. 15–16] |
 | More starts but worse objective values | [Root portfolio](#pre-root) | Hits, mean gap including misses and root time | Test the combination with improvement | [R002 pp. 16–17] |
@@ -302,4 +406,4 @@ The symptom wording and first measurements are editorial. The documented moves a
 
 ## 10. Limits of this playbook
 
-The historical cards cover parts of both theses, selected propagation-report sections and five full texts, as listed in the [index](research/07-paper-cards.md). The Xpress barrier report lacks a full run manifest [R004 pp. 4–7]. The scaling study includes proprietary data [D001 pp. 4, 6–7]. These measurements were not rerun here. No private parameters, patent implementation, unchecked captions, unpublished scheduler or current proprietary defaults are asserted. Return to the [skill](../SKILL.md#stage-workflows) to design a paired decision on the target build.
+The historical cards cover parts of both theses, selected sections on propagation and local learning, and nine full texts, as listed in the [index](research/07-paper-cards.md). The Xpress barrier report lacks a full run manifest [R004 pp. 4–7]. The scaling study includes proprietary data [D001 pp. 4, 6–7]. These measurements were not rerun here. No private parameters, patent implementation, unchecked captions, unpublished scheduler or current proprietary defaults are asserted. Return to the [skill](../SKILL.md#stage-workflows) to design a paired decision on the target build.

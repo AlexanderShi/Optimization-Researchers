@@ -1,6 +1,7 @@
 """Export the committed MILP teams and their guests as sibling Codex skills.
 
 Run: python scripts/export_milp_skills.py path/to/a-new-archive.zip
+Add --developer-only for the developer team with its guest.
 Only reads Git HEAD. Does not change any installed skill or configuration.
 """
 import argparse
@@ -93,10 +94,12 @@ def rebase(text, source, target, destinations):
     return "".join(lines)
 
 
-def bundle():
+def bundle(developer_only=False):
     revision = git("rev-parse", "HEAD").decode().strip()
     selected = {"product/milp-developer-team/milp-solver-developer"}
     for team in TEAMS:
+        if developer_only and team != "product/milp-developer-team":
+            continue
         cfg = json.loads(git("show", revision + ":" + team + "/team.json"))
         selected.add(team + "/" + cfg["roundtable"])
         selected.update(team + "/" + m["slug"] for m in cfg["members"])
@@ -130,10 +133,12 @@ def bundle():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--developer-only", action="store_true",
+                        help="include the engineering skill, developer roundtable, members and guest")
     args = parser.parse_args()
     if args.archive.suffix.lower() != ".zip" or args.archive.exists():
         parser.error("choose a new .zip file")
-    revision, files = bundle()
+    revision, files = bundle(args.developer_only)
     with ZipFile(args.archive, "x", compression=ZIP_DEFLATED) as package:
         package.comment = revision.encode("ascii")
         for name in sorted(files):

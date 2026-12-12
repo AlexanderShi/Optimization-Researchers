@@ -8,9 +8,9 @@ This member's row of `python3 scripts/team_status.py <team> --coverage`:
 
 | Scholar rows | Distinct works indexed | Open full text | Read in full | Read in part | Abstract only | Metadata only (incl. unreadable) | Skipped (not the author's / non-research) | Book material carded | Quotes verified |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | 8 | 8 | 5 | 3 | 0 | 0 | 0 | 0 | 8 |
+| 0 | 13 | 13 | 9 | 4 | 0 | 0 | 0 | 0 | 13 |
 
-Card entries: 8 (full 5, partial 3); works with a card: 8.
+Card entries: 13 (full 9, partial 4); works with a card: 13.
 
 ## Batches
 
@@ -20,6 +20,8 @@ Card entries: 8 (full 5, partial 3); works with a card: 8.
 | [c01](cards/c01.md) | 1 | core: whole work read, full D1–D8 card | 1 |
 | [c02](cards/c02.md) | 1 | core: whole work read, full D1–D8 card | 5 |
 | [c03](cards/c03.md) | 1 | core: whole work read, full D1–D8 card | 1 |
+| [c2-01](cards/c2-01.md) | 2 | core: whole work read, full D1–D8 card | 4 |
+| [s2-01](cards/s2-01.md) | 2 | supplement: skimmed, short card | 1 |
 
 Each card file opens with its batch intent (goal, focus dimensions, material roles). Card format and dimensions D1–D8: the nuwa `references/paper-reading-card.md`.
 
@@ -38,5 +40,10 @@ Each card file opens with its batch intent (goal, focus dimensions, material rol
 | R003 | 2013 | Measuring the impact of primal heuristics | full | [c02](cards/c02.md) | M3 ✅, M4 ✅ | Measures when solutions become useful by integrating a bounded incumbent-to-reference gap over a fixed horizon (pp. 4–6). |
 | H002 | 2014 | Heuristic algorithms in global MINLP solvers | partial | [b01](cards/b01.md) | M1 ✅, M2 ✅, M3 ✅, M4 ✅ | Use a full rounding subproblem to diagnose the point, then test a deliberately limited plugin both alone at root and repeatedly in the tree (pp. 107–116, 123–125). |
 | R004 | 2017 | Four good reasons to use an Interior Point solver within a MIP solver | full | [c02](cards/c02.md) | M1 ⚠, M2 ✅, M3 ⚠, M4 ⚠ | Guide a scarce first-feasibility search with a full-region analytic center and charge its computation across several consumers (pp. 4–7). |
+| R005 | 2019 | Local Rapid Learning for Integer Programs | partial | [s2-01](cards/s2-01.md) | M2 ✅, M3 ✅ | At selected nodes of a pure integer search, run short propagation searches and separate the value of each kind of information they return (pp. 3–4, 9–17). |
+| R006 | 2020 | The confined primal integral | full | [c2-01](cards/c2-01.md) | M4 ⚠ | An exponentially weighted primal gap lets developers state how much a late improvement counts when algorithms terminate at different times (pp. 4–7). |
 | D001 | 2021 | Learning To Scale Mixed-Integer Programs | full | [c02](cards/c02.md) | M2 ⚠, M3 ⚠, M4 ✅ | Use a numerical-risk label to pick between two scalings and withhold speed results where the runs are inconsistent (pp. 2–7). |
+| R007 | 2022 | Learning to Use Local Cuts | full | [c2-01](cards/c2-01.md) | M2 ⚠, M3 ⚠ | Estimate the cost of continued tree separation from information available by the end of root processing (pp. 2–7). |
+| R008 | 2022 | Using Multiple Reference Vectors and Objective Scaling in the Feasibility Pump | full | [c2-01](cards/c2-01.md) | M1 ✅, M2 ✅, M3 ✅ | Distinguish the pump’s integer targets for projection from LP-feasible history used to enlarge a RENS neighborhood (pp. 4–9). |
+| R009 | 2024 | Cut-based Conflict Analysis in Mixed Integer Programming | full | [c2-01](cards/c2-01.md) | M3 ✅, M4 ⚠ | Recover conflict explanations lost to integer rounding and evaluate competing explanations on the same infeasibilities before integrating them (pp. 8–12, 19–22). |
 | D002 | 2026 | CHAP: A Hybrid GPU-CPU Heuristic for MIP | full | [c03](cards/c03.md) | M1 ⚠, M2 ⚠, M3 ✅, M4 ⚠ | A heterogeneous portfolio shares approximate LP iterates, tentative repairs and feasible solutions while measuring quality under a five-minute limit (pp. 1–4, 8–12). |

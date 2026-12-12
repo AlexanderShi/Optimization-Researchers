@@ -21,6 +21,18 @@ Moved verbatim from references/solver-developer-playbook.md, SKILL.md (TB); late
 
 **Test it** — *Fair accounting before belief* (Method 1).
 
+**Per-run audit** — In the thesis comparison, the chapter with Schubert uses 153 common solves after its root filter, with a shift of 10 [H012 pp. 53, 65–67]. Keep the 156-instance report above separate. The two rows below use full strong branching against pseudocosts from Appendix B.1.
+
+| Instance | Raw + hidden = fair | Pseudocost nodes | Seconds, full strong / pseudocost |
+|---|---|---|---|
+| neos-522351 [H012 p. 267] | 2 + 2 × (1 reduction + 1 cutoff) = 6 | 4 | 0.7 / 0.7 |
+| neos-551991 [H012 p. 268] | 37 + 2 × (3,477 reductions + 19 cutoffs) = 7,029 | 3,649 | 2,241.4 / 219.5 |
+
+*Inferred test.* Both rankings reverse. Construct the fair count **before** aggregating. Applying the linear correction to the full strong column means gives 192.7 + 2 × (512.98 + 79.92) = 1,378.5. The published mean of per-run fair counts is 1,250.9 [H012 pp. 66–67]. Shifted geometric means do not distribute over addition. If the per-run counters are unavailable, leave the reconstruction open.
+
+*Local check of the printed data.* For every instance in Table B.1 [H012 pp. 265–269], take each of the full strong, reliability and hybrid blocks. Ignore time. Check the four counts only when all are printed as plain integers. The current-node formula matched all 117 + 106 + 108 such blocks. The other 128 include abbreviated or marked counts. This checks accounting only. For a solver trace, match each applied event to its owner, count it once and keep rejected proposals separate.
+
+
 **Not in the record** — Counts for general-disjunction branching, suggested and untested [D009 TR pp. 4–6]; the report's build and seeds. [D009 TR pp. 6–7]
 
 ### 3.2 Strong branching with domain propagation

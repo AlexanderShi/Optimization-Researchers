@@ -2,15 +2,15 @@
 
 ## Coverage and decision rule
 
-This is a targeted first synthesis. The [reading index](07-paper-cards.md) describes 13 DBLP records and two additional artifacts. Full readings comprise one journal article, one technical report and one public slide deck. Three more works were read in selected passages, six only through abstracts and three only as metadata. The [version map](../sources/publications/scholar.md) records the page conversions and access limits. Six short quotations were matched to the local page text. For three of those, the local text derives from the same indexed public source as the reading.
+This is a targeted synthesis with a second reading round. The [reading index](07-paper-cards.md) describes 13 DBLP records and two additional artifacts. Four full readings include one public slide deck. Six further works were read in part, four through abstracts and one as metadata. Four initial context cards have paged successors. The ZRAM conference and journal manuscripts overlap in measurements [D001 pp. 8–9] [D005 pp. 11–13]. The [version map](../sources/publications/scholar.md) records the page conversions and access limits. Ten short quotations were matched to the local page text. For five of those, the local text derives from the same indexed public source as the reading.
 
 Only page-level evidence counts below. Require three distinct papers or technical manuscripts for a method. The conference deck may supply a variant but cannot turn two papers into three. Treat the method names as interpretations. The checks are consistency with documented goals and practice, recurrence, an executable decision and a distinguishing feature. Recurrence measures visibility in this set. It gives neither independent replications nor evidence about how the researcher behaves in private.
 
 | Decision | Evidence artifacts | Variants | Contradictions recorded | Scope of adoption |
 |---|---|---|---|---|
 | Method 1 · Match the cut target before reducing the generator | R001, D008 TR, D009 | None counted separately | 0 | Three related papers support the comparison. A split-based validity result needs its own hypotheses. |
-| Method 2 · Charge extra work to the whole search | R001, D008 TR, D006, D012 TR | D009, R002 | 0 | Four papers support end-to-end accounting. A root study can answer a narrower question. |
-| Method 3 · Separate the information a step needs from when it runs | R001, D006, D012 TR | R002 | 0 | Three papers vary information scope or timing. Deterministic scheduling comes from the presentation alone. |
+| Method 2 · Charge extra work to the whole search | R001, D008 TR, D006, D012 TR, D003 TR, D005 | D009, R002, D010 TR | 0 | Six papers support end-to-end accounting. A root study can answer a narrower question. |
+| Method 3 · Separate the information a step needs from when it runs | R001, D006, D012 TR, D003 TR | R002, D001, D005 | 0 | Four papers vary information scope or timing. Deterministic scheduling comes from the presentation alone. |
 
 ## Promotions and evidence for each method
 
@@ -25,22 +25,23 @@ Only page-level evidence counts below. Require three distinct papers or technica
 ### 2. Charge extra work to the whole search
 
 - **Stated and observed.** The solo report explicitly asks whether additional separation pays and records losing runs [R001 pp. 1, 21–24]. A second tree comparison sees more nodes in less CPU time [D008 TR pp. 30–32]. The selector study shows that node counts, timing and ordering depend on the surrounding tests [D006 pp. 9–10, 12, 14–16]. The center report separates initial LP, first feasibility and proof [D012 TR pp. 5–7].
-- **Recurrence.** The four artifacts include different problem classes, coauthors and eras. They support tracking the endpoint, without a common numerical cutoff.
+- **Recurrence.** The six artifacts include different problem classes, coauthors and eras. They support tracking the endpoint, without a common numerical cutoff.
 - **Executable decision.** Define proof, a target bound or first feasibility in advance. Keep costs of setup, accepted changes and later work. Compare the existing code and the component disabled. Preserve failures and cases where a local win disappears.
+- **Second round.** The extra-bound comparison has a mode that deliberately spends after fathoming and a mode that stops as soon as a node can be cut [D003 TR p. 10]. ZRAM compares communication with measured work in a setting where the initial heuristic already supplied an optimum [D005 pp. 9–11]. The historical Xpress tuning bundles are a variant because a whole-case improvement leaves the individual contributions unidentified [D010 TR pp. 8–10, 16–17].
 - **Distinctive feature.** Inspect one instance where ranking by the local count reverses ranking by elapsed cost. Strip the mechanism that could explain it before allocating development time.
 - **Variants.** The pivot study stops at root separation [D009 pp. 21–25]. The deck supplies occupancy and speed at two distinct sample sizes [R002 pp. 22–23]. Both illustrate the question without establishing a universal release rule.
 
 ### 3. Separate the information a step needs from when it runs
 
 - **Stated and observed.** The solo subspace comparison pays for additional term optima or reuses a common space [R001 pp. 14, 17–21]. The selector study defers bounding while retaining a parent bound [D006 pp. 2–5, 8–9]. The barrier report obtains information of different scope, then shares an expensive center among consumers [D012 TR pp. 4–7].
-- **Recurrence.** These three technical papers support a narrow design question. The team deck shows the parallel variant of delayed access [R002 pp. 17–21, 26]. There is no proof all three systems use the same scheduler.
+- **Recurrence.** The QAP trial also reuses information paid for by branching to screen a costlier bound [D003 TR pp. 8, 10]. These four technical papers support a narrow design question. The team deck shows the parallel variant of delayed access [R002 pp. 17–21, 26]. The overlapping ZRAM reports illustrate how state can move or persist [D001 pp. 5–6] [D005 pp. 7–8]. No common scheduler is assumed.
 - **Executable decision.** Name the data producer, the set or time the data cover, the first permitted consumer and the result of skipping a refresh. Test refresh, reuse and omission one at a time.
 - **Distinctive feature.** Distinguish a cheaper choice of information from a loss of authority. An inherited lower bound can postpone work. An optimal-face point cannot certify a whole-region fixing. A delayed event can change search without changing the intended ordering contract.
 - **Limit.** The last sentence is a design inference. The deck alone does not establish the detailed implementation or safety of a new parallel code.
 
 ## Variants and contradictions
 
-The two scope variants for Method 2 and the one team variant for Method 3 are recorded in the table and discussed above. No card contradicts a method as narrowly stated. There are counterexamples to stronger claims. The quality comparison is not uniform across models [D008 TR pp. 30–31], a root advantage can lose in elapsed seconds [D009 pp. 21–23], and an eager selector can change rank under different pruning tests [D006 pp. 9–10, 12].
+The three variants for Method 2 and the team and overlapping ZRAM variants for Method 3 are recorded in the table and discussed above. No card contradicts a method as narrowly stated. There are counterexamples to stronger claims. The quality comparison is not uniform across models [D008 TR pp. 30–31], a root advantage can lose in elapsed seconds [D009 pp. 21–23], and an eager selector can change rank under different pruning tests [D006 pp. 9–10, 12].
 
 ## New heuristics
 
@@ -48,10 +49,13 @@ Promote these to narrow operational checks only. Inspect the lifted survivors [R
 
 ## Candidate pool and rejected upgrades
 
-Each narrow candidate below has one supporting paged source. None clears the three-paper threshold for a separate method.
+Each narrow candidate below has one supporting study or family. None clears the three-paper threshold for a separate method.
 
 | Candidate | Evidence | Disposition |
 |---|---|---|
+| Use the full iteration budget to predict production time | [D003 TR pp. 10–13] | Reject. The quality run spends work after the first available cutoff. |
+| Verify ownership at a pause | [D001 pp. 5–6] [D005 pp. 7–8] | Keep as an implementation test, one shared software family. |
+| Credit a tuned bundle to a single setting | [D010 TR pp. 9–10, 16–17] | Reject until ablated. |
 | Recheck dominance after lifting | [R001 pp. 14–15] | Useful negative control. One documented explanation. |
 | Diversify with an adjacent original LP point | [D008 TR pp. 26–27, 30–32] | Separate from both a CGLP basis traversal and a tableau pivot for the same target. |
 | Try different zero partitions for each multiplier family | [D009 pp. 16, 20–21] | Keep the exact tie rule in the component recipe. A single paper supports it. |
@@ -71,4 +75,4 @@ The 1997 report and 1999 application-specific tree experiments overlap in purpos
 
 ## Open gaps
 
-The assignment and scheduling abstracts cannot recover the earlier full implementation [D001, D002, D003, D004, D005]. The multi-term algorithm and later case-study parameters remain out of scope [D007, D010]. The deck does not substitute for a reading of the parallelization publications [D011, D013]. No present-day Xpress defaults, unpublished engineer testimony or independent speed replication was established.
+D002 and D004 remain abstract-level, as does the multi-term paper [D007]. Historical tuning evidence is restricted to the 2007 report [D010 TR pp. 8–10, 16–17]. The deck does not substitute for a reading of the parallelization publications [D011, D013]. No present-day Xpress defaults, unpublished engineer testimony or independent speed replication was established.

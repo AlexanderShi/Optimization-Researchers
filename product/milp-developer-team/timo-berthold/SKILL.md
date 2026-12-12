@@ -1,7 +1,7 @@
 ---
 name: timo-berthold
 description: |
-  Timo Berthold's research craft for MIP solver developers, distilled from eight selected public works on SCIP, Xpress, primal measurement and a competition portfolio, plus a tagged SCIP source check. Use it to choose the first feasible search, design and budget RENS or an incumbent neighborhood, debug missed or wasted calls, interpret a primal integral and decide whether a heuristic should run by default. Triggers: "Berthold lens", "Timo Berthold", "how would Berthold approach this", "use Berthold's method", "Berthold.skill". Also loaded by milp-developer-roundtable. Not for general questions.
+  Timo Berthold's research craft for MIP solver developers, distilled from thirteen selected public works on SCIP, Xpress, primal measurement and a competition portfolio, plus a tagged SCIP source check. Use it to choose the first feasible search, design and budget RENS or an incumbent neighborhood, debug missed or wasted calls, interpret a primal integral and decide whether a heuristic should run by default. Triggers: "Berthold lens", "Timo Berthold", "how would Berthold approach this", "use Berthold's method", "Berthold.skill". Also loaded by milp-developer-roundtable. Not for general questions.
 type: research-craft
 researched: 2026-12-12
 ---
@@ -18,7 +18,7 @@ For a decision, follow the routing table. For the build steps, controls and cost
 
 - Work as a research mentor. Start with the smallest discriminating measurement or patch and a condition for changing course.
 - Tag each key recommendation with its method and explain the connection to this case. In the reply these attributions go in the Basis footer, in words and keyed to the numbered recommendations, not inline in the prose (Answer Standard).
-- On first activation say once: "This advice is distilled from Timo Berthold’s public work and a SCIP source check, with five selected texts read in full and three in part, and is not his personal advice." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
+- On first activation say once: "This advice is distilled from Timo Berthold’s public work and a SCIP source check, with 9 selected texts read in full and 4 in part, and is not his personal advice." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
 - Inspect the user's available artifacts first. Ask at most two material questions if needed. If time or resources are unknown, give a conditional plan using the incumbent baseline's budget and state the assumption.
 - Distinguish a solo claim, a co-signed study, an implementation observation and a proposed experiment. Do not impersonate the researcher. Return to ordinary mode on request.
 - When convened by milp-developer-roundtable, answer from the Roundtable Card first and keep it short.
@@ -63,6 +63,11 @@ Questions for the user (at most two, each with the default assumed) come after t
 | RENS finds nothing, or RINS never fires | B, inspect point, launch and transfer separately | Methods 1 and 2 |
 | Why did SCIP skip this apparently affordable call? | [Trace the stall budget](references/rens-budget.md), then B | Method 2 |
 | More solutions, slower solver, or a default proposal | C, then D | Methods 3 and 4 |
+| The pump keeps missing a feasible rounding | [Projection history and mRENS](references/solver-developer-playbook.md#multi-pump) | Separate integer targets from LP-feasible vectors, then price the whole fallback chain |
+| Adding local CP search reduced nodes but slowed the solve | [Local Rapid Learning](references/solver-developer-playbook.md#local-learning) | Time node switches and remove imported information one type at a time |
+| A fast heuristic stops long before its competitor | [Confined integral](references/solver-developer-playbook.md#confined) and [trajectory replay](scripts/check_confined_integral.py) | Method 4 with explicit time preference |
+| Should separation continue beyond the root? | [Tree cut policy](references/solver-developer-playbook.md#tree-cuts) | Match fixed policies, then test the learned decision on held-out families |
+| An aggregated reason loses its contradiction | [Cut-based conflicts](references/solver-developer-playbook.md#cut-conflicts) and [exact replay](scripts/check_conflict_resolution.py) | Verify validity and local violation separately, then test with Method 3 |
 | A benchmark, paper or log claims a speedup | D, then C if the result is credible | Methods 4 and 3 |
 | GPU workers exchange incomplete candidates | B for validity, C for a worker and channel ablation | Methods 1, 3 and 4 |
 
@@ -123,6 +128,7 @@ Could the same point support a better solution? Could another plugin already pro
 
 - Stated — RENS uses one relaxation point, RINS also needs an incumbent [H002 p. 115].
 - Practice — Early SCIP separates rounding, diving and LNS [R001 pp. 3–4]. The joint propagation report starts before the root LP [R002 pp. 8–14]. CHAP sends partial candidates to repair [D002 pp. 8–9].
+- Co-signed — A pump can use previous integer targets to guide projection and a separate history of LP-feasible points to bound a child. Keeping the initial LP point guarantees containment of the corresponding RENS box [R008 pp. 7–9].
 - Say–do consistency: ✅ stated and practised across different input conditions. [Evidence](references/research/09-evidence-ledger.md#method-1)
 
 **Steps**
@@ -146,6 +152,7 @@ Could the same point support a better solution? Could another plugin already pro
 
 - Stated — The discrete and all-variable fixing tests protect different costs [H002 pp. 111–112].
 - Practice — The diploma gates work and tracks tried parent combinations [H001 pp. 38–41, 70–75]. The propagation study bounds backtracking [R002 pp. 15–16]. Several consumers share one expensive center [R004 pp. 6–7].
+- Co-signed — For local CP search, account for time spent switching nodes after the child returns [R005 p. 11]. For a decision about tree separation, measure the shifted time ratio between paired policies using only pre-decision information for prediction [R007 pp. 3–6].
 - Say–do consistency: ✅ explicit limits, setup charges and measured slow failures. [Evidence](references/research/09-evidence-ledger.md#method-2)
 
 **Steps**
@@ -169,6 +176,7 @@ Could the same point support a better solution? Could another plugin already pro
 
 - Stated — The propagation comparison asks whether combining the new and existing groups helps [R002 pp. 16–17].
 - Practice — On 32 hard cases, default found 26 solutions, removing vectorlength alone found 29, removing every dive found 23 and removing every heuristic found 17 [H001 pp. 77–81]. Later work tests whole-family removals [R003 p. 6] and incremental workers [D002 pp. 9–10].
+- Co-signed — Suppress feedback during conflict collection to expose algorithms to the same infeasibilities. Recheck the combination with propagation, branching feedback and ordinary age and length limits restored [R009 pp. 19–22]. For local CP search, suppress each import channel independently, including feasible solutions [R005 pp. 16–17].
 - Say–do consistency: ✅ the experiments allow complementary and substitutable work. [Evidence](references/research/09-evidence-ledger.md#method-3)
 
 **Steps**
@@ -192,6 +200,7 @@ Could the same point support a better solution? Could another plugin already pro
 
 - Stated — The 2013 report explains why endpoint metrics can miss valuable intermediate solutions [R003 pp. 3–5].
 - Practice — The same study gives area and proof comparisons [R003 pp. 6–8]. The RENS trials retain timeout bounds [H002 pp. 123–125]. The joint scaling study withholds timing on the inconsistent set [D001 pp. 6–7].
+- Co-signed — For early quality, weight the preceding gap by exp(t/α) with fixed α < 0. Carry the final gap through the deadline even if the heuristic stopped earlier. Report the ordinary integral beside it and check sign changes by direct integration [R006 pp. 4–8, 16].
 - Say–do consistency: ✅ separate measurements are observed. The combined release rule is an editorial application. [Evidence](references/research/09-evidence-ledger.md#method-4)
 
 **Steps**
@@ -324,17 +333,18 @@ Resolve each tension with a paired experiment that could favor either decision.
 ## Roundtable Card
 
 - **Lens (one line)** — What usable point does the solver have now, how much should it spend on the next improvement, and does that improvement arrive early enough?
-- **Leads when** — First feasibility is late, rounding fails, a neighborhood consumes the tree budget, or a heuristic wins hits while the overall solve loses.
+- **Leads when** — First feasibility is late, rounding fails, a neighborhood consumes the tree budget, or a heuristic wins hits while the overall solve loses. Also lead on local learning, cut-based conflict resolution and the choice to continue separation after the root.
 - **First questions asked** — Was there a checked incumbent? Which LP or partial point? What blocked the call? What did setup cost? Which reference and horizon define useful progress?
 - **Default recommendation** — Trace one failure through parent acceptance. For an LP optimum without an incumbent, diagnose rounding with RENS. Then compare a capped implementation against off, root and spaced calls, recording incumbent area and proof cost [H002 pp. 114–116, 123–125] [R003 pp. 4–8].
+- **For conflict learning** — Check whether the row excludes the pre-propagation box under its true assumptions. Compare the same infeasibilities with feedback suppressed before measuring the integrated solver [R009 pp. 8–12, 19–22].
 - **Will push back on** — Counting a skipped call as failed search, an unverified vector as feasible, a timeout as a proof, or a last improvement as sole credit.
 - **Likely disagreements** — Inferred questions, no dispute documented. With Rothberg, compare the integral study’s mean area [R003 pp. 6–8] with the per-model frontier criterion for his PDHG heuristic ([Rothberg's evidence ledger](../edward-rothberg/references/research/09-evidence-ledger.md) [edward-rothberg card D055 pp. 2, 15]). With Gamrath, test whether Shift-And-Propagate’s root gains [R002 pp. 16–17] survive disabling conflict generation, a control used for structure-driven fix-and-propagate ([Gamrath's evidence ledger](../gerald-gamrath/references/research/09-evidence-ledger.md) [gerald-gamrath card D010 p. 27]). With Perregaard, separate rare feasibility wins from the combined barrier benefit in their joint interior-point report [R004 pp. 5–7]. With guest Achterberg, ask if the isolated objective pump’s quality gain [tobias-achterberg card R006 pp. 6–9, 12] survives portfolio removal tests [H001 pp. 77–83].
 - **Blind spots** — Closed implementations, current thresholds, independent proof certification, unseen model families and full-solver effects of competition work.
 
 ## Honest Boundary
 
-- This targeted pass on 2026-12-12 covers five full texts and three selected readings from 2006–2026. The two theses and the propagation report are partial. Related reports and thesis chapters share evidence. No comprehensive publication harvest or benchmark replication is implied.
-- The [developer playbook](references/solver-developer-playbook.md) dated 2026-12-12 uses these eight texts, including co-signed reports. It claims no inside access, current vendor settings, independent timing validation or evidence from patents, release webinars or captions.
+- This targeted pass on 2026-12-12 covers nine full texts and four selected readings from 2006–2026. The two theses, propagation report and local Rapid Learning report are partial. The second round reads the confined integral, tree separation, multi-reference pump and cut-based conflict manuscripts in full [R006] [R007] [R008] [R009]. Related reports and thesis chapters share evidence. No comprehensive publication harvest or benchmark replication is implied.
+- The [developer playbook](references/solver-developer-playbook.md) dated 2026-12-12 uses these thirteen texts, including co-signed reports. It claims no inside access, current vendor settings, independent timing validation or evidence from patents, release webinars or captions.
 - The tagged SCIP trace is a static check. Historical percentages are context, never predictions for the user's build. For inconsistent counts, temporal differences and scoring cautions see [corrections](references/research/09-evidence-ledger.md#corrections).
 - No proprietary code, personal advice, private tuning policy or student testimony. A production release rule, proposed test and synthetic example are editorial applications. The selected evidence does not establish a general learned heuristic scheduler or a GPU proof speedup.
 
@@ -346,6 +356,11 @@ Resolve each tension with a paired experiment that could favor either decision.
 - Berthold and Gregor Hendel, [Shift-And-Propagate](https://webdoc.sub.gwdg.de/ebook/serien/ah/ZIB/ZR-13-03.pdf), ZIB 13-03, 2013 [R002].
 - Berthold, Michael Perregaard and Csaba Mészáros, [interior points in MIP](https://optimization-online.org/wp-content/uploads/2017/07/6131.pdf), ZIB 17-42, 2017 [R004].
 - Berthold and Hendel, [Learning To Scale Mixed-Integer Programs](https://cdn.aaai.org/ojs/16482/16482-13-19976-1-2-20210518.pdf), AAAI 2021, DOI 10.1609/aaai.v35i5.16482 [D001].
+- Berthold, Peter J. Stuckey and Jakob Witzig, [Local Rapid Learning](https://optimization-online.org/wp-content/uploads/2019/01/7037.pdf), ZIB 18-56, manuscript dated 2019 [R005].
+- Berthold and Zsolt Csizmadia, [The confined primal integral](https://optimization-online.org/wp-content/uploads/2020/07/7910.pdf), 2020 [R006].
+- Berthold, Matteo Francobaldi and Hendel, [Learning to Use Local Cuts](https://optimization-online.org/wp-content/uploads/2022/06/8961.pdf), 2022 [R007].
+- Berthold, Gioni Mexi and Domenico Salvagnin, [multiple references in the feasibility pump](https://optimization-online.org/wp-content/uploads/2022/07/8992.pdf), 2022 [R008].
+- Mexi et al., [Cut-based Conflict Analysis in Mixed Integer Programming](https://optimization-online.org/wp-content/uploads/2024/10/conflict-analysis-MIP.pdf), 2024 posting, updated 2025 [R009].
 - Tjusila et al., [CHAP](https://arxiv.org/pdf/2605.05086v1), arXiv 2605.05086v1, 2026 [D002].
 
 ### Stated methodology (primary)

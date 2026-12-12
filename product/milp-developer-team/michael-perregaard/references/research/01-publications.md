@@ -1,6 +1,6 @@
 # Publication evidence · Michael Perregaard
 
-Targeted developer reading, 12 December 2026. The [version map](../sources/publications/scholar.md) distinguishes the two report substitutions, historical conference material and records used only for context. Counts and access status live in the [reading index](07-paper-cards.md). The aim is to reconstruct a few consequential comparisons well enough to build a failing test.
+Targeted developer reading, 12 December 2026. The [version map](../sources/publications/scholar.md) distinguishes the four report substitutions, historical conference material and records used only for context. Counts and access status live in the [reading index](07-paper-cards.md). The aim is to reconstruct a few consequential comparisons well enough to build a failing test.
 
 ## Five studies worth opening first
 
@@ -12,7 +12,7 @@ Targeted developer reading, 12 December 2026. The [version map](../sources/publi
 
 ## Secondary map
 
-The [bibliographic cards](cards/a01.md) connect the assignment and job-shop papers [D001, D002, D003, D004, D005] to the later selector comparison. The [2002 proposal abstract](https://aco.math.cmu.edu/seminar20012002.html) separates two-term and multi-term research. The conference record [D007] explains why this reading leaves a multi-term implementation open. The Xpress-MP case study [D010] is abstract-level here. The parallelization chapter and article [D011, D013] point to the same program as the paged conference presentation [R002 pp. 17–23, 26]. Only the presentation supplies the historical task-count and delay tables in this pass.
+The [follow-up cards](cards/s2-01.md) and [ZRAM study](cards/c2-01.md) trace how a cheap bound screens expensive work [D003 TR p. 10] and how a subtree survives a transfer or restart [D001 pp. 5–6] [D005 pp. 7–8]. The [bibliographic cards](cards/a01.md) still cover D002 and D004 through abstracts. The [2002 proposal abstract](https://aco.math.cmu.edu/seminar20012002.html) separates two-term and multi-term research. The conference record [D007] explains why this reading leaves a multi-term implementation open. The January 2007 Xpress report contains repeated parallel trials and examples of multi-control tuning [D010 TR pp. 8–10, 16–17]. The parallelization chapter and article [D011, D013] point to the same program as the paged conference presentation [R002 pp. 17–23, 26]. Only the presentation supplies the historical task-count and delay tables in this pass.
 
 ## Sources
 

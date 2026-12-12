@@ -1,6 +1,6 @@
 # Michael Perregaard · Solver developer playbook
 
-> 12 December 2026 · Targeted deep reading for developers of mixed-integer solvers. Five papers or technical manuscripts and one public slide deck provide the paged evidence. No recorded talks or patents are used. The [card key](research/09-evidence-ledger.md#card-key) resolves versions and page numbers. *Stated* marks sole-author material, *co-signed* joint work, *team* a company presentation, and *inferred* a diagnostic or test proposed here. The [skill](../SKILL.md) makes the engineering decision. This guide reconstructs how to build and test the component.
+> 12 December 2026 · Targeted deep reading for developers of mixed-integer solvers. Nine papers or technical manuscripts and one public slide deck provide the paged evidence. No recorded talks or patents are used. The [card key](research/09-evidence-ledger.md#card-key) resolves versions and page numbers. *Stated* marks sole-author material, *co-signed* joint work, *team* a company presentation, and *inferred* a diagnostic or test proposed here. The [skill](../SKILL.md) makes the engineering decision. This guide reconstructs how to build and test the component.
 
 ## How to use this playbook
 
@@ -189,9 +189,34 @@ The ordering preference reverses in the stripped code [D006 pp. 9–10, 12]. In 
 
 **Not in the record** · A general-purpose MIP queue implementation, a portable rebalance interval, a complete termination protocol or a stripped JSS replication is not in his public record used here [D006 pp. 7–8, 13–16].
 
+<a id="bound-screen"></a>
+
+### 3.2 Decide when to pay for a second bound
+
+**What and when** · *Co-signed.* The August 1996 rectilinear QAP study needs its inexpensive Gilmore–Lawler bound (GLB) for branching. The authors test the incremental value of other bounds under two different stopping rules [D003 TR pp. 8, 10]. The distinction applies when a proposed expensive relaxation, propagation pass or lookahead also improves cases the cheap path would already have closed.
+
+**Build it**
+
+1. In the historical minimization code, test the inherited bound and compute a fresh bound only on survivors. Retain the GLB assignment information for branching [D003 TR pp. 8, 10].
+2. In the quality trial, apply the candidate even where GLB would suffice, with all allotted iterations for iterative candidates [D003 TR p. 10]. *Inferred test.* Replay frozen node states in isolation. Preserve depth, domain, objective, incumbent and limits. Keep these extra calls out of the live run.
+3. In the timed trial, try the candidate only when GLB has failed to close the node. The authors stop the iteration once the lower bound exceeds the current upper bound [D003 TR p. 10]. *Inferred implementation.* Use the solver's certified bound comparison and cutoff policy. Retain the strongest valid lower bound on the same domain. If the added routine times out without one, fall back to the baseline. A queue estimate has no pruning authority.
+
+**What it gained, what it cost** · On Nugent 16, compare Table 6 with Tables 3 and 4. The Carraresi–Malucelli bound (CMB) wins on nodes bounded and loses on both timings [D003 TR pp. 2–3, 6, 12–13].
+
+| Bound | Nodes bounded | One i860, seconds | 16 i860s, seconds |
+|---|---:|---:|---:|
+| GLB | 367,401 | 571.42 | 41.04 |
+| CMB | 3,411 | 3,025.75 | 255.71 |
+
+**Pitfalls and interactions** · The count table does not distinguish processors. Avoid dividing it into either clock as a measured per-call cost. For the larger instances, the CMB estimates of tree size used 200 paths. Its quality experiment used a separate 100-run sample [D003 TR pp. 11–13]. Quality can deteriorate with depth as the remaining assignment structure changes [D003 TR pp. 11, 14].
+
+**Test it** · *Inferred.* Use **Charge extra work to the whole search**. Record opportunities, cheap cutoffs, candidate calls, additional cutoffs, iterations to the first certificate and total downstream LP time by depth. For example, if the old code closes 80 of 100 states, another routine closing those same 80 plus 2 earns only 2 additional cutoffs on 20 survivors. Charge its timed cost on those 20. Compare the full solve with the added work disabled, then with a capped call on survivors. Keep the new path optional if its gains are confined to a narrow stratum.
+
+**Not in the record** · A transferable depth threshold, modern MIP work budget or verified large-instance crossover [D003 TR pp. 11, 14, 17].
+
 <a id="parallel"></a>
 
-## 4. Deterministic parallel search
+## 4. Parallel search, restart and tuning
 
 ### 4.1 Vary logical jobs and data visibility separately
 
@@ -227,6 +252,47 @@ The 12-thread tables below report usage and relative speed on separate long-tree
 
 **Not in the record** · A complete scheduler, lock protocol, delay units, speed aggregation rule and current parameter mapping are not in his public record used here [R002 pp. 17–23, 26].
 
+<a id="checkpoint"></a>
+
+### 4.2 Recover every unfinished subtree after a transfer or restart
+
+**What and when** · *Co-signed.* In ZRAM, the application emits children through a callback. The search layer operates on transferable subtree roots. The same representation supports persistence [D001 pp. 5–6] [D005 pp. 6–8]. Use this route when the answer changes after resuming a run. Deterministic event order is a separate requirement.
+
+**Build it**
+
+1. Separate immutable problem data from each pending root. In the QAP application the generator reads the incumbent bound and sends children to a receiver. A comparator and solution predicate complete the three application procedures [D001 p. 5].
+2. An empty worker asks a randomly selected peer. A peer with at least two units shares work. Otherwise the request proceeds round robin [D005 p. 7]. *Inferred implementation.* Log the unit ID, parent, domain, sending and receiving worker and acknowledgement. Distinguish a transfer from a new branch.
+3. ZRAM saves fixed data once. At the pause it brings load balancing to a known state, saves the work set and asks the search engine to save the upper bound. On restart it broadcasts the fixed data, redistributes the work and restores the bound [D001 p. 6] [D005 pp. 7–8].
+4. *Inferred safety check.* At a quiescent boundary collect queued, running and in-transit work under an explicit ownership convention. Match each pending domain and its local restrictions to the restored one. Validate the incumbent in original space and recompute its objective before accepting its cutoff. Reject an incomplete snapshot and return to a known complete state. Rebuilding a missing subtree requires its parent domain and proof of what was already closed.
+
+**What it gained, what it cost** · For nug17 on 16 Paragon processors, forwards became common near termination while the node rate stayed approximately level [D005 p. 11]. The runs benefited from an optimal starting solution. Startup itself duplicated work [D005 pp. 5–6, 9–10]. If payloads vary, measure bytes alongside request counts because the earlier communication proxy assumed constant message size [D001 p. 8].
+
+**Pitfalls and interactions** · Matching queue lengths misses a replaced domain. Duplicate ownership can inflate work. A missing domain can lose the optimum. A proposed independent spot check searches selected subspaces for omitted qualifying solutions [D001 pp. 9–10]. Passing a sample leaves unchecked subspaces unresolved.
+
+**Test it** · *Inferred.* Use **Separate the information a step needs from when it runs**. From this skill run `python scripts/check_frontier.py` ([source](../scripts/check_frontier.py)). The synthetic model minimizes 4x + 2y + z subject to 4x + 2y + z ≥ 3 for three binaries. Freeze a feasible incumbent 100 of cost 4 and four pending prefixes. Moving from two workers to three must retain the solution 011. Dropping prefix 01 gives a feasible but wrong answer of 4. The script also tests a duplicate, an altered prefix under the same ID and an infeasible incumbent. These checks assume a disjoint partition with no concurrent branching during the pause. For overlapping work or intentional replication, verify the union and the declared ownership policy.
+
+**Not in the record** · A crash-safe persistence protocol, identical future search after redistribution, or vendor-specific MIP serialization [D001 pp. 5–6] [D005 pp. 7–8].
+
+<a id="tuning"></a>
+
+### 4.3 Separate parallel variability from tuning effects
+
+**What and when** · *Co-signed.* The January 2007 Xpress report studies an easy group selected by the serial baseline, repeated parallel runs and separate tuned cases [D010 TR pp. 3, 8–10]. Its nondeterministic search predates the deterministic task study [D010 TR p. 8] [R002 pp. 17–21, 26].
+
+**Build it**
+
+1. Identify the selection rule. The baseline group uses 29 MIPLIB 2003 instances solved within an hour in serial mode. The report discusses three distinct controls for stopping and pruning [D010 TR p. 3]. *Inferred.* Record the actual gap stop and the relative and absolute cutoff policies in each build. Fix the target and validation rules before timing.
+2. For the parallel comparison, separate barrier threads and search threads. Xpress 2006B used separate tree dives with a nondeterministic path. The authors ran ten repeats per instance with two MIP threads [D010 TR pp. 8–9].
+3. Recover the complete tuning intervention. For rd-rplusc-21 the authors disabled cutting, heuristics and strong branching, used probing with dual estimates and selected by the sum of the pseudocost degradations. The report separately mentions branching on constraints [D010 TR pp. 16–17]. *Inferred.* First reproduce the bundle. Then ablate the filter, score and split object individually, retaining the same comparison budget.
+
+**What it gained, what it cost** · Table 4 gives serial time and parallel mean ± standard deviation in seconds. On mzzv11 these are 359 and 445.1 ± 53.1. On air04 they are 36 and 16.8 ± 0.6 [D010 TR pp. 8–9]. Table 5 separately gives aflow30a 43 seconds by default and 15 tuned, with multiple controls changed [D010 TR pp. 9–10].
+
+**Pitfalls and interactions** · Even a percentage can encode a convention. The authors count disctom as completely closed, while the LP optimum already equals the integer optimum and Table 2 shows −5,000 before and after cuts [D010 TR pp. 5–6]. For a new study report already-closed cases separately. The incremental fraction (after − before)/(optimum − before) is undefined there.
+
+**Test it** · *Inferred.* Use **Charge extra work to the whole search**. Keep repeat IDs and lost solves. Compare one control alone, the bundle, and the bundle minus that control against the default. Validate outside the tuning set. A win only in the bundle supports investigating an interaction.
+
+**Not in the record** · Raw repeat traces, a controlled causal effect of each setting, or a current vendor default [D010 TR pp. 8–10, 16–17].
+
 <a id="symptoms"></a>
 
 ## 5. Symptom → first move
@@ -246,6 +312,10 @@ The 12-thread tables below report usage and relative speed on separate long-tree
 | A stronger root leaves a slower tree | Separation frequency | Row handling, nodes and time | Compare fixed-frequency tree runs | [R001 pp. 21–24] |
 | A supposedly better selector loses | Pruning interaction | Ranking with and without forcing | Strip forcing, then reduced-cost tests | [D006 pp. 8–10, 12] |
 | Fewer tree nodes take longer | Child bounding | Timing with eager and lazy DFS | Cross order with time of bounding | [D006 pp. 2–5, 15] |
+| An expensive bound wins on nodes but loses elapsed time | [Bound screening](#bound-screen) | How many candidates survive the cheap test? | Separate full-effort quality and early-stop trials | [D003 TR pp. 10–13] |
+| Changing workers on resume changes the answer | [Checkpoint](#checkpoint) | Which unfinished root vanished or changed domain? | Persist pending work and the upper bound at a known state | [D005 pp. 7–8] |
+| Work requests spike near the end | [Load balancing](#checkpoint) | Node rate and forwards in the same interval | Split requests and forwards by search phase | [D005 p. 11] |
+| A parallel speedup disappears on rerun | [Parallel tuning](#tuning) | Full configuration and replicate spread | Repeat nondeterministic tree searches | [D010 TR pp. 8–9] |
 | Deterministic jobs wait for work | Parallel scheduling | Logical tasks per system worker | Supply extra logical tasks and partial data | [R002 pp. 17–21] |
 | More busy threads deliver less speed | Read delay | Usage and relative speed at the same worker count | Sweep delay separately from task count | [R002 pp. 22–23] |
 

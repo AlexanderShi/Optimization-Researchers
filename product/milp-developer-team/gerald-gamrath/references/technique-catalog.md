@@ -59,6 +59,9 @@ He writes few theorems; most devices are validity arguments for a solver step (0
 | EP11 | Clean sets | Tune on small sets and compare on complete ones when the small sets were picked on the method's performance; weight sets equally in overall means; select a release base set by MIPLIB 2017's diversity method and state the screening bias | [H001 pp. 41, 43; H011 p. 4; H007 p. 6] |
 | EP12 | Release comparison apart from component evidence | Report the release-over-release comparison as a combined effect and judge components in their own experiments | [H011 pp. 4–6, 18–21; H006 pp. 70–73; D013 pp. 4–5] *(team)* |
 | EP13 | Team protocols | Phase-specific benchmark subsets; a frozen replay of a recorded sequence; an LP-engine swap on sets with work left after presolve; same-base-build comparisons and a common presolved input; original-model infeasibility counted apart from bound mismatches and aborts; returned solutions checked outside the solver | [D002 pp. 6–8, 10–11; D007 TR p. 11; D008 p. 25; D013 pp. 9, 13; D012 p. 22] *(team)* |
+| EP14 | Fair nodes per solve | Apply event corrections before aggregating. Keep the OR report and thesis cohorts apart. | [H012 pp. 62–67, 265–269] *(joint chapter, local check)* |
+| EP15 | Reproduce queue order | Distinguish the post-plunge and child counters, stored versus recomputed estimates and certified bounds. | [H012 pp. 43–46] *(inferred from survey and experimental controls)* |
+| EP16 | Recover a real node | Suppress learned deletions, undo auxiliary fixings and replay a proposed cutoff with true branching restrictions intact. | [H012 pp. 47, 51] *(inferred from surveyed methods)* |
 
 ## 4. Writing moves (WM)
 

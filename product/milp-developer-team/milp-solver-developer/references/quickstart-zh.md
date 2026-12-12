@@ -7,6 +7,8 @@
 | 手上有什么 | 发给 Codex 的请求 |
 |---|---|
 | 源码和回归模型 | `$milp-solver-developer 改动后 case.mps 的最优值变了。先跑出差异，找到第一条排除旧解的推断，改代码并补一个会在旧版失败的测试。保留我的其他改动。` |
+| 预处理和回代记录 | `$milp-solver-developer 最优值没变，但枚举最优解少了一个。按每步的变量映射、常数项和保留要求检查，找出丢解的第一步。` |
+| 冲突行和乘子 | `$milp-solver-developer 重启后复用冲突就误剪。按来源行、节点路径和新旧目标界重算，区分原问题不可行、没有更优解和证据不足。` |
 | 分支代码和日志 | `$milp-solver-developer 节点少了，时间反而变长。检查强分支试探、单侧收紧和双侧截断，区分选点收益和副作用。告诉我还缺哪个计数。` |
 | SCIP 卡在启发式 | `$milp-solver-developer RENS 调用数一直为零。对照当前版本定位第一个没过的条件，给一个只动该条件的回归测试。` |
 | 两批性能结果 | `$milp-solver-developer 检查计划表和每个实例、种子的配对，先报错解、漏跑、丢解和双方超时，再解释哪些实例与总体趋势相反。` |
@@ -29,6 +31,20 @@ python -X utf8 "$skill/scripts/compare_runs.py" "$skill/assets/root-rounds/runs.
 - [日志格式](measurements.md#supply-matched-evidence)说明怎样替换为自己的数据。运行状态、最大化与最小化方向、常数项和限时必须对得上。
 - 遇到分支误剪，运行 `python -X utf8 "$skill/scripts/check_branch_bounds.py" --sweep`，复现受限列集给出 14、实际子问题可达到 5 的情况。示例会分别检查队列优先级、子节点下界与剪枝条件。
 - [反例日志](witness.md)可以检查一条割是否误删已知解。运行 `python -X utf8 "$skill/scripts/check_witness.py" "$skill/assets/witness.json"` 时，演示会找到第 3 条事件并返回 1。退出码 0 只说明这个解没被排除。退出码 2 表示输入不合格。
+
+## 复现两类容易漏掉的错误
+
+沿用上面的 `$skill`。前两条命令会故意返回 1，表示反例已触发。输入有误时返回 2。
+
+```powershell
+python -X utf8 "$skill/scripts/check_presolve.py" "$skill/assets/presolve.json"
+python -X utf8 "$skill/scripts/check_dual_proof.py" "$skill/assets/dual-proof.json"
+python -X utf8 "$skill/scripts/compare_runs.py" "$skill/assets/runs.csv" --plan "$skill/assets/schedule.csv" --traces "$skill/assets/incumbents.csv" --terminal-importance 0.5 --brief
+```
+
+- [预处理回放](presolve.md)中，最优值都是 7。第二步固定 z 后，两个最优解只剩一个。枚举全部最优解时要保留另一条回代路径。脚本只穷举有限整数域。
+- [对偶证明回放](dual-proof.md)中，节点 L 上只能排除目标值不超过 6 的解。放宽到 7 后，矛盾余量从 1 变为 0。换到兄弟节点还会失去局部前提。装有 uv 可运行 `uv run --no-project --isolated --with pyscipopt==6.3.0 python "$skill/scripts/check_farkas_scip.py"` 从真实 LP 读取射线。
+- [轨迹比较](measurements.md#optional-incumbent-traces)同时给普通积分和受限原始积分。这里把时限处的权重设为初始的 50%。实际评测先确定时间偏好，两边共用时限和参考值。示例是合成数据。
 
 ## 在本机跑一次组件实验
 

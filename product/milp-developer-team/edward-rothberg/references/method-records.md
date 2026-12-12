@@ -51,9 +51,10 @@ Moved verbatim from SKILL.md (TB); later edits are in the git history.
 ### Method 4: Stay inside the general framework: the solver as its own subroutine, the new engine under every component *(deepened)*
 
 **Evidence** ([full evidence](research/09-evidence-ledger.md#method-4)):
+- Retrospective. He traces polishing to low-cost restricted MIPs, a talk by Shaw on constraint programming, and a search for diversity that did not pan out within RINS. The many LP zeros on t1717 motivate a diagnostic of guidance. His conclusion is limited to some difficult classes [X001 p. 3].
 - Stated: "If the problem changes, that procedure may no longer be effective." [T006 34:47], against a declarative model that gains from each release [T006 35:53–36:34].
 - Practice: RINS fixes the integer variables on which incumbent and node relaxation agree and solves the rest as a sub-MIP (node limit 1,000, every 100 nodes) [D037 pp. 5–7]; polishing's mutation fixes an adaptive random share of a pool solution, its combination what two parents agree on [D058 pp. 10–12]; the conflict refiner uses presolve, the LP IIS finder and branch-and-cut as its oracle [D059 pp. 10–12]; PDHG under nearly all of Gurobi's heuristics, sub-MIPs on the default LP, the features it disables priced [D055 pp. 1–2, 12–14]; the iterative linear solver inside barrier with a hand-over [T007 28:07–30:25]; NoRel, for models whose root relaxation is too hard (a rough solution, then small sub-MIPs), his idea and first implementation by Achterberg's account (ACH23 [59:00]–[59:56], observed, captions).
-- Say–do: ✅ 2003–2026; full texts: 16 cards.
+- Say–do: ✅ 2003–2026. The initial 16 full-text cards are now joined by one retrospective [X001 p. 3], giving context for an existing study.
 - Variants/corrections:
   - ✗ Correction: the incumbent precondition, listed below as others' critique, he states himself; mutation runs first so one incumbent suffices [D058 pp. 7, 12].
   - ⚠ Domain hints kept in a customer-side tool around the solver (co-invented) [D057 pp. 27–36].

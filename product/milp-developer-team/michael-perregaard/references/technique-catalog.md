@@ -21,6 +21,7 @@ Choose a move that could falsify your current explanation. These are transferabl
 - **Filter on the delivered cut.** Compare dominance in projection with the final lifted result and distinguish angle filtering from dominance [R001 pp. 14–17] [D008 TR pp. 18–19].
 - **Separate work queues from work timing.** Change eager versus lazy bounding independently of the queue order [D006 pp. 2–5].
 - **Share the interior point.** Track the availability of a barrier output and the downstream tasks authorized to consume it [D012 TR pp. 4–7].
+- **Transfer a subtree.** Let the application emit child domains independently of queue policy. Bring the balancer to a known state before persisting work. [Check frontier coverage](solver-developer-playbook.md#checkpoint) after changing worker count [D001 pp. 5–6] [D005 pp. 7–8].
 - **Separate logical work from physical execution.** Fix task identities and read eligibility before changing worker count in a deterministic replay [R002 pp. 17–21, 26].
 
 ## Experimental protocols
@@ -29,12 +30,15 @@ Choose a move that could falsify your current explanation. These are transferabl
 - **Price the screen.** Report model dimensions and pivots together with the final LP bound, then time a full tree separately [D008 TR pp. 30–32].
 - **Replay the losing row.** Compare the implicit and explicit implementations on an instance where fewer pivots took longer [D009 pp. 21–23].
 - **Cull intermediate rows.** Compare the last cut per split with the union of initial and intermediate cuts at a matched endpoint [D009 pp. 23–25].
+- **Price a second bound.** [Run one quality comparison and one timed trial](solver-developer-playbook.md#bound-screen). Record where the cheap bound would already prune and which later iterations become unnecessary [D003 TR pp. 10–13].
+- **Identify the intervention.** Separate [replicates from tuning](solver-developer-playbook.md#tuning). Use a held-out suite to validate whether one setting from a bundle actually pays [D010 TR pp. 8–10, 16–17].
 - **Strip pruning tests.** Remove forcing first and reduced-cost exclusion second, then recheck the preference between node selectors [D006 pp. 8–10, 12].
 - **Keep paired endpoints.** Distinguish time to first feasible solution, time to proof, proof count and progress over time [D012 TR pp. 5–7].
 - **Sweep one parallel variable.** Keep task-count and data-delay experiments separate, each with its sample size, reference speed and worker count [R002 pp. 22–23].
 
 ## Writing moves
 
+- **Isolate zero gaps.** If the initial LP already has the reference value, record that fact separately. Dividing by the initial gap cannot credit downstream cuts [D010 TR pp. 5–6].
 - **Name the denominator.** Explain whether a gap refers to a disjunctive relaxation or an integer optimum [R001 pp. 17–18] [D009 pp. 23–25].
 - **Name the shortcut.** State the omitted perturbation step next to any claim of optimality [D009 pp. 20–21].
 - **Publish the altered objective.** Preserve a small reproducible test's model changes beside its comparison [D009 pp. 23–25].

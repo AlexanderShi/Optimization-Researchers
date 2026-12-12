@@ -163,6 +163,55 @@ class Compare(unittest.TestCase):
             self.assertAlmostEqual(r["all"]["common_fair_nodes"]["test"], expected)
             self.assertAlmostEqual(r["all"]["common_nodes"]["test"], 9)
 
+    def test_confined_integral_reversal(self):
+        rows = """
+            m 0 base 7200 timeout 7200 1 min -990 -1100 ok -1000
+            m 0 test 7200 timeout 7200 1 min -992 -1100 ok -1000"""
+        events = """
+            m 0 base 1 -900
+            m 0 base 10 -990
+            m 0 test 1 -900
+            m 0 test 120 -990
+            m 0 test 1800 -992"""
+        args = ("--terminal-importance", "0.5")
+        report = self.compare(rows, "reference", args, traces=events)
+        self.assertEqual(report["terminal_importance"], 0.5)
+        for arm, pi, cpi in (("base", 73.8, 53.7365), ("test", 72.9, 56.4928)):
+            item = report["all"][arm + "_primal"]
+            self.assertAlmostEqual(item["mean_integral_s"], pi)
+            self.assertAlmostEqual(item["mean_confined_integral_s"], cpi, places=4)
+        self.compare(rows, "reference", args, blocked=True)
+        for invalid in ["0", "-0.1", "1", "1.1"]:
+            self.compare(rows, "reference", ("--terminal-importance", invalid), blocked=True, traces=events)
+
+    def test_confined_roundoff_is_not_a_reversal(self):
+        rows = self.table("cases.csv", COLUMNS + " reference", """
+            s 0 base 10 timeout 10 1 max 6 12 ok 10
+            s 0 test 10 timeout 10 1 max 7 12 ok 10""")
+        for start, reversal in [(3, False), (3.05, True)]:
+            events = self.table("events.csv", "instance seed arm seconds primal", f"""
+                s 0 base {start} 6
+                s 0 test 4 7""")
+            output = subprocess.check_output(
+                [sys.executable, SCRIPTS / "compare_runs.py", rows, "--traces", events,
+                 "--terminal-importance", "0.5", "--brief"], text=True, cwd=self.temp.name)
+            self.assertEqual("ranking reverses" in output, reversal)
+
+    def test_confined_missing_incumbent_and_sign_change(self):
+        rows = """
+            s 0 base 1 timeout 1 0 max _ _ none 1
+            s 0 test 1 optimal 1 1 max 1 1 ok 1"""
+        events = """
+            s 0 test 0 -2
+            s 0 test 1 0
+            s 0 test 1 1"""
+        for weight in (math.exp(-1), 0.999999999999, 1e-200):
+            report = self.compare(rows, "reference", ("--terminal-importance", str(weight)), traces=events)
+            for arm in ("base", "test"):
+                result = report["all"][arm + "_primal"]
+                self.assertAlmostEqual(result["mean_confined_integral_s"], (weight - 1) / math.log(weight))
+                self.assertEqual(result["mean_integral_s"], 1)
+
     def test_integral_first_last_sign_and_absence(self):
         result = self.compare("""
             m 0 base 20 timeout 20 2 max _ _ none 10

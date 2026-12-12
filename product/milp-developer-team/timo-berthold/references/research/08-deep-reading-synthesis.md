@@ -1,10 +1,10 @@
 # Timo Berthold · Deep-reading synthesis
 
-2026-12-12. Targeted solver engineering pass. The source is a set of eight public texts chosen by question. [Coverage](07-paper-cards.md) and [versions](09-evidence-ledger.md#card-key) are explicit. This file records the inference from evidence to decision procedures. It is neither a complete bibliography nor an independent test of how well the skill works.
+2026-12-12. Targeted solver engineering pass. The first eight public texts and five additions were chosen by question. See [the increment](#increment-2-2026-12-12) for the new evidence. [Coverage](07-paper-cards.md) and [versions](09-evidence-ledger.md#card-key) are explicit. This file records the inference from evidence to decision procedures. It is neither a complete bibliography nor an independent test of how well the skill works.
 
 ## Coverage
 
-Five texts read in full, three partially, no abstract-only cards. H001 and H002 use selected thesis passages. R002 uses method and experiment sections plus table checks. The eight quotations were matched against the local extracted texts. Batch labels in the generated index denote the format, so use each row’s read level for coverage. H001 and R001 overlap. R002 and R003 are echoed by H002. Card counts below report recurrence, not independent experimental replications.
+Thirteen texts, nine read in full and four partially, no abstract-only cards. H001 and H002 use selected thesis passages. R002 uses method and experiment sections plus table checks. The fourth partial reading is R005. All thirteen quotations were matched against the local extracted texts. Batch labels in the generated index denote the format, so use each row’s read level for coverage. H001 and R001 overlap. R002 and R003 are echoed by H002. The method table covers the initial eight only. Its counts measure recurrence. The five later contributions are listed separately.
 
 ## Evidence per existing method
 
@@ -90,3 +90,13 @@ No automatic switch from a fixed rule to a learned scheduler, no transfer of a f
 ## Open gaps
 
 Every chosen file had open text. Selection leaves other papers, most thesis chapters, production tuning, unavailable benchmark data, the complete book and personal testimony outside the evidence. The [code note](../rens-budget.md) addresses one specific open implementation, without execution. The [ledger](09-evidence-ledger.md) records the supporting pages.
+
+## Increment 2 (2026-12-12)
+
+Read the [four full manuscripts](cards/c2-01.md) and [one selection](cards/s2-01.md) in a second round. These are joint papers. The evidence changes how to implement and test the four existing methods.
+
+- **Method 1 and heuristic 1.** Sequences create two distinct inputs. Rounded pump targets may violate the LP. Use their individual distances in projection. LP-feasible history supplies extrema for an integer box. Retaining the original point gives an inclusion test [R008 pp. 4–9].
+- **Method 2 and heuristics 4–5.** Repeated local search has a deferred cost. Time spent moving between nodes can increase even as the tree shrinks [R005 p. 11]. Keep a ledger of imported objects. In a pump fallback chain charge both attempts [R008 pp. 11–12]. In tree separation keep the status quo when the predicted exception lacks sufficient support, a choice the authors illustrate with a conservative deployment rule [R007 p. 9].
+- **Method 3.** Compare the same infeasibilities without feedback before measuring normal solver interactions [R009 pp. 19–22]. Remove imports by channel [R005 pp. 16–17]. Count root solves and exceptions in deployment, retaining the conditional analysis separately [R007 pp. 7–9]. Compare the projection scale without enumeration and then with the fallback [R008 pp. 12–14].
+- **Method 4 and heuristics 6–7.** Use the confined area when the user values early progress, fixing both terminal weight and horizon. Test any fast update against the definition at zero and sign changes [R006 pp. 4–8, 15–16]. Even a valid inequality can lose its role as a conflict after elimination. Verify the contradiction under the earlier bounds [R009 pp. 8–10].
+- **Rejected updates.** No new core method. The pure integer CP thresholds are historical and carry no evidence for continuous variables [R005 pp. 13–17]. A local MINLP solver experiment cannot authorize unsafe cuts in a global MIP solver [R006 pp. 11–13]. Permuted copies of a problem do not test transfer to unseen models [R007 pp. 5–7]. The unconstrained distance theorem does not promise an integral LP projection [R008 pp. 8–9]. A graph fallback remains necessary in the reported implementation [R009 pp. 17–19].

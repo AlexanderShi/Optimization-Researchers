@@ -1,0 +1,17 @@
+{
+  "variables": {"x":[0,3], "y":[0,2], "z":[0,1]},
+  "rows": {
+    "demand": {"path":[], "a":{"x":1,"y":1}, "side":">=", "b":3},
+    "link": {"path":[], "a":{"y":1,"z":-1}, "side":"<=", "b":1},
+    "left": {"path":["L"], "a":{"z":1}, "side":"<=", "b":0}
+  },
+  "weights": {"demand":1, "link":1, "left":1},
+  "cutoff": {"sense":"min", "a":{"x":1}, "offset":5, "limit":6, "weight":1},
+  "targets": [
+    {"id":"original", "path":["L","a"], "bounds":{}, "limit":6},
+    {"id":"sibling", "path":["R"], "bounds":{"z":[1,1]}, "limit":6},
+    {"id":"relaxed", "path":["L"], "bounds":{}, "limit":7},
+    {"id":"without_incumbent", "path":["L"], "bounds":{}},
+    {"id":"infeasible_child", "path":["L","b"], "bounds":{"x":[0,1]}}
+  ]
+}

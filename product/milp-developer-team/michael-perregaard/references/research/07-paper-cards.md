@@ -8,9 +8,9 @@ This member's row of `python3 scripts/team_status.py <team> --coverage`:
 
 | Scholar rows | Distinct works indexed | Open full text | Read in full | Read in part | Abstract only | Metadata only (incl. unreadable) | Skipped (not the author's / non-research) | Book material carded | Quotes verified |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | 15 | 6 | 3 | 3 | 6 | 3 | 0 | 0 | 6 |
+| 0 | 15 | 10 | 4 | 6 | 4 | 1 | 0 | 0 | 10 |
 
-Card entries: 15 (abstract 6, full 3, metadata 3, partial 3); works with a card: 15.
+Card entries: 19 (abstract 6, full 4, metadata 3, partial 6); works with a card: 15.
 
 ## Batches
 
@@ -19,6 +19,8 @@ Card entries: 15 (abstract 6, full 3, metadata 3, partial 3); works with a card:
 | [a01](cards/a01.md) | 1 | abstract- or metadata-level cards (no open full text) | 9 |
 | [c02](cards/c02.md) | 1 | core: whole work read, full D1–D8 card | 3 |
 | [cuts](cards/cuts.md) | 1 | hand-named batch: see the header of its card file | 3 |
+| [c2-01](cards/c2-01.md) | 2 | core: whole work read, full D1–D8 card | 1 |
+| [s2-01](cards/s2-01.md) | 2 | supplement: skimmed, short card | 3 |
 
 Each card file opens with its batch intent (goal, focus dimensions, material roles). Card format and dimensions D1–D8: the nuwa `references/paper-reading-card.md`.
 
@@ -32,16 +34,20 @@ Each card file opens with its batch intent (goal, focus dimensions, material rol
 | Card (id) | Year | Title | Read level | Batch file | Methods linked | One-line contribution |
 |---|---|---|---|---|---|---|
 | D001 | 1997 | Joining Forces in Solving Large-Scale Quadratic Assignment Problems in Parallel | metadata | [a01](cards/a01.md) | — | Title-level inference only. Parallel quadratic assignment belongs in the early bibliography. |
+| D001 (re-read; earlier card in a01) | 1997 | Joining Forces in Solving Large-Scale Quadratic Assignment Problems in Parallel | partial | [s2-01](cards/s2-01.md) | M3 ⚠ | A child callback decouples application branching from queue policy. |
 | D002 | 1997 | Solving Large Quadratic Assignment Problems in Parallel | abstract | [a01](cards/a01.md) | — | The abstract describes parallel assignment search combining a Gilmore–Lawler bound with additional tests. |
 | R001 | 1997 | Enhancements of Lift-and-Project Cuts | partial | [cuts](cards/cuts.md) | M1 ✅, M2 ✅, M3 ✅ | In a controlled separator swap, recovering many more rows can lower the final LP bound and reduce nodes without saving time. |
 | D003 | 1998 | On the Applicability of Lower Bounds for Solving Rectilinear Quadratic Assignment Problems in Parallel | abstract | [a01](cards/a01.md) | — | The authors ask whether lower bounds useful at the root remain worthwhile in a parallel tree. |
+| D003 (re-read; earlier card in a01) | 1998 | On the Applicability of Lower Bounds for Solving Rectilinear Quadratic Assignment Problems in Parallel | partial | [s2-01](cards/s2-01.md) | M2 ✅, M3 ✅ | Two trials separate bound quality at full effort from time to proof with a cheap screen and early exits. |
 | D004 | 1998 | Parallel branch-and-bound methods for the job-shop scheduling problem | abstract | [a01](cards/a01.md) | — | A job-shop comparison connects the assignment experiments to parallel scheduling. |
 | D005 | 1998 | Solving Large-Scale QAP Problems in Parallel with the Search Library ZRAM | metadata | [a01](cards/a01.md) | — | Title-level inference only. A ZRAM study belongs beside D001 without assuming a separate trial. |
+| D005 (re-read; earlier card in a01) | 1998 | Solving Large-Scale QAP Problems in Parallel with the Search Library ZRAM | full | [c2-01](cards/c2-01.md) | M2 ✅, M3 ⚠ | A subtree root serves both live work transfer and checkpoint recovery. |
 | D006 | 1999 | On the best search strategy in parallel branch-and-bound: Best-First Search versus Lazy Depth-First Search | full | [c02](cards/c02.md) | M2 ✅, M3 ✅ | Changing bound timing and incumbent-dependent tests can reverse the ranking of two node selectors. |
 | D007 | 2001 | Generating Cuts from Multiple-Term Disjunctions | abstract | [a01](cards/a01.md) | — | The multi-term abstract describes working in original coordinates without additional variables. |
 | D008 | 2002 | Lift-and-project for Mixed 0-1 programming: recent progress | partial | [cuts](cards/cuts.md) | M1 ✅, M2 ✅ | A tableau seed reduces the multiplier search, while adjacent LP solutions change the separator objective to obtain additional rows. |
 | D009 | 2003 | A precise correspondence between lift-and-project cuts, simple disjunctive cuts, and mixed integer gomory cuts for 0-1 programming | partial | [cuts](cards/cuts.md) | M1 ✅, M2 ⚠ | The normalized split separation LP can be explored through original tableau pivots, but fewer pivots can still cost more seconds. |
 | D010 | 2009 | Solving Hard Mixed-Integer Programming Problems with Xpress-MP: A MIPLIB 2003 Case Study | abstract | [a01](cards/a01.md) | — | The case study ties Xpress-MP to hard MIPLIB 2003 instances. |
+| D010 (re-read; earlier card in a01) | 2009 | Solving Hard Mixed-Integer Programming Problems with Xpress-MP: A MIPLIB 2003 Case Study | partial | [s2-01](cards/s2-01.md) | M2 ⚠ | Historical Xpress runs expose parallel variability, zero initial gaps and confounding when several search controls change together. |
 | D011 | 2016 | Parallelization of the FICO Xpress-Optimizer | abstract | [a01](cards/a01.md) | — | The ICMS chapter abstract distinguishes logical work from physical threads under partial information. |
 | R002 | 2016 | Parallelization of the FICO Xpress-Optimizer | full | [c02](cards/c02.md) | M2 ⚠, M3 ⚠ | Historical task and data-delay sweeps show why occupied threads alone cannot select a deterministic parallel MIP policy. |
 | D012 | 2018 | Four Good Reasons to Use an Interior Point Solver Within a MIP Solver | full | [c02](cards/c02.md) | M2 ✅, M3 ✅ | Reusing different barrier outputs can change presolve, a first-solution heuristic and branching, but these uses require different certificates. |

@@ -1,10 +1,10 @@
 # Timo Berthold · Resource Tracker
 
-Research date 2026-12-12. ✅ identifies metadata checked against an original PDF, author or institutional page, tagged public source or publisher. 📥 indicates local text. The eight primary files were found by search, opened and matched to local extracted text. File hashes and complete author lists are in [works.json](publications/works.json). The PDFs and extracted text remain local. Coverage is targeted. No Scholar census or reproduction of solver runs was performed.
+Research date 2026-12-12. ✅ identifies metadata checked against an original PDF, author or institutional page, tagged public source or publisher. 📥 indicates local text. The thirteen primary files were found by search, opened and matched to local extracted text. File hashes and complete author lists are in [works.json](publications/works.json). The PDFs and extracted text remain local. Coverage is targeted. No Scholar census or reproduction of solver runs was performed.
 
 | # | Type | Title | Authors | Year | Venue / Where | Link / DOI / arXiv | Status | Used in | Notes |
 |---|------|-------|---------|------|---------------|--------------------|--------|---------|-------|
-| 1 | profile | Publication list of Timo Berthold | ZIB | accessed 2026 | Zuse Institute Berlin | [Bibliography](https://www.zib.de/members/berthold) | ✅ | 01, 06 | Eight selected records only. See [selection](publications/scholar.md) and [works](publications/works.json). |
+| 1 | profile | Publication list of Timo Berthold | ZIB | accessed 2026 | Zuse Institute Berlin | [Bibliography](https://www.zib.de/members/berthold) | ✅ | 01, 06 | Initial selection followed by five [Optimization Online](https://optimization-online.org/author/timoberthold/) texts. See [selection](publications/scholar.md) and [works](publications/works.json). |
 | 2 | profile | Personal homepage and CV | Timo Berthold | accessed 2026 | ZIB | [CV](https://www.zib.de/userpage/berthold/) | ✅ | 01, 04, 06 | Thesis and employment context |
 | 3 | thesis | Primal Heuristics for Mixed Integer Programs | Timo Berthold | 2006 | TU Berlin, Diplomarbeit | [H001](https://www.zib.de/userpage/groetschel/students/Diplom-Berthold.pdf) | ✅ 📥 | 01, 03, 04, 06–09 | Selected chapters |
 | 4 | tech-report | Heuristics of the Branch-Cut-and-Price-Framework SCIP | Timo Berthold | 2007 | ZIB-Report 07-30 | [R001](https://webdoc.sub.gwdg.de/ebook/serien/ah/ZIB/ZR-07-30.pdf) | ✅ 📥 | 01, 04, 06–09 | Survey and experiment use different versions |
@@ -18,13 +18,18 @@ Research date 2026-12-12. ✅ identifies metadata checked against an original PD
 | 12 | preprint | CHAP: A Hybrid GPU-CPU Heuristic for MIP | G. K. Tjusila, A. Hoen, N.-C. Kempke, G. Mexi, T. Berthold, A. Gleixner, T. Koch and S. Pokutta | 2026 | arXiv | [D002](https://arxiv.org/pdf/2605.05086v1) | ✅ 📥 | 01, 03–09 | [2605.05086v1](https://arxiv.org/abs/2605.05086v1) |
 | 13 | software | heur_rens.c file reference | credited to Timo Berthold | accessed 2026 | SCIP 10.0.2 | [Doxygen](https://www.scipopt.org/doc-10.0.2/html/heur__rens_8c.php) | ✅ | 03 | Documentation |
 | 14 | software | heur_rens.c | SCIP contributors | accessed 2026 | SCIP v10.0.2 | [Tag](https://github.com/scipopt/scip/blob/v10.0.2/src/scip/heur_rens.c) and [commit](https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/heur_rens.c) | ✅ | 03 | Identical SHA-256, static source review |
-| 15 | index | Full-text index | Editorial | 2026 | Local | [papers/INDEX.md](papers/INDEX.md) | ✅ | 07 | txt 8, no-oa 0 among selected works |
-| 16 | cards | Paper cards | Editorial | 2026 | Local | [07-paper-cards.md](../research/07-paper-cards.md) | ✅ | 08–09 | Full 5, partial 3, eight exact quotation matches |
+| 15 | index | Full-text index | Editorial | 2026 | Local | [papers/INDEX.md](papers/INDEX.md) | ✅ | 07 | txt 13, no-oa 0 among selected works |
+| 16 | cards | Paper cards | Editorial | 2026 | Local | [07-paper-cards.md](../research/07-paper-cards.md) | ✅ | 08–09 | Full 9, partial 4, thirteen exact quotation matches |
 | 17 | synthesis | Deep-reading synthesis | Editorial | 2026 | Local | [08-deep-reading-synthesis.md](../research/08-deep-reading-synthesis.md) | ✅ | Skill | Four methods |
 | 18 | evidence | Evidence ledger | Editorial | 2026 | Local | [09-evidence-ledger.md](../research/09-evidence-ledger.md) | ✅ | Skill | Page-level locators and limits |
 | 19 | catalog | Technique catalog | Editorial | 2026 | Local | [technique-catalog.md](../technique-catalog.md) | ✅ | Skill | Transfer notes |
 | 20 | playbook | Solver developer playbook | Editorial | 2026 | Local | [solver-developer-playbook.md](../solver-developer-playbook.md) | ✅ | Skill | Published procedures and costs |
 | 21 | trace | RENS stall budget tests | Editorial | 2026 | Local | [rens-budget.md](../rens-budget.md) | ✅ | Skill | Synthetic arithmetic, distinct from solver runs |
+| 22 | report | Local Rapid Learning for Integer Programs | Timo Berthold, Peter J. Stuckey, Jakob Witzig | 2019 | ZIB Report 18-56 | [R005](https://optimization-online.org/wp-content/uploads/2019/01/7037.pdf) | ✅ 📥 | 01, 06–09 | Partial. CP information transfer and gating. |
+| 23 | preprint | The confined primal integral | Timo Berthold, Zsolt Csizmadia | 2020 | Optimization Online manuscript | [R006](https://optimization-online.org/wp-content/uploads/2020/07/7910.pdf) | ✅ 📥 | 01, 06–09 | Full. Weighted area and sign check. |
+| 24 | preprint | Learning to Use Local Cuts | Timo Berthold, Matteo Francobaldi, Gregor Hendel | 2022 | Optimization Online manuscript | [R007](https://optimization-online.org/wp-content/uploads/2022/06/8961.pdf) | ✅ 📥 | 01, 06–09 | Full. Tree separation policy. |
+| 25 | report | Using Multiple Reference Vectors and Objective Scaling in the Feasibility Pump | Timo Berthold, Gioni Mexi, Domenico Salvagnin | 2022 | ZIB Report, July 2022 | [R008](https://optimization-online.org/wp-content/uploads/2022/07/8992.pdf) | ✅ 📥 | 01, 06–09 | Full. Projection history and mRENS. |
+| 26 | preprint | Cut-based Conflict Analysis in Mixed Integer Programming | Gioni Mexi, Felipe Serrano, Timo Berthold, Ambros Gleixner, Jakob Nordström | 2024 | Optimization Online manuscript | [R009](https://optimization-online.org/wp-content/uploads/2024/10/conflict-analysis-MIP.pdf) | ✅ 📥 | 01, 06–09 | Full. Reason reduction and controlled replay. |
 
 ## Adding evidence
 

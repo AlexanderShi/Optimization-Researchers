@@ -1,0 +1,57 @@
+[
+  {
+    "id": "D005",
+    "year": "1998",
+    "title": "Solving Large-Scale QAP Problems in Parallel with the Search Library ZRAM",
+    "read_level": "full",
+    "contribution": "A subtree root serves both live work transfer and checkpoint recovery. An unusually strong starting incumbent conditions the parallel overhead comparison.",
+    "problem_entry": "Can a problem-specific quadratic assignment solver use a general parallel engine and retain effective search behavior (pp. 1–3)?",
+    "key_idea": "The application provides branching and bounding, a test for solutions and optional feasible starts. The lower layers handle algorithm choice, balancing, termination, checkpointing and message passing (pp. 2–3, 6–7).",
+    "assumptions": "A symmetric assignment setting admits a Gilmore–Lawler lower bound from linear assignment. Exclude pairings unable to improve the incumbent, force unique surviving assignments and recompute. The reported heuristic already found an optimum for the tractable cases (pp. 4–6, 9).",
+    "proof_devices": [
+      "Each local list contains work units represented by subtree roots. An empty worker asks a random peer. A peer with at least two units can donate, otherwise the request goes round robin. To checkpoint, save immutable data once, bring balancing to a known state, save the global work set and call the search engine to save the upper bound. To resume, broadcast static data, redistribute the work and restore the bound (pp. 7–8)."
+    ],
+    "experiments": "On solved instances over ten million nodes, the estimator sampled 10,000 paths and was too conservative on had20, nug20 and esc16b (pp. 8–10). Startup repeats work across processors. On nug17 with 16 Paragon processors, forwarded requests rise near termination while the node rate stays roughly level. Five Paragon instances give 25–28.5 speedup on 32 processors (pp. 9–12).",
+    "positioning": "The search can usually change with the timing of a new incumbent. These runs already had an optimal initial solution, leaving a different overhead question from a search with substantial incumbent progress (pp. 5–6, 9).",
+    "writing": "The report lists ten solutions and assignments. For nug22 the prose mentions about 12 days, the table gives 12,780 minutes with 48 to 96 processors and the single-workstation duration is hypothetical (pp. 2, 12–13).",
+    "limits_future": "Balancing and restart are described at the interface level (pp. 6–8). There is no specified crash-atomic write protocol or demonstration of identical future search order after restoring on a different worker count. The references also point back to the IPPS study (pp. 13–14).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Separate node throughput, request traffic and speed.",
+        "pages": "pp. 9–12"
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "Reconstruct the live work and upper bound on a different worker set.",
+        "pages": "pp. 7–8"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Preserve the work frontier",
+        "evidence": "Load transfer and checkpointing reuse the same state.",
+        "pages": "pp. 7–8"
+      }
+    ],
+    "transferable": [
+      "State the unit of work that can move without consulting the sending process.",
+      "Move ownership and termination accounting into one place so branching never needs to infer processor availability.",
+      "Define whether equal-cost solutions still matter before applying reduced-cost exclusions or reusing the resulting work count.",
+      "Verify that active and in-transit subtrees appear exactly once in a committed frontier. Preserve a feasible witness for the bound.",
+      "Distinguish startup duplication, ordinary throughput and end-of-run forwarding. Price actual work separately from waiting.",
+      "Repeat with a feasible but weaker start under the same resource cap before generalizing.",
+      "Keep the conflicting durations visible. Avoid computing a speedup for this case from mismatched clocks.",
+      "Verify coverage and the incumbent first. Test deterministic trajectories only when the target solver promises them."
+    ],
+    "coauthors": "Adrian Brüngger, Ambros Marzetta, Jens Clausen",
+    "quotes": [
+      {
+        "text": "the global set of work units is saved to disk",
+        "page": 8
+      }
+    ]
+  }
+]

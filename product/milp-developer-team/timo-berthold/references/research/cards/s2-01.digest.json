@@ -1,0 +1,47 @@
+[
+  {
+    "id": "R005",
+    "year": "2019",
+    "title": "Local Rapid Learning for Integer Programs",
+    "read_level": "partial",
+    "contribution": "At selected nodes of a pure integer search, run short propagation searches and separate the value of each kind of information they return (pp. 3–4, 9–17).",
+    "problem_entry": "Depth-first propagation can discover conflicts quickly. A global search that jumps between nodes pays to maintain local information (pp. 4, 11).",
+    "key_idea": "Use a secondary SCIP search with the current node as its initial problem. Apply a depth schedule and eligibility checks before paying that cost (pp. 9–14).",
+    "assumptions": "The test set consists of pure integer models. Bounds and conflicts from the child generally inherit the starting node’s scope. Its initial model already incorporates decisions along the path, so the child explanation need not name them (pp. 11, 14, 17).",
+    "proof_devices": [
+      "Disable LP solving. Use depth-first inference branching and value-specific histories. Clamp the parent simplex iteration count so far to [500, 5000] to budget CP nodes. Collect conflicts of at most 5% of problem variables (pp. 9–10).",
+      "The study lists the root separately from depths 5, 20, 80, 320, … . Degeneracy fires above 80% dual-degenerate nonbasics or an optimal-face variable/constraint ratio above 2. Other signals include unchanged global dual bound, predominance of infeasible leaves, zero local objective, no solution and ineffective strong branching (pp. 12–14).",
+      "Transfer at most ten conflicts, favoring short and linearly representable ones. Change the pseudo-random seed between CP searches (p. 14)."
+    ],
+    "experiments": "SCIP 6.0, SoPlex 4.0, 71 models × five seeds, one hour. Table 2 uses shifts 1 second and 100 nodes. Relative to default, nochecks has time ratio 1.200 and node ratio 0.781, with 299 versus 304 solves. The degeneracy setting solves 306 at 0.943 and 0.845. Table 3 uses degeneracy itself as baseline. Blocking primal transfer costs a factor of 1.099 in time, blocking conflicts 1.044 (pp. 14–17).",
+    "positioning": "The earlier root-only binary method supplies a comparator. The contribution here extends both domains and timing (pp. 3–4, 14–15, 17).",
+    "writing": "Change the trigger first, then remove individual information channels from the selected policy (pp. 16–17).",
+    "limits_future": "Extending to continuous variables and lifting conflicts via assumptions were future work in this report. The preliminary switching-time observation on p. 11 and the Table 2 node ratio on p. 16 belong to separate comparisons. Table 2 lists nsols at 47.94 seconds, degeneracy at 48.02 and leaves at 49.31. Use the table when discussing the prose ranking on p. 16.",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "pages": "pp. 9–14",
+        "note": "Budget local work and constrain imports."
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "pages": "pp. 16–17",
+        "note": "Remove the solution, conflict, bound and inference channels individually."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Log node-switching time alongside CP time and nodes.",
+      "Test a sibling that would lose a feasible point if a child conflict leaked."
+    ],
+    "coauthors": "Peter J. Stuckey, Jakob Witzig",
+    "quotes": [
+      {
+        "text": "we only collect conflicts",
+        "page": 10
+      }
+    ]
+  }
+]

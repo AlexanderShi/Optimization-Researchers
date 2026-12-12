@@ -1,7 +1,7 @@
 ---
 name: milp-solver-developer
 description: |
-  Build, debug and test the internals of a MILP solver. Use for an implementation, code review, wrong result or performance regression inside branch-and-cut, a new separator, strong branching, a primal heuristic, or a paired default-vs-patch experiment. Run matched SCIP experiments on LP or MPS files. Includes executable checks for invalid cuts, censored run tables and primal integral. Triggers: "MILP solver developer", "milp-solver-developer", "MILP 求解器开发", "MIP 求解器开发", "SCIP 插件排错", "求解器组件回归". Use the named roundtable for a panel. Excludes model formulation help and general solver usage.
+  Build, debug and test MILP solver internals. Use for wrong results or regressions in presolve, postsolve, conflict learning, separation, branching, primal heuristics or parallel search. Replay reductions, LP proofs and invalid cuts. Run matched SCIP experiments on LP or MPS files and audit solve losses and incumbent trajectories. Triggers: "MILP solver developer", "milp-solver-developer", "MILP 求解器开发", "MIP 求解器开发", "SCIP 插件排错", "求解器组件回归". Use the named roundtable for a panel. Excludes model formulation help and general solver usage.
 ---
 
 # MILP solver development
@@ -16,12 +16,14 @@ Read only the relevant row and its reference. Paths below start at this skill. T
 
 | Evidence | First decision | Next resource |
 |---|---|---|
-| New infeasibility, worse claimed optimum, broken postsolve, seed-dependent feasibility | Stop speed comparisons. Replay the first inference that loses the known witness or invalidates a bound. | [Replay a witness log](references/witness.md), [validity conditions](references/diagnosis.md#validity), [cut regression](scripts/check_separator.py) |
+| New infeasibility, worse claimed optimum, seed-dependent feasibility | Stop speed comparisons. Replay the first inference that loses the known witness or invalidates a bound. | [Replay a witness log](references/witness.md), [validity conditions](references/diagnosis.md#validity), [cut regression](scripts/check_separator.py) |
+| Missing alternative optima, substitution, stale parallel reduction or broken primal postsolve | Check the promised set of solutions and undo each step, including the objective constant. | [Enumerate and lift a small integer trace](references/presolve.md), `edward-rothberg` and `gerald-gamrath` for presolve |
+| Infeasible LP, stale cutoff, imported conflict or unexplained prune | Rebuild the inequality from its premises. Separate row scope, box contradiction and objective restrictions. | [Replay a dual proof](references/dual-proof.md), [live SCIP ray](scripts/check_farkas_scip.py), `timo-berthold` for local learning and conflict resolution |
 | Exact and floating results disagree, postsolve loses a basis | Identify the original claim and required artifacts. Isolate the first unverifiable inference or transformation. | `ambros-m-gleixner` for numerical checks and proofs, [witness replay](references/witness.md) for primal counterexamples |
 | A pricer times out or finds no column | Recompute the score using the right dual or Farkas ray. Require valid bound evidence before pruning. | `marco-e-lubbecke` for restricted masters, `milp-roundtable` for the pricing replay |
 | Root bound improves, solve stalls | Hold generators fixed while varying selection, then hold selection fixed while varying generation. Count LP work after admission. | [Separation](references/diagnosis.md#cuts), `matteo-fischetti` for query loops, `michael-perregaard` for split cuts, `tobias-achterberg` for selection |
 | Strong branching or reduced pricing prunes a known solution | Separate queue score from certified child and subtree bounds. | [Pruning checks](references/diagnosis.md#validity), [two-child regression](scripts/check_branch_bounds.py) |
-| Fewer nodes, more time | Separate better branching decisions from reductions made while scoring. | [Branching](references/diagnosis.md#branching), `gerald-gamrath` |
+| Fewer nodes, more time | Separate branch scores, side effects, selector order and the cost of stronger bounds. | [Branching](references/diagnosis.md#branching), `gerald-gamrath` and `michael-perregaard` |
 | Late or poor incumbent, expensive sub-MIPs | Check eligibility before frequency. Compare the entire trajectory at the same horizon. | [Primal search](references/diagnosis.md#primal), [RENS replay](references/scip.md#replay-a-zero-call-count), `timo-berthold` and `edward-rothberg` |
 | Added workers idle or diverge | Compare work inflation, idle time and first divergent publication. | [Parallel search](references/diagnosis.md#parallel), `michael-perregaard` and `edward-rothberg` |
 | Local LP or MPS and a proposed SCIP setting | Change one parameter, check original-space solutions and keep both arms on the planned schedule. | [Run SCIP on the user's models](references/pairs.md) |

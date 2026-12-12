@@ -74,6 +74,7 @@ He writes few theorems; his devices are performance arguments (08 §7.1).
 | EP15 | Instance space and graded families | Cover the instance space through a validated model rather than a sample, reporting mean and spread; for a growth question, build graded generated families (100 instances from about 100 s up to the largest that two algorithms solve) with realism caps in the generator prompt | [D004 pp. 3, 5–7; D054 pp. 7–8] |
 | EP16 | Fixed reference values | Score heuristic quality against a bound every reader can recompute, and publish the reference values | [D025 pp. 3, 6] *(co-signed)* |
 | EP17 | Trends against customer models | Before acting on an outside trend, count its problem class among the models customers actually send | [T002 45:40–45:54, 58:29–58:46] *(his)* |
+| EP18 | Check the guidance before increasing the budget | Separate LP acquisition time from known-point coverage in the actual neighborhoods. Check both LP zeros and incumbent agreement. | [X001 p. 3] *(his retrospective)* and [D037 pp. 5–6] *(co-signed)*. The mask replay is inferred. |
 
 ## 4. Writing moves (WM)
 

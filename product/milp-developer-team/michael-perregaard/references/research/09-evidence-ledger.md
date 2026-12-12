@@ -6,10 +6,14 @@ Research date 12 December 2026. The methods and tests below are a reconstruction
 
 ## Card key
 
-Use the [reading index](07-paper-cards.md) for all 15 entries and the [version map](../sources/publications/scholar.md) for access and source limitations. These are the six paged sources. A file page counts from one. When an indexed text replaced the PDF, sequential printed page boundaries determine the file page.
+Use the [reading index](07-paper-cards.md) for all 15 works and their 19 card entries and the [version map](../sources/publications/scholar.md) for access and source limitations. These are the ten paged sources. A file page counts from one. For manually indexed texts use the printed folios. D010 TR starts at Arabic page 1.
 
 | ID and card | Reading | Source and locator |
 |---|---|---|
+| [D001](cards/s2-01.md#d001) | Partial, co-signed | Brüngger et al., [IPPS manuscript](https://static.aminer.org/pdf/PDF/000/408/330/joining_forces_in_solving_large_scale_quadratic_assignment_problems_in.pdf), 1997 record. File pp. 5–10. |
+| [D003 TR](cards/s2-01.md#d003) | Partial, co-signed | Clausen et al., [August 1996 manuscript](https://www.researchgate.net/publication/2581790_On_the_Applicability_of_Lower_Bounds_for_Solving_Rectilinear_Quadratic_Assignment_Problems_in_Parallel), 19 numbered pages. The 1998 publication uses different pagination. |
+| [D005](cards/c2-01.md#d005) | Full, co-signed | Brüngger et al., [ZRAM manuscript](https://www.cs.unb.ca/~bremner/software/zram/jpdc_qap.pdf), 1998 record, file pp. 1–14. Trials overlap D001. |
+| [D010 TR](cards/s2-01.md#d010) | Partial, co-signed | Laundy et al., [RUTCOR 2–2007](https://rutcor.rutgers.edu/2007.html), [indexed report](https://www.academia.edu/49329219/Solving_Hard_Mixed_Integer_Programming_Problems_with_Xpress_MP_A_MIPLIB_2003_Case_Study), printed pp. 1–22. Section and table numbers refer to that report, separate from the 2009 journal paper. |
 | [R001](cards/cuts.md#r001) | Partial, sole author | Perregaard, [Enhancements of Lift-and-Project Cuts](https://citeseerx.ist.psu.edu/document?doi=ac09c9e6035a53969d3d3c3bc7070910bde68c0e&repid=rep1&type=pdf#page=1), 1997 manuscript. 24 numbered pages. |
 | [D006](cards/c02.md#d006) | Full, co-signed | Clausen and Perregaard, [best-first and lazy depth-first](https://doi.org/10.1023/A:1018952429396), 1999. [PDF](https://www.iro.umontreal.ca/~gendron/Pisa/References/BB/Clausen99.pdf), pp. 1–17. |
 | [D008 TR](cards/cuts.md#d008) | Partial, co-signed | Balas and Perregaard, [April 2000 manuscript](https://citeseerx.ist.psu.edu/document?doi=6501b6ca2d455de86fb2c51a33b6b1b0d03606a1&repid=rep1&type=pdf#page=1), 34 numbered pages. [Journal record](https://doi.org/10.1016/S0166-218X(01)00340-7), 2002. Only manuscript pages used. |
@@ -17,7 +21,7 @@ Use the [reading index](07-paper-cards.md) for all 15 entries and the [version m
 | [R002](cards/c02.md#r002) | Full deck, team | [ICMS 2016 deck](https://raw.githubusercontent.com/ambros-gleixner/ICMS2016/master/slides/berthold.pdf), 27 slides. Timo Berthold presented. Credit on slide 1 includes Perregaard and James Farmer. The [organizer](https://github.com/ambros-gleixner/ICMS2016) also lists Stefan Heinz for the contribution. |
 | [D012 TR](cards/c02.md#d012) | Full report, co-signed | Berthold, Perregaard and Mészáros, [ZIB-Report 17-42](https://optimization-online.org/wp-content/uploads/2017/07/6131.pdf), 2017. File pp. 3–8 equal printed pp. 1–6. [Proceedings record](https://doi.org/10.1007/978-3-319-89920-6_22), 2018. |
 
-The [context batch](cards/a01.md) records D002, D003, D004, D007, D010 and D011 at abstract level and D001, D005 and D013 at metadata level. These supply no technical page citations. D011, D013 and R002 share a title and research line. Count the paged evidence once.
+The [context batch](cards/a01.md) remains the only reading for D002, D004, D007 and D011 (abstract) and D013 (metadata). It supplies no technical page citations. The paged readings above supersede its other four entries. D011, D013 and R002 share a title and research line. Count the paged evidence once.
 
 <a id="method-1"></a>
 
@@ -39,13 +43,19 @@ The [context batch](cards/a01.md) records D002, D003, D004, D007, D010 and D011 
 
 **Variants.** The split study records pivot savings and elapsed losses at the root. It does not establish net full-tree time [D009 pp. 21–25]. The deck reports usage and relative speed, with different sample sizes for two scheduler sweeps [R002 pp. 14–16, 22–23].
 
-**Decision.** Four papers support endpoint accounting. Require matched cap, status, solved set, workload, and a loss example in addition to an attractive component metric. No release threshold is claimed.
+**Bound comparison.** The Gilmore–Lawler bound (GLB) calculation also supplies branching data. The full-effort trial evaluates the candidate even after a GLB cutoff. The timed trial screens first and allows an early exit [D003 TR pp. 8, 10]. For Nugent 16, compare Table 6 (nodes bounded, GLB 367,401 versus CMB 3,411) to Table 3 (one i860, 571.42 versus 3,025.75 seconds) and Table 4 (16 i860 processors, 41.04 versus 255.71 seconds) [D003 TR pp. 12–13]. Table 6 supplies no processor-specific breakdown. Larger-instance CMB tree estimates use 200 paths, distinct from the 100-run quality sample [D003 TR p. 11].
+
+**Parallel evidence.** The ZRAM example reports work, traffic and speed on a search with an optimal initial solution [D005 pp. 9–12]. D001 Table 1 and D005 Table I share the nug22 node count. Both tables give 12,780 minutes while the prose says about 12 days [D001 p. 9] [D005 p. 12]. The discrepancy remains unresolved. Xpress 2006B's repeated parallel trials and selected tuning cases have different controls [D010 TR pp. 8–10]. A setting bundle for rd-rplusc-21 gives a lead for a new trial [D010 TR pp. 16–17]. Its isolated effects remain unknown.
+
+**Decision.** Six papers support endpoint accounting. Require matched cap, status, solved set, workload, and a loss example in addition to an attractive component metric. No release threshold is claimed.
 
 <a id="method-3"></a>
 
 ## Method 3: Separate the information a step needs from when it runs
 
-**Practice across three papers.** A common subspace reuses a restricted view. Paying for the term optima changes the coordinates available to a cut generator [R001 pp. 14, 17–21]. In a tree the parent's lower bound remains available until the child is selected, when a newer incumbent can make an expensive bound unnecessary [D006 pp. 2–5, 7–9]. The barrier report distinguishes which domain a center represents, then considers several users of a single whole-region computation [D012 TR pp. 4–7].
+**Separation, branching and barrier evidence.** A common subspace reuses a restricted view. Paying for the term optima changes the coordinates available to a cut generator [R001 pp. 14, 17–21]. In a tree the parent's lower bound remains available until the child is selected, when a newer incumbent can make an expensive bound unnecessary [D006 pp. 2–5, 7–9]. The barrier report distinguishes which domain a center represents, then considers several users of a single whole-region computation [D012 TR pp. 4–7].
+
+**Other uses.** The cheap bound doubles as input to the branching logic [D003 TR pp. 8, 10]. The QAP application emits children through a callback [D001 p. 5]. ZRAM reuses transferable work state to checkpoint and redistribute it on restart [D001 p. 6] [D005 pp. 7–8]. The independent subspace check is a proposal [D001 pp. 9–10]. The local [frontier test](../../scripts/check_frontier.py) is an original finite example. Its ownership checks require an explicitly disjoint partition.
 
 **Team variant.** The deck's per-task read barrier separates logical progression from worker assignments. Task count is part of its replay claim [R002 pp. 17–21, 26].
 

@@ -9,6 +9,7 @@ The sole-author report asks what else a solver can obtain after paying for the d
 | Decision | Documented choice | Inference for a new component |
 |---|---|---|
 | Choose a question | Contrast a theoretical ordering argument with performance under incumbent-sensitive tests [D006 pp. 1–5, 8–10, 12]. | Look for the assumption that predicts the opposite ranking. |
+| Measure marginal cost | Use information needed for branching to screen an expensive bound, then disable screening for a separate quality experiment [D003 TR pp. 8, 10]. | Count extra cutoffs only where the old bound left work to do. |
 | Generate an idea | Use an existing basis to initialize a large auxiliary optimization, then price only relevant multipliers [D008 TR pp. 23–26]. | Match coordinates, normalization and the initial point before attributing a change to a smaller LP. |
 | Execute | Evaluate candidate tableau pivots using the original LP optimum [D009 pp. 16, 18–20]. | Keep the target separately from the moving representation. |
 | Judge | Compare proof, first solution and component timings, and disclose dependence on a few special cases [D012 TR pp. 5–7]. | Declare the release objective before deciding whether the component paid. |

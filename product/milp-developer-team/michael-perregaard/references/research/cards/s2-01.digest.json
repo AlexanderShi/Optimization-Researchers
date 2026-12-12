@@ -1,0 +1,155 @@
+[
+  {
+    "id": "D001",
+    "year": "1997",
+    "title": "Joining Forces in Solving Large-Scale Quadratic Assignment Problems in Parallel",
+    "read_level": "partial",
+    "contribution": "A child callback decouples application branching from queue policy. The paper also proposes independent spot checks for a long tree search.",
+    "problem_entry": "Which interface lets a library estimate or traverse the same application tree and move a subtree between processors (pp. 5–6)?",
+    "key_idea": "Broadcast immutable problem data. Give the child generator a read-only incumbent bound and a callback to receive children. The library also receives a bound comparator and a solution predicate (p. 5).",
+    "assumptions": "The selected engine traverses depth first with an optional initial upper bound. The estimator uses the supplied upper bound. Other traversal engines were available but unused (pp. 5–6).",
+    "proof_devices": [
+      "Save immutable problem data once. At a checkpoint, bring load balancing to a known state, persist the work units and call the search engine to save the upper bound. Broadcast the shared data on restore, redistribute the work and read the bound (p. 6)."
+    ],
+    "experiments": "The study sampled 10,000 paths on solved instances with over ten million nodes. The 16-processor nug17 diagnostic traces requests and forwards. Its message-count proxy assumes constant message size (pp. 7–8).",
+    "positioning": "The five-instance Paragon speedup comparison uses a measured one-processor reference. For nug22 a workstation duration of about two years is an estimate (pp. 8–9).",
+    "writing": "Table 1 gives nug22 a cost of 3,596 and 48,538,844,413 nodes. The table lists 12,780 minutes while the prose gives about 12 days. These durations differ. Table 2 supplies assignments (p. 9). These figures recur in the later ZRAM manuscript, Tables I–II (D005 pp. 12–13).",
+    "limits_future": "Future work proposes enumerating solutions up to a threshold and independently rechecking randomly chosen subspaces (pp. 9–10). Sampling can discover an omission. The passage does not demonstrate a proof from passing samples.",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "note": "The engine and application exchange explicit state.",
+        "pages": "pp. 5–6"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Change the receiver while keeping branching fixed",
+        "evidence": "Child emission callback.",
+        "pages": "p. 5"
+      }
+    ],
+    "transferable": [
+      "Find the application routine that creates children before changing worker assignment.",
+      "Replace the receiver with a recorder to compare generated domains before any scheduling effects.",
+      "Replay with the same incumbent value and feasibility evidence.",
+      "Force a pause while an unfinished subtree changes hands. Match its identifier and branch path exactly once after restore.",
+      "Count payload bytes too if cut pools make messages variable in size.",
+      "Separate extrapolated serial time from observed serial time.",
+      "Group the two papers as one experimental family.",
+      "On tiny fixtures enumerate every branch. Keep a missed qualifying solution as a failing test."
+    ],
+    "coauthors": "Adrian Brüngger, Ambros Marzetta, Jens Clausen",
+    "quotes": [
+      {
+        "text": "qap_Branch generates the children of the node np.",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "D003",
+    "year": "1998",
+    "title": "On the Applicability of Lower Bounds for Solving Rectilinear Quadratic Assignment Problems in Parallel",
+    "read_level": "partial",
+    "contribution": "Two trials separate bound quality at full effort from time to proof with a cheap screen and early exits.",
+    "problem_entry": "Can a stronger root bound earn its cost as the tree changes the residual quadratic assignment problem (QAP) (pp. 1–3, 17)?",
+    "key_idea": "Keep the Gilmore–Lawler bound (GLB) for branching and as the reference. In a quality experiment run the extra method even after a GLB cutoff and give iterative bounds their full allotment. In the speed experiment skip it after a GLB cutoff and stop on crossing the incumbent (p. 10).",
+    "assumptions": "The study tests Nugent instances. A live child carries its generating node’s bound. If that is insufficient to discard it, the code computes its own bound. Linear assignment reduced costs inform branching (pp. 8–9).",
+    "proof_devices": [
+      "The implementation exchanges work on a virtual ring. Its two triggers are 128 iterations since communication and a single remaining queued problem (p. 9). The cost comparison separates sequential and parallel platforms (pp. 11–12)."
+    ],
+    "experiments": "For size 16, GLB and the Carraresi–Malucelli bound (CMB) give 367,401 and 3,411 nodes bounded (Table 6, p. 13). Table 3 reports 571.42 and 3,025.75 seconds on one i860. Table 4 gives 41.04 and 255.71 seconds on 16 i860 processors (p. 12). The names appear on pp. 2–3, 6. The smaller count loses both timings.",
+    "positioning": "For size 20 only GLB and ELI were solved to optimality. The larger cases use estimates. CMB tree-size estimation used 200 paths. Its quality comparison used 100 runs (p. 11).",
+    "writing": "The discussion compares quality across tree levels and notes the decreasing contribution of triangle structure as assignments accumulate (pp. 11, 14).",
+    "limits_future": "The study found no tested competitor to GLB on the sizes then tractable. Prospects for CMB at larger sizes depend on estimates and reformulation cost (pp. 11, 14, 17).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "note": "Compare the quality and runtime experiments separately.",
+        "pages": "pp. 10–13, 17"
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "note": "Use information already bought for branching before buying a stronger bound.",
+        "pages": "pp. 8, 10"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Split full-effort and early-stop runs",
+        "evidence": "The same component serves different questions.",
+        "pages": "p. 10"
+      }
+    ],
+    "transferable": [
+      "First ask whether the production code already computes a weaker bound as part of another operation.",
+      "Produce separate quality and execution logs so an avoided call never enters the latter as an incurred cost.",
+      "Keep the branching inputs fixed across the comparison. A bound used twice must only be charged once.",
+      "Distinguish extra bound evaluations from communication and idle time before inferring node cost.",
+      "Report the node metric beside each timing regime. Do not derive hardware-specific unit cost from an unlabelled count.",
+      "Keep the estimator sample, quality sample and exact solutions in separate result columns.",
+      "Plot incremental bound and cost by depth and residual size.",
+      "Treat an apparent crossover as a hypothesis to test on complete runs."
+    ],
+    "coauthors": "Jens Clausen, Stefan E. Karisch, Franz Rendl",
+    "quotes": [
+      {
+        "text": "for CMB of 200 paths",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "D010",
+    "year": "2009",
+    "title": "Solving Hard Mixed-Integer Programming Problems with Xpress-MP: A MIPLIB 2003 Case Study",
+    "read_level": "partial",
+    "contribution": "Historical Xpress runs expose parallel variability, zero initial gaps and confounding when several search controls change together.",
+    "problem_entry": "How do authors expose ways around a difficult instance when the serial default benchmark already selects relatively easy cases (pp. 3, 8–10, 16–17)?",
+    "key_idea": "Separate parallel tree search from tuning on a subset. Xpress 2006B used nondeterministic dives. The parallel study repeats each two-thread setting ten times (pp. 8–9).",
+    "assumptions": "The one-hour group comprises 29 MIPLIB 2003 cases solved by the serial baseline. The report discusses the relative stopping criterion and relative and additive cutoffs (p. 3).",
+    "proof_devices": [
+      "For rd-rplusc-21, the report combines disabling cuts, heuristics and strong branching with probing-based estimates and a two-direction pseudocost sum. Constraint branching is mentioned separately (pp. 16–17)."
+    ],
+    "experiments": "Table 4 gives mzzv11 serial 359 seconds and parallel mean 445.1 with standard deviation 53.1 seconds. For air04 the corresponding values are 36, 16.8 and 0.6 seconds (pp. 8–9). Separately, Table 5 gives aflow30a 43 versus 15 seconds under a multi-control change (pp. 9–10).",
+    "positioning": "The rd-rplusc-21 account reports about 335,000 nodes in 3.6 hours with the variable settings and mentions nearly 80,000 in 14 minutes for constraint branching (p. 17). A matched isolated intervention is not established there.",
+    "writing": "The report counts disctom as completely closed while noting equality of its LP and optimum. Table 2 shows unchanged values of −5,000 (pp. 5–6).",
+    "limits_future": "The parameters and measurements describe historical cases. The distribution of replicate times and effects of individual controls cannot be reconstructed from these tables (pp. 8–10, 16–17).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "note": "Paired outcomes and repeated parallel runs have different attribution limits.",
+        "pages": "pp. 8–10, 16–17"
+      }
+    ],
+    "new_pattern_candidates": [
+      {
+        "pattern": "Disclose the initially closed gap",
+        "evidence": "Compare Table 2 with the note on disctom.",
+        "pages": "pp. 5–6"
+      }
+    ],
+    "transferable": [
+      "Define what selected the models before using scores to choose defaults.",
+      "Retain repeats under one setting separately from comparisons between settings.",
+      "Log stopping rules and cutoff rules individually before comparing time to proof.",
+      "Ablate candidate filtering and final scoring separately from changing what the branch splits.",
+      "Retain a losing row, the spread of repeats, and all changed controls.",
+      "Require a controlled replay before assigning the difference to a component.",
+      "Report already-closed cases separately. The ratio of improvement to original gap is undefined at zero.",
+      "Use the mechanism as an experiment proposal and verify the target build independently."
+    ],
+    "coauthors": "Richard Laundy, Gabriel Tavares, Horia Tipi, Alkis Vazacopoulos",
+    "quotes": [
+      {
+        "text": "The path taken by the parallel MIP is non-deterministic",
+        "page": 8
+      }
+    ]
+  }
+]

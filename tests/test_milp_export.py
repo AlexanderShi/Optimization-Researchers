@@ -13,6 +13,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @unittest.skipUnless((ROOT / ".git").exists(), "export requires a git checkout")
 class PortableBundle(unittest.TestCase):
+    def test_developer_team_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            package = work / "developer.zip"
+            dest = work / "skills"
+            subprocess.run([sys.executable, "-X", "utf8", ROOT / "scripts/export_milp_skills.py",
+                            "--developer-only", package], check=True, cwd=work, capture_output=True)
+            with ZipFile(package) as z:
+                self.assertIsNone(z.testzip())
+                self.assertEqual({n.split("/")[0] for n in z.namelist()},
+                                 {"milp-solver-developer", "milp-developer-roundtable", "tobias-achterberg",
+                                  "edward-rothberg", "gerald-gamrath", "michael-perregaard", "timo-berthold"})
+                z.extractall(dest)
+            subprocess.run([sys.executable, "-X", "utf8", ROOT / "scripts/check_links.py",
+                            "--strict", "--no-default-excludes", dest], cwd=work, check=True)
+            rt = (dest / "milp-developer-roundtable/SKILL.md").read_text(encoding="utf8")
+            self.assertIn("](../tobias-achterberg/SKILL.md)", rt)
+
     def test_export_and_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
@@ -68,6 +86,21 @@ class PortableBundle(unittest.TestCase):
                                   skill / "assets/witness.json"], cwd=work, capture_output=True)
             self.assertEqual(run.returncode, 1, run.stderr)
             self.assertIn(b'"id": "promoted"', run.stdout)
+            for tool, fixture, marker in [
+                ("check_presolve", "presolve", b'"first_failure": "fix_z"'),
+                ("check_dual_proof", "dual-proof", b'"conclusion": "cutoff_only"'),
+            ]:
+                run = subprocess.run([sys.executable, skill / f"scripts/{tool}.py",
+                                      skill / f"assets/{fixture}.json"], cwd=work, capture_output=True)
+                self.assertEqual(run.returncode, 1, run.stderr)
+                self.assertIn(marker, run.stdout)
+            for member, script, marker in [
+                ("michael-perregaard", "check_frontier.py", b"lost witness 011"),
+                ("timo-berthold", "check_conflict_resolution.py", b"raw 0, reduced 1"),
+                ("timo-berthold", "check_confined_integral.py", b"53.7365 / 56.4928"),
+            ]:
+                run = subprocess.check_output([sys.executable, dest / member / "scripts" / script], cwd=work)
+                self.assertIn(marker, run)
             for host, guest in [("milp-developer-roundtable", "tobias-achterberg"),
                                 ("milp-roundtable", "john-j-h-forrest"),
                                 ("milp-roundtable", "robert-e-bixby")]:

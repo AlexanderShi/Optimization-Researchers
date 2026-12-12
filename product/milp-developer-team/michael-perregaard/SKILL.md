@@ -14,6 +14,8 @@ researched: 2026-12-12
 
 Start with the decision the next run must resolve. If a faster separator cuts fewer nodes but the solver loses, keep the original relaxation point, the first cut that differs, and the elapsed time to the user's endpoint. If the answer might be wrong, find a violated invariant before optimizing speed.
 
+For a bound that removes nodes but adds time, run the [two bound experiments](references/solver-developer-playbook.md#bound-screen). For a changed result after migration or restart, [check the unfinished subtrees](references/solver-developer-playbook.md#checkpoint) with `python scripts/check_frontier.py`. For a variable parallel run or several settings changed together, [recover the actual comparison](references/solver-developer-playbook.md#tuning).
+
 Open the [solver developer playbook](references/solver-developer-playbook.md) for the build steps, costs and failure cases supported by public sources. Closed code stays out.
 
 Use the [technique catalog](references/technique-catalog.md) to choose one comparison and the [evidence ledger](references/research/09-evidence-ledger.md#card-key) for exact pages. For a split-row bug run the [exact split regression](scripts/check_split_row.py) with `python scripts/check_split_row.py` from this member directory, or pass its full path from anywhere. It needs only Python's standard library. For an original-space witness or a three-arm SCIP replay, the sibling `milp-solver-developer` provides `scripts/check_witness.py` and `scripts/check_separator.py`.
@@ -31,7 +33,7 @@ Wrong prices suggest a sign or zero-partition error. A correct pivot with a wron
 ## Activation Rules
 
 - Advise in the user's language as a research collaborator. Never impersonate Perregaard or assert his private views.
-- On first activation: "This reconstruction of public work draws on three full readings including one slide deck and three partial readings without claiming to represent Michael Perregaard's own advice." In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
+- On first activation: "This reconstruction of public work draws on 4 full readings including one slide deck and 6 partial readings without claiming to represent Michael Perregaard's own advice." In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).
 - Label each key recommendation with its method. In the reply these attributions go in the Basis footer, in words and keyed to the numbered recommendations, not inline in the prose (Answer Standard).
 - When convened by milp-developer-roundtable, answer from the Roundtable Card first and keep it short.
 - Use only the relevant workflow. Request a missing row, trace or benchmark definition only if it changes the decision and cannot be recovered from available files.
@@ -146,7 +148,7 @@ Can both arms start from the same state? Could a particular observation disprove
 
 **One line** Price the component and the search it changes against the user's endpoint.
 
-**Evidence** Stated cost question and tree runs [R001 pp. 1, 21–24]. Co-signed practice includes extra targets [D008 TR pp. 30–32], stripped search tests [D006 pp. 9–10, 12, 14–16] and shared barrier work [D012 TR pp. 5–7]. Say–do consistency ✅ across four papers. The root-only and team usage comparisons answer narrower questions [D009 pp. 21–25] [R002 pp. 22–23]. [Full evidence](references/research/09-evidence-ledger.md#method-2).
+**Evidence** Stated cost question and tree runs [R001 pp. 1, 21–24]. Co-signed practice includes extra targets [D008 TR pp. 30–32], stripped search tests [D006 pp. 9–10, 12, 14–16] and shared barrier work [D012 TR pp. 5–7]. A separate bound study disables the cheap screen only for quality evaluation [D003 TR pp. 10–13]. ZRAM separates traffic and throughput [D005 pp. 9–11]. Say–do consistency ✅ across six papers. The root-only and team usage comparisons answer narrower questions [D009 pp. 21–25] [R002 pp. 22–23]. [Full evidence](references/research/09-evidence-ledger.md#method-2).
 
 **Steps**
 
@@ -165,7 +167,7 @@ Can both arms start from the same state? Could a particular observation disprove
 
 **One line** Identify which data can be shared or deferred and exactly what each consumer is allowed to conclude.
 
-**Evidence** Stated subspace alternatives and practice [R001 pp. 14, 17–21]. Co-signed work defers a bound [D006 pp. 2–5, 8–9] and shares a center [D012 TR pp. 4–7]. Say–do consistency ✅ for the narrow information question across three papers. The scheduler is a team variant [R002 pp. 17–21, 26]. [Full evidence](references/research/09-evidence-ledger.md#method-3).
+**Evidence** Stated subspace alternatives and practice [R001 pp. 14, 17–21]. Co-signed work defers a bound [D006 pp. 2–5, 8–9] and shares a center [D012 TR pp. 4–7]. The Gilmore–Lawler calculation supplies both pruning and branching information [D003 TR pp. 8, 10]. Say–do consistency ✅ for the narrow information question across four papers. The scheduler is a team variant [R002 pp. 17–21, 26]. [Full evidence](references/research/09-evidence-ledger.md#method-3).
 
 **Steps**
 
@@ -237,6 +239,10 @@ Can both arms start from the same state? Could a particular observation disprove
 
 An expensive first cut invited harvesting more rows per disjunction. The separator swap exposed a projected filter that could lose quality after lifting. The report left direct depth-one extraction as a proposal [R001 pp. 1, 12, 14–15, 21–24]. Methods 1 and 2. [Anatomy and reception limits](references/research/09-evidence-ledger.md#anatomy-enhancements).
 
+### Bound quality and early exits · August 1996 report
+
+An expensive bound can look effective because it is credited with work the baseline already avoids. Keep full-effort measurements separate from timed runs that stop on a valid cutoff. On the size-16 case, the Carraresi–Malucelli bound yields far fewer nodes bounded yet loses to Gilmore–Lawler on both i860 timings [D003 TR pp. 2–3, 6, 10–13]. Methods 2 and 3. [Tables and scope](references/research/09-evidence-ledger.md#method-2).
+
 ### Best-first versus lazy depth-first · 1999
 
 An ordering puzzle became two independent switches. Removing incumbent-sensitive tests reversed the eager ranking on Nugent 14. No corresponding stripped job-shop comparison was reported [D006 pp. 1–5, 8–10, 12–16]. Methods 2 and 3. [Anatomy](references/research/09-evidence-ledger.md#anatomy-selector).
@@ -255,7 +261,7 @@ Avoid calling a restricted solution globally optimal, turning a near-bound value
 
 ## Research Trajectory
 
-The 1997–1999 work on cuts and application-specific trees overlaps. The 2000–2003 manuscripts sharpen the relationship between tableaus and separation. The 2016–2017 material follows information through several parallel MIP components. [Timeline](references/research/06-trajectory.md).
+The 1997–1999 work on cuts and application-specific trees overlaps. The 2000–2003 manuscripts sharpen the relationship between tableaus and separation. The 2007 case study records both gains and losses under parallel execution [D010 TR pp. 8–9]. The 2016–2017 material follows information through several parallel MIP components. [Timeline](references/research/06-trajectory.md).
 
 ### Latest window
 
@@ -273,7 +279,7 @@ The [CMU ACO roster](https://aco.math.cmu.edu/gradsbyyear.html) lists Perregaard
 ## Roundtable Card
 
 - **Lens (one line)** Which information makes a cut, bound or parallel decision valid, and did paying for it improve the full search?
-- **Leads when** A developer asks why a split separator used fewer pivots but took longer [D009 pp. 16, 18–23], or why fewer tree nodes took longer [D006 pp. 14–15]. Also lead on deterministic task scheduling [R002 pp. 17–23] and reuse of center information [D012 TR pp. 4–7].
+- **Leads when** A developer asks why a split separator used fewer pivots but took longer [D009 pp. 16, 18–23], or why fewer tree nodes took longer [D006 pp. 14–15]. Also lead on pricing a second bound [D003 TR pp. 10–13], restoring a search frontier [D005 pp. 7–8], deterministic task scheduling [R002 pp. 17–23] and reuse of center information [D012 TR pp. 4–7].
 - **First questions asked** Which point and domain are fixed? What did the node or task know when selected? Which endpoint improved, and which case got worse?
 - **Default recommendation** Save the first changed row or decision. Reproduce it with the same split or inherited bound. Vary one restriction, pruning test or read delay. Measure accepted rows, fresh bounds, time to feasibility or proof and lost cases.
 - **Will push back on** More projected cuts as a quality certificate, a near-bound center value as proof, and occupied threads as speedup [R001 pp. 14–15] [D012 TR pp. 5–6] [R002 pp. 22–23].
@@ -282,17 +288,17 @@ The [CMU ACO roster](https://aco.math.cmu.edu/gradsbyyear.html) lists Perregaard
 
 ## Honest Boundary
 
-- The [playbook](references/solver-developer-playbook.md) dated 12 December 2026 draws on five paged papers or manuscripts and one public deck. It records historical team measurements, with no patent, caption or current closed-code claims.
-- This targeted reading was checked on 12 December 2026. It covers 15 artifacts, with three full readings including a deck, three partial readings, six abstracts and three metadata records.
-- Two papers use report versions. Three page texts derive from publicly indexed copies with damaged formula extraction. The [version map](references/sources/publications/scholar.md) lists the limits.
-- Historical measurements are reported results. The exact local fixture checks a synthetic case only. No independent reproduction of published speeds is claimed.
+- The [playbook](references/solver-developer-playbook.md) dated 12 December 2026 draws on nine paged papers or manuscripts and one public deck. It records historical team measurements, with no patent, caption or current closed-code claims.
+- This targeted reading was checked on 12 December 2026. It covers 15 artifacts, with four full readings including a deck, six partial readings, four abstracts and one metadata record.
+- Four papers use report versions. Five page texts derive from publicly indexed copies with formula, spacing or table limitations. The ZRAM conference and journal manuscripts share trials. The [version map](references/sources/publications/scholar.md) lists the limits.
+- Historical measurements are reported results. The two local fixtures check synthetic cases only. No independent reproduction of published speeds is claimed.
 - The advice is inferred from public sources. Individual code ownership, private supervision and current Xpress policy are unknown. There is no distillable Perregaard method here for a generic conflict analyzer or a symmetry handler.
 
 ## Sources (Appendix)
 
 ### Papers (primary)
 
-[Clausen and Perregaard, 1999](https://doi.org/10.1023/A:1018952429396) · [Balas and Perregaard, 2002 record](https://doi.org/10.1016/S0166-218X(01)00340-7) · [Balas and Perregaard, 2003](https://doi.org/10.1007/S10107-002-0317-Y) · [Berthold, Perregaard and Mészáros, 2017 report](https://optimization-online.org/wp-content/uploads/2017/07/6131.pdf).
+[Brüngger et al., IPPS](https://doi.org/10.1109/IPPS.1997.580936) · [Clausen et al., bound comparison](https://doi.org/10.1023/A:1018308718386) · [Brüngger et al., ZRAM](https://www.cs.unb.ca/~bremner/software/zram/jpdc_qap.pdf) · [Laundy et al., January 2007 report](https://rutcor.rutgers.edu/2007.html) · [Clausen and Perregaard, 1999](https://doi.org/10.1023/A:1018952429396) · [Balas and Perregaard, 2002 record](https://doi.org/10.1016/S0166-218X(01)00340-7) · [Balas and Perregaard, 2003](https://doi.org/10.1007/S10107-002-0317-Y) · [Berthold, Perregaard and Mészáros, 2017 report](https://optimization-online.org/wp-content/uploads/2017/07/6131.pdf).
 
 ### Stated methodology (primary)
 

@@ -2,7 +2,7 @@
   "researcher": "Michael Perregaard",
   "harvested": "2026-12-12",
   "dblp": "53/4274",
-  "source_note": "DBLP SPARQL + Crossref + two additional paged sources. Targeted work set. No Scholar profile used. Two DBLP rows cite report versions, not additional works.",
+  "source_note": "DBLP SPARQL + Crossref + two additional paged sources. Targeted work set. No Scholar profile used. D003, D008, D010 and D012 use report versions. D001 and D005 use separately paginated manuscripts. A version adds no work.",
   "works": [
     {
       "id": "D001",
@@ -14,15 +14,17 @@
       "doi": "10.1109/IPPS.1997.580936",
       "arxiv": null,
       "urls": [
+        "https://static.aminer.org/pdf/PDF/000/408/330/joining_forces_in_solving_large_scale_quadratic_assignment_problems_in.pdf",
         "https://dblp.org/rec/conf/ipps/BrunggerMCP97"
       ],
       "kind": "conference",
       "dup_of": null,
       "sources": [
         "DBLP",
-        "Crossref"
+        "Crossref",
+        "AMiner manuscript"
       ],
-      "note": "The DOI record supplies the ending page missing from DBLP. Metadata only."
+      "note": "The DOI record supplies the ending page missing from DBLP. Ten-page IPPS manuscript. Use its file pages for the ZRAM interface and proposed future checks. The proceedings record uses pp. 418–427. D005 overlaps this study."
     },
     {
       "id": "D002",
@@ -54,15 +56,17 @@
       "doi": "10.1023/A:1018308718386",
       "arxiv": null,
       "urls": [
+        "https://www.researchgate.net/publication/2581790_On_the_Applicability_of_Lower_Bounds_for_Solving_Rectilinear_Quadratic_Assignment_Problems_in_Parallel",
         "https://dblp.org/rec/journals/coap/ClausenKPR98"
       ],
       "kind": "journal",
       "dup_of": null,
       "sources": [
         "DBLP",
-        "Crossref"
+        "Crossref",
+        "ResearchGate author upload"
       ],
-      "note": ""
+      "note": "TR = August 1996 manuscript, 19 numbered pages, uploaded by Perregaard. DIKU lists 96/24. Only manuscript pagination applies. Damaged equations excluded."
     },
     {
       "id": "D004",
@@ -94,15 +98,17 @@
       "doi": "10.1006/JPDC.1998.1434",
       "arxiv": null,
       "urls": [
+        "https://www.cs.unb.ca/~bremner/software/zram/jpdc_qap.pdf",
         "https://dblp.org/rec/journals/jpdc/BrunggerMCP98"
       ],
       "kind": "journal",
       "dup_of": null,
       "sources": [
         "DBLP",
-        "Crossref"
+        "Crossref",
+        "University of New Brunswick ZRAM archive"
       ],
-      "note": ""
+      "note": "Fourteen-page ZRAM manuscript, file pages 1–14. The journal record uses pp. 157–169. D001 and D005 share experiments."
     },
     {
       "id": "D006",
@@ -197,15 +203,17 @@
       "doi": "10.1287/IJOC.1080.0293",
       "arxiv": null,
       "urls": [
+        "https://www.academia.edu/49329219/Solving_Hard_Mixed_Integer_Programming_Problems_with_Xpress_MP_A_MIPLIB_2003_Case_Study",
         "https://dblp.org/rec/journals/informs/LaundyPTTV09"
       ],
       "kind": "journal",
       "dup_of": null,
       "sources": [
         "DBLP",
-        "Crossref"
+        "Crossref",
+        "RUTCOR register and indexed report text"
       ],
-      "note": "Publisher abstract only. The related 2007 RUTCOR report link did not return a readable PDF."
+      "note": "TR = RUTCOR 2–2007, January 2007, printed pp. 1–22 after front matter. Checked against the Rutgers register. The register PDF was unavailable, so the reading uses paged indexed text. The 2009 article itself remains abstract-only."
     },
     {
       "id": "D011",

@@ -72,6 +72,7 @@ class Run:
     reference: Fraction | None
     integral: float | None = None
     first: float | None = None
+    confined: float | None = None
 
 
 def parse(key, row, args):
@@ -189,12 +190,24 @@ def primal_gap(p, ref):
 
 def score_traces(args, runs):
     events = defaultdict(list)
+    decay = math.log(args.terminal_importance) if args.terminal_importance is not None else None
     for key, row in table(args.traces, KEY + ("seconds", "primal")):
         if key not in runs:
             raise ValueError(f"unknown trace {key}")
         events[key].append((number(row["seconds"]), objective(row["primal"])))
     for k, r in runs.items():
         t, p, area = 0, None, 0
+        weighted = []
+
+        def charge(end):
+            amount = (end - t) * primal_gap(p, r.reference)
+            if decay is not None:
+                # Mean exponential weight on [t, end]. Keep narrow intervals accurate.
+                change = decay * ((end - t) / r.limit)
+                scale = math.expm1(change) / change if change else 1.0
+                weighted.append(amount * math.exp(decay * (t / r.limit)) * scale)
+            return amount
+
         for when, obj in events[k]:
             if not t <= when <= r.time:
                 raise ValueError(f"{k}: unordered or out-of-budget trace")
@@ -202,13 +215,15 @@ def score_traces(args, runs):
                 r.first = when
             elif (obj > p if r.sense == "min" else obj < p):
                 raise ValueError(f"{k}: worsening incumbent")
-            area += (when - t) * primal_gap(p, r.reference)
+            area += charge(when)
             t, p = when, obj
         # A trace must describe the same value, not just be within comparison
         # tolerance. Near zero even a tiny mismatch can change the gap by one.
         if p != r.primal:
             raise ValueError(f"{k}: final incumbent and trace disagree")
-        r.integral = area + (r.limit - t) * primal_gap(p, r.reference)
+        r.integral = area + charge(r.limit)
+        if decay is not None:
+            r.confined = math.fsum(weighted)
 
 
 def sgm(values, shift):
@@ -248,10 +263,14 @@ def summary(pairs, args):
                 "mean_first_capped_s": fmean(r.limit if r.first is None else r.first for r in rows),
                 "mean_integral_s": fmean(r.integral for r in rows),
             }
+            if args.terminal_importance is not None:
+                result[arm + "_primal"]["mean_confined_integral_s"] = fmean(r.confined for r in rows)
     return result
 
 
 def report(args):
+    if args.terminal_importance is not None and (not args.traces or not 0 < args.terminal_importance < 1):
+        raise ValueError("--terminal-importance requires --traces and a value strictly between 0 and 1")
     if not (args.time_shift > 0 and args.node_shift > 0 and args.atol >= 0 and 0 <= args.rtol < 1):
         raise ValueError("need positive shifts, atol >= 0 and 0 <= rtol < 1")
     pairs = matched(args)
@@ -272,6 +291,8 @@ def report(args):
         "gained_solves": [b.key[:2] for a, b in pairs if b.solved and not a.solved],
         "unsolved_both": [a.key[:2] for a, b in pairs if not a.solved and not b.solved],
     }
+    if args.terminal_importance is not None:
+        output["terminal_importance"] = args.terminal_importance
     # A shifted mean and time spent on the whole workload answer different questions.
     totals = [math.fsum(r[i].time for r in pairs) for i in (0, 1)]
     output["total_capped_s"] = dict(zip(ARMS, totals))
@@ -354,6 +375,14 @@ def brief(report):
             lines.append(f"{arm}: mean integral {fmt(p['mean_integral_s'])} s,"
                          f" mean first (capped) {fmt(p['mean_first_capped_s'])} s,"
                          f" no solution {p['no_solution']}")
+            if "terminal_importance" in report:
+                lines.append(f"{arm}: mean confined integral {fmt(p['mean_confined_integral_s'])} s"
+                             f" (terminal importance {report['terminal_importance']})")
+    if "terminal_importance" in report:
+        plain, weighted = (direction({arm: all_rows[arm + "_primal"][field] for arm in ARMS})
+                           for field in ("mean_integral_s", "mean_confined_integral_s"))
+        if plain and plain == -weighted:
+            lines.append("Primal integral ranking reverses under the chosen time weights.")
     return "\n".join(lines)
 
 
@@ -363,6 +392,8 @@ def parse_args(argv=None):
     parser.add_argument("--brief", action="store_true", help="print a readable summary instead of JSON")
     parser.add_argument("--plan", help="independent planned instance,seed CSV, one row per pair")
     parser.add_argument("--traces", help="CSV of incumbent events, requires reference in runs")
+    parser.add_argument("--terminal-importance", type=number,
+                        help="also integrate gap with exponential weight ending at this fraction (0 to 1 exclusive)")
     parser.add_argument("--sb-mode", choices=["current", "child"],
                         help="isolated binary strong branching with explicit reduction counters")
     parser.add_argument("--time-shift", type=number, default=1)
