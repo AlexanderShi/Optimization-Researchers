@@ -272,12 +272,18 @@ def report(args):
         "gained_solves": [b.key[:2] for a, b in pairs if b.solved and not a.solved],
         "unsolved_both": [a.key[:2] for a, b in pairs if not a.solved and not b.solved],
     }
+    # A shifted mean and time spent on the whole workload answer different questions.
+    totals = [math.fsum(r[i].time for r in pairs) for i in (0, 1)]
+    output["total_capped_s"] = dict(zip(ARMS, totals))
+    output["zero_time_runs"] = [r.key for pair in pairs for r in pair if r.time == 0]
+    output["by_instance"] = {}
     for threshold in (0, 1, 10, 100, 1000):
         subset = [(a, b) for a, b in pairs
                   if (a.solved or b.solved) and max(a.time, b.time) >= threshold]
         if subset:
             output["one_solved_by_slower_s"][str(threshold)] = summary(subset, args)
-    for label, group in (("by_group", lambda r: r.group), ("by_seed", lambda r: r.key[1])):
+    for label, group in (("by_group", lambda r: r.group), ("by_seed", lambda r: r.key[1]),
+                         ("by_instance", lambda r: r.key[0])):
         groups = defaultdict(list)
         for pair in pairs:
             groups[group(pair[0])].append(pair)
@@ -318,6 +324,25 @@ def brief(report):
                      f" {row['double_timeout']:>6} {fmt(metric['base']):>10} {fmt(metric['test']):>10}"
                      f" {fmt(metric['test_over_base']):>10}")
     all_rows = report["all"]
+    totals = report["total_capped_s"]
+    lines.append(f"Total capped seconds: {fmt(totals['base'])} -> {fmt(totals['test'])}")
+    if report["zero_time_runs"]:
+        lines.append(f"Check timer resolution: {len(report['zero_time_runs'])} run(s) logged zero seconds.")
+    def direction(metric):
+        b, t = metric["base"], metric["test"]
+        if b is None or t is None or math.isclose(b, t, rel_tol=1e-12):
+            return 0
+        return 1 if t > b else -1
+
+    trend = direction(all_rows["capped_s"])
+    if trend and direction(totals) == -trend:
+        lines.append("Time trade-off: the total and the shifted mean move in opposite directions.")
+    for bucket, label in (("by_instance", "instance"), ("by_group", "group"), ("by_seed", "seed")):
+        contrary = [k for k, v in report[bucket].items()
+                    if trend and direction(v["capped_s"]) == -trend]
+        if contrary:
+            lines.append(f"Opposite to the overall shifted mean by {label} ({len(contrary)}): "
+                         + json.dumps(contrary[:5]) + (" ..." if len(contrary) > 5 else ""))
     for field in ("common_s", "common_nodes", "common_fair_nodes"):
         if field in all_rows:
             m = all_rows[field]
@@ -332,7 +357,7 @@ def brief(report):
     return "\n".join(lines)
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", help="CSV with one row per instance, seed and arm (base/test)")
     parser.add_argument("--brief", action="store_true", help="print a readable summary instead of JSON")
@@ -344,7 +369,11 @@ def main():
     parser.add_argument("--node-shift", type=number, default=100)
     parser.add_argument("--atol", type=objective, default="1e-6")
     parser.add_argument("--rtol", type=objective, default="1e-9")
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main():
+    args = parse_args()
     try:
         data = report(args)
         result = json.dumps(data, ensure_ascii=True, allow_nan=False, indent=2)

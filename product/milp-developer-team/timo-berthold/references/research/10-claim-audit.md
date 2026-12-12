@@ -102,3 +102,7 @@ These are initial judgments. The core packet predates the final playbook pointer
 - Core 20 and 22 remain uncheckable **in a single-member packet**. They name other members' cards. Checked separately against [Gamrath's ledger](../../../gerald-gamrath/references/research/09-evidence-ledger.md) on disabling conflict generation (D010 p. 27) and [Rothberg's ledger](../../../edward-rothberg/references/research/09-evidence-ledger.md) on the frontier criterion (D055 p. 2). Both pointers are now explicit. The cross-member citation checker resolves both. This is a supplementary ledger check, not a replacement independent verdict.
 - Playbook 16 states the same relaxation point and consistent integrality tests. Playbook 22 separates reported ablations from a proposed new first-solution log.
 - The two auditors and adjudicator saw only their assigned packets. This sampled check does not validate the unsampled statements or reproduce the cited measurements.
+
+## Cross-member paper check · 2026-12-12
+
+The two uncheckable items remain in the original audit. A follow-up compared the local extracts with the public papers. [Gamrath et al., file p. 27](https://optimization-online.org/wp-content/uploads/2019/03/7129.pdf#page=27) report a separate run with conflict generation disabled. [Rothberg, p. 2](https://arxiv.org/pdf/2607.14483#page=2) states the quality versus runtime frontier criterion. [Page 15](https://arxiv.org/pdf/2607.14483#page=15) turns to specific instances. The roundtable prompt now cites both pages. Its proposed comparison remains an inference.

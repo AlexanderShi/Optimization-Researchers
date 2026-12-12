@@ -1,12 +1,14 @@
 ---
 name: milp-solver-developer
 description: |
-  Build, debug and test the internals of a MILP solver. Use for an implementation, code review, wrong result or performance regression inside branch-and-cut, a new separator, strong branching, a primal heuristic, or a paired default-vs-patch experiment. Includes executable checks for invalid cuts, censored run tables and primal integral. Triggers: "MILP solver developer", "milp-solver-developer", "MILP 求解器开发", "求解器组件回归". Use the named roundtable for a panel. Excludes model formulation help and general solver usage.
+  Build, debug and test the internals of a MILP solver. Use for an implementation, code review, wrong result or performance regression inside branch-and-cut, a new separator, strong branching, a primal heuristic, or a paired default-vs-patch experiment. Run matched SCIP experiments on LP or MPS files. Includes executable checks for invalid cuts, censored run tables and primal integral. Triggers: "MILP solver developer", "milp-solver-developer", "MILP 求解器开发", "MIP 求解器开发", "SCIP 插件排错", "求解器组件回归". Use the named roundtable for a panel. Excludes model formulation help and general solver usage.
 ---
 
 # MILP solver development
 
 Work directly on the user's implementation or evidence. For a requested patch, find the owning routine and test entry point, reproduce the failure, implement the smallest reversible change and run the relevant tests. For a design question, give the insertion point, data read and written, guard, budget, fallback and a failing test the developer can run. Use the user's language. No panel or checkpoints unless requested.
+
+[中文快速上手](references/quickstart-zh.md) includes copyable prompts and a worked comparison. For a user who supplied a case, start directly with that case.
 
 ## Start at the symptom
 
@@ -21,6 +23,7 @@ Read only the relevant row and its reference. Paths below start at this skill. T
 | Fewer nodes, more time | Separate better branching decisions from reductions made while scoring. | [Branching](references/diagnosis.md#branching), `gerald-gamrath` |
 | Late or poor incumbent, expensive sub-MIPs | Check eligibility before frequency. Compare the entire trajectory at the same horizon. | [Primal search](references/diagnosis.md#primal), [RENS replay](references/scip.md#replay-a-zero-call-count), `timo-berthold` and `edward-rothberg` |
 | Added workers idle or diverge | Compare work inflation, idle time and first divergent publication. | [Parallel search](references/diagnosis.md#parallel), `michael-perregaard` and `edward-rothberg` |
+| Local LP or MPS and a proposed SCIP setting | Change one parameter, check original-space solutions and keep both arms on the planned schedule. | [Run SCIP on the user's models](references/pairs.md) |
 | Default, option or revert | Look at changed answers and lost solves before ratios. Separate target and other classes. | [Run comparison](references/measurements.md) |
 | Patching SCIP | Confirm revision and follow the callback in that tree before copying a setting. | [SCIP 10.0.2 source map](references/scip.md) |
 
@@ -37,6 +40,8 @@ uv run --no-project --isolated --with pyscipopt==6.3.0 python scripts/check_sepa
 ```
 
 Expect a lost optimum of 2.25 in the intentionally broken cut example. In the synthetic paired example, a time ratio below one hides a lost solve on `edge/0`. Replace the example files only with independently checked data matching the [CSV contract](references/measurements.md#supply-matched-evidence).
+
+For the same [six-binary model](assets/cycle.lp) or the user's files, follow the [paired SCIP runner](references/pairs.md). Add `--stats` for SCIP's native counters including root LP and strong-branching work. Its result directory includes full solution vectors. Keep it private.
 
 ## Make the decision reproducible
 

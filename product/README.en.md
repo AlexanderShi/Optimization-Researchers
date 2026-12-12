@@ -26,7 +26,7 @@ answer and writes one answer), or should that team's roundtable take it (the mem
 round)? Say "LP roundtable: …" or "nonlinear roundtable: …" to skip the question. The nonlinear roundtable is convened by
 the Nocedal lens: it opens the discussion, answers challenges and drafts the plan, and the other members sign off or dissent.
 
-**For solver implementers.** Use [`milp-solver-developer`](milp-developer-team/milp-solver-developer/SKILL.md) for a direct code or run-table review. For example, “This separator improves the root bound but loses a known incumbent. Trace the first bad row and add a regression test.” The [developer team guide](milp-developer-team/README.md#use) includes a runnable example and two-arm comparison. Use `milp-developer-roundtable` for a joint design review.
+**For solver implementers.** Use [`milp-solver-developer`](milp-developer-team/milp-solver-developer/SKILL.md) for a direct code or run-table review. For example, “This separator improves the root bound but loses a known incumbent. Trace the first bad row and add a regression test.” The [Chinese quick start](milp-developer-team/milp-solver-developer/references/quickstart-zh.md) includes prompts and a measured comparison. See the [developer team guide](milp-developer-team/README.md#use) for commands. Use `milp-developer-roundtable` for a joint design review.
 
 ## Sources and provenance
 

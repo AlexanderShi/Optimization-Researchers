@@ -44,6 +44,15 @@ class PortableBundle(unittest.TestCase):
                             "--strict", "--no-default-excludes", dest],
                            cwd=work, check=True, capture_output=True)
             skill = dest / "milp-solver-developer"
+            measured = skill / "assets/root-rounds"
+            pair = subprocess.run([sys.executable, skill / "scripts/compare_runs.py",
+                                   measured / "runs.csv", "--plan", measured / "schedule.csv", "--brief"],
+                                  cwd=work, check=True, capture_output=True)
+            self.assertIn(b"Time trade-off", pair.stdout)
+            self.assertIn(b"air05", pair.stdout)
+            self.assertTrue((skill / "assets/cycle.lp").is_file())
+            subprocess.run([sys.executable, skill / "scripts/run_scip_pair.py", "--help"],
+                           cwd=work, check=True, capture_output=True)
             run = subprocess.run([sys.executable, skill / "scripts/check_witness.py",
                                   skill / "assets/witness.json"], cwd=work, capture_output=True)
             self.assertEqual(run.returncode, 1, run.stderr)

@@ -58,6 +58,26 @@ class Compare(unittest.TestCase):
         self.assertGreater(report["by_group"]["other"]["capped_s"]["test_over_base"], 1)
         self.assertLess(report["all"]["capped_s"]["test_over_base"], 1)
 
+    def test_measured_tradeoff(self):
+        example = SKILL / "assets/root-rounds"
+        report = self.run_cli(example / "runs.csv", "--plan", example / "schedule.csv")
+        self.assertEqual(report["all"]["pairs"], 6)
+        self.assertEqual(report["zero_time_runs"], [])
+        self.assertGreater(report["total_capped_s"]["test"], report["total_capped_s"]["base"])
+        self.assertLess(report["all"]["capped_s"]["test_over_base"], 1)
+        self.assertGreater(report["one_solved_by_slower_s"]["10"]["capped_s"]["test_over_base"], 1)
+        self.assertLess(report["by_instance"]["p0201"]["capped_s"]["test_over_base"], 1)
+        self.assertEqual(report["by_instance"]["flugpl"]["common_nodes"]["n"], 2)
+        self.assertGreater(report["by_instance"]["air05"]["capped_s"]["test_over_base"], 1)
+
+    def test_zero_clock_resolution(self):
+        r = self.compare("""
+            tiny 4 base 60 optimal 0 1 max 1 1 ok
+            tiny 4 test 60 optimal 1 1 max 1 1 ok
+        """)
+        self.assertEqual(r["zero_time_runs"], [["tiny", "4", "base"]])
+        self.assertIsNone(r["all"]["capped_s"]["test_over_base"])
+
     def test_brief_lists_risks_and_plan(self):
         result = subprocess.run(
             [sys.executable, SCRIPTS / "compare_runs.py", SKILL / "assets/runs.csv",

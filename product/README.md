@@ -24,7 +24,7 @@
 你逐轮拍板）。直接说「LP roundtable: …」「非线性圆桌：…」就跳过这一问。非线性圆桌由 Nocedal 视角召集：他开场、回应质疑、
 起草方案，其余成员签认或保留意见。
 
-**直接做求解器开发。** 用 [`milp-solver-developer`](milp-developer-team/milp-solver-developer/SKILL.md) 查代码、复现错误、审实验。例如「这个割让根界变好，却排掉了已知可行解。请找到第一条错误的行，修复并补回归测试。」也可以问「节点少了 30%，总时间反升。用我给的两组日志拆开强分支代价与实际选择收益。」[使用说明](milp-developer-team/README.md#use)附可执行例子和配对实验表。需要多位成员一起评审时，点名 `milp-developer-roundtable`。
+**直接做求解器开发。** 用 [`milp-solver-developer`](milp-developer-team/milp-solver-developer/SKILL.md) 查代码、复现错误、审实验。例如「这个割让根界变好，却排掉了已知可行解。请找到第一条错误的行，修复并补回归测试。」也可以问「节点少了 30%，总时间反升。用我给的两组日志拆开强分支代价与实际选择收益。」[中文快速上手](milp-developer-team/milp-solver-developer/references/quickstart-zh.md)提供提示词和实测对照，另见[命令与使用说明](milp-developer-team/README.md#use)。需要多位成员一起评审时，点名 `milp-developer-roundtable`。
 
 ## 来源与出处层级
 

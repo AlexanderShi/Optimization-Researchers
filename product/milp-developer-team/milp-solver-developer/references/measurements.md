@@ -12,6 +12,8 @@ Use `--brief` for a terminal summary. Omit it for JSON containing every metric b
 
 **Sanity check.** The bundled data are invented to test interpretation. The total capped time ratio is about 0.828, yet the test loses `edge` at seed 0. Both arms time out on the same two pairs. The 10-second bracket has four pairs and only three pairs support the node comparison. Look at the group called `other` before claiming a general gain. On `hard` the candidate finds solutions but positive values against reference zero still score a unit gap.
 
+If you have LP or MPS files and one SCIP setting to test, the [paired runner](pairs.md) generates the run table and independent schedule, including an arithmetic recheck of each returned solution.
+
 ## Supply matched evidence
 
 Use a build and configuration identifier for each arm outside the CSV. Keep the input bytes, machine, LP engine, clock, threading, tolerances, objective offsets, termination test and seed schedule paired. Interleave order to expose host drift. For a main-solve knock-out, verify where the switch propagates into subsolvers. Report every other changed setting. Use a separate invocation for different limits or experiments.
@@ -32,9 +34,10 @@ Before any summary, compare every available feasible objective with every global
 ## Read the output
 
 1. Inspect `lost_solves`, `gained_solves` and `unsolved_both`. Treat capped timeout durations as optimistic estimates of time to completion. Examine bounds and primal quality separately on double timeouts.
-2. `all` includes all pairs. `one_solved_by_slower_s` retains pairs solved on at least one side and uses cumulative thresholds on the slower capped time (0, 1, 10, 100, 1000 s). Missing thresholds have zero pairs. `common_s` and `common_nodes` use only joint solves. Examine `by_group`, `by_seed` and both LP-iteration subsets. Do not add overlapping rows. Counts are pairs, not independent models.
+2. `all` includes all pairs. `one_solved_by_slower_s` retains pairs solved on at least one side and uses cumulative thresholds on the slower capped time (0, 1, 10, 100, 1000 s). Missing thresholds have zero pairs. `common_s` and `common_nodes` use only joint solves. Examine `by_instance`, `by_group`, `by_seed` and both LP-iteration subsets. Do not add overlapping rows. Counts are pairs, not independent models.
 3. For each side, compute `exp(mean(log(x+s))) - s`. Divide test by base **after** subtracting the shift. Less than one favors the test. Defaults are `--time-shift 1` second and `--node-shift 100` nodes. Record both, change explicitly for a different protocol. Empty samples and ratios with zero baseline return null. Counts at ±10% compare capped time to a positive baseline using inclusive thresholds.
-4. Re-run the baseline against itself and a perturbation with no intended algorithmic gain (e.g. execute scoring in shadow mode). Separate added overhead from changes to the search path. Compare each with the same baseline and key set. Report seed reversals, affected counts and losses, especially outside the target class. A tiny or cherry-picked sample supports a follow-up test. A class-specific improvement may justify an opt-in or a detector whose false positives and cost have also been tested.
+4. Inspect `zero_time_runs` for timer resolution problems. Check `total_capped_s` for the total wall time charged to this sample. A total weights longer runs more heavily. The brief flags a direction change between the total and shifted mean, and names up to five instances, groups or seeds that move against the overall shifted mean. These flags describe the sample only. Try the [measured example](pairs.md#measured-example).
+5. Re-run the baseline against itself and a perturbation with no intended algorithmic gain (e.g. execute scoring in shadow mode). Separate added overhead from changes to the search path. Compare each with the same baseline and key set. Report seed reversals, affected counts and losses, especially outside the target class. A tiny or cherry-picked sample supports a follow-up test. A class-specific improvement may justify an opt-in or a detector whose false positives and cost have also been tested.
 
 ### Optional incumbent traces
 

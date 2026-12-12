@@ -42,7 +42,7 @@ def runtime_path(name, member):
     if name.startswith("scripts/"):
         return name.endswith(".py")
     if name.startswith("assets/"):
-        return name.endswith((".csv", ".json"))
+        return name.endswith((".csv", ".json")) or (member == "milp-solver-developer" and name == "assets/cycle.lp")
     if not name.startswith("references/") or not name.endswith((".md", ".json")):
         return False
     if name.startswith("references/research/"):
