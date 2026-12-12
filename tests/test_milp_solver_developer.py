@@ -202,6 +202,70 @@ class Compare(unittest.TestCase):
         self.assertIn("24 feasible assignments", result.stdout)
 
 
+class WitnessReplay(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.source = (SKILL / "assets/witness.json").read_text(encoding="utf-8")
+        self.data = json.loads(self.source)
+
+    def replay(self, expected, *flags, raw=None):
+        path = Path(self.temp.name) / "trace.json"
+        path.write_text(raw if raw is not None else json.dumps(self.data), encoding="utf-8")
+        result = subprocess.run([sys.executable, SCRIPTS / "check_witness.py", path, *flags],
+                                cwd=self.temp.name, capture_output=True, text=True)
+        self.assertEqual(result.returncode, expected, result.stderr or result.stdout)
+        if expected == 2:
+            self.assertIn("BLOCKED", result.stderr)
+            self.assertFalse(result.stdout)
+            return
+        return json.loads(result.stdout)
+
+    def test_first_illegal_promotion(self):
+        result = self.replay(1)
+        self.assertEqual(result["original_objective"], "9/4")
+        self.assertEqual(result["outside_local_scope"], ["subtree"])
+        self.assertEqual(result["first_exact"], {
+            "event": 3, "id": "promoted", "scope": "global", "activity": "3",
+            "side": "rhs", "bound": "2", "violation": "1", "outside_premises": ["z=0"]})
+        self.data["events"][2]["scope"] = "local"
+        self.assertIsNone(self.replay(0)["first_exact"])
+
+    def test_integral_rational_and_strict_tolerance(self):
+        self.data["variables"]["w"] = {"type":"C", "lb":None, "ub":None, "value":"1/3"}
+        self.data["variables"]["n"] = {"type":"I", "lb":0, "ub":None, "value":9007199254740993}
+        self.data["rows"]["offset"] = {"a":{"w":3}, "lhs":1, "rhs":1}
+        self.data["objective"].update(sense="min", offset="-1/4", value=2)
+        self.data["events"].insert(0, {"id":"tiny", "scope":"local",
+            "premises":{"z1":{"a":{"z":1},"lhs":1}},
+            "row":{"a":{"w":3}, "lhs":1.000001}})
+        r = self.replay(1, "--row-tolerance", "1e-6")
+        self.assertEqual(r["first_exact"]["violation"], "1/1000000")
+        self.assertEqual(r["first_exact"]["side"], "lhs")
+        self.assertEqual(r["first_above_tolerance"]["id"], "promoted")
+        self.assertIsNone(self.replay(1, "--row-tolerance", "1")["first_above_tolerance"])
+        self.data["events"][0]["row"] = {"a":{"n":1}, "rhs":9007199254740992}
+        self.assertEqual(self.replay(1)["first_exact"]["violation"], "1")
+
+    def test_bad_witness_schema_or_event_blocks_result(self):
+        for fragment, replacement in [
+            ('"x0":1, "x1":1', '"x0":1, "x0":1'),
+            ('"type":"B"', '"type":"X"'), ('"value":1', '"value":"1/2"'),
+            ('"value":1', '"value":NaN'), ('"value":"9/4"', '"value":2'),
+            ('"value":"9/4"', '"value":"0/0"'), ('"type":"B"', '"type":[]'),
+            ('"id":"promoted"', '"id":"lifted"'), ('"scope":"global"', '"scope":"tree"'),
+            ('"premises":{}', '"premises":null'), ('"premises":{}', '"premise":{}'),
+            ('"edge01":{"a":{"x0":1', '"edge01":{"a":{"x0":2'),
+            ('"id":"lifted", "scope":"global"', '"id":"lifted", "scope":"local"'),
+            ('"row":{"a":{"x0":1', '"row":{"a":{"unknown":1'),
+        ]:
+            with self.subTest(replacement=replacement):
+                self.assertIn(fragment, self.source)
+                self.replay(2, raw=self.source.replace(fragment, replacement, 1))
+        self.data["events"].append({"id":"suffix", "scope":"global", "premises":{}, "row":{"a":{}}})
+        self.replay(2)
+
+
 class Replays(unittest.TestCase):
     pricer = ROOT / "product/milp-team/milp-roundtable/scripts/check_pricing.py"
     split = SKILL.parent / "michael-perregaard/scripts/check_split_row.py"
@@ -213,6 +277,7 @@ class Replays(unittest.TestCase):
     def test_pricing_oracle(self):
         out = self.exercise(self.pricer)
         self.assertIn("misses C at -2", out)
+        self.assertIn("Certified early bound 3", out)
         self.assertIn("A alone infeasible", out)
         self.assertIn("Full optimum 5", out)
 

@@ -16,6 +16,8 @@ These are proposed engineering tests. Use the named member's records for the his
 | Bound used to prune | Record LP status, dual-bound validity, missing columns, numerical retry and proof mode. An estimate can rank a node without licensing a prune. | Keep the previous valid bound, retry the solve or pricing, leave the node open until justified. |
 | Incumbent returned by a heuristic | Translate variables into the parent. Recheck constraints and integrality before tightening its cutoff. Check residuals after any rounding and postsolve. | Reject the point, retain the previous incumbent and record a reason. |
 
+**For a trace from the user's solver**, [test a witness against the applied rows](witness.md). Treat an out-of-scope local event differently from the same row promoted globally. Require the exact original point first.
+
 **Run the counterexample.** From the skill directory, `python scripts/check_separator.py` enumerates all binary assignments and `python scripts/check_separator.py --scip` also runs three isolated solves on its own fixed model. For five binaries on a path, adjacent pairs sum to at most one. A binary z controls the closing edge through x₄+x₀ ≤ 1+z. Maximize Σx − 0.75z. With z=0, summing the five edges and rounding down gives Σx ≤ 2. With z=1, two disjoint path edges and the last variable give Σx ≤ 3. Thus Σx − z ≤ 2 is valid globally. Promoting the first inequality unchanged loses (1,0,1,0,1,1), the optimum at 2.25. The invalid variant can return a perfectly feasible 2.0. Test both the missing witness and the objective. Forced submission is for this isolated regression only.
 
 <a id="cuts"></a>

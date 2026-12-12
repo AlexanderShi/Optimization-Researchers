@@ -10,12 +10,14 @@ Work directly on the user's implementation or evidence. For a requested patch, f
 
 ## Start at the symptom
 
-Read only the relevant row and its reference. Paths below start at this skill. The sibling research skills supply dated methods and negative results. Use their Parts Map when present. If a sibling isn't installed, the local guides and scripts still work. Keep local design choices and test inputs separate from published findings.
+Read only the relevant row and its reference. Paths below start at this skill. The sibling research skills supply dated methods and negative results. Start with the named skill and the symptom table in its `references/solver-developer-playbook.md`. Use its Parts Map when present. If a sibling isn't installed, the local guides and scripts still work. Keep local design choices and test inputs separate from published findings.
 
 | Evidence | First decision | Next resource |
 |---|---|---|
-| New infeasibility, worse claimed optimum, broken postsolve, seed-dependent feasibility | Stop speed comparisons. Replay the first inference that loses the known witness or invalidates a bound. | [Validity and replay](references/diagnosis.md#validity), [cut regression](scripts/check_separator.py) |
-| Root bound improves, solve stalls | Hold generators fixed while varying selection, then hold selection fixed while varying generation. Count LP work after admission. | [Separation](references/diagnosis.md#cuts), sibling `michael-perregaard` for split cuts and `tobias-achterberg` for selection |
+| New infeasibility, worse claimed optimum, broken postsolve, seed-dependent feasibility | Stop speed comparisons. Replay the first inference that loses the known witness or invalidates a bound. | [Replay a witness log](references/witness.md), [validity conditions](references/diagnosis.md#validity), [cut regression](scripts/check_separator.py) |
+| Exact and floating results disagree, postsolve loses a basis | Identify the original claim and required artifacts. Isolate the first unverifiable inference or transformation. | `ambros-m-gleixner` for numerical checks and proofs, [witness replay](references/witness.md) for primal counterexamples |
+| A pricer times out or finds no column | Recompute the score using the right dual or Farkas ray. Require valid bound evidence before pruning. | `marco-e-lubbecke` for restricted masters, `milp-roundtable` for the pricing replay |
+| Root bound improves, solve stalls | Hold generators fixed while varying selection, then hold selection fixed while varying generation. Count LP work after admission. | [Separation](references/diagnosis.md#cuts), `matteo-fischetti` for query loops, `michael-perregaard` for split cuts, `tobias-achterberg` for selection |
 | Fewer nodes, more time | Separate better branching decisions from reductions made while scoring. | [Branching](references/diagnosis.md#branching), `gerald-gamrath` |
 | Late or poor incumbent, expensive sub-MIPs | Check eligibility before frequency. Compare the entire trajectory at the same horizon. | [Primal search](references/diagnosis.md#primal), [RENS replay](references/scip.md#replay-a-zero-call-count), `timo-berthold` and `edward-rothberg` |
 | Added workers idle or diverge | Compare work inflation, idle time and first divergent publication. | [Parallel search](references/diagnosis.md#parallel), `michael-perregaard` and `edward-rothberg` |
@@ -39,6 +41,7 @@ Expect a lost optimum of 2.25 in the intentionally broken cut example. In the sy
 ## Make the decision reproducible
 
 - Extract the build, regression instance, seed, threads, tolerances, limit and last good result from available artifacts. Pin the objective sense and offset. If evidence is missing, identify the single observation that changes the decision and provide the command or trace point to get it. Never report an unrun test as passed.
+- For a replay, freeze the point, candidates and order, model, variable map, scaling, numerical tolerances, and stopping rule. Give the smallest witness or counterexample. Keep the original, failing and repaired outcomes visible.
 - Prove scope and correctness before tuning. Log **why** the change ran or was skipped. Count wasted work as well as successful interventions. Budget in an observable unit such as LP iterations, row visits or sub-MIP nodes. Make disabled behavior identical to the old path.
 - Read the [measurement contract](references/measurements.md) before using `scripts/compare_runs.py`. Use the supplied synthetic CSVs only to verify the pipeline. Success there establishes no speedup. If the user provides raw logs, retain run keys and the source of each field. Do not infer an original-model check from a solver status.
 - End with the disposition justified today, the smallest reproducer or regression test, measured results and one condition that would change the decision. Name unresolved risks. Check API names and defaults against the target build. Treat closed-solver behavior beyond the public record as unknown.

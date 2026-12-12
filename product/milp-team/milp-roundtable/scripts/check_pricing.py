@@ -26,6 +26,12 @@ def check_certificates():
     if (sum(dual) != optimum("AB") or any(score(k, dual, "redcost") for k in "AB")
             or score("C", dual, "redcost") != -2):
         raise ValueError("failed AB dual check")
+    # A+B+2C=2 implies A+B+C<=2 at every feasible point.
+    d = min(score(k, dual, "redcost") for k in COLS)
+    lower = sum(dual) + 2 * min(0, d)
+    if lower != 3 or lower > optimum("ABC"):
+        raise ValueError("invalid pricing lower bound")
+    print(f"Certified early bound {lower} from minimum reduced cost {d} and weight cap 2.")
     # A nonpositive column product for A, positive RHS product, B breaks the ray.
     ray = (0, 1)
     if (sum(ray) <= 0 or score("A", ray, "farkas") < 0

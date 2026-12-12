@@ -71,7 +71,7 @@ uv run --no-project --isolated --with pyscipopt==6.3.0 python milp-solver-develo
 uv run --no-project --isolated --with pyscipopt==6.3.0 python milp-solver-developer/scripts/check_rens.py --scip
 ```
 
-The invalid cut changes the optimum from 2.25 to 2.00 while returning a feasible point. The rational split example catches an invalid strengthening of a continuous term. The [synthetic paired table](milp-solver-developer/references/measurements.md) has an attractive time ratio (0.828) and a lost solve (`edge/0`). The [RENS case](milp-solver-developer/references/scip.md#replay-a-zero-call-count) reproduces two different reasons for seeing zero counted calls. These are tests of the diagnostics. For the restricted-master case, see the MILP Team’s [pricing replay](../milp-team/milp-roundtable/references/replay.md).
+The invalid cut changes the optimum from 2.25 to 2.00 while returning a feasible point. Use the [original-space witness checker](milp-solver-developer/references/witness.md) on a log of your own cuts and local bounds. The rational split example catches an invalid strengthening of a continuous term. The [synthetic paired table](milp-solver-developer/references/measurements.md) has an attractive time ratio (0.828) and a lost solve (`edge/0`). The [RENS case](milp-solver-developer/references/scip.md#replay-a-zero-call-count) reproduces two different reasons for seeing zero counted calls. These are tests of the diagnostics. For the restricted-master case, see the MILP Team’s [pricing replay](../milp-team/milp-roundtable/references/replay.md).
 
 ### Convene the team
 
