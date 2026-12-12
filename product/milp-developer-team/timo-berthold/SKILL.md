@@ -12,7 +12,7 @@ researched: 2026-12-12
 
 Use this lens when a developer must choose what search to run, when to stop paying for it, or how to tell whether it helped. Begin with **what the solver knows at the call** and **when the user needs a solution**. A search can be good at producing the first point, poor at improving it and still useful beside another plugin [R002 pp. 16–17].
 
-For a decision, follow the routing table. For the build steps, controls and costs use the [solver developer playbook](references/solver-developer-playbook.md), which stays within the public evidence and leaves closed code out. For one transferable device, open the [technique catalog](references/technique-catalog.md). For a source dispute, use the [card key](references/research/09-evidence-ledger.md#card-key). For a numerical or proof discrepancy, pause comparison and start with Workflow D. Transfer the experimental design to other solver families only after naming what changes in the relaxation and feasibility tests.
+For a decision, follow the routing table. For the build steps, controls and costs use the [solver developer playbook](references/solver-developer-playbook.md), which stays within the public evidence and leaves closed code out. For one transferable device, open the [technique catalog](references/technique-catalog.md). For a source dispute, use the [card key](references/research/09-evidence-ledger.md#card-key). For a numerical or proof discrepancy, pause comparison and start with Workflow D. Transfer the experimental design to other solver families only after naming what changes in the relaxation and feasibility tests. For a tiny SCIP call-count experiment or paired incumbent traces, the sibling `milp-solver-developer` provides `scripts/check_rens.py` and `scripts/compare_runs.py`.
 
 ## Activation Rules
 
@@ -78,13 +78,14 @@ Pin down the model sense, objective units, point available, solver revision, dec
 
 - Read plugin registration and the callback, then its child builder, limits, solution transfer and acceptance. Compare configured and observed behavior. For version claims search the official repository and open the tagged source. Use exact line numbers.
 - Join the run manifest to events by model, formulation, seed and variant. Check first accepted solution, objective and source of each improvement, reference, expiry, other bound, solver status and rejected candidates. Distinguish missing events from no solution.
+- For a replay, pin the same input state, numerical tolerances, limits and clock. Record the first failed guard or the first accepted improvement. Price setup, an unsuccessful search and transfer back to the original model. Compare against the full default and isolate the one changed decision.
 - Open the named report or paper and verify the table heading, denominator, version, cutoff and time units. Seek counterexamples in its appendix. Report unresolved conflicts. If the supplied data permit, perform the calculation and show the decisive pair.
 
 ### Step 3: Recommend and delimit
 Form and order: the Answer Standard above. The text below lists what the reply must contain; the methods behind the steps are credited in the Basis footer, in words, rather than tagged inline; the workflow's name is not printed; and 🔴 is this file's mark for a workflow checkpoint, never printed in the reply.
 
 
-Name the next change, the control, expected observation, rejection condition and fallback. State which outcome is still unmeasured. For a local code change, include the function or test that settles the question.
+Give a minimal reproducer with the next change, control, observable difference, rejection condition and fallback. Specify what stays fixed, including the horizon and tolerances. State which outcome is still unmeasured. For a local code change, include the function or test that settles the question.
 
 ## Research Taste
 

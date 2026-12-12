@@ -141,3 +141,25 @@ The same six questions, answered from the fixed SKILL.md: 6 of 6 pass (round 1 h
 - The Q5 answer quotes "is not fair" without its page. SKILL.md records EURO12 PDF p. 23, but no Activation Rule says that every verbatim quote carries its source tag and page.
 
 The increment test above was run on the version before these fixes and was not rerun; the sealed items were not shown to the fixer and stay valid, so rerun the validate step (team-base-skills.js from: "validate") to measure this version.
+
+## Independent developer cases · 2026-12-12 · F
+
+The controls were no skill and the three existing member guides at 8661dd7. The new arm had the revised guides and playbooks for Gleixner, Lübbecke and Fischetti. The sample was frozen before the scored responses. The scores refer to the pre-follow-up snapshot.
+
+One same-model answer per arm per case, in Chinese, capped at 550 characters. A separate agent constructed the synthetic tasks from selected open-source excerpts. Two fresh judges each received the same scoring instructions and an independently shuffled set of answers for each question. Equal model and instructions do not control actual sampling effort. Individual answers draw on the same model and source family. These are small, targeted comparisons and have no statistical or solver-speed interpretation.
+
+| Judge | Case | No skill | Earlier | New | New minus no skill | New minus earlier |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | f1 | 8 | 8 | 8 | +0 | +0 |
+| 1 | f2 | 8 | 8 | 8 | +0 | +0 |
+| 1 | Total / 16 | 16 | 16 | 16 | +0 | +0 |
+| 2 | f1 | 8 | 8 | 8 | +0 | +0 |
+| 2 | f2 | 8 | 7 | 8 | +0 | +1 |
+| 2 | Total / 16 | 16 | 15 | 16 | +0 | +1 |
+
+Judge 1 recorded 0 wins, 2 ties and 0 losses against each control. Judge 2 recorded the same against no skill and 1 win, 1 tie and 0 losses against the earlier arm. The one-point difference concerned control of the starting basis. Neither comparison met the preregistered two-point gain with no loss, at least 6 per case, at least 14 overall and no fatal errors. No fatal errors, unsupported assertions or length violations were marked for any arm. No claim of superiority.
+
+Frozen inputs, SHA-256
+
+- Questions `4a0da5e722f0e4d98f8c43e149f2982c25c9f6c1418160db6571f35805977ebb`
+- Rubric `6b9de813d7b06d6c51bdc5ea99e8c661390ed2addf7d6dc8bef7752fe8f70e20`

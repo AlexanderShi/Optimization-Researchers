@@ -4,6 +4,8 @@
 
 ## How to use this playbook
 
+**Proposed regression check.** For a bug, replay the same data and stopping rule before and after the fix. Preserve exact arithmetic or the actual numerical thresholds. For a separator, include a point outside the restricted face and check it against the original model. For search, keep the logical event sequence and its first divergence.
+
 - For a regression, start with the [symptom table](#symptoms) and preserve the first changed decision.
 - For a new component, start with the closest model and era in **What and when**. The entries distinguish two LP centers, three ways to spend a pivot and two kinds of search timing.
 - Read **Build it** together with **Pitfalls and interactions**. Retain the eligible domain and the endpoint when reusing a result.

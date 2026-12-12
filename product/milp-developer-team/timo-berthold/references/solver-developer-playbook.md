@@ -4,6 +4,8 @@
 
 ## How to use this playbook
 
+**Proposed regression check.** For a missed call, replay the same state immediately on each side of the first failed guard with other gates unchanged. For a slow call, retain rejected candidates and time spent setting up. Keep build, limits, seed, clock and tolerances fixed across paired runs.
+
 - For a first incumbent choose [pre-root propagation](#pre-root), [rounding and diving](#dives), [the pump](#pump) or [a center-guided start](#center) by what information is already available.
 - Separate [a diagnostic RENS solve](#rens) from [a scheduled call](#budget). Use [incumbent neighborhoods](#improve) once their input exists.
 - For repair across workers open [the portfolio](#workers). For claims about performance start with [incumbent trajectories](#integral) and [reliability](#numerics).

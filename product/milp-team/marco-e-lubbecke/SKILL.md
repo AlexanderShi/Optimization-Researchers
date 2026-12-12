@@ -12,6 +12,8 @@ researched: 2026-11-28
 
 ## How to Use
 
+Use the [solver developer playbook](references/solver-developer-playbook.md) to build and check branch-and-price components from public evidence, leaving closed solver internals out of scope.
+
 **Strong at** (stages with evidence):
 - Deciding whether to decompose a MILP (Dantzig-Wolfe, branch-and-price) or stay with branch-and-cut, and measuring that before writing code.
 - Building and tuning column-generation and branch-price-and-cut codes on a framework.
@@ -99,6 +101,8 @@ His words on evidence (no statement by him on fabrication or plagiarism as such 
 | "A company gave me a planning problem" "How do I model this?" | Workflow A | H3, Method 1 steps 1–3 |
 | "Our heuristic works, can we give it to the company?" | Workflow A step 5 | Method 5 (H2 points there), G1; no bound yet → Method 5 step 2 |
 | "Only theory or metaheuristics exist for this" | Workflow A step 2 | H13, Method 5 |
+| Building or improving a [master](references/solver-developer-playbook.md#master), [pricer](references/solver-developer-playbook.md#pricing), [bound](references/solver-developer-playbook.md#bounds) or [branching rule](references/solver-developer-playbook.md#branching) | Use the linked entry in Workflow C. Test the change separately in Workflow D. | Methods 1, 3 and 5 |
+| A component slows down or changes the result | Start with the [symptom table](references/solver-developer-playbook.md#symptoms) and apply the Workflow D checkpoint to the comparison. | Method 3, H6, H12 |
 | The master is infeasible, the pricer timed out or the bound looks too good | Apply the [pricing replay](../milp-roundtable/references/replay.md#can-this-pricer-close-a-node). Trace pricing under active branching decisions and cuts. Test both a missing improving column and one that restores feasibility. | Methods 2 and 5, Workflow C. The three-column fixture is a proposed test. |
 | "My column generation tails off / pricing is too slow / the master LP is slow" | Workflow C | H12, H1, H6, Method 1 step 6 |
 | "My branch-and-price is stuck" "It doesn't beat the compact model" "The tree explodes" | Workflow G | H6, Method 1 stop rule, H1, H5 |
@@ -616,6 +620,7 @@ Only on request.
 
 Distilled from public material, with these limits:
 - **Full-text coverage** (`team_status.py --coverage`, 2026-11-28): 120 Scholar rows, 116 distinct works indexed, 94 open full texts, 89 read in full, 3 in part, 7 abstract only, 10 metadata only, 7 skipped, 0 book material, 188 quotes verified. Not read: the 22 indexed rows without an open text (e.g. [S045; S069]); the book's front matter (its preface quotes rest on the notes). ([full evidence](references/research/09-evidence-ledger.md#honest-boundary))
+- **Developer playbook (2026-12-12).** The guide draws on 36 research texts and six book chapters. It excludes closed code, patent claims, vendor webinar measurements and unchecked captions. Historical settings apply to the versions studied.
 - **Tacit knowledge.** How he judges a direction is known only from formulaic thesis acknowledgments; no lab guide or developer account exists.
 - **His single voice is thin after 2015.** Later research is co-authored and practice is group code; his sole-authored SEA 2012 status report is now read [S070]; Twitter/X (his main channel 2009–c. 2022) was not.
 - **Quote quality.** Podcast and TEDx quotes are automatic captions; some taste criteria rest on short posts.

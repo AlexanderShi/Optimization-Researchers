@@ -13,6 +13,18 @@ This is the record of how the skills of Ambros M. Gleixner, Marco E. Lübbecke, 
 
 Developer update, 2026-12-12. The four members' paper coverage is unchanged. The [replay guide](milp-roundtable/references/replay.md) links the pricing, validity and cut-loop tests to their methods. Achterberg's [component index](tobias-achterberg/references/solver-developer-playbook.md) now routes to ten component files. The layout migration reproduced both prior logical files byte for byte and reduced the operating core from 12,157 to 10,019 budget words. A subsequent description edit for skill discovery brought it to 9,963 without changing the method text. The dated research record below describes the 2026-12-04 increment.
 
+Gleixner, Lübbecke and Fischetti now have developer playbooks with 13, 11 and 13 entries. Two independent reviewers checked 32 claims per guide. They recorded 81 supported and 15 partial claims after two adjudications, with zero unsupported or uncheckable claims. The follow-ups preserve the initial judgments. [S029, Lemma 3](https://arxiv.org/pdf/1912.12820#page=9) was checked visually for the scaling threshold and separate error bounds. On six synthetic engineering cases, both judges gave the revised skills 47/48 and no skill 47/48. The previous guides scored 47 and 46. No member met the two-point gain criterion. The post-test advice on logging aggregation history is unscored.
+
+The three new developer handbooks apply the existing research to implementation decisions. Each includes a symptom index, failure modes and a boundary on what the evidence establishes. All three retain the methods, evidence ledgers and integrity rules of the prior skills.
+
+| Member | New implementation coverage | Techniques | Symptom rows | Cited records |
+|---|---|---:|---:|---:|
+| [Gleixner](ambros-m-gleixner/references/solver-developer-playbook.md) | Presolve recovery, residual refinement, safe inferences, proof validation | 13 | 16 | 28 |
+| [Lübbecke](marco-e-lubbecke/references/solver-developer-playbook.md) | Reformulation, infeasible restricted masters, early stopping, pricing-compatible branches and cuts | 11 | 16 | 42 |
+| [Fischetti](matteo-fischetti/references/solver-developer-playbook.md) | Separation, Benders, restricted search, repair and randomized starts | 13 | 17 | 24 |
+
+Counts refer to entries and cited records within each handbook. Lübbecke's total includes six chapters of one book. Published performance figures were not rerun. The executable fixtures are constructed examples external to these historical results.
+
 **Complete for all four members: Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg and Matteo Fischetti.** The coverage tables and current member status come from `team_status.py` on 2026-12-04. The November pipeline figures come from `python3 scripts/team_status.py product/milp-team` (with `--coverage`), `validate_works.py` and `verify_card_quotes.py`, all run on 2026-11-28, from INDEX.md at the stage commits, and from counts made on 2026-11-28 over the current `works.json` (its `sources` tags and the hosts in its urls), INDEX.md (Source and Read columns, open and closed rows per decade), the card digests (cards per batch, read levels), `abstract-sources.json` and `book-leads.json`. Stage contents that no script prints come from the stage commits and from each member's `08-deep-reading-synthesis.md` and `10-claim-audit.md`. Forrest and Bixby each have a T1 base skill in the LP Team. Their home-team records are linked under [Coverage](#coverage). Progress at any time: `python3 scripts/team_status.py product/milp-team`.
 
 | Stage | Workflow / script | Done |

@@ -18,6 +18,8 @@ researched: 2026-11-28
 
 **Field fit**: the evidence is LP-based branch and bound in the open-source SCIP Optimization Suite (SCIP, SoPlex, PaPILO, VIPR). Closed solvers and hand-offs: see Activation Rules.
 
+For implementation steps, failure checks and measured costs, use the [solver developer playbook](references/solver-developer-playbook.md), which leaves closed-code internals out.
+
 **Evidence format.** `[SU23 p. 809]` = source key (Sources appendix) and printed page; `[S022 p. 17]` = paper card S022 at a page of the file the card read, often a report or arXiv version; the ledger's [card key](references/research/09-evidence-ledger.md#card-key) names that file, the published form and, for journal files, the printed page (`TR`, `arXiv`, `report`, `draft` mark cards always cited with their version). Cards are read through the card key and the catalog only, in roundtable turns too (Sources: what not to open); "full evidence" pointers lead to the [evidence ledger](references/research/09-evidence-ledger.md); PD, DM, EP and WM ids to the [technique catalog](references/technique-catalog.md). **stated** = his own words; **co-authored** = joint-paper text; **practice** = papers, code, records; **group** = done mainly by his students; **observed** = others; **inferred** = our reading.
 
 **Attribution.** From about 2016 students or postdocs lead almost every paper (by byline position, alphabetical bylines included, he is first-listed or sole in 1 of 33 carded works of 2023–2026 [08 §8]). His own hand: the thesis (2015), the 2014 visit report, the Steffy papers, the MIPLIB 2017 lead, his SCIP, SoPlex and VIPR commits, the merge-request template, mailing-list and GitHub replies, three talks. PaPILO (Gottwald; one credited feature shared with Hoen [S004 p. 83]), MIP-DD (Hoen, Kamp) and exact SCIP's code (mostly Eifler) show his group and agenda, not his coding. His own voice is thin after 2021. ([full evidence](references/research/09-evidence-ledger.md#how-to-use))
@@ -85,6 +87,8 @@ His own record adds a caution: a verification claim stood on a checker with hole
 | "Is this worth doing?" "Pick a solver project" | A: choosing the problem | 3, 1 + Taste quick-check |
 | "Can I trust this answer?" "Do we need exact solving?" (no failing instance yet) | A steps 1–2; then Method 5 for the design and Method 4 for the check | 5, 4, 1 |
 | "Design or prove a mixed-precision LP algorithm (refinement, boosting)" | Method 7 in full (contract, proof, failure audit), Method 5 for the split; then B for the evaluation, with its Method 7 checkpoint | 7, 5 |
+| Build or improve [LP refinement](references/solver-developer-playbook.md#2-lp-solves), [safe cuts and bounds](references/solver-developer-playbook.md#3-node-bounds-and-cuts) or [proof logging](references/solver-developer-playbook.md#5-proofs-and-diagnosis) | Start with the linked component, choose the design in A and test it in B | 5, 7, 4, 2 |
+| A solver component stalls or the cost of checking dominates | Find the first measurement in the [symptom table](references/solver-developer-playbook.md#symptoms), then apply B's checkpoint before timing the change | 1, 2, 4 |
 | "Solvers, seeds or tolerances disagree" "Exact mode says infeasible, X found a solution" | Check each claimed solution against the original file in exact arithmetic (Method 4 step 4). An exactly feasible point refutes an infeasibility verdict on the same original model. Two feasible objectives alone do not conflict. For an optimality claim check for a better feasible point beyond the claimed gap or an invalid bound. Run C, presolve off first (H4b). For a tolerance-only pass, isolate the residual and the competing contracts before assigning a cause (C step 6, Method 6 step 9). Same value, different times: variability; seeds or permutations (H8) | 4, 1; H4, H8 |
 | My patch returns a feasible point but regresses the optimum | Apply the [validity replay](../milp-roundtable/references/replay.md) with the better point. Check bound scope, the inverse reduction map and objective offset. Keep the smallest violated inference as a regression. | Method 4, Method 5 and Workflow C. This is a proposed test. |
 | "Which baseline? How to design the experiment?" | B: experiment design | 2, 6; H6–H8 |
@@ -358,7 +362,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 **Steps**:
 1. Write the contract as constants on a restricted input class: on inputs from F(p) = {n/2^p : n ∈ Z, |n| ≤ 2^(2p)} (doubles lie in F(1074)), residuals at most η < 1 and complementarity at most σ, or failure [S029 pp. 8–9; S058 p. 7].
 2. Close the loopholes: inputs from a fixed number set, so scaling cannot buy accuracy in one call [S029 p. 9]; scale factors capped (inverse violation, growth limit α) and rounded to powers of two (PD3) [S013 TR pp. 8, 10–11; S029 p. 10].
-3. Prove against the contract: violations shrink as ε^k with ε = max{η, 1/α} for a growth limit α > 2 [S029 p. 9]; oracle-polynomial running time, output-sensitive bounds (PD1, PD4) [S032 pp. 41–45; S029 pp. 10–17].
+3. Prove against the contract. With ε = max{η, 1/α} and α ≥ 2, the primal and dual feasibility violations are at most ε^k. Absolute complementarity error is bounded by σ ε^(2(k−1)) [S029 p. 9]. Check oracle-polynomial running time and output-sensitive bounds (PD1, PD4) [S032 pp. 41–45; S029 pp. 10–17].
 4. Say in the next paragraph where real solvers break the contract (WM4) [S050 p. 8].
 5. Make violations detectable and decide what follows (DM4): test the oracle's infeasibility and unboundedness claims exactly and retry [S013 TR pp. 15–16]; on named triggers raise the precision: non-optimal status, residuals near or above one, stalling (violation down by less than 2^4 over two rounds; extracted as "24"), impossible infeasibility or unboundedness claims [S050 pp. 5–6].
 6. Count violations per instance, attribute each failure to a stage, check the theorem's prediction per instance [S029 pp. 23–24].
@@ -368,7 +372,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 
 **Different from standard practice**: neither an arithmetic model with precision far beyond double nor a trusted solver; an oracle with a stated, audited contract.
 
-**Limitations**: LP and convex QP only; the read exact-MIP papers use safe bounding instead [S022 p. 4]; a double-precision solver does not meet the contract for all inputs [S050 p. 8], so reliable recovery came only with boosting [S050 p. 2].
+**Limitations**: LP and convex QP only; the read exact-MIP papers use safe bounding instead [S022 p. 4]; the authors caution against assuming a double-precision solver meets the contract for all inputs [S050 p. 8] and use precision boosting for recovery [S050 p. 2].
 
 ## Stage Workflows
 
@@ -628,6 +632,7 @@ No stated supervision philosophy was found. Documented:
 ## Honest Boundary
 
 This skill is distilled from public information and has these limits:
+- The 2026-12-12 [developer playbook](references/solver-developer-playbook.md) draws on 28 paper, report and thesis cards. Its settings belong to the cited versions. It excludes closed code, patent claims, vendors' webinar measurements and unchecked captions.
 - **Full-text coverage**: 107 Scholar rows, 103 distinct works indexed, 92 open full texts: 90 read in full, 2 in part; 6 abstract only, 2 metadata only, 3 skipped; 197 card quotes verified (2026-11-28); many read as report or arXiv versions [08 §1, §11]. ([full evidence](references/research/09-evidence-ledger.md#honest-boundary))
 - **Tacit knowledge**: how he picks what is worth doing rests on two acknowledgements; internal reviews, meetings and test sets are not public.
 - **Era and resources**: in-house SCIP and SoPlex, a long-lived BMBF campus, industry funding, exclusive cluster nodes, a group of 16 (2017); since 2020 a teaching university. Methods 3 and 6 assume such resources.

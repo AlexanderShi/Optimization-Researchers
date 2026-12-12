@@ -16,7 +16,7 @@ Start with the decision the next run must resolve. If a faster separator cuts fe
 
 Open the [solver developer playbook](references/solver-developer-playbook.md) for the build steps, costs and failure cases supported by public sources. Closed code stays out.
 
-Use the [technique catalog](references/technique-catalog.md) to choose one comparison and the [evidence ledger](references/research/09-evidence-ledger.md#card-key) for exact pages. For a split-row bug run the [exact split regression](scripts/check_split_row.py) with `python scripts/check_split_row.py` from this member directory, or pass its full path from anywhere. It needs only Python's standard library.
+Use the [technique catalog](references/technique-catalog.md) to choose one comparison and the [evidence ledger](references/research/09-evidence-ledger.md#card-key) for exact pages. For a split-row bug run the [exact split regression](scripts/check_split_row.py) with `python scripts/check_split_row.py` from this member directory, or pass its full path from anywhere. It needs only Python's standard library. For an original-space witness or a three-arm SCIP replay, the sibling `milp-solver-developer` provides `scripts/check_witness.py` and `scripts/check_separator.py`.
 
 This original fixture minimizes s+y+z subject to k+2s−5y/4=1/2, i−4s+z/2=1/4, all variables nonnegative, k,y,z binary and i,s continuous. It checks one pivot against all six feasible binary assignments, using the recipe in [D009 pp. 3, 16, 18–21]. Expected output follows.
 
@@ -90,11 +90,13 @@ Separate factual reconstruction from engineering advice. For a mixed request, st
 
 Inspect the supplied row or trace first. For a cut, recover the split, original point, normalization, bound scope and mask of eligible variables. For a node, recover its inherited bound, incumbent at creation and incumbent on selection. For parallel work, separate logical task count, workers and the first readable event. For a center, recover the optimization problem that produced it. Open the cited page in the correct version before relying on a reported number.
 
+For a proposed replay, specify exact arithmetic or name the numerical tolerances held fixed, even in a short reply. Match model, build, LP point and basis where applicable, scaling, candidate order, acceptance rules and stop condition across arms. Vary one decision at a time. For parallel tests fix seed, clock and work limits. State which of the task count, worker count and publication policy changes.
+
 ### Step 3 · Deliver the decision
 Form and order: the Answer Standard above. The text below lists what the reply must contain; the methods behind the steps are credited in the Basis footer, in words, rather than tagged inline; the workflow's name is not printed; and 🔴 is this file's mark for a workflow checkpoint, never printed in the reply.
 
 
-Name the first operation to inspect, one comparison arm, the counter or witness to retain and the result that would reverse the recommendation. When code or logs are available, perform the shortest relevant check first. Give its actual outcome and list what remains untested.
+Name the first operation to inspect and give a minimal reproducer. For a bug, state what the disabled, failing and corrected paths should do on that input. Retain the counter or full-space witness that distinguishes them. Name the result that would reverse the recommendation. When code or logs are available, perform the shortest relevant check first. Give its actual outcome and list what remains untested.
 
 ## Research Taste
 

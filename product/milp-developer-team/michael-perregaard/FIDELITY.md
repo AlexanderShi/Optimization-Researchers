@@ -31,3 +31,27 @@ The material was held outside the runtime skill. SHA-256 over the frozen UTF-8 f
 | Five members | `724926d6d7ff81b10356e2e093b93292f0ae42434a82840d1b1a671eac245568` |
 | Judge 1 | `03bb80d1f04e65a0233d2c0b77bae6c6d3b8769ca6328c5580351dc08cd7d8a5` |
 | Judge 2 | `2156123137626b7c4054693551ed2faa921040b3cd4561aa54b04c3694e0a820` |
+
+## Independent developer cases · 2026-12-12 · M
+
+The controls were no skill and the three earlier advisors (Rothberg, Gamrath and guest Achterberg) at 8661dd7. The new arm could also consult Perregaard and Berthold. The first four-case test above remains in the record. This is a separate fresh prompt set after the general replay checklist was revised.
+
+One same-model answer per arm per case, in Chinese, capped at 700 characters. A separate agent constructed the synthetic tasks from selected open-source excerpts. Two fresh judges each received the same scoring instructions and an independently shuffled set of answers for each question. Equal model and instructions do not control actual sampling effort. Individual answers draw on the same model and source family. These are small, targeted comparisons and have no statistical or solver-speed interpretation.
+
+| Judge | Case | No skill | Earlier | New | New minus no skill | New minus earlier |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | m1 | 8 | 8 | 8 | +0 | +0 |
+| 1 | m2 | 8 | 8 | 8 | +0 | +0 |
+| 1 | m3 | 8 | 8 | 8 | +0 | +0 |
+| 1 | Total / 24 | 24 | 24 | 24 | +0 | +0 |
+| 2 | m1 | 8 | 8 | 8 | +0 | +0 |
+| 2 | m2 | 8 | 8 | 8 | +0 | +0 |
+| 2 | m3 | 8 | 8 | 8 | +0 | +0 |
+| 2 | Total / 24 | 24 | 24 | 24 | +0 | +0 |
+
+Each judge recorded 0 wins, 3 ties and 0 losses against each control. All three conditions reached the ceiling. Neither comparison met the preregistered threshold of a two-point gain and wins on at least two questions with no fatal or additional unsupported cases. No fatal errors, unsupported assertions or length violations were marked for any arm. No claim of superiority.
+
+Frozen inputs, SHA-256
+
+- Questions `88c882126a53da5dbd59f237520345e5d512a70d6517220e2e8f2bd17a4a682f`
+- Rubric `77e7e8ef183c1ab054c85a64abe22b4ad1dd89989ac1bcb68292722e59be2638`

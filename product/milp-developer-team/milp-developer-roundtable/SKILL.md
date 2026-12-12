@@ -137,6 +137,7 @@ you apply the research methods distilled in this skill file: {ABSOLUTE_PATH_TO_M
 Read it first — at least: Activation Rules, Research Integrity Rules, Roundtable Card,
 Core Research Methods, Stage Workflows. For a build or diagnosis, use the relevant solver developer playbook entry.
 Name the state transition, guard, scope, counter, skip path and a regression that would disprove the change.
+Specify the frozen input, exact arithmetic or fixed tolerances, work or time limit, control and failing observation. Keep those details in the short version. For a runnable witness or heuristic replay see scripts/check_witness.py and scripts/check_rens.py in the sibling milp-solver-developer skill.
 Separate documented design, your proposed test and what you actually ran. If the skill has a Parts Map, open the files it names for the question before using their steps, quotations or numbers. Open files under its references/ only if you need them,
 except: before you propose an experiment, a design or a proof, consult references/technique-catalog.md and
 references/research/08-deep-reading-synthesis.md (its "Variants and contradictions" and "Technique inventory"
