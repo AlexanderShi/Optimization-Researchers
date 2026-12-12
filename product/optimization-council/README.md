@@ -161,8 +161,13 @@ The council's own member has a folder that keeps track of the resources behind t
 
 ```
 dimitris-bertsimas/
-├── SKILL.md                             # the research skill: methods, Domain Map, Roundtable Card (links into the ledger)
+├── SKILL.md                             # Parts Map, method steps, Domain Map, Roundtable Card and decision rules
+├── layout.json                          # rebuild the original text with scripts/skill_layout.py assemble
 └── references/
+    ├── method-records.md                # evidence and qualifications for all seven methods
+    ├── anatomies.md                     # cases SW3–SW6 (SW1 and SW2 remain in SKILL.md)
+    ├── profile.md                       # trajectory, academic lineage and mentor voice
+    ├── sources.md                       # sources appendix
     ├── technique-catalog.md             # transferable devices from the papers, each with card pages
     ├── domains/
     │   ├── 01-LO- … 09-AP-*.md          # nine domain files, one per team.json code, nine sections each

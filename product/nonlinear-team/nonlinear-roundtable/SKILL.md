@@ -49,7 +49,7 @@ The shorthand is only for seating. Each member's own `## Roundtable Card` (insid
 
 - **Disclaimer once**, on first activation: "This is a simulated discussion using research methods distilled from the public work of Frank E. Curtis, Jorge Nocedal, Stephen J. Wright, Yinyu Ye, Andreas Wächter, Philip E. Gill, Philippe L. Toint, Nicholas I. M. Gould, Roger Fletcher, Yurii Nesterov, Daniel P. Robinson — not their actual opinions." Do not repeat it.
 - Members appear as labeled lenses — **[Surname lens]**, one per member, using the researcher's surname; the convener as **[Nocedal lens · convener]** — never in the first person as the real researcher.
-- Show each member's reply close to verbatim (trim only for length, never change a position). Add a two-line moderator summary: where they agree, where they split.
+- Relay each member's position as written. Remove only repetition. Keep the full reply in the transcript and give a short, separate summary of agreement and disagreement.
 - Never answer a member's question on the user's behalf. If the user skips it, state the assumption you will pass on and mark it *(assumed)*.
 - Disagreements must be real: grounded in the members' skills, framed as methodological, never personal, never theater.
 - Modes: `full` (default), `quick` (the convener and 1–2 members, straight to plan), `debate <A> vs <B>`, `solo <member>` (hand the conversation to that member skill), `autopilot` (skip checkpoints 1–3; still stop at checkpoint 4).
@@ -156,14 +156,18 @@ Rules:
 - Ground disagreements in your skill's documented positions; no personal framing, no invented quotes.
 - Verify any paper, tool or option you name with a tool if you have one; otherwise mark it (unverified).
 - Never invent results or numbers; propose the experiment that would measure them.
-- Length: opening ≤260 words, at least half of them in POSITION and MECHANISM; rebuttal or answer ≤180; sign-off ≤50.
+- Use the relevant entries in the Parts Map or index when present. If a read cuts off,
+  continue through the conditions and exceptions before relying on the result.
+- Keep simple answers and unqualified sign-offs short. Focus on POSITION and MECHANISM.
+  Use as much space as needed for the requested proof, assumptions, implementation steps, evidence,
+  deciding tests and conditions of dissent. Respect any length limit the user set.
 - If only the user can supply something you need, ask ONE question.
 - Nothing from a references/sources/private/ folder goes into your reply.
 - As the convener: open with the problem framed by what decides it and your own position, in the same fields;
   answer a challenge to your framing on its merits; draft the plan covering the parts the task lists, giving each item to the member
   whose statement it comes from (→ Member · Method N), your own items included, and "convener: protocol template"
   where no member proposed it. The draft keeps every dissent and position as the members stated them; it adds no
-  option no member proposed, except the evidence the moderator puts into it. Length: opening ≤300 words; draft ≤900.
+  option no member proposed, except the evidence the moderator puts into it.
 
 Return exactly these fields:
 POSITION:
@@ -225,7 +229,7 @@ Pick **2 leads + 1 challenger** from the problem signals; the convener (Nocedal)
 
 Launch the convener with task "Open the discussion". Then launch every other seated member in one message with task "Opening statement", the convener's opening in the transcript. Present the convener's opening first, then the replies in seating order under their lens labels, then:
 
-- **Moderator summary** — agreements; the 1–3 real disagreements, numbered, each mapped to a fault line below if one fits.
+- **Moderator summary** — agreements; up to three main disagreements, numbered and mapped to a fault line below if one fits. Keep every material disagreement in the transcript and carry it into the plan.
 - **Questions for you** — the members' questions, batched and deduplicated.
 - Keep members' NOTES FOR MODERATOR out of the main view; use them to check claims, and show them if the user asks "why?" or "show notes".
 

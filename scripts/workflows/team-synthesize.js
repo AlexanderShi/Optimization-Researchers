@@ -27,7 +27,7 @@ export const meta = {
  * Args specific to team-synthesize:
  *   args.word_budget guide to what belongs in the SKILL.md operating core (default 11500). Words are counted outside
  *                    the Answer Standard block: the first number of scripts/answer_standard.py --words.
- *   args.max_words   hard gate for that count (default word_budget + 1500)
+ *   args.max_words   FULL threshold for layout (default 13000, independent of word_budget)
  *   args.notes       optional {slug: "member-specific notes for the synthesis"} (e.g. known name collisions); a key that
  *                    is not a member of this run is logged
  *   args.from        optional first stage: "mine" (default), "edit" (08 exists; redo the SKILL.md edit), "verify" (alias
@@ -90,7 +90,8 @@ const TEAM = `${REPO}/${TEAM_REL}`
 const SCR = String(a.scratch).replace(/\\/g, '/').replace(/\/+$/, '') // forward slashes: these paths go into Bash commands (P14)
 const DATE = a.date
 const BUDGET = Number(arg('word_budget') || 11500)
-const MAXW = Number(arg('max_words') || BUDGET + 1500)
+const MAXW = Number(arg('max_words') ?? 13000)
+if (!Number.isSafeInteger(MAXW) || MAXW < 0) throw new Error('team-synthesize: max_words must be a nonnegative integer')
 // The budget does not count the Answer Standard block (scripts/answer_standard.py writes the same block into every
 // skill; 2026-11-20): measure with this command and read the first number it prints.
 const WC = file => `python3 "${REPO}/scripts/answer_standard.py" --words "${file}"`
@@ -145,6 +146,7 @@ Member: ${m.name} (slug ${m.slug}${m.hint ? `; ${m.hint}` : ''}). Skill folder: 
 }
 
 const RULES = `House rules (non-negotiable):
+- Preserve supported passages in place on reruns. Add new evidence where it belongs. If a read is truncated, resume at the next line or heading. A draft target or FULL result never calls for rewriting to fit or transferring existing evidence to the ledger.
 - Evidence: every claim carries card ids with pages (e.g. [S012 p. 9]); source quotations are copied verbatim from a card that copied them verbatim from the text; never put a paraphrase inside quotation marks; write "not read" rather than guess.
 - Sources: only public, legitimate material. Never Sci-Hub, LibGen, any paywall circumvention, or scraping behind a login.
 - Privacy: never open, read or quote anything under a references/sources/private/ folder. Never put the user's e-mail address into a request to an outside service.

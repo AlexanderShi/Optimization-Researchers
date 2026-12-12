@@ -1,15 +1,16 @@
 {
-  "_comment": "Fake agent results for dry_run.mjs --answers (fictional example team). Keys are regular expressions on the agent label; the first matching key wins; an object is merged over the schema-shaped fake, null means the agent died, and an array gives one value per successive call. Ada is tightened and reviewed; Bo is already within the target and skipped.",
+  "_comment": "Fictional dry-run results. Ada is under budget but the user requested a move for her. Bo is over budget but out of scope.",
   "^tighten:ada-example$": {
-    "words_before": 20900,
-    "words_after": 11400,
-    "ledger_sections": 18,
+    "words_before": 9800,
+    "words_after": 9600,
+    "ledger_sections": 1,
     "quality_check": "12/12"
   },
   "^tighten:bo-sample$": {
     "skipped": true,
-    "words_before": 9800,
-    "words_after": 9800
+    "words_before": 13500,
+    "words_after": 13500,
+    "summary": "No ledger move requested for Bo."
   },
   "^verify-tighten:": {
     "findings": [
@@ -20,16 +21,21 @@
       }
     ]
   },
+  "^recheck-tighten:": { "findings": [] },
   "^fix-tighten:": {
     "applied": 1,
-    "words_after": 11450,
+    "words_before": 9800,
+    "words_after": 9610,
     "gates": [
       {
         "name": "lossless",
-        "command": "python3 scripts/check_ledger.py <skill> --before <backup>",
+        "command": "python3 \"$REPO/scripts/check_ledger.py\" \"$REPO/product/example-team/ada-example\" --verbatim --before \"$SCRATCH/ada-example.before-tighten-2026-01-15/logical/SKILL.md\" --before-ledger \"$SCRATCH/ada-example.before-tighten-2026-01-15/09.md\"",
         "passed": true,
         "detail": "0 problems"
-      }
+      },
+      { "name": "citations", "command": "python3 scripts/check_citations.py <member>", "passed": true, "detail": "0 problems" },
+      { "name": "quality_check", "command": "python3 scripts/quality_check.py <skill>", "passed": true, "detail": "12/12" },
+      { "name": "links", "command": "python3 scripts/check_links.py <member>", "passed": true, "detail": "0 broken" }
     ]
   }
 }

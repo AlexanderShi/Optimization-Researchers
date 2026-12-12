@@ -1,11 +1,12 @@
 <!-- Team template (deep-reading record) → product/<team>/DEEP-READING.md.
      T0: scripts/new_team.py creates it with status "Not started".
-     T3.1–T3.7: the deep-tier workflows (team-harvest.js, team-chase.js, team-read.js, team-synthesize.js, team-tighten.js)
+     T3.1–T3.6: the deep-tier workflows (team-harvest.js, team-chase.js, team-read.js, team-synthesize.js)
            and scripts produce what this file records; tick the stage table as each stage is committed.
      T3.8: scripts/workflows/team-integrate.js resolves every TODO item left in this file (Status, the skills table, the
            roundtable line, the ID letters, the chase repositories, Coverage, its notes and What is still missing). After
            T3.8 no TODO item may remain: the delivery gate greps the team for them.
      T4: scripts/workflows/team-increment.js adds book material and new papers.
+     Apply the following instruction only to an empty scaffold. Preserve existing reading records.
      Base tier (team-layer.js with deep_tier: false, no deep reading planned): replace this whole file, this comment
            included, with the two paragraphs below, so the links to it keep working and no TODO item is left:
                # Deep reading · {{TEAM_TITLE}}
@@ -30,7 +31,7 @@ This is the record of how the skills of {{MEMBER_LIST}} are deepened. Each resea
 | T3.4 Reading batches | `plan_reading_batches.py` (one run per round) | ☐ |
 | T3.5 Cards | `team-read.js` → `verify_card_quotes.py` → `mark_read_from_cards.py` | ☐ |
 | T3.6 Synthesis | `team-synthesize.js` → `quality_check.py` | ☐ |
-| T3.7 Tighten | `team-tighten.js` → `check_ledger.py` | ☐ |
+| T3.7 Optional ledger move | `team-tighten.js` → `check_ledger.py --verbatim` | Skip unless explicitly requested |
 | T3.8 Integrate | `team-integrate.js` → `team_status.py --coverage` → `check_links.py` | ☐ |
 | T4 Increments | `team-increment.js` (open parts of books, new papers) | ☐ |
 
@@ -52,7 +53,7 @@ Each skill also gains the following files:
 
 - `references/technique-catalog.md`: transferable devices from the papers, each with card references.
 - `references/research/08-deep-reading-synthesis.md`: patterns, promotions and corrections.
-- `references/research/09-evidence-ledger.md`: the full evidence, moved out of `SKILL.md` when it was tightened. `SKILL.md` links to its anchors.
+- `references/research/09-evidence-ledger.md`: supporting evidence and the card key. `SKILL.md` links to its anchors.
 
 In `{{ROUNDTABLE_SLUG}}`, [TODO: which fault lines were added, rewritten or dropped on the card evidence; team-integrate.js (T3.8)].
 
@@ -77,10 +78,11 @@ Run every stage per member (one workflow per member, in parallel: a workflow run
 7. **Read column.** `scripts/mark_read_from_cards.py` fills INDEX.md's Read column from each card's `read_level`: `full` → `carded`, `partial` → `skimmed`, `abstract` → `abstract`, `metadata` → `metadata`, `unreadable` → `unreadable`.
 8. **Synthesis (T3.6, `team-synthesize.js`).** Per researcher, with the conservative-update rules of `references/paper-reading-card.md` §3:
    1. One agent mines the cards into `08-deep-reading-synthesis.md`.
-   2. A conservative edit of `SKILL.md` follows, within a word budget stated up front, writing `09-evidence-ledger.md` at the same time. Existing methods get evidence first. A new core method needs 3 or more distinct papers plus the four checks.
+   2. Update `SKILL.md` conservatively. Keep procedures and limits in the core and record new evidence in full in the mapped files or `09-evidence-ledger.md`. Existing methods get evidence first. A new core method needs 3 or more distinct papers plus the four checks.
    3. Read-only skeptics review the edit adversarially.
    4. The verified objections are fixed, and `quality_check.py` is re-run.
-9. **Tighten (T3.7, `team-tighten.js`, only for skills still over the word budget).** Long evidence moves from `SKILL.md` to `09-evidence-ledger.md` without loss; `scripts/check_ledger.py --before <scratch>/<slug>-SKILL.before-tighten-<date>.md` (the pre-tighten copy, no `--allow`) proves every card id, page reference and quote survives, the front matter and rule sections are unchanged, and every ledger anchor resolves. After the synthesis alone, `scripts/check_ledger.py` without `--before` checks the ledger anchors; the synthesis reviewers compare with the pre-synthesis copy using `--allow frontmatter,activation-disclaimer`, the parts a synthesis changes by design.
+   5. Check ledger anchors with `scripts/check_ledger.py`. Synthesis reviewers compare with both pre-synthesis snapshots using `--allow frontmatter,activation-disclaimer`. Follow `references/skill-layout.md` for FULL or SPLIT.
+9. **Optional ledger move (T3.7).** Run `team-tighten.js` only when the user explicitly asks to move evidence into `09-evidence-ledger.md`. Set `move_to_ledger: true` and pass their words as `request`. Move only the requested passages verbatim. Run the `--verbatim` check below without `--allow`, then compare the passages in context.
 10. **Integrate (T3.8, `team-integrate.js`).** The team README, this file and the roundtable's fault lines are refreshed from the members' 08 syntheses; the coverage table here comes from `scripts/team_status.py --coverage` and the README's five-column summary from `--coverage --short`; `scripts/check_links.py` checks every link.
 
 ### Commands, per researcher
@@ -117,9 +119,11 @@ python3 scripts/mark_read_from_cards.py $T/$R
 # T3.6 after team-synthesize.js: quality gate and ledger anchors
 python3 scripts/quality_check.py $T/$R/SKILL.md
 python3 scripts/check_ledger.py $T/$R
-# T3.7 after team-tighten.js (it saves the pre-tighten copy itself): prove the move to the ledger lossless
-python3 scripts/check_ledger.py $T/$R --before "$S/$R-SKILL.before-tighten-$D.md"
-#    scratch lost? every stage is committed: git show <pre-tighten commit>:$T/$R/SKILL.md > "$S/$R-SKILL.before-tighten-$D.md"
+# Handle FULL and SPLIT by following references/skill-layout.md and retaining all supported text.
+python3 scripts/skill_layout.py status --member "$T/$R"
+# Only after a user-requested T3.7 ledger move (move_to_ledger: true and the original request):
+# python3 scripts/check_ledger.py "$T/$R" --verbatim --before "$S/$R.before-tighten-$D/logical/SKILL.md" --before-ledger "$S/$R.before-tighten-$D/09.md"
+# Recover both snapshots from the same pre-move commit. Assemble a laid-out member and use an empty 09.md only if no ledger existed.
 
 # T3.8 team level
 python3 scripts/team_status.py $T --coverage           # paste into Coverage below, unchanged

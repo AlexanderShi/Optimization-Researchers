@@ -78,7 +78,8 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
   各答一遍再盲评（`teams/DISTILLATION_LOG.md` 2026-11-14「回答标准」一条的做法），写法好不好只有读回答才看得出来。
 - SKILL.md 的字数用 `python3 -X utf8 scripts/answer_standard.py --words <SKILL.md 或目录>` 的第一列，扣除 Answer Standard。
   T3.6 的 11,500 词和 T4 的增长 400 词用于指导核心的内容分配。`skill_layout.py status --member <成员目录>` 默认在核心超过
-  13,000 预算词时报 FULL，按[布局说明](references/skill-layout.md)原样搬动或分页，保留全部有据内容。T3.7 只在用户要求把证据搬入账本时跑。
+  13,000 预算词时报 FULL，按[布局说明](references/skill-layout.md)原样搬动或分页，保留全部有据内容。
+  默认跳过 T3.7。用户明确要求搬证据入账本时才传 `move_to_ledger: true` 和 `request` 原话，两份快照用 `--verbatim` 核对。
 
 ## 5. 语料流水线（DISTILL.md）
 

@@ -1,0 +1,239 @@
+{
+  "layout": "TB",
+  "sources": {
+    "SKILL.md": {
+      "prefixes": {
+        "## Answer Standard": "<!-- answer-standard:begin"
+      },
+      "front_order": [
+        "## Activation Rules",
+        "## Research Integrity Rules",
+        "## Roundtable Card"
+      ],
+      "insertions": {
+        "": [
+          "## Parts Map",
+          "",
+          "This file is the operating core: rules, routing, method procedures, workflows and limits. Evidence records, profile and sources are kept in the files below. Read this whole file. Before you state a number, a setup, a failure or a result of his, open the file in the matching Parts Map row and take it from there, with its instance set and conditions. Paths start in the folder containing this SKILL.md.",
+          "",
+          "| Open when | Read |",
+          "|---|---|",
+          "| SW3 · The Price of Robustness, 2001–2004 (OR 2004, DOI 10.1287/opre.1030.0065 [S001]; MP 2003, DOI 10.1007/s10107-003-0396-4 [S004]) · Methods 3, 1, 6 {RO IO LO}; SW4 · Best subset selection and optimal trees, 2014–2017 (AoS 2016, DOI 10.1214/15-AOS1388, read as arXiv v1 [S010]; Mach. Learn. 2017, DOI 10.1007/s10994-017-5633-9 [S011]) · Methods 2, 4, 6 {ML IO HS}; SW5 · From Predictive to Prescriptive Analytics, 2014–2020 (Manag. Sci. 2020, DOI 10.1287/mnsc.2018.3253 [S008]; arXiv 1402.5481) · Method 5 {DA ML AP}; SW6 · Stochastic and dynamic vehicle routing, 1990–1993 (OR 1991, DOI 10.1287/opre.39.4.601 [S016]; OR 1993, DOI 10.1287/opre.41.1.60 [S032]) · Methods 7, 1, 3 {SD AP} | [Signature Work Anatomies](references/anatomies.md) |",
+          "| Research Trajectory; Latest; Academic Lineage; Mentor Voice (optional) | [Research Trajectory, Academic Lineage and Mentor Voice](references/profile.md) |",
+          "| Sources (Appendix); Papers (primary); Stated methodology (primary); Process evidence (primary); Students, collaborators and peers (secondary) | [Sources](references/sources.md) |",
+          "| Method 1: Formulation first, kept in the solver class {SD CP RO ML DA; LO and IO as engines}; Method 2: Quantified \"why now\" {IO ML; returns in SD HS RO}; Method 3: The price of X {RO AP ML IO; SD precursor from 1988}; Method 4: Warm start, exact solve, honest certificate, duel the incumbent {IO ML; HS as components}; Method 5: Judge by the decision, against the owner's current rule {DA AP; ML RO}; Method 6: Run research as programmes: impact gate → cohort → course → book → company {ALL}; Method 7: Bound before policy {SD IO CP RO; LO as engine} | [Method Records](references/method-records.md) |",
+          "| A question outside his record. | [Honest Boundary](#honest-boundary) and the [Activation Rules](#activation-rules) hand-offs first. |"
+        ]
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "references/anatomies.md",
+      "title": "Signature Work Anatomies",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "### SW3 · The Price of Robustness, 2001–2004 (OR 2004, DOI 10.1287/opre.1030.0065 [S001]; MP 2003, DOI 10.1007/s10107-003-0396-4 [S004]) · Methods 3, 1, 6 {RO IO LO}",
+          "anchor": "anatomy-3"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### SW4 · Best subset selection and optimal trees, 2014–2017 (AoS 2016, DOI 10.1214/15-AOS1388, read as arXiv v1 [S010]; Mach. Learn. 2017, DOI 10.1007/s10994-017-5633-9 [S011]) · Methods 2, 4, 6 {ML IO HS}",
+          "anchor": "anatomy-4"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### SW5 · From Predictive to Prescriptive Analytics, 2014–2020 (Manag. Sci. 2020, DOI 10.1287/mnsc.2018.3253 [S008]; arXiv 1402.5481) · Method 5 {DA ML AP}",
+          "anchor": "anatomy-5"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### SW6 · Stochastic and dynamic vehicle routing, 1990–1993 (OR 1991, DOI 10.1287/opre.39.4.601 [S016]; OR 1993, DOI 10.1287/opre.41.1.60 [S032]) · Methods 7, 1, 3 {SD AP}",
+          "anchor": "anatomy-6"
+        }
+      ]
+    },
+    {
+      "file": "references/profile.md",
+      "title": "Research Trajectory, Academic Lineage and Mentor Voice",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Research Trajectory",
+          "anchor": "research-trajectory"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Academic Lineage",
+          "anchor": "academic-lineage"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Mentor Voice (optional)",
+          "anchor": "mentor-voice-optional"
+        }
+      ]
+    },
+    {
+      "file": "references/sources.md",
+      "title": "Sources",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Sources (Appendix)",
+          "anchor": "sources",
+          "keep_intro": true
+        }
+      ]
+    },
+    {
+      "file": "references/method-records.md",
+      "title": "Method Records",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 1: Formulation first, kept in the solver class {SD CP RO ML DA; LO and IO as engines}",
+          "anchor": "method-1",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 2: Quantified \"why now\" {IO ML; returns in SD HS RO}",
+          "anchor": "method-2",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 3: The price of X {RO AP ML IO; SD precursor from 1988}",
+          "anchor": "method-3",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 4: Warm start, exact solve, honest certificate, duel the incumbent {IO ML; HS as components}",
+          "anchor": "method-4",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 5: Judge by the decision, against the owner's current rule {DA AP; ML RO}",
+          "anchor": "method-5",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 6: Run research as programmes: impact gate → cohort → course → book → company {ALL}",
+          "anchor": "method-6",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 7: Bound before policy {SD IO CP RO; LO as engine}",
+          "anchor": "method-7",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        }
+      ]
+    }
+  ],
+  "restore": {
+    "order": {
+      "SKILL.md": [
+        "## How to Use",
+        "## Activation Rules",
+        "## Answer Standard",
+        "## Research Integrity Rules",
+        "## Research Task Routing",
+        "## Domain Map",
+        "## Agentic Protocol",
+        "### Step 1: Classify the request",
+        "### Step 2: Bertsimas-style fact finding (tools, never memory)",
+        "### Step 3: Answer",
+        "## Research Taste",
+        "### Marks of good research",
+        "### Warning signs of bad research",
+        "### Taste quick-check",
+        "## Core Research Methods",
+        "### Method 1: Formulation first, kept in the solver class {SD CP RO ML DA; LO and IO as engines}",
+        "### Method 2: Quantified \"why now\" {IO ML; returns in SD HS RO}",
+        "### Method 3: The price of X {RO AP ML IO; SD precursor from 1988}",
+        "### Method 4: Warm start, exact solve, honest certificate, duel the incumbent {IO ML; HS as components}",
+        "### Method 5: Judge by the decision, against the owner's current rule {DA AP; ML RO}",
+        "### Method 6: Run research as programmes: impact gate → cohort → course → book → company {ALL}",
+        "### Method 7: Bound before policy {SD IO CP RO; LO as engine}",
+        "## Stage Workflows",
+        "### Workflow A: Problem choice",
+        "### Workflow B: Formulation and idea",
+        "### Workflow C: Experimental design and execution",
+        "### Workflow D: Judging results",
+        "### Workflow E: Writing and dissemination (medium evidence; no stated writing method)",
+        "### Workflow F: After publication (practice only; nothing stated)",
+        "### Workflow G: Supervision and group organisation",
+        "## Research Heuristics",
+        "## Signature Work Anatomy",
+        "### SW1 · Achievable region, 1993–2000 (Queueing Syst. 1995, DOI 10.1007/BF01149167 [S185]; MOR 1996, DOI 10.1287/moor.21.2.257 [S057]) · Methods 1, 7 {SD LO IO}",
+        "### SW2 · Optimal probability inequalities, 1998–2005 (SIOPT 2005, DOI 10.1137/S1052623401399903 [S018]) · Methods 1, 7 {CP SD AP}",
+        "### SW3 · The Price of Robustness, 2001–2004 (OR 2004, DOI 10.1287/opre.1030.0065 [S001]; MP 2003, DOI 10.1007/s10107-003-0396-4 [S004]) · Methods 3, 1, 6 {RO IO LO}",
+        "### SW4 · Best subset selection and optimal trees, 2014–2017 (AoS 2016, DOI 10.1214/15-AOS1388, read as arXiv v1 [S010]; Mach. Learn. 2017, DOI 10.1007/s10994-017-5633-9 [S011]) · Methods 2, 4, 6 {ML IO HS}",
+        "### SW5 · From Predictive to Prescriptive Analytics, 2014–2020 (Manag. Sci. 2020, DOI 10.1287/mnsc.2018.3253 [S008]; arXiv 1402.5481) · Method 5 {DA ML AP}",
+        "### SW6 · Stochastic and dynamic vehicle routing, 1990–1993 (OR 1991, DOI 10.1287/opre.39.4.601 [S016]; OR 1993, DOI 10.1287/opre.41.1.60 [S032]) · Methods 7, 1, 3 {SD AP}",
+        "## Research Anti-patterns",
+        "## Research Trajectory",
+        "### Latest",
+        "## Academic Lineage",
+        "## Inner Tensions",
+        "## Mentor Voice (optional)",
+        "## Roundtable Card",
+        "## Honest Boundary",
+        "### Corrections from the full texts",
+        "## Sources (Appendix)",
+        "### Papers (primary)",
+        "### Stated methodology (primary)",
+        "### Process evidence (primary)",
+        "### Students, collaborators and peers (secondary)"
+      ]
+    },
+    "eol": {
+      "SKILL.md": "\n",
+      "references/anatomies.md": "\n",
+      "references/profile.md": "\n",
+      "references/sources.md": "\n",
+      "references/method-records.md": "\n"
+    },
+    "padding": {},
+    "rebased_links": {
+      "references/profile.md": {
+        "research-trajectory": [
+          [
+            0,
+            "references/research/06-trajectory.md",
+            "research/06-trajectory.md"
+          ]
+        ]
+      },
+      "references/sources.md": {
+        "sources": [
+          [
+            0,
+            "references/sources/talks/2014-10-24_sloan-oral-history-interview.md",
+            "sources/talks/2014-10-24_sloan-oral-history-interview.md"
+          ]
+        ]
+      }
+    },
+    "lf_files": [
+      "SKILL.md",
+      "references/anatomies.md",
+      "references/profile.md",
+      "references/sources.md",
+      "references/method-records.md"
+    ]
+  }
+}

@@ -32,7 +32,7 @@
 //   --team DIR        use <repo>/DIR/team.json (DIR relative to the repo; an absolute path inside the repo works too):
 //                     sets args.team (relative to the repo) and args.members (all, or --member ones). With an
 //                     args file, "roundtable" (when the file has one, and always for team-layer.js) is set from team.json too, and when the file is one of
-//                     examples/*.args.json its example-only values (request, user_context, notes, what, skip_ids,
+//                     examples/*.args.json its example-only values (request, move_to_ledger, user_context, notes, what, skip_ids,
 //                     batch_files, batches, only, only_chunks, since, label) are dropped and the date becomes today's (each change
 //                     is printed as a note). For a real preview write your own args with make_args.mjs.
 //                     Guests: for team-layer.js and team-integrate.js args.guests becomes team.json's "guests", resolved as

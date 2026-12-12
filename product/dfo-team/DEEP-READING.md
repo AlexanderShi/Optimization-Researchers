@@ -108,7 +108,7 @@ python3 scripts/quality_check.py product/dfo-team/$R/SKILL.md
 python3 scripts/team_status.py product/dfo-team
 ```
 
-In `scripts/workflows/`, `team-read.js` writes and checks the cards, `team-synthesize.js` folds them into the member’s skill, and `team-tighten.js` moves supporting evidence into the ledger. For later additions, `team-increment.js` handles new material, including captioned recordings. `team-integrate.js` refreshes the team documents and roundtable.
+In `scripts/workflows/`, `team-read.js` writes and checks the cards, `team-synthesize.js` folds them into the member’s skill, and `team-tighten.js` moves evidence verbatim into the ledger only when explicitly requested. For size issues, follow `references/skill-layout.md`. For later additions, `team-increment.js` handles new material, including captioned recordings. `team-integrate.js` refreshes the team documents and roundtable.
 
 ## Coverage
 

@@ -222,7 +222,7 @@ Agent 3（过程证据）的prompt要额外强调：**找行为而不是找言�
 
 搜索摘要只能支撑「他说过什么」；要看清「他实际怎么做」，最终要读论文全文。反过来，「他说过什么」也值得读原话：本人出声的演讲录像（报告、讲座、panel、播客、访谈）登记为 `T###` 作品，取字幕写成带 `[[t M:SS]]` 时间标记的转写稿，和论文一样写卡片、核对摘录、带时间引用（`[T003 12:34]`）。做法见 `references/paper-reading-card.md` 第五节；团队模式用 `team-increment.js` 的 `find: ["talks"]`。
 
-下面是逐步做法，单个研究Skill可以照着手动做。团队模式里每一步都有保存好的工作流和闸门：`team-harvest.js`（第1步）、`team-chase.js`（第3步）、`team-read.js`（第5步）、`team-synthesize.js` 与 `team-tighten.js`（第8步），参数见 [scripts/workflows/README.md](../scripts/workflows/README.md)；每一步之间的命令、闸门、失败模式和成本见 [research-team-playbook.md](research-team-playbook.md) 第三至六节。批次计划、备份等中间文件放在仓库外的 scratch 目录，下文记作 `$S`（如 `S=${TMPDIR:-/tmp}/<team>-scratch`），和手册、工作流的 `scratch` 参数是同一个目录。
+下面是逐步做法，单个研究Skill可以照着手动做。团队模式里每一步都有保存好的工作流和闸门：`team-harvest.js`（第1步）、`team-chase.js`（第3步）、`team-read.js`（第5步）、`team-synthesize.js`（第8步），参数见 [scripts/workflows/README.md](../scripts/workflows/README.md)；每一步之间的命令、闸门、失败模式和成本见 [research-team-playbook.md](research-team-playbook.md) 第三至六节。批次计划、备份等中间文件放在仓库外的 scratch 目录，下文记作 `$S`（如 `S=${TMPDIR:-/tmp}/<team>-scratch`），和手册、工作流的 `scratch` 参数是同一个目录。
 
 1. **发表列表**。有两种来源：
    - 用抓取工具（WebFetch 等）逐页读 Google Scholar 个人主页。Scholar 没有 API，也拦 curl。
@@ -249,7 +249,8 @@ Agent 3（过程证据）的prompt要额外强调：**找行为而不是找言�
 8. **汇总**：按卡片模板第三节的保守更新规则，先写 `08-deep-reading-synthesis.md`，再改 SKILL.md。
    - DFO 团队的流程是：汇总提案 → 保守修改 → 三个只读质疑者复核 → 修正。
    - 改完重跑 `quality_check.py`。
-   - 开写前就给 SKILL.md 定字数预算（团队模式默认约 11,500 词，不算 `scripts/answer_standard.py` 统一写入的 Answer Standard 一节，用它的 `--words` 量），长证据同时写进 `09-evidence-ledger.md`。仍超预算时再精简：把长证据移进账本，用 `python3 scripts/check_ledger.py <skill目录> --before <精简前的副本>` 证明无损（卡片 ID、页码引用、引文都还在，账本锚点都能解析）。
+   - 汇总时用约 11,500 预算词规划操作核心。SKILL.md 保留完整步骤、条件和限制，新增证据按[分文件布局](skill-layout.md)写入对应记录。还没有布局时，把新增的详细证据写入 09。已有依据的内容原样保留。用 `python3 scripts/skill_layout.py status --member <skill目录>` 检查容量，报 FULL 或 SPLIT 时按布局原样搬动或分页。
+   - 只有用户明确要求把已有证据搬入 `09-evidence-ledger.md` 时才跑 `team-tighten.js`。传 `move_to_ledger: true` 和用户原话 `request`，按[团队手册](research-team-playbook.md)的 T3.7 步骤用两份快照和 `--verbatim` 核对原文。
 
 需要网络可达 arxiv.org、api.unpaywall.org、api.crossref.org，以及各作者主页和机构仓库。没有开放全文的论文只写摘要级卡片，用户可以按上面的文件名补 PDF。PDF 与抽取文本不提交（版权）。以后的新论文、书的开放部分（目录、勘误、增补、前言、已发表书评）按增量处理（团队模式：`team-increment.js`，见手册第八节）。完整实例见 `product/dfo-team/DEEP-READING.md`。
 
@@ -321,7 +322,7 @@ Agent 3（过程证据）的prompt要额外强调：**找行为而不是找言�
 - [ ] 至少2对内在张力（如深耕 vs 转向、简洁 vs 规模、说的 vs 做的）？
 
 ### 增量与验证（第十三节）
-- [ ] 篇幅花在推翻、加深、新增上；先验里已有、调研只是证实了的内容一两句带过？
+- [ ] 是否突出推翻、加深和新增的内容？熟悉的背景可以简写，执行步骤、证据和适用条件是否仍完整？
 - [ ] 封存件的内容没有出现在 `SKILL.md` 和它让使用者打开的文件里？
 - [ ] `FIDELITY.md` 写了封存题两臂的总分（差 2 分以内算打平）、任务题和边界题的结果；没做的部分写明了原因？
 - [ ] 带 Skill 的答卷里没有编造的依据？
