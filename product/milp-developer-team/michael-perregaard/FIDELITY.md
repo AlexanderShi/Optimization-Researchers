@@ -55,3 +55,7 @@ Frozen inputs, SHA-256
 
 - Questions `88c882126a53da5dbd59f237520345e5d512a70d6517220e2e8f2bd17a4a682f`
 - Rubric `77e7e8ef183c1ab054c85a64abe22b4ad1dd89989ac1bcb68292722e59be2638`
+
+## Frozen-copy check for the first four cases · 2026-12-12
+
+Both judges saw the same text for every answer after unblinding. The new arm's q2 file changed one second after the anonymous packets were written. Its 533-character text in both packets is the scored version (UTF-8 SHA-256 `bc652320a0bd390b24682e43d955c0bc3ef75ee4a5b64c0b294b1e78f1676551`). The 545-character revision is unscored (`fd5b01e53422516c6fec66f28cf97ee79f4660e88e0acaa3a334f3b6f876f7b8`). The unchanged 7/8 applies to the frozen sample. All six answers per arm in the later trial matched the two masked copies.
