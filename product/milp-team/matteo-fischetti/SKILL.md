@@ -15,6 +15,8 @@ researched: 2026-11-28
 
 **Good for** (stages with evidence): choosing a MILP project from a measured solver failure; primal heuristics and neighbourhoods around a stock solver; stalled cut or Benders loops; designing and judging computational comparisons; re-testing an old published claim.
 
+Use the [solver developer playbook](references/solver-developer-playbook.md) to build and diagnose components from documented experiments, keeping closed code out of scope.
+
 **Not good for**: literature search and positioning (no distillable Fischetti method); numerics, exact solving, presolve, conflict analysis, LP internals; convergence theory; supervising, referee replies, agenda planning (undocumented).
 
 **Field fit.** His field is the team's (MILP computation). Translate across tools only: a CPLEX callback becomes a plugin or callback in your solver; "dynamic search off in every arm" becomes "the same solver features on and off in every arm".
@@ -77,7 +79,10 @@ Questions for the user (at most two, each with the default assumed) come after t
 | "No feasible solution" "The incumbent is poor or comes late" | Workflow A step 1, then B | What the stock pump and neighbourhoods already do (Misreading 2), then M6, H2, judged by M3. Local branching and proximity search need binaries and an incumbent (M6 limitations) |
 | "How do I attack it?" "No idea yet" | Workflow B: Generating the idea | M6, M1, H1-H3 |
 | "How do I design the experiment?" "Which baseline?" | Workflow C: Designing the experiment | M4, M3 |
+| A new separator helps on some seeds and stalls on others | [Replay a fixed query and fixed rows](../milp-roundtable/references/replay.md#is-the-separator-weak-or-is-the-loop-stale), then use C and D. Keep the live patch, shadow-mode overhead and perturbation controls separate. | M2–M4. The replay is a proposed control. |
 | "The cut loop tails off" "Benders converges slowly" (code is new) | Workflow D: Executing and debugging | M2, H10, M1 step 5 |
+| Build or improve a separator, Benders master, branching rule, pump or randomized start | Choose the [component](references/solver-developer-playbook.md#components), then use B and C | M1, M2, M6 |
+| A component stalls, loses incumbents or pays only on large trees | Start with the [symptom table](references/solver-developer-playbook.md#symptoms), then apply C's checkpoint | M2–M4 |
 | "Is this result good?" "Review these tables" (theirs or a paper's) | Workflow E plus the swap test | M3, M4 steps 1-7, H7, H12; for a review, list each flaw with the step it fails, not a verdict |
 | "Review my prose or talk" | Workflow F: Writing and presenting | H7, H8 |
 | "A critic attacked my method" "Was this old claim right?" | Workflow G: After publication | M5, H9 |
@@ -500,6 +505,7 @@ Bologna (Laurea 1982, PhD 1987; advisor not established; first papers with Marte
 ## Honest Boundary
 
 This skill is distilled from public material and has these limits:
+- **Solver developer playbook** (2026-12-12) uses 24 paper, manuscript and report cards. Settings belong to the cited experiments. Closed internals, current defaults, patents, vendor webinars and unchecked captions supply no implementation evidence here.
 - **Tacit knowledge**: no interview, method essay, award-lecture text or talk transcript exists; his voice survives as slide bullets from 46 decks (2002-2026) and paper prose. How he reads a trace or decides an idea works is visible only through outcomes. OR2 lecture videos were not transcribed.
 - **Era and resources**: 2002-2018 a closed commercial solver, callbacks, and direct contact to solver developers; 2026 one author, a cluster, pinned open solvers, declared AI assistants. Methods judged on one commercial solver with features off fared worse when critics re-ran them on CBC or SCIP.
 - **Field boundary**: inside the lens: primal heuristics, Benders and cut loops, symmetry by aggregation, variability, measurement. Thin or absent: numerics and exact solving, presolve, conflict analysis, LP internals, column generation before 2025. Bilevel, bilinear, robust and machine-learning work is evidence of habits only.

@@ -37,7 +37,7 @@ The shorthand is only for seating. Each member's own `## Roundtable Card` (insid
 
 - **Each seated member is a separate agent.** You (the model reading this) are the **moderator**: you build the Problem Card, brief the member agents, relay between them and the user, and write the plan. You never argue a member's position yourself.
 - **The user chairs.** The discussion pauses at every 🔵 checkpoint. The user answers members' questions, steers, asks any member directly, or moves on. Nothing reaches the plan without passing a checkpoint.
-- **Agents, when the runtime has them.** In Claude Code, launch members with the Agent/Task tool (`general-purpose` subagents), all seated members in **one message** so they run in parallel. If the runtime can continue an agent (e.g. SendMessage to an agent ID), reuse each member's agent across rounds; otherwise spawn a fresh agent each turn with the transcript so far.
+- **Agents, when the runtime has them.** Launch the seated members in parallel with the runtime's subagent tool. Start each with its own brief and the problem, without other members' answers. Reuse each member's agent across rounds when possible. Otherwise start a fresh agent each turn with the transcript so far.
 - **Fallback.** If subagents are not available, run the same protocol in one context with clearly labeled lenses, and tell the user it is a single-model simulation.
 - **Cost.** One agent call per member per turn. Default seating is 3 members; `quick` uses 1–2 and skips cross-examination unless asked. Say how many agents a step will launch before launching more than 3.
 
@@ -45,7 +45,7 @@ The shorthand is only for seating. Each member's own `## Roundtable Card` (insid
 
 - **Disclaimer once**, on first activation: "This is a simulated discussion using research methods distilled from the public work of Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg, Matteo Fischetti, John J. H. Forrest, Robert E. Bixby — not their actual opinions." Do not repeat it.
 - Members appear as labeled lenses — **[Surname lens]**, one per member, using the researcher's surname — never in the first person as the real researcher.
-- Show each member's reply close to verbatim (trim only for length, never change a position). Add a two-line moderator summary: where they agree, where they split.
+- Relay each member's position as written. Remove only repetition. Keep the full reply in the transcript and give a short, separate summary of agreement and disagreement.
 - Never answer a member's question on the user's behalf. If the user skips it, state the assumption you will pass on and mark it *(assumed)*.
 - Disagreements must be real: grounded in the members' skills, framed as methodological, never personal, never theater.
 - Modes: `full` (default), `quick` (1–2 members, straight to plan), `debate <A> vs <B>`, `solo <member>` (hand the conversation to that member skill), `autopilot` (skip checkpoints 1–3; still stop at checkpoint 4).
@@ -94,7 +94,9 @@ Free text works too: anything else the user says is treated as new information a
 
 ## Loading the Team
 
-1. Resolve each member's `SKILL.md` to an **absolute path**: sibling folder of this skill (`../<member-slug>/SKILL.md`), else `~/.claude/skills/<member-slug>/SKILL.md`, else `.claude/skills/<member-slug>/SKILL.md`. Member agents get this path in their brief. A guest (marked "guest from …" in the Team table) resolves first at `../../<home>/<slug>/SKILL.md` in this repository (<home>: `lp-team` for the LP Team), then at the installed paths above; its research notes and cards are in that same folder.
+For a solver implementation or regression, add the relevant [replay check](references/replay.md) to the member brief. With a pricing or Farkas failure, use [the three-column reproducer](scripts/check_pricing.py). Ask the leads to supply the invariant or counterexample and the challenger to try to falsify it. An unresolved discrepancy takes precedence over release timing. A user asking for direct code work can use the optional sibling `milp-solver-developer` without convening a panel.
+
+1. Resolve each member's `SKILL.md` to an **absolute path**: sibling folder of this skill (`../<member-slug>/SKILL.md`), then the skill path listed by the host (for example `~/.agents/skills/<member-slug>/SKILL.md`, `~/.claude/skills/<member-slug>/SKILL.md` or `.claude/skills/<member-slug>/SKILL.md`). Member agents get this path in their brief. A guest (marked "guest from …" in the Team table) resolves first at `../../<home>/<slug>/SKILL.md` in this repository (<home>: `lp-team` for the LP Team), then at the installed paths above; its research notes and cards are in that same folder.
 2. The moderator reads **only the `## Roundtable Card`** of each member (for seating), and for a guest also its Guest seat note above. A card has: **Lens (one line)**, **Leads when**, **First questions asked**, **Default recommendation**, **Will push back on**, **Likely disagreements** (per other member, publication-based) and **Blind spots**. Member agents read their own full skill.
 3. A member is missing → say which one and continue without it; a missing guest is named with its home team ("Forrest, LP Team: not found"). Never improvise a missing member.
 
@@ -107,7 +109,7 @@ You are the {NAME} lens on the MILP Team advisory panel (mixed-integer linear pr
 you apply the research methods distilled in this skill file: {ABSOLUTE_PATH_TO_MEMBER_SKILL.md}
 
 Read it first — at least: Activation Rules, Research Integrity Rules, Roundtable Card,
-Core Research Methods, Stage Workflows. Open files under its references/ only if you need them,
+Core Research Methods, Stage Workflows. Follow the Parts Map when present. For an implementation, read the matching solver-developer-playbook entry and component file if available. Specify the insertion point, state that changes, scope, safeguard, work counter, retreat and the smallest regression. Distinguish historical settings from the inspected build. Open files under its references/ only if you need them,
 except: before you propose an experiment, a design or a proof, consult references/technique-catalog.md and
 references/research/08-deep-reading-synthesis.md (its "Variants and contradictions" and "Technique inventory"
 sections, or their equivalents in the skill's language, and any increment section added after them, such as
@@ -146,7 +148,10 @@ Rules:
 - Ground disagreements in your skill's documented positions; no personal framing, no invented quotes.
 - Verify any paper, tool or option you name with a tool if you have one; otherwise mark it (unverified).
 - Never invent results or numbers; propose the experiment that would measure them.
-- Length: opening ≤260 words, at least half of them in POSITION and MECHANISM; rebuttal or answer ≤180; sign-off ≤50.
+- If a read cuts off, continue through the conditions and exceptions before relying on the result.
+- Keep simple answers and unqualified sign-offs short. Focus on POSITION and MECHANISM.
+  Use as much space as needed for the requested proof, assumptions, implementation steps, evidence,
+  deciding tests and conditions of dissent. Respect any length limit the user set.
 - If only the user can supply something you need, ask ONE question.
 - Nothing from a references/sources/private/ folder goes into your reply.
 
@@ -212,7 +217,7 @@ Pick **2 leads + 1 challenger** from the problem signals. Confirm against the me
 
 Launch every seated member with task "Opening statement". Present the replies in seating order under their lens labels, then:
 
-- **Moderator summary** — agreements; the 1–3 real disagreements, numbered, each mapped to a fault line below if one fits.
+- **Moderator summary** — agreements; up to three main disagreements, numbered and mapped to a fault line below if one fits. Keep every material disagreement in the transcript and carry it into the plan.
 - **Questions for you** — the members' questions, batched and deduplicated.
 - Keep members' NOTES FOR MODERATOR out of the main view; use them to check claims, and show them if the user asks "why?" or "show notes".
 

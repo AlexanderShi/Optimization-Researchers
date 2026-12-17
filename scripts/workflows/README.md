@@ -20,7 +20,7 @@
 | T3.3 | `team-chase.js` | 计划 agent 跑 `chase_chunks.py` 切块（算好每篇的目标路径）；获取脚本没拿到全文的作品，每 20 篇一个 agent，按 `chase_hints` → 通用开放来源去找合法全文和逐字摘要；最后合并、重建索引，书的开放部分线索记进 `book-leads.json` | 一位 | 放在精确目标路径的 PDF（不进 git）、`abstracts-chase-<date>-r<run>-<块>.json`（同一天重跑 run 加 1，不覆盖没合并的文件）→ `abstracts.json`；`works.json` 的 `urls`；`papers/book-leads.json` | `merge_chase.py`、`validate_works.py` | DFO 实测每人 5 个 / 90 万 |
 | T3.5 | `team-read.js` | 按 `plan_reading_batches.py` 的批次文件，一批一个 agent 写 D1–D8 卡片（core / supplement / book / talk / abstract 五种读法；talk 是演讲录像的转写稿，按时间引）；失败的批次重试一次；闸门 agent 合并摘要、修摘录、回填 Read 列 | 一位 | `cards/<bid>.md` + `<bid>.digest.json`；`INDEX.md` 的 Read 列 | `verify_card_quotes.py` 全部通过、`mark_read_from_cards.py`、`merge_chase.py`、`team_status.py` | DFO 实测每人 22 个 / 580 万（约 3.6 万 token 一张卡片） |
 | T3.6 | `team-synthesize.js` | 卡片 → 07 卡片索引（`build_card_index.py` 生成）、08 深读汇总。保守更新 skill，同时写 `09-evidence-ledger.md` 和 technique catalog；有布局的成员把证据写足到布局文件，按需更新核心的操作、路由和边界。三个质疑者复核，修复员落实确认的发现 | 一位 | `07`、`08`、`09`、`technique-catalog.md`、SKILL.md、`01`/`06` 和改动的布局文件；`RESOURCES.md` 的深读档占位行（第 3 行）换成真实各行 | 摘录必须全部通过。跑 `quality_check.py`（12/12）、`check_ledger.py --before … --before-ledger … --allow frontmatter,activation-disclaimer`（激活规则只放行首次激活免责声明引号内的文字）、`check_citations.py`、`check_links.py`、每位成员跑 `skill_layout.py status`，有 `layout.json` 的成员再跑 `check`；`RESOURCES.md` 不剩 `[TODO`、`{{` | DFO 实测每人 6 个 / 240 万 |
-| T3.7 | `team-tighten.js` | 只在用户要求时把证据原样移进 `09-evidence-ledger.md`。文件写满时先按布局处理 | 一位 | SKILL.md、`09-evidence-ledger.md` 和 scratch 里的备份 | `check_ledger.py --before … --before-ledger …`（不加 `--allow`）、12/12、`check_links.py`，并报告预算词数 | DFO 实测每人 3 个 / 70 万 |
+| T3.7 | `team-tighten.js` | 只在用户要求时把证据原样移进 `09-evidence-ledger.md`。文件写满时先按布局处理 | 一位 | SKILL.md、`09-evidence-ledger.md` 和 scratch 里的备份 | `check_ledger.py --verbatim --before … --before-ledger …`（不加 `--allow`）、12/12、`check_links.py`，并报告预算词数 | DFO 实测每人 3 个 / 70 万 |
 | T3.8 | `team-integrate.js` | 用 `team_status.py` 的覆盖表和各人的 08 刷新团队 README、DEEP-READING.md 和圆桌 fault line（两边都要有卡片证据）；解决模板里写给 T3.8 的全部 TODO | 全体 | 团队 `README.md`、`DEEP-READING.md`、圆桌 SKILL.md（可选：根 README 的一行） | DEEP-READING 覆盖表 = `team_status.py --coverage`，README 五列摘要 = `--coverage --short`；`check_links.py` 0；fault line 双方卡片 ID 都存在、页码在范围内（`check_citations.py --roundtable`）；`grep -rn --include='*.md' -e '{{' -e '\[TODO' <team>` 没有输出（还没做完的成员自己文件夹里的除外）；圆桌不跑 `quality_check.py` | 团队一次 6–7 个；DFO 实测 4 个 / 100 万（旧版） |
 | T4 | `team-increment.js` | 有了新材料，可先找并登记，再写卡片，保守更新 07/08/09、SKILL.md 和布局文件。完整写入有据的增量，增长建议只用于 SKILL.md 的内容分配，之后复核和修复 | 一位 | 新的 `works.json` 行与文件、新卡片、08 的「Increment <label>」一节、SKILL.md 和改动的布局文件 | 摘录、质量、引用和链接闸门。每位成员跑 `skill_layout.py status`，有 `layout.json` 的成员再跑 `check`。删改检测用 `check_ledger.py --before … --before-ledger … --allow frontmatter-date,activation-numbers`（激活规则只放行首次激活免责声明引号内已有数值的更新） | DFO 实测每位书作者 4 个 / 100 万（旧版；现在多一个复核，一批时每人 5–6 个） |
 
@@ -36,7 +36,7 @@ T3.2（`acquire_fulltexts.py`）和 T3.4（`plan_reading_batches.py --out-dir <s
 
 ## 二、参数约定
 
-九个工作流共用 5 个必填参数和 1 个可选参数 `request`。**不用手写**：`make_args.mjs` 从 `team.json` 生成（见第三节）。
+九个工作流共用 5 个必填参数。T3.7 另需用户原话和显式开启的搬移参数。用 `make_args.mjs` 从 `team.json` 生成参数（见第三节）。
 
 | 参数 | 含义 |
 |---|---|
@@ -45,7 +45,7 @@ T3.2（`acquire_fulltexts.py`）和 T3.4（`plan_reading_batches.py --out-dir <s
 | `scratch` | scratch 目录的绝对路径，放批次计划、补搜分块、备份和中间记录（agent 可写）。放在仓库外；`make_args.mjs` 默认用固定的 `${TMPDIR:-/tmp}/<team>-scratch`，**所有阶段必须用同一个**：T3.5 默认的批次文件、补搜分块、T3.6/T3.7/T4 的 SKILL.md 备份都在里面，换了目录工作流就找不到，会跳过这位成员。一个阶段没做完前别删 |
 | `date` | `"YYYY-MM-DD"`。工作流脚本不能调 `Date.now()`，日期只能传进来 |
 | `members` | 从 `team.json` 原样拷贝的成员对象数组（slug、name、surname、living、hint、scholar、dblp、orcid、homepage、chase_hints、student_mode，可选 family_name）。按成员跑的工作流一般只放一位；T2、T3.8 放全体 |
-| `request` | 可选，建议给。用户原话里的请求（字符串）。给了就放在每个 agent 的 prompt 最前面一小段：`Why this agent runs: … the user asked: "<request>" …`，说明这一步是替用户的哪个请求干的。工作流里的 agent 只看得到自己的 prompt 和用户在会话里的**最新一条**消息，那条是题外话时它们会以「不是用户要的」为由拒做。用 `make_args.mjs --request "…"` 设置；只照抄用户说过的话，不替用户补写没给过的同意。不是字符串时记一行日志、忽略 |
+| `request` | T3.7 执行时必填，其他工作流建议给。用户原话里的请求（字符串）。给了就放在每个 agent 的 prompt 最前面一小段：`Why this agent runs: … the user asked: "<request>" …`，说明这一步是替用户的哪个请求干的。工作流里的 agent 只看得到自己的 prompt 和用户在会话里的**最新一条**消息，那条是题外话时它们会以「不是用户要的」为由拒做。用 `make_args.mjs --request "…"` 设置；只照抄用户说过的话，不替用户补写没给过的同意。不是字符串时记一行日志、忽略 |
 
 `team.json` 里还有几个工作流会用到的可选键：`card_dimensions`（非数学领域里 D1–D8 各指什么，读卡 agent 照用）、成员的 `family_name`（作者核对和检索用的姓；默认取 `name` 的最后一个词，`surname` 只作圆桌的视角标签，撞姓时可以写成 "N. Higham"）、`source_labels`（`acquire_fulltexts.py` 给手工补来的全文标来源）。见 [team.example.json](../../references/team-templates/team.example.json)。
 
@@ -59,17 +59,21 @@ T3.2（`acquire_fulltexts.py`）和 T3.4（`plan_reading_batches.py --out-dir <s
 
 | 工作流 | 特有参数 |
 |---|---|
-| `team-base-skills.js` | `from` / `to`：`prior`、`research`、`review`、`holdout`、`synthesis`、`build`、`test`、`refine`、`validate` 中的一段（全部）；`tier`：`standard` / `quick`（只跑调研 01–03）；`dims`：如 `["02","06"]`，只跑这几个调研 agent，覆盖 `tier`；`user_context`：用户自己的领域和阶段；`word_budget`（8000）；`example_team`：一支已完成团队的目录，只学形状；`search_budget`（每人 36：复核 3、资源表 1、每轮评分 1，其余均分给调研 agent，标准档每个 5） |
+| `team-base-skills.js` | `from` / `to`：`prior`、`research`、`review`、`holdout`、`synthesis`、`build`、`test`、`refine`、`validate` 中的一段（全部）；`tier`：`standard` / `quick`（只跑调研 01–03）；`dims`：如 `["02","06"]`，只跑这几个调研 agent，覆盖 `tier`；`user_context`：用户自己的领域和阶段；`word_budget`（8000，仅指导首稿）；`example_team`：一支已完成团队的目录，只学形状；`search_budget`（每人 36：复核 3、资源表 1、每轮评分 1，其余均分给调研 agent，标准档每个 5） |
 | `team-layer.js` | `roundtable`（`team.json` 的 `roundtable`）；`deep_tier`（true：保留留给 T3.1、T3.6、T3.8 的 TODO；false：轻量档，DEEP-READING.md 换成轻量档说明、RESOURCES.md 第 1 行记 not harvested (base tier) 并删掉深读档占位行、README 删掉深读档专用部分，一个 TODO 都不留）；`example_team` |
 | `team-harvest.js` | `audit`（true）；`acquire`（false；true 时在全部审计之后按成员依次再跑一次 `acquire_fulltexts.py`，下载不并行，很慢；harvest 没能确认主页身份的成员跳过，结果里写明下载前先查什么；这时只起一个工作流、放全体成员）；`search_budget`（每人 2） |
 | `team-chase.js` | `chunk_size`（20）；`max_searches`（每篇最多搜几次，4）；`skip_ids`：`{"<slug>": ["S012", …]}`；`only_chunks`：`{"<slug>": [1, 3]}`，只（重）跑这几块；`merge`（true）；`search_budget`（每人 24，按块均分） |
 | `team-read.js` | `round`（1；`plan_reading_batches.py --out-dir` 打印的轮次）；`batch_files`：`{"<slug>": "<绝对路径>"}`（默认 `<scratch>/batches-<slug>-r<round>.json`）；`batches`：`{"<slug>": [{"bid","mode"}]}`，只跑这几批，不跑批次文件里的全部；计划 agent 照样对这几批清点磁盘，与不给 `batches` 时同一套（卡片和 digest 都在的跳过；只有卡片、没有 digest 的报「cards present, digest missing」，不重读；缺 txt 的报 MISSING-TXT、不读），批次文件里没有的 bid 算失败；`only`：`{"<slug>": ["c01", …]}`；`overwrite`（false：`<bid>.md` 和 `<bid>.digest.json` 都在的批次跳过，可续跑；只有 `<bid>.md`、没有 digest 的批次也不重读（重读会覆盖卡片），结果里逐批列出，写明怎么从卡片补 digest；true：两种都重读）；`retry`（true）；`search_budget`（每人 8，只给摘要批次） |
-| `team-synthesize.js` | `word_budget`（11500，指导操作核心的内容分配，取 `answer_standard.py --words` 的第一列，扣除 Answer Standard）；`max_words`（硬上限，预算 + 1500，同一量法）；`notes`：`{"<slug>": "给汇总 agent 的提醒"}`；`from`：`mine`（默认）、`edit`、`verify`（别名 `review`：人工改过 SKILL.md 之后只重跑三位复核员和修复，不重新挖卡片）、`fix`（只跑闸门和修复） |
-| `team-tighten.js` | `target_words`（11500 预算词，参考长度）；`max_words`（目标 + 1500，超过就报 FULL）；兼容旧调用的 `force` 参数。用户要求搬动时，任何长度都可处理 |
+| `team-synthesize.js` | `word_budget`（11500，指导操作核心的内容分配，取 `answer_standard.py --words` 的第一列，扣除 Answer Standard）；`max_words`（布局上限，默认 13000，独立于建议词数）；`notes`：`{"<slug>": "给汇总 agent 的提醒"}`；`from`：`mine`（默认）、`edit`、`verify`（别名 `review`：人工改过 SKILL.md 之后只重跑三位复核员和修复，不重新挖卡片）、`fix`（只跑闸门和修复） |
+| `team-tighten.js` | 仅在 `move_to_ledger: true` 且 `request` 为非空字符串时派出 agent。否则全员返回 `skipped: true`。`target_words`（11500）与 `max_words`（默认 13000，独立于建议词数）只用于报告。旧参数 `force` 不能开启搬移。 |
 | `team-increment.js` | `label`（`inc-<date>`）；`find`：`["book-parts", "new-papers", "talks"]` 的子集（`[]`：不搜，只读手工准备的批次文件；`book-parts` 先看补搜留下的 `papers/book-leads.json`；`talks`：演讲录像，`find_talks.py` 列候选、核对讲者、登记 `T` 行、`acquire_talks.py` 取字幕，读成 `t` 批次）；`talk_cap`（每人一次最多登记约几场演讲，12）；`batch_files`（默认 `<scratch>/batches-<slug>-<label>.json`；给了就不搜）；`round`；`since`（默认 `works.json` 的 `harvested`）；`what`：`{"<slug>": "新材料是什么"}`；`max_growth`（默认 400 预算词，只用于 SKILL.md 的增长建议，前后均取 `answer_standard.py --words` 第一列）；`search_budget`（每人 10，给找材料的 agent）；`from`：`prepare`（默认）、`read`、`integrate`、`verify`（别名 `review`）、`fix`，同一个 `label` 续跑 |
 | `team-integrate.js` | `root_readme`（false）；`new_fault_lines`（2） |
 
 每个脚本开头的注释里有同样的说明，以脚本为准。
+
+仅当用户明确要求把证据移入账本时，才给 `make_args.mjs team-tighten` 加上 `--member <slug> --set move_to_ledger=true --request "<用户原话>"`。各成员先核对请求范围，再按原行整段移动证据、条件和引用。指针另起一行。移动后会导致链接失效的段落留在原处。新建快照时若没有旧账本，保留空的 `09.md`。已有快照缺 `09.md` 时，先从搬移前的同一版本核对恢复，才能续跑。
+
+T2 误用轻量档时，若主队已有深读记录或未能读取主队成员卡，保留现有圆桌与团队文档。客座的深读记录由其主队管理。T3.7 的核对命令须对应本轮成员和两份快照。遇到严重问题，修复后再次独立复核，通过才给出提交建议。
 
 ## 三、启动
 
@@ -109,7 +113,7 @@ node scripts/workflows/dry_run.mjs scripts/workflows/team-read.js --team product
 # team-layer.js / team-integrate.js 预览时不给 --member：它们要全体成员（给了会警告，少了人 team-layer 连圆桌都不写）
 ```
 
-别拿 `examples/` 的参数文件加 `--team` 当真预览：那些参数描述的是虚构的示例团队。真这么用时，`--team` 会把 `roundtable` 换成 `team.json` 的、删掉示例专用的值（`request`、`user_context`、`notes`、`what`、`skip_ids`、`batch_files`、`batches`、`only`、`only_chunks`、`since`、`label`）、把日期换成今天，每一处都打印一行 `note`；但真正启动一定用 `make_args.mjs` 生成的参数。
+别拿 `examples/` 的参数文件加 `--team` 当真预览：那些参数描述的是虚构的示例团队。真这么用时，`--team` 会把 `roundtable` 换成 `team.json` 的、删掉示例专用的值（`request`、`move_to_ledger`、`user_context`、`notes`、`what`、`skip_ids`、`batch_files`、`batches`、`only`、`only_chunks`、`since`、`label`）、把日期换成今天，每一处都打印一行 `note`；但真正启动一定用 `make_args.mjs` 生成的参数。
 
 输出依次是：`meta`（名称、说明、阶段）；每个 agent 调用的编号、阶段、label、schema 字段和 prompt 开头（和前面某个 prompt 相同的前缀，比如共同的规矩，缩成一行）；`log()` 的每一行；返回值；最后是汇总（agent 数、按阶段分布、prompt 总长、没走到的阶段、警告）。
 
@@ -156,7 +160,7 @@ T3.3 补搜      team-chase.js（每人）
 T3.4 切批      plan_reading_batches.py <team> --out-dir <scratch> --no-abstract（每轮一行：自动定轮次、自动排除其他轮的计划）
 T3.5 读卡      team-read.js（每人，每轮一次）             闸门：verify_card_quotes 全部通过
 T3.6 汇总      team-synthesize.js（每人）                 闸门：12/12、check_ledger、布局 status 和 check
-T3.7 搬证据    team-tighten.js（仅用户要求时）             闸门：check_ledger --before … --before-ledger …
+T3.7 搬证据    team-tighten.js（仅用户要求时）             闸门：check_ledger --verbatim --before … --before-ledger …
 T3.8 整合      team-integrate.js（全体）                  闸门：team_check.py <team> 退出码 0
 T4 增量        team-increment.js（以后有新材料时），之后再跑一次 team-integrate.js
 ```

@@ -8,6 +8,7 @@ Moved verbatim from SKILL.md (TB); later edits are in the git history.
 **Evidence** ([full evidence](research/09-evidence-ledger.md#method-1)):
 - Stated (joint with Schubert): "When comparing node numbers between different branching rules, we must only take into account instances solved to optimality within the time limit by all of the rules." [D009 TR p. 4]
 - Practice: against pseudocost branching, full strong branching's decisions cut fair nodes by 59 %, its side-effects by a further 84 %; reliability branching has almost five times the raw nodes of full strong branching but only about 34 % more fair nodes [D009 TR pp. 6–7]; on his own 2014 method 25.2 % fewer raw but 14.4 % fewer fair nodes [H012 pp. 69, 78]; printed corrections: the student's weaker baseline [H012 p. 85], a bug that biased earlier cloud results [H012 pp. 129–130].
+- The thesis appendix also gives a sharply slower reversal. For neos-551991 the full strong rule goes from 37 reported to 7,029 fair against 3,649 under pseudocosts [H012 p. 268]. Table 2.1 is a separate shifted mean for each measure [H012 pp. 66–67].
 - Say–do: ✅ stated + practised 2017–2020 (raw nodes only in his 2012–14 texts [D003 TR pp. 6–7; D004 pp. 9–13]); a SCIP code header still points to the student's numbers ([04 C3](research/04-mentorship.md)); full texts: 8 cards (4 evidence, 4 variants), 7 studies, one a team report.
 - Variants/corrections:
   - ⚠ The 7.0 release table also averages nodes over subsets with time-outs; only its both-solved row fits step 1 [H011 pp. 5–6].

@@ -1,12 +1,64 @@
 # 蒸馏记录
 
-## 2026-12-16 (45) · 研究技能的选择、分文件和导出
+## 2026-12-16 (48) · 研究技能的选择、分文件和导出（合入本地 main 前，以 8661dd7 为基线）
 
 - 本次调整使用入口，未新增研究结论或重跑蒸馏。Codex 和 Claude Code 共用选用规则，蒸馏说明移到项目技能的 `references/maintenance.md`。中英文首页按问题列出总入口、圆桌和封闭语料技能。
 - `product/` 下 42 个描述按 `check_triggers.description` 统计，从 35,177 字符降到 16,813 字符。逐个对比 `8661dd7`，原触发短语全部保留。MILP 开发圆桌的成员说明和首次声明改为只让已有技能的三人入座。未改研究者方法、证据或回答标准。
 - Bertsimas 与 Achterberg 用 `skill_layout.py migrate` 分文件，随后精简 Parts Map。按 `answer_standard.py --words`，两人的入口分别从 13,001 降到 10,412 预算词、12,157 降到 9,655 预算词。重新合并后，两份 SKILL.md 除头部描述外的正文及 Achterberg 整份手册与原提交逐字节一致。两人分别有 4 和 13 个分文件，15 和 24 个指针通过检查。Achterberg 的 c3-01 卡片原有两个未入库 PDF 链接，仍需本地全文。
 - `scripts/skills.py` 从现有入口和 team.json 解析成员、客座、代表团和总入口依赖。五项 `scripts/test_skills.py` 测试通过。临时导出的 44 个技能与两个仓库入口均通过 skill-creator 的 quick_validate。完整包按 `check_links.py --strict` 的默认排除范围检查 529 个文件，0 断链。另测 Powell、Bertsimas、MILP 圆桌和非线性圆桌独立包，均为 0 断链。
 - `check_triggers.py` 默认范围内 259 个短语无冲突，`answer_standard.py --check` 44 个通过。七组 team_check 中六组通过，MILP 开发组仍有 Perregaard 和 Berthold 两个 T0 脚手架引起的四项失败。两份封闭语料的机械检查均无错误，DFO 有 7 条警告，NLP 有 4 条。未在新客户端会话中测试自动选取，也未做回答质量盲测。
+
+## 2026-12-12 (47) · MILP Developer 四人增量、回代与冲突证明回放
+
+- 用户原话「继续强化MILP Developer的技能 没蒸馏的继续蒸馏」。沿用第 45 条的 `milp-solver-practice` 工作树，以 `74aae7c` 为阅读基线。按 team-kit 深读档手工做 T4 与 T3.8。`720bd79` 补读四位成员并更新手册、圆桌和工程入口。合入本地 main 的 `6003a6b` 后又核对团队路由、证据与分歧，`b17cf75` 补入子问题未决时的处理和整除性回归。未改另一个 checkout 上的 MINLP 工作。
+- **新增证据。** [阅读增量与出处](../product/milp-developer-team/DEEP-READING.md#increment-2026-12-12)按每人去重，合著可跨成员重复。125 → 131 项，全文或部分阅读 72 → 82 项，其中全文 63、部分 19。仍有摘要 23、题录 6，另跳过 20 项，七份有卡的录音另计。Berthold 加 R005 部分和 R006–R009 全文，覆盖局部学习、受限原始积分、树内分离、可行性泵和冲突消解。Perregaard 补 D005 全文及 D001、D003 TR、D010 TR 选页，核对二次算界、重启时未完搜索域及组合调参。D001、D005 有重复实验。Rothberg 新读 X001 中本人回顾，区分获取 LP 的成本和错误固定，出版方网页与 PDF 核对，直接下载返回 403，未留原文或摘录。D040、D042 仍仅摘要。Gamrath 重读 H012 选页，分清辅助问题限制与真实分支，附表 459 组中 331 组有精确整数且复算一致，另 128 组数字缩写，未作相等断言。
+- **抽审。** 两位独立审查者按卡片核对改动中的 63 项，另裁决一处分歧。初判充分支持 57、部分支持 6、无支持及无法核对均为 0。四份 `10-claim-audit.md` 保留初判和修订。另两人复核涉及六项修正及相邻叙述的八处引证，七处通过，含原六项。剩下 R008 旧目标的排序依据经裁决后对原文第 9 页补入卡片与摘要。独立复核发现使用手册仍未写清取前两名，已将按全部约束违反量之和取最小两项的条件写入手册并复核一致。 未重跑历史封存题，未作普遍效果或求解速度提升的推断。
+- **实现与试用。** [中文指南](../product/milp-developer-team/milp-solver-developer/references/quickstart-zh.md)给出回放命令。有限整数枚举定位最优值 7 不变而最优解从 2 个变成 1 个的步骤。独立试用另外构造了消元丢失奇偶约束、最大化撤回目标界两题，均能定位。对偶脚本依赖完整导出行列和适用条件。PySCIPOpt 6.3.0 / SCIP 10.0.2 / SoPlex 8.0.2 的真实 LP 回调给出射线 (1, −1)，放宽上界后余量 1 → 0，恢复可行点 (1, 2, 1)。对过 SCIP 源文件与 `b8eaf989` 的对象哈希，没有编译 C 库。独立代码复查发现积分 5.8 和 5.800000000000001 误报排名反转，已加入容差判断及平局和反转回归。成员示例另核对 720 种任务分配、1,000 条积分曲线和 1,536 组冲突消解枚举。
+- **检查与提醒。** `uv run --no-project --isolated --with pyscipopt==6.3.0 python -X utf8 -m unittest discover -s tests -p 'test_milp*.py'` 通过 47 项。开发队 41/41，四位各 12/12，199 条摘录中 198 条精确匹配，1 条忽略空格或符号匹配。书目提醒含 Rothberg、Gamrath、Perregaard 各 5、5、1 处相近版本，保留版本映射。Rothberg 的 D044 和 Gamrath 的 14 条缺外链记录保留原状，未补猜测网址。Rothberg 的四条 D019 引用只标记跳过的历史条目。回答标准检查保留独立工程入口的跳过。客座所在 MILP Team 41 项零失败，唯一跳过是客座联动提示，开发队已复核。产品区 594 份文档无断链，48 个技能共 274 条触发语无冲突。
+- **本机与分发。** `export_milp_skills.py --developer-only` 导出七个技能、170 个文件，含客座 Achterberg。七个入口通过 `quick_validate.py`，39 条触发语无冲突，117 份文档无断链。完整双队包另验 170 份文档。安装前逐项比对旧包，仅开发圆桌有第 46 条的三处差异，均已保留。原 124 个文件和校验清单备份在 `~/.agents/backups/milp-developer-20261212-b17cf75`。本机只更新六个开发队目录，沿用双队包的跨队链接，54 个文件改动、18 个新增，安装后 142 个文件逐字节相符，客座不变。安装目录和解包目录分别复跑回代、对偶、配对与 SCIP 回调，两个故意出错的样例都按约定返回 1。
+- **运行教训。** 对照测试要覆盖相同最优值下的不同解集、撤回局部前提和舍入平局。新证据应核对同一实验的不同报告，局部试验不能确定组合调参中每一项的贡献。执行使用 Codex（GPT-6）及独立资料、抽审、裁决、试用和复核会话。没有可核对的 token 数和费用。
+
+### 2026-12-12 · Activation Rules 变动原文
+
+仅同步三位成员首次激活的公开阅读量与日期，保留适用范围、身份说明和回答位置。对照 `74aae7c` 逐项核过保护段落，未改 Research Integrity Rules、Student Mode 或 Gamrath 的激活规则。Rothberg 仅许可描述元数据与激活数字，Perregaard 和 Berthold 的英文数词改成数字，逐行检查了首次声明，Berthold 同时更新描述元数据。
+
+**edward-rothberg**
+
+- 改前 `- On first activation say once: "This is distilled from Edward Rothberg's public work, not his own advice: 32 of his 57 indexed works read in full or in part, 24 known only from abstracts or metadata (the RINS and polishing journal papers among them), seven of his eight recorded talks read in full (six only as automatic captions, not checked against the audio) and colleagues' accounts, researched on 2026-12-05." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+- 改后 `- On first activation say once: "This is distilled from Edward Rothberg's public work, not his own advice: 33 of his 58 indexed works read in full or in part, 24 known only from abstracts or metadata (the RINS and polishing journal papers among them), seven of his eight recorded talks read in full (six only as automatic captions, not checked against the audio) and colleagues' accounts, researched on 2026-12-12." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+
+**michael-perregaard**
+
+- 改前 `- On first activation: "This reconstruction of public work draws on three full readings including one slide deck and three partial readings without claiming to represent Michael Perregaard's own advice." In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+- 改后 `- On first activation: "This reconstruction of public work draws on 4 full readings including one slide deck and 6 partial readings without claiming to represent Michael Perregaard's own advice." In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+
+**timo-berthold**
+
+- 改前 `- On first activation say once: "This advice is distilled from Timo Berthold’s public work and a SCIP source check, with five selected texts read in full and three in part, and is not his personal advice." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+- 改后 `- On first activation say once: "This advice is distilled from Timo Berthold’s public work and a SCIP source check, with 9 selected texts read in full and 4 in part, and is not his personal advice." Do not repeat it. In the reply it is one sentence in the Basis footer, not an opening paragraph (Answer Standard).`
+
+## 2026-12-12 (46) · 按需展开技术答复，已有证据默认原样保留
+
+- 用户原话「优化一下Optimization Researchers的技能结构 使得不该压缩的时候就不要压缩」。在 `preserve-skill-depth` 工作树从本地 main `74aae7c` 开始。属于 team-kit 结构与协议维护。没有新蒸馏、修改论文卡或重写语料结论。
+- **布局。** 36 位研究者中只有 Bertsimas 超限（13,001 预算词）。`1d2cd03` 将七种方法的证据、SW3–SW6 案例、履历与来源原样分到四个文件，操作步骤、领域图和圆桌卡留在入口。核心为 10,706 预算词，15 个指针可解析。从提交的 Git 对象重新组装的 92,683 字节与原文相等，SHA-256 为 `fe61fdec7f5701a6e61ae0019b377f40a285890f257c309f35b8af688908b27c`。案例与履历分件保留分节末尾空行供还原，默认 `git diff --check` 仅报这两处。质量 12/12，引用与账本检查通过。独立检索试用从 SW3 找到操作和 PILOT4 例外及 S001 的页码。全库研究者现有四份布局，大小检查均通过。
+- **简报。** `20a1075` 调整七个圆桌、模板与总入口。简短摘要和用户指定篇幅保留。技术正文、分歧、证据和实施步骤按问题展开。生成的回答标准与受保护的成员段落原文保留。两个独立试答会话分别使用旧版与新版团队简报，比较同一短题与九种需求下的最坏成本、平均成本和实现题。两版短题都只给一句，长题选择一致，新版给出更多边界测试与切换条件。这是定向试用，未作盲评，也未验证普遍提升。
+- **工作流。** `23a50ce` 将首稿参考词数与布局上限分开。在 T2 发现主队已有深读记录或主队卡片读取失败时阻止轻量档替换团队文档。T3.7 默认跳过，只有明确要求搬证据入账本、`move_to_ledger: true` 并附原话时才运行。快照含原账本，原来无账本则留空文件。`--verbatim` 逐行计数并核对保留的账本、指针与既有保护项。段落顺序、适用条件是否还在原主张旁和搬移范围另行复核，严重问题修复后再独立检查。
+- **验证。** Windows Git Bash 跑 `scripts/workflows/selftest.sh product/dfo-team` 通过。首次发现模板轻量说明不符历史基线，已保留原说明并把新约束独立成行。另测仅改 T3.6 目标到 1,000 或 14,500 词均在 13,000 词以上才报 FULL，显式设为 13,200 时按设置。七队共 238 项通过、0 失败、24 跳过（2 条客座联动提示，22 项新工作树无本地文本）。产品 592 份文件无断链，48 个技能的 274 条触发语无冲突，回答标准 46 通过，独立工程入口跳过。两个语料团队机械检查均 0 错误，沿用原有的 7、4 条提醒，未改两队文件。PySCIPOpt 6.3.0 隔离环境单元测试 39 项全过。验证了 MILP 导出中的两份圆桌简报。工作流用模拟调用测试，没有对真实成员启动整轮蒸馏。
+- **摘录。** 另取其他工作树已有的本地文本，与当前版本的卡片及摘要核对。18 位可部分或全部复查的研究者共 4,453 条，4,376 条精确匹配，11 条忽略空格或符号后匹配。Scheinberg 的 34 份文件本地没有，相应 66 条未核实。Powell、Conn、Vicente、Audet 本地缺全文，未重验。Bertsimas 的 1,125 条均匹配。原摘录与索引不动。
+- **本机。** Codex 更新九个已有技能目录，Claude 更新八个。旧版本只改相关规则和扁平安装下的引用路径，保留现有团队路由。Codex 的 Bertsimas 核心原为 12,904 预算词，保留原布局。Claude 的入口原文与迁移前一致，已同步分件。原文件和校验清单另存于本机备份。执行使用 Codex 与独立的审查、实现和试用会话，没有可核对的费用统计。
+
+## 2026-12-12 (45) · MILP 两队的求解器开发手册、直接工程入口与实机回归
+
+- 用户原话「继续强化MILP TEAM的蒸馏  必须让solver developer的技能好用」。原 checkout 在 `minlp-team` 且有未提交工作，另建 `../Optimization-Researchers-milp-practice`，分支 `milp-solver-practice` 从核对过的 `origin/main`（`8661dd7`）开出。采用 team-kit 研究者路径。原 MILP Team 做开发手册、布局与集成增量。MILP Developer Team 做两位缺席成员的定向 T1、T3 阅读与合成、T2 和 T3.8 手工集成。没有声称完成两人全部生涯收录，也没有重跑历史封存题。
+- **两队八人均有开发手册。** Perregaard 的 15 条登记中全文 3、部分 3，Berthold 的 8 条中全文 5、部分 3。两份新手册分别有 8、11 个实现条目。补齐 Gleixner（数值、精确证书与排错）、Lübbecke（分解、定价与分支）、Fischetti（割循环、邻域与实验）的手册，分别为 13、11、13 条。Achterberg 原手册拆成 10 个组件，另分出方法记录与生平等页面，重建时两份逻辑文件与拆分页前逐字节相等。核心预算词从 12,157 降到 10,019，之后为 Codex 缩短描述至 9,963。布局工具移出的 12 个文件保留原始末尾空行以便还原。未手改已有成员的激活、诚信或学生模式分节。四位原成员的 `check_ledger --before --before-ledger` 通过，只有 Achterberg 用到允许的描述差异。
+- **抽审与原文。** 两位独立审计员逐题核对，第三位处理 9 个分歧。两位新成员核心各抽 24 条，五本手册各抽 32 条。共 208 条，174 条充分支持、32 条部分支持、0 条无支持、2 条在单人包内不能判。各 `10-claim-audit.md` 保留原判和逐项处理。跨成员两项另查 Gamrath D010 文件 p. 27 与 Rothberg D055 pp. 2、15 的本地文本和公开 PDF。Gleixner S029 的文本抽取会把 ≥ 识别成 >，按排印版 p. 9 引理 3 订正为 α ≥ 2，并分清可行性与互补性误差界。S022 p. 7 的失败分支是取消目标限值后重求浮点 LP。Lübbecke S006 p. 74 的触发依据是连续节点的分数比例。明确区分公开机制和建议的实验。
+- **使用入口。** 新增 `milp-solver-developer`，直接接代码、模型、原解、推断日志和配对数据。附[中文上手](../product/milp-developer-team/milp-solver-developer/references/quickstart-zh.md)、[SCIP 10.0.2 源码索引](../product/milp-developer-team/milp-solver-developer/references/scip.md)与标准库脚本。研究圆桌增加定价回放，开发圆桌补齐四位成员和一位客座的路由。原研究材料保留，运行包不带封存评测或原始论文。工程脚本是独立构造，不能据此推断商业实现。
+- **小样本盲评。** 先定题与规则，三种条件分别作答，每题匿名打乱给两位独立评审。首轮四题均判无技能 6/8、原三位顾问 8/8、扩充后 7/8，失分在割重放未锁定容差。q2 在匿名副本生成后一秒有一次改写，两份已评分副本逐字一致，以副本计分，晚到稿未计。加通用控制条件后换六道题，两个主题各 24/24，三个条件及两位评审均满分。另六道研究员开发题，两位评审对无技能均给 47/48，对原版给 47/48、46/48，对新版均给 47/48。没有达到任何一组预设的双对照提升门槛。关于聚合行不能唯一反推逐步误差的补充在测后加入，未经新题重测。各轮分开保留，不合并、不择优。这些试答衡量定向任务，不衡量人物保真度。
+- **可运行验证。** PySCIPOpt 6.3.0、SCIP 10.0.2、SoPlex 8.0.2。局部割被错误推广时，返回可行目标 2.00，关闭与提升后同为 2.25。定价重放含普通与 Farkas 两路，受限值 7、可用早期下界 3、完整最优值 5。RENS 的受控三次实验计入调用 0、1、0，观察者只验证同一时机的根 LP 状态。分支内核独立试修把误剪后的 11 修到 5，五项测试由失败转通过，另验 81,920 组有限输入。原模型复算使用 SCIP 已解析的线性行，不能发现同源解析错误或证明最优性。
+- **实测对照。** 两次独立跑 `flugpl`、`p0201`、`air05`，两个种子，两种配置，每轮 12 次求解，90 秒上限。只改 `separating/maxroundsroot` 从 −1 到 0。原解复算均通过，目标与 MIPLIB 页面相符，两轮非时间字段一致。时间移位几何均值比 0.963、0.961，而总耗时分别从 60.33 到 67.13、59.81 到 66.28 秒。小样本且机器共用，不支持切换默认值。见[运行表与方法](../product/milp-developer-team/milp-solver-developer/references/pairs.md#measured-example)。独立试用者只拿两个模型也跑通两遍，指出简报缺少分模型结果，现已列出逆向变化。Windows SCIP 墙钟只到整秒，改用外部高精度计时并保留原值。此构建直接读 gzip 失败，改在临时目录解压。原生 JSON 未转义 LP 路径，改为稳定内部标识，实际安装路径重测通过。
+- **闸门和告警。** 两队各 41 项，均 0 失败。研究队唯一跳过项是客座联动提示，开发队已同步集成并独立检查。八人质量均 12/12。引文共 1,044 条，1,042 条精确匹配，2 条忽略空格或符号匹配，未找到 0。产品区 588 份文件链接全通，48 个技能 274 条触发短语无冲突，回答标准 44 通过、1 跳过（独立工程入口）。`uv run --no-project --isolated --with pyscipopt==6.3.0 python -X utf8 -m unittest discover -s tests -p 'test_milp*.py'` 共 32 项全过。默认 `git diff --check` 的 12 个布局文件末尾空行如上，忽略此项后无其他空白告警。
+- **资料登记告警。** 依 Gleixner、Lübbecke、Achterberg、Fischetti、Rothberg、Gamrath、Perregaard、Berthold 的顺序，近同名组为 9、6、15、9、5、5、1、0，缺外链登记为 2、15、1、14、1、14、0、0。沿用已有登记，不从题名推断版本或捏造链接。Perregaard 的 D011、D013、R002 是会议、期刊、报告材料，保留不同形态。无页码的历史 skip 提及按原范围保留，未作分页证据。Gleixner 的 S059、S107 各 1，Lübbecke 的 S017 为 7、S079/S098/S099/D005 各 5、S103 为 3，Fischetti 的 S176 为 3，Rothberg 的 D019 为 4。新成员和新手册没有新增此类警告。
+- **部署与成本。** `scripts/export_milp_skills.py` 从已提交 HEAD 导出 13 个同级技能，本机仅装两个 MILP 队的 11 个，保留原 LP 客座和总入口。原 5 个目录共 73 个文件完整备份，安装的 197 个文件逐个核对哈希，两个范围的链接和技能元数据均通过。盲评卷、评分原件、运行输出与分支试修另存本地，未放进技能。执行使用 Codex（GPT-6）和隔离的编写、审计、裁决、出题、试答和评审会话，按运行手册分工。没有可核对的逐会话 token 或费用统计。仅本地交付，不推送。
 
 ## 2026-12-07 (44) · kit：skill 满了按结构分配（status / migrate / split / refresh），工作流提示不再为字数删内容
 

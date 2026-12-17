@@ -103,6 +103,69 @@ dry() {  # label, workflow, args (file or inline JSON), answers file
 for w in $WF; do
   dry "team-$w" "$w" "scripts/workflows/examples/team-$w.args.json" "scripts/workflows/examples/team-$w.answers.json"
 done
+
+# T3.7 must skip before agent dispatch. The fixture also exercises an in-scope, under-budget
+# member, an out-of-scope, over-budget member and a fixer reporting the old, weaker check.
+if python3 -X utf8 - "$TMP/t37" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+
+root = Path("scripts/workflows")
+out = Path(sys.argv[1])
+out.mkdir()
+args = json.loads((root / "examples/team-tighten.args.json").read_bytes())
+request = args.pop("request")
+assert args.pop("move_to_ledger") is True
+answers = root / "examples/team-tighten.answers.json"
+
+def preview(name, options, replies=answers):
+    folder = out / name
+    subprocess.run(["node", root / "dry_run.mjs", root / "team-tighten.js", json.dumps({**args, **options}),
+                    "--answers", replies, "--quiet", "--strict", "--check-answers", "--out", folder],
+                   check=True, stdout=subprocess.DEVNULL)
+    return json.loads((folder / "calls.json").read_bytes()), json.loads((folder / "return.json").read_bytes())
+
+for i, options in enumerate([{}, {"request": request}, {"force": True, "maxWords": 1, "request": "Improve the layout."},
+                             {"move_to_ledger": "true", "request": request}, {"move_to_ledger": True},
+                             {"move_to_ledger": True, "request": "  "}, {"move_to_ledger": True, "request": 1}]):
+    calls, result = preview(f"skip-{i}", options)
+    assert not calls and not result["next"], options
+    assert all(m["skipped"] and m["backup"] is None for m in result["members"]), options
+
+enabled = {"move_to_ledger": True, "request": request}
+calls, result = preview("enabled", enabled)
+ada, bo = result["members"]
+assert len(calls) == 5 and ada["gates_failing"] == [] and bo["skipped"] and bo["backup"] is None
+assert result["next"] and "bo-sample" not in str(result["next"])
+weak = json.loads(answers.read_bytes())
+(out / "unresolved.json").write_text(json.dumps({**weak, "^recheck-tighten:": weak["^verify-tighten:"]}), encoding="utf-8")
+calls, result = preview("unresolved", enabled, out / "unresolved.json")
+assert result["members"][0]["gates_failing"] == ["review"] and not result["next"]
+wrong_member = json.loads(answers.read_bytes())
+row = wrong_member["^fix-tighten:"]["gates"][0]
+row["command"] = row["command"].replace("ada-example", "bo-sample")
+wrong_member["^fix2-tighten:"] = wrong_member["^fix-tighten:"]
+(out / "wrong-member.json").write_text(json.dumps(wrong_member), encoding="utf-8")
+calls, result = preview("wrong-member", enabled, out / "wrong-member.json")
+assert result["members"][0]["gates_failing"] == ["lossless"] and not result["next"]
+(out / "unreviewed.json").write_text(json.dumps({**weak, "^verify-tighten:": None}), encoding="utf-8")
+calls, result = preview("unreviewed", enabled, out / "unreviewed.json")
+assert result["members"][0]["gates_failing"] == ["review"] and not result["next"]
+weak["^fix-tighten:"]["gates"][0]["command"] = "python3 scripts/check_ledger.py member --before backup"
+weak["^fix2-tighten:"] = weak["^fix-tighten:"]
+(out / "weak.json").write_text(json.dumps(weak), encoding="utf-8")
+calls, result = preview("weak", enabled, out / "weak.json")
+assert len(calls) == 5 and result["members"][0]["gates_failing"] == ["lossless"] and not result["next"]
+weak["^fix-tighten:"]["gates"] = []
+(out / "empty.json").write_text(json.dumps(weak), encoding="utf-8")
+calls, result = preview("empty", enabled, out / "empty.json")
+assert len(calls) == 5 and "lossless" in result["members"][0]["gates_failing"] and not result["next"]
+PY
+then ok "team-tighten: no agents without both inputs, scoped move with both, weaker loss check rejected"
+else bad "team-tighten: opt-in, scope or lossless gate regression"; fi
+if python3 -X utf8 -m unittest discover -s tests -p 'test_ledger_move.py'; then
+  ok "ledger moves preserve original lines, multiplicity, existing ledger and pointers"
+else bad "ledger move regression"; fi
 dry "team-layer deep_tier false" layer "$(python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));d["deep_tier"]=False;print(json.dumps(d))' scripts/workflows/examples/team-layer.args.json)" scripts/workflows/examples/team-layer.answers.json
 for w in synthesize increment; do
   for f in review fix; do
@@ -564,6 +627,12 @@ PY
     "{\"^status:team\$\": {$ST, \"members\": [{\"slug\": \"di-example\", \"stage\": \"T1 base skill\", \"has_08\": false}, {$CYROW, \"has_cards\": true}]}}" \
     'log|guests with paper cards in their home teams (cy-sample)' "return|rerun team-layer.js (T2) here, which cites a carded guest's side by card at either tier" \
     "status_team|has_cards = its folder's references/research/cards/ holds paper cards" "status_team|has_skill = its folder's SKILL.md exists"
+  gdry "team-layer preserves records when a member's reading tier is unknown" "$FX" layer \
+    "--set deep_tier=false" '{"^card:": null, "^guest:": {"deep_tier_done": false}}' \
+    'return|Cannot verify the reading tier' 'return|"roundtable": null' 'return|"readme": null' 'return|"fix": null'
+  gdry "team-layer refuses to replace deep-reading records of an own member with the base-tier note" "$FX" layer \
+    "--set deep_tier=false" '{"^card:": {"deep_tier_done": true}, "^guest:": {"deep_tier_done": false}}' \
+    'return|"roundtable": null' 'return|"readme": null' 'return|"fix": null' 'return|deep_tier: true' '!return|Base tier: the team is complete'
   gdry "team-layer base tier with a carded guest: members-only base-tier wording, check_citations.py, the DEEP-READING guest pointer; the guest's folder read-only for its digest, both verifiers and the fixer" "$FX" layer \
     "--set deep_tier=false" '{"^card:": {"deep_tier_done": false}, "^guest:": {"deep_tier_done": true}, "^verify:evidence$": {"findings": [{"severity": "minor", "file": "f", "problem": "p", "fix": "x"}]}}' \
     "roundtable|Base tier: this team's members get no paper cards" "roundtable|No deep reading was done for this team's members (base tier)" \

@@ -182,6 +182,7 @@ const HOUSE = `House rules for every agent in this workflow (nuwa research-team 
 - This run was given these members: ${RUN_SLUGS}. team-layer.js must be run with ALL members of team.json (the roundtable needs every card).${G ? `
 - Guests seated here (members of other teams; READ-ONLY): ${GUEST_LIST}. They come with this run (make_args.mjs adds every guest of team.json); each guest with a SKILL.md is a full seat in the roundtable and the README (a guest without one is not seated, as a member without a skill).` : ''}
 - ${RT_GATE}
+- Word counts guide first drafts only. Preserve supported content on reruns and during fixes. Follow a member's Parts Map for relevant evidence before judging a gap. Never cut a condition, dissent or source to fit a length target.${DEEP ? '' : ' Only use the base-tier replacements on unfilled deep-tier scaffolding. If you find actual deep-reading records for this team, leave them in place and report the need to rerun with deep_tier: true.'}
 - Evidence: every paper, tool or link you name carries a DOI, arXiv id or URL that you checked with a tool in this run; never cite from memory. What you say about a member must come from that member's own SKILL.md or research notes (references/research/), never from general knowledge of the researcher. Quotes verbatim with their source. If you did not check something, say so; never guess.${G ? ' The same holds for a guest: its own SKILL.md and research notes, in its folder above.' : ''}
 - Sources: public and legitimate only; never shadow libraries or paywall circumvention.
 - Privacy: never open, read, quote or copy anything under a references/sources/private/ folder except its README.md. Never send the user's email address or any other personal identifier to an external service.
@@ -313,11 +314,11 @@ function cardPrompt(m) {
   const { MD, SKILL, RES } = P(m)
   return `Task (T2 team layer, step 1: Roundtable Card) for ${m.name} (${MD}/).
 Read ${SKILL}. If it does not exist, edit nothing and return skill_exists = false (fill the other fields with empty values).
-The card is the "## Roundtable Card" section with seven bullets: **Lens (one line)**, **Leads when**, **First questions asked**, **Default recommendation**, **Will push back on**, **Likely disagreements** (per other member), **Blind spots**. The roundtable moderator reads only this section, so it must be complete and short (under about 350 words).
+The card is the "## Roundtable Card" section with seven bullets: **Lens (one line)**, **Leads when**, **First questions asked**, **Default recommendation**, **Will push back on**, **Likely disagreements** (per other member), **Blind spots**. The moderator uses this section for seating. Aim for about 350 words in a new card, with enough room for all seven bullets and any qualifiers that affect the choice.
 - Complete card: edit nothing; return its content.
-- Missing or incomplete card: write it from the skill's own sections (Research Taste, Core Research Methods, Stage Workflows, Research Anti-patterns, Honest Boundary, and the research notes in ${RES}/ they cite). Nothing new: every bullet must trace to the same skill. Likely disagreements: one per OTHER member listed in team.json, inferred from the methods on both sides, labelled "inferred", naming the paper(s) with identifiers each side rests on where this member's files give them, and "no dispute documented" unless one is. Put the card just before the Honest Boundary. Then run python3 ${REPO}/scripts/quality_check.py ${SKILL}: it must still report 12/12 (report the result line either way).
+- Missing or incomplete card: fill gaps in place, preserving supported text. Draw from the skill's own sections (Research Taste, Core Research Methods, Stage Workflows, Research Anti-patterns, Honest Boundary, and the research notes in ${RES}/ they cite). Nothing new: every bullet must trace to the same skill. Likely disagreements: one per OTHER member listed in team.json, inferred from the methods on both sides, labelled "inferred", naming the paper(s) with identifiers each side rests on where this member's files give them, and "no dispute documented" unless one is. Put the card just before the Honest Boundary. Then run python3 ${REPO}/scripts/quality_check.py ${SKILL}: it must still report 12/12 (report the result line either way).
 Check Activation Rules even when the card is complete. ${activationCriterion} Return has_roundtable_activation_line and copy the entire matching line verbatim into roundtable_activation_line (empty string if missing). Never edit a member's Activation Rules.
-${DIGEST_ASK}
+${DIGEST_ASK}${DEEP ? '' : ' For this base-tier run, also return deep_tier_done = true if references/research/cards/ contains any *.digest.json or if an 08 synthesis or 09 ledger already exists.'}
 Files you may edit: ${SKILL} — the Roundtable Card only.`
 }
 
@@ -346,7 +347,7 @@ team-base-skills.js (T1) filled it from the research notes; SKILL.md may cite so
 4. A source SKILL.md cites that you cannot verify: mark it ⚠️ and list it in unverifiable_cited (the fixer decides whether the skill may keep citing it).
 ${DEEP
     ? '5. Deep tier planned: leave the TODO items reserved for later steps (row 1, the publication list, for team-harvest.js; the deep-tier placeholder row for team-synthesize.js) exactly as they are. No "{{" may remain.'
-    : '5. Base tier (no deep reading planned): row 1 (the publication list) keeps Status ⚠️; its Link cell becomes "—" if it still holds a TODO item or the scaffold\'s "— (no Scholar profile in team.json; list from DBLP/homepage)" text (a real profile URL stays); its Notes become "not harvested (base tier)". Delete the deep-tier placeholder row (the one whose Title cell starts "[TODO: placeholder for the deep-tier rows") and keep the # column consecutive. Afterwards grep -n -e "TODO" -e "{{" on the file prints nothing except the TODO mentions inside the HTML comment at the top.'}
+    : '5. Base tier (no deep reading planned): apply these steps only to unfilled scaffolding. Preserve any harvested source rows. For a scaffold, row 1 (the publication list) keeps Status ⚠️; its Link cell becomes "—" if it still holds a TODO item or the scaffold\'s "— (no Scholar profile in team.json; list from DBLP/homepage)" text (a real profile URL stays); its Notes become "not harvested (base tier)". Delete the deep-tier placeholder row (the one whose Title cell starts "[TODO: placeholder for the deep-tier rows") and keep the # column consecutive. Afterwards grep -n -e "TODO" -e "{{" on the file prints nothing except the TODO mentions inside the HTML comment at the top.'}
 6. Make sure ${SRC}/private/README.md exists; if missing, create it from ${TPL}/private-README.md (replace {{MEMBER_NAME}} and {{MEMBER_SLUG}}). Never open anything else in private/.
 Edit only ${SRC}/RESOURCES.md and (create only) ${SRC}/private/README.md. Return the counts.`
 }
@@ -408,7 +409,7 @@ ${DEEP
       ? `the ${DEEP ? 'pre-T3' : 'base-tier (final)'} wording from the template, worded for this team's members only because some guests' sides rest on paper cards — "This team's members rest on web research only (research notes 01–06); no full text has been read for them yet." and "Fault lines are drawn from the Roundtable Cards and research notes; the members' sides have not been checked against full texts, and the card-cited sides of ${andList(carded.map(g => g.name))} rest on paper cards read in ${cardedWhere}.";`
       : `the ${DEEP ? 'pre-T3' : 'base-tier (final)'} wording from the template — "The members rest on web research only (research notes 01–06); no full text has been read yet." and "Fault lines are drawn from the members' Roundtable Cards and research notes and have not been checked against full texts.";`} historical-lens bullets for members with "living": false; the traditions outside the team (matching Outside the Team); research date ${DATE}.${G ? ` Guests: a historical-lens bullet only for a guest whose home entry has "living": false (no living wording when the key is absent); one bullet naming the guests, their home teams, and that their skills, cards and coverage are kept there (coverage: ../../<home>/DEEP-READING.md)${deepDone.length ? '; the bullet on how the fault lines are grounded also names each guest whose folder has no paper cards (its sides rest on its research notes or SKILL.md)' : ''}; the research date line also names the state of the guests' files you read (git -C ${REPO} log -1 --format='%h %ad' --date=short -- <guest folder>).` : ''}
 Do not edit any other file (not the members' SKILL.md: report a wrong or thin card in card_problems instead).${G ? ' Never edit anything in a guest\'s folder: a gap in a guest\'s card or skill goes into card_problems as home-team work, written "HOME <home> <slug>: <what> — fix in <its home team folder>".' : ''}
-Use about 4,000 words as a guide when drafting a new roundtable. On reruns, preserve supported existing prose and use the guidance only when writing new material.
+Use about 4,000 words as a guide when drafting a new roundtable. Keep both sides of each supported disagreement with their sources and the conditions that distinguish them.
 Gates: python3 ${REPO}/scripts/check_links.py ${RT_DIR} (0 broken); grep -n "{{" (none); ${TODO_RULE}${G && guestCarded.length ? `; ${CITE_GATE(guestCarded)}` : ''}. Never run quality_check.py on the roundtable (see the house rules). Return the structured summary.`
 }
 
@@ -434,7 +435,7 @@ ${DEEP
     ? (deepDone.length
       ? '- Deep reading already done for some members: if team-integrate.js (T3.8) has filled the technique-catalogs paragraph and the coverage summary, keep them as they are (the next team-integrate.js run refreshes them); a new member without cards is shown "in progress".'
       : '- Deep tier planned: leave the TODO items reserved for team-integrate.js (T3.8) — the technique-catalogs paragraph and the coverage table — in place; they are the open-work list for the deep tier.')
-    : `- No deep reading is planned (args.deep_tier is false): delete the technique-catalogs paragraph, the coverage table and their TODO lines, and say in the Resources section that the deep-reading files are absent. Also replace ${TEAM}/DEEP-READING.md, entirely, with the base-tier note given in the header comment of ${TPL}/DEEP-READING.md (a heading and one paragraph; fill {{TEAM_TITLE}} from team.json "title" and {{MEMBER_LIST}} with the member names, comma-separated), so the links to it keep working and no TODO item is left.`}${G ? ` The coverage of this team's files covers its own members only: guests are read by their home teams (../<home>/DEEP-READING.md)${DEEP ? '' : '; end the base-tier note\'s paragraph with the GUEST_DEEP_READING string from --guest-text (it starts with a space: " Guests are read by their home teams: …"), as the --base-tier scaffold does'}, and a guest's numbers are never copied here.` : ''}
+    : `- No deep reading is planned (args.deep_tier is false): delete the technique-catalogs paragraph, the coverage table and their TODO lines, and say in the Resources section that the deep-reading files are absent. Replace only an empty scaffold at ${TEAM}/DEEP-READING.md with the base-tier note given in the header comment of ${TPL}/DEEP-READING.md (a heading and one paragraph; fill {{TEAM_TITLE}} from team.json "title" and {{MEMBER_LIST}} with the member names, comma-separated), so the links to it keep working and no TODO item is left.`}${G ? ` The coverage of this team's files covers its own members only: guests are read by their home teams (../<home>/DEEP-READING.md)${DEEP ? '' : '; end the base-tier note\'s paragraph with the GUEST_DEEP_READING string from --guest-text (it starts with a space: " Guests are read by their home teams: …"), as the --base-tier scaffold does'}, and a guest's numbers are never copied here.` : ''}
 Members in this run: ${RUN_SLUGS}; never delete the row of a team.json member that is not in this run.${G ? ` Guests in this run: ${RUN_GUESTS}; never delete the row of a team.json guest that is not in this run either.` : ''}
 Keep the Resources tree and its explanation. For each member with layout.json, include the manifest, playbook index, component files (including any split parts), method records, profile, sources and standalone anatomies where present. Use the member's Parts Map and index to identify the files.${G ? ' For guests with a layout, identify those files in their home folders.' : ''}
 Gates: python3 ${REPO}/scripts/check_links.py ${TEAM} (0 broken); grep -n "{{" (none); ${TODO_RULE}.
@@ -478,6 +479,7 @@ function fixPrompt(findings) {
 Verify each finding yourself (verifiers can be wrong), then apply those you confirm: blockers and majors always, minors when cheap.
 - A fault line that fails the both-sides test: find the missing evidence in the members' files if it is there; otherwise drop the fault line (or move it to a "contrasts to check" note) and renumber references to it.
 - Leave members' Activation Rules to the operator. Decline any proposed edit to that section.
+- Decline length-only changes and restore supported qualifiers or evidence lost in the edit.
 - A wrong or incomplete member card: fix only that member's "## Roundtable Card" in its SKILL.md, then rerun python3 ${REPO}/scripts/quality_check.py on it (12/12).${G ? `
 - A finding about a guest's own files (its card, SKILL.md, notes, RESOURCES.md): never edit them; decline it as home-team work, naming the file and the fix for its home team (team-layer.js or team-base-skills.js in that team's folder, then team-layer.js here again). A finding about a guest's row, Guest seat note, seating rows or fault lines in this team's files is fixed here; a missing or stale guest string (the intro clause, the Members line, the description and disclaimer lists, the Loading-the-Team or card-location sentence, an install line) is fixed with the exact string from ${GUEST_TEXT}${OUTSIDE_PRODUCT ? ` (an install line with the path fix of a team outside product/: ${INSTALL_FIX})` : ''}.` : ''}${G && GUEST_NO_SKILL.length ? `
 - ${NO_SKILL_HEAD(GUEST_NO_SKILL)} They are not seated this run: decline every finding that asks to seat them (a Team-table row, seating row, fault line or Guest seat note) or to fill their README lens (there is no SKILL.md to take it from), and one about their README row's broken link (check_links.py counts it broken once their home folder has research notes but no SKILL.md; only merging their home team's branch after its T1 fixes it); their README row, intro-clause names and install lines stay as new_team.py rendered them; team-layer.js runs again here once their home team's T1 is merged.` : ''}${G && GUEST_FAILED.length ? `
@@ -490,7 +492,7 @@ Return applied and declined findings (with reasons) and the gate results.`
 
 // ---------- run ----------
 phase('Cards')
-if (!DEEP) log('args.deep_tier is false (base tier): DEEP-READING.md becomes the short base-tier note, RESOURCES.md rows 1 and 3 get their base-tier form, the README drops its deep-tier-only parts, and no TODO may remain')
+if (!DEEP) log('Base tier: replace only unfilled deep-tier placeholders. Keep existing deep-reading records.')
 
 const [resources, team] = await parallel([
   // per-member resource trackers: independent of the cards and the roundtable (disjoint files)
@@ -504,6 +506,11 @@ const [resources, team] = await parallel([
     const got = cards.map((c, i) => c ? { ...c, slug: SEATS[i].slug, ...(IS_GUEST.has(SEATS[i].slug) ? { guest: true, home: SEATS[i].home, dir: SEATS[i].dir } : {}) } : null)
     const failedSeats = SEATS.filter((s, i) => !got[i])
     const failed = failedSeats.filter(s => !IS_GUEST.has(s.slug)).map(s => s.slug)
+    if (!DEEP && failed.length) {
+      const reason = `Cannot verify the reading tier for ${failed.join(', ')}. Preserve the team files and retry the missing cards before a base-tier update.`
+      log(reason)
+      return { cards: got, roundtable: null, readme: null, reason }
+    }
     const noSkill = got.filter(c => c && !isGuestCard(c) && !c.skill_exists).map(c => c.slug)
     if (failed.length) log(`card agent returned nothing for: ${failed.join(', ')} — they are left out of the roundtable`)
     if (noSkill.length) log(`no SKILL.md yet for: ${noSkill.join(', ')} — run team-base-skills.js first; they are left out of the roundtable`)
@@ -526,6 +533,11 @@ const [resources, team] = await parallel([
     const deepDone = seated.filter(c => !isGuestCard(c) && c.deep_tier_done).map(c => c.slug)
     const guestCarded = seated.filter(c => isGuestCard(c) && c.deep_tier_done).map(c => c.slug)
     GUEST_CARDED = guestCarded
+    if (!DEEP && deepDone.length) {
+      const reason = `Deep reading found for ${deepDone.join(', ')}. Keep the team files and rerun team-layer.js with deep_tier: true.`
+      log(reason)
+      return { cards: got, roundtable: null, readme: null, reason }
+    }
     if (deepDone.length) log(`deep reading already done for ${deepDone.join(', ')}: rerun on a deep-tier team, the card-backed roundtable parts and README coverage are kept`)
     if (guestCarded.length) log(`guest(s) with paper cards in their own folders: ${guestCarded.join(', ')}: their fault-line sides are cited by card`)
     const rt = await A(roundtablePrompt(seated, [...failed, ...noSkill], deepDone, guestNoSkill.map(c => c.slug), guestCarded, guestFailed), { label: 'roundtable', phase: 'Roundtable', schema: RT_OUT })
@@ -612,7 +624,7 @@ return {
   date: DATE,
   team: TEAM_REL,
   members_missing_activation_line: missingActivationLine,
-  next: !wroteTeamFiles ? ['Nothing was written: fix the causes in the log (e.g. members without SKILL.md: run team-base-skills.js) and rerun team-layer.js with all members.', ...activationNext, ...guestNext] : [
+  next: !wroteTeamFiles ? [team?.reason || 'Nothing was written to the roundtable or README: fix the causes in the log (e.g. members without SKILL.md: run team-base-skills.js) and rerun team-layer.js with all members.', ...activationNext, ...guestNext] : [
     ...activationNext,
     `Gates${guestNoSkillCards.length ? ' (apart from what stays red on the guests without a SKILL.md yet: below)' : ''}: python3 scripts/check_links.py ${TEAM_REL} → 0 broken; grep -rn --include='*.md' -e '{{' -e '\\[TODO' ${TEAM_REL} → ${DEEP ? 'only the items reserved for T3 steps' : 'no output; or all T2 gates at once: python3 scripts/team_check.py ' + TEAM_REL + ' --tier base'}.`,
     ...(fixFailed ? ['The fixer reported a failing gate (see fix): look at it before committing.'] : []),

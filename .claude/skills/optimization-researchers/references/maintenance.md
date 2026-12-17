@@ -5,6 +5,7 @@
 
 | 用户要的 | 流水线 | 入口 | 产物 |
 |---------|--------|------|------|
+| 优化结构、文件过长、上下文装不下 | **team-kit · 布局** | `references/skill-layout.md` → `skill_layout.py status` | 在限内保留原文，按问题读取相关分节。超限时原样分文件并核对重组结果 |
 | 团队级 skill（「DFO Team / NLP Team 怎么看…」，每条事实带语料 ID） | **语料蒸馏** | `DISTILL.md` → `standards/distill-gates.md` | `teams/<team>/SKILL.md` + `CLAIM-AUDIT.md` |
 | 往语料里加一位研究者 / 一篇文献 / 一条结果 | **语料维护** | `README.md`「语料维护」+ `standards/researcher-extraction.md` + `standards/grounding.md` | `teams/<team>/01-canon.md`、`04-results.md`、`researchers/<name>.md`，`distill_check.py --lint` 0 ✗，然后重跑 DISTILL.md |
 | 某位研究者本人的研究方法 skill（导师模式）、或把他加进圆桌团队 | **team-kit · 加成员** | `TEAM-KIT.md` → `references/research-team-playbook.md` 第八节 | `product/<team>/<member>/` |
@@ -40,6 +41,8 @@ skill？」前者走语料蒸馏，后者走 team-kit。team-kit 加成员 / 强
 
 ## team-kit（TEAM-KIT.md）
 
+- 默认从 T3.6 直接到 T3.8。只有用户明确要求把某项证据移入账本时，才对指定成员运行 T3.7，传入 `move_to_ledger: true` 和 `request` 原话，按 `check_ledger.py --verbatim` 核对。要求简答只影响本次输出。
+- 交给圆桌或总入口时，简报传递原问题、用户指定的篇幅和交付项。摘要用于定位，完整论证、条件、反例、异议和出处保留到复核。读取结果截断时按标题或行号续读。
 - kit 文档里的「[skill目录]」「女娲仓库根目录」= **本仓库根目录**；文档里写的「SKILL.md 特殊场景 >
   研究Skill / 研究团队Skill」指 `references/nuwa-SKILL.md`（冻结副本），不要去找别的仓库。
 - 从仓库根运行脚本：`python3 -X utf8 scripts/<脚本> product/<team>[/<member>]`（Windows 控制台

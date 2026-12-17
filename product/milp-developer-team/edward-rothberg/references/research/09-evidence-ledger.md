@@ -346,6 +346,9 @@ researched: 2026-12-04
 
 ## Method 4: Stay inside the general framework
 
+**2026-12-12 evidence.** X001 credits cheap restricted MIPs, an LNS talk by Shaw and diversification as influences. The account separates LP cost and misguidance and reports that broader diversification within RINS did not work out [X001 p. 3]. EP18’s replay and ablations are new developer tests. The earlier RINS companion supplies the fixing mechanism [D037 pp. 5–6].
+
+
 ### Full-text evidence (08 §2, copied)
 
 | Method | Cards (E / V / C) | Studies | Full or partial cards | E by period | Say–do after the full texts |
@@ -952,6 +955,9 @@ Origin, Key insight, Minimum evidence, Reception: page refs from card D055 repla
 
 ## Anatomy: RINS (2005) and polishing (2007; US 8,924,341 B2)
 
+**2026-12-12 update.** The inference about polishing’s origin below now has a first-person account. On t1717 he reports 31 of 92 reference ones always zero across the first 100,000 LP solutions, with no mask log. He reports limited applicability across models [X001 p. 3]. The retrospective supplies no new protocol for the two journal papers.
+
+
 ### Full-text evidence (08 §2 Method 4 and §3.2 item 6, copied)
 
 6. **Signature Work Anatomy, RINS and polishing.** *Minimum evidence: Unknown (full texts unread)*: the companion gives the application protocol (every 100 nodes, node limit 1,000, default CPLEX and local branching as baselines, losses on easy instances printed) [D037 pp. 6–10]; RINS05's own evaluation stays unread [D040]. *Abandoned paths. Polishing: domain-dependent fixing, bit-string genetic algorithms*: these are others' approaches that the patent rejects [D058 pp. 8–9], not paths of his own. *Origin: whose idea is unknown*: Bixby says he played a major role [T005 37:11] (observed).
@@ -1263,6 +1269,9 @@ Documented features only (talks and papers): asks for the customer share before 
 <a id="honest-boundary"></a>
 
 ## Honest Boundary
+
+**Increment on 2026-12-12.** Coverage now includes one embedded personal retrospective [X001 pp. 2–3], read online via both the publisher PDF and HTML. The 58 non-recording entries include 31 full and two partial readings. The remaining 19 abstracts, five metadata-only entries, one skip, seven captioned recordings and 114 quotes are unchanged. The earlier gap about the origin of polishing is narrowed, while the attribution of the initial RINS idea is still open. Historical counts and gap decisions below describe the earlier pass.
+
 
 ### Full-text evidence (08 §1 and §11, copied)
 
@@ -1672,6 +1681,7 @@ CLIP19 has no card (not on the work list); INF13, OPT101, BIX12, ACH23, LUS08, P
 | D051 | 2025 | Concurrent Crossover for PDHG; arXiv:2510.24429 [math.OC] | arXiv v1; file = printed | full | c05 | CC25 |
 | D052 | 2025 | Backing PDHG into a Corner; arXiv:2511.13894 [math.OC] | arXiv v1; file = printed | full | c05 | BPC25 |
 | T007 | 2025 | New Options for Solving Giant LPs; Gurobi webinar | caption transcript (automatic captions); recording time | full | t03 | GLP25 |
+| X001 | 2025 | Rothberg’s reflections on solution polishing within A. E. Smith’s editorial, IJOC 37(6), iii–iv. DOI 10.1287/ijoc.2025.ed.v37.n6 | Publisher PDF, file pp. 2–3 = iii–iv. Smith introduces the retrospective on p. 2 | full | c3-01 | REF25 |
 | D053 | 2026 | Hybridizing PDHG and Interior-Point Methods; arXiv:2603.03150 [math.OC] | arXiv; file = printed | full | c05 | HYB26 |
 | D054 | 2026 | Empirical Asymptotic Runtime Analysis of Linear Programming Algorithms; arXiv:2604.16192 [math.OC] | arXiv v1; file = printed | full | c05 | EAR26 |
 | D055 | 2026 | Using a MIP Solver as a PDHG-Based MIP Heuristic; arXiv:2607.14483 [math.OC] | arXiv v2; file = printed | full | c05 | MIPH26 |

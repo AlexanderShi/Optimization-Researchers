@@ -66,6 +66,20 @@ Infrequent calls give the tree time to perform substantial search between polish
 
 *Inferred* from the polishing choices in the patent, compare call intervals and mutation and combination counts on the same instances under the same runtime limit, using incumbent objective versus elapsed time. [D058 pp. 10–12] Record the source and time of each new incumbent, following the logging described for the unit commitment optimizer, so the curves can show when the main tree or a polishing pass supplied an improvement. [D057 p. 26]
 
+<a id="fixing-test"></a>
+
+**When an agreement fixing blocks a better point**
+
+*Stated.* Rothberg recalls a CPLEX run on t1717. Of 92 variables equal to one in the reference solution, 31 were zero in every one of the first 100,000 node relaxations. He describes two reasons to seek alternatives to LP guidance, its cost and its ability to suggest useful neighborhoods. Polishing helped certain hard classes but seldom paid across the board in his account. [X001 p. 3]
+
+*Inferred regression test.* Freeze each launch point before building the sub-MIP.
+
+1. Log LP time, incumbent and relaxation, comparison tolerance, original-to-transformed map, node bounds, objective cutoff, actual fixed indices and values, and the sub-MIP stop reason. Use a known better feasible point only for offline diagnosis. Check first whether it satisfies the base subproblem and objective cutoff before adding neighborhood fixings.
+2. For a binary point, count how many of its ones never appear above the chosen tolerance in the sampled LPs. Separately count which launched masks exclude the point. A persistent LP zero causes a RINS agreement fixing only when the incumbent agrees and the implementation fixes that variable [D037 pp. 5–6]. A zero LP value with an incumbent one makes a useful negative control. For general integers and aggregated columns, replay actual equalities in the correct space.
+3. If one fixing excludes the point, drop just that fixing and check the remaining restrictions again. This tests membership even if a budgeted solver fails to find the point. Excluding one better point does not exclude all improvements. Never use this diagnostic as a pruning rule.
+4. With the reference hidden, compare the original rule, mutation from the same incumbent and a no-call control at matched horizons. Match neighborhood work limits, record realized work, accepted improvements and time lost to failed calls. Keep a separate proof-time column. A trial with no incumbent cannot test either improvement operator.
+
+
 **Not in the record** — The 2007 polishing paper’s computational evaluation [D042] and whether polishing shipped.
 
 ### 5.3 A PDHG root under the existing heuristics
@@ -137,11 +151,11 @@ The 2005 journal abstract reports that both guided dives and RINS outperform def
 ### RINS (Math. Program. 102(1):71–90, 2005, DOI 10.1007/s10107-004-0518-7), with Danna and Le Pape, and polishing (INFORMS J. Comput. 19(4):534–541, 2007, DOI 10.1287/ijoc.1060.0189; US 8,924,341 B2)
 | Dimension | Content |
 |---|---|
-| Origin | RINS: ILOG work with Danna [D037 pp. 1, 15]; Bixby says he played a major role [T005 37:11] (observed). Polishing: unproven final solutions, pools short of diversity, genetic algorithms losing linear feasibility [D058 pp. 7–9] |
+| Origin | RINS: ILOG work with Danna [D037 pp. 1, 15]; Bixby says he played a major role [T005 37:11] (observed). Polishing: unproven final solutions, pools short of diversity, genetic algorithms losing linear feasibility [D058 pp. 7–9]. In his account, RINS suggested cheap subproblems, Shaw’s talk suggested searching without a relaxation, and evolutionary methods suggested diversification [X001 p. 3] |
 | Why then | *Inferred*: the solver had become fast enough to be its own search engine; hybrids said to beat MIP re-tested on improved solvers [D037 p. 3] |
 | Key insight | Fix where incumbent and relaxation agree and solve the rest [D037 pp. 5–6]; mutation and combination as sub-MIPs with an adaptive fixing fraction and a steady-state pool [D058 pp. 10–12] |
 | Minimum evidence | RINS companion: every 100 nodes, node limit 1,000, default CPLEX and a stronger local branching as baselines, losses on easy instances printed [D037 pp. 6–10]; RINS05's own evaluation unread [D040]; the patent reports no runs [D058] |
-| Abandoned paths | Polishing sets itself against others' approaches, domain-dependent fixing and bit-string genetic algorithms [D058 pp. 8–9]; dropped variants of his own unknown |
+| Abandoned paths | Polishing sets itself against others' approaches, domain-dependent fixing and bit-string genetic algorithms [D058 pp. 8–9]; he reports that trying to diversify RINS more aggressively did not work out [X001 p. 3]. He gives no implementation for that attempt |
 | Reception | RINS in CPLEX 9 (co-author's summary); critiques under Method 4. Polishing: INFORMS Test of Time Paper Award (PR26); its shipping in CPLEX unverified |
 | Methods | M4, M1, H7 |
 

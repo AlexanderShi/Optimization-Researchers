@@ -2,7 +2,7 @@
 
 English | [中文](README.md)
 
-Choose from **34 researcher perspectives, 7 roundtables, 1 lead and 2 closed-corpus teams**. Open a skill below or [export a bundle with its members](product/README.en.md#installation).
+Choose from **36 researcher perspectives, 7 roundtables, 1 lead, 1 engineering skill and 2 closed-corpus teams**. Open a skill below or [export a bundle with its members](product/README.en.md#installation).
 
 ## Choose by task
 
@@ -14,7 +14,8 @@ Choose from **34 researcher perspectives, 7 roundtables, 1 lead and 2 closed-cor
 | Continuous nonlinear programming | [nonlinear-roundtable](product/nonlinear-team/nonlinear-roundtable/SKILL.md) | Why does SQP reject full steps near feasibility? |
 | Linear programming engines | [lp-roundtable](product/lp-team/lp-roundtable/SKILL.md) | Compare PDHG and simplex when the output must include a basis. |
 | MILP decomposition and exact solving | [milp-roundtable](product/milp-team/milp-roundtable/SKILL.md) | How can we test column generation cheaply? |
-| Production MIP components and defaults | [milp-developer-roundtable](product/milp-developer-team/milp-developer-roundtable/SKILL.md) | Why does a smaller tree take longer? |
+| Debug code, check a cut or replay a solver log | [milp-solver-developer](product/milp-developer-team/milp-solver-developer/SKILL.md) | Find the first invalid reduction and add a regression test. |
+| Review production MIP components and defaults | [milp-developer-roundtable](product/milp-developer-team/milp-developer-roundtable/SKILL.md) | Why does a smaller tree take longer? |
 | Mixed-integer nonlinear models and global bounds | [minlp-roundtable](product/minlp-team/minlp-roundtable/SKILL.md) | Tighten bounds or change the relaxation first? |
 
 For one perspective, name the researcher directly, e.g. “Use Powell’s method to review my experiment.” For claims with corpus IDs, use [dfo-team](teams/dfo-team/SKILL.md) or [nlp-team](teams/nlp-team/SKILL.md). Naming “DFO Team” or “NLP Team” alone prompts a choice of who leads. NLP here means nonlinear programming.

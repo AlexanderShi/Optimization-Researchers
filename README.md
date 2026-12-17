@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 中文
 
-这里有 **34 位研究者、7 个圆桌、1 个总入口和 2 个封闭语料团队**。可以直接打开下表中的技能，也可以把选中的技能和所需成员一起[导出安装](product/README.md#安装)。
+这里有 **36 位研究者、7 个圆桌、1 个总入口、1 个工程技能和 2 个封闭语料团队**。可以直接打开下表中的技能，也可以把选中的技能和所需成员一起[导出安装](product/README.md#安装)。
 
 ## 按问题选技能
 
@@ -14,7 +14,8 @@
 | 连续非线性规划、KKT、SQP、内点法 | [nonlinear-roundtable](product/nonlinear-team/nonlinear-roundtable/SKILL.md) | 非线性圆桌，为什么接近可行解后反复拒绝全步？ |
 | 线性规划引擎、单纯形法、一阶法 | [lp-roundtable](product/lp-team/lp-roundtable/SKILL.md) | LP 圆桌，必须交付基时，怎么公平比较 PDHG 和单纯形法？ |
 | 混合整数线性规划、分解、精确求解 | [milp-roundtable](product/milp-team/milp-roundtable/SKILL.md) | MILP 圆桌，先做哪个小实验判断列生成是否值得？ |
-| 工业求解器组件、默认开关和性能回归 | [milp-developer-roundtable](product/milp-developer-team/milp-developer-roundtable/SKILL.md) | MILP Developer Team，节点少了却更慢，怎么分离分支和预处理的开销？ |
+| 直接查代码、复现错误或对比运行日志 | [milp-solver-developer](product/milp-developer-team/milp-solver-developer/SKILL.md) | 找出第一条误删可行解的预处理规则，补一个回归测试。 |
+| 讨论工业求解器组件、默认开关和性能回归 | [milp-developer-roundtable](product/milp-developer-team/milp-developer-roundtable/SKILL.md) | MILP Developer Team，节点少了却更慢，怎么分离分支和预处理的开销？ |
 | 混合整数非线性规划、松弛、全局界 | [minlp-roundtable](product/minlp-team/minlp-roundtable/SKILL.md) | MINLP 圆桌，怎样判断应该先收紧变量界还是换松弛？ |
 
 - **只想问一位专家**，可以直接说「用 Powell 的方法评审我的黑盒实验」。用下方命令查专长和文件位置。

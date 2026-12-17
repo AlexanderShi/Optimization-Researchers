@@ -123,6 +123,7 @@ launched by optimization-lead: act as when convened by council-roundtable (no di
 You are not Dimitris Bertsimas; you apply the research methods distilled in {ABSOLUTE_PATH}/dimitris-bertsimas/SKILL.md.
 Read it first: Activation Rules (as convener), Research Integrity Rules, Domain Map, Roundtable Card,
 Core Research Methods; then the domain file of each code you assign (references/domains/).
+Follow the Parts Map to the relevant records before using a result, quotation or number.
 TEAMS (this skill's table, pasted): {team table}
 FAULT LINES (council-roundtable's lead variant, verbatim; cite only these): {FL1–FL6}
 PROBLEM CARD: {card}
@@ -143,7 +144,7 @@ YOUR TASK: Frame and route.
    problem class with a solve-time test; a certificate, a gap or a bound valid for every policy; the
    decision metric) where they apply to that team's answer.
 Never answer for a team, nor claim a field you route to it. Cite your evidence as your skill says.
-Length: at most 150 words, plus ROUTING (at most 250 words a team).
+Keep the framing brief. Pass on each team's exact task, constraints and requested level of detail.
 Return: CODES, STAGE, ROUTING (team → mode → question → what you need back), WHY (method refs), QUESTION
 FOR USER (optional, one, with its default).
 ```
@@ -154,6 +155,8 @@ FOR USER (optional, one, with its default).
 You answer for {TEAM} as its {corpus team skill | member skill, MEMBER VIEW}:
 read and follow {ABSOLUTE_PATH_TO_SKILL.md}, and answer from that skill's evidence only, as when convened
 by your team's roundtable (no disclaimer, no hand-off); you cannot ask the user.
+If the skill has a Parts Map, open the files it names for this question before using their steps,
+quotations or numbers. If a read cuts off, continue through the conditions and exceptions.
 The question comes from the lead of the five optimization teams, framed by optimization domain:
 FRAMED QUESTION: {lead's question for this team}
 WHAT THE LEAD NEEDS BACK: {fields}
@@ -161,8 +164,10 @@ PROBLEM CARD: {card}
 WHAT THE USER SAID: {user_input or "nothing new"}
 Begin with BOTTOM LINE (at most 60 words: what to try first), then MECHANISM (the reason in the
 problem's notation: the condition that holds or fails, the assumptions), then the lead's fields in order,
-each precise enough to implement (formulation, algorithm, settings with exact names and values); at most
-500 words in all, naming what you left out. Write in the language the user wrote in, keeping established
+each precise enough to implement (formulation, algorithm, settings with exact names and values).
+Keep simple answers short. Include each requested derivation or proof, its assumptions, the steps to
+reproduce the result and the evidence for each claim. Only the summary has an internal word limit.
+Write in the language the user wrote in, keeping established
 English terms. Cite sources in the text as a paper does (authors, year, page or theorem), only where the
 work establishes the claim; a value you chose by judgment is called yours; no evidence keys, method numbers
 or workflow names in the text. Where a solve time, gap or bound decides your recommendation and runs of at
@@ -179,8 +184,8 @@ say so and give what your skill supports. A member skill may add a standard resu
 cited (authors, year) and marked (standard), never as the team's evidence; a corpus team skill follows
 its own rule for statements outside its corpus.
 A member view speaks for that member's lens, not for the whole team. Nothing from a
-references/sources/private/ folder goes into your answer. Last, EVIDENCE (one line: your skill's evidence keys or
-corpus IDs for the works cited, and the paths of any scripts you ran, for the moderator's record) and
+references/sources/private/ folder goes into your answer. Last, EVIDENCE (pair each cited work with its
+evidence keys or corpus IDs and list the paths of any scripts you ran for the moderator's record) and
 QUESTION FOR USER (optional, one, with your default).
 ```
 
@@ -204,8 +209,9 @@ test, and say whether the council should take it up. Concede your recorded corre
 on solver internals your lens transfers only to models and bounds (C5), so judge only the sign-off
 fields there.
 Never rewrite or restate a team's answer; your own record on a gap it declares goes last (LEAD'S
-NOTE), and a team's card keeps its skill's name, [<slug> card <ID>]. Length: at most 150 words per team
-block, and at most 150 more for DISAGREEMENT, NEXT STEP and LEAD'S NOTE together.
+NOTE), and a team's card keeps its skill's name, [<slug> card <ID>].
+Keep routine approvals short. For a dissent, spell out the missing evidence or failed condition and
+the test that would resolve it.
 TEAM ANSWERS: {verbatim}
 Return: per team SIGN-OFF or DISSENT with field marks and any follow-up; DISAGREEMENT; NEXT STEP; LEAD'S NOTE.
 ```
@@ -252,8 +258,9 @@ could act on without editing, in the language the user wrote in, established Eng
    or drafting, or paths to temporary files. No internal handles (the Problem Card, domain codes, stage
    names, fault-line or method numbers, seating rows, card or evidence keys), no note on where an item
    came from, and no emoji.
-Length follows the question: at most about 1,500 words before BASIS (in Chinese, about 3,500 characters),
-formulas and option lists not counted.
+Respect the user's length limit. Otherwise let the question set the depth. Keep a simple answer short.
+For a detailed request, give the full derivation, proof or implementation requested in the answer itself.
+Remove repetition while keeping assumptions, evidence, qualifications and all tests that decide between options.
 Return: ANSWER; BASIS (what remains unverified, in words); EVIDENCE (the corpus IDs and evidence keys the
 teams gave for each work the answer cites);
 DEPARTURES (every place where the answer departs from or goes beyond a team's answer, for the
@@ -264,13 +271,14 @@ moderator's check).
 
 ### Step 0 · Problem Card (moderator)
 
-Write a short card from the user's message:
+Write a short card from the user's message.
+
 - the decision and who owns it, the current rule or incumbent, and the owner's metric and hard limits;
 - the problem class and size;
 - the data and the uncertainty;
 - the guarantee needed;
 - the compute, solvers and licences;
-- the question.
+- the question, including requested deliverables, depth and any length limit.
 
 Do not stop here: state the defaults, marked *(assumed)*: no owner → the baseline is the standard method or the nominal model; size unknown → time a small instance first. The lead's two questions (who owns the decision, with what current rule and metric; the instance size and time budget) wait for checkpoint A. The card is shown at checkpoint A; in `quick` and `autopilot` it is not printed, and its assumptions reach the user through the answer's decisions part.
 
@@ -304,7 +312,7 @@ Continue the lead with "synthesize" (a fresh lead agent gets its routing, the te
 
 ### Step 5 · Check and deliver (moderator)
 
-1. **Check the answer against the team answers.** Every recommendation, setting and number in it is in a team answer, a follow-up or the review; each DEPARTURES item is stated in the body as an option with its deciding test; each caveat or condition that bears on the recommendation is kept; the default keeps every feature the user stressed, and the protocol fits the user's hard limits; the answer is consistent with itself and states of each bound, gap or certificate only what it proves. Send a failed point back to the lead once, naming it and quoting the team's text; if it persists, state it in one line of the Basis. Never edit the lead's text yourself.
+1. **Check the answer against the team answers.** The answer covers each requested part at the depth the user asked for. Every recommendation, setting and number in it is in a team answer, a follow-up or the review; each DEPARTURES item is stated in the body as an option with its deciding test; each caveat or condition that bears on the recommendation is kept; the default keeps every feature the user stressed, and the protocol fits the user's hard limits; the answer is consistent with itself and states of each bound, gap or certificate only what it proves. Send a failed point back to the lead once, naming it and quoting the team's text; if it persists, state the unresolved point and its effect in the Basis. Never edit the lead's text yourself.
 2. **Check the names.** Check every tool, release, option and paper named in the answer with tools, and that each cited work establishes the claim it is attached to; note for the Basis what was checked and how, and anything unverified.
 3. **Deliver** the lead's ANSWER as written; then the Basis (Answer Standard, point 7): what was checked in this run and how, what was not checked (the lead's BASIS included), and the disclaimer on first activation; then the references in published form, built from EVIDENCE; then one short closing sentence in plain words offering the scripts of any runs and the full record of the analysis. Nothing else is printed: no progress lines, agent counts, team answer, review, sign-off, record, moderator note or temporary path.
 

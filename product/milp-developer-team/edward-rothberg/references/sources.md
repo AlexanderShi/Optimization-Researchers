@@ -24,6 +24,7 @@ Read in full unless marked; card ids in brackets; works without a key are in the
 - RINS05: DOI 10.1007/s10107-004-0518-7 (abstract, D040; CPAIOR 2003 companion read, D037)
 - PAT06: US 8,924,341 B2, filed 2006-03-17, granted 2014-12-30, https://patentimages.storage.googleapis.com/pdfs/US8924341.pdf (D058)
 - POL07: DOI 10.1287/ijoc.1060.0189 (abstract, D042)
+- REF25: Rothberg’s retrospective in Alice E. Smith, [Note from the Editor](https://doi.org/10.1287/ijoc.2025.ed.v37.n6), *INFORMS Journal on Computing* 37(6), iii–iv, 2025. The DOI belongs to Smith’s article [X001 pp. 2–3].
 - BR07: Bixby, Rothberg, Ann. Oper. Res. 149(1):37–41, 2007, DOI 10.1007/s10479-006-0091-y (metadata only, D041)
 - ZR16-44 / PRE20: Achterberg, Bixby, Gu, Rothberg, Weninger, "Presolve Reductions in Mixed Integer Programming", ZIB-Report 16-44, https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6037 (D047; the RAMP 2014 multi-row paper also read, D046); INFORMS J. Comput. 32(2):473–506, 2020, DOI 10.1287/ijoc.2018.0857 (abstract, D048)
 - CC25: "Concurrent Crossover for PDHG", arXiv:2510.24429 (D051)

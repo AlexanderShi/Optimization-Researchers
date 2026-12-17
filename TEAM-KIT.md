@@ -11,6 +11,12 @@
 | 质量门 | G1–G7：`scripts/distill_check.py`（语料 lint + G1–G6 机械部分 + 版本戳 + 安装漂移）+ `scripts/distill_audit.py`（G7 声明→语料抽审），协议 `standards/distill-gates.md` | `scripts/quality_check.py` 研究模式 + `scripts/team_check.py` + 摘录逐字核对 + 引用闭包（`check_citations.py`）+ 声明抽审（`audit_claims.py`，`references/claim-audit.md`） |
 | 入口 | DISTILL.md | `references/research-team-playbook.md` |
 
+## 何时分文件
+
+写新稿时用字数安排篇幅。更新已有技能时，先保留有据的步骤、条件、例外和引用。读取被截断时按章节续读。
+文件过大按[布局规则](references/skill-layout.md)原样拆分并验证。在预算内的文件无需为达到建议词数重写。
+默认从 T3.6 直接到 T3.8。只有用户明确要搬证据入账本时才单独运行 T3.7。冻结副本中超预算即精简的旧流程已停用。
+
 ## 来源
 
 整体同步自 AlexanderShi/nvwa-skill 提交 `eb012fa`（kit 由 2026-09-27/28 的 team-kit 系列提交

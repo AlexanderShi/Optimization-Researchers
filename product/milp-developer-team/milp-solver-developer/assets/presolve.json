@@ -1,0 +1,30 @@
+{
+  "sense":"min",
+  "original":{
+    "variables":{"x":[0,2],"y":[0,2],"z":[0,1]},
+    "rows":{"balance":{"a":{"x":1,"y":1},"lhs":2,"rhs":2}},
+    "objective":{"a":{"x":1,"y":2},"offset":5}
+  },
+  "steps":[
+    {
+      "id":"substitute_x",
+      "preserve":"all_feasible",
+      "model":{
+        "variables":{"y":[0,2],"z":[0,1]},
+        "rows":{},
+        "objective":{"a":{"y":1},"offset":7}
+      },
+      "lift":{"x":{"a":{"y":-1},"offset":2},"y":{"a":{"y":1},"offset":0},"z":{"a":{"z":1},"offset":0}}
+    },
+    {
+      "id":"fix_z",
+      "preserve":"all_optima",
+      "model":{
+        "variables":{"y":[0,2]},
+        "rows":{},
+        "objective":{"a":{"y":1},"offset":7}
+      },
+      "lift":{"y":{"a":{"y":1},"offset":0},"z":{"a":{},"offset":0}}
+    }
+  ]
+}

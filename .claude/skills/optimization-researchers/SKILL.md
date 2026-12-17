@@ -22,7 +22,7 @@ description: |
 | 明确要求封闭语料或语料 ID | [dfo-team](../../../teams/dfo-team/SKILL.md) 或 [nlp-team](../../../teams/nlp-team/SKILL.md)，只用该技能允许的证据 |
 | 查安装范围、导出技能包 | `python -X utf8 scripts/skills.py --pack 名称` 预览，追加 `--out 新目录` 导出。[安装说明](../../../product/README.md) |
 
-NLP 指非线性规划。MILP 分解、精确求解与基准论文找 `milp-roundtable`，工业求解器组件实现和默认开关找 `milp-developer-roundtable`。
+NLP 指非线性规划。MILP 分解、精确求解与基准论文找 `milp-roundtable`，工业求解器设计评审和默认开关找 `milp-developer-roundtable`，直接修代码、回放错误剪枝或比较日志找 [milp-solver-developer](../../../product/milp-developer-team/milp-solver-developer/SKILL.md)。
 
 ## 维护技能库
 

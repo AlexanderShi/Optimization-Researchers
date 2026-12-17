@@ -9,7 +9,21 @@
 
 This is the record of how the skills of Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg, Matteo Fischetti are deepened. Each researcher's publications are read in full or in part wherever an open copy exists, and not just as search snippets. Cards and syntheses are written in English. Guests are read by their home teams: John J. H. Forrest and Robert E. Bixby in [../lp-team/DEEP-READING.md](../lp-team/DEEP-READING.md).
 
-## Status (2026-12-04)
+## Status (2026-12-12)
+
+Developer update, 2026-12-12. The four members' paper coverage is unchanged. The [replay guide](milp-roundtable/references/replay.md) links the pricing, validity and cut-loop tests to their methods. Achterberg's [component index](tobias-achterberg/references/solver-developer-playbook.md) now routes to ten component files. The layout migration reproduced both prior logical files byte for byte and reduced the operating core from 12,157 to 10,019 budget words. A subsequent description edit for skill discovery brought it to 9,963 without changing the method text. The dated research record below describes the 2026-12-04 increment.
+
+Gleixner, Lübbecke and Fischetti now have developer playbooks with 13, 11 and 13 entries. Two independent reviewers checked 32 claims per guide. They recorded 81 supported and 15 partial claims after two adjudications, with zero unsupported or uncheckable claims. The follow-ups preserve the initial judgments. [S029, Lemma 3](https://arxiv.org/pdf/1912.12820#page=9) was checked visually for the scaling threshold and separate error bounds. On six synthetic engineering cases, both judges gave the revised skills 47/48 and no skill 47/48. The previous guides scored 47 and 46. No member met the two-point gain criterion. The post-test advice on logging aggregation history is unscored.
+
+The three new developer handbooks apply the existing research to implementation decisions. Each includes a symptom index, failure modes and a boundary on what the evidence establishes. All three retain the methods, evidence ledgers and integrity rules of the prior skills.
+
+| Member | New implementation coverage | Techniques | Symptom rows | Cited records |
+|---|---|---:|---:|---:|
+| [Gleixner](ambros-m-gleixner/references/solver-developer-playbook.md) | Presolve recovery, residual refinement, safe inferences, proof validation | 13 | 16 | 28 |
+| [Lübbecke](marco-e-lubbecke/references/solver-developer-playbook.md) | Reformulation, infeasible restricted masters, early stopping, pricing-compatible branches and cuts | 11 | 16 | 42 |
+| [Fischetti](matteo-fischetti/references/solver-developer-playbook.md) | Separation, Benders, restricted search, repair and randomized starts | 13 | 17 | 24 |
+
+Counts refer to entries and cited records within each handbook. Lübbecke's total includes six chapters of one book. Published performance figures were not rerun. The executable fixtures are constructed examples external to these historical results.
 
 **Complete for all four members: Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg and Matteo Fischetti.** The coverage tables and current member status come from `team_status.py` on 2026-12-04. The November pipeline figures come from `python3 scripts/team_status.py product/milp-team` (with `--coverage`), `validate_works.py` and `verify_card_quotes.py`, all run on 2026-11-28, from INDEX.md at the stage commits, and from counts made on 2026-11-28 over the current `works.json` (its `sources` tags and the hosts in its urls), INDEX.md (Source and Read columns, open and closed rows per decade), the card digests (cards per batch, read levels), `abstract-sources.json` and `book-leads.json`. Stage contents that no script prints come from the stage commits and from each member's `08-deep-reading-synthesis.md` and `10-claim-audit.md`. Forrest and Bixby each have a T1 base skill in the LP Team. Their home-team records are linked under [Coverage](#coverage). Progress at any time: `python3 scripts/team_status.py product/milp-team`.
 
@@ -154,9 +168,11 @@ python3 scripts/build_card_index.py $T/$R
 python3 scripts/quality_check.py $T/$R/SKILL.md
 python3 scripts/check_ledger.py $T/$R
 python3 scripts/check_citations.py $T --member $R
-# T3.7 after team-tighten.js (it saves the pre-tighten copy itself): prove the move to the ledger lossless
-python3 scripts/check_ledger.py $T/$R --before "$S/$R-SKILL.before-tighten-$D.md"
-#    scratch lost? every stage is committed: git show <pre-tighten commit>:$T/$R/SKILL.md > "$S/$R-SKILL.before-tighten-$D.md"
+# Handle FULL and SPLIT by following references/skill-layout.md and retaining all supported text.
+python3 scripts/skill_layout.py status --member "$T/$R"
+# Only after a user-requested T3.7 ledger move (move_to_ledger: true and the original request):
+# python3 scripts/check_ledger.py "$T/$R" --verbatim --before "$S/$R.before-tighten-$D/logical/SKILL.md" --before-ledger "$S/$R.before-tighten-$D/09.md"
+# Recover both snapshots from the same pre-move commit. Assemble a laid-out member and use an empty 09.md only if no ledger existed.
 # T4 after team-increment.js: the T3.5 checks again
 # T3.8 team level, after team-integrate.js
 python3 scripts/team_status.py $T --coverage           # paste into Coverage below, unchanged
@@ -170,7 +186,7 @@ Workflows in `scripts/workflows/`: `team-harvest.js` (T3.1), `team-chase.js` (T3
 
 ## Coverage
 
-On 2026-12-04 `python3 scripts/team_status.py product/milp-team --coverage` counted Scholar rows from each member’s `publications/works.json`, indexed works, reading status and talks from `papers/INDEX.md`, and quote entries from `research/cards/*.digest.json`. The “Quotes verified” column reports the digest counts. Source-text verification is recorded under [Status](#status-2026-12-04). Paste its output here; never edit a number by hand.
+On 2026-12-04 `python3 scripts/team_status.py product/milp-team --coverage` counted Scholar rows from each member’s `publications/works.json`, indexed works, reading status and talks from `papers/INDEX.md`, and quote entries from `research/cards/*.digest.json`. The “Quotes verified” column reports the digest counts. Source-text verification is recorded under [Status](#status-2026-12-12). Paste its output here; never edit a number by hand.
 
 | Researcher | Scholar rows | Distinct works indexed | Open full text | Read in full | Read in part | Abstract only | Metadata only (incl. unreadable) | Skipped (not the author's / non-research) | Book material carded | Talks carded | Quotes verified |
 |---|---|---|---|---|---|---|---|---|---|---|---|

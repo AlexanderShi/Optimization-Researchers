@@ -1,0 +1,183 @@
+[
+  {
+    "id": "R006",
+    "year": "2020",
+    "title": "The confined primal integral",
+    "read_level": "full",
+    "contribution": "An exponentially weighted primal gap lets developers state how much a late improvement counts when algorithms terminate at different times (pp. 4–7).",
+    "problem_entry": "A fast heuristic may stop with a residual gap. Ignoring that tail or integrating it uniformly for a very long time can decide the contest (pp. 2–4).",
+    "key_idea": "Integrate the usual incumbent gap multiplied by exp(t/α) with α negative. Keep the final gap through the common deadline (pp. 4–6).",
+    "assumptions": "Assume minimization and an optimal or best-known reference at least as good as every incumbent. No point or opposite signs cost one. Two zeros cost zero. Otherwise divide the absolute difference by the larger magnitude (pp. 4–5).",
+    "proof_devices": [
+      "For horizon T and chosen terminal importance ι in (0,1), α = T/log(ι). Add g α [exp(b/α) − exp(a/α)] per constant-gap interval [a,b). Lemma 1 bounds area by −α for fixed α (pp. 5–7).",
+      "Distinguish area against the run’s own last incumbent from area rescored against a shared best value. The paper develops constant-storage updates with sign cases (pp. 8–11, 15–16).",
+      "Editorial arithmetic check of the typeset appendix. Page 16 uses zero for transformed time zero and elapsed time for the first negative incumbent’s prefix. With the exponential definition on pp. 5–6 and 8, exp(0)=1. A prior gap of one through time t contributes α(exp(t/α)−1). Use direct integration to test an incremental implementation.",
+      "Direct recomputation of the early trajectory on p. 7 yields 1 × 1 + 9 × 0.1 + 7190 × 0.01 = 73.80 gap-seconds. The printed ordinary area is 73.99. The late trajectory yields 72.90. With terminal importance one half, direct integration gives 53.7365 and 56.4928, retaining the stated reversal."
+    ],
+    "experiments": "The local MINLP trial uses prerelease Xpress 8.9, 795 initial models, an 1800-second cap, up to 20 threads, terminal importance 0.1 and shift 10. It excludes unchanged paths. With MIP cuts disabled/enabled, time is 54.81/11.67 seconds and CPI is 10.94/16.06. The authors report choosing cuts off for this setting. The table’s better-objective counts 209 and 113 sum to 322, while the text uses 323 as denominator (pp. 11–13).",
+    "positioning": "The 2013 primal integral is the starting point. The reported experiment concerns a local nonlinear solver (pp. 2–4, 11–14).",
+    "writing": "Use the two-hour constructed example to expose a ranking reversal under changed time weights (p. 7).",
+    "limits_future": "The weighted area loses the ordinary average-gap interpretation (p. 13). A horizon-independent bound requires fixed α. Fixing terminal importance while extending T changes α (pp. 5–7).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "pages": "pp. 4–8, 11–13",
+        "note": "Make early quality an explicit preference and retain both paths."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Freeze importance, reference and horizon before comparison.",
+      "Audit prefix weights independently at time zero, a sign change and early termination."
+    ],
+    "coauthors": "Zsolt Csizmadia",
+    "quotes": [
+      {
+        "text": "the final gap",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "R007",
+    "year": "2022",
+    "title": "Learning to Use Local Cuts",
+    "read_level": "full",
+    "contribution": "Estimate the cost of continued tree separation from information available by the end of root processing (pp. 2–7).",
+    "problem_entry": "Tree cuts can reduce nodes while making each relaxation more expensive. The average winner still loses on a subset (p. 2).",
+    "key_idea": "Regress log2((time with tree cuts + 1)/(time with root-only separation + 1)). The research policy keeps tree separation when the prediction is zero or negative (pp. 4–6).",
+    "assumptions": "LC and NLC describe generation at internal nodes versus restriction to the root. The 32 features combine static structure with scaling, presolve and root progress before the choice (pp. 2–4).",
+    "proof_devices": [
+      "Use two runs per permutation. Fit 500 regression trees using permutations 1–5 and test on identity 0. Compute each metric by selecting the corresponding arm of each pair. Use shifts 10 for time and primal-dual integral, 1000 for nodes (pp. 5–6).",
+      "The internal model limits features to seven and trees to 50. Disabling tree cuts requires the overall prediction and, in the final wording, more than 70% of trees to support that choice (p. 9)."
+    ],
+    "experiments": "Xpress 8.9, MIPLIB 2017 benchmark, 7200 seconds. Filtering root solves, memory failures and numerical problems reduces 1440 observations to 1155. Table 2 test times for RF/AlwaysLC/NeverLC are 420.09/434.61/593.21 seconds. RF explores 21243.26 nodes versus 19903.08 for AlwaysLC. Table 3’s 26.67% applies to 310 affected observations within the full data. In the separate Xpress 8.13 prerelease verification on 5530 internal cases including root solves, Table 4 reports 5328 versus 5319 solves and 1.44% time improvement (pp. 6–9).",
+    "positioning": "The extension to learning a maximum cutting depth is an outlook. The authors describe deployment as of Xpress 8.13 (p. 10).",
+    "writing": "Show the oracle separately for each metric and distinguish the deployment test from offline arm selection (pp. 6–9).",
+    "limits_future": "The public split tests another ordering of the same underlying problems. Table 2 gives about 6.73% more test nodes for RF than AlwaysLC. The 70% wording on p. 8 does not match that ratio. No current production settings can be inferred (pp. 5–10).",
+    "method_links": [
+      {
+        "method": "Method 2",
+        "relation": "variant",
+        "pages": "pp. 2–6, 9",
+        "note": "Predict whether continued work pays."
+      },
+      {
+        "method": "Method 3",
+        "relation": "variant",
+        "pages": "pp. 6–9",
+        "note": "Compare two fixed policies, an oracle, a learned policy and its deployment."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Separate where a cut was generated from where it is valid.",
+      "For transfer to unseen problems, hold out whole models or families before generating permutations."
+    ],
+    "coauthors": "Matteo Francobaldi, Gregor Hendel",
+    "quotes": [
+      {
+        "text": "500 regression trees",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "R008",
+    "year": "2022",
+    "title": "Using Multiple Reference Vectors and Objective Scaling in the Feasibility Pump",
+    "read_level": "full",
+    "contribution": "Distinguish the pump’s integer targets for projection from LP-feasible history used to enlarge a RENS neighborhood (pp. 4–9).",
+    "problem_entry": "An LP point can force too many integer choices. A final unconstrained enumeration can cost too much for an embedded heuristic (pp. 6–7).",
+    "key_idea": "Use a coordinate envelope of LP-feasible vectors for mRENS. Independently test a weighted sum of distances to integer targets in earlier projections and a dynamic objective scale (pp. 7–10).",
+    "assumptions": "Only the discrete coordinates enter the rounding box. Inclusion of the initial LP point guarantees containment of the corresponding RENS neighborhood. The weighted-distance integrality statements concern unconstrained minimizers over real space (pp. 7–9).",
+    "proof_devices": [
+      "For each discrete coordinate round the minimum down and maximum up. Retain the original objective and continuous domains. On success skip ordinary Stage 3, otherwise give it the remaining time (pp. 7, 12).",
+      "Stage 1 enforces binary integrality and Stage 2 restores general integer integrality (pp. 5–6). Linearize an interior reference coordinate with an auxiliary absolute distance (p. 5). Sum the separate L1 distances, optionally blending in the objective. A convex average of the target vectors can itself be fractional (p. 8). For multiple projection targets use weights 0.5, 0.25, 0.125 on the current integer vector and the two earlier vectors with the smallest sum of violations over all constraints (p. 9). Linearize distances individually. A repeat may trigger reweighting or one projection ignoring history before resorting to restart (pp. 8–9).",
+      "Equation (9) weights the original objective by α times the previous LP point’s distance to the current target divided by its absolute objective value. Check the denominator before evaluating the ratio (p. 10, guard is editorial)."
+    ],
+    "experiments": "Xpress, 283 instances × three seeds, one hour. The embedded setting uses a 20-iteration budget for the pump, with 500-node limits on mRENS and Stage 3. On 153 pump failures, adding mRENS before Stage 3 lowers gap from 35.88 to 20.87% but increases time from 5.54 to 5.78 seconds (Table 1). Table 3’s combined scaling and mRENS changes all/some/no seed successes from 256/17/10 to 259/11/13. Means use shift one over instances solved by some comparator. In standalone Table 4, scaling alone speeds up yet worsens gap (pp. 10–14).",
+    "positioning": "The baseline combines objective guidance and propagation-based rounding. The authors credit earlier pump work and Mexi’s thesis (pp. 4–6, 8–9, 15).",
+    "writing": "Switch off enumeration to test the projection scale. Restore enumeration to measure the combination (pp. 12–13).",
+    "limits_future": "Table 1 times the fallback chain. The isolated mRENS value of 0.67 seconds on p. 12 cannot substitute for chain cost. A wider neighborhood can still be infeasible (pp. 7, 12).",
+    "method_links": [
+      {
+        "method": "Method 1",
+        "relation": "evidence",
+        "pages": "pp. 7–9",
+        "note": "Give distinct vector types separate jobs."
+      },
+      {
+        "method": "Method 2",
+        "relation": "evidence",
+        "pages": "pp. 10–12",
+        "note": "Bound child work and account for the fallback."
+      },
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "pages": "pp. 12–14",
+        "note": "Isolate scaling and then combine."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Test the envelope inclusion with and without the original LP point.",
+      "Keep zero-success counts beside aggregate gap and time."
+    ],
+    "coauthors": "Gioni Mexi, Domenico Salvagnin",
+    "quotes": [
+      {
+        "text": "multiple integer reference vectors",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "R009",
+    "year": "2024",
+    "title": "Cut-based Conflict Analysis in Mixed Integer Programming",
+    "read_level": "full",
+    "contribution": "Recover conflict explanations lost to integer rounding and evaluate competing explanations on the same infeasibilities before integrating them (pp. 8–12, 19–22).",
+    "problem_entry": "Eliminating a propagated variable may preserve global validity and lose the local contradiction when the reason used integrality (pp. 3, 8–9).",
+    "key_idea": "Reduce the reason, eliminate the propagated variable and check whether the new inequality still contradicts the local box. Iterate toward an asserting row or global contradiction (pp. 8–12).",
+    "assumptions": "Proposition 1 uses tight propagation. The complemented MIR construction in Proposition 2 assumes a normalized binary reason. Non-global bounds on general integers can defeat a linear explanation (pp. 9, 11–12, 17–18). Mixed binary reduction assumes no branching on the continuous variables (p. 4).",
+    "proof_devices": [
+      "Example 1 fixes x1 to zero. The first row implies x3 at least one half before rounding. Raw addition drops x3 but leaves an inequality achievable at x2=x4=x5=1. For the pure binary reason, normalize the pivot coefficient, complement other variables with local upper bound one, apply MIR and undo complementation (pp. 8, 11–12).",
+      "A variable is non-relaxable for a ≥ row if restoring its global bounds changes maximal activity. Proposition 3 compares the complemented and weakened MIR reasons under Assumption 1. Their shifted right sides differ by an integer, preserving the fractional part. Dropping nonpositive complemented terms weakens the former into the latter. This dominance does not extend to coefficient tightening in general (pp. 5, 11–14).",
+      "For mixed binary problems, resolve non-relaxable continuous bounds using earlier reasons. Stop if this exposes an earlier conflict. General integer cases and propagations lacking a single linear explanation can lead to graph fallback. The authors report about 19% fallback in preliminary calls (pp. 15–19).",
+      "Generate without using conflicts for inference, branching or propagation. Replay collected conflicts in a second solve. Generation caps of 50000 nodes and 5000 conflict calls reduce wall-clock divergence. The integrated test retains graph analysis, length limits and aging (pp. 19–21)."
+    ],
+    "experiments": "SCIP 9.0, MIPLIB 2017 benchmark with five permutations, one thread and two hours. After model filtering 795 observations remain. In the isolated comparison with 704 retained observations, Table 1 reports graph versus cMIR use of 31.2% versus 45.4%, and 553 versus 562 solved. This difference is nine, while nearby prose says eight. The integrated comparison after one numerical exclusion has 794 observations. Table 2 reports 636 versus 644 solved, 21 baseline-only and 29 combined-only. The 5% node reduction applies to 615 common solves (pp. 18–22).",
+    "positioning": "The authors distinguish propagation-history reasoning from one-step dual proofs for infeasible relaxations (p. 3).",
+    "writing": "Compare fixed-infeasibility generation first, then the normal solver with both mechanisms (pp. 19–22).",
+    "limits_future": "Length filtering matters. Without a length cap, preliminary time worsened 4–5% despite 2% fewer nodes (p. 21). A local conflict from another context needs separate scope checks before reuse.",
+    "method_links": [
+      {
+        "method": "Method 3",
+        "relation": "evidence",
+        "pages": "pp. 19–22",
+        "note": "Freeze exposure before testing complementarity."
+      },
+      {
+        "method": "Method 4",
+        "relation": "variant",
+        "pages": "pp. 8–12, 17–19",
+        "note": "Retain a reason for each claimed contradiction."
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Check validity over the parent and conflict over the local box independently.",
+      "Verify that generated conflicts did not change the first pass. Compare by trace key and count fallback explicitly."
+    ],
+    "coauthors": "Gioni Mexi, Felipe Serrano, Ambros Gleixner, Jakob Nordström",
+    "quotes": [
+      {
+        "text": "the conflict generation run",
+        "page": 19
+      }
+    ]
+  }
+]

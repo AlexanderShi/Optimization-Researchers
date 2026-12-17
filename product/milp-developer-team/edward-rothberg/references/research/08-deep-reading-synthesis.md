@@ -1,5 +1,14 @@
 # Edward Rothberg · Deep-reading synthesis (08)
 
+## 2026-12-12 · Reading increment
+
+The first-person retrospective is in the editor’s note in 37(6), printed pp. iii–iv [X001 pp. 2–3]. It answers the earlier question about polishing’s origin. His reasons for trying a new guidance source include a search in which node relaxations persistently omitted some variables in one good solution. His broad negative verdict and his success on hard classes are compatible with the narrower abstract claim [X001 p. 3] [D042]. His account is a later explanation of the same work, so count no new independent experiment. The older paper’s protocol and his unsuccessful variant of RINS remain unspecified.
+
+**Decision change.** Method 4 now tests guidance apart from sub-MIP cost. Heuristic 3 still decides the outcome with the trajectory and proof time. EP18 adds an inferred membership test based on the actual RINS restriction [D037 pp. 5–6]. The portfolio remains six methods. Totals now cover 64 cards (38 full including seven talks, two partial, 19 abstracts, five metadata). The synthesis below preserves the earlier counts and judgments.
+
+## Original synthesis
+
+
 > Synthesis of all 63 paper and talk cards in `cards/` (index: `07-paper-cards.md`), written 2026-12-05 for the team-synthesize stage (T3.6). This is the first round of this note. It proposes a conservative update of `SKILL.md` under the house rules (paper-reading-card.md §3; research-extraction-framework.md §3 and §11): only add; mark contradictions instead of deleting; existing methods get evidence, not duplicates; a new core method needs at least three distinct works read in full or in part plus the four-way validation; updates that add no explanatory power are rejected. `SKILL.md` itself is not edited here.
 >
 > **Citation form.** `[D047 p. 54]` is the `[[page N]]` page of the file listed for that ID in `../sources/papers/INDEX.md`. Five works were read in another version and carry its word: D003, D008 and D012 in their Stanford report versions (`[D008 TR p. 4]`), D030 and D032 in the authors' revised preprints (`[D030 preprint p. 11]`). Talks are cited by recording time (`[T007 12:35–14:02]`); slides H001 by file page, which is the slide number. Abstract- and metadata-level cards are cited by ID only. File pages differ from the printed pages that SKILL.md's source keys use: §3.3 maps the keys to card IDs and gives the offsets. Quotation marks enclose only text that a card copied verbatim from a work; wording of SKILL.md and the text proposed here are set in italics (since the review of 2026-12-05).

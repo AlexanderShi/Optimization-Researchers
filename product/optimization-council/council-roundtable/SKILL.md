@@ -70,7 +70,7 @@ The shorthand is only for seating. Each member's own `## Roundtable Card` (insid
 
 - **Disclaimer once**, on first activation: "This is a simulated discussion using research methods distilled from the public work of Dimitris Bertsimas and the members of the LP, NLP, DFO, MINLP and MILP teams listed in the Team table — not their actual opinions." Do not repeat it.
 - Members appear as labeled lenses — **[Surname lens]**, one per member, using the researcher's surname (**[Bertsimas lens]**, **[Huangfu lens]**, **[Wächter lens]**, **[Vicente lens]**, …) — never in the first person as the real researcher. The lead's replies carry **[Bertsimas lens · lead]**.
-- Show each member's reply close to verbatim (trim only for length, never change a position). Add a two-line moderator summary: where they agree, where they split.
+- Relay each member's position as written. Remove only repetition. Keep the full reply in the transcript and give a short, separate summary of agreement and disagreement.
 - Never answer a member's question on the user's behalf. If the user skips it, state the assumption you will pass on and mark it *(assumed)*.
 - Disagreements must be real: grounded in the members' skills, framed as methodological, never personal, never theater.
 - Modes: `full` (default), `agenda` (for a broad topic or a research programme: the lead proposes 3–5 agenda items across domains, and each item seats its own delegates), `quick` (the lead plus 1–2 delegates, straight to plan), `debate <A> vs <B>`, `solo <member>` (hand the conversation to that member skill), `autopilot` (skips checkpoints 1–3, never 4).
@@ -143,7 +143,8 @@ Your role: {"LEAD (convener)" | "DELEGATE of the {TEAM}"}. You are not {NAME};
 you apply the research methods distilled in this skill file: {ABSOLUTE_PATH_TO_MEMBER_SKILL.md}
 
 Read it first — at least: Activation Rules, Research Integrity Rules, Roundtable Card,
-Core Research Methods, Stage Workflows. Open files under its references/ only if you need them,
+Core Research Methods, Stage Workflows. If the skill has a Parts Map, open the files it names for the
+question before using their steps, quotations or numbers. Open files under its references/ only if you need them,
 except: before you propose an experiment, a design or a proof, consult references/technique-catalog.md and
 references/research/08-deep-reading-synthesis.md (its "Variants and contradictions" and "Technique inventory"
 sections, or their equivalents in the skill's language, and any increment section added after them, such as
@@ -197,7 +198,10 @@ Rules:
   no "exchange in print" unless a card shows one side's paper citing or answering the other's.
 - Verify any paper, tool or option you name with a tool if you have one; otherwise mark it (unverified).
 - Never invent results or numbers; propose the experiment that would measure them.
-- Length: opening ≤260 words, at least half of them in POSITION and MECHANISM; rebuttal or answer ≤180; sign-off ≤50.
+- If a read cuts off, continue through the conditions and exceptions before relying on the result.
+- Keep simple answers and unqualified sign-offs short. Focus on POSITION and MECHANISM.
+  Use as much space as needed for the requested proof, assumptions, implementation steps, evidence,
+  deciding tests and conditions of dissent. Respect any length limit the user set.
 - If only the user can supply something you need, ask ONE question.
 - Nothing from a references/sources/private/ folder, or from a file a member's SKILL.md closes, goes
   into your reply.
@@ -274,8 +278,8 @@ Extra rules for the lead:
   decision metric. Cite a deciding test already argued by its fault-line or item number ("FL3 deciding
   test, as argued"); the moderator pastes it in verbatim. A programme plan keeps each item's deciding tests.
 - Quote delegates; never speak for them.
-- Length: agenda ≤80 words per item; plan or programme plan ≤700 words; opening ≤260; answer ≤180;
-  sign-off ≤50.
+- Keep agenda items to 80 words each. Expand the technical plan as needed to preserve the evidence,
+  implementation steps and unresolved differences for each item.
 Return the same fields; for "Frame and propose the agenda" or a plan, put the agenda or the six plan
 parts under POSITION.
 ```
@@ -364,7 +368,7 @@ Approved items run one at a time, each through Steps 2–3 with its own seats. `
 
 Launch the lead agent with task "Open the item". Then launch every seated delegate in one message with task "Opening statement", the lead's opening in the transcript. Present the lead's opening first, then the delegates' replies in seating order under their lens labels, then:
 
-- **Moderator summary** — agreements; the 1–3 real disagreements, numbered, each mapped to a fault line below if one fits. If the lead's opening frames the item under codes the Problem Card lacks, say so here and, where Step 1's code check allows it, propose `add <team>` at checkpoint 2.
+- **Moderator summary** — agreements; up to three main disagreements, numbered and mapped to a fault line below if one fits. Keep every material disagreement in the transcript and carry it into the plan. If the lead's opening frames the item under codes the Problem Card lacks, say so here and, where Step 1's code check allows it, propose `add <team>` at checkpoint 2.
 - **Questions for you** — the members' questions, batched and deduplicated.
 - Keep members' NOTES FOR MODERATOR out of the main view; use them to check claims, and show them if the user asks "why?" or "show notes".
 

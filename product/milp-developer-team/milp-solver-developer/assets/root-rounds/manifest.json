@@ -1,0 +1,39 @@
+{
+  "pyscipopt": "6.3.0",
+  "scip": "10.0.2",
+  "python": "3.13.5",
+  "host": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "inputs": {
+    "flugpl": {
+      "file": "flugpl.mps.gz",
+      "sha256_uncompressed": "a1f0cb79a95639450dd984473a00efca24365457153d7fcb859c6581ddab4c2c"
+    },
+    "p0201": {
+      "file": "p0201.mps.gz",
+      "sha256_uncompressed": "f9bd3802c05f506cdba111051baaff6a62288c00f4292b02722303663e8e2392"
+    },
+    "air05": {
+      "file": "air05.mps.gz",
+      "sha256_uncompressed": "1dcbb9e423a0235d9d890896756a840d3c0a32a8ec057f2127b807ca5a97f5d7"
+    }
+  },
+  "fixed": {
+    "limits/time": 90.0,
+    "lp/threads": 1,
+    "parallel/maxnthreads": 1,
+    "timing/clocktype": 2,
+    "timing/reading": false,
+    "numerics/feastol": 1e-06
+  },
+  "randomization/randomseedshift": [
+    0,
+    1
+  ],
+  "parameter": "separating/maxroundsroot",
+  "base": -1,
+  "test": 0,
+  "order": "AB, BA alternating per pair",
+  "seconds": "perf_counter_ns around optimize(), SCIP timer retained in attempt files",
+  "screen": "original linear model as parsed by SCIP, independent arithmetic, no proof"
+}

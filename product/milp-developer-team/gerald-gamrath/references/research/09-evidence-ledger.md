@@ -880,6 +880,11 @@ Rests now on the full texts (08 §3.2 item 7):
 
 ## Anatomy: Measuring the Impact of Branching Rules (OR 2017; ZR 17-34; thesis chapter 2)
 
+**2026-12-12 reading increment.** The same H012 card now includes the individual rows from Appendix B.1. The full strong count goes from 2 to 6 against 4 on neos-522351 and from 37 to 7,029 against 3,649 on neos-551991 [H012 pp. 267–268]. Our arithmetic check applies Lemma 2.1 to the 331 tuples with four plain integer fields among 459 printed tuples [H012 pp. 62–63, 265–269]. It excludes 128 with other formatting. The appendix introduction explains the shortened numbers [H012 p. 265]. Table 2.1 reports means computed separately, so combining those means cannot generally reproduce the mean of fair counts [H012 pp. 66–67]. This is EP14.
+
+The survey describes how a child can lack a solved LP on entry, what the study used for node selection, and the distinction between ranking and deletion [H012 pp. 43–47]. The restrict-and-relax discussion identifies the need to recover the real search domain when an auxiliary fixing could cause a false cutoff [H012 p. 51]. EP15–16, the two queue scores and the small binary tests are our engineering inferences.
+
+
 ### Added in T3.6
 
 Rests now on the full texts (08 §2, Method 1):
@@ -1256,7 +1261,7 @@ No student account of his supervision was found. His texts show candid sizing of
 
 - **Works without an open text.** None among the research works: all 26 have a full or partial card. The 19 talk rows (2010–2024) have no transcript and no card, among them the MIP Workshop 2024 talk on COPT presolve; the OR 2021, EURO 2022 and ICIAM 2023 abstracts are not on the work list. The COPT years therefore rest on nothing in the cards: what changed inside COPT, its defaults, test sets and his role stay unknown here.
 - **Versions.** The published versions of D001, D002, D003, D005, D006, D007, D008, D009 (the 6-page proceedings paper and the revised report), D010, H004, H009 and D013 were not read; their page citations refer to the files of §1, and a journal page needs the offset.
-- **Parts not read.** Most of thesis chapter 1, its bibliography and the appendix tables beyond their openings [H012 pp. 5–8, 253, 265]; the diploma thesis's detailed tables [H001 pp. 153–154]; the sections of the 8.0 report beyond those skimmed for its card [H013 pp. 1–6, 11–13, 16, 70–75, 81–83, 113–114]; the multi-aggregation paper's separate instance appendix [D005 p. 10]; appendix rows skimmed in D003, D006, H003 and D009.
+- **Parts not read.** Parts of thesis chapter 1, most of its bibliography and the appendix tables beyond their openings other than B.1 [H012 pp. 5–8, 253, 265–269]; the diploma thesis's detailed tables [H001 pp. 153–154]; the sections of the 8.0 report beyond those skimmed for its card [H013 pp. 1–6, 11–13, 16, 70–75, 81–83, 113–114]; the multi-aggregation paper's separate instance appendix [D005 p. 10]; appendix rows skimmed in D003, D006, H003 and D009.
 - **Divisions of labour.** No split is stated in D005, D006, D010, H004, H009, H010 or D011 beyond their bylines; the release reports name his code only by component (§9).
 - **Variability.** His 2012 report and the co-signed 2013 and 2015 reports state no seed or permutation replications [D003 TR pp. 5, 7, 11; D006 TR pp. 16, 23; H004 TR pp. 11–14]; their effect sizes carry no stated variance.
 - **Spoken voice.** No talk is transcribed; his voice on the cards is written only.
@@ -1621,7 +1626,7 @@ Sources of the offsets: the page-mapping lines of the batch files c01–c07, c3-
 | H010 | 2019 | Exploiting Dual Degeneracy in Branching; ZIB-Report 19-17, Zuse Institute Berlin; — | ZIB-Report 19-17, April 2019; printed = file − 2 | full | c05 | — |
 | D011 | 2020 | An exploratory computational analysis of dual degeneracy in mixed-integer programming; EURO Journal on Computational Optimization 8(3-4): 241-261; DOI 10.1007/s13675-020-00130-z | journal article; the file carries no journal folios [D011 p. 1]; journal page = file + 240, inferred from the 21 file pages in order and the issue range pp. 241–261 in INDEX.md | full | c06 | EJCO20 |
 | H011 | 2020 | The SCIP Optimization Suite 7.0; ZIB-Report 20-10, Zuse Institute Berlin; — | ZIB-Report 20-10, 30 March 2020; file = printed | full | c06 | SCIP70 (ZR 20-10) |
-| H012 | 2020 | Enhanced predictions and structure exploitation in branch-and-bound; Doctoral thesis (Dr. rer. nat.), Technische Universität Berlin, Fakultät II - Mathematik und Naturwissenschaften, 2020; vi+486 pp.; DOI 10.14279/depositonce-10710 | doctoral thesis (DepositOnce); printed = file − 8 from the introduction (file p. 9 = p. 1); file pp. 3–8 = pp. i–vi | partial | b02 | PHD20 |
+| H012 | 2020 | Enhanced predictions and structure exploitation in branch-and-bound; Doctoral thesis (Dr. rer. nat.), Technische Universität Berlin, Fakultät II - Mathematik und Naturwissenschaften, 2020; vi+486 pp.; DOI 10.14279/depositonce-10710 | doctoral thesis (DepositOnce); printed = file − 8 from the introduction (file p. 9 = p. 1); file pp. 3–8 = pp. i–vi. Updated 2026-12-12 with §§1.4–1.5 and Table B.1 | partial | b02 | PHD20 |
 | D012 | 2021 | MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library; Mathematical Programming Computation 13(3): 443-490; DOI 10.1007/s12532-020-00194-3 | journal article extract; journal page = file + 442 | full | c07 | MIPLIB 2017 |
 | H013 | 2021 | The SCIP Optimization Suite 8.0; ZIB-Report 21-41, Zuse Institute Berlin; arXiv:2112.08872 [math.OC]; arXiv:2112.08872 | arXiv:2112.08872v1; file = printed | partial | s01 | — |
 | D013 | 2023 | Enabling Research through the SCIP Optimization Suite 8.0; ACM Transactions on Mathematical Software 49(2): 22:1-22:21; DOI 10.1145/3585516 | arXiv:2303.07101v1; file = arXiv page | full | c07 | — |

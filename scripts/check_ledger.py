@@ -35,13 +35,15 @@ Research Integrity Rules 与 Student Mode 没有放行项：它们在归一化�
 各步用法（工作流 prompt 里照此写）:
     T3.6 汇总 team-synthesize.js   --allow frontmatter,activation-disclaimer   （改 researched: 与 description，
                                     把引号内「没读全文」的免责声明改成覆盖数）
-    T3.7 精简 team-tighten.js      不加 --allow（精简不动 front matter 和 Activation Rules）
+    T3.7 搬移 team-tighten.js      --verbatim，要求两份基线（原来无账本时用空文件），不加 --allow。
+                                    账本原行保留，核心移出的每个非空行须原样进入账本，重复行按次数核对。
+                                    可另起行加导航。行序、上下文和移动范围仍由复核员检查。
     T4   增量 team-increment.js    --allow frontmatter-date,activation-numbers  （只改 researched: 与首次激活免责声明引号内的数字）
 
 用法:
     python3 check_ledger.py <skill目录> --report-activation  # 只报告首次激活行、引文及引号外数字，无法识别时退出 1
     python3 check_ledger.py <skill目录> [--before <SKILL.before.md> [--before-ledger <09.before.md>]] [--allow ITEM,ITEM]
-                            [--ledger PATH] [--show N]
+                            [--verbatim] [--ledger PATH] [--show N]
 
 示例:
     cp product/<团队>/<成员>/SKILL.md /tmp/SKILL.before.md         # 精简前先存一份
@@ -56,6 +58,7 @@ Research Integrity Rules 与 Student Mode 没有放行项：它们在归一化�
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import re
 import sys
 import unicodedata
@@ -286,6 +289,20 @@ def is_placeholder(anc: str) -> bool:
     return "<" in anc or bool(re.search(r"-[A-Z]$", anc))
 
 
+def missing_lines(old: str, old_ledger: str, new: str, ledger: str, linked: bool):
+    """Reserve existing ledger lines before matching newly moved evidence."""
+    def lines(text):
+        return Counter(line for line in text.splitlines() if line.strip())
+
+    previous, current = lines(old_ledger), lines(ledger)
+    removed = lines(old) - lines(new)
+    if removed and not linked:
+        yield "SKILL.md has no resolved pointer to the moved evidence"
+    for source, missing in (("09", previous - current), ("SKILL.md", removed - (current - previous))):
+        for line, count in missing.items():
+            yield f"{source} lost {count} × {line[:160]}"
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
@@ -293,6 +310,8 @@ def main():
     ap.add_argument("skill_dir", help="研究Skill目录（含 SKILL.md），也可直接给 SKILL.md")
     ap.add_argument("--report-activation", action="store_true", help="只报告首次激活行的识别结果；认不出引文时退出 1")
     ap.add_argument("--before", default="", help="精简前的 SKILL.md 副本")
+    ap.add_argument("--verbatim", action="store_true",
+                    help="仅搬移证据时逐行核对正文与旧账本，需要 --before 和 --before-ledger 两份快照")
     ap.add_argument("--ledger", default="", help=f"证据账本路径（默认 <skill目录>/{LEDGER_REL.as_posix()}）")
     ap.add_argument("--before-ledger", default="", metavar="09.before.md",
                     help="改动前的证据账本副本（T3.6 重汇总、T3.7、T4 会改 09 时给）：旧 SKILL.md 与旧账本里的卡片ID、引页、引文"
@@ -302,6 +321,8 @@ def main():
                     + "。需要 --before")
     ap.add_argument("--show", type=int, default=60, help="每类问题最多列几条（默认60）")
     a = ap.parse_args()
+    if a.verbatim and (not a.before or not Path(a.before_ledger).is_file() or a.allow or a.report_activation):
+        ap.error("--verbatim requires --before and a --before-ledger snapshot (empty if none), without --allow or --report-activation")
     if a.report_activation and (a.before or a.before_ledger or a.allow):
         ap.error("--report-activation cannot be combined with a baseline or --allow")
     allow = {x.strip() for x in a.allow.split(",") if x.strip()}
@@ -324,6 +345,10 @@ def main():
         sys.exit(2)
     ledger = Path(a.ledger) if a.ledger else sk / LEDGER_REL
     before_path = Path(a.before) if a.before else None
+    if a.verbatim:
+        snapshots = {before_path.resolve(), Path(a.before_ledger).resolve()}
+        if len(snapshots) != 2 or snapshots & {skill_md.resolve(), ledger.resolve()}:
+            ap.error("--verbatim requires two independent snapshots, separate from the live files")
     if before_path and not before_path.is_file():
         print(f"❌ no such file: {before_path}", file=sys.stderr)
         sys.exit(2)
@@ -418,6 +443,11 @@ def main():
                 old_led_note = " + the ledger copy"
             else:
                 print(f"  ~ note: no ledger before this step ({blp} does not exist): the before SKILL.md is the only baseline")
+
+        if a.verbatim:
+            for message in missing_lines(old, old_led, new, led, bool(used)):
+                problem("verbatim", message)
+            kept.append("nonblank lines")
 
         # 引文可以跨行，但不能跨文件。新文本仍允许不带引号地保留原引文。
         old_quotes = dict.fromkeys(quotes(old) + quotes(old_led))

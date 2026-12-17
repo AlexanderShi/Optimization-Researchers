@@ -1,6 +1,6 @@
 # Gerald Gamrath · Solver developer playbook
 
-> 2026-12-06, deep-reading tier. Build branching rules, presolve, start heuristics and branch-and-price in a MIP solver from 22 cited works (two theses, 12 papers, eight ZIB-Reports, six of them release reports [H005 p. 1; H006 p. 1; H007 p. 1; H008 p. 1; H011 p. 1; H013 p. 1]) ([card key](research/09-evidence-ledger.md#card-key)). `[D004 p. 8]` names card D004 and file page 8. `TR` marks report versions (D002, D010, H009 omit it).
+> 2026-12-06, deep-reading tier. Updated 2026-12-12 with thesis §§1.4–1.5 and Appendix B.1. Build branching rules, presolve, start heuristics and branch-and-price in a MIP solver from 22 cited works (two theses, 12 papers, eight ZIB-Reports, six of them release reports [H005 p. 1; H006 p. 1; H007 p. 1; H008 p. 1; H011 p. 1; H013 p. 1]) ([card key](research/09-evidence-ledger.md#card-key)). `[D004 p. 8]` names card D004 and file page 8. `TR` marks report versions (D002, D010, H009 omit it).
 >
 > *Stated* marks sole-authored work [H001 p. 1; D003 TR p. 3; D004 p. 1; H012 p. 1]. Thesis chapters 2 and 4–7 credit joint work [H012 pp. 53, 85, 129–130, 177, 195]. Other voices are *co-signed*, *team* (release, tutorial or library report, *credited* where it names him), and *inferred* (this playbook's). [SKILL.md](../SKILL.md) methods decide defaults. This playbook describes implementations and results.
 
@@ -13,7 +13,7 @@
 | Component | What it holds |
 |---|---|
 | [Presolve](component-presolve.md) | Presolve effort tiers, singleton stuffing, dominated columns, clique-table implications, and his presolve results. |
-| [Node processing](component-node-processing.md) | Node propagation loop and probing state. |
+| [Node processing](component-node-processing.md) | Node propagation, probing state, node selection and temporary restrictions. |
 | [Branching](component-branching.md) | Fair node counting, strong branching with propagation, lookahead, multi-aggregated variables, cloud intervals and degeneracy-aware hybrid branching, and the measured effects of each. |
 | [Start heuristics](component-start-heuristics.md) | Fix-and-propagate on cliques, variable bounds and locks. |
 | [Partner project and numerics](component-partner-numerics.md) | The SAP supply-network project and scaling safeguards. |
@@ -45,6 +45,9 @@ Moved verbatim to [Generic branch-and-price (GCG)](component-branch-and-price.md
 |---|---|---|---|---|
 | Children beat the predicted bound | Strong-branching trials | Predicted vs realised bound | Propagate in the trial | [D004 pp. 3, 6] |
 | A rule cuts nodes, not time | Branching trials | ν, ξ; fair nodes, all-solved | Fair beside raw nodes | [D009 TR pp. 4–7] [H012 pp. 62–63] |
+| The branch counts look right, but the aggregate is off | [Branching](component-branching.md#branching) | Apply the correction per run, then aggregate | Compare the individual rows to the shifted means | [H012 pp. 62–67, 265–269] |
+| The same pseudocosts lead to a different queue order | [Node selection](component-node-processing.md#node-processing) | Check estimate age and the event that advances the counter | The thesis describes creation-time estimates and post-plunge interleaving | [H012 pp. 44–46] |
+| A restricted LP or learned deletion loses a known point | [Search scope](component-node-processing.md#node-processing) | Replay without heuristic fixings or deletion | His survey separates ranking from pruning and limited restoration from complete search | [H012 pp. 47, 51] |
 | Full lookahead shrinks trees at high cost | Second-level evaluations | Sandbox time, fair nodes [H012 pp. 103–114] | Shortlist, reuse, pseudocosts, 7.0 option [H012 pp. 107–114, 127]. Grandchild cache | [H011 p. 21] |
 | Scores depend on which LP optimum came back | Dual degeneracy | Degenerate final root LPs; rate by depth | Skip zero-gain LPs; reweight hybrid | [H010 pp. 3–7, 23–24, 35–36] |
 | Costly low-yield presolve | Presolve scheduling | Time and reductions per presolver [D006 TR pp. 23–24] | Tiers [H005 p. 6]. Less SAP probing | [H009 p. 20] |

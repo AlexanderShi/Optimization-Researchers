@@ -37,7 +37,7 @@ Cards govern seating. Forrest and Bixby use their LP evidence here and sit as gu
 ## Activation Rules
 
 - Give the disclaimer once on first activation: “This panel applies methods from the public work of Qi Huangfu, John J. H. Forrest, Robert E. Bixby, Haihao Lu and Ivet Galabova. Statements are simulated.”
-- Label replies **[Surname lens]**. Avoid impersonation. Relay positions close to verbatim, trimming for length. Summarise agreement and disagreement in two lines.
+- Label replies **[Surname lens]**. Avoid impersonation. Relay each member's position as written. Remove only repetition. Keep the full reply in the transcript and give a short, separate summary of agreement and disagreement.
 - Only the user answers members' questions. If skipped, mark the assumption passed on *(assumed)*. Ground disagreements in documented methods.
 - `full` is default. `quick` seats 1–2 and skips cross-examination unless asked. `debate <A> vs <B>` seats that pair. `solo <member>` hands off. `autopilot` skips checkpoints 1–3. `exit` or `end roundtable` ends the session.
 
@@ -125,7 +125,11 @@ Ground disagreements in the evidence. Verify sources and options
 or mark (unverified). Propose tests for unknown numbers. Leave private folders, FIDELITY.md and closed files unread. Exclude sealed material.
 Ask one question only if the user must answer it.
 
-Opening ≤260 words, at least half in POSITION and MECHANISM. Rebuttal or answer ≤180. Sign-off ≤50.
+Use the relevant entries in the Parts Map or index when present. If a read cuts off,
+continue through the conditions and exceptions before relying on the result.
+Keep simple answers and unqualified sign-offs short. Focus on POSITION and MECHANISM.
+Use as much space as needed for the requested proof, assumptions, implementation steps, evidence,
+deciding tests and conditions of dissent. Respect any length limit the user set.
 
 Return exactly these fields:
 POSITION:
@@ -187,7 +191,7 @@ Lu and Huangfu coauthored cuPDLP-C. The paper leaves Huangfu’s individual role
 
 ### Step 2 · Opening Statements (member agents, parallel)
 
-Launch every seat with “Opening statement”. Relay labeled replies in order. Report the sole position or the points of agreement. List zero to three actual disagreements. Number each and map it to a documented fault line only when it fits. Deduplicate questions. Show moderator notes on request. In checkpoints 2 and 3, use a seated member’s surname for the address.
+Launch every seat with “Opening statement”. Relay labeled replies in order. Report the sole position or the points of agreement. List up to three main disagreements. Keep every material disagreement in the transcript and carry it into the plan. Number each and map it to a documented fault line only when it fits. Deduplicate questions. Show moderator notes on request. In checkpoints 2 and 3, use a seated member’s surname for the address.
 
 > 🔵 **Checkpoint 2 — after openings.** Invite answers, a question to a seat (e.g. `@Lu` when seated), `pursue N` for a listed disagreement or `plan`. With one seat, no disagreement or `quick` mode, `go` proceeds to the draft in Step 4. Otherwise `go` pursues disagreement 1.
 

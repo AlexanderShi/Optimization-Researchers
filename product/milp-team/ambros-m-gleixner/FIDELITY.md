@@ -157,3 +157,25 @@ The same six questions, answered from the fixed SKILL.md: 5 pass, 1 partial. No 
 - Taste mark 3: according to the grader, the thesis gives the largest factor as 357.8 (text lines 8059-8060). "90 to 357" truncates it; "90 to about 358" or "90 to 357.8" would be exact. This contradicts the fixer's reason for declining "90-358"; this record has not checked which reading is right.
 
 The increment test above was run on the version before these fixes and was not rerun; the sealed items were not shown to the fixer and stay valid, so rerun the validate step (team-base-skills.js from: "validate") to measure this version.
+
+## Independent developer cases · 2026-12-12 · G
+
+The controls were no skill and the three existing member guides at 8661dd7. The new arm had the revised guides and playbooks for Gleixner, Lübbecke and Fischetti. The sample was frozen before the scored responses. The scores refer to the pre-follow-up snapshot.
+
+One same-model answer per arm per case, in Chinese, capped at 550 characters. A separate agent constructed the synthetic tasks from selected open-source excerpts. Two fresh judges each received the same scoring instructions and an independently shuffled set of answers for each question. Equal model and instructions do not control actual sampling effort. Individual answers draw on the same model and source family. These are small, targeted comparisons and have no statistical or solver-speed interpretation.
+
+| Judge | Case | No skill | Earlier | New | New minus no skill | New minus earlier |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | g1 | 7 | 7 | 7 | +0 | +0 |
+| 1 | g2 | 8 | 8 | 8 | +0 | +0 |
+| 1 | Total / 16 | 15 | 15 | 15 | +0 | +0 |
+| 2 | g1 | 7 | 7 | 7 | +0 | +0 |
+| 2 | g2 | 8 | 8 | 8 | +0 | +0 |
+| 2 | Total / 16 | 15 | 15 | 15 | +0 | +0 |
+
+Both judges recorded 0 wins, 2 ties and 0 losses against each control. All three conditions omitted a limitation on reconstructing the history from the final aggregated row. The engineering follow-up is outside these scores. Neither comparison met the preregistered two-point gain with no loss, at least 6 per case, at least 14 overall and no fatal errors. No fatal errors, unsupported assertions or length violations were marked for any arm. No claim of superiority.
+
+Frozen inputs, SHA-256
+
+- Questions `4a0da5e722f0e4d98f8c43e149f2982c25c9f6c1418160db6571f35805977ebb`
+- Rubric `6b9de813d7b06d6c51bdc5ea99e8c661390ed2addf7d6dc8bef7752fe8f70e20`

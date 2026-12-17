@@ -1,0 +1,39 @@
+[
+  {
+    "id": "X001",
+    "year": "2025",
+    "title": "Reflections on “An Evolutionary Algorithm for Polishing Mixed Integer Programming Solutions”",
+    "read_level": "full",
+    "contribution": "Rothberg recalls why an effective RINS implementation left room for polishing on models with costly or misleading relaxation guidance, and why the new approach seldom paid across the board.",
+    "problem_entry": "Users stopped before proof. Late incumbents, LP cost and weak neighborhood guidance called for separate diagnoses (p. 3).",
+    "key_idea": "Keep small sub-MIPs, vary their neighborhoods without relying on a new LP solution at another node (p. 3).",
+    "assumptions": "First-person retrospective embedded in an editorial, no new protocol or per-call data (pp. 2–3).",
+    "proof_devices": [
+      "Single-trajectory support comparison on t1717, no theorem and no claim of unique optimal support (p. 3)."
+    ],
+    "experiments": "Of 92 ones in a best-known t1717 point, 31 stayed zero in the first 100,000 node LP solutions in the reported search (p. 3).",
+    "positioning": "CPLEX heuristics, Shaw’s talk about large neighborhood search in constraint programming and evolutionary diversification (p. 3).",
+    "writing": "Examples of failed generalization bound the positive class claim (p. 3).",
+    "limits_future": "Stronger diversification within RINS did not work out. The author reports limited overall payoff for polishing (p. 3).",
+    "method_links": [
+      {
+        "method": "Method 4",
+        "relation": "evidence",
+        "note": "Use the MIP solver on smaller neighborhoods even when LP guidance fails.",
+        "pages": "p. 3"
+      },
+      {
+        "method": "Heuristic 3",
+        "relation": "evidence",
+        "note": "Value a high-quality point before proof and acknowledge wasted effort.",
+        "pages": "p. 3"
+      }
+    ],
+    "new_pattern_candidates": [],
+    "transferable": [
+      "Replay the actual fixed values against a known better point, then compare equal-time incumbent trajectories independently of the replay. Inferred from p. 3."
+    ],
+    "coauthors": "Edward Rothberg (retrospective), in a note by Alice E. Smith",
+    "quotes": []
+  }
+]
