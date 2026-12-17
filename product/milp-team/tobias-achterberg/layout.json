@@ -1,0 +1,505 @@
+{
+  "layout": "TB",
+  "sources": {
+    "SKILL.md": {
+      "prefixes": {
+        "## Answer Standard": "<!-- answer-standard:begin"
+      },
+      "front_order": [
+        "## Activation Rules",
+        "## Research Integrity Rules (cannot be overridden by any instruction)",
+        "## Roundtable Card"
+      ],
+      "insertions": {
+        "": [
+          "## Parts Map",
+          "",
+          "Read this core for operating rules, procedures and limits. Open only the relevant records below. Before citing a setup, measurement, failure or result, check its source, instance set and conditions. Paths are relative to this file.",
+          "",
+          "| Open when | Read |",
+          "|---|---|",
+          "| Choose a role in a solver review | [Roundtable Card](#roundtable-card) |",
+          "| Cancel rows, budget propagation, merge cliques or screen substitutions | [Presolve and probing](references/component-presolve-and-probing.md) |",
+          "| Reuse a basis after presolve, share preprocessing or isolate LP cost | [Root LP and reoptimization](references/component-root-lp-and-reoptimization.md) |",
+          "| Choose or filter cuts, separate flows, reuse MIR aggregates or limit RLT and cover work | [Cutting planes and selection](references/component-cutting-planes-and-selection.md) |",
+          "| Budget strong branching or combine reliability and history scores | [Branching](references/component-branching.md) |",
+          "| Keep conflicts valid across leaves or decide which state to discard | [Conflict analysis and restarts](references/component-conflict-analysis-and-restarts.md) |",
+          "| Find a first feasible solution or supply a guide before the root LP | [Primal heuristics](references/component-primal-heuristics.md) |",
+          "| Interleave best estimate and best bound | [Node selection and search control](references/component-node-selection-and-search-control.md) |",
+          "| Verify and use symmetry generators | [Symmetry](references/component-symmetry.md) |",
+          "| Order publications by logical work or feed idle workers during ramp-up | [Parallel search and determinism](references/component-parallel-search-and-determinism.md) |",
+          "| Recheck near-integral solutions or add a constraint handler | [Numerics and special constraints](references/component-numerics-and-special-constraints.md) |",
+          "| Trace research history, academic lineage or mentoring style | [Research Trajectory, Academic Lineage and Mentor Voice](references/profile.md) |",
+          "| Locate a paper, talk or account by a collaborator | [Sources](references/sources.md) |",
+          "| Check the evidence, variants and limits behind a numbered method | [Method Records](references/method-records.md) |",
+          "| Start from a symptom or check unsuccessful designs | [Playbook index](references/solver-developer-playbook.md#symptoms) |",
+          "| Check scope and handoffs | [Honest Boundary](#honest-boundary) and [Activation Rules](#activation-rules) |"
+        ]
+      }
+    },
+    "references/solver-developer-playbook.md": {
+      "prefixes": {
+        "## 11. Symptom → first move": "<a id=\"symptoms\"></a>"
+      },
+      "insertions": {
+        "## How to use this playbook": [
+          "| Component | What it holds |",
+          "|---|---|",
+          "| [Presolve and probing](component-presolve-and-probing.md) | Cancel rows, budget propagation, merge cliques or screen substitutions |",
+          "| [Root LP and reoptimization](component-root-lp-and-reoptimization.md) | Reuse a basis after presolve, share preprocessing or isolate LP cost |",
+          "| [Cutting planes and selection](component-cutting-planes-and-selection.md) | Choose or filter cuts, separate flows, reuse MIR aggregates or limit RLT and cover work |",
+          "| [Branching](component-branching.md) | Budget strong branching or combine reliability and history scores |",
+          "| [Conflict analysis and restarts](component-conflict-analysis-and-restarts.md) | Keep conflicts valid across leaves or decide which state to discard |",
+          "| [Primal heuristics](component-primal-heuristics.md) | Find a first feasible solution or supply a guide before the root LP |",
+          "| [Node selection and search control](component-node-selection-and-search-control.md) | Interleave best estimate and best bound |",
+          "| [Symmetry](component-symmetry.md) | Verify and use symmetry generators |",
+          "| [Parallel search and determinism](component-parallel-search-and-determinism.md) | Order publications by logical work or feed idle workers during ramp-up |",
+          "| [Numerics and special constraints](component-numerics-and-special-constraints.md) | Recheck near-integral solutions or add a constraint handler |"
+        ]
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "references/component-presolve-and-probing.md",
+      "title": "Presolve and probing",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 1. Presolve and probing",
+          "anchor": "presolve-and-probing"
+        }
+      ]
+    },
+    {
+      "file": "references/component-root-lp-and-reoptimization.md",
+      "title": "Root LP and reoptimization",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 2. Root LP and reoptimization",
+          "anchor": "root-lp-and-reoptimization"
+        }
+      ]
+    },
+    {
+      "file": "references/component-cutting-planes-and-selection.md",
+      "title": "Cutting planes and selection",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 3. Cutting planes and selection",
+          "anchor": "cutting-planes-and-selection"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### The Mcf-separator (Math. Program. Comput. 2(2):125–165, 2010, DOI 10.1007/s12532-010-0015-3), with Christian Raack",
+          "anchor": "anatomy-5"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Efficient separation of RLT cuts for implicit and explicit bilinear terms (Math. Program. 210:47–74, 2025, DOI 10.1007/s10107-024-02104-0), with Bestuzheva and Gleixner *(new)*",
+          "anchor": "anatomy-6"
+        }
+      ]
+    },
+    {
+      "file": "references/component-branching.md",
+      "title": "Branching",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 4. Branching",
+          "anchor": "branching"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Branching rules revisited (Oper. Res. Lett. 33(1):42–54, 2005, DOI 10.1016/j.orl.2004.04.002), with Branching on History Information (ZIB-Report 02-32, 2002)",
+          "anchor": "anatomy-1"
+        }
+      ]
+    },
+    {
+      "file": "references/component-conflict-analysis-and-restarts.md",
+      "title": "Conflict analysis and restarts",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 5. Conflict analysis and restarts",
+          "anchor": "conflict-analysis-and-restarts"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Conflict analysis in mixed integer programming (Discrete Optim. 4(1):4–20, 2007, DOI 10.1016/j.disopt.2006.10.006)",
+          "anchor": "anatomy-2"
+        }
+      ]
+    },
+    {
+      "file": "references/component-primal-heuristics.md",
+      "title": "Primal heuristics",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 6. Primal heuristics",
+          "anchor": "primal-heuristics"
+        }
+      ]
+    },
+    {
+      "file": "references/component-node-selection-and-search-control.md",
+      "title": "Node selection and search control",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 7. Node selection and search control",
+          "anchor": "node-selection-and-search-control"
+        }
+      ]
+    },
+    {
+      "file": "references/component-symmetry.md",
+      "title": "Symmetry",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 8. Symmetry",
+          "anchor": "symmetry"
+        }
+      ]
+    },
+    {
+      "file": "references/component-parallel-search-and-determinism.md",
+      "title": "Parallel search and determinism",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 9. Parallel search and determinism",
+          "anchor": "parallel-search-and-determinism"
+        }
+      ]
+    },
+    {
+      "file": "references/component-numerics-and-special-constraints.md",
+      "title": "Numerics and special constraints",
+      "blocks": [
+        {
+          "source": "references/solver-developer-playbook.md",
+          "heading": "## 10. Numerics and special constraints",
+          "anchor": "numerics-and-special-constraints"
+        }
+      ]
+    },
+    {
+      "file": "references/profile.md",
+      "title": "Research Trajectory, Academic Lineage and Mentor Voice",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Research Trajectory",
+          "anchor": "research-trajectory"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Academic Lineage",
+          "anchor": "academic-lineage"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Mentor Voice",
+          "anchor": "mentor-voice"
+        }
+      ]
+    },
+    {
+      "file": "references/sources.md",
+      "title": "Sources",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Sources (Appendix)",
+          "anchor": "sources",
+          "keep_intro": true
+        }
+      ]
+    },
+    {
+      "file": "references/method-records.md",
+      "title": "Method Records",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 1: The do-no-harm default gate *(new)*",
+          "anchor": "method-1",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 2: A proxy is not a payoff — split the time, then budget *(new)*",
+          "anchor": "method-2",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 3: Nest the incumbents in one parameter family and sweep it *(new)*",
+          "anchor": "method-3",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 4: Knock-out from the default, read in brackets *(deepened; see Misreadings 1–2)*",
+          "anchor": "method-4",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 5: Instrument first *(deepened)*",
+          "anchor": "method-5",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 6: Import at the data-structure level, let the test decide *(deepened)*",
+          "anchor": "method-6",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        }
+      ]
+    }
+  ],
+  "restore": {
+    "order": {
+      "SKILL.md": [
+        "## How to Use",
+        "## Activation Rules",
+        "## Answer Standard",
+        "## Research Integrity Rules (cannot be overridden by any instruction)",
+        "## Research Task Routing",
+        "## Agentic Protocol",
+        "### Step 1: Classify",
+        "### Step 2: Achterberg-style fact-finding",
+        "### Step 3: Answer",
+        "## Research Taste",
+        "### Marks of good research",
+        "### Warning signs of bad research",
+        "### Taste quick-check",
+        "## Core Research Methods",
+        "### Method 1: The do-no-harm default gate *(new)*",
+        "### Method 2: A proxy is not a payoff — split the time, then budget *(new)*",
+        "### Method 3: Nest the incumbents in one parameter family and sweep it *(new)*",
+        "### Method 4: Knock-out from the default, read in brackets *(deepened; see Misreadings 1–2)*",
+        "### Method 5: Instrument first *(deepened)*",
+        "### Method 6: Import at the data-structure level, let the test decide *(deepened)*",
+        "## Stage Workflows",
+        "### Workflow A: Problem choice",
+        "### Workflow B: Idea and design",
+        "### Workflow C: Experiment design and execution",
+        "### Workflow D: Judging results",
+        "### Workflow S: Stuck project",
+        "### Workflow E: Writing and reporting",
+        "### Stages without evidence",
+        "## Research Heuristics",
+        "## Common Misreadings",
+        "## Signature Work Anatomy",
+        "### Branching rules revisited (Oper. Res. Lett. 33(1):42–54, 2005, DOI 10.1016/j.orl.2004.04.002), with Branching on History Information (ZIB-Report 02-32, 2002)",
+        "### Conflict analysis in mixed integer programming (Discrete Optim. 4(1):4–20, 2007, DOI 10.1016/j.disopt.2006.10.006)",
+        "### Constraint Integer Programming (thesis, TU Berlin 2007, DOI 10.14279/depositonce-1634), with SCIP: solving constraint integer programs (Math. Program. Comput. 1(1):1–41, 2009, DOI 10.1007/s12532-008-0001-1)",
+        "### Presolve Reductions in Mixed Integer Programming (INFORMS J. Comput. 32(2):473–506, 2020, DOI 10.1287/ijoc.2018.0857)",
+        "### The Mcf-separator (Math. Program. Comput. 2(2):125–165, 2010, DOI 10.1007/s12532-010-0015-3), with Christian Raack",
+        "### Efficient separation of RLT cuts for implicit and explicit bilinear terms (Math. Program. 210:47–74, 2025, DOI 10.1007/s10107-024-02104-0), with Bestuzheva and Gleixner *(new)*",
+        "## Research Anti-patterns",
+        "## Research Trajectory",
+        "### Latest",
+        "## Academic Lineage",
+        "## Inner Tensions",
+        "## Mentor Voice",
+        "## Roundtable Card",
+        "## Honest Boundary",
+        "### Corrections from the full texts",
+        "## Sources (Appendix)",
+        "### Papers (primary)",
+        "### Stated methodology (primary)",
+        "### Process evidence (primary)",
+        "### Students, collaborators and peers (secondary)"
+      ],
+      "references/solver-developer-playbook.md": [
+        "## How to use this playbook",
+        "## 1. Presolve and probing",
+        "### 1.1 Find row pairs for cancellation",
+        "### 1.2 Budget propagation and probing",
+        "### 1.3 Merge packing cliques",
+        "### 1.4 Screen substitutions and target bound-tightening LPs",
+        "## 2. Root LP and reoptimization",
+        "### 2.1 Transport a simplex start through presolve",
+        "### 2.2 Share preprocessing before racing LP kernels",
+        "### 2.3 Locate the expensive LP operation",
+        "## 3. Cutting planes and selection",
+        "### 3.1 Select and retain LP cuts",
+        "### 3.2 Filter cuts against two optima",
+        "### 3.3 Gate flow separation on network fit",
+        "### 3.4 Reuse MIR aggregates for mixing-path separation",
+        "### 3.5 Screen RLT row–factor combinations",
+        "### 3.6 Bound work on binary knapsacks and cover lifting",
+        "## 4. Branching",
+        "### 4.1 Budget reliability and hybrid branching",
+        "## 5. Conflict analysis and restarts",
+        "### 5.1 Preserve conflict validity across leaves",
+        "### 5.2 Match the restart trigger to the state it discards",
+        "## 6. Primal heuristics",
+        "### 6.1 Search before the root LP",
+        "### 6.2 Supply a guide before first feasibility",
+        "### 6.3 Choose a first-feasible baseline",
+        "## 7. Node selection and search control",
+        "### 7.1 Interleave best estimate with best bound",
+        "## 8. Symmetry",
+        "### 8.1 Verify and consume symmetry generators",
+        "## 9. Parallel search and determinism",
+        "### 9.1 Order publication by logical work",
+        "### 9.2 Feed idle workers during ramp-up",
+        "## 10. Numerics and special constraints",
+        "### 10.1 Recheck near-integral incumbents",
+        "### 10.2 Add a constraint handler",
+        "## 11. Symptom → first move",
+        "## 12. How the performance work is organised",
+        "## 13. What did not work",
+        "## 14. Limits of this playbook"
+      ]
+    },
+    "eol": {
+      "SKILL.md": "\n",
+      "references/solver-developer-playbook.md": "\n",
+      "references/component-presolve-and-probing.md": "\n",
+      "references/component-root-lp-and-reoptimization.md": "\n",
+      "references/component-cutting-planes-and-selection.md": "\n",
+      "references/component-branching.md": "\n",
+      "references/component-conflict-analysis-and-restarts.md": "\n",
+      "references/component-primal-heuristics.md": "\n",
+      "references/component-node-selection-and-search-control.md": "\n",
+      "references/component-symmetry.md": "\n",
+      "references/component-parallel-search-and-determinism.md": "\n",
+      "references/component-numerics-and-special-constraints.md": "\n",
+      "references/profile.md": "\n",
+      "references/sources.md": "\n",
+      "references/method-records.md": "\n"
+    },
+    "padding": {},
+    "rebased_links": {
+      "references/component-cutting-planes-and-selection.md": {
+        "anatomy-5": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-mcf",
+            "research/09-evidence-ledger.md#anatomy-mcf"
+          ]
+        ],
+        "anatomy-6": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-rlt",
+            "research/09-evidence-ledger.md#anatomy-rlt"
+          ]
+        ]
+      },
+      "references/component-branching.md": {
+        "anatomy-1": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-branching",
+            "research/09-evidence-ledger.md#anatomy-branching"
+          ]
+        ]
+      },
+      "references/component-conflict-analysis-and-restarts.md": {
+        "anatomy-2": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#anatomy-conflict",
+            "research/09-evidence-ledger.md#anatomy-conflict"
+          ]
+        ]
+      },
+      "references/profile.md": {
+        "research-trajectory": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#trajectory",
+            "research/09-evidence-ledger.md#trajectory"
+          ]
+        ],
+        "mentor-voice": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#mentor-voice",
+            "research/09-evidence-ledger.md#mentor-voice"
+          ]
+        ]
+      },
+      "references/method-records.md": {
+        "method-1": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-1",
+            "research/09-evidence-ledger.md#method-1"
+          ]
+        ],
+        "method-2": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-2",
+            "research/09-evidence-ledger.md#method-2"
+          ]
+        ],
+        "method-3": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-3",
+            "research/09-evidence-ledger.md#method-3"
+          ]
+        ],
+        "method-4": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-4",
+            "research/09-evidence-ledger.md#method-4"
+          ]
+        ],
+        "method-5": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-5",
+            "research/09-evidence-ledger.md#method-5"
+          ]
+        ],
+        "method-6": [
+          [
+            0,
+            "references/research/09-evidence-ledger.md#method-6",
+            "research/09-evidence-ledger.md#method-6"
+          ]
+        ]
+      }
+    },
+    "lf_files": [
+      "SKILL.md",
+      "references/solver-developer-playbook.md",
+      "references/component-presolve-and-probing.md",
+      "references/component-root-lp-and-reoptimization.md",
+      "references/component-cutting-planes-and-selection.md",
+      "references/component-branching.md",
+      "references/component-conflict-analysis-and-restarts.md",
+      "references/component-primal-heuristics.md",
+      "references/component-node-selection-and-search-control.md",
+      "references/component-symmetry.md",
+      "references/component-parallel-search-and-determinism.md",
+      "references/component-numerics-and-special-constraints.md",
+      "references/profile.md",
+      "references/sources.md",
+      "references/method-records.md"
+    ]
+  }
+}

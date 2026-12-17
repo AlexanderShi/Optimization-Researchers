@@ -1,5 +1,13 @@
 # 蒸馏记录
 
+## 2026-12-16 (45) · 研究技能的选择、分文件和导出
+
+- 本次调整使用入口，未新增研究结论或重跑蒸馏。Codex 和 Claude Code 共用选用规则，蒸馏说明移到项目技能的 `references/maintenance.md`。中英文首页按问题列出总入口、圆桌和封闭语料技能。
+- `product/` 下 42 个描述按 `check_triggers.description` 统计，从 35,177 字符降到 16,813 字符。逐个对比 `8661dd7`，原触发短语全部保留。MILP 开发圆桌的成员说明和首次声明改为只让已有技能的三人入座。未改研究者方法、证据或回答标准。
+- Bertsimas 与 Achterberg 用 `skill_layout.py migrate` 分文件，随后精简 Parts Map。按 `answer_standard.py --words`，两人的入口分别从 13,001 降到 10,412 预算词、12,157 降到 9,655 预算词。重新合并后，两份 SKILL.md 除头部描述外的正文及 Achterberg 整份手册与原提交逐字节一致。两人分别有 4 和 13 个分文件，15 和 24 个指针通过检查。Achterberg 的 c3-01 卡片原有两个未入库 PDF 链接，仍需本地全文。
+- `scripts/skills.py` 从现有入口和 team.json 解析成员、客座、代表团和总入口依赖。五项 `scripts/test_skills.py` 测试通过。临时导出的 44 个技能与两个仓库入口均通过 skill-creator 的 quick_validate。完整包按 `check_links.py --strict` 的默认排除范围检查 529 个文件，0 断链。另测 Powell、Bertsimas、MILP 圆桌和非线性圆桌独立包，均为 0 断链。
+- `check_triggers.py` 默认范围内 259 个短语无冲突，`answer_standard.py --check` 44 个通过。七组 team_check 中六组通过，MILP 开发组仍有 Perregaard 和 Berthold 两个 T0 脚手架引起的四项失败。两份封闭语料的机械检查均无错误，DFO 有 7 条警告，NLP 有 4 条。未在新客户端会话中测试自动选取，也未做回答质量盲测。
+
 ## 2026-12-07 (44) · kit：skill 满了按结构分配（status / migrate / split / refresh），工作流提示不再为字数删内容
 
 - 用户问「现在Skill满了会自动翻页吗」，答案是还不会（读的时候靠模型自己翻页；写的时候只有规则文档，工作流提示仍是旧的），用户说「现在做吧」。分支 `layout-workflows`（worktree `../Optimization-Researchers-layout-kit`），从 PR 18、19 合入后的 main `c4a26a4` 开出。全部由 Codex gpt-6.2-sol（xhigh，Fast 档）实施，主会话写契约、调度、本机实测。

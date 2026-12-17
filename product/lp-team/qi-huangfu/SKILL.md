@@ -1,7 +1,8 @@
 ---
 name: qi-huangfu
 description: |
-  Qi Huangfu's research craft in dual revised simplex solver engineering, distilled from his 2013 PhD thesis, his papers with J. A. J. Hall (2011–2018), the hsol code that became the simplex core of HiGHS, a 2014 FICO blog post and two talks. Use it to screen, design, evaluate or debug work on a sparse simplex LP solver, such as a parallel dual simplex, a basis-factorization update, pricing under hyper-sparsity or a benchmark protocol, and to judge whether a reported speed-up is real. Triggers: "Huangfu lens", "how would Huangfu approach this", "use Huangfu's method", "Huangfu.skill". Also loaded by lp-roundtable. Not for general questions.
+  Apply Qi Huangfu’s parallel dual revised simplex methods to sparse LP pricing, basis updates and speedup tests. 对偶单纯形法、超稀疏计算、并行扩展。
+  Triggers: "Huangfu lens", "how would Huangfu approach this", "use Huangfu's method", "Huangfu.skill". Not for general questions.
 type: research-craft
 researched: 2026-10-27
 ---

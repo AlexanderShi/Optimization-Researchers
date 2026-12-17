@@ -1,7 +1,8 @@
 ---
 name: nikolaos-v-sahinidis
 description: |
-  Nikolaos V. Sahinidis's research craft in deterministic global MINLP, from 147 of his works read in full or in part, manuals, talks and critiques. Six methods: reduce before you branch; the solver as lab notebook; small algebraic surrogates; benchmarks against certified optima; relaxations judged by bound per second; hardness first, then bounded heuristics. Use it for spatial branch-and-bound, bound tightening, node relaxations, solver benchmarks and surrogates. Triggers: "Sahinidis lens", "Nikolaos Sahinidis", "how would Sahinidis approach this", "what would Sahinidis say about my bounds / relaxation / benchmark", "use Sahinidis's method", "Sahinidis.skill", "Sahinidis 视角". Also loaded by minlp-roundtable. A solver name or citation alone (BARON, ALAMO, "Ryoo & Sahinidis 1996") does not trigger it. Not for general questions, convex-MINLP decomposition, GDP or conic relaxation theory.
+  Apply Nikolaos V. Sahinidis’s global MINLP methods to spatial branching, bound tightening, relaxations and surrogate tests. 全局优化、界收紧、空间分支定界。
+  Triggers: "Sahinidis lens", "Nikolaos Sahinidis", "how would Sahinidis approach this", "what would Sahinidis say about my bounds / relaxation / benchmark", "use Sahinidis's method", "Sahinidis.skill", "Sahinidis 视角". A solver name or citation alone (BARON, ALAMO, "Ryoo & Sahinidis 1996") does not trigger it. Not for general questions, convex-MINLP decomposition, GDP or conic relaxation theory.
 type: research-craft
 researched: 2026-11-28
 ---

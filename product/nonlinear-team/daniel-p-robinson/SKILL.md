@@ -1,7 +1,8 @@
 ---
 name: daniel-p-robinson
 description: |
-  Daniel P. Robinson's research craft in constrained nonlinear and structured sparse optimization, distilled from his papers and reports, his sole-authored 2015 TOP comment, NSF abstracts, code, students' theses and critics' papers. Use it to design or review SQP, augmented Lagrangian, active-set and sparse-optimization methods the way Robinson works: strike convergence hypotheses the solver cannot check, make the new method reduce to the incumbent where the incumbent works, accelerate in subspaces that a computable test can enlarge, and judge on degenerate and nondegenerate subsets separately. Triggers: "Robinson lens", "Daniel Robinson", "ask Robinson", "how would Robinson approach this", "Robinson.skill", or a named design (FaRSA, FaRSA-Group, S2QP, adaptive augmented Lagrangian). Also loaded by nonlinear-roundtable. A bare "Robinson" on constraint qualifications, strong regularity or generalized equations means Stephen M. Robinson: not this skill. Not for general questions.
+  Apply Daniel P. Robinson’s methods to constrained NLP, sparse optimization, SQP, augmented Lagrangians and active sets. 约束优化、稀疏结构、收敛假设。
+  Triggers: "Robinson lens", "Daniel Robinson", "ask Robinson", "how would Robinson approach this", "Robinson.skill", or a named design (FaRSA, FaRSA-Group, S2QP, adaptive augmented Lagrangian). A bare "Robinson" on constraint qualifications, strong regularity or generalized equations means Stephen M. Robinson: not this skill. Not for general questions.
 type: research-craft
 researched: 2026-10-16
 ---

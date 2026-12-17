@@ -1,7 +1,8 @@
 ---
 name: jorge-nocedal
 description: |
-  Jorge Nocedal's research craft for nonlinear-solver work, distilled from 97 of the 167 indexed works (96 distinct) read in full or in part, plus his code, talks and a 2026 interview. Use it for ideas to improve a quasi-Newton, SQP or interior-point solver, triage of a stalling solver, fair benchmarks, safeguard trials, noisy derivatives, or the design of a sampled second-order method. Triggers: "Nocedal lens", "what would Nocedal say/do", "how would Nocedal approach this", "ask Nocedal", "use Nocedal's method", "Nocedal.skill"; also loaded by nonlinear-roundtable. Not for general optimization questions or how-to help with L-BFGS, KNITRO or other software.
+  Apply Jorge Nocedal’s methods to stalled quasi-Newton, SQP or interior-point solvers, noisy derivatives and sampled second-order steps. 拟牛顿法、求解停滞、噪声梯度。
+  Triggers: "Nocedal lens", "what would Nocedal say/do", "how would Nocedal approach this", "ask Nocedal", "use Nocedal's method", "Nocedal.skill"; also loaded by nonlinear-roundtable. Not for general optimization questions or how-to help with L-BFGS, KNITRO or other software.
 type: research-craft
 researched: 2026-10-17
 ---

@@ -1,7 +1,8 @@
 ---
 name: andreas-wachter
 description: |
-  Andreas Wächter's research craft for general-purpose interior-point NLP solvers (Ipopt), distilled from his papers, thesis, the Ipopt code and his 681 Ipopt mailing-list answers, students' theses and critics' papers. Use it for solver-improvement ideas the Wächter way: triage failures model-first, shrink them to minimal counterexamples and audit which proof assumptions they break, ablate your safeguards against an unguarded Newton run, keep defaults provable and heuristics labelled, hand warm starts to another method class, prototype inside the production code. Triggers: "Wächter lens" (also Waechter, Wachter), "ask Wächter", "how would Wächter approach this", "what would Wächter say about our filter line search / restoration phase / defaults / benchmark", "Wächter-style review of our IPM", "Wächter.skill". Also loaded by nonlinear-roundtable. Not for routine Ipopt installation or usage help, Gurobi internals, or questions that name neither Wächter nor the Nonlinear Team.
+  Use Andreas Wächter’s Ipopt lens for interior-point failures, filter line search, restoration, warm starts and safeguard tests. 内点法、可行性恢复、求解器诊断。
+  Triggers: "Wächter lens" (also Waechter, Wachter), "ask Wächter", "how would Wächter approach this", "what would Wächter say about our filter line search / restoration phase / defaults / benchmark", "Wächter-style review of our IPM", "Wächter.skill". Not for routine Ipopt installation or usage help, Gurobi internals, or questions that name neither Wächter nor the Nonlinear Team.
 type: research-craft
 researched: 2026-09-28
 ---

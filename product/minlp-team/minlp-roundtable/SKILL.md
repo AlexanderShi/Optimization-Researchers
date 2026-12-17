@@ -1,12 +1,8 @@
 ---
 name: minlp-roundtable
 description: |
-  Personal research team for mixed-integer nonlinear programming (MINLP), including nonconvex MIQCQP. Runs the research-craft skills of Ignacio E. Grossmann, Sven Leyffer, Nikolaos V. Sahinidis, Ruth Misener, Samuel Burer, Santanu S. Dey as separate agents
-  that discuss the user's disjunctive model to formulate, convex MINLP to solve, nonconvex model to certify globally, quadratic core to relax, or solver component or benchmark to judge,
-  with the user in the loop at every round, and converge on a concrete plan (formulation and bounds; algorithm, solver, version and options; what the answer certifies; relaxations and cuts; baselines and test set; fallback).
-  Triggers: "MINLP roundtable", "convene the MINLP roundtable", "minlp-roundtable", "MINLP 圆桌", or the roundtable chosen
-  when optimization-lead asks about an MINLP Team question.
-  Not for solver usage help, pure MILP (milp-roundtable), NLP solver internals (nonlinear-roundtable) or blackbox optimization (dfo-roundtable).
+  Convene a user-led mixed-integer nonlinear programming (MINLP) panel on global bounds, disjunctive models, decomposition, nonconvex MIQCQP and solver tests. 混合整数非线性规划、全局优化、松弛。
+  Triggers: "MINLP roundtable", "convene the MINLP roundtable", "minlp-roundtable", "MINLP 圆桌", or the roundtable chosen when optimization-lead asks about an MINLP Team question. Not for solver usage help, pure MILP (milp-roundtable), NLP solver internals (nonlinear-roundtable) or blackbox optimization (dfo-roundtable).
 type: roundtable
 ---
 

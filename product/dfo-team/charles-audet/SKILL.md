@@ -1,7 +1,8 @@
 ---
 name: charles-audet
 description: |
-  Audet's DFO/blackbox research craft: treat expensive, noisy, crash-prone simulations as blackboxes; classify every output (unrelaxable / relaxable / hidden constraint) and every categorical input before choosing an algorithm; keep a free Search step for speed and a rigid Poll step for guarantees (GPS/MADS, NOMAD); when a variant changes the Poll or mesh, re-prove the old method as an instance of the new framework, and bound guarantees with counterexamples; benchmark on evaluation budgets and real engineering blackboxes. Triggers: "Audet lens", "how would Audet approach this", "use Audet's method", "Audet.skill". Also loaded by dfo-roundtable. Not for general questions.
+  Apply Charles Audet’s MADS and NOMAD approach to noisy simulations, hidden constraints, crashes and categorical variables. 黑盒优化、仿真失败、混合变量。
+  Triggers: "Audet lens", "how would Audet approach this", "use Audet's method", "Audet.skill". Not for general questions.
 type: research-craft
 researched: 2026-09-27
 ---

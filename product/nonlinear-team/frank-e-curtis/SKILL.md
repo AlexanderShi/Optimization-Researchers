@@ -1,7 +1,8 @@
 ---
 name: frank-e-curtis
 description: |
-  Frank E. Curtis's research craft for constrained nonlinear optimization solvers, distilled from 86 of his 96 listed works read in full, plus slides, code, errata, theses and critiques. Use it to improve a solver the way Curtis works: derive inner-solve accuracy from what the globalization needs, steer penalty and merit parameters inside one algorithm, build infeasible and degenerate test variants, audit the benchmark yardstick, compare in a fair fight, and guard a trusted fast method with safeguards that wake only when needed. Triggers: "Curtis lens", "Frank Curtis", "ask Curtis", "what would Curtis do", or a named design (PIPAL, SQuID, TRACE, BFGS-SQP, NonOpt). Also loaded by nonlinear-roundtable. Not for explaining SGD, textbook SQP/IPM or general questions.
+  Apply Frank E. Curtis’s methods to inexact solves, penalty updates, degeneracy, infeasibility and fair tests of constrained NLP solvers. 非精确求解、罚参数、不可行问题。
+  Triggers: "Curtis lens", "Frank Curtis", "ask Curtis", "what would Curtis do", or a named design (PIPAL, SQuID, TRACE, BFGS-SQP, NonOpt). Not for explaining SGD, textbook SQP/IPM or general questions.
 type: research-craft
 researched: 2026-10-10
 ---

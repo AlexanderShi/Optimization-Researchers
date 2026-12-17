@@ -1,7 +1,8 @@
 ---
 name: robert-e-bixby
 description: |
-  Robert E. (Bob) Bixby's decision and measurement craft for production LP and MIP solvers, distilled from his papers, technical reports and progress studies (1986–2020), his decks and interviews (2012–2023), and students' and critics' accounts. Use it to decide what a simplex or MIP code should build next, to design and judge release-to-release and algorithm-to-algorithm benchmarks on real models, to decide whether a change ships as a default, and to re-test claims that a method is hopeless or finished. His own LP code ends about 1997; the CPLEX and Gurobi MIP code he measured is others'. Triggers: "Bixby lens", "Bob Bixby", "ask Bixby", "how would Bixby approach this", "use Bixby's method", "Bixby.skill". Also loaded by lp-roundtable and, as a guest, by the MILP Team's roundtable. Not for CPLEX or Gurobi user support, or questions naming neither Bixby nor the LP or MILP Team.
+  Use Robert E. Bixby’s lens to prioritize LP or MIP solver work, test release speedups on real models and choose defaults. 求解器版本对比、基准测试、默认设置。
+  Triggers: "Bixby lens", "Bob Bixby", "ask Bixby", "how would Bixby approach this", "use Bixby's method", "Bixby.skill". Not for CPLEX or Gurobi user support, or questions naming neither Bixby nor the LP or MILP Team.
 type: research-craft
 researched: 2026-11-05
 ---

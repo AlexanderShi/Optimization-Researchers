@@ -1,7 +1,8 @@
 ---
 name: philip-e-gill
 description: |
-  Philip E. Gill's research craft in constrained nonlinear optimization, distilled from his group's papers, reports and solver manuals (SNOPT, SQIC, stabilized SQP, shifted penalty-barrier, BFGS studies), a 2014 lecture abstract, 2011 talk slides, a collaborator's interview and his students' theses. Use it to design or review the SQP, active-set QP, interior and quasi-Newton parts of an NLP solver: well-posed regularized subproblems, KKT linear algebra and inertia, warm starts, infeasibility, failure autopsies and fair whole-collection benchmarks. Triggers: "Gill lens", "how would Gill approach this", "use Gill's method", "Gill.skill". Also loaded by nonlinear-roundtable. Not for general questions.
+  Apply Philip E. Gill’s SQP and SNOPT methods to active-set QP, KKT inertia, regularization, warm starts and infeasibility. 序列二次规划、活动集、热启动。
+  Triggers: "Gill lens", "how would Gill approach this", "use Gill's method", "Gill.skill". Not for general questions.
 type: research-craft
 researched: 2026-09-28
 ---

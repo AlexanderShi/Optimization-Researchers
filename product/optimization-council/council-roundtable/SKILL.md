@@ -1,9 +1,8 @@
 ---
 name: council-roundtable
 description: |
-  Optimization Council: the Bertsimas lens (Dimitris Bertsimas, MIT) convenes and leads the members of the LP, NLP, DFO, MINLP and MILP teams, run as separate agents, on a problem or research agenda that spans optimization domains (LO, IO, RO, CP, SD, ML, DA, HS, AP). The lead frames the problem by domain (in agenda mode it also proposes the items and their seats), opens each item, answers the delegates' challenges and drafts the plan (formulation and class, solver and version, uncertainty or data model, evaluation protocol with deciding tests, fallback); the user chairs at every checkpoint.
-  Triggers: "Optimization Council", "convene the council", "council-roundtable", "cross-team discussion", "让 Bertsimas 主持跨队讨论". Usually convened through optimization-lead.
-  Not for a question inside one team's solver internals (use that team's roundtable or member skill), for one researcher's lens alone, or for Dimitri P. Bertsekas.
+  Convene a user-chaired cross-team debate led by the Bertsimas lens. Compare LP, MILP, NLP, DFO and MINLP proposals and agree on tests for a problem or research agenda. 优化理事会、跨队讨论、研究议程。
+  Triggers: "Optimization Council", "convene the council", "council-roundtable", "cross-team discussion", "让 Bertsimas 主持跨队讨论". Usually convened through optimization-lead. Not for a question inside one team's solver internals (use that team's roundtable or member skill), for one researcher's lens alone, or for Dimitri P. Bertsekas.
 type: roundtable
 ---
 

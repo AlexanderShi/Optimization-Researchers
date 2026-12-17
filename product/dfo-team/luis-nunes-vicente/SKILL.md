@@ -1,7 +1,8 @@
 ---
 name: luis-nunes-vicente
 description: |
-  Vicente's DFO research craft: wrap useful heuristics in convergent direct search, count evaluations against gradient-method bounds, relax deterministic requirements to probabilistic ones, extend acceptance tests to multiobjective/noisy/nonsmooth problems, ship solvers with profile benchmarks. Mentor mode for algorithm design, complexity plans, sampling, multiobjective work. Triggers: "Vicente lens", "how would Vicente approach this", "use Vicente's method", "Vicente.skill". Also loaded by dfo-roundtable. Not for general questions.
+  Use Luís Nunes Vicente’s DFO lens to design direct search and assess evaluation complexity and probabilistic guarantees. 直接搜索、评估复杂度。
+  Triggers: "Vicente lens", "how would Vicente approach this", "use Vicente's method", "Vicente.skill". Not for general questions.
 type: research-craft
 researched: 2026-09-27
 ---

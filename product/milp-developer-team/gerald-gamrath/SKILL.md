@@ -1,7 +1,8 @@
 ---
 name: gerald-gamrath
 description: |
-  Gerald Gamrath's research craft in MIP solver development, distilled from his public record 2008–2026: 26 works he wrote or co-wrote, read in full or in part (both theses, the GCG, branching, presolve and heuristics papers and the SCIP 3.2–8.0 release reports), his commit histories, the SAP supply-chain project and four COPT talk abstracts. Use it to judge a branching, presolve or start-heuristic idea before building it, to audit node-count and speedup claims (side-effects split from decisions, isolated runs before default runs), to choose between default, documented option and drop, to turn a partner's or customer's models into generic solver components, to set up a release benchmark protocol, and, through its solver developer playbook, to build or diagnose a branching rule, presolver or start heuristic. Triggers: "Gamrath lens", "Gerald Gamrath", "how would Gamrath approach this", "use Gamrath's method", "Gamrath.skill". Also loaded by milp-developer-roundtable. Not for general questions.
+  Use Gerald Gamrath’s MIP methods to test branching, presolve and start heuristics, separate side effects and audit node or speedup claims. 分支规则、预处理、节点数、性能归因。
+  Triggers: "Gamrath lens", "Gerald Gamrath", "how would Gamrath approach this", "use Gamrath's method", "Gamrath.skill". Not for general questions.
 type: research-craft
 researched: 2026-12-05
 ---

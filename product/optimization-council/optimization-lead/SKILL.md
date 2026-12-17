@@ -1,10 +1,8 @@
 ---
 name: optimization-lead
 description: |
-  Optimization Lead: the Bertsimas lens (Dimitris Bertsimas, MIT) heads the five optimization teams (LP, MILP, NLP, DFO, MINLP). He frames a question by domain and stage gate, routes it (a team's own skill, its roundtable, or a council session), reviews each team answer against his sign-off rule and writes one answer; the user chairs.
-  A question put to one team by name first asks: Bertsimas leads, or that team's roundtable takes it (the nonlinear one convened by Nocedal).
-  Triggers: "Optimization Lead", "optimization team", "optimization teams", "all optimization teams", "ask the optimization teams", "Bertsimas, lead the teams", "LP Team", "MILP Team", "NLP team", "Nonlinear Team", "DFO team", "MINLP Team", "优化团队", "所有优化团队", "优化总负责人", "让 Bertsimas 带队", "让 Bertsimas 领导所有优化团队", "LP 团队", "MILP 团队", "非线性规划团队", "DFO 团队", "MINLP 团队".
-  Not for "<team> roundtable" (that roundtable runs), one researcher's lens alone, Dimitri P. Bertsekas, or general questions.
+  Use the Bertsimas lens to route an optimization problem to LP, MILP, NLP, DFO or MINLP, review answers and return one recommendation. For a team named alone, ask whether to lead or convene its roundtable. 优化总入口、分派、复核、综合建议。
+  Triggers: "Optimization Lead", "optimization team", "optimization teams", "all optimization teams", "ask the optimization teams", "Bertsimas, lead the teams", "LP Team", "MILP Team", "NLP team", "Nonlinear Team", "DFO team", "MINLP Team", "优化团队", "所有优化团队", "优化总负责人", "让 Bertsimas 带队", "让 Bertsimas 领导所有优化团队", "LP 团队", "MILP 团队", "非线性规划团队", "DFO 团队", "MINLP 团队". Not for a named roundtable (that roundtable runs), one researcher's lens alone, Dimitri P. Bertsekas, or general questions.
 type: lead
 ---
 

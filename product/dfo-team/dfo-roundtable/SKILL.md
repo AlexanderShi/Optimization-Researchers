@@ -1,12 +1,8 @@
 ---
 name: dfo-roundtable
 description: |
-  Personal derivative-free optimization (DFO) team. Runs five research-craft skills — michael-powell, andrew-conn,
-  katya-scheinberg, luis-nunes-vicente, charles-audet — as separate agents that discuss the user's blackbox /
-  simulation-based optimization problem, with the user in the loop at every round, and converge on a concrete plan
-  (method, solver, settings, test protocol, fallback). Triggers: "DFO roundtable", "convene the DFO roundtable",
-  "dfo-roundtable", "DFO 圆桌", or the roundtable chosen when optimization-lead asks about a DFO team question.
-  Not for problems with usable gradients unless asked.
+  Chair a multi-agent derivative-free optimization (DFO) discussion with the user. Choose a black-box solver, evaluation budget, tests and fallback. 无导数优化、带噪仿真、方法选型。
+  Triggers: "DFO roundtable", "convene the DFO roundtable", "dfo-roundtable", "DFO 圆桌", or the roundtable chosen when optimization-lead asks about a DFO team question. Not for problems with usable gradients unless asked.
 type: roundtable
 ---
 

@@ -1,11 +1,8 @@
 ---
 name: milp-developer-roundtable
 description: |
-  Personal research team for industrial MILP solver development: what to build into a MIP solver, how, and how to know it pays. Runs the research-craft skills of Edward Rothberg, Gerald Gamrath, Michael Perregaard, Timo Berthold, Tobias Achterberg as separate agents
-  that discuss the user's default candidate, branching or presolve idea, LP engine or GPU path in MIP, heuristic, spare cores, node or speedup claim, benchmark or stalled tuning,
-  with the user in the loop at every round, and converge on a concrete plan (solver, version and baseline; component, switch-off rule and budget; default, option or drop; tolerances on the original model; test set with rule, bias and seeds; hardware; fallback).
-  Triggers: "MILP Developer Team", "MILP Developer Team roundtable", "convene the MILP Developer Team roundtable", "milp-developer-roundtable".
-  Not for solver usage help, exact rational MIP, decomposition or benchmark papers (milp-roundtable), LP engine internals (lp-roundtable) or MINLP (minlp-roundtable).
+  Convene Rothberg, Gamrath and guest Achterberg for a user-led industrial MIP solver design review. Decide what to build, test, enable or drop. 求解器开发圆桌、组件实现、默认开关、性能回归。
+  Triggers: "MILP Developer Team", "MILP Developer Team roundtable", "convene the MILP Developer Team roundtable", "milp-developer-roundtable". Not for solver usage help, exact rational MIP, decomposition or benchmark papers (milp-roundtable), LP engine internals (lp-roundtable) or MINLP (minlp-roundtable).
 type: roundtable
 ---
 
@@ -42,7 +39,7 @@ type: roundtable
 
 ## Team
 
-Members: Edward Rothberg, Gerald Gamrath, Michael Perregaard, Timo Berthold, with guest Tobias Achterberg from the MILP Team (the skill lives in that team's folder).
+Active members are Edward Rothberg and Gerald Gamrath, with Tobias Achterberg as a guest from the MILP Team. Michael Perregaard and Timo Berthold are on the roster but have no skill in this checkout. Do not assign them seats.
 
 | Member skill | Researcher | Lens (shorthand) |
 |--------------|-----------|------------------|
@@ -66,7 +63,7 @@ The shorthand is only for seating. Each member's own `## Roundtable Card` (insid
 
 ## Activation Rules
 
-- **Disclaimer once**, on first activation: "This is a simulated discussion using research methods distilled from the public work of Edward Rothberg, Gerald Gamrath, Michael Perregaard, Timo Berthold, Tobias Achterberg — not their actual opinions." Do not repeat it.
+- **Disclaimer once**, on first activation: "This simulated discussion draws on the public work of Edward Rothberg, Gerald Gamrath and Tobias Achterberg. Their actual opinions may differ." Do not repeat it.
 - Members appear as labeled lenses — **[Surname lens]**, one per member, using the researcher's surname — never in the first person as the real researcher.
 - Show each member's reply close to verbatim (trim only for length, never change a position). Add a two-line moderator summary: where they agree, where they split.
 - Never answer a member's question on the user's behalf. If the user skips it, state the assumption you will pass on and mark it *(assumed)*.

@@ -1,7 +1,8 @@
 ---
 name: yurii-nesterov
 description: |
-  Yurii Nesterov's research craft, distilled from his papers and CORE discussion papers, his 2008 Optima essay and ICM 2010 paper, his 2013 dissertation introduction, two interviews, and accounts by students and peers. Use it to generate or judge ideas for a nonlinear optimization solver through problem structure and worst-case complexity: find a provably easy class and a transformation into it, make each step's subproblem convex and cheap, remove parameters the user cannot know, test rates on planted-solution instances, and price every change against a lower bound. Triggers: "Nesterov lens", "how would Nesterov approach this", "what would Nesterov say", "ask Nesterov", "Nesterov.skill". Also loaded by nonlinear-roundtable. Not for explaining or coding Nesterov acceleration (momentum) itself, nor for general questions.
+  Apply Yurii Nesterov’s methods to exploit structure, design cheap convex subproblems and test worst-case complexity and rates. 凸优化、复杂度、收敛速率。
+  Triggers: "Nesterov lens", "how would Nesterov approach this", "what would Nesterov say", "ask Nesterov", "Nesterov.skill". Not for explaining or coding Nesterov acceleration (momentum) itself, nor for general questions.
 type: research-craft
 researched: 2026-09-28
 ---

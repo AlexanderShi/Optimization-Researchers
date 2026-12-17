@@ -1,7 +1,8 @@
 ---
 name: samuel-burer
 description: |
-  Samuel Burer's research craft for nonconvex quadratic and mixed-integer quadratic optimization (box QP, QCQP, MIQCQP, trust-region and ball constraints), distilled from his talks, code and 67 works read from open full text (52 in full; 2001-2026): exact single-cone lifted reformulations (CP, SDP, SOC-RLT), beating the "kitchen sink" of known relaxations on a small substructure, two-signal tightness with exact certificates, filtered hard instance pools, certified low-rank nonconvex solves. Use to choose a relaxation question, design or test a conic relaxation or cut family, certify a nonconvex solver's output, or judge a tightness or exactness claim. Triggers: "Burer lens", "how would Burer approach this", "what would Burer say about my relaxation", "Burer-style", "use Burer's method", "Burer.skill". Also loaded by minlp-roundtable. Not for general questions or for convex-MINLP decomposition, GDP or NLP-based branch-and-bound.
+  Use Samuel Burer’s lens on QCQP and MIQCQP to assess SDP and copositive relaxations, tightness and low-rank certificates. 二次规划、半正定松弛、低秩求解。
+  Triggers: "Burer lens", "how would Burer approach this", "what would Burer say about my relaxation", "Burer-style", "use Burer's method", "Burer.skill". Not for general questions or for convex-MINLP decomposition, GDP or NLP-based branch-and-bound.
 type: research-craft
 researched: 2026-10-10
 ---

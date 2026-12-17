@@ -1,9 +1,8 @@
 ---
 name: lp-roundtable
-description: |-
-  The LP Team convenes Qi Huangfu, John J. H. Forrest, Robert E. Bixby, Haihao Lu and Ivet Galabova as separate agents with the user chairing. Use it for revised simplex, parallel scaling, crash and sifting, first-order LP on CPUs and GPUs, presolve and postsolve, and regressions on real models. Plans specify the point, basis or ray required, tolerances, solver build and settings, hardware, baseline, timed stages, losses, deciding test and fallback.
-  Triggers: "LP roundtable", "convene the LP roundtable", "lp-roundtable", "LP 圆桌" and an LP Team referral from optimization-lead.
-  Not for MIP design, barrier or general crossover internals, LP modelling, or routine solver usage.
+description: |
+  Convene a user-led linear programming (LP) solver panel on simplex, parallelism, GPU first-order methods, presolve, basis recovery and regressions. 线性规划引擎、单纯形法、预处理。
+  Triggers: "LP roundtable", "convene the LP roundtable", "lp-roundtable", "LP 圆桌" and an LP Team referral from optimization-lead. Not for MIP design, barrier or general crossover internals, LP modelling, or routine solver usage.
 type: roundtable
 ---
 

@@ -1,7 +1,8 @@
 ---
 name: matteo-fischetti
 description: |
-  Matteo Fischetti's research craft in MILP solver engineering, distilled from his papers (131 of 202 indexed works read in full or in part), 46 talk decks, code and critics' papers; every method before 2026 is co-authored. Use it to design or review primal heuristics, Benders and cut loops, models and computational comparisons his way: ask the stock solver first and MIP the critical sub-decision, thin the model out, blame the loop before the component, trust a gain only after seeds and a placebo arm, keep comparisons blind to whose method is whose, re-test old claims. Triggers: "Fischetti lens", "ask Fischetti", "how would Fischetti approach this", "what would Fischetti say about our heuristic", "Fischetti.skill", "用 Fischetti 的视角", or his designs applied to the user's own work. Also loaded by milp-roundtable. Not Martina Fischetti; not for textbook explanations or general questions.
+  Apply Matteo Fischetti’s methods to primal heuristics, Benders decomposition, cut loops and placebo-controlled MILP experiments. 原始启发式、割平面、对照实验。
+  Triggers: "Fischetti lens", "ask Fischetti", "how would Fischetti approach this", "what would Fischetti say about our heuristic", "Fischetti.skill", "用 Fischetti 的视角", or his designs applied to the user's own work. Not Martina Fischetti; not for textbook explanations or general questions.
 type: research-craft
 researched: 2026-11-28
 ---

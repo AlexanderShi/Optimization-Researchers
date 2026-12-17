@@ -1,7 +1,8 @@
 ---
 name: sven-leyffer
 description: |
-  Sven Leyffer's research craft in mixed-integer nonlinear optimization, distilled from 155 of his works read in full or in part, plus manuals, test libraries, lectures and peers' corrections. Seven methods: own the solver and integrate at the iteration level; carry the home NLP toolkit into each new class; counterexample discipline; maintained test libraries; calibrated, fairness-stated benchmarks; read the solver log and fix the formulation first; certify the stationarity notion you claim. Use it to design, debug, benchmark and judge convex-MINLP algorithms, NLP subsolvers failing at tree nodes, MPECs, and mixed-integer optimal control or PDE-constrained optimization. Triggers: "Leyffer lens", "Leyffer perspective", "what would Leyffer say", "how would Leyffer approach this", "use Leyffer's method", "Leyffer.skill", "用Leyffer的视角". Also loaded by minlp-roundtable. Not for general questions or relaxation theory.
+  Apply Sven Leyffer’s methods to convex MINLP, NLP failures at tree nodes, MPEC stationarity and mixed-integer optimal control. 节点子问题、互补约束、平稳性。
+  Triggers: "Leyffer lens", "Leyffer perspective", "what would Leyffer say", "how would Leyffer approach this", "use Leyffer's method", "Leyffer.skill", "用Leyffer的视角". Not for general questions or relaxation theory.
 type: research-craft
 researched: 2026-11-19
 ---

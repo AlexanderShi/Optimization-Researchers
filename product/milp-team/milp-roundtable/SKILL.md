@@ -1,12 +1,8 @@
 ---
 name: milp-roundtable
 description: |
-  Personal research team for MILP solver engineering: branch-and-cut components, decomposition (Dantzig-Wolfe, branch-and-price, Benders), numerics and exact solving, and benchmarking on model libraries. Runs the research-craft skills of Ambros M. Gleixner, Marco E. Lübbecke, Tobias Achterberg, Matteo Fischetti, John J. H. Forrest, Robert E. Bixby as separate agents
-  that discuss the user's solver component, default decision, decomposition choice, wrong or unstable answer, or benchmark design,
-  with the user in the loop at every round, and converge on a concrete plan (solver and build; formulation; component, default and retreat; tolerances; baselines; test set, seeds and metrics; fallback).
-  Triggers: "MILP roundtable", "convene the MILP roundtable", "milp-roundtable", "MILP 圆桌", or the roundtable chosen
-  when optimization-lead asks about an MILP Team question.
-  Not for solver usage help, MINLP (minlp-roundtable), LP engine internals (lp-roundtable), polyhedral theory or ML for MIP.
+  Convene a user-led mixed-integer linear programming (MILP) solver panel on branch-and-cut, Dantzig-Wolfe, branch-and-price, Benders, exact solving and benchmarks. 混合整数线性规划、分支切割、列生成、数值可靠性。
+  Triggers: "MILP roundtable", "convene the MILP roundtable", "milp-roundtable", "MILP 圆桌", or the roundtable chosen when optimization-lead asks about an MILP Team question. Not for solver usage help, MINLP (minlp-roundtable), LP engine internals (lp-roundtable), polyhedral theory or ML for MIP.
 type: roundtable
 ---
 

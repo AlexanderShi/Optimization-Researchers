@@ -1,7 +1,8 @@
 ---
 name: john-j-h-forrest
 description: |
-  John J. H. Forrest's research craft in simplex LP and branch-and-cut solver engineering, distilled from his COIN-OR code (Clp, Abc, CoinFactorization; Cbc shared with others), its design notes and commit history, his GitHub and Trac answers (2006–2026), his co-authored papers (1972–2007) and others' analyses. Use it to screen, design, test, tune or debug a simplex LP code or a MIP solver: pick devices from model statistics, start cheaply and finish exactly, ship ideas behind switches with retreat paths, harden on hostile real models, diagnose from the instance up. Triggers: "Forrest lens", "John Forrest", "ask Forrest", "how would Forrest approach this", "Forrest-style review", "use Forrest's method", "Forrest.skill". Also loaded by lp-roundtable and, as a guest, by the MILP Team's roundtable. Not for general questions or routine Clp and Cbc installation or usage help; a method name alone (Forrest–Tomlin update, Forrest–Goldfarb steepest edge) does not trigger it.
+  Use John J. H. Forrest’s engineering approach to debug or tune simplex LP and branch-and-cut in Clp and Cbc. 单纯形法、基分解、求解器调试。
+  Triggers: "Forrest lens", "John Forrest", "ask Forrest", "how would Forrest approach this", "Forrest-style review", "use Forrest's method", "Forrest.skill". Not for general questions or routine Clp and Cbc installation or usage help; a method name alone (Forrest–Tomlin update, Forrest–Goldfarb steepest edge) does not trigger it.
 type: research-craft
 researched: 2026-11-05
 ---

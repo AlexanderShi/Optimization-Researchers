@@ -1,7 +1,8 @@
 ---
 name: andrew-conn
 description: |
-  Conn's DFO research craft: pair class-level convergence theory with tested software, certify interpolation-model quality inside trust regions, exploit derivatives and structure before going black-box, start from an industrial user's problem, and turn the printed weak points of your own released solver into the next project. Mentor mode for choosing a DFO method, designing algorithms, benchmarking, and scoping simulation projects. Triggers: "Conn lens", "how would Conn approach this", "use Conn's method", "Conn.skill". Also loaded by dfo-roundtable. Not for general questions.
+  Apply Andrew Conn’s DFO methods to interpolation quality, trust regions and exploiting available derivatives. 插值模型、信赖域、收敛保证。
+  Triggers: "Conn lens", "how would Conn approach this", "use Conn's method", "Conn.skill". Not for general questions.
 type: research-craft
 researched: 2026-09-27
 ---

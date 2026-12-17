@@ -44,6 +44,27 @@
 
 ## 安装
 
+在本仓库里，可以直接用项目技能 `optimization-researchers` 选入口。[Codex](https://developers.openai.com/codex/skills/) 从 `.agents/skills/` 读取，[Claude Code](https://code.claude.com/docs/en/skills) 从 `.claude/skills/` 读取。要在其他项目使用，在仓库根目录用 Python 3 和 Git 导出所需技能。
+
+```sh
+python -X utf8 scripts/skills.py LP GPU
+python -X utf8 scripts/skills.py --pack milp-developer-roundtable
+python -X utf8 scripts/skills.py --pack milp-developer-roundtable --out ../solver-skills
+```
+
+第一行按多个关键词共同筛选。第二行预览，第三行才写入新目录。把导出目录下的技能文件夹并排放入目标项目的 `.agents/skills/` 或 `.claude/skills/`，每个入口形如 `.agents/skills/gerald-gamrath/SKILL.md`。若目标目录还不存在，可直接用它作为 `--out`。工具拒绝覆盖已有目录，不改全局设置。
+
+| `--pack` 后面写 | 导出范围 |
+|---|---|
+| `michael-powell` 或 `dfo-team` | 一位专家及其资料，或单个封闭语料技能 |
+| `milp-developer-roundtable` | 该圆桌、Rothberg、Gamrath 和客座 Achterberg。Perregaard、Berthold 暂缺技能，预览会列出 |
+| `optimization-lead` | 总入口、理事会、五队圆桌与成员、两份语料技能。需要开发圆桌时可再追加 `milp-developer-roundtable` |
+| `all` | 所有现有研究技能，不包含仓库维护入口 |
+
+导出时把 `type` 和 `researched` 放入 `metadata`，调整跨队链接，保留语料技能原文。资料取自 Git 跟踪的 `references/`、团队覆盖报告及 `layout.json` 登记的分文件，排除封存题、保真评测和私有目录。多个圆桌共用的成员只导出一次。单人包中未选的跨队入口会显示仓库路径。更新后可用 `python -X utf8 scripts/test_skills.py` 验证打包和链接。
+
+### 手动安装 Claude Code 技能
+
 把某个研究者目录整体复制到 `~/.claude/skills/<name>/`（例如
 `product/dfo-team/michael-powell/` → `~/.claude/skills/michael-powell/`）。
 
@@ -62,13 +83,6 @@ PowerShell：`Copy-Item -Recurse product\<home>\<slug> "$HOME\.claude\skills\"`�
 团队 README 的两段安装命令（bash 和 PowerShell）里都有这几行：每支主队的复制行上面单独一行注释
 `# guest(s) from the <主队 title>: …, see product/README.md`，指回这里；复制行本身不带注释。
 少装了谁，圆桌会说缺了谁，然后不带他继续。
-
-装好之后，只让入口占 skill 列表：在 `~/.claude/settings.json` 的 `skillOverrides` 里把每位研究者设为
-`"name-only"`（列出名字、不带描述），总入口 `optimization-lead`、五个队的圆桌、`council-roundtable` 和语料团队
-`dfo-team`、`nlp-team` 保留描述。Claude Code 把每个已装 skill 的描述放进每一轮的上下文，列表有字符预算
-（`skillListingBudgetFraction`，默认为上下文窗口的 1%），超出后从调用最少的 skill 开始去掉描述；30 位研究者的
-描述合计约 25,000 字符（2026-11-26），会把入口的描述挤掉。圆桌和总入口按路径读成员文件，不受影响；要单独用某位
-研究者，走圆桌的 `solo <成员>`，或直接输入 `/<成员 slug>`。新加一位研究者，就在 `skillOverrides` 里加一行。
 
 ## 版权材料不进仓库
 

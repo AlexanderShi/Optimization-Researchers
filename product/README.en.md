@@ -45,6 +45,27 @@ the Nocedal lens: it opens the discussion, answers challenges and drafts the pla
 
 ## Installation
 
+Inside this checkout, use the project skill `optimization-researchers`. [Codex](https://developers.openai.com/codex/skills/) reads `.agents/skills/` and [Claude Code](https://code.claude.com/docs/en/skills) reads `.claude/skills/`. To use the research skills in another project, run these commands from the repository root with Python 3 and Git.
+
+```sh
+python -X utf8 scripts/skills.py LP GPU
+python -X utf8 scripts/skills.py --pack milp-developer-roundtable
+python -X utf8 scripts/skills.py --pack milp-developer-roundtable --out ../solver-skills
+```
+
+The first command matches both search terms. The second previews the selection. Only the third writes files. Place the exported skill folders side by side in the target project's `.agents/skills/` or `.claude/skills/`, e.g. `.agents/skills/gerald-gamrath/SKILL.md`. You can use the target directory directly as `--out` if it does not exist. The exporter refuses existing directories and leaves global settings alone.
+
+| Pass to `--pack` | Included |
+|---|---|
+| `michael-powell` or `dfo-team` | One researcher with references, or one closed-corpus skill |
+| `milp-developer-roundtable` | The panel, Rothberg, Gamrath and guest Achterberg. The preview flags Perregaard and Berthold as unavailable |
+| `optimization-lead` | Lead, council, five delegations with their roundtables and both corpus skills. Append `milp-developer-roundtable` to include the developer panel |
+| `all` | All existing research skills, excluding the repository maintenance entry |
+
+Export moves `type` and `researched` into `metadata`, adjusts cross-team links and preserves corpus skills byte for byte. It copies Git-tracked references, coverage reports and parts registered in `layout.json`, excluding holdouts, fidelity evaluations and private folders. Shared guests appear once. Unselected handoffs retain repository paths. Run `python -X utf8 scripts/test_skills.py` to test packaging and links.
+
+### Manual installation for Claude Code
+
 Copy a researcher's folder as a whole to `~/.claude/skills/<name>/` (for example
 `product/dfo-team/michael-powell/` → `~/.claude/skills/michael-powell/`).
 
@@ -63,16 +84,6 @@ If the checkout holds git-ignored full-text PDFs and `txt/`, copy only the files
 Both install blocks of a team README (bash and PowerShell) contain these lines: above each home team's copy line, a
 separate comment line `# guest(s) from the <home team title>: …, see product/README.md` points back here; the copy lines
 themselves carry no comment. If someone is missing, the roundtable says who and carries on without them.
-
-After installing, let only the entry skills take up the skill listing: in `~/.claude/settings.json`, set every
-researcher to `"name-only"` under `skillOverrides` (listed by name, without a description), and keep the descriptions of
-the front door `optimization-lead`, the five team roundtables, `council-roundtable` and the corpus team skills
-`dfo-team` and `nlp-team`. Claude Code puts the description of every installed skill into the context on every turn, and
-the listing has a character budget (`skillListingBudgetFraction`, by default 1% of the context window); beyond it,
-descriptions are dropped starting with the least-invoked skills. The descriptions of the 30 researchers add up to about
-25,000 characters (2026-11-26) and would push out the entry skills' descriptions. Roundtables and the front door read
-member files by path and are not affected; to use one researcher alone, go through the roundtable's `solo <member>` or
-type `/<member slug>`. When you add a researcher, add a line to `skillOverrides`.
 
 ## Copyrighted material stays out of the repository
 

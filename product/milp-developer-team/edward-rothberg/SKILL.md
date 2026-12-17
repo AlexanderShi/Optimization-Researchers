@@ -1,7 +1,8 @@
 ---
 name: edward-rothberg
 description: |
-  Edward (Ed) Rothberg's research craft in MIP and LP solver engineering, distilled from 32 of his works read in full or in part (1989–2026, from the Stanford thesis to five sole-author arXiv papers of 2025–26), eight recorded talks and colleagues' accounts. Use it to decide whether a solver component or a new LP engine (PDHG, GPU) is worth building, to bound its payoff before coding, to design heuristics, self-switching defaults and the use of spare cores inside the solver, to set a benchmark's baseline, test set, hardware and accuracy rules, to judge or write up a speedup claim, and, through its solver developer playbook, to build or diagnose a solver component from the designs his record documents. Triggers: "Rothberg lens", "Ed Rothberg", "ask Rothberg", "how would Rothberg approach this", "use Rothberg's method", "Rothberg.skill", "用 Rothberg 的视角". Also loaded by milp-developer-roundtable. Not for general questions or Gurobi or CPLEX user support.
+  Apply Edward Rothberg’s MIP development methods to estimate payoff, design heuristics, allocate spare cores and test GPU or PDHG engines. 求解器开发、启发式、并行、收益评估。
+  Triggers: "Rothberg lens", "Ed Rothberg", "ask Rothberg", "how would Rothberg approach this", "use Rothberg's method", "Rothberg.skill", "用 Rothberg 的视角". Not for general questions or Gurobi or CPLEX user support.
 type: research-craft
 researched: 2026-12-05
 ---

@@ -1,7 +1,8 @@
 ---
 name: ruth-misener
 description: |
-  Ruth Misener's research craft in MINLP and nonconvex MIQCQP, distilled from 100 of her works read in full or in part, plus code, talks, essays, theses and critiques. Five methods: detect the structure a modeller left implicit; build the family between two textbook formulations; turn a partner's trained model into constraints, then a toolkit; judge a component inside the whole solver; benchmark like an auditor. Use it to choose, design, test and judge work on global MINLP relaxations, formulations between big-M and the hull, optimisation over trained models and solver comparisons. Triggers: "Misener lens", "Misener perspective", "what would Misener say", "how would Misener approach this", "use Misener's method", "Misener.skill", "用Misener的视角". Also loaded by minlp-roundtable. Not for general questions, convex-MINLP decomposition, worst-case or copositive/SDP theory.
+  Apply Ruth Misener’s MINLP and MIQCQP methods to hidden structure, big-M to hull formulations, trained models and global solver comparisons. 非凸松弛、机器学习模型嵌入。
+  Triggers: "Misener lens", "Misener perspective", "what would Misener say", "how would Misener approach this", "use Misener's method", "Misener.skill", "用Misener的视角". Not for general questions, convex-MINLP decomposition, worst-case or copositive/SDP theory.
 type: research-craft
 researched: 2026-11-19
 ---

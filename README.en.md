@@ -2,15 +2,35 @@
 
 English | [中文](README.md)
 
-A **self-contained distillation corpus** for two virtual research teams:
+Choose from **34 researcher perspectives, 7 roundtables, 1 lead and 2 closed-corpus teams**. Open a skill below or [export a bundle with its members](product/README.en.md#installation).
 
-- **DFO Team**: derivative-free optimization (zeroth-order, blackbox optimization)
-- **NLP Team**: nonlinear programming (first- and second-order methods, convex analysis, stochastic gradients)
+## Choose by task
 
-Purpose: distill a usable team skill from this repository alone, with no web access, no dependence on the nuwa-skill
-repository and no reliance on what a model remembers. This directly fixes an earlier failed distillation: those teams were
-generated from web searches and memory and often made things up. This repository writes down everything a team is allowed
-to say, each item with an anchor, and during distillation **anything that is not in the corpus may not be said**.
+| Task | Skill | Example |
+|---|---|---|
+| Get one reviewed recommendation | [optimization-lead](product/optimization-council/optimization-lead/SKILL.md) | Ask Bertsimas to compare simulation and explicit modelling. |
+| Chair a cross-team discussion | [council-roundtable](product/optimization-council/council-roundtable/SKILL.md) | What evidence would justify using a surrogate? |
+| Black boxes, noisy simulations and evaluation budgets | [dfo-roundtable](product/dfo-team/dfo-roundtable/SKILL.md) | Some runs crash. How should I spend 200 evaluations? |
+| Continuous nonlinear programming | [nonlinear-roundtable](product/nonlinear-team/nonlinear-roundtable/SKILL.md) | Why does SQP reject full steps near feasibility? |
+| Linear programming engines | [lp-roundtable](product/lp-team/lp-roundtable/SKILL.md) | Compare PDHG and simplex when the output must include a basis. |
+| MILP decomposition and exact solving | [milp-roundtable](product/milp-team/milp-roundtable/SKILL.md) | How can we test column generation cheaply? |
+| Production MIP components and defaults | [milp-developer-roundtable](product/milp-developer-team/milp-developer-roundtable/SKILL.md) | Why does a smaller tree take longer? |
+| Mixed-integer nonlinear models and global bounds | [minlp-roundtable](product/minlp-team/minlp-roundtable/SKILL.md) | Tighten bounds or change the relaxation first? |
+
+For one perspective, name the researcher directly, e.g. “Use Powell’s method to review my experiment.” For claims with corpus IDs, use [dfo-team](teams/dfo-team/SKILL.md) or [nlp-team](teams/nlp-team/SKILL.md). Naming “DFO Team” or “NLP Team” alone prompts a choice of who leads. NLP here means nonlinear programming.
+
+From the repository root, list skills, search by topic, preview a bundle, or export to a new folder.
+
+```sh
+python -X utf8 scripts/skills.py
+python -X utf8 scripts/skills.py trust region
+python -X utf8 scripts/skills.py --pack milp-roundtable
+python -X utf8 scripts/skills.py --pack milp-roundtable --out ../milp-skills
+```
+
+## Maintenance and evidence
+
+Start with [RUNBOOK.md](RUNBOOK.md). [DISTILL.md](DISTILL.md) covers the two closed corpora under `teams/`. Every factual claim must have a corpus ID. [TEAM-KIT.md](TEAM-KIT.md) covers individual skills and roundtables under `product/`, with their own notes, paper cards and evidence ledgers. See the [team inventory](product/README.en.md) for coverage.
 
 ## Relation to nuwa-skill
 
@@ -47,9 +67,11 @@ references/               team-kit docs and templates: playbook, research extrac
 scripts/                  team-kit scripts: publication lists, full texts, paper cards, ledgers, team status; workflows/ holds T1–T4;
                           added in this repository: check_citations.py (citation closure), audit_claims.py (claim audit, protocol references/claim-audit.md);
                           the corpus pipeline's distill_check.py (lint + G1–G6 + version stamp) and distill_audit.py (G7 audit, protocol standards/distill-gates.md)
-product/                  team-kit products: per-researcher skills, team roundtables and the council (six teams; see product/README.en.md)
+product/                  team-kit products: per-researcher skills, team roundtables and the council (seven directories; see product/README.en.md)
+.agents/skills/
+  optimization-researchers/ Codex project entry sharing the Claude Code routing guide
 .claude/skills/
-  optimization-researchers/ project skill: inside this repository, routes distillation requests to DISTILL.md / TEAM-KIT.md
+  optimization-researchers/ project skill for selection, export and maintenance
 ```
 
 Each team folder has six corpus files, numbered in reading order (`SKILL.md` and `CLAIM-AUDIT.md` are distillation
@@ -65,7 +87,7 @@ products, not corpus):
 | `05-failure-modes.md` | Known traps for making things up (a distilled skill must build these no-go zones in) |
 | `researchers/*.md` | Profiles of named researchers (optional, one per person): identity, school, core contributions, methodological stance, all anchored as verified-web or verified-local |
 
-## Quick start
+## Maintainer quick start
 
 ```
 Team skill (closed corpus)                      Per-researcher skills / roundtables (team-kit)

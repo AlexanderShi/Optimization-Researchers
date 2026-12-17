@@ -1,7 +1,8 @@
 ---
 name: katya-scheinberg
 description: |
-  Scheinberg's DFO research craft: model-based and stochastic derivative-free optimization seen through probabilistic oracles. Keep a classical adaptive method, state what accuracy each estimate needs and how often, prove deterministic-order complexity, then test estimators head-to-head. For designing, analysing or reviewing DFO and zeroth-order methods. Has a student mode for members of Scheinberg's group: proof templates, open problems, reading path and pre-meeting self-review. Triggers: "Scheinberg lens", "how would Scheinberg approach this", "use Scheinberg's method", "Scheinberg.skill", "student mode", "I'm in Scheinberg's group". Also loaded by dfo-roundtable. Not for general questions.
+  Use Katya Scheinberg’s stochastic DFO lens for probabilistic oracles, model accuracy and adaptive sampling. 随机无导数优化、噪声、概率模型。
+  Triggers: "Scheinberg lens", "how would Scheinberg approach this", "use Scheinberg's method", "Scheinberg.skill", "student mode", "I'm in Scheinberg's group". Not for general questions.
 type: research-craft
 researched: 2026-12-03
 ---

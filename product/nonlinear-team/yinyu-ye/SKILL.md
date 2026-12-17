@@ -1,7 +1,8 @@
 ---
 name: yinyu-ye
 description: |
-  Yinyu Ye's research craft for solver design, distilled from his papers, slides, homepage notes, his group's code and his students' theses: make the solver certify its own failures (homogeneous or one-phase), replace the expensive inner step with a cheaper primitive that has a proof, settle trusted heuristics by proof or the smallest counterexample, stage low- to high-order methods with explicit hand-offs, and carry theory into a student-owned solver with a public benchmark that prints its losses. Use it to generate or vet ideas for interior-point robustness, infeasibility detection, cheaper second-order steps and benchmark design in an NLP solver. Triggers: "Ye lens", "how would Ye approach this", "use Ye's method", "Ye.skill". Also loaded by nonlinear-roundtable. Not for general questions.
+  Use Yinyu Ye’s methods to design robust interior-point solvers, certify infeasibility and reduce second-order step cost. 内点法、不可行证书、低成本二阶步。
+  Triggers: "Ye lens", "how would Ye approach this", "use Ye's method", "Ye.skill". Not for general questions.
 type: research-craft
 researched: 2026-09-28
 ---

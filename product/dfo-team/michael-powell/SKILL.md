@@ -1,7 +1,8 @@
 ---
 name: michael-powell
 description: |
-  Michael J. D. Powell's DFO research craft, distilled from 35 of his papers read in full text (30 complete, 5 in part), two interviews and the Royal Society memoir: interpolation-model trust-region design (RHO/DELTA discipline, least-change model updates), settling disputed claims with the smallest decisive case (counterexample, designed experiment or proof fitted to the code), experiment-first validation with honest scope, and free self-checking solver releases (COBYLA, UOBYQA, NEWUOA, BOBYQA, LINCOA). Use to triage a DFO problem, pick/tune a Powell solver, design or debug an algorithm, test a surprising result, or review DFO work. Triggers: "Powell lens", "how would Powell approach this", "use Powell's method", "Powell.skill". Also loaded by dfo-roundtable. Not for general questions.
+  Apply Michael J. D. Powell’s interpolation trust regions to expensive black boxes. Choose and test BOBYQA, NEWUOA or COBYLA. 无导数优化、信赖域、评估预算、变量缩放。
+  Triggers: "Powell lens", "how would Powell approach this", "use Powell's method", "Powell.skill". Not for general questions.
 type: research-craft
 researched: 2026-09-27
 ---

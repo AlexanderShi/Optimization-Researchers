@@ -1,7 +1,8 @@
 ---
 name: philippe-l-toint
 description: |
-  Philippe L. Toint's research craft in smooth nonlinear optimization, distilled from his papers, talk slides, S2MPJ and GALAHAD code, a 2026 podcast, students' theses and peers' critiques. Use it for solver-improvement ideas and failing runs the way Toint works: full steps rejected by a merit function or filter (relax acceptance against a free-Newton run), regularization or trust-region weight updates and inexact inner solves, whether a complexity bound is sharp, and one-change ablations, defaults and benchmarks on CUTEst/S2MPJ. Triggers: "Toint lens", "ask Toint", "how would Toint approach this", "what would Toint say about our solver / results", "use Toint's method", "Toint.skill". Also loaded by nonlinear-roundtable. Not for textbook explanations of LANCELOT, ARC or trust-region methods, nor for general questions.
+  Use Philippe L. Toint’s methods for step rejection, trust-region or regularization updates, inexact solves and sharp complexity bounds. 步长拒绝、信赖域、正则化、复杂度。
+  Triggers: "Toint lens", "ask Toint", "how would Toint approach this", "what would Toint say about our solver / results", "use Toint's method", "Toint.skill". Not for textbook explanations of LANCELOT, ARC or trust-region methods, nor for general questions.
 type: research-craft
 researched: 2026-09-28
 ---

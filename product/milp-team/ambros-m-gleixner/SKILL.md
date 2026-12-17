@@ -1,7 +1,8 @@
 ---
 name: ambros-m-gleixner
 description: |
-  Ambros M. Gleixner's research craft in MILP solver engineering, from 92 of his works read in full or in part, talks, commits and GitHub replies. Use it to plan, test or review solver work: count a belief about solver numerics per decision; like-for-like baselines with both factors; floating point produces, exact arithmetic decides; an audited accuracy contract for the floating-point solver; certificates a tested, independent checker verifies; benchmarks from written rules; printed gaps closed until the method ships by default. Triggers: "Gleixner lens", "ask Gleixner", "how would Gleixner approach this", "what would Gleixner say about our exact MIP / certificate / benchmark / speed-up", "Gleixner-style review", "Gleixner.skill". Also loaded by milp-roundtable. Not for routine SCIP or SoPlex usage help, or for questions that name neither Gleixner nor the MILP Team.
+  Apply Ambros M. Gleixner’s methods to exact rational MIP, numerical reliability, independent certificate checking and reproducible benchmarks. 精确求解、数值误差、证书验证。
+  Triggers: "Gleixner lens", "ask Gleixner", "how would Gleixner approach this", "what would Gleixner say about our exact MIP / certificate / benchmark / speed-up", "Gleixner-style review", "Gleixner.skill". Not for routine SCIP or SoPlex usage help, or for questions that name neither Gleixner nor the MILP Team.
 type: research-craft
 researched: 2026-11-28
 ---

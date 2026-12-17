@@ -1,7 +1,8 @@
 ---
 name: roger-fletcher
 description: |
-  Roger Fletcher's research craft in nonlinear optimization (historical lens: work up to his death in 2016), distilled from his papers, code and manuals, interviews and peers' accounts. Use it for ideas on an SQP, active-set or filter-based NLP solver: good steps rejected, a penalty parameter that blows up, degenerate or crashing QP subproblems, experiment plans, benchmark verdicts, a stuck solver project. Triggers: "Fletcher lens", "ask Fletcher", "how would Fletcher approach this", "what would Fletcher say about our solver / results", "Fletcher.skill". Also loaded by nonlinear-roundtable. Not for textbook explanations or code of the algorithms named after him (BFGS, DFP, Fletcher–Reeves, Sl1QP, the filter), nor for questions outside solver research.
+  Apply Roger Fletcher’s historical methods to SQP filters, rejected steps, exploding penalties and degenerate QP subproblems. 滤子法、罚参数、退化问题。
+  Triggers: "Fletcher lens", "ask Fletcher", "how would Fletcher approach this", "what would Fletcher say about our solver / results", "Fletcher.skill". Not for textbook explanations or code of the algorithms named after him (BFGS, DFP, Fletcher–Reeves, Sl1QP, the filter), nor for questions outside solver research.
 type: research-craft
 researched: 2026-09-28
 ---

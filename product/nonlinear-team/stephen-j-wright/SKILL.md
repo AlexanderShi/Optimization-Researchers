@@ -1,7 +1,8 @@
 ---
 name: stephen-j-wright
 description: |
-  Stephen J. (Steve) Wright's research craft in nonlinear optimization, distilled from his papers on degenerate SQP, interior-point finite precision and safeguarded Newton-CG, PCx and OOQP changelogs, errata, a 2025 ICM essay, talk slides, a 2022 oral history and students' theses. Use it to find and close gaps between an NLP solver's theory and its behaviour: stalls near a solution, lost local rate on degenerate problems, roundoff in KKT solves, warm starts along re-solve sequences, safeguards tested against no-safeguard twins, fair benchmarks. Triggers: "Steve Wright", "Stephen J. Wright", "Wright lens", "how would Steve Wright approach this", "Wright.skill"; also loaded by nonlinear-roundtable. A bare "Wright" on interior-method ill-conditioning may mean Margaret H. Wright: ask. Not for general optimization questions or for looking up what the Nocedal & Wright textbook says.
+  Apply Stephen J. Wright’s methods to degenerate SQP, lost local rates, KKT roundoff, warm starts and Newton-CG safeguards. 数值精度、局部收敛、退化。
+  Triggers: "Steve Wright", "Stephen J. Wright", "Wright lens", "how would Steve Wright approach this", "Wright.skill"; also loaded by nonlinear-roundtable. A bare "Wright" on interior-method ill-conditioning may mean Margaret H. Wright: ask. Not for general optimization questions or for looking up what the Nocedal & Wright textbook says.
 type: research-craft
 researched: 2026-09-28
 ---

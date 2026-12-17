@@ -2,15 +2,37 @@
 
 [English](README.en.md) | 中文
 
-两个虚拟研究团队的**自包含蒸馏语料库**：
+这里有 **34 位研究者、7 个圆桌、1 个总入口和 2 个封闭语料团队**。可以直接打开下表中的技能，也可以把选中的技能和所需成员一起[导出安装](product/README.md#安装)。
 
-- **DFO Team** — 无导数优化（derivative-free / zeroth-order / blackbox optimization）
-- **NLP Team** — 非线性规划（nonlinear programming：一阶/二阶方法、凸分析、随机梯度）
+## 按问题选技能
 
-目的：仅凭本 repo（不联网、不依赖 nuwa-skill 仓库、不依赖模型参数记忆）就能蒸馏出
-可用的团队 skill。这是对此前蒸馏失败的直接修正——之前的 team 靠网搜+记忆生成，
-频繁胡说；本 repo 把「允许 team 说的话」全部落盘、全部带锚点，蒸馏时**语料库里
-没有的就不许说**。
+| 想做什么 | 入口 | 可以这样问 |
+|---|---|---|
+| 还不确定该找谁，想得到一份综合建议 | [optimization-lead](product/optimization-council/optimization-lead/SKILL.md) | 让 Bertsimas 带队，比较仿真优化和显式建模，给出一个建议。 |
+| 跨领域讨论，自己逐轮决策 | [council-roundtable](product/optimization-council/council-roundtable/SKILL.md) | 让 Bertsimas 主持跨队讨论，怎么验证近似模型值得用？ |
+| 黑盒、带噪仿真、评估预算 | [dfo-roundtable](product/dfo-team/dfo-roundtable/SKILL.md) | DFO 圆桌，只有 200 次评估，部分仿真会失败，怎么选方法？ |
+| 连续非线性规划、KKT、SQP、内点法 | [nonlinear-roundtable](product/nonlinear-team/nonlinear-roundtable/SKILL.md) | 非线性圆桌，为什么接近可行解后反复拒绝全步？ |
+| 线性规划引擎、单纯形法、一阶法 | [lp-roundtable](product/lp-team/lp-roundtable/SKILL.md) | LP 圆桌，必须交付基时，怎么公平比较 PDHG 和单纯形法？ |
+| 混合整数线性规划、分解、精确求解 | [milp-roundtable](product/milp-team/milp-roundtable/SKILL.md) | MILP 圆桌，先做哪个小实验判断列生成是否值得？ |
+| 工业求解器组件、默认开关和性能回归 | [milp-developer-roundtable](product/milp-developer-team/milp-developer-roundtable/SKILL.md) | MILP Developer Team，节点少了却更慢，怎么分离分支和预处理的开销？ |
+| 混合整数非线性规划、松弛、全局界 | [minlp-roundtable](product/minlp-team/minlp-roundtable/SKILL.md) | MINLP 圆桌，怎样判断应该先收紧变量界还是换松弛？ |
+
+- **只想问一位专家**，可以直接说「用 Powell 的方法评审我的黑盒实验」。用下方命令查专长和文件位置。
+- **需要语料 ID**，点名 [dfo-team](teams/dfo-team/SKILL.md) 或 [nlp-team](teams/nlp-team/SKILL.md)。只说「DFO Team」或「NLP Team」会先确认主持方式。这里的 NLP 指非线性规划。
+- **要新增或维护技能**，从 [RUNBOOK.md](RUNBOOK.md) 开始。封闭语料走 [DISTILL.md](DISTILL.md)，研究者和圆桌走 [TEAM-KIT.md](TEAM-KIT.md)。
+
+在仓库根目录执行。第一行列出全部技能，第二行按关键词查找，第三行预览包含哪些成员，第四行导出到新目录。
+
+```sh
+python -X utf8 scripts/skills.py
+python -X utf8 scripts/skills.py 信赖域
+python -X utf8 scripts/skills.py --pack milp-roundtable
+python -X utf8 scripts/skills.py --pack milp-roundtable --out ../milp-skills
+```
+
+## 仓库与证据
+
+`teams/` 保存 DFO 和 NLP 两队的封闭语料。蒸馏时每条事实都要能追溯到语料 ID，缺少证据时写明边界。`product/` 中的研究者技能各自使用研究笔记、论文卡片或证据台账，具体覆盖范围见[团队清单](product/README.md)。
 
 ## 与 nuwa-skill 的关系
 
@@ -47,9 +69,11 @@ references/               team-kit 文档与模板：playbook、研究提炼框�
 scripts/                  team-kit 脚本：发表全表、全文、读卡、台账、团队状态；workflows/ 为 T1–T4；
                           本仓库新增 check_citations.py（引用闭包）、audit_claims.py（声明抽审，协议 references/claim-audit.md）；
                           语料线的 distill_check.py（lint + G1–G6 + 版本戳）、distill_audit.py（G7 抽审，协议 standards/distill-gates.md）
-product/                  team-kit 产物：逐人研究者 skill、各队圆桌和理事会（六个队，见 product/README.md）
+product/                  team-kit 产物：逐人研究者 skill、各队圆桌和理事会（七个目录，见 product/README.md）
+.agents/skills/
+  optimization-researchers/ Codex 项目入口，与 Claude Code 共用选用和维护规则
 .claude/skills/
-  optimization-researchers/ 项目级 skill：在本仓库内把蒸馏请求分流到 DISTILL.md / TEAM-KIT.md
+  optimization-researchers/ 项目级 skill：选用、打包和维护技能，蒸馏流程见 references/maintenance.md
 ```
 
 每个团队目录六个语料文件，编号即阅读顺序（`SKILL.md`、`CLAIM-AUDIT.md` 是蒸馏产物，不算语料）：
@@ -64,7 +88,7 @@ product/                  team-kit 产物：逐人研究者 skill、各队圆桌
 | `05-failure-modes.md` | 已知胡说陷阱清单（蒸馏出的 skill 必须内置这些禁区） |
 | `researchers/*.md` | 具名研究者档案（可选，每人一档）：身份、学派位置、核心贡献、方法论立场，全部 verified-web/local 锚定 |
 
-## 快速开始
+## 维护者快速开始
 
 ```
 团队级 skill（封闭语料）                     逐人研究者 skill / 圆桌（team-kit）

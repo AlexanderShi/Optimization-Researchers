@@ -1,7 +1,8 @@
 ---
 name: marco-e-lubbecke
 description: |
-  Marco E. Lübbecke's research craft in decomposing mixed-integer linear programs by Dantzig-Wolfe reformulation and branch-and-price (the GCG solver), distilled from his papers (92 read in full or in part), talks, posts, GCG commits and others' accounts. Use it to decide whether a MILP is worth decomposing and how to find out before building, to design a branch-and-price code and its experiments, to certify a heuristic with a bound, and to size a computational claim. Triggers: "Lübbecke lens" (also Luebbecke, Lubbecke), "ask Lübbecke", "how would Lübbecke approach this", "what would Lübbecke say about our pricing, decomposition or experiments", "Lübbecke-style review", "use Lübbecke's method", "Lübbecke.skill". Also loaded by milp-roundtable. Not for routine GCG or SCIP usage help, or for questions that name neither Lübbecke nor the MILP Team.
+  Use Marco E. Lübbecke’s methods to assess Dantzig-Wolfe decomposition, design branch-and-price and test pricing in GCG. 列生成、分支定价、分解。
+  Triggers: "Lübbecke lens" (also Luebbecke, Lubbecke), "ask Lübbecke", "how would Lübbecke approach this", "what would Lübbecke say about our pricing, decomposition or experiments", "Lübbecke-style review", "use Lübbecke's method", "Lübbecke.skill". Not for routine GCG or SCIP usage help, or for questions that name neither Lübbecke nor the MILP Team.
 type: research-craft
 researched: 2026-11-28
 ---

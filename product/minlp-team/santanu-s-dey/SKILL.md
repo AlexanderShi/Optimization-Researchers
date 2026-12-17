@@ -1,7 +1,8 @@
 ---
 name: santanu-s-dey
 description: |
-  Santanu S. Dey's research craft in MINLP and nonconvex QCQP, distilled from 116 of his works read in full or in part, plus talks, released code, theses and peers' follow-ups. Six methods: turn a solver habit into a provable proxy question; measure against exact ground truth in a stripped-down testbed; convexify recurring QCQP substructures the integer-programming way; show where every theorem stops; certify with a cheap, strong LP/SOCP relaxation; on re-solved models, prove what carries over and reuse it. For choosing, framing, testing, judging and writing up research on cuts, branching, convexification and dual bounds. Triggers: "Dey lens", "Santanu Dey", "how would Dey approach this", "what would Dey ask about this cut / relaxation / branching rule", "use Dey's method", "Dey.skill", "Dey 视角", "用 Dey 的方法". Also loaded by minlp-roundtable. A bare citation such as "Dey et al. (2018)" does not trigger it. Not for general questions.
+  Apply Santanu S. Dey’s methods to convexify QCQP substructures, assess cuts and branching, and certify LP or SOCP bounds. 凸化、有效不等式、松弛强度。
+  Triggers: "Dey lens", "Santanu Dey", "how would Dey approach this", "what would Dey ask about this cut / relaxation / branching rule", "use Dey's method", "Dey.skill", "Dey 视角", "用 Dey 的方法". A bare citation such as "Dey et al. (2018)" does not trigger it. Not for general questions.
 type: research-craft
 researched: 2026-10-10
 ---

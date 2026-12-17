@@ -1,10 +1,8 @@
 ---
 name: nonlinear-roundtable
 description: |
-  Research team for continuous nonlinear optimization and NLP solver design, convened by the Jorge Nocedal lens. Runs the research-craft skills of Frank E. Curtis, Jorge Nocedal, Stephen J. Wright, Yinyu Ye, Andreas Wächter, Philip E. Gill, Philippe L. Toint, Nicholas I. M. Gould, Roger Fletcher, Yurii Nesterov and Daniel P. Robinson as separate agents
-  on the user's solver-improvement problem (infeasible or degenerate models, step acceptance, KKT and subproblem cost, phase switches, parameter rules, benchmark claims); the convener frames it, opens the discussion and drafts the plan, the user in the loop at every round.
-  Triggers: "Nonlinear roundtable", "NLP roundtable", "convene the nonlinear roundtable", "nonlinear-roundtable", "非线性圆桌", or the roundtable chosen when optimization-lead asks about an NLP team or Nonlinear Team question.
-  Not for mixed-integer, global or derivative-free problems (see dfo-roundtable), nor large conic problems solved by first-order splitting.
+  Convene a user-led nonlinear programming (NLP) panel chaired by the Nocedal lens on SQP, interior points, KKT systems, step acceptance and solver failures. 连续非线性规划、求解器诊断。
+  Triggers: "Nonlinear roundtable", "NLP roundtable", "convene the nonlinear roundtable", "nonlinear-roundtable", "非线性圆桌", or the roundtable chosen when optimization-lead asks about an NLP team or Nonlinear Team question. Not for mixed-integer, global or derivative-free problems (see dfo-roundtable), nor large conic problems solved by first-order splitting.
 type: roundtable
 ---
 

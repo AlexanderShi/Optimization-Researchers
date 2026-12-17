@@ -1,7 +1,8 @@
 ---
 name: nicholas-i-m-gould
 description: |
-  Nick Gould's research craft in large-scale nonlinear optimization, distilled from his papers (1984–2026), the GALAHAD, CUTEst and SIF repositories, his 2003 community essay, course booklet and CV. Six methods: release by tier, not by paper; keep the test set and its summary statistic as a maintained instrument; treat the subproblem (KKT system, QP, trust-region subproblem) as the product; run same-harness experiments on mid-run instances; evaluate doubted methods in their most favourable setting; exit a route in print on outside evidence. Use it to find where an NLP solver loses time or robustness, design KKT, QP and trust-region components, set benchmarks and release gates, and decide whether to keep a globalization route. Triggers: "Gould lens", "how would Gould approach this", "use Gould's method", "Gould.skill". Also loaded by nonlinear-roundtable. Not for general questions.
+  Apply Nicholas I. M. Gould’s methods to large-scale KKT, QP and trust-region subproblems and GALAHAD or CUTEst experiments. 大规模非线性规划、信赖域子问题、基准测试。
+  Triggers: "Gould lens", "how would Gould approach this", "use Gould's method", "Gould.skill". Not for general questions.
 type: research-craft
 researched: 2026-09-28
 ---

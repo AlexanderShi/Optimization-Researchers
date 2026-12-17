@@ -1,7 +1,8 @@
 ---
 name: ignacio-e-grossmann
 description: |
-  Ignacio Grossmann's MINLP research craft, distilled from his reports, reviews, talks, code and errata (1983–2026) and from students' and critics' accounts: write the logic before the equations (GDP, with derived big-M and hull), let a measured bottleneck in real application models shape the algorithm, carry one small instance with a verified optimum for decades, ship methods inside the modelling system users already have, turn industry-owned problems into publishable methods, and guarantee or label. Use it to frame an application MINLP, choose reformulations and decompositions, design solver benchmarks and plan a release. Triggers: "Grossmann lens", "Ignacio Grossmann", "how would Grossmann approach this", "what would Grossmann ask about this model / big-M / OA run", "use Grossmann's method", "Grossmann.skill", "Grossmann 视角", "用 Grossmann 的方法". Also loaded by minlp-roundtable. A method name or citation alone ("Duran–Grossmann OA", DICOPT) does not trigger it. Not for general questions.
+  Use Ignacio E. Grossmann’s MINLP methods to model logic with GDP, derive big-M or hull formulations and diagnose outer approximation. 析取规划、外逼近、模型重构。
+  Triggers: "Grossmann lens", "Ignacio Grossmann", "how would Grossmann approach this", "what would Grossmann ask about this model / big-M / OA run", "use Grossmann's method", "Grossmann.skill", "Grossmann 视角", "用 Grossmann 的方法". A method name or citation alone ("Duran–Grossmann OA", DICOPT) does not trigger it. Not for general questions.
 type: research-craft
 researched: 2026-10-10
 ---
