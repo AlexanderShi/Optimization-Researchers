@@ -22,14 +22,19 @@
 - **需要语料 ID**，点名 [dfo-team](teams/dfo-team/SKILL.md) 或 [nlp-team](teams/nlp-team/SKILL.md)。只说「DFO Team」或「NLP Team」会先确认主持方式。这里的 NLP 指非线性规划。
 - **要新增或维护技能**，从 [RUNBOOK.md](RUNBOOK.md) 开始。封闭语料走 [DISTILL.md](DISTILL.md)，研究者和圆桌走 [TEAM-KIT.md](TEAM-KIT.md)。
 
-在仓库根目录执行。第一行列出全部技能，第二行按关键词查找，第三行预览包含哪些成员，第四行导出到新目录。
+在仓库根目录运行。先找技能，再按需查看目录、章节或打包范围。只有加了 `--out` 才会写入新目录。
 
 ```sh
 python -X utf8 scripts/skills.py
 python -X utf8 scripts/skills.py 信赖域
+python -X utf8 scripts/skills.py --read michael-powell
+python -X utf8 scripts/skills.py --read michael-powell "Method 2"
+python -X utf8 scripts/skills.py --read tobias-achterberg "Roundtable Card"
 python -X utf8 scripts/skills.py --pack milp-roundtable
 python -X utf8 scripts/skills.py --pack milp-roundtable --out ../milp-skills
 ```
+
+完整技能名或触发语优先于关键词匹配。`--read` 默认列出章节和行号，后接标题、锚点或唯一的标题前缀就能查看原文。例如，先看 `Roundtable Card` 中的适用场景和盲点，再按该技能的证据规则核实具体方法。
 
 ## 仓库与证据
 

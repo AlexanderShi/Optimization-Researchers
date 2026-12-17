@@ -25,9 +25,14 @@ From the repository root, list skills, search by topic, preview a bundle, or exp
 ```sh
 python -X utf8 scripts/skills.py
 python -X utf8 scripts/skills.py trust region
+python -X utf8 scripts/skills.py --read michael-powell
+python -X utf8 scripts/skills.py --read michael-powell "Method 2"
+python -X utf8 scripts/skills.py --read tobias-achterberg "Roundtable Card"
 python -X utf8 scripts/skills.py --pack milp-roundtable
 python -X utf8 scripts/skills.py --pack milp-roundtable --out ../milp-skills
 ```
+
+An exact skill name or trigger takes priority over topic matches. `--read` lists headings and line numbers. Add a heading, anchor or unique heading prefix to read just that section. For example, `Roundtable Card` shows when to consult an expert and where their approach is weak. Read the skill’s integrity rules and relevant evidence before applying a method.
 
 ## Maintenance and evidence
 

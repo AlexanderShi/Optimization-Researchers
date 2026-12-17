@@ -3,15 +3,17 @@
 
 import argparse
 import json
-import posixpath
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
-from check_triggers import ROOT, description, trigger_phrases
+from check_links import ATX_RE, prose_lines, slugify
+from check_triggers import ROOT, description, norm, trigger_phrases
+from export_milp_skills import TEAMS, codex_metadata, rebase, runtime_path
 
 
 def catalog(root):
@@ -30,16 +32,23 @@ def catalog(root):
     return skills
 
 
+def fold(text):
+    return "".join(c for c in unicodedata.normalize("NFKD", text.casefold())
+                   if not unicodedata.combining(c))
+
+
 def search(skills, words):
     def pattern(word):
         # LP, NLP, MILP and MINLP are distinct fields. Chinese terms can occur
         # inside longer phrases without whitespace.
-        escaped = re.escape(word)
+        escaped = re.escape(fold(word))
         if word.upper() in {"LP", "NLP", "MIP", "MILP", "MINLP", "DFO"}:
             escaped = rf"(?<![a-z]){escaped}(?![a-z])"
         return re.compile(escaped, re.I)
 
     terms = [pattern(word) for word in words]
+    query = norm(" ".join(words))
+    exact, topics = [], []
     for name, path in skills.items():
         desc = description(path.read_text(encoding="utf-8"))
         summary = re.split(r"Triggers:|触发词?：", desc, maxsplit=1)[0].strip()
@@ -47,9 +56,42 @@ def search(skills, words):
         team = path.parent.parent.name
         if team == "nonlinear-team":
             team += " NLP"
-        index = " ".join([name, team, summary, *trigger_phrases(desc)])
-        if all(term.search(index) for term in terms):
-            yield name, summary
+        aliases = trigger_phrases(desc)
+        if query == name or query in {norm(alias) for alias in aliases}:
+            exact.append((name, summary))
+        index = " ".join([name, team, summary, *aliases])
+        variants = index.casefold().translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"}))
+        searchable = fold(index + " " + variants)
+        if all(term.search(searchable) for term in terms):
+            topics.append((name, summary))
+    return exact or topics
+
+
+def read_section(path, query):
+    """List sections or return the original text through the next same/higher heading."""
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines(keepends=True)
+    headings = []
+    for i, line in enumerate(prose_lines(text)):
+        match = ATX_RE.match(line)
+        if match and match[2]:
+            headings.append((i, len(match[1]), match[2]))
+    if not query:
+        return "\n".join(f"{i+1:4}  {'  ' * (depth-2)}{title}"
+                         for i, depth, title in headings if depth in (2, 3))
+    key = slugify(query.lstrip("#"))
+    if not key:
+        raise ValueError("Choose a heading or its Markdown anchor.")
+    hits = [h for h in headings if slugify(h[2]) == key]
+    if not hits:
+        hits = [h for h in headings if slugify(h[2]).startswith(key + "-")]
+    if len(hits) != 1:
+        choices = ", ".join(f"L{i+1} {title}" for i, _, title in hits[:6])
+        raise ValueError(f"{query!r} matches {len(hits)} sections. "
+                         + (choices or "Omit the heading to see the outline."))
+    start, level, _ = hits[0]
+    stop = next((i for i, depth, _ in headings if i > start and depth <= level), len(lines))
+    return "".join(lines[start:stop]).rstrip()
 
 
 def resolve(root, skills, names):
@@ -79,131 +121,104 @@ def resolve(root, skills, names):
                 else:
                     include(slug)
             for guest in config.get("guests", []):
-                include(guest["slug"])
+                slug, home = guest["slug"], guest["home"]
+                if skills.get(slug) != root / "product" / home / slug / "SKILL.md":
+                    raise ValueError(f"Missing guest {slug} from {home}")
+                include(slug)
             for delegation in config.get("guest_teams", []):
                 include(teams[delegation]["roundtable"])
 
-    for name in skills if list(names) == ["all"] else names:
+    for name in skills if tuple(names) == ("all",) else names:
         include(name)
     return sorted(selected), sorted(pending)
 
 
-def portable_header(text):
-    # Keep team-kit fields in the source. Portable SKILL.md uses string metadata.
-    header, body = text.split("\n---\n", 1)
-    header = re.sub(r"^type: (.+)$", r"metadata:\n  type: \1", header, flags=re.M)
-    header = re.sub(r'^researched: (.+)$', r'  researched: "\1"', header, flags=re.M)
-    return header + "\n---\n" + body
-
-
-def rebase(text, source, dest, selected, coverage):
-    """Map repository links to the flat bundle, preserving anchors and labels."""
-    def link(match):
-        label, raw = match.groups()
-        path, _, anchor = raw.partition("#")
-        if not path or ":" in path:
-            return match.group()
-        full = posixpath.normpath(posixpath.join(source.parent.as_posix(), path))
-        parts = full.split("/")
-        if re.fullmatch(r"product/[a-z0-9-]+/DEEP-READING\.md", full):
-            local = dest.parts[0] + "/references/" + parts[-2] + "-coverage.md"
-            coverage[full] = local
-        elif len(parts) >= 3 and parts[0] == "product" and parts[2] in selected:
-            local = "/".join(parts[2:])
-        elif len(parts) >= 2 and parts[0] == "teams" and parts[1] in selected:
-            local = "/".join(parts[1:])
-        else:
-            # Optional handoffs and maintainer docs remain identifiable in the checkout.
-            return f"{label} (repo: {full})"
-        new = posixpath.relpath(local, dest.parent.as_posix())
-        if path.endswith("/"):
-            new += "/"
-        return f"[{label}]({new}{'#' + anchor if anchor else ''})"
-
-    return re.sub(r"\[([^\]\n]+)\]\(([^)\n ]+)\)", link, text)
+def package_files(root, skills, selected):
+    """Plan the flat tree before rewriting any links. Read only tracked runtime files."""
+    files = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", "product", "teams"], cwd=root
+    ).decode("utf-8").split("\0")
+    destinations = {}
+    folders = {skills[name].parent.relative_to(root).as_posix() for name in selected}
+    for source in files:
+        if not source:
+            continue
+        if source.startswith("teams/"):
+            if source.endswith("/SKILL.md") and source.rsplit("/", 1)[0] in folders:
+                destinations[source] = source.removeprefix("teams/")
+            continue
+        parts = source.split("/", 3)
+        if len(parts) != 4 or "/".join(parts[:3]) not in folders:
+            continue
+        _, team, name, rel = parts
+        if f"product/{team}" in TEAMS or not rel.startswith("references/"):
+            # Same scripts, fixtures and open evidence policy as the MILP ZIP.
+            if not runtime_path(rel, name):
+                continue
+        elif (not rel.endswith((".md", ".json")) or "private" in rel.split("/")
+              or rel.endswith(("/holdout.md", "/FIDELITY.md", "/10-claim-audit.md"))):
+            continue
+        destinations[source] = f"{name}/{rel}"
+    for name in selected:
+        skill = skills[name]
+        if skill.relative_to(root).as_posix() not in destinations:
+            raise ValueError(f"Untracked skill: {skill}")
+        layout = skill.parent / "layout.json"
+        if layout.exists():
+            for rel in ["layout.json", *(part["file"] for part in json.loads(layout.read_bytes())["parts"])]:
+                if (skill.parent / rel).relative_to(root).as_posix() not in destinations:
+                    raise ValueError(f"Missing tracked part for {name}: {rel}")
+        report = skill.parent.parent / "DEEP-READING.md"
+        if name.endswith("-roundtable") and report.relative_to(root).as_posix() in files:
+            destinations[report.relative_to(root).as_posix()] = f"{name}/references/coverage.md"
+    return destinations
 
 
 def export(root, skills, selected, out):
     if out.exists() or out.is_symlink():
         raise ValueError(f"Choose a new output directory. Already exists: {out}")
-    files = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "product", "teams"], cwd=root
-    ).decode("utf-8").split("\0")
-    tracked = {root / f for f in files if f}
+    destinations = package_files(root, skills, selected)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         bundle = Path(tmp) / "skills"
-        for name in selected:
-            skill = skills[name]
-            folder = skill.parent
-            target = bundle / name
-            target.mkdir(parents=True)
-            if skill not in tracked:
-                raise ValueError(f"Untracked skill: {skill}")
-            if folder.parent == root / "teams":
-                shutil.copyfile(skill, target / "SKILL.md")
+        for src, dst in destinations.items():
+            source, target = root / src, bundle / dst
+            if source.resolve() != source:
+                raise ValueError(f"Expected a regular checkout file: {source}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if src.startswith("teams/") or source.suffix != ".md":
+                shutil.copyfile(source, target)
                 continue
-            coverage = {}
-            text = portable_header(skill.read_text(encoding="utf-8"))
-            text = rebase(text, skill.relative_to(root), Path(name) / skill.name, selected, coverage)
-            (target / "SKILL.md").write_text(text, encoding="utf-8")
-            # One team's report can cite another team's coverage.
-            copied = set()
-            while coverage:
-                src, dst = coverage.popitem()
-                if src in copied:
-                    continue
-                copied.add(src)
-                if root / src not in tracked:
-                    raise ValueError(f"Untracked coverage report: {src}")
-                report = (root / src).read_text(encoding="utf-8")
-                report = rebase(report, Path(src), Path(dst), selected, coverage)
-                (bundle / dst).parent.mkdir(parents=True, exist_ok=True)
-                (bundle / dst).write_text(report, encoding="utf-8")
-            sources = {p for p in tracked if p.is_relative_to(folder / "references")}
-            layout = folder / "layout.json"
-            if layout.exists():
-                sources.add(layout)
-                # A fresh migration may be in the working tree before git add.
-                for part in json.loads(layout.read_bytes())["parts"]:
-                    path = part["file"]
-                    if not re.fullmatch(r"references/[a-z0-9-]+\.md", path):
-                        raise ValueError(f"Invalid layout part: {path}")
-                    sources.add(folder / path)
-            for source in sources:
-                rel = source.relative_to(folder)
-                if source.name in {"holdout.md", "FIDELITY.md"} or "private" in rel.parts:
-                    continue
-                if not source.resolve().is_relative_to(folder.resolve()):
-                    raise ValueError(f"Source outside skill: {source}")
-                dest = target / rel
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                if source.name == ".gitkeep":
-                    continue
-                if "domains" in rel.parts and source.suffix == ".md":
-                    text = rebase(source.read_text(encoding="utf-8"), source.relative_to(root),
-                                  dest.relative_to(bundle), selected, {})
-                    dest.write_text(text, encoding="utf-8")
-                else:
-                    shutil.copyfile(source, dest)
+            text = source.read_text(encoding="utf-8-sig")
+            if source.name == "SKILL.md":
+                text = codex_metadata(text, source.parent.name)
+            target.write_text(rebase(text, src, dst, destinations), encoding="utf-8")
         bundle.rename(out)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("words", nargs="*", help="Match all words in names, topics or triggers")
-    parser.add_argument("--pack", nargs="+", metavar="NAME", help="Preview one or more skill bundles, or all")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--read", nargs="+", metavar="NAME", help="Show a skill outline or read NAME HEADING")
+    mode.add_argument("--pack", nargs="+", metavar="NAME", help="Preview one or more skill bundles, or all")
     parser.add_argument("--out", type=Path, help="Export the preview to a new directory")
     args = parser.parse_args()
-    if (args.out and not args.pack) or (args.pack and args.words):
-        parser.error("Use search words alone, or --pack NAME... [--out NEW_DIRECTORY]")
+    if (args.out and not args.pack) or ((args.pack or args.read) and args.words):
+        parser.error("Choose search words, --read NAME [HEADING], or --pack NAME... [--out NEW_DIRECTORY]")
     try:
         skills = catalog(ROOT)
+        if args.read:
+            name, *heading = args.read
+            if name not in skills:
+                parser.error(f"No skill named {name}. Use the skill name shown by search.")
+            print(read_section(skills[name], " ".join(heading)))
+            return 0
         if not args.pack:
             results = list(search(skills, args.words))
             for name, summary in results:
                 print(f"{name}  {skills[name].relative_to(ROOT).as_posix()}\n  {summary}")
-            print(f"{len(results)} skills")
+            print("1 skill" if len(results) == 1 else f"{len(results)} skills")
             return int(not results)
         selected, pending = resolve(ROOT, skills, args.pack)
         print(f"{len(selected)} skills: {', '.join(selected)}")

@@ -12,7 +12,7 @@ description: |
 
 ## 使用已有技能
 
-用 `python -X utf8 scripts/skills.py 关键词` 查名字、任务和入口路径。只打开匹配的 SKILL.md，按其中的指引读取证据。遇到 Parts Map，查具体数据、失败案例和结果前先打开对应分文件。不要把尚无 SKILL.md 的成员当作可用专家。
+用 `python -X utf8 scripts/skills.py 关键词` 查名字、任务和入口路径。完整技能名和触发语优先。比较候选专家时，用 `python -X utf8 scripts/skills.py --read 名称 "Roundtable Card"` 查看适用场景和盲点。省略标题可列出章节与行号。选定后打开对应 SKILL.md，按其中的指引读取证据。遇到 Parts Map，查具体数据、失败案例和结果前先打开对应分文件。不要把尚无 SKILL.md 的成员当作可用专家。
 
 | 用户意图 | 打开哪个入口 |
 |---|---|

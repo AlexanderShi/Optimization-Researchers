@@ -27,7 +27,9 @@ OPEN_NOTES = {
     "edward-rothberg": {"00", "04", "05"},
     "gerald-gamrath": {"00", "04"},
 }
-LINK = re.compile(r"\[([^\]\n]+)\]\((\.\.?/[^) \n]+|(?:references|research|sources|cards|papers|talks)/[^) \n]+)\)")
+# Coverage reports also use bare file names and member-relative paths.
+# Leave URLs, same-page anchors and absolute paths alone.
+LINK = re.compile(r"\[([^\]\n]+)\]\(((?![a-zA-Z][a-zA-Z0-9+.-]*:|#|/)[^()\s]+)\)")
 
 
 def git(*args):
@@ -83,7 +85,7 @@ def rebase(text, source, target, destinations):
             new = posixpath.relpath(destinations[key], posixpath.dirname(target))
             return f"[{label}]({new}{marker}{anchor})"
         # Material outside this runtime bundle is identified as a repository reference.
-        return f"{label} (in repository `{key}`)"
+        return f"{label} (in repository `{key}{marker}{anchor}`)"
 
     # Do not rewrite examples or the byte-for-byte source excerpts in a ledger.
     lines = []

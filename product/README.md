@@ -46,7 +46,7 @@
 
 ## 安装
 
-在本仓库里，可以直接用项目技能 `optimization-researchers` 选入口。[Codex](https://developers.openai.com/codex/skills/) 从 `.agents/skills/` 读取，[Claude Code](https://code.claude.com/docs/en/skills) 从 `.claude/skills/` 读取。要在其他项目使用，在仓库根目录用 Python 3 和 Git 导出所需技能。
+在本仓库里，可以直接用项目技能 `optimization-researchers` 选入口。[Codex](https://developers.openai.com/codex/skills/) 从 `.agents/skills/` 读取，[Claude Code](https://code.claude.com/docs/en/skills) 从 `.claude/skills/` 读取。要在其他项目使用，在仓库根目录用 Python 3.10+ 和 Git 导出所需技能。
 
 ```sh
 python -X utf8 scripts/skills.py LP GPU
@@ -64,7 +64,7 @@ python -X utf8 scripts/skills.py --pack milp-developer-roundtable --out ../solve
 | `optimization-lead` | 总入口、理事会、五队圆桌与成员、两份语料技能。需要开发圆桌时可再追加 `milp-developer-roundtable` |
 | `all` | 所有现有研究技能，不包含仓库维护入口 |
 
-导出时把 `type` 和 `researched` 放入 `metadata`，调整跨队链接，保留语料技能原文。资料取自 Git 跟踪的 `references/`、团队覆盖报告及 `layout.json` 登记的分文件，排除封存题、保真评测和私有目录。多个圆桌共用的成员只导出一次。单人包中未选的跨队入口会显示仓库路径。更新后可用 `python -X utf8 scripts/test_skills.py` 验证打包和链接。
+导出时把 `type` 和 `researched` 放入 `metadata`，调整跨队链接，保留语料技能原文。从工作区读取 Git 已跟踪的资料、脚本和样例，排除封存题、保真评测、审计记录和私有目录。MILP 两队沿用专用 ZIP 工具的证据筛选规则。多个圆桌共用的成员只导出一次。单人包中未选的跨队入口会显示仓库路径。更新后可用 `python -X utf8 tests/test_skills.py` 验证打包和链接。
 
 **把 MILP 技能装到 Codex。** 在仓库根目录运行 `python scripts/export_milp_skills.py milp-skills.zip`，指定一个不存在的输出文件。脚本读取本地已提交的 HEAD，导出两个团队、两位 LP 客座和工程入口，共 13 个同级目录。先解压到空目录，再把需要的目录复制到 `~/.agents/skills/`，更新前保留已有的个人改动。只需代码与实验诊断时，可以单独复制 `milp-solver-developer`。脚本会适配技能元数据和内部链接，排除论文全文、原始字幕、私有目录和评测文件。旁引的仓库外部材料只标出处，需查原文时回到来源核对。
 

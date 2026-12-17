@@ -47,7 +47,7 @@ the Nocedal lens: it opens the discussion, answers challenges and drafts the pla
 
 ## Installation
 
-Inside this checkout, use the project skill `optimization-researchers`. [Codex](https://developers.openai.com/codex/skills/) reads `.agents/skills/` and [Claude Code](https://code.claude.com/docs/en/skills) reads `.claude/skills/`. To use the research skills in another project, run these commands from the repository root with Python 3 and Git.
+Inside this checkout, use the project skill `optimization-researchers`. [Codex](https://developers.openai.com/codex/skills/) reads `.agents/skills/` and [Claude Code](https://code.claude.com/docs/en/skills) reads `.claude/skills/`. To use the research skills in another project, run these commands from the repository root with Python 3.10+ and Git.
 
 ```sh
 python -X utf8 scripts/skills.py LP GPU
@@ -65,7 +65,7 @@ The first command matches both search terms. The second previews the selection. 
 | `optimization-lead` | Lead, council, five delegations with their roundtables and both corpus skills. Append `milp-developer-roundtable` to include the developer panel |
 | `all` | All existing research skills, excluding the repository maintenance entry |
 
-Export moves `type` and `researched` into `metadata`, adjusts cross-team links and preserves corpus skills byte for byte. It copies Git-tracked references, coverage reports and parts registered in `layout.json`, excluding holdouts, fidelity evaluations and private folders. Shared guests appear once. Unselected handoffs retain repository paths. Run `python -X utf8 scripts/test_skills.py` to test packaging and links.
+Export moves `type` and `researched` into `metadata`, adjusts cross-team links and preserves corpus skills byte for byte. It reads Git-tracked material, scripts and fixtures from the working tree, omitting holdouts, fidelity evaluations, audit records and private folders. Both MILP teams use the same evidence filters as the dedicated ZIP exporter. Shared guests appear once. Unselected handoffs retain repository paths. Run `python -X utf8 tests/test_skills.py` to test packaging and links.
 
 **MILP skills for Codex.** From the repository root run `python scripts/export_milp_skills.py milp-skills.zip` with a new output filename. The script exports both teams, two LP guests and the engineering entry point from the local committed HEAD as 13 sibling folders. Unzip into an empty directory, then copy the desired folders to `~/.agents/skills/`. Preserve local customizations before updating. For direct code and experiment reviews, `milp-solver-developer` also works alone. The exporter adapts metadata and internal links and omits paper full texts, raw transcripts, private directories and evaluation files. Follow repository references for material outside the bundle.
 
