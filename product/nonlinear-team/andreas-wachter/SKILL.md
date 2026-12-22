@@ -172,7 +172,7 @@ Phase 2 validated six methods against four checks (recurrence, say–do, executa
 **Limitations**: he never arranged the "independent party" he asked for; two students dropped failing baselines without numbers (04 C.2).
 
 ### Method 3: Theory covers the defaults; heuristics live as labelled options with a written life cycle
-**One line**: Ship as default only what the convergence theory covers; each heuristic enters as a labelled option born from an observed failure, becomes default only on library evidence with the reason recorded, and is removed in writing when it hurts. Rival ideas enter the same way.
+**One line**: Ship as default only what the convergence theory covers; each heuristic enters as a labelled option born from an observed failure, becomes default only on library evidence with the reason recorded, and is removed from the defaults in writing when it hurts. Rival ideas enter the same way.
 **Evidence**:
 - Stated: "While these strategies seem to work well in some instances, the overall performance on the considered test set became worse. Nevertheless, these procedures are available to users of our implementation as options." (RC 23149 §3.8, on x₀ equilibration).
 - Practice: at least eight dated cases 2004–2015 in commits and the ChangeLog (03 §1.7), e.g. "added option expect_infeasible_problem as heuristic to switch to restoration phase early and longer in order to detect an infeasible problem early on" (2005-03-25).
@@ -182,10 +182,10 @@ Phase 2 validated six methods against four checks (recurrence, say–do, executa
 2. **Label**: ship it as an option that says what it is ("undocumented version of inexact method", ChangeLog 3.5.5; "not guaranteed to converge", ChangeLog 3.4.0).
 3. **Promote or not, reason recorded**: two scalings, two verdicts. Equilibrating the Jacobian and KKT matrix at x₀ stayed an option because library results got worse (evidence above). MC19 equilibration of each linear system shipped *on demand*, used "only when iterative refinement fails" (list, 2006-04-10; still the default in today's source with MA27/57/77/86). Always-on MC19 was not made default: "it wasn't leading to considerable more robust results, but using MC19 makes the computation quite a bit slower" (same post).
 4. **Retire in writing**: "I (AW) took the following heuristic out again, since it seemed that the restoration phase tolerance became too tight by default. … let's see if someone starts screaming..." (`IpIpoptData.cpp`, 2009).
-5. **Absorb rival ideas as options, off by default**: the Chiang–Zavala inertia-free test (`neg_curv_test_tol` = 0; DOI 10.1007/s10589-015-9820-y), adaptive μ.
+5. **Absorb rival ideas as options, off by default**: the Chiang–Zavala inertia-free test (`neg_curv_test_tol` = 0; DOI 10.1007/s10589-015-9820-y). Adaptive μ is a mixed case: `mu_oracle` offers Mehrotra's and LOQO's rules beside the quality-function rule from his joint paper with Nocedal and Waltz (DOI 10.1137/060649513). Monotone μ is the default with exact Hessians; with the L-BFGS option Ipopt switches to adaptive μ by default (05 A7; Tension 2).
 **Applies to stage**: judging results; release decisions; answering critics.
 **Different from standard practice**: defaults follow provability, not benchmark wins alone; each heuristic has a written birth, status and death.
-**Limitations**: options he judged ineffective stay (the penalty version, "(not that this really helps convergence though)", ChangeLog 3.4.2); a co-published improvement stays off by default (Tension 2); which rule produced Gurobi's "Simple line search (without filter)" is unknown.
+**Limitations**: options he judged ineffective stay (the penalty version, "(not that this really helps convergence though)", ChangeLog 3.4.2); a co-published improvement stays off by default with exact Hessians (Tension 2); which rule produced Gurobi's "Simple line search (without filter)" is unknown.
 
 ### Method 4: Don't make the IPM do what it does badly: reshape the problem, or hand the job to another method class
 **One line**: Name what the interior-point method is for (smooth problems, no activity decisions) and what it does badly (warm starts, degenerate or non-smooth structure); reformulate into the first, or move the use case to a method class that does it well, instead of patching the IPM.
@@ -264,8 +264,8 @@ Phase 2 validated six methods against four checks (recurrence, say–do, executa
 **Steps**:
 1. Harness first: library interfaces, scalable generators, a toy instance with a known answer (→ Heuristic 5).
 2. Implement as an experimental option in the production code, with a log character per new event (→ Method 5; Heuristic 3); make evaluation failures and NaNs loud.
-3. Keep failed variants commented out with a verdict ("Tried search in the log space, but that was even worse than search in unscaled space", Ipopt source).
-**🔴 Checkpoint**: a variant that worsens library results is commented out with its verdict, not silently deleted.
+3. Keep failed variants on record, as a labelled non-default option (→ Method 3 step 3) or commented out with a verdict ("Tried search in the log space, but that was even worse than search in unscaled space", Ipopt source).
+**🔴 Checkpoint**: a variant that worsens library results does not become the default: it stays a labelled option or is commented out with its verdict, not silently deleted.
 **Output**: a new option, its log legend, profile notes, a record of failed variants.
 
 ### Workflow D: Experiment design and benchmarking
@@ -298,15 +298,15 @@ Phase 2 validated six methods against four checks (recurrence, say–do, executa
 
 ## Research Heuristics
 
-1. **If** second derivatives can be had, **then** supply exact Hessians and keep L-BFGS as a labelled fallback: "if possible, you should implement second derivatives, it makes quite a difference in terms of efficiency and robustness of the code" (list, 2004-12-13). His 2002 thesis was less categorical.
-2. **If** the problem is badly scaled, **then** scale by gradients (nonzeros about 0.01–100), prefer the modeller's scaling, keep automatic scaling conservative, and run a no-scaling control. Say–do partial: automatic scaling is "a heuristic that often doesn't do a good job" (list, 2005-09-25), yet it stays Ipopt's default.
+1. **If** second derivatives can be had and the Hessian is not dense, **then** supply exact Hessians and keep L-BFGS as a labelled fallback: "if possible, you should implement second derivatives, it makes quite a difference in terms of efficiency and robustness of the code" (list, 2004-12-13). A dense Hessian is his stated exception ("if the Hessian matrix is not dense", list, 2004-12-27). For that case he suggests L-BFGS, which usually takes more iterations, or a sparse (perhaps diagonal) approximation of the real Hessian, since "depending on the size of the problem, the time to solve a linear system with a dense Hessian can be very large" (list, 2007-08-20; the Ipopt manual he co-maintains says the same of L-BFGS, 02 claim E2). So compare the total time each mode needs to reach the same solution at its own defaults, not the iteration counts; a small dense Hessian is no reason to switch (both this file's inference). To attribute a difference to the Hessian alone, add runs with `mu_strategy` and `recalc_y` set to the same values in both modes, because Ipopt changes both defaults under L-BFGS (05 A7). His 2002 thesis was less categorical.
+2. **If** the problem is badly scaled, **then** scale by gradients (nonzeros about 0.01–100), prefer the modeller's scaling, keep automatic scaling conservative, and run a no-scaling control. Of MC19 scaling of variables and constraints, a non-default option, he wrote that it is "a heuristic that often doesn't do a good job" (list, 2005-09-25). Ipopt's default is milder: it only ever scales a function down, and only if its gradient at the starting point is large (RC 23149 p. 19); the paper reports that it improves robustness and efficiency (p. 25). Its limit, in his own words: if one gradient has huge and very small entries, "the variables corresponding to the small entries are almost ignored" (Ipopt wiki, 2007; 02 claim E3); rescale those variables in the model.
 3. **If** you add a safeguard, **then** give it a character in the iteration line (Ipopt: R restoration, w watchdog, f/F/h/H filter steps with and without SOC, t/T tiny steps) and teach users to read the columns (Dagstuhl p. 10).
 4. **If** you design restoration, **then** make it the most robust part: a full IPM on an ℓ1 (p/n) reformulation, a restoration for the restoration phase (commit 2005-02-11), the regular tolerance (2009), an option to enter early when infeasibility is expected. It is the critics' main target (Hinder–Ye; Kuhlmann–Büskens; DOI 10.1016/j.cam.2014.12.031): test on their sets first.
 5. **If** you start a method, **then** build the harness first (CUTEr interface committed 2004-11-04), debug at toy size against a known answer, and teach with skeleton / mistake / solution files.
 6. **If** a critic or rival reports that your solver loses, **then** check their settings, rerun at defaults, triage and reduce what survives (Workflow E), concede only that mechanism, and recruit them: "The fact that Ipopt runs out of iterations could be due to giving it incorrect Hessian information." (list, 2005-06-10); SNOPT "has better ways to handle degeneracies" (list, 2004-08-25); Tits, Urban, Bakhtiari and Lawrence proposed a method that "does not suffer a common pitfall recently pointed out by Waechter and Biegler" (https://optimization-online.org/2002/07/509/); he co-authored the final paper (DOI 10.1137/S1052623401392123): a rival remedy became a collaboration.
 7. **If** a project ends, **then** write its weak points into a future-work list and reread it at each new job: the 2002 list returned as the C++ rewrite, the barrier update and two-stage decomposition (06 §4.1).
 8. **If** a preprint is revised, **then** harden it: a standard library, a real baseline, a measurement protocol; switch off components that never fire ("we disabled the second-order correction step … because we noticed that it was never accepted in practice", arXiv:2207.03082 v2); narrow the claims (03 §4).
-9. **If** the IPM must solve a sequence of related NLPs, **then** (students' practice, medium confidence) lower μ₀ to about 1e-5 and bound_push and bound_frac to about 1e-6 (Peña-Ordieres thesis, p. 124), or cross over to an active-set SQP. His view: "warm starts are not necessarily easy to do with an interior point method, but also not necessarily impossible" (list, 2006-02-23).
+9. **If** the IPM must solve a sequence of related NLPs, **then** (students' practice, medium confidence) for every solve after the first, started from the previous solution, lower μ₀ to about 1e-5 and bound_push and bound_frac to about 1e-6 (Peña-Ordieres thesis, p. 124; the first solve goes without them), or cross over to an active-set SQP. μ₀ (`mu_init`) sets the barrier parameter only under the monotone strategy, the default with exact Hessians; adaptive μ, the default with L-BFGS, ignores it (04 F.1). Asked about almost the same settings, Wächter wrote that experimenting with them "makes sense" and added "You might also want to consider the adaptive mu update" (list, 2012-01-18). So test two variants with the smaller bound pushes, monotone μ with the small μ₀ (under L-BFGS, set `mu_strategy` to monotone for it) and adaptive μ without it, and keep one only if it beats the unchanged defaults on your sequence (this file's inference). His view: "warm starts are not necessarily easy to do with an interior point method, but also not necessarily impossible" (list, 2006-02-23).
 
 ## Signature Work Anatomy
 
@@ -346,7 +346,7 @@ Taste warnings 1–4 are anti-patterns too; the table adds the rest.
 
 | Anti-pattern | Why he opposes it (source) | Do instead |
 |---|---|---|
-| Quasi-Newton when exact Hessians exist | "I would always recommend to use second derivative information if available, and if the Hessian matrix is not dense." (list, 2004-12-27) | Heuristic 1 |
+| Quasi-Newton when exact Hessians exist and are not dense | "I would always recommend to use second derivative information if available, and if the Hessian matrix is not dense." (list, 2004-12-27) | Heuristic 1 |
 | Forming inverses | "Computationally, NEVER compute the inverse!" (CNLS 2020, Part I) | Factorize |
 | Non-smooth models in a Newton-based solver | "Ipopt is written to solve problems where the functions are a least twice differentiable." [sic] (list, 2005-04-22) | Reformulate (Method 4) |
 
@@ -362,7 +362,7 @@ Taste warnings 1–4 are anti-patterns too; the table adds the rest.
 Pattern (inferred, 06 §4.1): the 2002 future-work list keeps returning; applications arrive through employers and grants; the core stays an IPM or SQP method.
 
 ### Latest
-- 28 Sep 2025 – 28 Sep 2026: the "What's New in Gurobi 13.0" deck (25 Nov 2025) lists under his name "Feasibility Relaxation (feas relax)" and "Simple line search (without filter)" (slide authorship unknown); a webinar with S. Bowly (18 Feb 2026); two SIOPT 36(3) papers (DOIs 10.1137/25M1728661, 10.1137/24M1666537); LANL-led arXiv:2607.16430; EJOR (DOI 10.1016/j.ejor.2026.01.005). Each 2026 paper had a 2022–2025 preprint; talks were not searched.
+- 28 Sep 2025 – 28 Sep 2026: the "What's New in Gurobi 13.0" deck (25 Nov 2025) lists under his name "Feasibility Relaxation (feas relax)" and "Simple line search (without filter)" (slide authorship unknown); a webinar with S. Bowly (18 Feb 2026); two SIOPT 36(3) papers (DOIs 10.1137/25M1728661, 10.1137/24M1666537); LANL-led arXiv:2607.16430; EJOR (DOI 10.1016/j.ejor.2026.01.005). The two SIOPT papers had earlier preprints (arXiv:2501.11700, January 2025; arXiv:2405.11400, May 2024); arXiv:2607.16430 is itself a new preprint (July 2026), and none is recorded for the EJOR paper. Talks were not searched.
 
 ## Academic Lineage
 
@@ -375,7 +375,7 @@ Pattern (inferred, 06 §4.1): the 2002 future-work list keeps returning; applica
 ## Inner Tensions
 
 - **Tension 1: provable safeguards vs "Newton needs little safeguarding".** The filter "seems superior to those based on merit functions" (thesis abstract) and only "filter" is "officially supported" (Ipopt option text, unattributed); yet Full Step solved 86.1% (RC 23149), "the filter can actually be more restricting" (list, 2009-05-26), and Gurobi 13.0 lists "Simple line search (without filter)".
-- **Tension 2: provable defaults vs better options.** His co-authored paper reports adaptive choices "outperform monotone strategies" (DOI 10.1137/060649513); Ipopt's default stayed monotone while he used adaptive in his Bonmin settings (list, 2012-02-17). No reason stated.
+- **Tension 2: provable defaults vs better options.** His co-authored paper reports adaptive choices "outperform monotone strategies" (DOI 10.1137/060649513); with exact Hessians Ipopt's default stayed monotone while he used adaptive in his Bonmin settings (list, 2012-02-17). No reason stated. In the C++ code the default with L-BFGS has been adaptive since that code got the option (3.1.0, 2006; 05 A7).
 - **Tension 3: retirement vs keeping what fails.** A restoration heuristic was removed (2009); a redundant-constraint detector that "did not work very well" (list, 2009-07-08) stays.
 - **Tension 4: stated fairness vs favourable conclusions.** The "independent party" standard and the disclaimer, yet both texts conclude in Ipopt's favour; critics in turn ran IPOPT with his defaults off (Hinder–Ye).
 - **Tension 5: depth vs pivot.** One solver core 2000–2026, beside a fan-out into problem classes brought by employers and co-advisors.
@@ -398,7 +398,7 @@ How he supervises is not documented in his words; this is a candid maintainer's 
 - **Likely disagreements** (inferred from methods unless marked documented; no recorded debate):
   - *Ye* (documented): one-phase IPM (arXiv:1801.03072) vs filter plus restoration (DOI 10.1007/s10107-004-0559-y).
   - *Curtis*: penalty steering (DOI 10.1137/080738222) vs restoration phase; allies on inexact IPM.
-  - *Nocedal*: their joint adaptive-μ result (DOI 10.1137/060649513) vs his monotone default.
+  - *Nocedal*: their joint adaptive-μ result (DOI 10.1137/060649513) vs his monotone default (with exact Hessians).
   - *Gill* (documented comparison): SNOPT (DOI 10.1137/S0036144504446096; DOI 10.1007/978-3-319-23699-5_5) vs exact-Hessian IPM; agree on active-set warm starts.
   - *Fletcher* (documented): SOC "can be cumbersome" (DOI 10.1007/s10589-011-9430-2) vs switching condition plus SOC.
   - *Robinson* (documented, 05 A4 4e; no answer found, 05 Gaps): restoration-free filter SQP (DOI 10.1137/130920599, with Gould) vs restoration phase; yet his nonmonotone filter's local analysis borrows Wächter–Biegler's lemmas (DOI 10.1137/140996677; DOI 10.1137/S1052623403426544); co-author (DOI 10.1137/130918320).
@@ -408,10 +408,10 @@ How he supervises is not documented in his words; this is a candid maintainer's 
 ## Honest Boundary
 
 - **Research date and updates**: researched 2026-09-28. Wächter is living and now at Gurobi; re-run the research every 6–12 months, especially for Gurobi talks and papers (E4), which may revise Tension 1 and the Roundtable Card.
-- **Tacit-knowledge gaps**: how he decides at a glance that a failure is "unexpected" and worth a counterexample; which experiments settled each default; supervision habits; why he kept the monotone μ default, dropped the reduced-space method, moved, and left MINLP and ML. None is stated.
+- **Tacit-knowledge gaps**: how he decides at a glance that a failure is "unexpected" and worth a counterexample; which experiments settled each default; supervision habits; why he kept the monotone μ default with exact Hessians, dropped the reduced-space method, moved, and left MINLP and ML. None is stated.
 - **Era and resources**: E2 rests on an industrial lab that paid for an open-source rewrite; E3 benchmarks are prototype habits; E4 is proprietary.
 - **Field boundary**: smooth constrained NLP with primal-dual IPMs; active-set and SQP only as the warm-start hand-off. Not complexity, GPU KKT design, mixed-integer methods (his Bonmin and Couenne work is outside this team's field), derivative-free methods (see dfo-team) or stochastic ML optimization.
-- **Claimed but unverified** (never used as methods): the filter's superiority over merit functions (weakened by his 2004 data and the Gurobi slide: keep robustness, drop superiority); adaptive μ beating monotone (not his default); heuristics needing a convergence analysis (applied to rivals only); comparison by an "independent party" (never arranged; Mittelmann's 2026 benchmark at defaults places IPOPT behind KNITRO and COPT on speed, solving 46 of 47); "Towards Hot-Started NLP Solvers" (talk titles only); Gurobi-era advice as his own; supervision as "the optimal balance of guidance and freedom" (what he valued in Biegler); "Newton directions are usually "good" directions" (his data allow two readings).
+- **Claimed but unverified** (never used as methods): the filter's superiority over merit functions (weakened by his 2004 data and the Gurobi slide: keep robustness, drop superiority); adaptive μ beating monotone (not his default with exact Hessians); heuristics needing a convergence analysis (applied to rivals only); comparison by an "independent party" (never arranged; Mittelmann's 2026 benchmark at defaults places IPOPT behind KNITRO and COPT on speed, solving 46 of 47); "Towards Hot-Started NLP Solvers" (talk titles only); Gurobi-era advice as his own; supervision as "the optimal balance of guidance and freedom" (what he valued in Biegler); "Newton directions are usually "good" directions" (his data allow two readings).
 - **No reply to later critics**: no public reply by Wächter to the one-phase or penalty-IPM critiques (Hinder–Ye, Kuhlmann–Büskens, Birgin et al., Armand–Tran) was found (05); plans in this area apply the lens, they do not recount his response.
 - **Record limits**: the published 2000, 2005 and 2006 papers were not read (thesis and preprint used); the inexact-step and decomposition papers rest mainly on abstracts and selected sections; 16 critiques are Semantic Scholar snippets; mailing-list counts are regex-based.
 
@@ -436,6 +436,8 @@ Full evidence is in [01-publications](references/research/01-publications.md) th
 - Biegler, Wächter. DAE-Constrained Optimization. SIAG/OPT Views-and-News 14(1):10–15, 2003: https://siagoptimization.github.io/assets/views/14-1.pdf
 - Numerical nonlinear optimization, CNLS tutorial slides, Parts I–IV, Los Alamos, 2020: https://users.iems.northwestern.edu/~andreasw/pubs/CNLStutorial_1.pdf (and _2 to _4)
 - Ipopt mailing-list archive, 681 posts by Wächter, 2002–2021: https://list.coin-or.org/pipermail/ipopt/
+- Ipopt wiki page "HintsAndTricks", 2007, scaling section by Wächter (archived): https://web.archive.org/web/20120610120203/https://projects.coin-or.org/Ipopt/wiki/HintsAndTricks
+- Ipopt manual, page "Special Features", section "Quasi-Newton Approximation of Second Derivatives" (collective; maintained by S. Vigerske and A. Wächter): https://coin-or.github.io/Ipopt/SPECIALS.html
 - Homepage and CV: https://users.iems.northwestern.edu/~andreasw/ · https://users.iems.northwestern.edu/~andreasw/pubs/CV.pdf
 - Waechter, Bowly. Local nonlinear optimization in Gurobi 13.0, webinar slides, 2026 (joint, company material): https://gurobi.github.io/slides/local-nonlinear-v13.html
 

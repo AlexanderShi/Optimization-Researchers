@@ -305,7 +305,7 @@ Negative space carries information. [practice unless marked]
 - **Bonmin and Couenne**: his specific contribution is not documented in anything read. Not dissected for that reason, although they are his 2nd and 3rd most-cited papers.
 - **Self-assessment of his most important work**: no interview, essay or retrospective found within the 2-search budget. The only stated evidence is the ordering on his homepage research page and the CV award list.
 - **Rejections, referee reports, errata**: none found; not systematically searched.
-- **Gurobi period**: move date, role (a WebSearch snippet mentioned a "Senior Developer" LinkedIn title; LinkedIn not opened, so it stays unverified ⚠️) and any public output on Gurobi 13.0's NLP algorithm are **not found**.
+- **Gurobi period**: move date, role (a WebSearch snippet mentioned a "Senior Developer" LinkedIn title; LinkedIn not opened, so it stays unverified ⚠️) and any public output on Gurobi 13.0's NLP algorithm are **not found**. (Later notes did find them: 06 §1 brackets his first listing on Gurobi's team page between 8 Oct and 1 Nov 2024, as "Senior Software Developer", later "Senior Developer"; the exact start date stays unknown. The public 13.0 deck lists the algorithm's ingredients, 03 §8.)
 - **CV vintage**: the CV PDF dates from about 2020 (items "to appear 2020"), so talks, grants and service after 2020 are missing.
 - **Students' theses and student recollections**: not read here (agent 04's task).
 - **LANL CNLS tutorial slides** (June 22, 2020, 4 parts, homepage): part 1 downloaded and skimmed only for date and scope; content **not read** (agent 02's task).

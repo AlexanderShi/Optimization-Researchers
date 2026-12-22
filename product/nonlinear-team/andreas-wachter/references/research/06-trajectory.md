@@ -202,7 +202,7 @@ All placements in this section are [inferred] from the dated evidence cited. No 
 | 17 Jul 2026 | Ospina, Garcia, Luo, Wächter, Fobes, Bent, "Smoothed Two-Stage Decomposition Algorithm for Solving Large-Scale Transmission and Distribution AC-OPF Problems" (arXiv 2607.16430). LANL-led; "Integrated into the PowerModelsITD framework"; lists "X. Luo and A. Wächter are with the Northwestern University" | [practice, P] |
 | 27 Aug 2026 | Ipopt 3.14.20 released by S. Vigerske. No Wächter commit | [practice, P] |
 
-**Reading of the window** [inferred]: in public, the year shows (a) product work on a local NLP barrier at Gurobi, presented in company channels, and (b) academic papers finishing with former students and the LANL group. No new single-direction research line that is visibly his appears in the window. Every 2026 paper had its first preprint in 2022–2025. **Talks at ICCOPT, INFORMS or SIAM conferences in the window were not searched** (see Gaps).
+**Reading of the window** [inferred]: in public, the year shows (a) product work on a local NLP barrier at Gurobi, presented in company channels, and (b) academic papers finishing with former students and the LANL group. No new single-direction research line that is visibly his appears in the window. The two *SIOPT* papers had their first preprints earlier (arXiv 2501.11700 in Jan 2025, arXiv 2405.11400 in May 2024); arXiv 2607.16430 is itself a new preprint of Jul 2026, LANL-led and in the two-stage line, and no preprint of the *EJOR* paper is recorded here. **Talks at ICCOPT, INFORMS or SIAM conferences in the window were not searched** (see Gaps).
 
 ---
 
