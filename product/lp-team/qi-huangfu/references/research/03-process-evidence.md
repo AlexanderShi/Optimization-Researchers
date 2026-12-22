@@ -15,7 +15,7 @@
 | Period | Role / setting | Compute, tools, team | Evidence |
 |---|---|---|---|
 | 2007–08 | MSc in High Performance Computing, Univ. of Edinburgh. Supervisors F. Reid, S. Geiger | Ported a C++ FE–FV code to two HPC systems (Ness, ECDF). Built a METIS-based mesh partitioner plus a Python verification program | S2 |
-| 2009–2013 | PhD, Edinburgh. Supervisor J. Hall, second supervisor J. Gondzio. Funded by "Format International Ltd. and NAIS" (thesis p. 7) | C++ with OpenMP and the Intel C++ compiler. 2010–11 runs on a dual quad-core AMD Opteron 2378; thesis runs on a 16-core Intel Xeon E5620 workstation "compute64b" with Intel C++ 13.0 and OpenMP 3.1 (thesis p. 17). Sole developer of the solver (ParISS, then HSOL). Parallel-simplex group peers: E. Smith (GPU, block-angular), M. Lubin (distributed, block-angular) | S1, S3, S13–S16 |
+| 2009–2013 | PhD, Edinburgh. Supervisor J. Hall, second supervisor J. Gondzio. Funded by "Format International Ltd. and NAIS" (thesis p. 7) | C++ with OpenMP and the Intel C++ compiler. 2010–11 runs on a dual quad-core AMD Opteron 2378; thesis runs on a 16-core Intel Xeon E5620 workstation "compute64b" with Intel C++ 13.0 and OpenMP 3.1 (thesis p. 17). Sole developer of the solver (ParISS, then HSOL; see C-5). Parallel-simplex group peers: E. Smith (GPU, block-angular), M. Lubin (distributed, block-angular) | S1, S3, S13–S16 |
 | 2013–2018 | FICO Xpress. FICO House, Birmingham UK address on the 2015 report (S6). Hall's 2019 slide: "FICO Xpress (2013-2018)" (S22) | Commercial solver team. A FICO deck (© 2014) benchmarks "The parallel dual simplex method" in Xpress 7.7 against 7.6 (S33). Journal experiments on 2× Intel Xeon E5-2670 (16 cores) using 8 threads (S7 p. 133) | S6, S7, S9, S22, S33 |
 | ~2019 | Contributes a primal simplex solver to HiGHS (Hall, 2019 slides) | no Git commits under his name in HiGHS (S28) | S22, S27, S28 |
 | 2022–2024 at least | COPT developer at Cardinal Operations. Commits COPT release notes. JuliaCon 2022 lightning talk | Product team. Era of GPU first-order LP (co-author of cuPDLP-C, 2023) | S10, S11, S29–S32 |
@@ -59,7 +59,7 @@ His start date at Cardinal Operations is **not established** (see Gaps).
 
 **PE-05. Building a new serial solver from scratch as the platform for the research question.** [stated] [practice] primary
 - Thesis: existing public-domain codes "are either too complicated to be extended for parallelization or too simple to be based on", so HSOL "has been implemented from scratch" (S1 p. 16). The 2018 paper says the same (S7 p. 120).
-- Practice: the code base grew in stages:
+- Practice: the solver work went through these stages (whether HSOL continues ParISS is unclear, C-5):
   - **Nov 2010.** RAL seminar slide "Prototype implementation" (S13, slide 22, 2 Dec 2010):
     - bullet "Written by Qi Huangfu (2010)";
     - it already used hyper-sparse PRICE and DSE pricing;
@@ -142,7 +142,7 @@ His start date at Cardinal Operations is **not established** (see Gaps).
   - density;
   - column/row ratio, a proxy for PRICE cost;
   - hyper-sparsity (S1 pp. 17–18; S7 p. 132).
-  The test files were published as a 90 MB zip, and dcp2 is the group's own problem (Hall's HuHa13 page, S24).
+  The test files were published as a 90 MB zip (Hall's HuHa13 page, S24), and dcp2 is one of the two problems that the 2011 talk lists as "Two of the authors' problems" (S15 slide 33; in its tables, slides 34–36, only dcp1 and dcp2 are from outside Netlib and Kennington). The HuHa13 page sets dcp2 apart from the public domain test sets and links to its download; Galabova calls it Format International's (note 04 C2).
 - **2016–17 open-sourcing check (S19 slide 37; S20 slide 9).** 159 problems (98 Netlib, 16 Kennington, 4 industrial, 41 Mittelmann), with 7 "hard" problems excluded and 82 problems under 0.1 s ignored. Reliability is reported separately from performance (S20, slides 10–11).
 - **At FICO (2014).** The Xpress parallel-dual deck uses Mittelmann's public LP set (40 instances) plus 120 custom instances (S33). [inferred] This continues his public-benchmark habit, but the deck names no author.
 
@@ -311,7 +311,7 @@ His start date at Cardinal Operations is **not established** (see Gaps).
 | # | What | Evidence | Tag |
 |---|---|---|---|
 | F-1 | **GPU extension of the dual simplex with suboptimization.** Dec 2010 slides plan CPU/GPU work-splitting and introduce the APF for it. Apr 2011: "Scope for combined CPU+GPU solver should be explored". The thesis and all later work are CPU multicore only. Dense or GPU parallel simplex is "excluded from future consideration" (thesis p. 75) | S13 slides 26–31; S14 slide 24; S1 p. 75 | [practice] primary. *Why* it was dropped is [inferred]: no statement found |
-| F-2 | **First prototype ParISS (PF update, May 2011).** Failed on 14 of 30 non-trivial problems in at least one run, 2.7× slower than Clp in serial. Rebuilt into ParISS 2.0 by Sep 2011, then HSOL; the 2018 paper says pami "out-performs ParISS by almost an order of magnitude in serial" | S3 p. 6; S15 slides 34–36; S7 p. 126 | [practice] primary |
+| F-2 | **First prototype ParISS (PF update, May 2011).** Failed on 14 of 30 non-trivial problems in at least one run, 2.7× slower than Clp in serial. Followed by ParISS 2.0 (by Sep 2011, at a mean 0.92 of Clp's serial speed, V-1) and HSOL; whether HSOL rewrote or continued it is unclear (C-5). The 2018 paper says pami came out of it by "revisions and refinements" and "out-performs ParISS by almost an order of magnitude in serial" | S3 p. 6; S15 slides 34–36; S7 p. 126 | [practice] primary |
 | F-3 | **Hyper-sparsity promotion / LiDSE line.** APMOD 2012 talk plus a 5-page extended abstract ("Preprint submitted to Elsevier", 29 Mar 2012) and thesis §3.3 ("still at an initial stage", p. 94). No resulting paper appears in Hall's publication list (checked 2026-10-27) or among his arXiv preprints | S8; S1 pp. 59–67, 94; S24; S36 | [practice] primary. Whether it was abandoned or simply never written up is [inferred] |
 | F-4 | **Techniques tried and set aside:** partial CHUZR (unsuitable for larger pds), weighted perturbation (effect not confirmed; corrected 2026-11-05: neither the thesis nor Koberstein printed a weighted-vs-unweighted run, see PE-27), APF as a general update (not recommended), full EXPAND (exact zero step sufficient) | S1 pp. 45, 58–59, 66 | [practice] primary |
 | F-5 | **Overlapping INVERT with iterations** was left out of PAMI (numerical risk and implementation difficulty). A "recompute-and-catchup" FT-based version is proposed as future work. No evidence it was done | S1 pp. 84, 94 | [practice] primary; outcome unknown |
@@ -325,7 +325,7 @@ No retracted claims, errata or rejected papers were found (see Gaps).
 ## 9. Early versus final versions (how the work changed under review and over time)
 
 **V-1. PPAM report (12 May 2011) → PPAM talk (13 Sep 2011).** [practice] primary
-- The May report shows a weak prototype (PE-25). Four months later the talk reports "ParISS 2.0", summarised as "Average (best) of 18% (50%) relative to 1 core" and "Average (best) of 10% (50%) relative to Clp" (S15 slide 41).
+- The May report shows a weak prototype (PE-25). Four months later the talk reports "ParISS 2.0", summarised as "Average (best) of 18% (50%) relative to 1 core" and "Average (best) of 10% (50%) relative to Clp" (S15 slide 41). On one core it ran at a mean 0.92 of Clp's speed over 25 problems (S15 slide 34), against 0.37 over 13 problems in May (S3 p. 6), where "improved serial performance of its components" was named as current research. The problem lists differ; on the 11 problems in both, the geometric mean rose from about 0.4 to about 0.9 (computed here from the two tables). The talk does not give its Clp version.
 - The talk adds a diagnosis list under "Limits on performance": "Memory bound", "Wasted work", "Load imbalance" and "Inversion of B", the last one annotated "Serial" and "Not overlapped with other operations" (S15 slides 36–40).
 - The LNCS published version (DOI 10.1007/978-3-642-31464-3_15) was **not read**, so which numbers went to print is unknown.
 
@@ -404,9 +404,9 @@ No retracted claims, errata or rejected papers were found (see Gaps).
   - Thesis: a 1% e_p density threshold for PRICE/CHUZC, with "the same switching off consideration" applied elsewhere (S1 p. 82).
   - 2018 paper: "thresholds of 5–10%" for vector operations (S7 p. 131).
   - 2017 code: 1% for sliced PRICE (S26).
-  - These may refer to different operations. The texts do not say.
+  - The operations overlap: the thesis tests the density of e_p for PRICE/CHUZC and applies the same switch "especially" to update-dual (S1 p. 82); the paper tests the density of the vector operated on, naming update-dual, update-primal, chuzr and chuzc1 (S7 p. 131). So update-dual and chuzc1 are in both. The texts do not say why the values differ, and neither reports a break-even measurement. The 2017 code has both kinds of switch: 1% for sliced PRICE, a flag that also gates the sliced update-dual loop (S26 `HDualMulti.cpp` l. 26–27, 274–277; the loop is commented "Data parallel" but has no OpenMP pragma), and 10% for the parallel branch of update-rows (l. 357–385).
 - **C-4. DSE weight-rejection ratio.** The thesis says r = 0.5 (S1 p. 54). The 2017 code rejects only when the updated weight is below 0.25 × the computed weight (S26 `HDual.cpp`). Who changed it, and when, is unknown; Hall's `JAJH_dev` annotations surround that code.
-- **C-5. "From scratch" vs continuity.** The thesis says HSOL was "implemented from scratch" (S1 p. 16). The 2012 APMOD abstract calls the group's efficient solver "ParISS … developed by the Authors" (S8). The 2018 paper describes PAMI as the result of "revisions and refinements" of ParISS (S7 p. 126). Whether HSOL is a rewrite or a renamed, refined ParISS is unclear.
+- **C-5. "From scratch" vs continuity.** The thesis says HSOL was "implemented from scratch" (S1 p. 16); the reason it gives is that no public code suited. It cites the ParISS paper as the "Preliminary design and computational results of PAMI" (S1 p. 69). The 2012 APMOD abstract calls the group's efficient solver "ParISS … developed by the Authors" (S8). The 2018 paper describes PAMI as the result of "revisions and refinements" of ParISS (S7 p. 126). Whether HSOL is a rewrite or a renamed, refined ParISS is unclear. None of these texts says that ParISS was scrapped. [inferred] Two later sources lean towards one evolving code, without saying so: the joint Argonne slides of May 2017 date hsol itself "2011-date" (note 06, contradiction 2), and the PhD chart that Huangfu showed in 2025 has a "Sequential dual solver" bar (about Oct 2010 to Mar 2011), then the parallel dual solver and its refinement, and no later serial build (slide 11, note 04 §2.3; the chart names no code and ends in Feb 2012).
 - **C-6. Bibliographic details in the authors' own documents.**
   - The COAP paper is cited as 60(4) in the 2016–17 slides (S19, S20) but is 60(3) in Crossref.
   - The prize article is "65 (1), 1-4, 2016" (with DOI prefix "10.1016") on Hall's publication page, but 65(3):541–544, Dec 2016, DOI 10.1007/… in Crossref (S24, S34).
