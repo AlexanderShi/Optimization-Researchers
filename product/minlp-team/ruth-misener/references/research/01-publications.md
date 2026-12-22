@@ -263,7 +263,7 @@ Counts over the CV lists [practice, primary]:
 |---|---|---|---|
 | Georgia Kouyialis | 2014–18 | "Exploiting Symmetry in Mixed-Integer Nonlinear Optimisation"; EPSRC DTA | symmetry detection (*Processes* 2019); functional-programming pooling (*AIChE J.* 2016) |
 | Radu Baltean-Lugojan | 2015–19 | "Exploiting Structure in Nonconvex Quadratic Optimisation"; EPSRC DTA; IBM PhD Fellowship | pooling complexity (JOGO 2018); NN-scored SDP cuts (preprint 2018) |
-| Miten Mistry | 2015–20 (MEng 2014–15) | "Branching strategies for mixed-integer programs containing logical constraints and decomposable structure"; HiPEDS CDT | LMTD convexity (C&CE 2016); SMT (C&CE 2018); gradient-boosted trees (IJOC 2021) |
+| Miten Mistry | 2015–20 (MEng 2014–15) | "Branching strategies for mixed-integer programs containing logical constraints and decomposable structure"; HiPEDS CDT | convexity of the reciprocal LMTD (C&CE 2016); SMT (C&CE 2018); gradient-boosted trees (IJOC 2021) |
 | Simon Olofsson | 2016–20 | Gaussian processes for design of experiments; EU Horizon 2020 ModLife | ICML 2018; GPdoemd (C&CE 2019); IEEE TBME 2019 |
 | Francesco Ceccon | 2016–21 (MSc 2015) | EPSRC | SUSPECT (Optim. Lett. 2020); GALINI (C&CE 2022); OMLT (JMLR 2022) |
 | Johannes Wiebe | 2017–21 | Schlumberger and HiPEDS CDT | degrading equipment (I&ECR 2018); robust pooling (I&ECR 2019); warped GP (MP 2022); ROmodel (OE 2022) |
@@ -732,4 +732,4 @@ The topics by period, with the cards behind each, are in 08 §8; the summary in 
 - **§3 item 1 (proofs "boring" vs theory)**: the theory stream is confirmed on the texts: P-split [S046 pp. 6–13], pooling complexity [S049 pp. 2, 32], approximation guarantees [S061 pp. 9, 12; S135 pp. 4–8], graph encodings [S128 pp. 4–6, 11–13].
 - **§3 items 2-3 (piecewise relaxations shipped off; APOGEE's novelty not its recommendation)**: confirmed [S004 p. 13; S009 pp. 29–30].
 
-SKILL.md now carries full-text versions of the five anatomies of §2 plus two more, LMTD convexity [S024; S100] and GALINI pooling at scale [S072; S087]; their full rows and the earlier versions are in `09-evidence-ledger.md`.
+SKILL.md now carries full-text versions of the five anatomies of §2 plus two more, convexity of the reciprocal LMTD [S024; S100] and GALINI pooling at scale [S072; S087]; their full rows and the earlier versions are in `09-evidence-ledger.md`.

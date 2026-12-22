@@ -350,7 +350,7 @@ All [observed] (S):
   - For era E-C critiques, it may partly be a matter of time: several date from 2024–2026.
 - **R7 · Her stated stance towards reviewers (grant panels)** [stated] (P, ASR, inaugural lecture, 13 Mar 2023, [35:15]), describing her husband's help: "And his ace in the hole is grant rebuttals. He got me out of, um, uh, 346 going into, uh, a a um, a fellowship proposal and, uh, I got the grant. ... the the the key is disappointment. You're disappointed that the the reviewer didn't understand."
   - "346" is as captioned. It probably refers to reviewer scores; not checked.
-  - For a documented exchange over a paper review (concede the precise error, defend novelty by restating it), see 03 PE-36 (NeurIPS 2021).
+  - For a documented exchange over a paper review (concede the precise error to one reviewer, defend novelty by restating it to another), see 03 PE-36 (NeurIPS 2021).
 
 ## 6. Failures, frozen lines and plans that did not materialise (new evidence only)
 

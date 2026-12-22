@@ -276,8 +276,8 @@ Each item gives the claim, then the evidence: tag, quote, source, timestamp or p
 - T8 (ASR):
   - [11:42] "one of the things that uh we found that was quite common was that people would uh sort of write down these mixer units ... What uh we noticed was basically well you have a lot of variables that are sort of like x is equal to y";
   - [12:44] "Adding these equations which were redundant in the original problem formulation tightened the relaxation. This was already known. But what we did was that we actually um found ways of getting these equations."
-  - On Mistry's LMTD function [14:16]+: "he took this really ugly looking equation ... And what he noticed was that if you take this equation and you plot it out, well, it actually looks like its own relaxation already".
-- T4 (2021, ASR) [12:17], on the same function: "automatic convexity detection is brittle"; [12:39] "hard-coded rules are easily tricked". [13:43] Hence the idea to propose "a hybrid between automatic detection and disciplined programming". The software is SUSPECT: F. Ceccon, J. D. Siirola, R. Misener, *Optim. Lett.* 14(4):801–814 (2020), DOI 10.1007/s11590-019-01396-y.
+  - On Mistry's LMTD function (what he plotted is its reciprocal [S100 p. 42]) [14:16]+: "he took this really ugly looking equation ... And what he noticed was that if you take this equation and you plot it out, well, it actually looks like its own relaxation already".
+- T4 (2021, ASR) [12:17], on the same function ("this reciprocal of lmtd"): "automatic convexity detection is brittle"; [12:39] "hard-coded rules are easily tricked". [13:43] Hence the idea to propose "a hybrid between automatic detection and disciplined programming". The software is SUSPECT: F. Ceccon, J. D. Siirola, R. Misener, *Optim. Lett.* 14(4):801–814 (2020), DOI 10.1007/s11590-019-01396-y.
 
 **L3.2 Between the cheap end and the expensive end of a hierarchy, build an intermediate family ("Goldilocks").** [stated, P] Count in C9.
 - T7 (2023, ASR) [06:31]: "what I want to do is I want to develop um that's why I have this between formulations as my title um I want to develop relaxations that are somehow maybe between this level and this level".
@@ -345,7 +345,7 @@ Each item gives the claim, then the evidence: tag, quote, source, timestamp or p
 - T2 (ASR):
   - [37:01]: "i don't strictly need this first assumption this would work also for something that was partially additively separable but anyway um for now it makes my proofs easier";
   - [37:18]: "i don't need this one at all for the proofs it is rather that we need this for um the for the practical case that we think that this particular line of thought is reasonable".
-- T7 [12:04] (ASR), on the same assumption: "this is an engineering Choice that's just based on our observations"; [12:22] "you'd better hope that that n is much smaller than that d".
+- T7 [12:04] (ASR), on the same assumption: "this is an engineering Choice that's just based on our observations"; [12:22] "you'd better hope that that n is much smaller than that d". Between the two she adds a condition on the number of disjuncts, with its reason: "and then the far keyword disjuncts [= far fewer disjuncts than] the number of variables that's because now my number of continuous variables is going to scale with uh my number of disc jumps [= disjuncts] squared rather than my number of disjuncts". [inferred] By that reason the [12:22] remark has n and d swapped: it is the number of disjuncts that has to be much smaller than the number of variables.
 
 **L4.6 Toy examples are for intuition only; look at the raw results behind a summary plot.** [stated, P]
 - T2 [18:53] (see L1.3).

@@ -159,15 +159,15 @@ Five methods passed the four Phase 2 checks (recurrence, say–do, executable, e
 
 **Evidence** (full evidence: references/research/09-evidence-ledger.md#method-1):
 - Stated: "researchers may be able to find and exploit special mathematical structure for particular problem classes" [S145 p. 3]; spoken: the epigraph.
-- Practice: an emissions law read for structure [S025 p. 13]; a recognition layer before relaxation [S004 pp. 4–11]; LMTD plotted, proved convex, exploited [S024 pp. 10–17]; SUSPECT validated [S068 pp. 10, 29–31]; graph symmetry hidden from the solver [S051 pp. 4–6].
+- Practice: an emissions law read for structure [S025 p. 13]; a recognition layer before relaxation [S004 pp. 4–11]; the reciprocal of LMTD plotted, proved strictly convex, exploited (LMTD itself is concave) [S024 pp. 10–17]; SUSPECT validated [S068 pp. 10, 29–31]; graph symmetry hidden from the solver [S051 pp. 4–6].
 - Say–do: ✅ stated + practised, 2010-2025; cards: 52 (48 read in full or in part); links: 35 evidence, 19 variant, 0 contradictions.
 - Variants/corrections:
-  - ⚠ The 2017-2020 detection papers stop before step 6, with no gain measured inside a B&B [S120 p. 19; S068 p. 11]; of them only SUSPECT does step 5 [S068 p. 10].
+  - ⚠ The 2017-2020 detection papers stop before step 6, or take it no further than a grid search for packing six points [S091 pp. 8–10], with no gain measured inside a B&B [S120 p. 19; S068 p. 11]; of them only SUSPECT does step 5 [S068 p. 10].
   - ⚠ Data-driven variant: keep known structure exact, learn only the rest [S095 pp. 3–4; S015 pp. 1–2] (D6).
 
 **Steps**:
 1. Read the models people actually write ("you have a lot of variables that are sort of like x is equal to y", T8 [11:42], ASR).
-2. Plot the ugly function before relaxing it: the LMTD expression "actually looks like its own relaxation already" (T8 [14:16], ASR); then prove it and exploit it with tangent cuts [S024 pp. 9–17] (P5) (anatomy: ledger `#anatomy-lmtd`).
+2. Plot the ugly function before relaxing it: the heat-recovery function her student plotted, in his report and in the paper the reciprocal of LMTD, "actually looks like its own relaxation already" (T8 [14:16], ASR; [S100 p. 42; S024 p. 10]); then prove the convexity and exploit it with tangent cuts [S024 pp. 9–17] (P5) (anatomy: ledger `#anatomy-lmtd`). If the model divides by the function or takes a power of it, plot that form too (this skill's rule, generalised from the one paper): LMTD itself is concave, the area constraint divides by it, and what plots as convex is the reciprocal [S024 pp. 7, 9–11]. The cuts then need a rewritten model: the paper substitutes the reciprocal for LMTD as the variable, and only then counts those terms as convex [S024 pp. 15–16]. Tangents alone suffice there because the objective pushes the reciprocal down [S024 pp. 16–17].
 3. State the structure so a program can match it: term classes in an inheritance hierarchy, a named structure found by functional programming, a binary layered graph, symmetry-breaking constraints over GNN inputs. Check that it survives the relaxation: a problem's symmetry need not, so generate auxiliaries for whole orbits [S120 pp. 6–9] (D7).
 4. Where rules are brittle ("hard-coded rules are easily tricked", T4 [12:39], ASR), build "a hybrid between automatic detection and disciplined programming" (T4 [13:43], ASR), or let the modelling object carry the structure [S072 p. 2].
 5. Validate against a labelled library used as an oracle: SUSPECT on all 1527 MINLPLib 2 problems, 1275 of 1392 processed matched, every miss listed, no false positives, so it can serve solver selection [03 PE-15; S068 p. 10]. For an encoding: a completeness proof plus exact solution counts [S128 pp. 11–16] (P4, E7).
@@ -180,7 +180,7 @@ Five methods passed the four Phase 2 checks (recurrence, say–do, executable, e
 
 **Different from standard practice**: textbook spatial B&B relaxes the model term by term. Here a recognition layer comes first, and detection quality is itself an experimental object with misses listed.
 
-**Limitations**: only as good as its structure library and bound inference: factorable relaxations still "abstract away much of the nonlinear structure" (doi:10.1137/22m1515537); missed convexity (doi:10.1007/s11081-018-9411-8), a gap her own 2014 text names [S001 pp. 8, 14]; guessed bounds gave a "grossly suboptimal" result (doi:10.1007/s11590-015-0880-9) [05 PC-01-PC-05].
+**Limitations**: only as good as its structure library and bound inference: the decomposition step of factorable relaxations "abstracts away much of the nonlinear structure" (arXiv:2205.01442), and solvers still "arguably ignore much of inner-function structure" (doi:10.1137/22m1515537); missed convexity (doi:10.1007/s11081-018-9411-8), a gap her own 2014 text names [S001 pp. 8, 14]; guessed bounds gave a "grossly suboptimal" result (doi:10.1007/s11590-015-0880-9) [05 PC-01-PC-05].
 
 ### Method 2: Between formulations: the parameterised family between two textbook extremes
 
@@ -195,7 +195,7 @@ Five methods passed the four Phase 2 checks (recurrence, say–do, executable, e
 
 **Steps**:
 1. Name the two extremes and where each wins, folklore included (the "folklore observation that extended convex hull formulations tend to perform worse than expected").
-2. Find the interpolating knob: P partitions of an additively separable constraint, partitions of a ReLU node's inputs, partial Lasserre levels, piecewise segments, an n-dimensional SDP family [S021 pp. 6–8] (D1). For ReLU nodes, balance partitions by weight: equal size (sorted weights split evenly) or equal range (5%/95% quantiles, N ≥ 3) [S013 pp. 6–7]; ordered indices suffice when variables play symmetric roles [S046 p. 22].
+2. Find the interpolating knob: P partitions of an additively separable constraint (for a few disjuncts with few constraints and many variables, see Limitations), partitions of a ReLU node's inputs, partial Lasserre levels, piecewise segments, an n-dimensional SDP family [S021 pp. 6–8] (D1). For ReLU nodes, balance partitions by weight: equal size (sorted weights split evenly) or equal range (5%/95% quantiles, N ≥ 3) [S013 pp. 6–7]; ordered indices suffice when variables play symmetric roles [S046 p. 22].
 3. Prove endpoints and order: projection for the bottom, aggregation for the order [S046 pp. 6–8] (P1, P2), and a ceiling (→ Heuristic 4). The order needs additive bounds (a box, interval arithmetic); with the tightest valid bounds it can fail [S046 pp. 6–8]. Keep proof assumptions apart from practical ones (T2 [37:18], ASR).
 4. Put the parameter's cost first (T7 [02:16], ASR).
 5. Sweep a small grid across classes with controls: random partitions and a variant "that we posit would be even weaker" (T2 [28:38], ASR) [S013 p. 7]; never re-tune per comparison. Bounds are part of the design: interval arithmetic vs per-partition OBBT (2N + 2 LPs per neuron, each capped at 5 s, interval fallback) [S013 p. 9]; with OBBT, poorly chosen partitions lose to big-M [S013 p. 8]; OBBT time in its own column (Integrity Rule 5).
@@ -209,7 +209,7 @@ Five methods passed the four Phase 2 checks (recurrence, say–do, executable, e
 
 **Different from standard practice**: the usual choice is one formulation, or tuning big-M constants. Here the family is the result and its parameter a lever for the user.
 
-**Limitations**: needs two known extremes and the P-split assumptions (additive separability; without them P-split formulations "do not necessarily have an advantage" [S046 p. 26]); choosing N has no theory (a NeurIPS 2021 reviewer asked how N should be selected [03 §5.5]); the best N or P is problem-dependent, with class-specific ranges only: 2-4 variables per split on clustering and P_ball, P = 2 or 4 splits on ReLU nets (P = 50 slowest), a decline near N ≥ 7 [S046 pp. 22–25; S013 p. 8].
+**Limitations**: needs two known extremes and the P-split assumptions (additive separability of the constraint functions, partial being enough; their convexity, nonconvex ones entering through convex underestimators; bounds on them; no more auxiliary variables than the split needs; and far fewer constraints per disjunct than variables, |C_l| << n [S046 p. 3]; without them P-split formulations "do not necessarily have an advantage" [S046 p. 26]). The last assumption is not needed for validity, but without it P-split is "inadvisable": the new auxiliary variables may outnumber the variables of a hull formulation [S046 pp. 3, 10]. The number of disjuncts |D| enters the same count: with one constraint per disjunct the split as printed adds P(|D|² + |D|) continuous variables, fewer where disjuncts share a partial sum [S046 pp. 4–5], against |D|·n for the extended hull [S040 p. 5], so she also asks for far fewer disjuncts than variables (T7 [12:04]–[12:22], garbled ASR, read as in [02 L4.5]; both papers point to applications with |D| << n [S040 p. 5; S046 p. 5]). Count first: each constraint gets split variables of its own [S046 p. 10], so for linear disjuncts with no sums shared the printed split is the smaller formulation only while P·|C_l|·(|D| + 1) < n (this skill's arithmetic). The hull of quadratic constraints also needs auxiliary variables [S046 pp. 18, 20; S040 p. 12], so there the line lies higher (count in the ledger): on clustering the n-split, which the linear count puts over the line, has only as many variables as the hull [S046 pp. 20, 22]. If it is the number of disjuncts that puts the split over the line, do not drop it yet. The copies of a split variable that belong to the other disjuncts carry only its bounds; projecting them out, a device the paper uses in its proof for one split [S046 pp. 6–7], keeps the relaxation and leaves 2P·|C_l| variables per disjunct against the hull's n (this skill's derivation: ledger `#method-2`). If 2P·|C_l| is not well below n even at P = 2, the disjuncts have too many constraints and "inadvisable" stands (this skill's reading of |C_l| << n); otherwise let time decide (step 6). On P_ball, with 8 disjuncts in 32 or 48 variables, the splits of two variables each beat the hull on time, which the paper puts down to cheaper subproblems [S046 pp. 20, 22, 24]. Whether they were the larger models is open: by the printed count they are (this skill's count), but the authors call their splits smaller than the hull [S046 p. 5; S040 pp. 1, 12] and print no model sizes. Choosing N has no theory (a NeurIPS 2021 reviewer asked how N should be selected [03 §5.5]); the best N or P is problem-dependent, with class-specific ranges only: 2-4 variables per split on clustering and P_ball, P = 2 or 4 splits on ReLU nets (P = 50 slowest), a decline near N ≥ 7 [S046 pp. 22–25; S013 p. 8].
 
 ### Method 3: The partner's trained model is the problem: constraints, then a toolkit
 
@@ -381,7 +381,7 @@ Five methods passed the four Phase 2 checks (recurrence, say–do, executable, e
 **Steps**:
 1. Release: pip-installable code with the preprint, README with citation and contributor-funding credit, public instances (→ Heuristics 2, 9); a solver can ship with its test suite preloaded [S009 pp. 30–31].
 2. Talk: weakness on slide 1; credit the student ("if at any point I refer to my work I actually mean their work", T11 [02:47], ASR); end with an open-challenge list and ask "what's missing on this list" (T4 [25:00], ASR).
-3. Reviews: concede the precise error, keep the core claim with a worked example, restate novelty as numbered contributions (→ Heuristic 5).
+3. Reviews, each objection answered on its own: concede the precise error, keep the core claim with a worked example; where novelty is doubted, restate novelty as numbered contributions (→ Heuristic 5).
 4. Critique: absorb and reposition, work with the critic (→ Heuristic 8); withdraw an incorrect theorem publicly [05 R1-R3; 03 PE-34].
 
 **🔴 Checkpoint**: if a tool rests on one leaving student, hand it over or mark it frozen in the README now. Her record shows tools freezing silently instead (GALINI, SUSPECT) [03 PE-43].
@@ -425,7 +425,7 @@ Say "no distillable Misener method", give generic practice and label it "not Mis
 2. **Industrial instance first, general class second, public stand-in released**; the partner's data stays inside (T1 [03:46], ASR). Cases: gradient-boosted trees v1 → v3 with the public concrete instance [S020 p. 18]; Royal Mail, the first two parts only [S135 pp. 2, 20]. (ledger `#heuristic-2`)
 3. **Calibrate so the baseline wins some instances; add weak controls**: "Perturbations ε1 were selected such that some big-M problems were solvable within 3600s" [03 PE-06; S013 p. 7]; T2 [33:02], ASR. (ledger `#heuristic-3`)
 4. **Prove the hierarchy, experiment for the rest, label it**: "I can only say it experimentally" (T7 [38:41], ASR). Not exclusive to her. Also prove one negative result (a class it cannot tighten, a ceiling, a counterexample without the hypothesis) [S011 p. 9; S046 pp. 12–13; S040 pp. 8–9] (P3), and keep the "why does it work?" question until a structural result answers it (formerly Heuristic 6; APOGEE anatomy). (ledger `#heuristic-4`, `#heuristic-6`)
-5. **Weakness first; concede precisely; restate novelty.** NeurIPS 2021: concede the exact point, then "The fundamental advancements novel to this work are (i) ... and (ii) ..."; the score rose from 6 to 7 [03 PE-36]. One readable thread only. (ledger `#heuristic-5`)
+5. **Weakness first; concede precisely; restate novelty.** NeurIPS 2021, two reviewers answered separately: to the one who found a tightness claim wrong as stated, concede the exact point and show on a small worked example what still holds; to the one who doubted the novelty, "The fundamental advancements novel to this work are (i) ... and (ii) ...", after which that reviewer's score rose from 6 to 7 [03 PE-36]. One readable thread only. (ledger `#heuristic-5`)
 6. **Merged into Heuristic 4** as its long-horizon form; Heuristics 7-11 keep their numbers. (ledger `#heuristic-6`)
 7. **Write the do-not-use conditions next to the method**: BO "should only be used when acquiring new data is expensive and we have limited other knowledge" (T10 [20:26], ASR); in print, 2016-2025 [S003 p. 9; S081 p. 9]. (ledger `#heuristic-7`)
 8. **Collaborate through shared code; recruit critics and examinees**: "we switched to a model of just actively contributing to the same open-source projects" (W11). Kronqvist (critic and examinee) became a fellow, Krause (critic) a co-author [05 R2; S059 p. 1]; the examining → hiring link is inferred. (ledger `#heuristic-8`)
@@ -495,7 +495,7 @@ doi:10.1007/978-3-030-78230-6_19 [S040] · arXiv:2102.04373 [S013] · doi:10.100
 | Minimum evidence | Endpoints and hierarchy proved, plus a ceiling [S046 pp. 6–13]; K-means, P_ball, ReLU networks; 344 instances in the journal version [S046 pp. 18–26] |
 | Reception | CPAIOR Distinguished Paper; NeurIPS accepted after review, the N-selection question still open; journal version: class-specific ranges, no rule [S046 pp. 22–25] |
 
-LMTD convexity [S024; S100] and GALINI pooling [S072; S087]: ledger `#anatomy-lmtd`, `#anatomy-galini`.
+Convexity of the reciprocal LMTD [S024; S100] and GALINI pooling [S072; S087]: ledger `#anatomy-lmtd`, `#anatomy-galini`.
 
 ## Research Anti-patterns
 
@@ -528,7 +528,7 @@ Kept as tensions, not resolved.
 - **Love parameters vs dislike them.** The "Love Parameters" talk title — against "I don't like to introduce parameters" (T11 [29:40], ASR) and Floudas's push to "eliminate the computational dependence on parameters" (W1).
 - **Opportunism vs one spine.** "very opportunistic", "pub buddies" — against "figuring out how to relax better" and a planned 2017 grant programme. Inferred: method constant, domains opportunistic.
 - **Count every second vs the accounting used.** Timings including building (T3); permuted-model runs (Dagstuhl, joint) — against NeurIPS 2021: OBBT time excluded, single runs, an anomaly called "variability" [03 PE-36, C2]; later texts mixed (Method 5, second variant bullet).
-- **Detect vs exploit.** Method 4 asks for the full-solver test, yet the 2017-2020 detection papers stop at detection [S120 p. 19; S091 pp. 7–10]; where her code exploited a structure, the gain was measured [S024 pp. 24–29]. The reason is not stated.
+- **Detect vs exploit.** Method 4 asks for the full-solver test, yet the 2017-2020 detection papers run none: they stop at detection [S120 p. 19] or exploit symmetry only in a six-point packing search [S091 pp. 7–10]; in other papers, where her code exploited a structure, the gain was measured [S024 pp. 24–29]. The reason is not stated.
 - **Release and community vs dormant tools.** "build an international user community" (W11) — against GALINI (no code commits since 2022-07-14, general paper a preprint), ANTIGONE frozen at 1.1, no video after 2024-11-04.
 - **Champion of piecewise relaxations vs shipping them off**; builder of general solvers vs special-purpose APOGEE beating her generic code and GALINI published only as the pooling version [01 §1.9; 03 PE-33].
 - Three more, one line each in the ledger: automation, industrial impact, depth vs pivot [06 §4, §5].
@@ -547,9 +547,9 @@ On request only; spoken quotes are ASR.
 ## Roundtable Card
 
 - **Lens (one line)**: What structure hides in this model, which formulation between the textbook extremes fits it, and does the gain survive inside the full solver against audited, strengthened competitors?
-- **Leads when**: a nonconvex MIQCQP/MINLP has implicit structure (pooling, mixer equalities, convex sub-expressions, symmetry); big-M is too weak and the hull too large (GDP, ReLU nets); trained surrogates are embedded or a BO acquisition needs global optimisation; a component needs a default; a solver comparison is designed or audited.
+- **Leads when**: a nonconvex MIQCQP/MINLP has implicit structure (pooling, mixer equalities, convex sub-expressions, symmetry); big-M is too weak and the hull too large (GDP whose disjuncts have few constraints and many variables, ReLU nets); trained surrogates are embedded or a BO acquisition needs global optimisation; a component needs a default; a solver comparison is designed or audited.
 - **First questions asked**: What did the modeller leave implicit? Could a solver detect it, at what cost elsewhere? What are the two extremes; does one parameter value hold across the class? Where does the component pay inside the full B&B? Was every competitor at its strongest and every answer checked? Where does it lose?
-- **Default recommendation**: Detect and exploit structure; test an intermediate family with a small sweep; grade inside the full solver, class-specific gains opt-in; verify every answer, report gap profiles; release code with public instances.
+- **Default recommendation**: Detect and exploit structure; test an intermediate family with a small sweep (P-split only where each disjunct has far fewer constraints than variables [S046 pp. 3, 10], its added variables counted first as in Method 2); grade inside the full solver, class-specific gains opt-in; verify every answer, report gap profiles; release code with public instances.
 - **Will push back on**: black-box treatment of algebraic models; toy evidence; root-node-only results; per-comparison tuning; self-invented metrics; trusting status under guessed bounds; a default on because it is yours; an unaudited inherited instance (practice, not a stated rule).
 - **Likely disagreements** (inferred from both sides' methods; no dispute documented unless marked):
   - *Grossmann*: empirical P vs systematic GDP hull (doi:10.1007/s10107-025-02232-1 vs doi:10.1016/0098-1354(93)E0010-7); documented critique: ANTIGONE may miss convexity (doi:10.1007/s11081-018-9411-8), as her 2014 paper says.
@@ -577,7 +577,7 @@ This skill is distilled from public information and has these limits:
   - U8 one parameter setting "consistently stays good" — partly verified: class-specific ranges, no selection rule [S046 pp. 22–25];
   - U9 videos "for every research paper" — lapsed after 2024-11-04.
 - **Resolved**: U2, "generate the computationally inexpensive cuts first" (W9), is practised in eleven works and is now Heuristic 11 [08 §5]; the U-list rule does not apply to it.
-- **Unstated reasons**: leaving ANTIGONE/C++; the unpublished general-GALINI and SDP-cut papers; the P-split delay; the PhD cohort falling from 7-8 to 1; why the detection line stopped at detection.
+- **Unstated reasons**: leaving ANTIGONE/C++; the unpublished general-GALINI and SDP-cut papers; the P-split delay; the PhD cohort falling from 7-8 to 1; why the detection line stopped before a branch-and-bound test.
 - **Era and resources**: PhD on one workstation with donated licences; later eras assume EPSRC developer money, BASF studentships and Sandia co-maintainers (Method 3's toolkit side does not transfer to a lone researcher).
 - **Field boundary**: not her voice on convex-MINLP decomposition theory, worst-case theory, copositive/SDP theory or non-expert solver defaults; BO for chemistry is outside the team field.
 - **Integrity record**: no statement against misconduct found; no errata or retractions on 151 OpenAlex works or 105 Crossref records [03 PE-35].
@@ -588,7 +588,7 @@ This skill is distilled from public information and has these limits:
 One line each; detail in ledger `#corrections`.
 
 - Read since 2026-10-10: journal P-split, CPAIOR, NeurIPS 2021 as preprints [S046; S040; S013]; Misener & Biegler 2023 in a six-page conference format [S015].
-- Method 1: detection papers stop before step 6; step 5 only for SUSPECT [S120 p. 19; S068 pp. 10–11].
+- Method 1: detection papers stop before step 6, or take it no further than a six-point packing search [S091 pp. 8–10]; step 5 only for SUSPECT [S120 p. 19; S068 pp. 10–11].
 - Method 2: controls in one of three texts [S013 p. 7]; N = 2/4/8 on packing only [S011 p. 17]; P ranges class-specific [S046 pp. 22–25].
 - Method 3: near-data devices, not PCA alone [S023 p. 10]; "risk control" left the title, not the text [S020 p. 5].
 - Method 4: no cumulative ablation in GloMIQO or ANTIGONE [S004 pp. 8, 24–25].
@@ -623,7 +623,7 @@ Research notes: [01](references/research/01-publications.md), [02](references/re
 ### Students, collaborators and peers (secondary)
 
 - Imperial theses: Kouyialis 2018, doi:10.25560/67897; Baltean-Lugojan 2019, doi:10.25560/79281; Mistry 2020, doi:10.25560/88099; Ceccon 2021, doi:10.25560/91504
-- Critiques: doi:10.1137/22m1515537; doi:10.1007/s11081-018-9411-8; doi:10.1007/s11590-015-0880-9; doi:10.1287/opre.2015.1357; doi:10.1007/s10898-018-00734-1; doi:10.1007/s10898-023-01345-1; doi:10.1287/ijoc.2022.0312; doi:10.1287/opre.2022.0150; arXiv:2401.03451
+- Critiques: arXiv:2205.01442; doi:10.1137/22m1515537; doi:10.1007/s11081-018-9411-8; doi:10.1007/s11590-015-0880-9; doi:10.1287/opre.2015.1357; doi:10.1007/s10898-018-00734-1; doi:10.1007/s10898-023-01345-1; doi:10.1287/ijoc.2022.0312; doi:10.1287/opre.2022.0150; arXiv:2401.03451
 - Roundtable counterparts: doi:10.1016/0098-1354(93)E0010-7; doi:10.1007/BF02592064; doi:10.1007/BF01581153; doi:10.1007/s12532-020-00196-1; doi:10.1007/BF00138689; doi:10.1007/s10107-008-0223-z
 
 ---
