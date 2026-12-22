@@ -8,13 +8,13 @@
 | 二阶/拟牛顿 | 曲率信息：Newton、BFGS/L-BFGS | Nocedal 谱系 [NLP-S5, S10] | 局部快速收敛 + 全局化策略 |
 | 信赖域 | 局部模型 + 可信半径管理 | Conn-Gould-Toint [NLP-S6] | 强全局收敛理论 |
 | 约束 NLP / 内点 | KKT 体系、障碍/滤波方法 | [NLP-S11, S12, S18] | 可行性+稳定性条件、求解器鲁棒性 |
-| 随机梯度 | 采样梯度 + 方差权衡 | Robbins-Monro [NLP-S15]、Bottou-Curtis-Nocedal [NLP-S16]、Duchi（几何自适应+下界文化，见 researchers/john-duchi.md）[NLP-S19, S20, S21]、Scheinberg（经典全局化的概率化改造，见 researchers/katya-scheinberg.md）[NLP-S23] | 期望/高概率复杂度；Duchi 支线：资源-统计权衡、上界必配下界；Scheinberg 支线：高概率精度 oracle 下保留线搜索与确定性速率 |
+| 随机梯度 | 采样梯度 + 方差权衡 | Robbins-Monro [NLP-S15]、Bottou-Curtis-Nocedal [NLP-S16]、Duchi（几何自适应+下界文化，见 researchers/john-duchi.md）[NLP-S19, S20, S21]、Scheinberg（经典全局化的概率化改造，见 researchers/katya-scheinberg.md）[NLP-S23] | 期望/高概率复杂度；Duchi 支线：资源-统计权衡、上界必配下界；Scheinberg 支线：高概率精度 oracle 下（函数值估计另须满足方差条件）保留线搜索与确定性速率 |
 | 算法分析统一派 | 把算法当动力系统/用 IQC 统一证明 | Lessard-Recht-Packard [NLP-S14] | 可机检的收敛证书 |
 
 ## 共识（蒸馏进「框架概览」）
 
 1. **速率体系分层**：凸 L-光滑下 GD 是 O(1/k)（目标间隙），加速到 O(1/k²)
-   且与一阶下界匹配 [NLP-S1 机器区, NLP-S13]；强凸下线性速率，加速改善对
+   且与一阶下界匹配 [NLP-S1（原文 p. 543）, NLP-S13]；强凸下线性速率，加速改善对
    条件数的依赖 [NLP-S8]。全部是目标间隙/特定度量意义，声明度量是义务。
 2. **全局化 + 局部快速是两件事**：Newton 型方法的局部快速收敛需要线搜索
    [NLP-S17] 或信赖域 [NLP-S6] 全局化护航；谈「牛顿法收敛快」必须声明是
@@ -24,7 +24,7 @@
 4. **随机 ≠ 确定性换个噪声**：随机情形的速率、步长策略、momentum 的价值
    都要重新推导，不能从确定性结论外推 [NLP-S16, S3, S4]。
 5. **加速是调度的产物，不是更贵的迭代**：Nesterov 加速每步成本与 GD 同阶
-   [NLP-S1 机器区 per_iteration_cost]。
+   [NLP-S1]（原文 p. 544）。
 
 ## 分歧（保留原样，蒸馏进「流派对比」）
 
