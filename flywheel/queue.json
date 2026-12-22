@@ -875,5 +875,20 @@
   "impact": 1,
   "reach": 1,
   "cost": 1
+ },
+ {
+  "id": "F-051",
+  "skill": "robert-e-bixby",
+  "kind": "wrong",
+  "title": "剖析说 CPLEX 6.5 的每项默认设置都会在无效时自行关闭，同一篇论文只给节点预处理写了关闭规则",
+  "evidence": [
+   "product/lp-team/robert-e-bixby/SKILL.md:375：each a default that helps when it can, hurts little otherwise and switches itself off [GAP00 pp.3, 13]",
+   "product/milp-developer-team/edward-rothberg/references/research/cards/c03.md:26（card D035, pp. 15–16，同一篇论文）"
+  ],
+  "next": "打开论文第 13、15、16 页核对，再限定到节点预处理；第 192、205 行是一般规则，看是否也要标明出处。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
  }
 ]
