@@ -613,10 +613,19 @@
    "Galabova–Hall accepted manuscript ERGO-18-009 §3.2, p. 7 (PDF p. 8), linked at SKILL.md:435; the same in arXiv:1804.09172v1 §3.2; compare references/research/03-process-evidence.md:38：for ten of the 30 problems the speed-up is at least 2.5 […] For half of these problems there is a speed-up of at least 2.5, so ICA contributes significantly"
   ],
   "next": "应写成：提速至少 2.5 倍的有十个模型，其中五个（cre-b、pds-100、storm-125、storm_1000、stp3d）默认 Clp 选对偶且不慢于 crash 加原始单纯形，另外五个默认 Clp 本来就用 crash 加原始单纯形。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-040",
+    "candidate": "37684f13e7",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-041",
@@ -628,10 +637,19 @@
    "SKILL.md:85 (also SKILL.md:40, 'No emoji', and SKILL.md:32, where the Answer Standard replaces older wording about reply shape)：🔴 is this file's mark for a workflow checkpoint, never printed in the reply."
   ],
   "next": "以 Answer Standard 为准，删去第 88 行用 🔴 标记的要求，改为用文字写明每个判定测试。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-040",
+    "candidate": "37684f13e7",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-042",
@@ -643,10 +661,19 @@
    "HiGHS 31608db src/presolve/Presolve.cpp:9-10; also SKILL.md:385, references/research/02-methodology.md:59 and references/research/03-process-evidence.md:90：Authors: Julian Hall, Ivet Galabova, Qi Huangfu, Leona Gottwald and Michael Feldmeier"
   ],
   "next": "第 65 行和第 103 行都应写成五人：Hall、Galabova、Huangfu、Gottwald 和 Feldmeier。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-040",
+    "candidate": "37684f13e7",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-043",
@@ -658,10 +685,19 @@
    "HiGHS 31608db src/presolve/Presolve.cpp:2366-2372; the same wrong anchor #L2212-L2218 stands at SKILL.md:452 and references/sources/RESOURCES.md:37：bool on_zero_cost = false && !mip;"
   ],
   "next": "把这里的行号以及 SKILL.md:452 和 references/sources/RESOURCES.md:37 的链接锚点都改为第 2366–2372 行，该规则默认关闭的结论不变。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-040",
+    "candidate": "37684f13e7",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-044",

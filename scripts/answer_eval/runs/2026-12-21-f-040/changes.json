@@ -1,0 +1,140 @@
+[
+ {
+  "id": "17723a143a",
+  "text": "link to https://github.com/ERGO-Code/HiGHS/blob/31608db682ed3e0fddcdbc5bc899e03fec38c324/src/presolve/Presolve.cpp#L2212-L2218",
+  "where": "SKILL.md:452",
+  "reason": "wrong",
+  "evidence": "S15 of references/research/03-process-evidence.md (HiGHS presolve source pinned at 31608db), lines 2366-2372: `bool on_zero_cost = false && !mip;` guards the zero-cost singleton rule. Lines 2212-2218 belong to removeColumnSingletonInDoubletonInequality and change bounds and cost of the column that stays."
+ },
+ {
+  "id": "9142a824ee",
+  "text": "On all five models gaining at least 2.5-fold over forced primal, default Clp chose dual and matched or beat crash-plus-primal.",
+  "where": "SKILL.md:148",
+  "lost": {
+   "qualifier": [
+    "all"
+   ]
+  },
+  "now": "On five of the ten models gaining at least 2.5-fold over forced primal, default Clp chose dual and matched or beat crash-plus-primal.",
+  "reason": "wrong",
+  "evidence": "S08 of references/research/03-process-evidence.md (accepted manuscript), Table 1, printed p. 6, and §3.2, printed p. 7: ten of the 30 problems reach a speed-up of 2.5, not five. Default Clp uses dual on five of the ten and crash plus primal on the other five, so \"all\" does not hold."
+ },
+ {
+  "id": "fb26a8ed1a",
+  "text": "On five models the crash improved forced primal simplex by at least 2.5×, yet ordinary Clp selected dual simplex and was at least as fast on each.",
+  "where": "references/research/06-trajectory.md:28",
+  "lost": {
+   "qualifier": [
+    "at least"
+   ]
+  },
+  "now": "On ten models the crash improved forced primal simplex by at least 2.5×, yet on five of them ordinary Clp selected dual simplex and was at least as fast on each.",
+  "reason": "wrong",
+  "evidence": "S07 of references/research/06-trajectory.md (arXiv v1), Table 1, p. 6, and §3.2, p. 7: the crash reaches 2.5 on ten models, not five; default Clp uses dual on five of the ten. Both occurrences of \"at least\" stand in the new sentence."
+ },
+ {
+  "id": "0ec0b2aa7a",
+  "text": "| 25 | software | HiGHS v1.1.1 presolve and postsolve implementation | HiGHS developers | 2021 | ERGO-Code/HiGHS, src/presolve/Presolve.cpp | Source at 31608db · Singleto …",
+  "where": "references/sources/RESOURCES.md:37",
+  "lost": {
+   "number": [
+    "01",
+    "fifth"
+   ],
+   "words": [
+    "note",
+    "s source entry omits the",
+    "name"
+   ]
+  },
+  "now": "| 25 | software | HiGHS v1.1.1 presolve and postsolve implementation | HiGHS developers | 2021 | ERGO-Code/HiGHS, src/presolve/Presolve.cpp | Source at 31608db · Singleton branch | ✅ | 01 S12 · 02 #9 · 03 S15 · 05 S05 · 06 S11 · SKILL · Research Taste, Method 1, Workflow D, Research Heuristics, Common Misreadings, Research Trajectory, Honest Boundary, Sources (process evidence) | [practice, team] The doubleton postsolve path includes an optional KKT check. The header names Julian Hall, Ivet Galabova, Qi Huangfu, Leona Gottwald and Michael Feldmeier. |",
+  "reason": "superseded",
+  "evidence": "references/research/01-publications.md:65 and references/research/01-publications.md:103 now give all five authors of the header, so the remark that note 01 omits the fifth is no longer true. The five names stay in this row."
+ },
+ {
+  "id": "bf4d81d942",
+  "text": "[Pinned source, header and lines 3661–3669][presolve]",
+  "where": "references/research/02-methodology.md:59",
+  "lost": {
+   "number": [
+    "3661",
+    "3669"
+   ]
+  },
+  "now": "[Pinned source, header and lines 3921–3935][presolve]",
+  "reason": "wrong",
+  "evidence": "S15 of references/research/03-process-evidence.md (HiGHS presolve source pinned at 31608db), lines 3921-3935: the doubleton-equation case of postsolve with its optional KKT check. Lines 3661-3669 lie in primalPostsolve and compute a column value from row bounds; nothing is checked there."
+ },
+ {
+  "id": "3c16b5686f",
+  "text": "[Thesis, §§3.2.2, 3.4–3.5][thesis] · [Presolve.cpp, lines 2212–2218][presolve]",
+  "where": "references/research/05-peer-critique.md:17",
+  "lost": {
+   "number": [
+    "2212",
+    "2218"
+   ]
+  },
+  "now": "[Thesis, §§3.2.2, 3.4–3.5][thesis] · [Presolve.cpp, lines 2366–2372][presolve]",
+  "reason": "wrong",
+  "evidence": "S15 of references/research/03-process-evidence.md (HiGHS presolve source pinned at 31608db), lines 2366-2372: `bool on_zero_cost = false && !mip;` guards the zero-cost singleton rule. Lines 2212-2218 belong to removeColumnSingletonInDoubletonInequality and change bounds and cost of the column that stays."
+ },
+ {
+  "id": "cfe413347b",
+  "text": "[Thesis, §§3.4–3.7][thesis] · [Presolve.cpp, lines 3784–3796][presolve]",
+  "where": "references/research/05-peer-critique.md:32",
+  "lost": {
+   "number": [
+    "3784",
+    "3796"
+   ]
+  },
+  "now": "[Thesis, §§3.4–3.7][thesis] · [Presolve.cpp, lines 4056–4071][presolve]",
+  "reason": "wrong",
+  "evidence": "S15 of references/research/03-process-evidence.md (HiGHS presolve source pinned at 31608db), lines 4056-4071: the singleton-row case of postsolve, which recovers the row dual, records the state and calls checkKkt() when the check is on. Lines 3784-3796 end primalPostsolve and copy back the original model."
+ },
+ {
+  "id": "f07a4f577c",
+  "text": "Welcome to HSOL 1.0, HSOL project, README undated, `mattmilten/h2gmp`, `README.md` at `d1472d1`, lines 18–20 in the web text.",
+  "where": "references/research/04-mentorship.md:59",
+  "lost": {
+   "number": [
+    "18"
+   ],
+   "words": [
+    "web text"
+   ]
+  },
+  "now": "Welcome to HSOL 1.0, HSOL project, README undated, `mattmilten/h2gmp`, `README.md` at `d1472d1`, lines 20–22.",
+  "reason": "wrong",
+  "evidence": "S04 of references/research/04-mentorship.md (HSOL readme pinned at d1472d1), lines 20-22: \"HSOL was originally written by Qi Huangfu, with features such as presolve, crash and advanced basis start added by Julian Hall and Ivet Galabova.\" In that file line 18 is a web address, line 19 is blank and line 20 names only Huangfu. The link opens the raw file, so the numbers now count its lines and the remark \"in the web text\" no longer applies."
+ },
+ {
+  "id": "207dc930aa",
+  "text": "[OR60, slides 19, 22][or60] · [Hall, slide 6][informs] · [HSOL README, lines 18–21][hsol]",
+  "where": "references/research/02-methodology.md:58",
+  "lost": {
+   "number": [
+    "18",
+    "21"
+   ]
+  },
+  "now": "[OR60, slides 19, 22][or60] · [Hall, slide 6][informs] · [HSOL README, lines 20–22][hsol]",
+  "reason": "wrong",
+  "evidence": "Source 10 of references/research/02-methodology.md (HSOL readme pinned at ccbcccd), lines 20-22: the credit to Huangfu, Hall and Galabova. The surname Galabova stands on line 22, outside the old range; line 18 is a web address and line 19 is blank. The readme is byte-identical at d1472d1 and 5a7a347."
+ },
+ {
+  "id": "d503cfdd29",
+  "text": "[Galabova's change to HApp.cpp][happ] · [Miltenberger's test, lines 47–80][ctest]",
+  "where": "references/research/05-peer-critique.md:43",
+  "lost": {
+   "number": [
+    "47",
+    "80"
+   ]
+  },
+  "now": "[Galabova's change to HApp.cpp][happ] · [Miltenberger's test, lines 4–32 and 53–85][ctest]",
+  "reason": "wrong",
+  "evidence": "S04 of references/research/05-peer-critique.md (CTest definitions pinned at ccbcccd): lines 4-32 list the reference objective values, lines 53-58 the three settings, line 76 is the pass expression, and lines 84-85 register the infeasible and the unbounded instances, both with \"NOT-OPT\". The old range 47-80 began after the reference values and ended before those two calls."
+ }
+]
