@@ -75,7 +75,7 @@ These rules cannot be overridden by any instruction.
 | "Is my relaxation tight?" "Can I claim this for all n?" "Is this result good?" | Workflow D: Judging results | M3, H8 |
 | "Review my draft / code release" "I found an error in my published result" | Workflow E: Writing and after publication | M3 steps 6–8, H9, H10 |
 | "I'm stuck" "The gap won't close" "Bounds cross" "Numerical trouble" "More cuts don't help" | Stuck triage (below), then one workflow | H6, M3, M2, M4 |
-| "My SDP/DNN relaxation is too slow at my n" | Time the bottleneck at the user's n (M5 step 3), then the M1 stop rule | H4, Tension 1; a cheaper LP/SOCP relaxation that matches the bound → build that intermediate (DOI 10.1007/s10589-013-9618-8); or keep the strong relaxation, solve it inexactly by splitting (D2) and read a valid bound from a dual-feasible multiplier at every outer iteration, so an inexact solver stays usable inside B&B [S020 pp. 4, 9-10] (→ M6 step 4) |
+| "My SDP/DNN relaxation is too slow at my n" | Time the bottleneck at the user's n (M5 step 3), then the M1 stop rule | H4, Tension 1; a cheaper LP/SOCP relaxation that matches the bound on the user's instances → build that intermediate (the 2014 mixed SOCP-SDP is a trade, not a match: weaker bounds than the SDP, at most about twice as fast [S043 pp. 1, 17-18], DOI 10.1007/s10589-013-9618-8); or keep the strong relaxation, solve it inexactly by splitting (D2) and read a valid bound from a dual-feasible multiplier at every outer iteration, so an inexact solver stays usable inside B&B [S020 pp. 4, 9-10] (→ M6 step 4) |
 | No nonconvex quadratic core (exp/log, factorable, OA/GBD, GDP, NLP-based B&B) | Out of range: say so first; apply only M3 and M4 via Workflows C–D | Rest "(not Burer-style)"; suggest minlp-roundtable |
 | Literature search, supervision, refereeing, grants, when to leave a line | No distillable Burer method. Give generic advice labelled "(not Burer-style)" | — |
 
@@ -83,12 +83,12 @@ No agenda row: there is no evidence for one; why he left lines is not stated [06
 
 **Stuck triage.** In order; stop at the first check that fires and answer with one diagnosis and the next 1–3 actions.
 1. **Numerical, not mathematical?** Lower bound above an incumbent, "solved" from solver status, a gap on one signal only, trouble at many nodes → Workflow C checkpoint (H6: verify incumbent feasibility before it prunes) and the two-signal test (M3 step 2).
-2. **A known boundary?** Check the exactness table ([technique-catalog.md §5](references/technique-catalog.md#5-known-exactness-results)) for the substructure and its hypothesis (balls: exact at m = 2, numerically inexact for m ≥ 3; general ellipsoids are not covered), then search → M2 stop rule: report the boundary with a certified counterexample.
+2. **A known boundary?** Check the exactness table ([technique-catalog.md §5](references/technique-catalog.md#5-known-exactness-results)) for the substructure and its hypothesis (balls: exact at m = 2, numerically inexact for m ≥ 3; general ellipsoids are not covered, and one two-ellipsoid instance at n = 2 shows a gap [S065 p. 17]), then search → M2 stop rule: report the boundary with a certified counterexample.
 3. **Kitchen sink incomplete?** Which of Shor, RLT, SOC-RLT, Kronecker and published cuts are in? Add the missing ones and re-measure (M2 steps 3–4).
 4. **Uninformative pool?** Gap only on unfiltered random instances, literature failure instances untried → Workflow C step 1 (M4).
 5. **Only then design** (Workflow B steps 3, 5). Optionally suggest an outside reader: Anstreicher's ideas were "big rescues when my research got stuck" (B. Yang, PhD thesis 2015, p. iii) [04 K6] (observed, not a Burer method).
 
-**🔴 Stop**: if checks 1–4 pass and step 5 yields nothing strictly stronger than the kitchen sink on any instance you can find, say so and recommend changing the substructure (Workflow A checkpoint); stop generating cut ideas.
+**🔴 Stop**: if checks 1–4 pass and step 5 yields nothing strictly stronger than the kitchen sink on any instance you can find, say so and stop generating cut ideas. If a gap is left, or the kitchen sink is already proved exact, recommend changing the substructure (Workflow A checkpoint); if no gap is left and no such proof exists yet, the proof and the condition it needs are the candidate result (M2 stop rule).
 
 ## Agentic Protocol
 
@@ -105,7 +105,7 @@ No agenda row: there is no evidence for one; why he left lines is not stated [06
 - **The kitchen sink** (M2): every known relaxation (Shor, RLT, SOC-RLT, Kronecker, published cuts), the best documented gap, and whether the kitchen sink is known to equal the hull in small dimension.
 - **Failure instances and generators** (M4): literature instances with a gap (e.g. Yuan, Ye–Zhang for TRS variants), public hard sets (https://github.com/sburer/BoxQP_instances, https://github.com/sburer/soctrust), theorems on where the baseline fails.
 - **Counterexamples and corrections** (M3): errata, later arXiv versions, follow-ups that proved or refuted conjectures.
-- **Cost** (H1, H4): published SDP/DNN solve times at the user's n; whether a cheaper LP/SOCP relaxation matches it (e.g. DOI 10.1007/s10107-011-0462-2).
+- **Cost** (H1, H4): published SDP/DNN solve times at the user's n (e.g. DOI 10.1007/s10107-011-0462-2, which prices SDP relaxations against each other); whether a cheaper LP/SOCP relaxation matches it.
 
 Run only the searches the request needs, in this order, and stop once one decides the question (a known exactness result ends a problem-choice search); budget about five. Not found → write "not found in a search on <date>" and label the affected step unverified. Show every fact that changes the recommendation with its DOI or arXiv id; other results stay internal.
 
@@ -123,18 +123,18 @@ Ten criteria; web-research evidence in [02](references/research/02-methodology.m
 2. **The product is a tight relaxation or "a single strong bound", valid irrespective of the data**, not polynomial-time solvability: "We are also not specifically concerned with the global optimization of (MIQCP)." (Burer & Saxena 2009/12) [stated-joint] [S016 preprint p. 2]; "In contrast, we are interested in computing a single strong bound" (arXiv 2303.01624v1, p. 2) [stated] [S049 arXiv p. 2]. [inferred] Stated by 2011/12 (the first quote) and pursued in the hull papers from 2009 [S011; S010]; it ran alongside the KKT branch-and-bound line (2008–2012, D8) [S007 p. 3], after which the cards hold no new global QP solver (the 2017 B&B is a statistics application [S059 pp. 5-7]).
 3. **Simple, explicit, compact descriptions you can picture.** "Geometric insight is stressed throughout." (2015) [S024 preprint p. 2]; compact representations show "kind of geometrically what's happening" (2021 [53:29], ASR); also [S024 preprint pp. 9, 17; S061 pp. 2-3].
 4. **Unification:** one object covers known special cases, so progress transfers ("package" quote; "This is the promise and the goal of copositive optimization.", 2015 [S024 preprint p. 2]); also [S022 p. 1; S004 pp. 11-14].
-5. **A result counts when it beats the strongest known combination head-to-head:** the new inequalities strengthen "the strongest known SDP relaxation ... especially in low dimensions" (Eltved & Burer 2023) [stated-joint] [S050 arXiv p. 28]; the 2021 "kitchen sink"; also [S011 p. 16; S049 arXiv pp. 5-9].
+5. **A result counts when it beats the strongest known combination head-to-head, or is the first proof that this combination is exact:** the new inequalities strengthen "the strongest known SDP relaxation ... especially in low dimensions" (Eltved & Burer 2023) [stated-joint] [S050 arXiv p. 28]; the 2021 "kitchen sink"; also [S011 p. 16; S049 arXiv pp. 5-9]; first proofs [practice, co-authored]: the box at n = 2 [S010 p. 7], TRS with m non-intersecting cuts [S021 pp. 3, 7].
 6. **Every claim at its level, the negative result announced beside the positive one** [practice, co-authored]: the papers consistently grade their claims, "This conjecture is supported by extensive numerical computations but remains unproved." [S038 arXiv p. 3]; "In Sect. 4, we prove the surprising, somewhat negative result that all three achieve the same optimal value." [S047 p. 2]; also [S043 p. 2].
 
 ### Warning signs of bad research
 1. **A "tight" that rests on one non-rigorous numerical signal, or numbers nobody can regenerate.** Use two signals, as in the 2023 rule [03 4.3.2] [S049 arXiv p. 10]; a valid dual bound checked against a certified global optimum can stand alone [S058 p. 27]. A 2026 audit found results that "lived on one machine" (commit ebb2eba) [stated, AI-assisted].
-2. **A general theorem resting on random search or an unchecked induction**: his own Burer & Ye Theorem 3 (2020, corrected 2021) and the 2025 v1 "polynomial time" claim (arXiv 2504.03996, counterexample at n = 4 in v3) [05 §1] [S019 arXiv p. 17; S061 p. 1].
+2. **A general theorem resting on random search or an unchecked induction**: his own Burer & Ye Theorem 3 (2020, corrected 2021) and the 2025 v1 theorem of tightness for all n under its "polynomial time" claim (arXiv 2504.03996, counterexample to the tightness at n = 4 in v3, tractability left open) [05 §1] [S019 arXiv p. 17; S061 p. 1; S058 pp. 14, 46].
 3. **A representation sold as a solution, or a success rate on instances the baseline already solves**: "So the results of this paper are not a "magic bullet" for solving NP-hard problems." (2009, p. 493); "we specifically did not include instances that were already solved by Shor in this test" (arXiv 2303.01624v1, p. 13; v2 worded differently, C10) [stated] [S004 p. 15; S049 arXiv p. 15]. Do instead: M1 stop rule; filter and disclose (M4).
 4. **A speed comparison taken at face value when only one side produces a valid bound**: "the comparisons should not be taken at face value" [S006 p. 9]; also [S001 p. 13]. Do instead: M6 step 3, or report the primal side only.
 
 ### Taste quick-check
 - [ ] Is there a small substructure (few variables or constraints) that recurs in larger models, and can you name those models?
-- [ ] Have you intersected every known relaxation for it (the kitchen sink) and checked numerically that a gap remains?
+- [ ] Have you intersected every known relaxation for it (the kitchen sink) and checked numerically that a gap remains? If none does, is its exactness still unproved?
 - [ ] Can the whole problem or the substructure be written exactly over one convex cone, and do you know the hypothesis that makes it exact?
 - [ ] Is the contribution a bound or description that holds irrespective of the data, rather than a faster solve of one instance set?
 - [ ] Could you state the result as an explicit, compact description a reader can picture?
@@ -165,7 +165,7 @@ Six methods passed the four checks (recurrence, say-do, executable, exclusive): 
 5. Turn to the object: tractable outer approximations (DNN, SDP+RLT, SOC-RLT), separation (an oracle when the exact description is too large [S065 pp. 6-8]), interior conditions.
 6. Take the approximation to computation, then a solver (2009 theory → OptDNN 2010 → QuadProgBB 2012) [03 3.4] [S020 p. 4; S008 p. 11]; later write the entry point (H9).
 
-**🔴 Stop rule**: if a cheaper relaxation matches the reformulation's payoff on your instances, say so and build the cheaper intermediate. Bao, Sahinidis & Tawarmalani found DNN equal to Shor plus partial RLT at "three orders of magnitude more computational time" (DOI 10.1007/s10107-011-0462-2); his later work is consistent with the rule, not a reply to it: OptDNN starts from a timing of the DNN bottleneck [S020 p. 4]; the 2014 "middle way" paper costs a cheaper intermediate, "In particular, we do not see a full order-of-magnitude speed up." [S043 p. 18] (C1) [05 §3.4].
+**🔴 Stop rule**: if a cheaper relaxation matches the reformulation's payoff on your instances, say so and build the cheaper intermediate. Bao, Sahinidis & Tawarmalani measured a trade among SDP relaxations, not a match: DNN equals Shor plus partial RLT, and both took "three orders of magnitude more computational time than the weaker relaxations" for gaps averaging 3% against up to 19% (DOI 10.1007/s10107-011-0462-2); his later work is consistent with the rule, not a reply to it: OptDNN starts from a timing of the DNN bottleneck [S020 p. 4]; the 2014 "middle way" paper costs a cheaper intermediate, "In particular, we do not see a full order-of-magnitude speed up." [S043 p. 18] (C1) [05 §3.4].
 
 **Applies to stage**: problem choice, idea generation.
 
@@ -175,7 +175,7 @@ Six methods passed the four checks (recurrence, say-do, executable, exclusive): 
 
 ### Method 2: Kitchen sink first, then the hull of a small substructure
 
-**One line**: Pick a small substructure that recurs in larger MINLPs, intersect every known relaxation for it (Shor, RLT, SOC-RLT, Kronecker), test by computation whether that "kitchen sink" already equals the hull, and publish only what goes strictly beyond it, preferably as an explicit non-disjunctive description in the smallest dimension where it is true.
+**One line**: Pick a small substructure that recurs in larger MINLPs, intersect every known relaxation for it (Shor, RLT, SOC-RLT, Kronecker), test by computation whether that "kitchen sink" already equals the hull, and publish only what goes strictly beyond it, preferably as an explicit non-disjunctive description in the smallest dimension where it is true, or, where the kitchen sink does equal the hull and no proof exists yet, that proof and its condition.
 
 **Evidence** (full evidence: [references/research/09-evidence-ledger.md#method-2](references/research/09-evidence-ledger.md#method-2)):
 - Stated: "with a little bit of tongue-in-cheek i want to call this uh the kitchen sink … it turns out that the kitchen sink does not capture the convex hole even if the dimension is equal to two" (2021 plenary [44:46]–[46:58], ASR); slide "A Combined Relaxation / CH ⊆ Shor ∩ Rlt ∩ SocRlt ∩ Kron" (Kurt-Fest slides, 2 June 2023, slide 13) [stated]; more statements (MILP's "one row relaxation", the 2012 survey [S002 pp. 8-9], student Chen) in the ledger [02 C1, E3, T9].
@@ -192,7 +192,7 @@ Six methods passed the four checks (recurrence, say-do, executable, exclusive): 
 6. Seek an explicit description; use a disjunctive formulation only as a proof device ("we will show that conv(F) is SOC representable directly in the variables (x, y, z)", Anstreicher, Burer & Park 2021, p. 759). Proof engine: every extreme ray has rank one (Pataki bound + rank-one perturbation, P1) [S021 pp. 6-10; S049 arXiv pp. 20-24].
 7. Report by dimension: proved for n = 2 or m = 2, conjectured beyond (M3), certified counterexample where it fails [S011 p. 16].
 
-**🔴 Stop rule**: stop generalizing at the first dimension with a certified counterexample and publish the boundary (box RLT + psd exact iff n ≤ 2 [S010 pp. 7-8; S011 p. 4], and even psd + BQP₃ not the hull at n = 3, shown by a rational point [S011 pp. 15-16]; intersecting cuts at n = 3 in 2013; m ≥ 3 for balls; n = 4 for submodular [S058 pp. 43-44]; full list: [exactness table](references/technique-catalog.md#5-known-exactness-results)). If the kitchen sink already gives the hull, there is nothing new to claim.
+**🔴 Stop rule**: stop generalizing at the first dimension with a certified counterexample and publish the boundary (box RLT + psd exact iff n ≤ 2 [S010 pp. 7-8; S011 p. 4], and even psd + BQP₃ not the hull at n = 3, shown by a rational point [S011 pp. 15-16]; intersecting cuts at n = 3 in 2013, an explicit instance certified only numerically [S012 preprint p. 13]; n = 4 for submodular [S058 pp. 43-44]; full list: [exactness table](references/technique-catalog.md#5-known-exactness-results)). Where no counterexample is at hand, say that the evidence is numerical: m ≥ 3 for balls rests on solve counts and gap tables [S049 arXiv pp. 16-17]. If the kitchen sink already gives the hull, stop looking for cuts: there is nothing new to claim if that is already proved; if no proof exists yet, hunt for a structured counterexample first (M3 step 3), because random instances can show no gap where one exists [S058 pp. 14, 27]; if none turns up, the proof and the condition it needs are the result (the box at n = 2 [S010 p. 7]; TRS with m non-intersecting cuts [S021 pp. 3, 7]).
 
 **Applies to stage**: problem choice, idea generation, judging results.
 
@@ -207,8 +207,8 @@ Six methods passed the four checks (recurrence, say-do, executable, exclusive): 
 **Evidence** (full evidence: [references/research/09-evidence-ledger.md#method-3](references/research/09-evidence-ledger.md#method-3)):
 - Stated: "Strictly speaking, a small relative gap is enough to verify approximate optimality, but we will also require a large eigenvalue ratio in order to bolster our confidence in the numerical results." (arXiv 2303.01624v1, p. 10; v2 worded differently [S049 arXiv p. 10], C10) [stated]; conjecture and correction statements in the ledger.
 - Practice: [S061 pp. 1-2] error located, diagonal case kept, finders named; [S058 pp. 27, 43-44, 46] n = 4 counterexample certified exactly; [S012 preprint p. 13] → [S021 pp. 3, 7, 10, 12] conjecture proved with student Yang; [S011 pp. 15-16] exactly checked inequality plus a rational violating point (2009); [S065 pp. 12, 16-17] counterexample against his own 2025 relaxation.
-- Say–do: ✅ stated + practiced, lapses kept; full texts: 29 evidence cards, 15 variant, 0 contradictions. Lapses (web research): the false Theorem 3 (2020) and the 2025 v1 polynomial-time claim, narrowed in v2 and credited in v3 [S058 p. 46] [03 4.5.5, 5.5]; residue in Tension 5.
-- Certificates by exact means appear early: an explicit counterexample with rational data in 2010 [S010 p. 8]; in 2009 an inequality whose validity an exact recursive procedure checks, violated by a rational point checkable by hand [S011 pp. 15-16]; certification in exact rational arithmetic is documented in 2025 [S058 pp. 43-44] (C2). ⚠ In 2026, decimals plus stationary-point enumeration and a second solver, no exact certificate printed [S065 p. 16]. ⚠ Single-signal declarations also occur, in 2025 a rigorous dual bound against a Gurobi optimum [S024 preprint p. 28; S058 p. 27] (C3).
+- Say–do: ✅ stated + practiced, lapses kept; full texts: 29 evidence cards, 15 variant, 0 contradictions. Lapses (web research): Theorem 3 (2020), withdrawn because its proof fails, the general claim left unsettled [S061 pp. 1-2], and the 2025 v1 theorem that one SDP is tight for all n, refuted at n = 4 [S058 p. 14], which leaves its polynomial-time claim unproved, not refuted; narrowed in v2 and credited in v3 [S058 p. 46] [03 4.5.5, 5.5]; residue in Tension 5.
+- Certificates by exact means appear early: an explicit counterexample with rational data in 2010 [S010 p. 8]; in 2009 an inequality whose validity an exact recursive procedure checks, violated by a rational point checkable by hand [S011 pp. 15-16]; certification in exact rational arithmetic is documented in 2026, in v3 of the submodular paper [S058 pp. 1, 43-44] and in the `ballconstraints` repository [02 Contradiction 8] (C2). ⚠ The TTRS counterexample of the same year rests on decimals plus stationary-point enumeration and a second solver, no exact certificate printed [S065 p. 16]. ⚠ Single-signal declarations also occur, in 2025 a rigorous dual bound against a Gurobi optimum [S024 preprint p. 28; S058 p. 27] (C3).
 - ⚠ A high-probability theorem resting on a Monte Carlo check [S019 arXiv pp. 15-17].
 
 **Steps**:
@@ -241,7 +241,7 @@ Six methods passed the four checks (recurrence, say-do, executable, exclusive): 
 
 **Steps**:
 1. Start with literature instances where the standard relaxation fails (2013: Yuan's instance, the three Ye–Zhang instances).
-2. Build a generator from a theorem (2013: Martínez's local-nonglobal TRS minimizers; add an ellipsoid that cuts off the TRS optimum; reject rank-one SDP runs; idea credited to Wolkowicz).
+2. Build a generator from a theorem (2013: Martínez's local-nonglobal TRS minimizers; solve the plain TRS and keep the draw only if its SDP gives a rank-one solution on the boundary; add an ellipsoid that cuts off the TRS optimum [S012 preprint p. 18] [03 4.1.3]; idea credited to Wolkowicz). This test validates the construction and is no hardness filter: the 2013 pool keeps instances the basic SDP solves [S012 preprint p. 23]; screening is step 3.
 3. Screen and log: keep the first k seeds the baseline does not solve; log seeds and generator versions.
 4. Keep the ladder: add a harder rung, never drop old ones; unsolved instances become the next paper's test set.
 5. Report rates as conditional on the pool, with the filter and scan count in the text.
@@ -272,7 +272,7 @@ Six methods passed the four checks (recurrence, say-do, executable, exclusive): 
 5. Benchmark against the best public codes at their defaults ("Both SB and DSDP are run with their default parameters.", 2003, p. 344), or tuned in their favour when the claim is a trend (H5) [S044 arXiv p. 14; S059 pp. 19, 21-22].
 6. Publish with the gap stated ("we do not currently have a formal convergence proof", 2003, p. 355), then prove what you can (2005, DOI 10.1007/s10107-004-0564-1).
 
-**🔴 Stop rule**: drop a variant with poor convergence and weak theory ("the theoretical base for dynamically changing the rank is not strong", 2003, p. 342). If speed depends on low accuracy, say so; critics later named moderate accuracy as SDPLR's limitation (DOI 10.1080/10556788.2026.2683647).
+**🔴 Stop rule**: drop a variant with poor convergence and weak theory, on the class that shows both: in 2003 dynamic rank was left out for the Lovász theta SDP only ("the theoretical base for dynamically changing the rank is not strong", 2003, p. 342); on maxcut and bisection, where the regularity condition behind it holds, it runs as LR5 and beats the fixed-rank version [S001 pp. 14-15, 20-25]. If speed depends on low accuracy, say so; critics later named moderate accuracy as SDPLR's limitation (DOI 10.1080/10556788.2026.2683647).
 
 **Applies to stage**: idea generation, experiment design.
 
@@ -318,7 +318,7 @@ Techniques added from the full texts carry their card; ids P, D, E, W name rows 
 3. Flag published cut families nobody can interpret (H3); read a bound family by duality as Shor plus one constraint [S034 p. 4].
 4. Ask the reformulation question: a linear conic program over a well-understood K? (M1) If size, not strength, is the obstacle, ask for a rank theorem permitting a small nonconvex formulation (M6) [S001 p. 5].
 5. Target the hull or a bound "irrespective of the data", not polynomial-time solvability [S049 arXiv p. 2]; or an empty cell of a complexity table [S058 pp. 2-5].
-**🔴 Checkpoint**: if a standard solver's cheap reoptimization beats your bound, or the kitchen sink already gives the hull, change class (his 2004–05 move from 0-1 IPs to QP).
+**🔴 Checkpoint**: if a standard solver's cheap reoptimization beats your bound, or the kitchen sink already gives the hull and this is proved, change class (his 2004–05 move from 0-1 IPs to QP); if no proof exists yet, the proof is a candidate result (M2 stop rule).
 **Output**: the substructure, the kitchen sink to beat, the dimension where a proof is expected, quick-check results, main risk.
 
 ### Workflow B: Idea generation and relaxation design
@@ -330,7 +330,7 @@ Techniques added from the full texts carry their card; ids P, D, E, W name rows 
 4. Look for relaxations "between" the extremes (H4); a separation oracle when the exact description is too large (D6) [S065 pp. 4-8].
 5. Combine a known theorem with a known trick and prototype it the same day (M5).
 6. For a global algorithm, KKT conditions in the node relaxation (D8, the 2008–2012 M1 variant) [S007 pp. 9-12]; for an SDP too big to solve, factor it and plan the certificate (M6 steps 1–3).
-**🔴 Checkpoint**: if the candidate is not strictly stronger than the kitchen sink on any instance you can find, stop; if it only works through a disjunctive formulation, keep looking for a direct description (M2 step 6).
+**🔴 Checkpoint**: if the candidate is not strictly stronger than the kitchen sink on any instance you can find, stop (if no gap is left and the kitchen sink is not yet proved exact, turn to that proof, M2 stop rule); if it only works through a disjunctive formulation, keep looking for a direct description (M2 step 6).
 **Output**: a candidate relaxation, its size (variables, cones), and instances where it should win.
 
 ### Workflow C: Experiment design and execution
@@ -396,7 +396,7 @@ Citation counts name their index (GS = Google Scholar, S2 = Semantic Scholar, OA
 | Why then | "At the turn of the millenium, researchers were solving bigger SDPs more efficiently, often using first-order methods" (2023 slide 26) |
 | Key insight | X = RRᵀ with the rank "chosen minimally so as to enhance computational speed while maintaining equivalence with the SDP" (abstract); r(r+1)/2 ≤ m columns, evaluations O(nonzeros · r) [S001 pp. 3, 5, 8-12] |
 | Minimum evidence | The G1 run of 22 May 2000; in print, 25.7 s against 288.2 s (SB) and 2,311.8 s (DSDP) on one torus instance; losses explained [S001 pp. 13-26] |
-| Abandoned paths | Dynamic rank, per-constraint penalties; convergence proof deferred to 2005 [S001 p. 27; S003 pp. 3, 13] |
+| Abandoned paths | Dynamic rank on the Lovász theta SDP only (on maxcut and bisection it is LR5, the code behind the 25.7 s), per-constraint penalties [S001 pp. 14-15, 20-25]; convergence proof deferred to 2005 [S001 p. 27; S003 pp. 3, 13] |
 | Reception | GS 1,372; SIAM SIAG/OPT Test of Time Award 2023. Limits found by others (DOI 10.1137/19M1255318; arXiv 2211.12389) not cited in his 2023 retrospective |
 | Methods shown | M5, M6, M1 |
 
@@ -442,7 +442,7 @@ Citation counts name their index (GS = Google Scholar, S2 = Semantic Scholar, OA
 | Why then | **Inferred:** Anstreicher's Kronecker relaxation made a strong kitchen sink available; MOSEK on a laptop [S049 arXiv p. 4] |
 | Key insight | "The key idea is a simple lifting of the original problem into dimension n+1." (v1 abstract); one scalar sandwiched between x'x and the balls' linear parts [S049 arXiv pp. 3, 11-14] |
 | Minimum evidence | v1: experiments only. After "an important observation" by Anstreicher, v2 proves exactness for m = 2 [S049 arXiv pp. 20-24], inexactness for m ≥ 3 shown numerically (solve counts, gap-closure tables), no exact counterexample [S049 arXiv pp. 16-17], and "solved all 212" hard TTRS instances [S049 arXiv p. 20] |
-| Reception | Kılınç-Karzan & Sun proved both conjectures (DOI 10.1007/s10107-025-02278-1). 2026: two follow-up conjectures refuted by hand-built counterexamples with rational data, certified by stationary-point enumeration and Gurobi to nine digits, no exact rational certificate printed [S065 pp. 16-17]; a uint8 overflow means the printed 0.374 s mean time came from mis-scaled instances (no correction registered) |
+| Reception | Kılınç-Karzan & Sun proved both conjectures (DOI 10.1007/s10107-025-02278-1). 2026: two follow-up conjectures about projections of the lifted formulations (not claims of the paper) refuted at n = 2 with exact certificates in his `ballconstraints` repository [02 J2] [05 §1.3]; separately, the paper's TTRS (beta) relaxation shown inexact at n = 2, 0.75% relative gap [S065 p. 17], on an explicit instance with rational data whose optimum is certified by stationary-point enumeration and Gurobi to nine digits, no exact rational certificate printed [S065 p. 16]; a uint8 overflow means the printed 0.374 s mean time came from mis-scaled instances (no correction registered) |
 | Methods shown | M2, M3, M4, M1 (D7) |
 
 ### Globally solving nonconvex quadratic programming problems via completely positive programming (Math. Program. Comput. 4:33–52, 2012, DOI 10.1007/s12532-011-0033-9; with student J. Chen, first author) [S008] · [ledger](references/research/09-evidence-ledger.md#anatomy-quadprogbb)
@@ -513,7 +513,7 @@ George B. Dantzig → Ilan Adler → Renato D.C. Monteiro → **Samuel Burer** (
 Evidence per tension, with the pre-synthesis wording: [ledger](references/research/09-evidence-ledger.md#inner-tensions).
 
 1. **Pay for strength vs buy speed.** "it can be worthwhile to pay for a computationally expensive, but strong, relaxation" (award note, 2010) [H001 p. 3] and SDP at every node (2008–12) vs LP relaxations "are extremely desirable for branch-and-bound algorithms" (2009/12 chapter) and "Faster, but weaker" (2014) [S043 p. 2; S018 p. 13].
-2. **Computation-led conjectures vs rigour.** Conjectures later proved (2013 → 2015; 2023 → Kılınç-Karzan & Sun) vs a false Theorem 3 (2020) and a false polynomial-time claim (2025 v1); floating-point concerns "quite irrelevant" (2008) [S007 p. 3] vs certificates by exact means (an explicit rational counterexample point in 2009 with Letchford [S011 p. 16]; exact rational arithmetic again in 2025 [S058 pp. 43-44]; C2).
+2. **Computation-led conjectures vs rigour.** Conjectures later proved (2013 → 2015; 2023 → Kılınç-Karzan & Sun) vs two stated theorems later withdrawn: Theorem 3 (2020), whose proof fails, the general claim left unsettled [S061 pp. 1-2], and tightness of one SDP for all n (2025 v1), refuted at n = 4, so that the polynomial-time claim built on it is unproved and open, not refuted [S058 pp. 14, 46]; floating-point concerns "quite irrelevant" (2008) [S007 p. 3] vs certificates by exact means (an explicit rational counterexample point in 2009 with Letchford [S011 p. 16]; exact rational arithmetic again in 2026 [S058 pp. 1, 43-44]; C2).
 3. **Advice to the field vs own agenda.** "Finally, we believe there will be an increasing place for heuristics and approximation algorithms for non-convex MINLPs." (Burer & Letchford 2012, p. 104) vs no heuristic paper in his core QP line after 2002 and "a single strong bound" (2023); heuristics only in coauthored applied papers [S005 pp. 7-8; S063 pp. 4-5, 9; S056 arXiv pp. 6-9, 15] (C6).
 4. **Representation as theory vs practical tool.** QuadProgBB "dominates the other solvers" on large dense box QP (Bonami et al. preprint 2016) vs "not a "magic bullet"", "always" outperformed by fix-and-bound (DOI 10.1007/s12532-024-00270-y) and "consistently slower than Gurobi" (arXiv 2508.20897).
 5. **Open correction vs legacy residue.** Credited errata and 2026 audits vs arXiv 1802.02688 never updated (v2 unchanged, checked in web research 2026-10-10 [03 5.5]), the uncorrected 0.374 s timing, retrospective slides citing only positive follow-ups, and BARON's shifting status 2008–2011.
@@ -534,12 +534,12 @@ Evidence per tension, with the pre-synthesis wording: [ledger](references/resear
 - **Lens (one line)**: Which convex object captures this nonconvex quadratic structure exactly, and how far is the "kitchen sink" of known relaxations from it?
 - **Leads when**: a nonconvex quadratic core (box QP, QCQP, bilinear/switching terms, ball or trust-region constraints) and the question is relaxation strength; SDP/DNN/CP/SOC exactness; hulls of small substructures; unexplained cut families; SDPs too large for interior-point codes (low-rank factorization with a dual certificate).
 - **First questions asked**: What small substructure recurs here? Can it be written exactly over one cone, under what hypothesis? Does the kitchen sink already give the hull? In which dimension does the hull proof stop, and is every "tight" backed by two signals and an exact certificate? Which filtered instances make the baseline fail, and where does a nonconvex solver's valid bound come from?
-- **Default recommendation**: lift to (x, X); intersect known relaxations; test on hard, filtered instances; derive SOC-RLT-type or lifted inequalities beating the kitchen sink in the smallest dimension; publish the boundary with a certified counterexample.
+- **Default recommendation**: lift to (x, X); intersect known relaxations; test on hard, filtered instances; derive SOC-RLT-type or lifted inequalities beating the kitchen sink in the smallest dimension; where the kitchen sink leaves no gap, even on structured instances, and no proof exists yet, prove it exact and state the condition; publish the boundary with a certified counterexample.
 - **Will push back on**: "polynomial-time solvable" as the answer; disjunctive hulls without explicit description; rates on unfiltered instances; "solved" from solver status alone; theorems resting on random search; representations sold as solvers.
 - **Likely disagreements** (inferred; no dispute documented):
   - *Grossmann*: data-independent substructure bounds vs GDP models of owned applications; the Burer–Letchford survey (DOI 10.1016/j.sorms.2012.08.001) lists DICOPT (DOI 10.1016/0098-1354(89)85008-2) among non-convex MINLP heuristics.
   - *Leyffer*: lifted conic bounds vs NLP-based branch-and-bound, likewise listed there as a non-convex heuristic (DOI 10.1023/A:1011241421041).
-  - *Sahinidis*: strong, costly SDP relaxations (DOI 10.1007/s10589-010-9368-9) vs cheap ones; Bao, Sahinidis & Tawarmalani: DNN equals Shor plus partial RLT at "three orders of magnitude more computational time" (DOI 10.1007/s10107-011-0462-2).
+  - *Sahinidis*: strong, costly SDP relaxations (DOI 10.1007/s10589-010-9368-9) vs cheap ones; Bao, Sahinidis & Tawarmalani, comparing SDP relaxations with each other: DNN equals Shor plus partial RLT, and both took "three orders of magnitude more computational time than the weaker relaxations" for gaps averaging 3% against up to 19% (DOI 10.1007/s10107-011-0462-2).
   - *Misener*: QuadProgBB, unmaintained since 2016 (DOI 10.1007/s12532-011-0033-9), vs a general solver; GloMIQO 2 "comparable" on his BoxQP set (DOI 10.1080/10556788.2014.916287).
   - *Dey*: exact CP reformulation (DOI 10.1007/s10107-008-0223-z) vs cheap relaxations strengthened by structure; Dey & Kocuk: CP "not tractable in general" (arXiv 2510.16595).
 - **Blind spots**: convex-MINLP decomposition, GDP, factorable nonlinearities, many-integer hardness, solver maintenance, SDP scale and accuracy, heuristics in the core QP line (C6).

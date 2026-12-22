@@ -161,7 +161,7 @@ Source: the COAP 2009 best-paper note (*Comput. Optim. Appl.* 47:567–570, 2010
 
 **4.1.3 Random instances are engineered to be hard, from a theorem** [practice, P]. The theorem is Martínez's result on local-nonglobal minimizers of the trust-region subproblem (J.M. Martínez, "Local minimizers of quadratic functions on Euclidean balls and spheres", *SIAM J. Optim.* 4:159–176, 1994, DOI 10.1137/0804009). `soctrust/martinez.m` is the generator behind §5.3 of the 2013 paper (released 2016):
 - "%% Set basic radius to be the dimension (Martinez suggests that a larger radius increases the chances of a local-nonglobal minimum)"
-- a rejection step: "%% Solve regular TRS (only considered successful if SDP delivers rank-1 solution, which is on the boundary)"
+- a rejection step, which drops a draw whose SDP does not give such a solution: "%% Solve regular TRS (only considered successful if SDP delivers rank-1 solution, which is on the boundary)"
 - the problem is rotated so that the TRS optimum is r1·e1, then "a random coordinate-aligned ellipsoid, which does not include r1*e1 (i.e., it cuts off the global solution of TRS)" is added;
 - a doubt is left in the code: "% h = (2*rand(n,1)-1)/n; % Relatively small shift of the center. Could this be a problem?"
 
@@ -482,9 +482,9 @@ What changed in the paper:
 | 2011–2016 | Untested Win32 binaries; code left "a bit disogranized"; maintenance ends | b43df45; ee19018 | [stated, P] |
 | 2013 | Cut loop capped at 25 because of numerical noise; a counterexample for the intersecting case | 2013 preprint pp. 13, 19 | [stated-joint, P] |
 | 2016 | Lifted-RLT solves 82 of 215 hard instances, at high CPU cost | 2016 p. 679 | [stated-joint, P] |
-| 2021 | Theorem 3 of Burer & Ye wrong; narrowed to diagonal instances; arXiv not updated | Correction; arXiv 1802.02688v2 | [stated-joint / practice, P] |
+| 2021 | The proof of Theorem 3 of Burer & Ye fails; theorem withdrawn and narrowed to diagonal instances, the general claim left unsettled; arXiv not updated | Correction; arXiv 1802.02688v2 | [stated-joint / practice, P] |
 | 2023 | TTRS extension failed (v1); v2 replaces that sentence with the 212-instance result | arXiv 2303.01624 v1 p. 4; v2 pp. 4, 20 | [stated, P] |
-| 2025–2026 | Polynomial-time claim withdrawn (v1 → v2 → v3, counterexample at n = 4) | arXiv 2504.03996 v1–v3; 63d44e3 | [practice, P] |
+| 2025–2026 | Polynomial-time claim withdrawn (v1 → v2 → v3; counterexample at n = 4 to the tightness of the SDP it rested on, tractability for n ≥ 4 left open) | arXiv 2504.03996 v1–v3; 63d44e3 | [practice, P] |
 | 2026 | uint8 overflow in the 2023 TTRS experiments; the printed n = 20 timing came from mis-scaled instances | 9304c25; my CSV check | [practice, P] |
 | 2026 | Figure provenance mismatch and a noise-based claim found by the audit; the paper text changed in v3 | f868951, 2de726a, 9301139; v3 pp. 33, 36 | [practice, P] |
 | 2026 | His 2025 beta relaxation shown inexact on a two-dimensional TTRS instance | 2609.32017v1 p. 17 | [stated-joint, P] |

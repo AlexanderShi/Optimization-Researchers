@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|
 | 1 | Burer & Ye 2020, Theorem 3 | F. Kılınç-Karzan and A. L. Wang (CMU), privately; published in the 2021 correction | The proof fails: the systems "cannot be simultaneously feasible" | judgement shown wrong | **Yes.** Correction note, theorem narrowed to diagonal instances, finders thanked by name (§1.1) |
 | 2 | Burer & Ye 2020, knapsack example | Gang Luo, before publication | "an error in the knapsack example" | error | **Yes.** Fixed before print, thanked (§1.1) |
-| 3 | Burer & Natarajan, arXiv 2504.03996v1 (2025): "solvable in polynomial time" | Shaoning Han (named in v3) | An error in the proof | judgement shown wrong | **Yes, in two steps.** v2 narrowed to n ≤ 3. v3 added an n = 4 counterexample verified in exact arithmetic, thanked Han and released code (§1.2) |
+| 3 | Burer & Natarajan, arXiv 2504.03996v1 (2025): "solvable in polynomial time" | Shaoning Han (named in v3) | An error in the proof | judgement shown wrong | **Yes, in two steps.** v2 narrowed to n ≤ 3. v3 added an n = 4 counterexample to the tightness, verified in exact arithmetic, left tractability for n ≥ 4 open, thanked Han and released code (§1.2) |
 | 4 | Burer–Monteiro (BM) 2003/2005 convergence theory | Grippo–Palagi–Piccialli 2011; Grippo et al. (SpeeDP) 2010/2012; Palagi et al. 2012; Lu–Zhang 2012; Sagnol 2011; Castañeda–Goldstein–Studer 2016; Yang–Liang–Toh–Carlone 2023; Ding–Lu–Yang 2025 | Global convergence rests on a-posteriori assumptions about iterates; "no guarantees currently exist" | blind spot / limit | **Acknowledged, not repaired by him.** He flagged it himself in 2003 and called it "a partial result" in 2023. The later theory came from others (§2.1) |
 | 5 | BM rank choice | Waldspurger–Waters 2020; O'Carroll–Srinivas–Vijayaraghavan 2022 | Rank ≈ √(2m) is essentially necessary, and BM can fail even above the Barvinok–Pataki bound | limit | **Not answered in print.** The 2023 retrospective slides cite only the positive results (§2.1) |
 | 6 | SDPLR accuracy and speed | Malick–Povh–Rendl–Wiegele 2009; Wang–Chang–Kolter 2017; Brosch–Schwiddessen–Wiegele 2026; Liu–Wang–Liu 2004 (S) | Moderate accuracy; "clearly outperformed" on random SDPs; 43x–115x slower than the Mixing method on Max-Cut SDPs | benchmark | **Partly.** Burer–Choi 2006 targeted accuracy. The 2026 README still defaults to 1e-5 feasibility and 1e-3 gap (§2.2) |
@@ -31,7 +31,7 @@
 | 8 | Copositive representation 2009: key condition and proof exposition | Bomze–Jarre 2010 (published note); Lieder–Rad–Jarre 2015 (S); Bomze–Peng 2023 (S) | Condition stronger than needed; one direction of the proof "somehow less explicit" | refinement | **Absorbed.** His 2012 chapter says its proofs "have been inspired by [5, 9]", where [5] is Bomze–Jarre (§3.1) |
 | 9 | Practical value of completely positive (CP) reformulations | Ito–Kim–Kojima–Takeda–Toh 2018; Bomze–Cheng–Dickinson–Lisser 2017; Dey–Kocuk 2025; Dür 2010 (S) | "mainly of theoretical interest", "not tractable in general" | limit | **Pre-empted** in 2009 ("'package' the difficulty") and hedged in 2015 (§3.2) |
 | 10 | Basic CP program has no interior | Burer himself (2009); tested by Ito et al. 2018 | No Slater point | self-identified limit | **His proposed fix was confirmed** by Ito et al. (§3.3) |
-| 11 | Doubly nonnegative (DNN) relaxation: strength vs cost | Bao–Sahinidis–Tawarmalani 2011 | DNN equals Shor + partial first-order RLT and costs about three orders of magnitude more time | benchmark | **Indirectly.** OptDNN 2010 (cheaper DNN solves) and "Faster, but weaker" 2014 (§3.4) |
+| 11 | Doubly nonnegative (DNN) relaxation: strength vs cost | Bao–Sahinidis–Tawarmalani 2011 | DNN equals Shor + partial first-order RLT; both cost about three orders of magnitude more time than the weaker SDP relaxations, for gaps averaging 3% against up to 19% | benchmark | **Indirectly.** OptDNN 2010 (cheaper DNN solves) and "Faster, but weaker" 2014 (§3.4) |
 | 12 | OptDNN 2010 algorithm | Bomze–Cheng–Dickinson–Lisser–Liu 2019 | "no convergence proof is available yet" | limit | No response found (§3.4) |
 | 13 | KKT-branching B&B (2008/09) and QuadProgBB (2012) | Misener–Smadbeck–Floudas 2015 (S); Bonami–Günlük–Linderoth 2018; Xia–Vera–Zuluaga 2020; Beck–Pan 2017 (S); Dong–Luo 2018; Locatelli–Piccialli–Sudoso 2024/25; Lu et al. 2025 | First matched or beaten in segments, then overtaken. QuadProgBB is now "a former state-of-the-art solver" that "has not been further developed" | benchmark | **No response found.** Code last pushed 2016-07-08 (§4) |
 | 14 | SOC-RLT for extended/two trust-region subproblems | Burer–Anstreicher themselves; Yang–Burer 2016; Montanher–Neumaier–Domes 2018 | Not exact when cuts intersect; SDP and spatial B&B have "orthogonal difficulties" | self-identified limit + benchmark | **Self-identified.** His non-intersecting conjecture was proved with his student in 2015 (§5) |
@@ -42,7 +42,7 @@
 
 ## 1. Judgements shown wrong: errors found by peers
 
-### 1.1 Burer & Ye (2020): a false theorem, found by Kılınç-Karzan and Wang
+### 1.1 Burer & Ye (2020): a theorem whose proof fails, found by Kılınç-Karzan and Wang
 
 - **Target**: S. Burer and Y. Ye, "Exact semidefinite formulations for a class of (random and non-random) nonconvex quadratic programs", *Math. Program.* 181:1–17, 2020, DOI 10.1007/s10107-019-01367-2. Crossref links it to its correction, DOI 10.1007/s10107-021-01684-5 (*Math. Program.* 190:845–848; online 8 Jul 2021). [practice, P]
 - **What the correction says** [stated-joint, P]: "This note reports an error in Theorem 3 of [1], which was pointed about [sic] by Prof. Fatma Kılınç-Karzan and Mr. Alex Wang of Carnegie Mellon University, whom we sincerely thank for bringing this to our attention." … "However, in truth the proof fails because, with this setup, the systems cannot be simultaneously feasible. Said differently, the probability that all systems are feasible is zero." … "Instead of the purported Theorem 3, we now prove an analogous theorem, except that it only applies to diagonal instances of (1)." (Springer correction page, read 2026-10-10.) His homepage copy is headed "Erratum to: … February 18, 2021" and is bound together with the original paper (`papers/053-rank-bounds.pdf`). [practice, P]
@@ -94,7 +94,7 @@
 ### 2.1 Convergence theory: the gap critics named, and that he had named first
 
 **What he wrote at the time** [stated-joint, P]:
-- BM 2003 (*Math. Program.* 95:329–357, DOI 10.1007/s10107-002-0352-8), p. 342: "Firstly, we cannot guarantee that the regularity assumption of Proposition 4 holds at an arbitrary stationary point R of (Nr) obtained by the algorithm, and as such, the theoretical base for dynamically changing the rank is not strong."
+- BM 2003 (*Math. Program.* 95:329–357, DOI 10.1007/s10107-002-0352-8), p. 355: "Although we have some theoretical justification that explains the observed practical convergence, we do not currently have a formal convergence proof." On the Lovász theta SDP only, p. 342: "Firstly, we cannot guarantee that the regularity assumption of Proposition 4 holds at an arbitrary stationary point R of (Nr) obtained by the algorithm, and as such, the theoretical base for dynamically changing the rank is not strong." On maxcut that assumption "will always be satisfied" (p. 348).
 - BM 2005 (*Math. Program.* 103:427–444, DOI 10.1007/s10107-004-0564-1), p. 427, calls their own 2003 method "the successful, yet experimental, algorithm of Burer and Monteiro [5]". The 2005 paper proves "the optimal convergence of a slight variant" under assumptions on the iterates.
 
 **What critics wrote** [observed]:
@@ -295,7 +295,7 @@ No critical review found.
 Each pattern below is my reading [inferred], built only on the items cited in it.
 
 1. **He names his own weak points in the original paper, often before critics do.**
-   - BM 2003: "the theoretical base … is not strong".
+   - BM 2003: "the theoretical base for dynamically changing the rank is not strong" (on the Lovász theta SDP only, p. 342); "we do not currently have a formal convergence proof" (p. 355).
    - BM 2005: "successful, yet experimental".
    - Burer 2009: the reformulation "does not resolve the difficulty" and the basic program "never" has an interior.
    - SOC-RLT 2013: "tighter--but still not exact", with a counterexample.
@@ -337,7 +337,7 @@ Each pattern below is my reading [inferred], built only on the items cited in it
 
 | Rival school / method | Representative critic or benchmark here | Verdict relative to Burer's method | Team link |
 |---|---|---|---|
-| Spatial branch-and-bound with factorable/polyhedral relaxations (BARON, ANTIGONE/GloMIQO, Couenne) | Bao–Sahinidis–Tawarmalani 2011; Misener–Smadbeck–Floudas 2015; Montanher et al. 2018 | DNN equals Shor + partial RLT at about 1000x the time. GloMIQO 2 is "comparable" to his BoxQP solvers. SDP and B&B have "orthogonal difficulties" | Sahinidis, Misener |
+| Spatial branch-and-bound with factorable/polyhedral relaxations (BARON, ANTIGONE/GloMIQO, Couenne) | Bao–Sahinidis–Tawarmalani 2011; Misener–Smadbeck–Floudas 2015; Montanher et al. 2018 | DNN equals Shor + partial RLT; both take about 1000x the time of the weaker SDP relaxations and leave smaller gaps. GloMIQO 2 is "comparable" to his BoxQP solvers. SDP and B&B have "orthogonal difficulties" | Sahinidis, Misener |
 | MILP/LP-based global QP (CPLEX, bgl, quadprogIP) | Bonami–Günlük–Linderoth 2018; Xia–Vera–Zuluaga 2020 | Competitive or better on small/sparse BoxQP and standard QPs. QuadProgBB is better on large dense BoxQP | — |
 | Successor SDP-based B&B and commercial nonconvex QP | Locatelli–Piccialli–Sudoso 2024/25; Lu et al. 2025 | Overtakes QuadProgBB; "former state-of-the-art" | — |
 | Alternative copositive formulations and approximation hierarchies | Bomze et al. 2017/2019; Ito et al. 2018; Dür 2010 (S) | Same CP value, different relaxations/duals/conditioning. Practical value "mainly theoretical" | — |
@@ -351,7 +351,7 @@ Each pattern below is my reading [inferred], built only on the items cited in it
 
 ## 10. Implications for the research-craft skill (all [inferred])
 
-- **Result judgement (layer 5)**: he trusts computation to guide conjectures (TRS 2013, balls 2023, submodular 2025). That habit produced both his confirmed conjectures and his one retracted theorem. The 2026 move to exact rational verification of counterexamples looks like a lesson drawn from that record. No statement of his says so.
+- **Result judgement (layer 5)**: he trusts computation to guide conjectures (TRS 2013, balls 2023, submodular 2025). That habit produced both his confirmed conjectures and the submodular theorem he retracted (§1.2). The 2026 move to exact rational verification of counterexamples looks like a lesson drawn from that record. No statement of his says so.
 - **Taste (layer 1)**: he values "packaging" a hard problem into a convex object, even when the object is intractable. His critics' main charge is exactly that this is "mainly of theoretical interest". The skill should present this as a contested position, not as settled.
 - **Blind spot to flag for users**: accuracy and convergence guarantees for first-order/low-rank methods, and long-term maintenance of solver code. Rival schools beat or overtook him on both counts.
 - **Limit of applicability**: KKT-branching and CP/DNN bounds pay off on dense, small-to-medium QPs. On sparse or large instances, MILP-based and spatial-B&B methods are competitive or better (Bonami et al. 2018; Locatelli et al. 2024/25).
@@ -376,7 +376,7 @@ Each pattern below is my reading [inferred], built only on the items cited in it
 4. **BM convergence**:
    - BM 2005 proves "optimal convergence of a slight variant".
    - Critics say the assumptions "are not guaranteed to hold or verify a priori" (Ding–Lu–Yang 2025) and "no guarantees currently exist" (Castañeda et al. 2016).
-   - Burer himself, in 2003 and 2023, calls the base "not strong" and the result "partial".
+   - Burer himself: in 2003 (with Monteiro) "we do not currently have a formal convergence proof" (p. 355), and in 2023 he calls the result "partial"; the base he calls "not strong" (2003, p. 342) is that for changing the rank dynamically on the Lovász theta SDP, not that for convergence.
 5. **Burer–Ye in public vs in private**: the CMU authors publicly called the paper "appealing" and "intriguing" and built on it, while the error they found reached print only through Burer and Ye's own correction.
 6. **The rank-two heuristic**: the best single heuristic in Dunning et al.'s 2,635-instance study, yet statistically outperformed by BLS on the G-set (Benlic–Hao 2013) and "often" outperformed by DDC (Zhu–Lin–Ali 2013, S).
 7. **The 2025 submodular claim**: v1 says "solvable in polynomial time". v3 says only the certificate fails and "tractability itself" remains open. The claim narrowed in v2 before any public credit to the finder appeared in v3.

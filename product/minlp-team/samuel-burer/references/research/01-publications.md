@@ -658,7 +658,8 @@ Added at the deep-reading synthesis (stage T3.6). Sources: `../sources/publicati
 **Corrections to §§1–5 from the full texts** (details and cards: [09-evidence-ledger.md#corrections](09-evidence-ledger.md#corrections)):
 - §2 S1 and §3 (exit after the July 2004 posting): low-rank algorithm papers continue to 2007 [S026 pp. 4-7, 19; S031 pp. 3-5], SDPLR is documented as software in 2009 [H002 pp. 1-4], and the line returns in 2025 through a global certificate for nonconvex solvers [S048 arXiv pp. 5-7, 14].
 - Period dating (SKILL.md and note 06): the applied and robust-optimization period runs to 2019 (robust grading [S062 pp. 5-8]).
-- SKILL.md and note 03 (⚠ on review): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16]; certification in exact arithmetic is documented in 2025 [S058 pp. 43-44], not first in 2026.
+- SKILL.md and note 03 (⚠ on review): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16]; certification in exact arithmetic is documented in 2026, in v3 of the submodular paper [S058 pp. 1, 43-44] (corrected 2026-12-22; this line had said 2025).
+- §3 item 4 (dynamic rank among the options dropped in 2003): dropped for the Lovász theta SDP only [S001 pp. 14-15]; on maxcut and bisection it is LR5, faster than the fixed-rank LR1 [S001 pp. 20-25] (added 2026-12-22).
 - SKILL.md (Method 1 stop rule; not in §§1–5): the 2014 "Faster, but weaker" paper is motivated by interior-point SDP cost and does not cite Bao, Sahinidis and Tawarmalani [S043 pp. 2, 19].
 - Contradiction 2 below (heuristics): none in the core nonconvex-QP line after 2002, but heuristics appear in coauthored applied papers of 2006, 2011 and 2026 [S005 pp. 7-8; S063 pp. 4-5, 9; S056 arXiv pp. 6-9, 15].
 - Code release: SDPLR and QuadprogBB were public by 2009–2012 [H002 pp. 1-3; S008 p. 11].
