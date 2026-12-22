@@ -233,7 +233,7 @@ Conclusion he draws: "For these and other reasons, practitioners are generally n
 
 - **SGD dismissed as slow.** The optimization community (he says "we") did not take SGD seriously before about 2006-2008 (OH22 [24:55]). By 2025 he writes that SGD "is undoubtedly consuming far more compute cycles than any other optimization algorithm in the world today" (arXiv:2510.15734, p. 25). [stated, a self-inclusive admission]
 - **Complexity-first modifications did not pay off in practice** for his own Newton-CG line (§5.2). [stated, 2025]
-- **Unverified practical value** of constraint identification and stabilization, flagged by himself in 2000 (§5.3). Whether it was later tested is for agent 03 to check.
+- **Unverified practical value** of constraint identification and stabilization, flagged by himself in 2000 (§5.3). Whether it was later tested is for agent 03 to check. (Answered in 03 §4: a co-authored 2003 study tested both techniques without globalization, on small problems; no test inside a globalized solver on degenerate problems was found.)
 - **Lost credit on PCx** ("I wish I'd known about that 20 years earlier", OH22 [9:02]). This is a missed-recognition episode, not a research failure.
 - **No rejected papers, retracted claims or abandoned projects** were found in stated material. Two published corrections exist and are listed on his papers page: a "Correction which fixes some typos and completes the proof of Theorem 2" for Wright and Jarre 1998, and a corrections file for P664. Both are [practice], for agent 03, and not read here.
 

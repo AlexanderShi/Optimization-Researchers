@@ -21,7 +21,7 @@ researched: 2026-09-28
 - Safeguards for guarantees, checked against a twin without them.
 - Method class and formulation chosen from how the problem is used (accuracy, re-solve sequences, warm starts).
 
-**Weak spots** (no evidence, or outside his work): the last row of Research Task Routing, quasi-Newton behaviour under degeneracy, and building a production NLP solver (his released codes are LP/QP, PCx and OOQP; his hands-on code role ends about 2004). Advice there is labelled "not Wright-style".
+**Weak spots** (no evidence, or outside his work): the last row of Research Task Routing, quasi-Newton behaviour under degeneracy, and building a production NLP solver (his released codes are PCx and OOQP for LP/QP, plus GPSR, SpaRSA, LPS and a few others for sparse and regularized problems, none for general NLP [01 §1.4; 03 §4]; his hands-on role in the OOQP code ends about 2004 [inferred, 03 §1.4], but he rewrote LPS himself in 2008–2011 [03 §1.5]). Advice there is labelled "not Wright-style".
 
 **Domain fit**: smooth constrained NLP, IPM and LP/QP numerics, first-order methods. For a solver team his craft transfers as *diagnosis of theory–practice gaps*, not as solver-building experience; his MATLAB "tiny example" becomes a debug harness hooked into the solver's internals.
 
@@ -155,7 +155,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Different from standard practice**: benchmark suites with production settings validate the algorithm; Wright validates the *theorem* first, heuristics off and roundoff simulated.
 
-**Limitations**: toys miss what only large instances show (MC99 leaves out skipped pivots "not confined to the lower right corner" [MC99]); how he picks the instance is tacit.
+**Limitations**: toys miss what only large instances show: on most of MC99's smaller problems every skipped pivot fell in the lower right corner, which allows a tighter error bound, but on some large LPs they were "not confined to the lower right corner", so the paper keeps the general bound, leaves out the analysis of that special case, and adds m = 6 examples with small pivots elsewhere (step 4) [MC99 §5.6, §6]; how he picks the instance is tacit.
 
 **Solver translation**: a "degeneracy microscope": about 20 hand-built cases (MFCQ without LICQ, non-unique multipliers, weakly active bounds) with hooks printing local rate, multiplier error, KKT residual against µ and pivots, run with and without presolve and safeguards.
 
@@ -204,13 +204,13 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 6. Climb one rung: CI03 drops strict complementarity and the interior start, separating weakly from strongly active constraints with LP subproblems [CI00 p. 2].
 7. Check each rung with Method 1 and a duel on the failure case: on CI03's 2-variable MFCQ test, standard SQP "Failure occurred 9 times in the 20 trials" [CI03 pp. 23–24].
 
-**🔴 Stop rule**: a local result is not a solver feature until the globalized method reaches the region where the theory applies. Wright deferred that step three times [CI00 p. 19; OW06; 03 §4]; later work found "by itself, sSQP does not seem to be a reliable tool for avoiding the effect of attraction" to critical multipliers [IS11 p. 256]. **Adjusted rule** [inferred]: test each rung inside the globalized solver on a degenerate set.
+**🔴 Stop rule**: a local result is not a solver feature until the globalized method reaches the region where the theory applies. Wright deferred that step three times [CI00 p. 19; OW06; 03 §4] and in 2005 assumed it [DNLP05 p. 687]; later work found "by itself, sSQP does not seem to be a reliable tool for avoiding the effect of attraction" to critical multipliers [IS11 p. 256]. **Adjusted rule** [inferred]: test each rung inside the globalized solver on a degenerate set.
 
 **Applies to stage**: problem choice, idea generation, theory.
 
 **Different from standard practice**: the usual route proves results under LICQ and strict complementarity, then tests; Wright starts from the violation and climbs one assumption per paper.
 
-**Limitations**: a nine-year, mostly single-authored ladder is a senior strategy; he never climbed the globalization rung [03 §4].
+**Limitations**: a nine-year, mostly single-authored ladder is a senior strategy; for stabilized SQP he climbed the globalization rung in theory only [03 §4]. DNLP05 proves global convergence of its framework on the assumption that an "outer strategy", which the paper leaves open, keeps the multiplier estimates bounded and already steers the iterates to the solution set [DNLP05 pp. 674, 687, 693]; no implementation or test by him of a globalized version of the stabilized method was found [03 §4], only a 2003 test of the method without globalization, on small problems (T-1). Two degenerate classes go further, each with a different method. For MPECs, which are degenerate once written as NLPs, the co-authored elastic-mode penalty algorithm has a global convergence analysis of its own and was tested on 18 problems, with filterSQP solving the subproblems [ATW07 pp. 338, 355, 358, 363–366; 03 §4]. For convex regularized problems, degenerate ones included, LW26's line search guarantees global convergence with no outer strategy assumed, in theory only [LW26 v1 pp. 2–3, 12; 03 §4].
 
 **Solver translation**: stabilized multipliers tied to the KKT residual, weak-versus-strong active-set identification, working-set warm starts; each tested inside globalization against Gill–Robinson's globalized sSQP.
 
@@ -220,14 +220,14 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Evidence**:
 - Stated: the aim is a method that "hews closely to the Newton-CG approach, but which comes equipped with certain safeguards and enhancements that allow worst-case complexity results to be proved." [ROW20 p. 2]; in 2025: "They are based on practical methods, but the modifications that are made to admit nonasymptotic theory do not improve the practical performance." [OTP25 p. 23]
-- Practice: CRRW21 §6 runs "(no reg.)" twins and reports "The variants with no regularization term in the subproblems outperform the others in this respect; recall that these variants do not possess optimal complexity guarantees." [CRRW21 pp. 21–22]; the LPS code (2010–11) has an ablation switch, `hessianSampleFrac=0` [03 §1.5].
+- Practice: CRRW21 §6 runs "(no reg.)" twins and reports, for Hessian-vector products, "The variants with no regularization term in the subproblems outperform the others in this respect; recall that these variants do not possess optimal complexity guarantees."; iterations and gradient evaluations were similar for all variants [CRRW21 pp. 21–22]; the LPS code (2010–11) has an ablation switch, `hessianSampleFrac=0` [03 §1.5].
 - Say–do consistency: ✅ stated + practised (tension T-2).
 
 **Steps**:
 1. Start from the practitioners' algorithm (Newton-CG, Mehrotra predictor–corrector, the existing code), not a new class.
 2. List the smallest safeguard set the proof needs: damping tied to ε_H, negative-curvature monitoring in CG, capped CG, an occasional minimum-eigenvalue check [ROW20 p. 2; CRRW21 §5].
 3. Put each safeguard behind a switch and define its twin.
-4. Benchmark both on a declared set with a size rule (CRRW21: CUTEst problems of default size 100–1000 [03 §1.2]); count Hessian-vector products, iterations, time.
+4. Benchmark both on a declared set with a size rule (CRRW21: each CUTEst problem at its default size if that is within 100–1000, otherwise at the available size closest to that range; of these 233 problems it reports the 109 with n ≥ 100 [CRRW21 p. 21; 03 §1.2]); count Hessian-vector products, iterations, time.
 5. Engineer safeguards for rounding: min{n+2, 1.2n} CG steps instead of n, because of "loss of conjugacy due to numerical rounding" [CRRW21 p. 20].
 6. Report the twin's result as it is; keep "retains" and "improves" as separate claims.
 7. Do not let the bound pick the default: "computational experience on similar problems is a more reliable guide" [OTP25 p. 6].
@@ -238,7 +238,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Different from standard practice**: complexity papers usually present a new algorithm with a bound; Wright keeps the practical one, prices the guarantee against its twin, and says publicly that it did not help.
 
-**Limitations**: CRRW21's abstract still says the method "retains the attractive practical behavior of classical trust-region Newton-CG" while its §6 shows the twins winning (T-2). Evidence covers unconstrained and bound-constrained problems, not general NLP.
+**Limitations**: CRRW21's abstract still says the method "retains the attractive practical behavior of classical trust-region Newton-CG" while, in Hessian-vector products, its §6 shows the twins winning (T-2). How much this matters depends on what a gradient costs next to such a product: the paper expects no substantial difference in time where the gradient is much more expensive, and possibly a significant slowdown where the product is [CRRW21 p. 22]. Evidence covers unconstrained and bound-constrained problems, not general NLP.
 
 **Solver translation**: every new safeguard (inertia regularization, negative-curvature detection, trust-region caps) ships with a switch and a CUTEst twin run, reporting iterations, evaluations and factorizations.
 
@@ -267,7 +267,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Different from standard practice**: instead of defaults run to each code's own tolerance with only successes shown, targets are equalized, his own method handicapped, failures tabulated.
 
-**Limitations**: commercial rivals need licences; NESTA still found GPSR "does not converge for 80 and 100 dB signals" [05 §3].
+**Limitations**: commercial rivals need licences; NESTA still found that GPSR without continuation "does not converge for 80 and 100 dB signals" [05 §3]. With continuation, tuned on a GPSR author's advice, it did converge there on exactly sparse signals, at 100 dB with more than 10 times the calls of NESTA with continuation [NESTA pp. 19, 24]; on approximately sparse signals it did not converge within the limit of 20,000 calls even with continuation [NESTA pp. 26–27].
 
 **Solver translation**: a common KKT-residual target, each rival's recommended options, failures tabulated by cause (iteration limit, restoration, factorization, declared infeasible), degenerate and infeasible subsets included.
 
@@ -387,7 +387,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 6. **Consolidate at the crest**: when a class matures, write the synthesis with elementary proofs (PDIPM97, CD15, OFDA22, OTP25) [06 §4]; a senior strategy.
 7. **Treat a published worst case as a problem**: Sun & Ye's cyclic-CD worst case was answered by LW19's tight analysis of the randomized-permutation variant [05 §5.1].
 8. **Debug primal-dual iterations with paired measures**: SSV-SQP fails when complementarity is small while infeasibility grows; "Convergence tends to occur when these two measures decrease at similar rates." [DW25 fn. 11]
-9. **Write every non-default setting into the paper**: OW06 records CPLEX cuts off and a tolerance tightened from 10^-6 to 10^-9; CRRW21 its CG cap and hardware [03 §1.2].
+9. **Write every non-default setting into the paper**: OW06 records CPLEX cuts off and a tolerance tightened from 10^-6 to 10^-9; CRRW21 its CG cap [03 §1.2]; XW24 and DW25 their hardware [03 §1.5].
 10. **Put infeasible instances in the standard run and check what the certificate reveals**: his book errata note a problem "both primal and dual infeasible, for which a solution of the HSD formulation reveals only the primal infeasibility." [03 §2.1]
 
 ## Signature Work Anatomy
@@ -401,7 +401,7 @@ Full anatomies: [01 §2](references/research/01-publications.md).
 | Origin | [stated] carried over from IPMs, which "for related problems converge superlinearly under the conditions just described" [SQP02 preprint p. 1] |
 | Key insight | [stated] superlinear convergence "even when the Jacobian of the active constraints is rank deficient at the solution" [P643 abstract] |
 | Minimum evidence | [practice] "a simple example" where plain SQP loses its rate [P643 p. 1]; the 20-trial duel [CI03] |
-| Abandoned paths | [stated] quasi-Newton, and globalization: "we focus on the local properties of the SQP approach and ignore the various algorithmic devices used to ensure global convergence" [SQP02 p. 2] |
+| Abandoned paths | [stated] quasi-Newton, and in 2002 globalization: "we focus on the local properties of the SQP approach and ignore the various algorithmic devices used to ensure global convergence" [SQP02 p. 2]; [practice] DNLP05 took globalization up again, in theory only (Method 3, Limitations) |
 | Reception | [observed] globalized by Gill & Robinson [GR13]; attraction to critical multipliers persists [IS11] |
 | Methods | 3, 1, 2 |
 
@@ -469,8 +469,8 @@ The only exit he explained: in 2002 IPM research had moved "into a phase of cons
 
 Each tension keeps both sides; none is resolved here.
 
-- **T-1. Theory and practice must drive each other, yet his degenerate-NLP techniques never reached a solver.** He calls for computation-guided theory [OPT02 slide 58] but deferred the practical embedding in 2000, 2002 and 2006 and released no NLP code [03 §4].
-- **T-2. "Retains" versus "does not improve".** CRRW21's abstract says "retains", its §6 shows the twins winning, and in 2025 the modifications "do not improve the practical performance" [OTP25 p. 23]. Not strictly inconsistent; the emphasis moved from defence to self-critique.
+- **T-1. Theory and practice must drive each other, yet his degenerate-NLP techniques (stabilization, constraint identification) never reached a released solver.** He calls for computation-guided theory [OPT02 slide 58] but deferred the practical embedding in 2000, 2002 and 2006 and released no NLP code [03 §4]. Two cases come nearest. In 2003 a co-authored Matlab code of both techniques, with no globalization, was run on 12 degenerate problems of 2 to 10 variables; it converged from each of three starting points on every problem but HS13 (on one only linearly), and the abstract calls the method "efficient and robust even without the incorporation of a classical globalization technique" [MVW03 pp. 1, 8–14]. In 2015 a globalized power-flow code used the identification theory loosely and assumed LICQ [KW15 pp. 5, 9–12, 20]. No globalized implementation of the stabilized method by him was found [03 §4].
+- **T-2. "Retains" versus "does not improve".** CRRW21's abstract says "retains", its §6 (p. 21) shows the twins winning mostly in Hessian-vector products, and in 2025 the modifications "do not improve the practical performance" [OTP25 p. 23]. Not strictly inconsistent; the emphasis moved from defence to self-critique.
 - **T-3. Realistic assumptions for others, idealized ones for himself.** He faulted Forsgren, Gill & Shinnerl's pivot assumption [FP01 p. 2], while critics faulted idealized timing and delay models in his asynchronous analyses [05 §1]; he fixed only what his own implementation exposed [05 §1.7].
 - **T-4. Depth versus pivot.** A nine-year degeneracy ladder and a return after twenty years, yet he leaves topics at maturity [06 §4].
 - **T-5. Free software.** "we just made them freely available ... there's no point in trying to copyright them" [OH22 9:02], while PCx "is not public domain software. Commercial users should obtain a license." [03 §4]
@@ -503,7 +503,7 @@ Thin: no record of how he criticizes drafts or runs meetings was found.
   - **Toint**: minimal-safeguard Newton-CG (10.1007/s10107-019-01362-7) vs complexity-first ARC (10.1007/s10107-009-0286-5).
   - **Gould**: benign ill-conditioning (10.1137/S1052623496304712) vs factorization control; ARC as Toint.
   - **Nesterov**: that Newton-CG vs cubic-regularized Newton (10.1007/s10107-006-0706-8).
-- **Blind spots**: globalization, NLP infeasibility, degenerate quasi-Newton, production NLP engineering, inertia correction, how common degeneracy is.
+- **Blind spots**: globalization (merit-function, filter and restoration design; for stabilized SQP, his 2005 global convergence result, 10.1137/030601235, assumes a convergent outer strategy), NLP infeasibility, degenerate quasi-Newton, production NLP engineering, inertia correction, how common degeneracy is.
 
 ## Honest Boundary
 
@@ -523,8 +523,10 @@ Notes: [01](references/research/01-publications.md) · [02](references/research/
 - SSQP98 / P643: Comput. Optim. Appl. 11 (1998), 10.1023/A:1018665102534
 - SQP02 / P699: SIAM J. Optim. 13 (2002), 10.1137/S1052623498333731
 - CI00 / CI03: arXiv:math/0012209; Math. Program. 95 (2003), 10.1007/s10107-002-0344-8
+- MVW03: Mostafa, Vicente & Wright, LNCS 2861 (2003), 10.1007/978-3-540-39901-8_10; pages cited are those of the author's copy, https://www.mat.uc.pt/~lnv/papers/MVW.pdf
 - DNLP05: SIAM J. Optim. 15 (2005), 10.1137/030601235
 - OW06: Oberlin & Wright, SIAM J. Optim. 17 (2006), 10.1137/050626776
+- ATW07: Anitescu, Tseng & Wright, Math. Program. 110 (2007), 10.1007/s10107-006-0005-4
 - RW00: Ralph & Wright, Math. Oper. Res. 25 (2000), 10.1287/moor.25.2.179.12227
 - MC99: SIAM J. Optim. 9 (1999), 10.1137/S1052623496304712
 - FP01: SIAM J. Optim. 12 (2001), 10.1137/S1052623498347438; arXiv:math/0103102

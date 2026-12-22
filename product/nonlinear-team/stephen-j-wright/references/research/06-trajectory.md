@@ -293,7 +293,7 @@ All [practice, P] from the arXiv abstract pages (version dates as shown there) u
 
 | Item | Evidence [tag] | Status |
 |---|---|---|
-| Degenerate-NLP techniques never reached a released solver | 1997–2006 papers defer practical testing; no code; 2026 return is theory only [practice, P via 01/03; inferred "abandoned"] | Unfinished for 20 years |
+| Degenerate-NLP techniques never reached a released solver | 1997–2006 papers defer practical testing in a globalized algorithm; a co-authored 2003 Matlab code was tested without globalization (03 §4); no code released; 2026 return is theory only [practice, P via 01/03; inferred "abandoned"] | Unfinished for 20 years |
 | PCx licensing model | "turned out very few people did that, because you know, what way pay when you can get it for free" (OH22 [9:02]); later codes released freely [stated, P] | Model dropped after ~2001 |
 | Missed recognition of PCx's use | "I wish I'd known about that 20 years earlier" (OH22 [9:02]) [stated, P] | Regret, not a research failure |
 | *Numerical Optimization*, 3rd ed. | Repository created 2022-07-18 with a README only; no later commit (clone this run) [practice, P] | Announced, no public output |
