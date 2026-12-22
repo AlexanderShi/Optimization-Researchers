@@ -180,7 +180,7 @@
   ],
   "experiments": "SCIP bf6a486 (6.0)/SoPlex 4.0, 7200 s, four seeds, affected and [k,tilim] subsets, counted exclusions; Farkas diving -5.4% time on affected, -14.8% on [100,tilim]; channel ablations -noconfs/-nosols/-lp; conflict diving -4.8% time, controls and kappa sweep; no significance tests (pp. 11-25).",
   "positioning": "More direct than random sampling (Dickerson & Sandholm 2013) and hybrid CP/MIP search (Berthold et al.); builds on locks, coefficient diving, fail fast, VSIDS (pp. 4, 7, 9-10, 23).",
-  "writing": "Two-part contribution, percentages with subsets, self-correction in print that solutions not conflicts drive Farkas diving (pp. 3-4, 18); slips in units and denominators (pp. 12, 17-18, 20).",
+  "writing": "Two-part contribution, percentages with subsets, self-correction in print that solutions more than conflicts drive Farkas diving (pp. 3-4, 18); slips in units and denominators (pp. 12, 17-18, 20).",
   "limits_future": "Farkas diving more expensive and called conservatively, afterroot subset biased, kappa could be adapted dynamically (pp. 15, 25); SCIP default status not stated.",
   "method_links": [
    {
@@ -192,8 +192,8 @@
    {
     "method": "Method 1",
     "relation": "variant",
-    "note": "Measures its own design rationale against a virtual best and with channel ablations, printing when the motivating mechanism is not the driver.",
-    "pages": "pp. 13, 18, 20-22"
+    "note": "Measures its own design rationale against a virtual best and with channel ablations, printing when the motivating mechanism is not the main driver (Farkas diving, p. 18; in conflict diving the conflicts seem to be, p. 25).",
+    "pages": "pp. 13, 18, 20-22, 25"
    }
   ],
   "new_pattern_candidates": [

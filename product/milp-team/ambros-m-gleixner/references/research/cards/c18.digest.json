@@ -71,8 +71,8 @@
    "Convexity-based repair: columns with the same maintenance pattern merged into their convex combination normalized by the sum of their master values; argued on Example 6, generalization asserted (pp. 20–21)",
    "Integrality per pattern equivalence class, constraint [5.9] (pp. 21–22)",
    "Identical-subproblem aggregation against symmetry (pp. 13–14)",
-   "Lagrangian dual bound valid with any valid pricing bounds [Lübbecke 2011, Prop. 2.1], early stop of the last pricing round and the valid cut [5.11] (p. 24)",
-   "Farley bound valid for any dual vector, so also under dual smoothing; bounds rounded up to multiples of a common objective factor (pp. 24–25)",
+   "Lagrangian dual bound valid with any valid pricing bounds [Lübbecke 2011, Prop. 2.1] at the restricted master's optimal duals, so not under dual smoothing (p. 25), early stop of the last pricing round and the valid cut [5.11] (p. 24)",
+   "Farley bound, included only where all subproblems are aggregated and computed from the minimum lambda price, valid for any dual vector, so also under dual smoothing; bounds rounded up to multiples of a common objective factor (pp. 24–25)",
    "Lossless early branching when ⌈c*_RMP⌉ ≤ lb, taken from Ghannam et al. 2024 (p. 25)"
   ],
   "experiments": "400 generated instances (periods × machine family × complexity × 50), two machine families because the generator can favor either arm; exclusions counted (72 easy for both, 107 without an incumbent), 221 left (118 feasible, 103 infeasible); Compact against DW in SCIP 9.2.1 with SoPlex 7.1.3, IPOPT 3.14.17, PySCIPOpt 5.6.0 on a 6-core Intel Core i7, 300 s, threads and seeds not stated; arithmetic means; DW solves all 57 easy and 62 of 73 medium instances, hard-subset gap 11.3% against 126.8%, nodes 47 against about 6.4k; Compact proves optimality 21 times against 16; pricing takes 72.82% of the time; by my arithmetic two Compact gap entries of Table 7 conflict with the stated definitions; no per-family results, no ablation, no primal metric for the faster-solutions claim (pp. 26–29).",
@@ -114,7 +114,7 @@
   "transferable": [
    "In a Dantzig–Wolfe master with continuous pricing variables, branch on sets of bounds on the original integer variables; where none separates the fractional columns, merge columns with the same integer pattern into their convex combination normalized by the sum of their master values, which is feasible for convex blocks (pp. 14–22).",
    "Choose the branching direction that keeps more fractional columns in the set, for a more balanced tree; break ties by the sum of squared master values (pp. 23–24).",
-   "Keep a valid dual bound under heuristic pricing: the Lagrangian bound needs only valid lower bounds of the pricing problems, and the Farley bound holds for any dual vector, so it survives dual smoothing (pp. 24–25).",
+   "Keep a valid dual bound under heuristic pricing: the Lagrangian bound needs valid lower bounds of the pricing problems, not their optima, but at the restricted master's optimal duals, so it does not survive dual smoothing (p. 25), while the Farley bound, included here only where all subproblems are aggregated, holds for any dual vector, so it survives dual smoothing (pp. 24–25).",
    "Branch early at no loss of bound strength when the objective is integral and the rounded-up RMP value does not exceed a known lower bound (p. 25).",
    "Print a breakdown of solving time by component (pricing, branching, interpreter overhead, heuristic) and tie each large share to the next development step (pp. 28–29).",
    "Report feasible and infeasible instances separately when the arms behave differently on them, and count exclusions per rule (p. 27)."

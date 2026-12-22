@@ -4,7 +4,7 @@
   "year": "2020",
   "title": "Price-and-verify: a new algorithm for recursive circle packing using Dantzig–Wolfe decomposition",
   "read_level": "full",
-  "contribution": "A pattern-based Dantzig-Wolfe reformulation of the nonconvex recursive circle packing MINLP, solved by a price-and-verify column generation that keeps primal and dual bounds valid when pattern verification and pricing hit working limits; it solves 287 of 800 synthetic and 3 of 9 real instances and beats the GRASP heuristic on 356 instances (pp. 3, 18-21, 24-28; read in the ZIB-Report 17-07 / arXiv v2 version titled 'Exact Methods for Recursive Circle Packing').",
+  "contribution": "A pattern-based Dantzig-Wolfe reformulation of the nonconvex recursive circle packing MINLP, solved by a price-and-verify column generation that keeps primal and dual bounds valid when pattern verification and pricing hit working limits (no new dual bound once unverified patterns are fixed to zero, p. 20); it solves 287 of 800 synthetic and 3 of 9 real instances and beats the GRASP heuristic on 356 instances (pp. 3, 18-21, 24-28; read in the ZIB-Report 17-07 / arXiv v2 version titled 'Exact Methods for Recursive Circle Packing').",
   "problem_entry": "Tube-industry application (p. 5). A measured failure chain: the compact MINLP fails in SCIP 3.2.1 and BARON 16.8.24 on the smallest instance, and symmetry-breaking constraints do not help (pp. 7-8); the cutting-stock DW pricing yields no improving column in 2 h (p. 9).",
   "key_idea": "Move the ring-in-ring recursion into the master: enumerate circular patterns, price rectangular patterns, and let the master count patterns, to balance master and subproblem complexity (pp. 9, 11, 16). Verify undecided patterns only when the LP uses them; price only at the root (pp. 14, 20).",
   "assumptions": "Nonconvex MINLP (7) with big-M containment (6) (pp. 6-7); r_t <= R_t <= min{W,H}, rectangles of the same size (pp. 3, 6); bound validity needs CP* within CPfeas plus CPunknown (p. 18). Data: an 800-instance full-grid rand set plus 9 real instances, public (pp. 22-23). Tolerances never discussed.",
@@ -28,7 +28,7 @@
    {"method": "Method 6", "relation": "variant", "note": "A designed full-grid synthetic test set that explains performance by instance parameters, public; not a curated library with admission rules.", "pages": "pp. 22-25"}
   ],
   "new_pattern_candidates": [
-   {"pattern": "valid bounds under incomplete subproblem solves", "evidence": "verified and undecided pattern pools, the Farley bound when pricing fails, and lazy verification of the candidates the LP uses keep primal and dual bounds valid under working limits", "pages": "pp. 16, 18-21, 28"},
+   {"pattern": "valid bounds under incomplete subproblem solves", "evidence": "verified and undecided pattern pools, the Farley bound when pricing fails, and lazy verification of the candidates the LP uses keep primal and dual bounds valid under working limits, the dual ones only until unverified patterns are fixed to zero (p. 20)", "pages": "pp. 16, 18-21, 28"},
    {"pattern": "text-table count slips", "evidence": "46.3% given for the wrong gap bracket, 367 vs 376 multi-node instances, '33%' for 33 instances, swapped Table 6 legend", "pages": "pp. 24, 26, 27, 32"}
   ],
   "transferable": [

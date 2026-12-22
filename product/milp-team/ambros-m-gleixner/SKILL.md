@@ -149,7 +149,7 @@ Form and order: the Answer Standard above. The text below lists what the reply m
 ### Marks of good research
 
 1. **An answer someone else can check without trusting your code.** Certificates "as simple to verify as possible if they are to be convincing" [VIPR §1; S019 p. 4]; independent solution checks in arbitrary precision against the original file [M17 pp. 464–465; S002 pp. 22–23].
-2. **An experiment that explains why, not a race.** To "analyze the reasons for their behavior by controlled scientific testing", citing Hooker [Th p. 10; Hooker95]; attribution runs that print the null (group) [S034 pp. 17–19; S074 pp. 11–12].
+2. **An experiment that explains why, not a race.** To "analyze the reasons for their behavior by controlled scientific testing", citing Hooker [Th p. 10; Hooker95]; attribution runs (group) [S034 pp. 17–19], printed also when the result is null [S074 pp. 11–12].
 3. **A method that extends what can be solved at all**: to "solve problems which could not be solved before" [Th abstract]; OBBT's small slowdowns were "an acceptable price to pay" for newly solved instances (of 11 INT timeouts: plain 1, +OBBT 6, +OBBT+LVB 10) [Th pp. 145–147; S032 pp. 157–159].
 4. **Exact where the answer is a proof or must be exactly feasible; floating point otherwise** (overturns the common picture): "for the majority of applications this is perfectly satisfactory" [STSM14 §1]; exactness for computer-assisted mathematics and verification [Chv22 §1]; against "a skeptical attitude that borders on paranoia" [VIPR §1].
 5. **Printed with its limits and their size**: 17 of 107 certificate runs hit the 10 GB cap [VIPR; S019 p. 10]; "We also observed, however, that the performance gap to floating-point solvers is still large" [SU23]; for a mixed-precision method, the floating-point solver's assumed accuracy and its failures counted per instance (his line with Steffy) [S029 pp. 8–9, 23].
@@ -204,7 +204,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 5. Report per class: errors on 2 of 57 FPEasy instances (dual side only); NumDiff 25 (original) and 27 (permuted) of 50 fully correct [NC25; S072 p. 9].
 6. Name the mechanism of the errors (exactly infeasible subproblems; slightly violated solutions trigger pruning) and test the obvious remedy: tighter tolerances help only partly [S072 p. 12].
 7. Say which way it cuts for your agenda: here for robustness, against his earlier "compromised" framing.
-8. Turn it on your own claim (group practice): name the mechanism behind a gain or loss, run the control that removes or forces it, print the null and restate the claim (EP5) [S034 pp. 17–19; S074 pp. 11–12; S022 p. 15].
+8. Turn it on your own claim (group practice): name the mechanism behind a gain or loss, run the control that removes or forces it [S034 pp. 17–19], print the result even when it is null [S074 pp. 11–12] and restate the claim (EP5) [S022 p. 15].
 
 **Applies to stage**: choosing the problem; experiment design; judging.
 
@@ -218,7 +218,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 
 **Evidence** (full evidence: [ledger](references/research/09-evidence-ledger.md#method-2)):
 - Stated: the 2013 exact-MIP slowdown of two to four was measured against a plain branch and bound [Sim21 01:11].
-- Practice: floating-point SCIP "in a reduced setting with all features disabled that are not yet present in the current exact SCIP version" [SU23 p. 809; S022 pp. 8–11, 17–18]; the same pairing for safe cuts and certified propagation [S036 pp. 20–21; S074 pp. 8–9] and in SCIP 10 (group) [S021 pp. 4, 11–12]; earliest in 2012 [S017 TR pp. 15–17].
+- Practice: floating-point SCIP at default settings and "in a reduced setting with all features disabled that are not yet present in the current exact SCIP version" [SU23 p. 809; S022 pp. 8–11, 17–18]; the same pairing in SCIP 10 (group) [S021 pp. 4, 11–12]; for safe cuts and certified propagation the reduced baseline only, no default factor [S036 pp. 20–21; S074 pp. 8–9]; earliest in 2012 [S017 TR pp. 15–17].
 - Say–do: ✅ stated + practised, 2012–2026, 21 studies; counter-case: arms on different LP-solver versions [S042 p. 10].
 - Variants:
   - ⚠ Release reports compare default against default [S003 pp. 7–8]; the reduced baseline is the research-paper form, and step 10 first appears in SCIP 10 [S021 p. 4].
@@ -341,7 +341,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 6. Print the manual decisions and the status of the result, with a sensitivity table [S002 pp. 33, 43].
 7. When a released instance proves wrong, admit it in the paper, naming the instances; compute a minimal exchange with the selection model and present it as a use of that model [M17 pp. 485–486]; publish a new version (v2, June 2019: two flagged, five exchanged per the changelog [MIPLIB-CL]), tag it, keep a changelog.
 8. For a competition: penalise invalid answers (twice the worst rank in MIPcc23 [S055 p. 7]), keep hidden series, close loopholes [CC23 §3].
-9. In your own papers, keep instances where floating-point and exact results disagree out of gap statistics [S022 p. 17; S036 p. 21].
+9. In your own papers, keep instances where floating-point and exact results disagree out of gap statistics [S036 p. 21] and out of the comparison of an exact with a floating-point solver [S022 p. 17].
 
 **Applies to stage**: experiment design; community infrastructure.
 
@@ -365,7 +365,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 2. Close the loopholes: inputs from a fixed number set, so scaling cannot buy accuracy in one call [S029 p. 9]; scale factors capped (inverse violation, growth limit α) and rounded to powers of two (PD3) [S013 TR pp. 8, 10–11; S029 p. 10].
 3. Prove against the contract. With ε = max{η, 1/α} and α ≥ 2, the primal and dual feasibility violations are at most ε^k. Absolute complementarity error is bounded by σ ε^(2(k−1)) [S029 p. 9]. Check oracle-polynomial running time and output-sensitive bounds (PD1, PD4) [S032 pp. 41–45; S029 pp. 10–17].
 4. Say in the next paragraph where real solvers break the contract (WM4) [S050 p. 8].
-5. Make violations detectable and decide what follows (DM4): test the oracle's infeasibility and unboundedness claims exactly and retry [S013 TR pp. 15–16]; on named triggers raise the precision: non-optimal status, residuals near or above one, stalling (violation down by less than 2^4 over two rounds; extracted as "24"), impossible infeasibility or unboundedness claims [S050 pp. 5–6].
+5. Make violations detectable and decide what follows (DM4): test the oracle's infeasibility and unboundedness claims exactly and retry [S013 TR pp. 15–16]; on named triggers raise the precision: non-optimal status, residuals near or above one, stalling (violation down by a factor of less than 2^4 in each of two consecutive rounds; extracted as "24"), impossible infeasibility or unboundedness claims [S050 pp. 5–6].
 6. Count violations per instance, attribute each failure to a stage, check the theorem's prediction per instance [S029 pp. 23–24].
 7. Print what stays unproved or undetected (a proof sketch conditioned on a backward-stable LU update [S050 pp. 8–9]).
 
@@ -401,9 +401,9 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 **Steps**:
 1. Write the numbered questions (H6), each with why the effect could go either way (WM2) [S022 p. 13].
 2. Build the like-for-like baseline and keep default (Method 2); one factor per table on top of the last (EP2) [S022 pp. 8–18].
-3. Sets: the predecessor's plus a harder public one; the affected subset fixed before the runs (EP4) [H001 p. 5]; for a set you build, apply Method 6 steps 3–4; name each exclusion (H8).
+3. Sets: the predecessor's plus a harder public one; the rule for the affected subset fixed before the runs (EP4): a model structure the component needs, with a control group [H001 p. 5], or, where only the runs can tell, arms that differ in simplex iterations [S021 p. 5]; for a set you build, apply Method 6 steps 3–4; name each exclusion (H8).
 4. Seeds or permutations where variability matters (H8).
-5. A metric per component, with the shift of each shifted geometric mean (H7), e.g. 1 s and 100 nodes (MIP), 0.1 s and 10 iterations (LP), 7200 s, three seeds for MIP (group, 2025) [S050 p. 9]; deterministic work limits for paired runs in one solver (EP15) [S012 p. 6].
+5. A metric per component, with the shift of each shifted geometric mean (H7), e.g. 1 s and 100 nodes (MIP), 0.1 s and 10 iterations (LP), 7200 s, three seeds for MIP (group, 2025) [S050 p. 9]; limits: for on/off tests of a component over the whole tree search and for overall comparisons a wall-clock limit, the only limit these papers name for such runs [S022 p. 9; S073 p. 12; S080 pp. 18, 21–22; S012 p. 11]; deterministic work limits (nodes, calls) beside it where paired runs in one solver only record what a component produces, without letting it act, so that every arm walks the same tree (EP15) [S080 pp. 19–20]; a heuristic's own budget in deterministic units such as diving depth [S012 pp. 4, 6].
 6. Exclusive machines, or do not call it a benchmark [M17 p. 480].
 7. Test the evaluation scripts against reference values (H5).
 
@@ -534,7 +534,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 | Origin | Stated: call of 11 Nov 2016 [Call16]; committee of 21, nine solver teams [S002 p. 2] |
 | Why then | Co-authored: virtual-best and virtual-worst speed-ups of 2.70 and 3.62, 2011–2018 [M17 p. 444; S002 p. 2]. Inferred: 5,721 instances, too many to pick by hand |
 | Key insight | Selection as optimization models over feature clusterings; the process is the contribution [S002 p. 42] |
-| Minimum evidence | Feature clusters agree with submitters' model groups [M17 p. 485; S002 p. 37] |
+| Minimum evidence | Most pairs from one of the submitters' model groups are top-5 neighbours in the feature space; this tests its distance, not the feature clusters [M17 p. 485; S002 p. 37] |
 | Abandoned paths | Old checker tolerance replaced by a mixed absolute/relative rule [S002 p. 22]; two numerically unstable instances (neos-5075914-elvire, neos-3754224-navua) triggered benchmark v2 (June 2019), which exchanged five in total to keep balancedness [M17 pp. 485–486, fn. 8; MIPLIB-CL] |
 | Reception | Received Jul 2019, accepted Sep 2020; tuning-on-MIPLIB critiques |
 | Methods | 6, 4 |
@@ -633,7 +633,7 @@ No stated supervision philosophy was found. Documented:
 ## Honest Boundary
 
 This skill is distilled from public information and has these limits:
-- The 2026-12-12 [developer playbook](references/solver-developer-playbook.md) draws on 28 paper, report and thesis cards. Its settings belong to the cited versions. It excludes closed code, patent claims, vendors' webinar measurements and unchecked captions.
+- The 2026-12-12 [developer playbook](references/solver-developer-playbook.md) draws on 29 paper, report and thesis cards. Its settings belong to the cited versions. It excludes closed code, patent claims, vendors' webinar measurements and unchecked captions.
 - **Full-text coverage**: 107 Scholar rows, 103 distinct works indexed, 92 open full texts: 90 read in full, 2 in part; 6 abstract only, 2 metadata only, 3 skipped; 197 card quotes verified (2026-11-28); many read as report or arXiv versions [08 §1, §11]. ([full evidence](references/research/09-evidence-ledger.md#honest-boundary))
 - **Tacit knowledge**: how he picks what is worth doing rests on two acknowledgements; internal reviews, meetings and test sets are not public.
 - **Era and resources**: in-house SCIP and SoPlex, a long-lived BMBF campus, industry funding, exclusive cluster nodes, a group of 16 (2017); since 2020 a teaching university. Methods 3 and 6 assume such resources.

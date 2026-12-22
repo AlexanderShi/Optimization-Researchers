@@ -1,6 +1,6 @@
 # Ambros M. Gleixner · Solver developer playbook
 
-> 2026-12-12 · Developer edition. This guide covers implementation and diagnosis using 28 paper, report and thesis cards, with no talks, patents or decks. Page numbers refer to the files listed in the [card key](research/09-evidence-ledger.md#card-key). The label TR marks a technical report.
+> 2026-12-12 · Developer edition, corrected 2026-12-22. This guide covers implementation and diagnosis using 29 paper, report and thesis cards, with no talks, patents or decks. Page numbers refer to the files listed in the [card key](research/09-evidence-ledger.md#card-key). The label TR marks a technical report.
 >
 > *Co-signed* identifies a joint publication, *stated* a sole-authored finding and *practice* a procedure described in the work. *Inferred* marks a suggested check based on the cited procedure. Use [SKILL.md](../SKILL.md#core-research-methods) to decide what to test, accept or ship.
 
@@ -99,7 +99,7 @@
 
 1. Check a claim of infeasibility or unboundedness exactly and retry the floating-point solve with other settings if the claim fails [S013 TR pp. 15–16]. An approximate Farkas ray can also give a radius for a box containing no feasible point [S013 TR pp. 11–14, 32].
 2. In the combined algorithm, flag a nonoptimal status, residuals near or above one, stalling, or a claim of infeasibility or unboundedness where it cannot hold [S050 pp. 5–6].
-3. Flag stalling if the maximum violation falls by a factor smaller than `2^4` over two consecutive rounds, using the exponent as interpreted in the source notes [S050 pp. 5–6].
+3. Flag stalling if the maximum violation falls by a factor smaller than `2^4` in each of two consecutive rounds, using the exponent as interpreted in the source notes [S050 pp. 5–6].
 4. On failure raise working precision in the outer loop and try refinement again [S050 pp. 5–8]. Record the stage responsible for each failure [S050 p. 13].
 
 **What it gained, what it cost** · In the 2023 exact SCIP study, using SoPlex as exact LP solver solved three more instances on fpeasy and 18 more on miplib but six fewer on numdiff, with losses on chip-verification instances where refinement failed [S022 p. 12]. The 2025 study targets earlier failures in evaluating recovery [S050 pp. 9, 12–13].
@@ -146,7 +146,7 @@
 
 **Pitfalls and interactions** · *Inferred* from safe aggregation, for a rounded replacement `c·x ≤ d` of `a·x ≤ b` on finite bounds `l ≤ x ≤ u`, check `d−b ≥ Σᵢ max((cᵢ−aᵢ)lᵢ, (cᵢ−aᵢ)uᵢ)` as a sufficient condition, since the sum bounds the largest possible increase in row activity [S036 pp. 6–8, 10].
 
-**Test it** · Apply *Like-for-like baseline, both factors reported*. Read the two within-configuration changes first, then time proof output and checking separately [S036 pp. 20–21, 24–26]. Keep tolerance-feasible but exactly infeasible cases out of the timing ratio [S036 p. 21].
+**Test it** · Apply *Like-for-like baseline, both factors reported*. Read the two within-configuration changes first, then time proof output and checking separately [S036 pp. 20–21, 24–26]. Keep instances whose floating-point and exact solutions disagree out of the gap-closed averages [S036 p. 21]. Keep tolerance-feasible but exactly infeasible cases out of a timing ratio between an exact and a floating-point solver [S022 p. 17].
 
 **Not in the record** · A cutoff for accepting the loss in strength from coefficient rounding across arbitrary model families is not in his public record.
 
@@ -177,7 +177,7 @@
 **Build it**
 
 1. Run the heuristic on floating-point data and screen for an improvement before paying for exact repair [S022 pp. 5–6, 14].
-2. Round the integer assignments and use a hash of tried assignments to avoid repeating work [S022 pp. 5–6, 14]. Limit failed repair attempts [D002 pp. 7, 12].
+2. Round the integer assignments and use a hash of tried assignments to avoid repeating work [S022 pp. 5–6, 14]. Stop repairing after a limit on consecutive failures, 1,000 in the 2023 study [S022 p. 14]. The 2021 conference version limited the calls instead, to at most half as many as the exact LPs solved for safe bounding [D002 pp. 7, 12].
 3. Fix the selected integers and solve an exact LP over the remaining continuous variables [S022 pp. 5–6]. For an independent check, the 2016 wireless network study used a second exact program to examine floating-point solutions [S037 p. 10].
 4. Measure the time to the first solution and the primal integral to capture whether good solutions arrive earlier [S022 pp. 2, 15].
 
@@ -284,7 +284,7 @@
 | Postsolve gives me a point but I need a basis too | [1.1](#11-choose-reductions-by-what-must-survive-postsolve) LP postsolve | Which reductions can restore bases and duals | Disable those missing the required postsolve | [S004 pp. 62–63] |
 | Parallel presolve may be throwing away work | [1.1](#11-choose-reductions-by-what-must-survive-postsolve) Transactions | Conflicting proposals in the transaction log | Measure conflict losses under deterministic commits | [S026 pp. 6–9, 15, 20] |
 | Writing the presolve proof was cheap but verification dominates | [1.2](#12-justify-each-binary-presolve-reduction) VeriPB | Checking time divided by presolve time | Compare encodings and inspect expensive transactions | [S038 pp. 12–15] |
-| LP residuals stop improving | [2.3](#23-recover-when-refinement-stalls) Refinement | Maximum violation over two rounds | Trigger precision boosting on stalling | [S050 pp. 5–6] |
+| LP residuals stop improving | [2.3](#23-recover-when-refinement-stalls) Refinement | Factor by which the maximum violation falls, in each of two consecutive rounds | Trigger precision boosting on stalling | [S050 pp. 5–6] |
 | A floating-point infeasibility claim looks suspect | [2.3](#23-recover-when-refinement-stalls) LP status | Exact check of the claim | Retry with different settings if contradicted | [S013 TR pp. 15–16] |
 | Basis verification loses on some LPs | [2.2](#22-decide-when-to-verify-the-basis) Exact LP | Factorization count and time by LP | Compare with rational reconstruction | [S029 pp. 23–25] |
 | Bound shift keeps failing | [3.1](#31-spend-exact-lp-calls-where-a-safe-bound-falls-short) Safe bounding | Success rate | Switch it off below 20% | [S022 p. 12] |
@@ -304,10 +304,10 @@
 
 1. **Separate missing features from arithmetic cost.** Build one floating-point configuration with the features absent from the exact solver disabled and retain the default configuration [S022 pp. 17–18]. On the 42 MIPLIB 2017 instances all three solved in the 2023 paper, exact SCIP took 3.9 times as long as reduced floating point and 8.1 times as long as default [S022 pp. 17–18]. The 2025 SCIP 10.0 report estimates factors of 3–4 and about 10 and distinguishes the subsets solved by at least one configuration and by both [S021 pp. 11–12]. *Inferred* from this comparison, investigate missing features when most of the gap opens against default, and profile the common components when the reduced comparison is already slow [S022 pp. 17–18].
 2. **Isolate each change.** Add one component at a time on top of the previous configuration [S022 pp. 8–18]. Hold third-party components fixed, as the journal comparison did with CPLEX 12.3.0 [S022 p. 9]. For a release comparison include the previous major version and its latest bugfix release, as SCIP 10.0 did with 9.0 and 9.2.4 [S021 p. 4].
-3. **Count where a component can act.** Define the affected subset by a mechanical condition and retain controls [H001 p. 5]. Report applicability and cost before the effect [S043 pp. 19–25]. In a paired experiment within one solver, use deterministic work limits [S012 pp. 4, 6, 18]. For cross-solver tables, report wall time [S001 TR p. 14].
+3. **Count where a component can act.** Define the affected subset by a mechanical condition and retain controls [H001 p. 5]. Report applicability and cost before the effect [S043 pp. 19–25]. Switch a component on and off over the whole tree search under a wall-clock limit, the only limit these papers name for such runs [S022 p. 9; S080 pp. 18, 21–22]. In a paired experiment within one solver that only records what a component produces, without letting it act, every arm walks the same tree. Use deterministic work limits beside the time limit there, as the 2025 conflict-analysis study did with nodes and analysis calls in its conflict generation run [S080 pp. 19–20]. Give a heuristic its own budget in deterministic units such as diving depth or sub-MIP nodes [S012 pp. 4, 6, 10, 18]. Compare overall performance under a wall-clock limit [S012 p. 11]. For cross-solver tables, report wall time [S001 TR p. 14].
 4. **State the unit of observation and the shifts.** Treat each instance and seed combination as one observation and separate runs with different timeout outcomes [S003 pp. 6–8]. The 2025 precision study used a 7,200 s limit and three seeds for MIP, with shifted geometric means using shifts of 1 s and 100 nodes for MIP and 0.1 s and 10 iterations for LP [S050 p. 9]. For the cost of a certificate, use the subset that both variants solved so the cap cannot hide the overhead [S022 p. 16].
 5. **Look for effects hidden by the mean.** *Stated.* In the 2015 thesis the one-sided Wilcoxon signed-rank test uses log ratios of shifted values at the 5% level [S032 pp. 23–24]. For runs completed by just one variant, a separate column gives the lower bound `T/t` on speedup, using time limit `T` and the successful run time `t` [S032 p. 181].
-6. **Test the instrument as well as the patch.** *Co-signed.* The MIPLIB 2017 study validates feature clusters against submitters' model groups and tests the hardness claim separately for each solver [S002 pp. 37, 40–41]. It reports manual decisions and sensitivity to the selection choices [S002 pp. 33, 43]. For a proposed default, return to [Execution and debugging](../SKILL.md#workflow-c-execution-and-debugging) and [Judging and reporting the result](../SKILL.md#workflow-d-judging-and-reporting-the-result).
+6. **Test the instrument as well as the patch.** *Co-signed.* The MIPLIB 2017 study validates the distance in its feature space, not the feature clusters, against submitters' model groups: a pair from one group is far more often a top-5 neighbour pair than a random pair [S002 p. 37]. It tests the hardness claim separately for each solver [S002 pp. 40–41]. It reports manual decisions and sensitivity to the selection choices [S002 pp. 33, 43]. For a proposed default, return to [Execution and debugging](../SKILL.md#workflow-c-execution-and-debugging) and [Judging and reporting the result](../SKILL.md#workflow-d-judging-and-reporting-the-result).
 
 ## 8. What did not work
 
@@ -316,7 +316,7 @@
 - **Requiring simplex to meet a fixed accuracy on every call.** The LP refinement study identifies numerical solver failure without reliable recovery [S013 TR p. 23]. The later SoPlex work supplies a precision escalation path [S050 pp. 2, 5–6].
 - **Paying for bound shift on every opportunity.** The 2023 configuration stops using it once the success rate falls below 20% [S022 p. 12].
 - **Expecting small certification overhead.** The 2017 VIPR paper anticipated certification times much closer to ordinary solving [S019 p. 10]. The 2023 comparison still measured 46% extra solving time on the both-solved miplib subset before checking [S022 p. 16].
-- **Reading a speedup as proof of a mechanism.** In the conflict-driven heuristics study, disabling individual output channels showed that the motivating mechanism did not drive the measured gain [S034 pp. 17–19].
+- **Reading a speedup as proof of a mechanism.** In the conflict-driven heuristics study, disabling individual output channels showed that Farkas diving, designed to generate conflict constraints, owes more of its gain to the solutions it finds, though both contribute [S034 pp. 17–19]. In conflict diving, tested separately, the conflict constraints seem to be the main driver [S034 p. 25].
 - **Using tighter tolerances as a complete remedy.** The 2025 critical-decision study still found errors under the tighter settings [S072 p. 12].
 
 ## 9. Limits of this playbook
@@ -324,4 +324,4 @@
 - This guide covers public procedures and experiments. It provides no closed-code internals, private test sets or present-day vendor defaults. *Inferred* from the event-based audit, use it only where the required decisions are observable [S072 pp. 2, 4–8].
 - *Co-signed.* Counts and settings belong to the listed editions. The 2021 conference version reports certificate overheads of 101.2% on FPEasy and 51.4% on NumDiff [D002 pp. 13–14]. The 2023 journal numbers are in [5.2](#52-check-the-model-each-derivation-and-the-final-claim).
 - *Co-signed.* The SCIP 10.0 report credits Eifler as the main author of exact mode and Gleixner with contributions and revisions [S021 p. 39].
-- The evidence here excludes talks, unchecked captions, patents, vendor decks, abstract-only and metadata-only items. No claim relies on a new reading of the papers or a fresh run of the solvers.
+- The evidence here excludes talks, unchecked captions, patents, vendor decks, abstract-only and metadata-only items. No claim relies on a new reading of the papers or a fresh run of the solvers, except that the corrections of 2026-12-22 were checked on the cited pages.
