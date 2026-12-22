@@ -76,7 +76,7 @@
 - S4 p. 17: the CPLEX starting basis is meant as a default start, not a crash procedure. The aim is to avoid a bad basis rather than find a good one, because a crash procedure on a model of unknown origin can be disastrous.
 - S7 p. 3: MIP features should help where they can and hurt as little as possible elsewhere. The paper contrasts this with theory papers that test one idea in isolation.
 - S7 pp. 6–7: in the CPLEX 6.5 LP work, the larger effort went into making sure the large-model gains did not get in the way on the middle range of models.
-- S7 pp. 12–13, 15–16: every technique is applied to every model, and implementation effort then goes into detecting when a technique is not helping and switching it off. Node presolve runs for the first 100 nodes, is kept or dropped by its effect, and is reconsidered every 100 nodes. Five diving heuristics run at the root; only the most successful one is applied periodically afterwards.
+- S7 pp. 12–13, 15–16: every technique is applied to every model, and implementation effort then goes into detecting when a technique is not helping and switching it off. Node presolve runs for the first 100 nodes, is kept or dropped by its effect, and is reconsidered every 100 nodes. Five diving heuristics run at the root; only the most successful one is applied periodically afterwards. Each of the six cut families has its own defaults on when and how often it is applied; the paper gives no switch-off rule for them (p. 16).
 - Authorship: the 6.5 features are Gu's and Rothberg's by S3 p. 4. What S7 shows of Bixby is the stated principle and the measurement, not the code.
 
 **PE-03. Numerical robustness is the first deliverable.** [stated] [practice] P
@@ -234,7 +234,7 @@
 - The 2002 "very large model" of Example 3 (5,034,171 × 7,365,337 × 25,596,099) is M79.
 
 **PE-25. Time limits sized to let old codes finish, and old codes run for weeks.** [practice] P
-- Time limits: 350,000 s (about four days) in S1 p. 12; 500,000 s (about six days) in S7 p. 9. S7 says such a large limit was necessary, or the comparisons would not have been possible.
+- Time limits: 350,000 s (about four days) in S1 p. 12; 500,000 s (about six days) in S7 p. 9. S7 says such a large limit was necessary, or the comparisons would not have been possible: several models were expected to be a large multiple slower with the older CPLEX 5.0 than with 6.5.
 - S1 p. 9: CPLEX 1.0 ran on mnetgen24 for 1,221,920.3 s, just over two weeks. CPLEX 1.0 times for the largest PDS models were left out because of the run lengths expected.
 - The production-planning model (401,640 constraints, 1,584,000 variables) on a 2.0 GHz Pentium 4 (S8 slides 9–14; S6 PDF pp. 24–27, slides 26–29):
   - CPLEX 1.0 was started in Houston on 13 Nov 2002.
@@ -675,7 +675,7 @@
 - No dedicated document on bound shifting or perturbation (stated as never written, S3 p. 4).
 
 **Gurobi and later:**
-- Gurobi's internal test protocol is known only from co-authored papers (S12, S13) and his interview. Who ran the Gurobi version comparisons (S2 p. 118; S8 slide 36) is not stated beyond "we".
+- Gurobi's internal test protocol is known only from co-authored papers (S12, S13), his interview and the automatic captions of the March 2021 Toronto talk (TOR21 in note 02, §4.2 and §4.11). Who ran the Gurobi version comparisons (S2 p. 118; S8 slide 36) is not stated in those two beyond "we"; in the Toronto talk he calls the whole series, CPLEX and Gurobi, his testing.
 - The CPLEX 12.x extension in S13 (55,000x up to 12.2) postdates his time at CPLEX. Who measured it is not stated, so it is not used as his practice.
 
 **Unverified lead:** the 1989 Rice report with M. Schwabacher on two-processor LP, cited only by S14 p. 72 (ref. [6]). No identifier could be checked, so it is not used as evidence.
@@ -706,7 +706,7 @@
 | S10 | "An Updated Mixed Integer Programming Library: MIPLIB 3.0" · R. E. Bixby, S. Ceria, C. M. McZeal, M. W. P. Savelsbergh · Optima 58, June 1998, pp. 12–15 · mathopt.zib.de/Optima-Issues/optima58.pdf | read | P (co-authored) |
 | S11 | MIPLIB 3.0 web pages (miplib.html, miplib3.html, miplib_prev.html) · Rice, maintained by C. McZeal · dated Jan 1996, last updated 19 Oct 1998 · www.cmor-faculty.rice.edu/~bixby/miplib/ | read | P (data artifact) |
 | S12 | "Presolve Reductions in Mixed Integer Programming" · T. Achterberg, R. E. Bixby, Z. Gu, E. Rothberg, D. Weninger · ZIB-Report 16-44, Dec 2016 · opus4.kobv.de/opus4-zib/files/6037/Presolve.pdf | §1.1 and parts of the results read | P (co-authored) |
-| S13 | "MIPLIB 2010" · T. Koch, T. Achterberg, … R. E. Bixby, … K. Wolter (16 authors) · ZIB-Report 10-31 (2011) · opus4.kobv.de/opus4-matheon/files/969/miplib5.pdf | §1, Fig. 2, §5.3 read | P (co-authored, collective) |
+| S13 | "MIPLIB 2010" · T. Koch, T. Achterberg, … R. E. Bixby, … K. Wolter (16 authors) · ZIB-Report 10-31 (2011) · opus4.kobv.de/opus4-matheon/files/969/miplib5.pdf | §1, Fig. 2, §5.3 read; on 2026-12-22 also §5 in full (pp. 10–13), §7 and §8 (pp. 17–20), for notes 02 and 05; printed page = PDF page − 2 | P (co-authored, collective) |
 | S14 | "High performance simplex solver" · Q. Huangfu · PhD thesis, University of Edinburgh, 2013 · era.ed.ac.uk/handle/1842/7952 | pp. 61, 63, 71–73 read | S |
 | S15 | "Progress in Mathematical Programming Solvers from 2001 to 2020" · T. Koch, T. Berthold, J. Pedersen, C. Vanaret · ZIB-Report 21-20, Jan 2022; EURO J. Comput. Optim. 10:100031, 2022 · DOI 10.1016/j.ejco.2022.100031 | §1.1 and §3 (part) read | S |
 | S16 | "Solving Linear and Integer Programs" · R. E. Bixby (ILOG and Rice) · deck re-hosted 5 Mar 2024 at api.sambuz.com/doc/solving-linear-and-integer-programs-ppt-presentation-841245; original venue and date not stated | slides 37–41 read | S (third-party host; provenance not established) |

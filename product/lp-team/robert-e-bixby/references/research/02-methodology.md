@@ -29,7 +29,7 @@
 - Written solo texts weigh most: OR 2002, Documenta 2012, the Rice reports TR90-32 and TR93-40, ZIB SC 92-11, and the slide decks.
 - Spoken sources are transcripts.
   - Optima 101 was transcribed from audio by the newsletter's helpers.
-  - The Toronto 2021 talk, the 2023 "Subject to" interview and the 2020 Gurobi clip exist only as YouTube automatic captions, which garble names and numbers. Quotes from them are reproduced as captioned (lower case, no punctuation) and marked "(auto-caption)". Treat the wording as approximate; rely on the meaning only where it repeats a written source.
+  - The Toronto 2021 talk, the 2023 "Subject to" interview and the 2020 Gurobi clip exist only as YouTube automatic captions, which garble names and numbers. Quotes from them are reproduced as captioned (lower case, no punctuation) and marked "(auto-caption)". Treat the wording as approximate; the meaning is confirmed only where it repeats a written source, and an entry that lists none rests on the captions alone (G5).
   - The CO@Work 2015 lectures and the 2015 Prendismo clip have uploaded (non-automatic) subtitles.
 - The Hausdorff 2022 deck carries the footer "Confidential, All Rights Reserved" although the school page links it publicly. Quotes from it are kept to slide phrases.
 - Gurobi-era "we" statements describe the team (tag [stated, team]).
@@ -37,11 +37,11 @@
 **Page conventions.**
 
 - OR 2002: printed pages 3–15 (PDF p. N = printed N+2). Documenta: printed 107–121. Optima 101: printed = PDF.
-- SC 92-11: printed = PDF−1. SC-95-45: printed = PDF−1. ZIB-Report 16-44: printed = PDF−2.
+- SC 92-11: printed = PDF−1. SC-95-45: printed = PDF−1. ZIB-Report 16-44 and ZIB-Report 10-31: printed = PDF−2.
 - Rice reports by their own page numbers: TR90-32 = PDF−4; TR93-40 = PDF−2; TR91-11 and TR91-32 = PDF−6; TR89-16, TR91-38, TR92-36, TR93-37 = PDF−2; TR86-18 = PDF−4. TR98-03 is cited by PDF page.
 - "Closing the Gap" (GAP00) by the preprint's own page numbers (the published chapter is pp. 19–50). Slide decks by PDF page.
 
-**Source keys** (full entries under Sources): OR02, DOC12, OPT101, SC92, TR90-32, TR93-40, SC95, TR91-11, TR91-32, TR89-16, TR86-18, TR91-38, TR92-36, TR98-03, GAP00, ZR16-44, TR93-37, HAUS22, ECCO17, FIELDS12, IMP15, TOR21, SUBJ23, COW15, CLIP15, CLIP20.
+**Source keys** (full entries under Sources): OR02, DOC12, OPT101, SC92, TR90-32, TR93-40, SC95, TR91-11, TR91-32, TR89-16, TR86-18, TR91-38, TR92-36, TR98-03, GAP00, ZR16-44, ZR10-31, TR93-37, HAUS22, ECCO17, FIELDS12, IMP15, TOR21, SUBJ23, COW15, CLIP15, CLIP20.
 
 ---
 
@@ -56,7 +56,7 @@
 | R5 | No single LP algorithm dominates. Keep primal, dual and barrier; report per-algorithm wins beside averages; "best of three" is the baseline, and he flags it as arguable. | 6 | TR91-32 p.1 (1991); TR93-40 p.13 (1993); GAP00 p.12 (2000); OR02 p.13 (2002); DOC12 p.114 (2012); TOR21 (2021) | solo + co-authored |
 | R6 | Verdicts that a method is done, hopeless or of only theoretical interest belong to the codes and machines of their day; test them before accepting them (LP itself, degeneracy, dual simplex, simplex vs barrier, Gomory cuts). | ≥8 | TR90-32 p.1 (1991); GAP00 pp.17–18 (2000); OR02 pp.7–8 (2002); DOC12 p.112 (2012); OPT101 p.3 (2015); TOR21 (2021); HAUS22 p.21 (2022); SUBJ23 (2023) | solo |
 | R7 | Start from the failing instance itself: look at the model and the code and fix one failure at a time (in 1984–86 without reading the literature). | 5 | OR02 p.3 (2002); FIELDS12 p.35 (2012); OPT101 p.2 (2015); TOR21 (2021); SUBJ23 (2023) | solo, self-report |
-| R8 | Make defaults that help where they apply and cost little where they don't: a "barrage" of cooperating ideas, each switched off automatically when it is not helping. | 3 sources (5 places in GAP00) | TR90-32 p.16 (1991, default basis); GAP00 pp.3, 6–7, 12–13, 26–27 (2000, co-authored); SUBJ23 (2023, on presolve) | solo + co-authored |
+| R8 | Make defaults that help where they apply and cost little where they don't: a "barrage" of cooperating ideas, much of the work going into having one switched off automatically when it is not helping (GAP00 writes such a rule out only for node presolve, p.15). | 3 sources (5 places in GAP00) | TR90-32 p.16 (1991, default basis); GAP00 pp.3, 6–7, 12–13, 26–27 (2000, co-authored); SUBJ23 (2023, on presolve) | solo + co-authored |
 | R9 | The 1998 MIP jump (CPLEX 6.5) came from "mining the theoretical backlog" of cuts and presolve, and Gu and Rothberg did it. | ≥6 | GAP00 p.26 (2000); DOC12 p.117 (2012); FIELDS12 p.7 (2012); ECCO17 p.32 (2017); TOR21 (2021); SUBJ23 (2023) | solo + co-authored |
 | R10 | What to build next is decided by the paying user's pain: know the customer, listen, and notice when a "nice to have" becomes a "must-have". | ≥5 | OPT101 pp.3, 6 (2015); CLIP15 (upload 2015); TOR21 (2021); HAUS22 pp.18–19 (2022); SUBJ23 (2023) | solo |
 | R11 | Modelling is the bottleneck: a bad model defeats any solver, and the need to build a model is the main hurdle to wider use. | ≥5 | GAP00 p.26 (2000); OR02 p.14 (2002); ECCO17 pp.24–25 (2017); TOR21 (2021); SUBJ23 (2023) | solo + co-authored |
@@ -116,8 +116,8 @@
 **1.6 Signals of work he discounts (negative taste).** [stated] primary.
 
 - Testing a new idea "usually in isolation", as theoretical investigations do (GAP00 p.3, co-authored). See §4.
-- Public benchmarks in which one code hits the time limit everywhere: "the benchmarks tell you nothing" (TOR21, auto-caption, about the open-source solver lp_solve).
-- Claims that NP-hard means unsolvable, from people who do not test (TOR21, auto-caption): "they're taught that np hard means you can't solve it", and they believe it "unless they actually look at the data".
+- Public benchmarks in which one code hits the time limit everywhere: "the benchmarks tell you nothing" (TOR21, auto-caption, about the open-source solver lp_solve). In print, co-authored: the MIPLIB 2010 report omits the results of lp_solve and GLPK, "since neither of them was able to solve more than 20% of the instances within the time limit and no multithreaded versions were available" (ZR10-31 p.18).
+- Claims that NP-hard means unsolvable, from people who do not test (TOR21, auto-caption): "they're taught that np hard means you can't solve it", and they believe it "unless they actually look at the data". Close to it in print, co-authored: GAP00 p.2 calls MIPs "difficult (NP-hard, in the technical sense)", says many potential practitioners still think MIP "has limited practical applicability", and answers that many difficult practical models can now be solved with off-the-shelf software.
 - A large machine-learning-for-MIP study that "was largely unsuccessful we've looked at those results pretty carefully" (TOR21, auto-caption). This is his verdict on others' work; the study is not identified.
 - Robust optimization is too conservative to be used: TOR21 says the bounds "have been too conservative"; SUBJ23 repeats the point. Count 2.
 - Test sets drawn from hard-for-the-incumbent cases (TR93-40 p.1). See §5.3.
@@ -273,7 +273,7 @@ This layer has the richest record. Many rules appear in co-authored texts; the v
 - *Prefer proprietary customer models when judging performance, and admit the bias.*
   - GAP00 p.20: "There is a second test-set of largely proprietary models that we prefer to MIPLIB 3.0 in evaluating performance."
   - SC95 p.7: the larger models came "from proprietary models available to the first author".
-  - TOR21 (auto-caption): "there's certain biases built into it because it is based on the models that we have access to"; the set is "probably biased a little bit to difficult models that tend to be the ones people send to us".
+  - TOR21 (auto-caption): "there's certain biases built into it because it is based on the models that we have access to"; the set is "probably biased a little bit to difficult models that tend to be the ones people send to us", and "there's a bias in terms of solvability" (ZR16-44 p.3, above, prints such a selection rule).
 
 **4.2 Clean timing.** [stated] primary.
 
@@ -284,6 +284,7 @@ This layer has the richest record. Many rules appear in co-authored texts; the v
   - "we test the machines regularly to make sure that they're comparable machines and we're very very careful about making sure nobody else is on them".
   - "we run it on with five different random seeds", with geometric means over the seeds, because one small change can send a MIP search elsewhere.
   - "we can measure improvements on the order of believe it or not 0.2" (the unit is not clear in the captions).
+- ZR10-31 pp.11–13 (2011) [stated, co-authored; 16 authors, he and Danna among them, roles not divided]: a variability score per model, sampled from the SCIP solution times of 100 row and column permutations. "Performance is not deterministic. Instead, it is a random variable that can be sampled with computational experiments." (p.13). The section uses no seeds and compares no versions.
 - Reproducibility:
   - SUBJ23 (auto-caption): his perturbation "had to have the property that it was random but predictable so if I ran it twice it had the same behavior".
   - FIELDS12 p.19 (Gurobi trick): "Use virtual time (deterministic) spent on B&C vs. estimate time of dynamic programming".
@@ -303,6 +304,7 @@ This layer has the richest record. Many rules appear in co-authored texts; the v
 - OR02 p.12: a 350,000 s limit; three models unsolved by every algorithm were omitted and named by size.
 - GAP00 p.20: for models solved by neither version, compare the final gaps (geometric mean of gap ratios 3.3).
 - TOR21 (auto-caption), against misleading public tables: the code is "hitting the time limit in every case if you increase the time limit by a factor of 10 it would be 10x slower".
+- ZR10-31 (2011, co-authored): lp_solve and GLPK left out of the tables for solving too few instances within the limit and lacking multithreaded versions (p.18; §1.6). Among the reasons for not comparing solvers by average time (p.19): "The result depends on several quite arbitrary choices, like the time limit, the number of threads, and the particular computer system."
 
 **4.5 Ablation in both directions.** [stated, co-authored] primary.
 
@@ -324,7 +326,7 @@ This layer has the richest record. Many rules appear in co-authored texts; the v
 
 - DOC12 p.116 (2012): in late 2007 he recompiled the twelve CPLEX releases 1.2–11 for one machine and ran 1,892 models with a 30,000 s limit. "I then compared consecutive versions by taking each model that was solved to optimality by at least one of the two versions, computing the ratios of the solve times (using the time limit for models that did not solve to optimality), and then computing the geometric means of these ratios."
 - DOC12 p.117: the cumulative line is "computed by multiplying the effects of the individual improvements", giving over 29,000.
-- The chain is spliced to Gurobi at "roughly equivalent" (CPLEX 11.0 vs Gurobi 1.0) on public benchmarks: FIELDS12 p.8; DOC12 pp.117–118. TOR21 (auto-caption) flags the splice: "it's based on the claim that the first version of gerobi that was released was roughly as fast as version 11 of cplex that's arguable".
+- The chain is spliced to Gurobi at "roughly equivalent" (CPLEX 11.0 vs Gurobi 1.0) on public benchmarks: FIELDS12 p.8; DOC12 pp.117–118. TOR21 (auto-caption) flags the splice: "it's based on the claim that the first version of gerobi that was released was roughly as fast as version 11 of cplex that's arguable", and a little later "let's just assume that they were roughly the same".
 
 **4.7 Old code on today's machine, never old machines.** [stated] primary. Count 3.
 
@@ -384,6 +386,7 @@ This layer has the richest record. Many rules appear in co-authored texts; the v
   - p.9: "As a result the comparisons we made underestimated the actual improvements."
   - p.12: "All of the numbers presented here can be viewed as biased against the barrier algorithm in the following two senses." The senses are x86 floating point, and parallel barrier not used.
 - OR02 p.12: the old netlib-sized models "likely lead to an underestimate of the difference between XMP and CPLEX 1.0, and they are certainly too small to yield any useful information about current codes".
+- Slides and talks [inferred, from HAUS22, ECCO17 and FIELDS12]: the slides mostly carry no such statement (FIELDS12 p.26, on a mean over a small set, comes closest). In TOR21 (auto-caption) he gave some aloud: the objection to best-of-three (§5.8), the splice to Gurobi (§4.6) and the bias of Gurobi's test bed (§4.1).
 
 **5.3 Read other people's comparisons for test-set bias, defaults and hardware.** [stated] primary (TR93-40, 1993, on Lustig, Marsten and Shanno 1994).
 
@@ -694,7 +697,7 @@ Rule for the skill [inferred from the above]: a progress number measured on CPLE
 - **G2. Not read; no open copy reached.**
   - "Mixed-Integer Programming: A Progress Report" (2004, DOI 10.1137/1.9780898718805.ch18).
   - Bixby & Rothberg 2007 (DOI 10.1007/s10479-006-0091-y).
-  - MIPLIB 2010 (DOI 10.1007/s12532-011-0025-9; the MPC/opus host returned a bot-check page).
+  - MIPLIB 2010 (DOI 10.1007/s12532-011-0025-9; the MPC/opus host returned a bot-check page). Its report version, ZR10-31, was read in part on 2026-12-22.
   - The 1999 parallel-MIP paper (DOI 10.1023/a:1018960631213; CiteSeerX redirects to web.archive.org, not followed).
   - The published versions of ORSA J. Comput. 1992 and 1994 and INFORMS J. Comput. 2000 (preprints read instead: TR90-32, TR93-40, SC95).
 - **G3. Not reached on 2026-11-05.**
@@ -706,7 +709,7 @@ Rule for the skill [inferred from the above]: a progress number measured on CPLE
 - **G4. No essay or lecture on how to do research, write or supervise.**
   - Layer 7 on students rests on one anecdote (Saigal).
   - Layer 6 rests on his practice of retelling cases and on two remarks about others' writing.
-- **G5. Spoken sources are auto-captions** (TOR21, SUBJ23, CLIP20). Numbers such as "0.2" (TOR21) and names are unreliable; the meaning is used only where a written source agrees.
+- **G5. Spoken sources are auto-captions** (TOR21, SUBJ23, CLIP20). Numbers such as "0.2" (TOR21) and names are unreliable. An entry above that lists no written source beside them (the five random seeds in §4.2 and the machine-learning study in §1.6, for example) rests on the captions alone, so its meaning is unconfirmed unless another entry gives it from a written source.
 - **G6. Not searched**, for lack of budget: the 2013 Tutte Colloquium, FERC talks (the unit-commitment story), the CO@Work 2015 slides, the Waterloo honorary-doctorate citation, and talks after 2023.
 - **G7. Homonyms excluded.**
   - A 2014 YouTube video titled "Robert Bixby" (AIMVideoLibrary) is a federal-budget talk by a different Robert Bixby.
@@ -752,6 +755,10 @@ Primary, co-authored:
 24. GAP00. R. E. Bixby, M. Fenelon, Z. Gu, E. Rothberg, R. Wunderling, "MIP: Theory and Practice — Closing the Gap", in *System Modelling and Optimization* (19th IFIP TC7 Conference, Cambridge 1999), Kluwer 2000, pp.19–50, DOI 10.1007/978-0-387-35514-6_2. Preprint (PDF dated 30 March 2000) read in full at https://miplib2010.zib.de/miplib2003/paper/bixbyfenelongurothbergwunderling2000.pdf. Primary, co-authored.
 25. ZR16-44. T. Achterberg, R. E. Bixby, Z. Gu, E. Rothberg, D. Weninger, "Presolve Reductions in Mixed Integer Programming", ZIB-Report 16-44 (December 2016), https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6037. Published *INFORMS J. Comput.* 32(2), 2020, DOI 10.1287/ijoc.2018.0857. Read: §1 including benchmarking, Table 1 text, §9. Primary, co-authored.
 26. TR93-37. R. E. Bixby, E. K. Lee, "Solving a Truck Dispatching Scheduling Problem Using Branch-and-Cut", Rice TR93-37 (Sept 1993). Published *Operations Research* 46(3):355–367, 1998, DOI 10.1287/opre.46.3.355. Introduction read. Primary, co-authored.
+
+Primary, co-authored, added on 2026-12-22 (not in the counts above):
+
+- ZR10-31. T. Koch, T. Achterberg, … R. E. Bixby, … K. Wolter (16 authors), "MIPLIB 2010", ZIB-Report 10-31 (2011), https://opus4.kobv.de/opus4-matheon/files/969/miplib5.pdf. Published *Math. Program. Comput.* 3(2):103–163, 2011, DOI 10.1007/s12532-011-0025-9 (published text not read). Read: §1, §5, §7 and §8 (pp.2–3, 10–13, 17–20). Primary, co-authored.
 
 Secondary, observed and metadata:
 

@@ -288,6 +288,7 @@ Bixby spent about the first fifteen years of his career (1970–1985) as a **mat
 11. **The LP-stagnation assessment was revised**:
     - 2012: no improvements in the standard LP algorithms since 2004, with LP threatening to become a bottleneck again (P5 p. 115).
     - 2017: still little progress since 2004, more research needed (P9 slide 16).
+    - 2021 (March talk, caption text): a new stagnation from 2004 to about 2015, then about 3× on larger models in the last five years or so (P23).
     - 2022: none 2004–~2015, then about 3× on large models in the last 7 years (P8 slide 30).
     - [stated, across time]
 12. **Business-school teaching was dropped** in favour of teaching mathematics in Erlangen [stated] (P1 p. 6).
@@ -311,7 +312,7 @@ Bixby spent about the first fifteen years of his career (1970–1985) as a **mat
 - **Gurobi, 2008 onward: no development.** The one verbatim quote in this note, in answer to whether he did development at Gurobi: "No. Absolutely zero development." (Optima 101, p. 4). He tested and ran the business (P1 pp. 4–5). In the Fields 2012 deck, the MIP tricks are presented in the first person plural, the Gurobi team's voice (P10 slides 19, 33). **A progress number measured on CPLEX or Gurobi is not evidence that he wrote the code that produced it.**
 - **Measurement is his own.**
   - [stated] He ran the late-2007 CPLEX test (P5 p. 116), the Nov–Dec 2002 CPLEX 1.0 run (P9 slides 9–14) and the OR 2002 test sets (P4).
-  - [observed] The Gurobi version-to-version figures in his decks (P10; P9) are measurements of a team's code that he presents.
+  - [observed] The Gurobi version-to-version figures in his decks (P10; P9) are measurements of a team's code that he presents. [stated, caption text] In the March 2021 talk he calls the whole series, CPLEX and Gurobi, his testing (P23).
 - **TSP and Concorde**: joint with Applegate, Chvátal and Cook; roles not divided.
 
 ---
@@ -373,6 +374,7 @@ Bixby spent about the first fifteen years of his career (1970–1985) as a **mat
 7. **Parallel simplex**: the 1995 preprint reports quite good results for the thread-based dual on a wide range of models (P7 p. 20). In 2012 he judged that parallelizing simplex had essentially no success (P5 p. 114).
 8. **LP progress since 2004**:
    - 2012 and 2017: essentially no progress since 2004 (P5 p. 115; P9 slide 16).
+   - 2021 (March talk, caption text): about 3× on larger models over the last five years or so (P23).
    - 2022: about 3× on large models over the previous 7 years, i.e. since about 2015 (P8 slide 30).
    - The May 2017 deck falls inside that later 7-year window and still says little progress.
 9. **Machine factor in Documenta's LP table**: the machine-improvement line reads 1600×, but the total is computed as 3300 · 2000 (P5 p. 114).

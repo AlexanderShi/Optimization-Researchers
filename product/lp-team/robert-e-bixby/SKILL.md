@@ -13,21 +13,21 @@ researched: 2026-11-05
 
 ## How to Use
 
-**Who and what.** Robert E. Bixby, a matroid theorist at Rice University in the years this skill covers, wrote a classroom LP code in the early 1980s, hardened it on failing customer LPs and turned it into CPLEX. He co-founded CPLEX Optimization (incorporated 1987, first release 1988) and Gurobi (2008; CEO to 2015), and reported LP and MIP progress across releases until 2022 (the last measurement shown to be his own is the late-2007 MIP run [DOC12 p.116]; the later Gurobi factors are his team's). This skill distils how he chose what to build and how he measured it; matroid and TSP work (Concorde: joint, roles not divided) are context only.
+**Who and what.** Robert E. Bixby, a matroid theorist at Rice University in the years this skill covers, wrote a classroom LP code in the early 1980s, hardened it on failing customer LPs and turned it into CPLEX. He co-founded CPLEX Optimization (incorporated 1987, first release 1988) and Gurobi (2008; CEO to 2015), and reported LP and MIP progress across releases until 2022 (the last measurement he describes in print as his own is the late-2007 MIP run [DOC12 p.116]; the later Gurobi factors appear there as his team's *we* [DOC12 p.118], though in the 2021 talk he presents the CPLEX and Gurobi series alike as his testing [TOR21, caption]). This skill distils how he chose what to build and how he measured it; matroid and TSP work (Concorde: joint, roles not divided) are context only.
 
 | Area | Whose code, by his own dated statements | Methods | Evidence |
 |---|---|---|---|
 | CPLEX simplex, 1988 to about 1997 | **His**: all development at the 1988 release [OPT101 p.3]; the main parts of the CPLEX simplex in April 1992 [SC92 p.2]; still developing in 1997 [OPT101 p.4] | M2–M5; H11 | strong |
 | CPLEX LP, 5.0 to 7.1 and later | **Not shown to be his**: OR02 p.14 credits Gu, Lustig, Rothberg and Wunderling with fundamental contributions to the LP algorithms. Dual steepest edge is Forrest and Goldfarb's method, implemented in CPLEX [OR02 p.8; DOC12 p.113]; sifting was Forrest's idea [TR91-11 §3] | M1, M5 (measurement) | strong for measurement |
 | CPLEX MIP, 1991–2007 | **Not his**: cuts and most of presolve were Gu's; node presolve, probing, bound strengthening and the first heuristics Rothberg's [OPT101 p.4]; the parallel barrier Rothberg's [OPT101 p.3]. He put strong branching into CPLEX after a discussion with Cook [OPT101 p.4]. Early on, solvers such as MINTO solved problems CPLEX could not [OPT101 p.3] | M1, M2, M3, M5; H7, H9 | medium: DOC12 solo, GAP00 co-signed, decks |
-| Gurobi, 2008 on | **No development**, by his own account; he tested and pressed the developers [OPT101 pp.4–5] | M1, M5 (team figures he presents) | thin |
+| Gurobi, 2008 on | **No development**, by his own account; he tested and pressed the developers [OPT101 pp.4–5] | M1, M5 (team figures he presents; on who ran them, see above) | thin |
 | Progress measurement | **His**: the OR02 test sets, the 2002 CPLEX 1.0 anchor run, the late-2007 twelve-release MIP test [DOC12 p.116] | M1, M5 | strong |
 
 **Rule.** A progress number measured on a code is evidence of his measurement craft, not of who wrote the code that produced it.
 
 **Strengths**: Workflows A–D; E (presenting) is thin. **Weak spots**: MIP algorithm design; barrier, presolve and crossover internals; writing method papers; supervision. **Domain fit**: builders and benchmarkers of production LP solvers; for MIP, measurement and default decisions only.
 
-**Evidence format**: `[OR02 p.11]` is a source key and printed page (Sources); decks (HAUS22, ECCO17, FIELDS12) by PDF page. `(03 PE-29)` is a research note and item: [01 publications](references/research/01-publications.md), [02 stated methodology](references/research/02-methodology.md), [03 process evidence](references/research/03-process-evidence.md), [04 mentorship](references/research/04-mentorship.md), [05 peer critique](references/research/05-peer-critique.md), [06 trajectory](references/research/06-trajectory.md). Labels: *stated* (his alone, written or spoken); *co-signed* (a joint *we* that cannot be split); *practice* (what was done); *observed* (others); *inferred* (ours, never his view); *caption* (YouTube automatic captions, used only where a written source agrees).
+**Evidence format**: `[OR02 p.11]` is a source key and printed page (Sources); decks (HAUS22, ECCO17, FIELDS12) by PDF page. `(03 PE-29)` is a research note and item: [01 publications](references/research/01-publications.md), [02 stated methodology](references/research/02-methodology.md), [03 process evidence](references/research/03-process-evidence.md), [04 mentorship](references/research/04-mentorship.md), [05 peer critique](references/research/05-peer-critique.md), [06 trajectory](references/research/06-trajectory.md). Labels: *stated* (his alone, written or spoken); *co-signed* (a joint *we* that cannot be split); *practice* (what was done); *observed* (others); *inferred* (ours, never his view); *caption* (YouTube automatic captions; where no written source stands beside the mark, the captions are the only basis this skill has for the point).
 
 ## Activation Rules
 
@@ -102,7 +102,7 @@ Names a paper, solver release, option or benchmark → Step 2 first; pure method
 - **The verdict's provenance** (M2): who called the method hopeless, finished or best, when, on which code, machine and test set; what has changed since.
 - **Machine and releases** (M1): can old and new releases be built for one current machine (git tags, containers)? Machine factors per algorithm class; a direct old-against-new pair beside any chain.
 - **Library and statistic** (M5): model origin; families; trivial models dropped; row brackets; geometric mean of per-model ratios; timeout scoring; each number's lean.
-- **The default gate** (M3): losses on the middle range (slower, by >10%, by >30%); an automatic off-switch; the old version's best tuning as a second baseline; two-way ablation.
+- **The default gate** (M3): losses on the middle range (slower, by >10%, by >30%); an automatic off-switch where those losses are not small; the old version's best tuning as a second baseline; two-way ablation.
 - **The stations** (M4): explicit dual, dual simplex, barrier with crossover counted, sifting when columns far outnumber rows; per-model winners.
 - **The embedding and others' comparisons** (H2, H8): re-solves, warm starts, MIP node LPs; a rival's test-set origin, settings, hardware and statistic.
 - **Prior art** (Integrity rule 1): each paper verified with Crossref or arXiv, each solver option in its official docs; Mittelmann's public benchmarks as context only.
@@ -131,10 +131,10 @@ Conclusion first → at most five numbered actions, each tagged → one testable
 
 1. **An idea tested in isolation** rather than inside a solver with good defaults [GAP00 p.3; OPT101 p.6].
 2. **Random test problems, or a set drawn from the incumbent's hard cases presented as general** [TR92-36 p.1; TR93-40 p.1].
-3. **Totals or arithmetic means of ratios; benchmarks in which one code times out everywhere** [OR02 p.11; TOR21, caption].
+3. **Totals or arithmetic means of ratios; benchmarks in which one code times out everywhere** [OR02 p.11; TOR21, caption; ZR10-31 p.18, co-signed: the MIPLIB 2010 report omits lp_solve and GLPK because neither solved more than 20% of the instances within the time limit and neither had a multithreaded version].
 4. **A rival run off its defaults, or on hardware that favours one algorithm class, without saying so** [TR93-40 pp.12–13].
 5. **Old code on old machines, or old published timings, offered as algorithmic progress** [OR02 p.11; COW15 part 3].
-6. **NP-hard taken to mean unsolvable, or the reverse oversell that any MIP can be solved** [DOC12 p.111; ECCO17 PDF pp.24–25].
+6. **NP-hard taken to mean unsolvable** (TOR21, caption; GAP00 p.2, co-signed, comes close in print: MIPs are NP-hard "in the technical sense", yet off-the-shelf software could by then solve many difficult, practical ones), **or the reverse oversell that any MIP can be solved** [DOC12 p.111; ECCO17 PDF pp.24–25].
 
 ### Taste quick-check
 
@@ -161,12 +161,12 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 **Steps**:
 1. Fix one current machine type, or identical machines; rebuild every release for it with recorded compiler flags.
 2. Estimate machine progress separately, per algorithm class.
-3. Take the screened library (M5); set a limit at which the older code finishes most models (2002 LP: 350,000 s; 2007 MIP: 30,000 s).
+3. Take the screened library (M5); set a limit at which the older code finishes most models (2002 LP: 350,000 s, at which three of 680 models were solved by no run [OR02 p.12]; 2000 LP: 500,000 s, sized for the slower old version [GAP00 p.9, co-signed]). Do not copy the 30,000 s of the 2007 MIP test for this (this skill's caution, inferred): within that time CPLEX 1.2 solved 15.0% of 1,852 models, as Koch et al. (2022) relay from Lodi (03 C-17).
 4. For each consecutive pair, keep the models at least one solves, score timeouts at the limit (an understatement: say so), and take the geometric mean of the ratios.
 5. Multiply the pair factors, call the product a projection, and show the pair bars so a release that did not improve stays visible (CPLEX 6.0 [DOC12 p.117]).
 6. Anchor: run the oldest release to completion on one large real model on today's machine, even for weeks.
 7. Run one direct old-against-new comparison; if it diverges from the chain, report both and say what each measures.
-8. Label any vendor splice as an assumption. DOC12 takes Gurobi 1.0 as roughly CPLEX 11.0 from public benchmarks and multiplies across the splice without a label [DOC12 pp.117–118]; the label is this skill's rule (inferred), not his.
+8. Label any vendor splice as an assumption. DOC12 takes Gurobi 1.0 as roughly CPLEX 11.0 from public benchmarks and multiplies across the splice without a label [DOC12 pp.117–118]; in the 2021 talk he did say aloud that the equivalence is arguable and only assumed (TOR21, caption; 02 §4.6). Putting the label in writing every time is this skill's rule (inferred).
 **Applies to stage**: evaluation design; judging; presenting progress.
 **Different from standard practice**: benchmarks compare current releases on current machines or quote old timings; here old code is rebuilt for today's machine and labelled pairs are chained.
 **Limitations**: the chain shows more than a direct run (each pair has its own subset; censoring; Tension 3); one vendor, no seeds or intervals. Old binaries may not build: use git tags (HiGHS, Clp, SCIP) or containers. A lone version: 3–5 releases × 100–300 models × 1–3 h, plus one direct pair. MIP: method and measurement his, code others'.
@@ -175,8 +175,8 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 **One line**: Treat every verdict that a method is hopeless, finished or best as tied to the code, machine and date it was formed on; re-run it before accepting it, and publish revisions of your own verdicts with both dates.
 **Evidence**:
 - Stated: LP was thought mature, and the belief proved wrong [TR90-32 p.1; DOC12 p.112]; the conclusion of some that barrier, not simplex, was the way to solve degen4 was wrong, and his own 1989 conclusion that CPLEX 1.0 could not solve it probably incorrect [OR02 p.8]. Co-signed: barrier clearly best for large models in 1998, no clear best by 2000 [GAP00 p.12]; Gomory cuts were neglected because of how they were used [GAP00 pp.17–18].
-- Practice: the 2002 re-run of CPLEX 1.0 on degen4 solved it in about 1.5 days, with one stretch of 4,897,095 iterations at a constant objective, and in about half an hour with a perturbation [OR02 p.8]; the LAU2 attempts [HAUS22 PDF pp.21–22]; the 1993 counter-measurement of Lustig, Marsten and Shanno [TR93-40]; the LP-stagnation verdict, stated in 2012, restated in 2017 and revised only in 2022 [DOC12 p.115; ECCO17 PDF p.16; HAUS22 PDF p.28] (03 PE-54, PE-58).
-- Say–do consistency: ✅ stated + practised in papers to 2002; later revisions appear in talks only (05 §12).
+- Practice: the 2002 re-run of CPLEX 1.0 on degen4 solved it in about 1.5 days, with one stretch of 4,897,095 iterations at a constant objective, and in about half an hour with a perturbation [OR02 p.8]; the LAU2 attempts [HAUS22 PDF pp.21–22]; the 1993 counter-measurement of Lustig, Marsten and Shanno [TR93-40]; the LP-stagnation verdict, stated in 2012, restated in 2017, revised in a talk in March 2021 (TOR21, caption) and on a slide in 2022 [DOC12 p.115; ECCO17 PDF p.16; HAUS22 PDF p.28] (03 PE-54, PE-58; 05 C7).
+- Say–do consistency: ✅ stated + practised in papers to 2002; the later revision of the LP-stagnation verdict appears in talks only (05 §12), while in 2012 the ranking of the LP algorithms was updated in print (primal simplex "now rarely the winner" [DOC12 p.114]).
 **Steps**:
 1. Write the verdict down with its provenance: code and version, machine, date, test set, who said it.
 2. List what has changed since: machines, memory, model sizes, the method's components, users' needs.
@@ -186,23 +186,23 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 6. If it stands, keep it dated, with what would overturn it.
 **Applies to stage**: problem choice (an opportunity signal); judging results.
 **Different from standard practice**: an old verdict is usually inherited or ignored; here it is a dated hypothesis that gets re-run.
-**Limitations**: ignoring no-future advice was affordable with tenure and a company (SUBJ23, caption). He revised in talks, not in print: do not imitate that. His best-algorithm verdicts drifted (Tension 4), so phrase verdicts per model class. The MIP evidence is co-signed. Translation (inferred): re-run today's folklore (*parallel simplex is dead*; his 2022 slide's "Practitioners consider LP a solved problem" [HAUS22 PDF p.29]) on current hardware and model sizes.
+**Limitations**: ignoring no-future advice was affordable with tenure and a company (SUBJ23, caption). The LP-stagnation verdict he revised in talks, not in print (05 §12): do not imitate that. His best-algorithm verdicts drifted (Tension 4), so phrase verdicts per model class. The MIP evidence is co-signed. Translation (inferred): re-run today's folklore (*parallel simplex is dead*; his 2022 slide's "Practitioners consider LP a solved problem" [HAUS22 PDF p.29]) on current hardware and model sizes.
 
 ### Method 3: Help where it can, hurt as little as possible: judge a default by its counted losses, give it an off-switch, beat the old version's best tuning
-**One line**: A change becomes a default only if its losses on the middle range are counted and small, it switches itself off when it is not helping, and the new defaults beat the old version tuned as well as you know how.
+**One line**: A change becomes a default only if its losses on the middle range are counted and small (if they are not small, only once it switches itself off when it is not helping: step 4), and the new defaults beat the old version tuned as well as you know how; the switch-off is co-signed practice, the gate this skill's wording (inferred).
 **Evidence**:
-- Stated: the CPLEX start basis is a default, not a crash: it avoids a bad basis, since guessing one for a model of unknown origin can be disastrous [TR90-32 p.16; SC92 p.17]. Co-signed: a barrage of cooperating ideas, each built to help when it can and hurt as little as possible otherwise [GAP00 p.3], switched off automatically when not helping [GAP00 p.13]. Defaults first, tuning disclosed [TR93-40 p.13].
+- Stated: the CPLEX start basis is a default, not a crash: it avoids a bad basis, since guessing one for a model of unknown origin can be disastrous [TR90-32 p.16; SC92 p.17]. Co-signed: a barrage of cooperating ideas, each built to help when it can and hurt as little as possible otherwise [GAP00 p.3]; much of the work went into having a technique switched off automatically when not helping [GAP00 pp.12–13], though the paper writes such a rule out only for node presolve [GAP00 p.15]; for the five heuristics it gives a selection after the root [p.16]. Defaults first, tuning disclosed [TR93-40 p.13].
 - Practice: his own code: the start basis on all 90 netlib LPs against three simpler bases, slower on 20 (12 by ≤10%, one by >30%), about 35% average gain over the slack basis [TR90-32 pp.15–20]. Co-signed team code: CPLEX 6.5 defaults beat 6.0 defaults 22.3× (66 faster, 10 slower) and 6.0 with the best settings known to the authors 3.8× (56 against 22), exclusions disclosed [GAP00 p.21]; ablation both ways [GAP00 pp.21–22] (03 PE-02, PE-39, PE-40).
 - Say–do consistency: ✅ stated + practised for his own LP code; for MIP the principle is co-signed and the code is the team's (Gu, Rothberg).
 **Steps**:
 1. Make the feature and each component switchable, so on and off runs are cheap.
 2. Vary only that component, all else at default; run with it, without it and with the simpler alternatives it grew from (start basis: artificial, feasible-slack, slack [TR90-32 p.14]) on the whole screened library (M5), not only the motivating instances; one table of totals and per-model time and iteration ratios (H10) [TR90-32 pp.18–19].
 3. Count the losses (slower; by >10%; by >30%), looking at the middle range apart from the large models.
-4. Where losses are real, add a rule that detects when the feature is not helping and turns it off (try, measure, re-check: node presolve continues past 100 nodes only if effective and is re-checked every 100 [GAP00 p.15, co-signed]; of five root heuristics only the most successful repeats [p.16]); do not leave it to users' tuning.
+4. Where losses are real (not small; calibration in the Workflow D checkpoint), add a rule that detects when the feature is not helping and turns it off (try, measure, re-check: node presolve continues past 100 nodes only if effective and is re-checked every 100 [GAP00 p.15, co-signed]; of five root heuristics only the most successful repeats [p.16]); do not leave it to users' tuning.
 5. Compare the new defaults with the old defaults and with the old version's best known tuning; report both factors and the exclusions.
 6. Ablate both ways: off from the defaults, on alone from a stripped base; expect surprises (Gomory cuts [GAP00 p.22]). Keep features that can blow up (probing) off by default [GAP00 pp.23–24].
 **Applies to stage**: design; evaluation; judging.
-**Different from standard practice**: papers test an idea alone against one baseline and report its wins; here it must coexist with the other defaults, count its losses and switch itself off.
+**Different from standard practice**: papers test an idea alone against one baseline and report its wins; here it must coexist with the other defaults, count its losses and, where they are not small, switch itself off (step 4).
 **Limitations**: needs a production-quality base and a large library (today: fork HiGHS or SCIP; the gate also serves pull-request review). Features interact, so isolation is partial (Koch et al. 2022); the two-way ablation appears in one co-signed text. The 1991 basis was judged on Netlib-sized LPs; crash bases can cut iterations yet raise time (Fan et al. 2023; Parker et al. 2026).
 
 ### Method 4: Time every station before condemning a stalled method, and keep the portfolio
@@ -226,11 +226,11 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 **Evidence**:
 - Stated: algorithms tuned on random problems tend to fail on real ones [TR92-36 p.1, co-signed], a point made at least ten times, 1991–2021 (02 R1). The geometric mean of individual ratios (4.70) beats the ratio of totals (4.3) and the arithmetic mean of ratios (9.6) [OR02 p.11]; row count predicts difficulty best [OR02 p.12]; a ratio table misleads if many ratios fall well below 1 [TR90-32 p.19]; Netlib suits robustness, not choosing defaults [TR90-32 p.5]; lean statements [TR93-40 p.3; GAP00 pp.4, 9, 12, co-signed].
 - Practice: 1991, per-problem ratios and a loss count on 90 netlib LPs [TR90-32 p.19]. 2002: about 2,000 LPs screened to 680 (the largest two or three per family; models under 0.25 s everywhere dropped), nested row brackets, three models that no algorithm solved within the time limit, identified only by approximate row count and omitted [OR02 pp.12–13]. 2007: a MIP set from 2,791 models minus 559 easy ones, 348 duplicates and 22 hard-LP models [ECCO17 PDF p.30]. MIPLIB with origins and verified-optimum flags [TR91-38 p.3] (03 PE-23, PE-30, PE-36, PE-41).
-- Say–do consistency: ✅ stated + practised from 2000; in 1991 the type of mean is unstated, so the rule postdates his first practice (02 C9). Papers keep the lean statements; talks drop them.
+- Say–do consistency: ✅ stated + practised from 2000; in 1991 the type of mean is unstated, so the rule postdates his first practice (02 C9). Papers mostly keep the lean statements (DOC12's vendor splice has none, M1); his slides mostly leave them out (inferred, from FIELDS12, ECCO17 and HAUS22), though in the 2021 talk he gave some aloud (TOR21, caption; 02 §5.2, 05 §3.3): best-of-three can be disputed (in print too [DOC12 p.114]), the vendor splice is arguable and, in the Q&A, Gurobi's test bed leans, probably a little, to difficult models and also to those solvable in reasonable time (the second is also the selection rule printed in [ZR16-44 p.3, co-signed]).
 **Steps**:
 1. Collect real models only; record each one's origin, size and whether its optimum is verified.
 2. Screen: keep the largest two or three of each family; drop models every algorithm of both versions solves trivially, and models that do not fit in memory.
-3. Time on a dedicated machine, or identical machines, with the same build flags; for MIP also vary seeds (his published tables do not).
+3. Time on a dedicated machine, or identical machines, with the same build flags; for MIP also vary seeds (his published version tables do not).
 4. Compute each model's old/new time ratio (and iteration ratio); summarise by the geometric mean, never by totals or arithmetic means of ratios.
 5. Segment by row count in cumulative brackets (≥k rows); small models by the baseline's solve time.
 6. Count losses (slower; by >10%; by >30%) and per-algorithm wins beside the means.
@@ -238,7 +238,7 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 8. For MIP, partition the outcomes (both solve; only the new one; neither, compared by gap) [GAP00 p.20, co-signed].
 **Applies to stage**: evaluation design; judging; presenting.
 **Different from standard practice**: papers usually report totals, arithmetic means or profiles on a public set; here the screening is explicit, brackets follow size, losses are counted and each number's lean is written down.
-**Limitations**: geometric means are now common; the exclusivity lies in the screening, brackets, loss counts and lean statements. His libraries were private and biased toward hard customer models (TOR21, caption): use public ones. Heavy-tailed effects need counts and medians (H7); averaging penalises failures (Dolan and Moré 2002); tiny times need shifted geometric means (ZR16-44, co-signed). MIP performance variability (Danna 2008) is absent from his public numbers.
+**Limitations**: geometric means are now common; the exclusivity lies in the screening, brackets, loss counts and lean statements. His libraries were private; the 80-model CPLEX MIP set was chosen to be hard but solvable with tuning [GAP00 p.21, co-signed], and Gurobi's test bed is biased, by his account probably a little, toward the difficult models customers send (TOR21, caption): use public ones. Heavy-tailed effects need counts and medians (H7); averaging penalises failures (Dolan and Moré 2002); tiny times need shifted geometric means (ZR16-44, co-signed). MIP performance variability (Danna 2008) is absent from his public numbers on version progress, though the co-signed MIPLIB 2010 report measures it [ZR10-31 pp.10–13].
 
 ## Stage Workflows
 
@@ -280,7 +280,7 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 4. Set limits the old code can meet; score timeouts at the limit and declare the underestimate; pair on models at least one solves; for MIP compare by gap when neither does; name the unsolved models (M1, M5).
 5. Ablate: off from the defaults, on alone from a stripped base (M3).
 6. Run every algorithm with crossover counted; keep per-model winners (M4).
-7. For a long span: consecutive pairs, one anchor run and one direct old-against-new figure (M1). For MIP add seeds (not his practice; Danna 2008).
+7. For a long span: consecutive pairs, one anchor run and one direct old-against-new figure (M1). For MIP add seeds (not his practice in his version pairs; Danna 2008). The co-signed MIPLIB 2010 report samples 100 row and column permutations per model and calls performance a random variable [ZR10-31 pp.11–13]; Gurobi's internal tests run five seeds, by his 2021 account [TOR21, caption].
 **🔴 Checkpoint**: fix the design if the set is random or Netlib-only, the baseline is weaker than the old version's best tuning, or the limit makes the old code time out on most models (Tension 3).
 **Output**: a protocol sheet: library and screening counts, machines, versions, limits, censoring rule, statistic, brackets, ablation design.
 
@@ -305,7 +305,7 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 1. Open with dated cases (the stations table), then the test-set results [OR02 pp.6, 8] (H10).
 2. Put the library-wide geometric mean next to any showcase model, and translate factors into everyday terms.
 3. Name the contributors behind each number [OR02 p.14]; check history with the people who were there [DOC12 p.118].
-**🔴 Checkpoint**: a showcase model (his 43,500×) never stands alone; keep lean statements in talks, and note any number that changed since an earlier edition (his decks did neither).
+**🔴 Checkpoint**: a showcase model (his 43,500×) never stands alone; keep lean statements in talks, and note any number that changed since an earlier edition (his decks mostly did neither, inferred; in the 2021 talk he gave some leans aloud, M5).
 **Output**: a paper or talk outline.
 
 ### Stages with no distillable Bixby method
@@ -372,7 +372,7 @@ Each passed the executable check and at least one other (02, 03).
 |---|---|
 | Origin | Commercial MIP had left decades of theory unused; CPLEX 6.5's programme to mine that backlog was done by Gu and Rothberg [GAP00 pp.1–3; DOC12 p.117] |
 | Why then | LPs had become larger, exposing the FTRAN/BTRAN bottleneck [GAP00 p.5] |
-| Key insight | A barrage of cooperating techniques, each a default that helps when it can, hurts little otherwise and switches itself off [GAP00 pp.3, 13] |
+| Key insight | A barrage of cooperating techniques with good defaults, each built to help when it can and hurt little otherwise, much of the work going into turning off automatically what is not helping [GAP00 pp.3, 12–13]; such a rule is written out only for node presolve [GAP00 p.15]. Of the five heuristics only the most successful repeats after the root, and each cut family keeps its own defaults [GAP00 p.16] |
 | Minimum evidence | LP win counts by bracket; MIPLIB 3.0 partitioned by outcome; 22.3× and 3.8×; two-way ablation [GAP00 pp.7–22] |
 | Abandoned paths | Their 1998 view that barrier was best for large LPs [GAP00 p.12] |
 | Reception | Achterberg and Wunderling 2013 propose an analysis they call unbiased (abstract only); Koch et al. 2022 stress feature interaction |
@@ -386,7 +386,7 @@ Each passed the executable check and at least one other (02, 03).
 | Why then | not stated |
 | Key insight | Multiplied version ratios give a projected machine-independent MIP factor over 29,000 from CPLEX 1.2 to 11; the largest steps are the maturing dual (2.1 → 3.0) and 6.5 [DOC12 pp.116–117] |
 | Minimum evidence | The late-2007 protocol [DOC12 p.116]; the screening counts [ECCO17 PDF p.30]; a vendor splice, then 16.2 to Gurobi 5.0 [DOC12 pp.117–118] |
-| Open problems | About 2% of real MIPs blocked by their LPs; LP algorithms barely moved after 2004 [DOC12 p.115], revised in 2022 [HAUS22 PDF p.28] |
+| Open problems | About 2% of real MIPs blocked by their LPs; LP algorithms barely moved after 2004 [DOC12 p.115], revised in the 2021 talk (TOR21, caption) and on a 2022 slide [HAUS22 PDF p.28] |
 | Reception | Koch et al. relay a direct 67.9 against the chained 29,530; figures drift between editions (Honest Boundary) |
 | Methods | M1, M5 (MIP); H9. His measurement of MIP code he did not write (the simplex routines of CPLEX 1.0 and later versions were his by 1993 [TR93-40 p.1]) |
 
@@ -407,7 +407,7 @@ Profiled before any parallel code [SC95 p.4]; negative results printed: PVM 3.3�
 | A crash on models of unknown origin | can be disastrous [TR90-32 p.16] | M3 |
 | Market studies as the source of the next feature | [OPT101 p.6] | H1 |
 
-Flaws in his own practice, not to imitate: revising in talks, not in print; leading with a showcase model; leaving methods unwritten (Inner Tensions).
+Flaws in his own practice, not to imitate: revising the LP-stagnation verdict in talks, not in print; leading with a showcase model; leaving methods unwritten (Inner Tensions).
 
 ## Research Trajectory
 
@@ -426,13 +426,13 @@ Research date 2026-11-05. Latest paper: the 2020 presolve paper (DOI 10.1287/ijo
 
 ## Academic Lineage
 
-Louis J. Billera (PhD advisor, Cornell 1972, a matroid dissertation) → **Bixby**. Formative LP colleagues: Robert Fourer, his informal teacher of computational LP [OR02 p.3]; W. H. Cunningham; Tom Baker (Chesapeake); Goldfarb and Forrest (dual steepest edge). Students ([Mathematics Genealogy Project](https://www.mathgenealogy.org/id.php?id=14993): 9, with 38 descendants): three matroid theses at Northwestern (1983–86) and six computational theses at Rice (1991–99), five of them on or against CPLEX (04 §1). Teams: CPLEX (Gu, Rothberg, Wunderling, Fenelon, Lustig, Gregory, Klotz) and Gurobi (Gu, Rothberg; later Achterberg). Downstream in measurement: Koch et al. 2022; MIPLIB 2003 and 2017; Achterberg and Wunderling 2013 (05 §3).
+Louis J. Billera (PhD advisor, Cornell 1972, a matroid dissertation) → **Bixby**. Formative LP colleagues: Robert Fourer, his informal teacher of computational LP [OR02 p.3]; W. H. Cunningham; Tom Baker (Chesapeake); Goldfarb and Forrest (dual steepest edge). Students ([Mathematics Genealogy Project](https://www.mathgenealogy.org/id.php?id=14993): 9, with 38 descendants): three matroid theses at Northwestern (1983–86) and six computational theses at Rice (1991–99), four of them shown to run on or against CPLEX, as does Kilgore's Rice MA; of the other two, one used the student's own simplex and one was not checked for CPLEX (04 §1). Teams: CPLEX (Gu, Rothberg, Wunderling, Fenelon, Lustig, Gregory, Klotz) and Gurobi (Gu, Rothberg; later Achterberg). Downstream in measurement: Koch et al. 2022; MIPLIB 2003 and 2017; Achterberg and Wunderling 2013 (05 §3).
 
 ## Inner Tensions
 
 - **Tension 1, measurements published vs methods withheld**: progress figures are published in detail [OR02; DOC12], but bound shifting, perturbation as a technique, hyper-sparse solves and bound flipping were never written up, as Hall and McKinnon (2005), Koberstein (2005) and Huangfu (2013) note; he says he never got round to it [OPT101 p.4].
-- **Tension 2, rigour in papers vs showcase in talks**: papers state each bias and use library-wide geometric means; decks lead with chained products and one 43,500× model, without seeds or intervals, and change figures between editions without a note.
-- **Tension 3, criticising censoring while censoring**: benchmarks where a code hits the limit everywhere tell you nothing (TOR21, caption), yet his MIP version pairs score unsolved runs at the limit and chain them: 29,530 projected against 67.9 direct.
+- **Tension 2, rigour in papers vs showcase in talks**: papers state their biases, though not all (DOC12 splices two vendors without a label, M1), and use library-wide geometric means; decks lead with chained products and one 43,500× model, without seeds or intervals, mostly leave the lean statements out (inferred) and change figures between editions without a note, though in the 2021 talk he gave some leans aloud (M5).
+- **Tension 3, criticising censoring while censoring**: benchmarks where a code hits the limit everywhere tell you nothing (TOR21, caption; in print, the co-signed MIPLIB 2010 report leaves out lp_solve and GLPK, since neither solved more than 20% of the instances within the time limit and neither had a multithreaded version [ZR10-31 p.18]), yet his MIP version pairs score unsolved runs at the limit and chain them: 29,530 projected against 67.9 direct.
 - **Tension 4, no single best algorithm vs drifting verdicts**: barrier overstated (1994), clearly best (1998), no clear best (2000), barrier narrowly (2002), dual steepest edge the algorithm of choice (2022) (05 §5).
 - **Tension 5, depth vs pivot**: he persisted when LAU2 was called hopeless for simplex, yet dropped parallel simplex quickly; good results [SC95 p.20] became essentially no success [DOC12 p.114].
 - **Tension 6, team credit vs a priority narrative**: he credits the team and Forrest and Goldfarb by name [OR02 pp.8, 14], yet says the dual hardly existed then [OPT101 p.3] and that LAU2 led to dual steepest edge [HAUS22 PDF p.22].
@@ -444,7 +444,7 @@ Only on request; only sourced features.
 - **Students say** (observed in Rice thesis acknowledgments; 04 §2): patient discussion and implementation ideas (template-like wording, weak); belief in a student's abilities.
 - **Colleagues say**: Cook's gloss of his motto (find the problem, do not work around it); Grötschel: learned from failures and small experiments [Optima 101 pp.6–7].
 - **In lectures** (COW15, uploaded subtitles): aims to equip listeners to write a reasonable dual simplex; says he leaves tricks out from laziness, not secrecy.
-- **In speech**: first-person, dated anecdotes with numbers; self-deprecation; he names a contestable choice and leaves the listener free to reject it (TOR21, caption). His one recorded habitual question, from the Gurobi years: why does the code behave badly on this model [OPT101 pp.4–5]?
+- **In speech**: first-person, dated anecdotes with numbers; self-deprecation; he names a contestable choice (best-of-three) and leaves the listener free to reject it (TOR21, caption; called arguable in print too [DOC12 p.114]). His one recorded habitual question, from the Gurobi years: why does the code behave badly on this model [OPT101 pp.4–5]?
 - **Not documented**: typical questions to students, group routines. The card's questions are derived.
 
 ## Roundtable Card
@@ -469,10 +469,10 @@ This skill is distilled from public information, with these limits:
 - **Unknown protocols**: how the 2007 models were selected beyond the counts; the test set behind the 2017 Gurobi factors; the 78-model feature factors [FIELDS12 PDF p.11]; the 2022 sifting table; the 2% blocked-by-LP figure; a 2004 LP update (not found).
 - **Era and resources**: private libraries (about 2,000 LPs and 2,800 MIPs, later about 10,000 Gurobi models), banks of identical machines, Cray time through partners, weeks-long runs, tenure plus a company. Today: public libraries, tagged open-source releases, cloud machines.
 - **Field boundary**: LP simplex measurement and decision craft 1987–2002, plus MIP progress measurement. Not barrier, presolve or crossover internals (beyond crossover speed-ups he claims [OPT101 p.3]), the joint parallel MIP code, PDLP or GPU LP, modelling, theory, or MIP algorithm design.
-- **MIP evidence is thinner**: DOC12 (solo), GAP00 and MIPLIB (co-signed), decks and OPT101. Not read: the 2004 progress report (DOI 10.1137/1.9780898718805.ch18), Bixby and Rothberg 2007 (DOI 10.1007/s10479-006-0091-y), the 1999 parallel MIP paper (DOI 10.1023/a:1018960631213), the MIPLIB 2010 journal version (DOI 10.1007/s12532-011-0025-9).
-- **Sources**: TOR21, SUBJ23 and CLIP20 are automatic captions, used only where a written source agrees. Not read: the journal versions in ORSA J. Comput. (1992, 1994), INFORMS J. Comput. (2000) and OR (1992) (preprints read); DTIC copies; the TSP book's LP chapters.
+- **MIP evidence is thinner**: DOC12 (solo), GAP00 and MIPLIB (co-signed), decks and OPT101. Not read: the 2004 progress report (DOI 10.1137/1.9780898718805.ch18), Bixby and Rothberg 2007 (DOI 10.1007/s10479-006-0091-y), the 1999 parallel MIP paper (DOI 10.1023/a:1018960631213), the MIPLIB 2010 journal version (DOI 10.1007/s12532-011-0025-9; its report version [ZR10-31] was read in part).
+- **Sources**: TOR21, SUBJ23 and CLIP20 are automatic captions. Where a point is marked *caption* and no written source stands beside it, the captions are the only basis this skill has for it: no written statement of his was found in the texts read (for example, for the five seeds of Gurobi's internal tests), so take it as unconfirmed in writing. Not read: the journal versions in ORSA J. Comput. (1992, 1994), INFORMS J. Comput. (2000) and OR (1992) (preprints read); DTIC copies; the TSP book's LP chapters.
 - **Contradictions carried** (02 and 03 Contradictions): the first XMP comparison (about 2× or 4×); degen4/LAU2's first attempt (late 1989 on a Cray Y-MP [OR02 p.8] or 1987 on a Cray X-MP [HAUS22 PDF p.21]) and who advised giving up on simplex ("some at the time" or John Gregory by name); the yardstick of the 960 chain (03 C-08); 1,892 / 1,852 / 1,862 models; 16.2 against 9.3; the founding year (1987 or 1988); the end of his CEO term (team.json: 3 September 2015; the notes bound it to May–October 2015).
-- **Claimed but unverified** (stated, never methods): Gurobi's internal testing with five seeds and about 200 machines (TOR21, caption); perturbation as a technique; bound shifting as his top contribution; fixing failures without the literature (true for 1984–86 only); users want good solutions, not proofs; modelling is the bottleneck; academic MIP research rarely reaches solvers; testing by asking developers why, after he stopped coding; the 1999 FERC unit-commitment chase (captions only); rare failure modes not worth guarding; an exactly repeatable random perturbation; verdicts on robust optimization and an ML-for-MIP study (captions).
+- **Claimed but unverified** (stated, never methods): Gurobi's internal testing with five seeds and about 200 machines (TOR21, caption); perturbation as a technique; bound shifting as his top contribution; fixing failures without the literature (true for 1984–86 only); users want good solutions, not proofs; modelling is the bottleneck; academic MIP research rarely reaches solvers; testing by asking developers why, after he stopped coding; the 1999 FERC unit-commitment chase (captions only); rare failure modes not worth guarding; an exactly repeatable random perturbation (SUBJ23, caption); verdicts on robust optimization and an ML-for-MIP study (captions).
 - **Research date**: 2026-11-05. He is treated as living by the user's decision (team.json, 2026-11-08); no dated source after the 'Subject to' interview uploaded 2023-12-07 establishes his living status or present role, and no present role is stated here. Re-run the research periodically (yearly, or after a new paper, talk or role statement) and update this skill.
 
 ## Sources (Appendix)
@@ -492,6 +492,7 @@ Keys used above are in brackets; full lists and reading status are in research n
 - [TR91-38] Bixby, Boyd, Indovina, the first MIPLIB report, https://hdl.handle.net/1911/101739 ; https://doi.org/10.21236/ada455431 . [TR92-36] Bixby, Boyd, Dadmehr, Indovina, https://hdl.handle.net/1911/101776
 - MIPLIB 3.0: Bixby, Ceria, McZeal, Savelsbergh, Optima 58 (1998) 12–15, https://mathopt.zib.de/Optima-Issues/optima58.pdf ; https://hdl.handle.net/1911/101898
 - [ZR16-44] Achterberg, Bixby, Gu, Rothberg, Weninger, "Presolve Reductions in Mixed Integer Programming", https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/6037 ; INFORMS J. Comput. 32(2), 2020, https://doi.org/10.1287/ijoc.2018.0857
+- [ZR10-31] Koch, Achterberg, Andersen, Bastert, Berthold, Bixby, Danna, Gamrath, Gleixner, Heinz, Lodi, Mittelmann, Ralphs, Salvagnin, Steffy, Wolter, "MIPLIB 2010", ZIB-Report 10-31, 2011, https://opus4.kobv.de/opus4-matheon/files/969/miplib5.pdf (roles not divided; read in part; printed page = PDF page − 2) ; Math. Program. Comput. 3(2):103–163, 2011, https://doi.org/10.1007/s12532-011-0025-9 (journal version not read)
 - Context: Bixby and Cunningham, Math. Oper. Res. 5(3), 1980, https://doi.org/10.1287/moor.5.3.321 ; Bixby and Fourer, Management Science 34(3), 1988, https://doi.org/10.1287/mnsc.34.3.342 ; Applegate, Bixby, Chvátal, Cook, *The Traveling Salesman Problem: A Computational Study*, https://doi.org/10.1515/9781400841103
 
 ### Stated methodology (primary)
