@@ -76,7 +76,7 @@
   "key_idea": "Re-run the 2013 benchmark with 39 implementations restricted to software free for academic use, split 26 deterministic / 13 stochastic and 21 global / 18 local (p. 4, image), results per family panel and per dimension class, summarized by a minimal irreducible dominating set (pp. 7-14).",
   "assumptions": "Same 502 problems by dimension (20/26/24/30% for n in {1,2}, [3,9], [10,30], [31,300]) and convexity x smoothness (p. 5, image); bounds and noise not mentioned on this deck (pp. 5-6).",
   "proof_devices": [
-   "analysis device, not a proof: success rule f(y) <= max(1.01 f(x*), f(x*) + 0.01) on the median of 10 runs, as in 2013 (p. 6; S001 p. 21)",
+   "analysis device, not a proof: success rule f(y) <= max(1.01 f(x*), f(x*) + 0.01) on the median of 10 runs, as in 2013 (p. 6; S001 p. 21); no relative tolerance below f(x*) = -1 as printed",
    "analysis device, not a proof: 'Solvable' union curve and minimal irreducible dominating solver set (pp. 12-14)"
   ],
   "experiments": "Up to 2,500 evaluations, 10 starts where accepted, 141,564 instances, 5 h CPU cap per instance (p. 6; 10 CPU min per run in 2013, S001 p. 22); at 2,500 evaluations BAM ~0.54, MCS ~0.50 (p. 7, chart); on n in [3,9] NOMAD ~0.60 and MCS ~0.59 ahead of BAM ~0.53 (p. 10, chart); BAM 54%, union 72%, 94/78/74/52% per dimension class (pp. 12-13); 12-solver set (p. 14); reactor plateau in 50-100 evaluations with BAM last on yield (p. 15, chart); no versions, hardware or seeds.",

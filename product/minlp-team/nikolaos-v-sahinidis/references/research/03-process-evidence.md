@@ -432,7 +432,7 @@ The DFO studies (§B4) define success against certified global optima, with a st
   [practice, P]
 - **Nohra thesis §3.6.** "A problem is regarded as trivial if it can be solved by both solvers in less than one second." For the unsolved instances: "we say that two solvers obtain similar gaps if their remaining gaps are within 10% of each other." [practice, P]
 - **Fourier–Motzkin paper.**
-  - Results are reported over all problems and over "the 1,114 problems impacted by FME".
+  - Results are reported over all problems and over "the 1,114 problems impacted by FME" (model size, p. 365; solution times only over the problems left once trivial and timeout ones are out, §B3, and over the impacted ones among them, pp. 367–369).
   - Tables 12–14 list "FME-impacted problems with the largest improvements and deteriorations".
   - The conclusion states a small effect: FME "yields up to 6%, 8% and 11% reductions in CPU time on challenging FME-impacted problems with CPLEX for the primal simplex, dual simplex, and barrier methods, respectively." (p. 373)
 
@@ -687,7 +687,7 @@ Era: CMU and CAPD with industrial sponsors, 2007–2009. Later reports sit behin
 
 - **Certificates over speed.** He builds the ground truth with a deterministic solver (§B4). His DFO product is deterministic by design, and its manual sets it against stochastic Bayesian optimization (BAM manual §4.1). The solver warns when "Globality is therefore not guaranteed" (§D4).
 - **Small models.** ALAMO selects few basis functions (01 §SW4). The branching preprint uses "fewer than 4% of the parameters of a state-of-the-art graph neural network (GNN)" (abstract) and makes interpretability and CPU-only deployment its selling points.
-- **Breadth over showcases.** His comparisons use whole public libraries, filtered only for solver acceptance or triviality (§B1–B4), not hand-picked instances.
+- **Breadth over showcases.** His comparisons use whole public libraries, filtered by stated rules, among them those for solver acceptance or triviality (§B1–B4), for timeouts in every build (§B3), for infeasible and duplicate models [card S239 p. 20] and, in an ablation, for instances on which both builds fail numerically [card S030 TR p. 24] or the new component never fires (§E3), not hand-picked instances.
 
 ---
 

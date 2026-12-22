@@ -362,7 +362,7 @@ Entries are new-pattern-candidate entries in the digests (187 in all; every entr
 - **EP2 Read profile tails and bound progress**: a catching-up ablated variant means the component serves the proof [S046 arXiv p. 16]; scaled-time primal and dual profiles [H007 pp. 14, 17].
 - **EP3 Count effects in classes, losses included**: effect classes per metric [S003 pp. 22–23]; factor bands [S090 preprint p. 22]; win, tie and loss with thresholds [S239 pp. 26–27]; per-instance ratios that keep the slowdown [S161 manuscript pp. 6–7]; the full factorial including the cells that got worse [S190 p. 16].
 - **EP4 Ground truth certified or constructed**: certified optima for black-box tests [S001 p. 21; S063 p. 13; S273 pp. 10–14]; complete enumeration of small spaces [S074 arXiv pp. 10–11; S134 manuscript p. 12]; closed-form families [S017 pp. 8–10]; known supports [S182 arXiv pp. 3, 7–9]; exact optima and a perfect-information oracle [S034 arXiv pp. 7, 10, 17–18].
-- **EP5 A mixed-tolerance success test on the median of ten shared starts** [S001 p. 21; S063 p. 13; S270 p. 8; S272 p. 8].
+- **EP5 A mixed-tolerance success test on the median of ten shared starts** [S001 p. 21; S063 p. 13; S270 p. 8; S272 p. 8]. ✗ *Corrected 2026-12-22*: S063 ran five shared starts, not ten [S063 p. 13].
 - **EP6 An unseen set after developer rounds** [S001 p. 41].
 - **EP7 A minimal covering portfolio and a virtual-best envelope** [S001 pp. 30–33; S063 p. 20; S270 pp. 14–16; S272 pp. 14–16; S239 pp. 27–31].
 - **EP8 Budgets and costs tied to use**: a budget tied to a named application [S001 pp. 20, 22]; tuning hours against seconds saved [S084 preprint pp. 9, 15–17]; the tuning path priced [S182 arXiv pp. 6–7].

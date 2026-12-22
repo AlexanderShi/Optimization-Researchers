@@ -495,7 +495,7 @@
   "transferable": [
    "To test a component for a closed solver, export the presolved model, compute the component outside, and feed it back through the solver's file interface (BAS files) with every other option at default (p. 10).",
    "Filter trivial instances by one stated rule applied to all compared methods (under 1 s for every method, presolve off) (p. 10).",
-   "Report shifted geometric means with stated shifts (10 s, 1000 iterations), split by the hardness of the default (over 1000 s) (pp. 11, 13).",
+   "Report shifted geometric means with stated shifts (10 s, 1000 iterations), split by the hardness of the default (over 1000 s) (pp. 11, 13); the split reads the default's time alone, while S239 p. 24 reads both builds.",
    "When a start that is further from optimal wins, report time per iteration beside the iteration count to show why (p. 15).",
    "Run complementary variants as a speculative parallel portfolio and report the wall-clock speed-up against the single-core default (pp. 15-16)."
   ],
