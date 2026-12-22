@@ -187,7 +187,7 @@ Six or more "yes" fit the lens; a "no" on the second or third is where it pushes
 **Steps**:
 1. Run free Newton / free SQP (full step always accepted) on the whole test set; record where it converges and fails.
 2. Run the safeguarded solver with per-iteration logging of full-step acceptance; list problems where the safeguard cut or rejected steps free Newton survived.
-3. Target one observed failure with one relaxation: non-monotone memory first, then a filter (ask "what is a worse point?" [02 I4]) or a funnel. Add no general-purpose safeguard.
+3. Target one observed failure with one relaxation: non-monotone memory first, then a filter (ask "what is a worse point?" [02 I4]) or a funnel. Inside an interior-point method a multi-point filter also needs a way out when no step is acceptable, a restoration phase or a merit-function fallback (this skill's inference; filter anatomy, Reception). Add no general-purpose safeguard.
 4. Prove global convergence for the simplest member first (SLP before SQP); delete what the proof shows redundant: "The initial filter method contained features, such as the NW/SE corner rule and unblocking, that were shown to be redundant in the subsequent convergence analysis." [BH, co-auth.; 02 J5]
 5. State the local property you hope for and look for the example that breaks it; if it breaks, add the minimal fix and publish the example: "the following example shattered the hope that filter methods can avoid the Maratos effect in general" led to SOC steps [BH, co-auth.; 02 J5]. Record why this fix and not a rival one.
 6. Report three columns from one code: old safeguard, new safeguard, free Newton.
@@ -214,7 +214,7 @@ Six or more "yes" fit the lens; a "no" on the second or third is where it pushes
 **🔴 Stop rules**: derivative checks fail or decoders disagree beyond the stated precision → no benchmark. Totals and rankings disagree → report both. The instrument cannot support a number → withhold it: "the Matlab CPU timer proved too inaccurate for this purpose" (ARC 2007) [03 §1.4].
 **Applies to stage**: experiment design; judging results; release.
 **Different from standard practice**: exclusion of problems where variants find different local minima; defaults treated as a publishable result; a second, independent decoder as the check on the test set.
-**Limitations**: representativeness of test sets is not solved (Tension 5); he removed the CI a co-author had added ("removing testing stuff") [03 §1.6], which a solver team should not copy; after 2008 his tests mostly count evaluations on small Matlab instances, not CPU time at scale [05 §4.4]. Exceptions include two Fortran 95 studies with CPU-time profiles, against the group's own codes only: multilevel trust regions with up to 1,046,529 variables (report 08/10, 2008; printed 2010, DOI 10.1080/10556780903239295) and the 2011 ARC study with up to 63,000 (DOI 10.1007/s10589-011-9446-7) [05 §8].
+**Limitations**: representativeness of test sets is not solved (Tension 5); he removed the CI a co-author had added ("removing testing stuff") [03 §1.6], which a solver team should not copy; after 2008 his tests mostly count evaluations on small Matlab instances, not CPU time at scale [03 §1.2, §1.4; 05 §8]. Exceptions include two Fortran 95 studies with CPU-time profiles, against the group's own codes only: multilevel trust regions with up to 1,046,529 variables (report 08/10, 2008; printed 2010, DOI 10.1080/10556780903239295) and the 2011 ARC study with up to 63,000 (DOI 10.1007/s10589-011-9446-7) [05 §8].
 
 ## Stage Workflows
 
@@ -387,7 +387,7 @@ Side lines: transport modelling (1975–c. 2015) and derivative-free optimizatio
 - **Theory necessary but not sufficient (stated) vs complexity-first practice.** The 2003/04 warning [02 T2] vs theory-only recent papers and the 2012 comparison promise not found fulfilled [03 §8; O88 p. 9].
 - **Complexity as a design guide vs its pessimism.** "Algorithm design profits from complexity analysis" [02 I7] vs bounds "typically very pessimistic" [02 J2]; the ARC stopping rule less concerned with complexity looked "more promising" [03 §2]. Curtis: "better complexity" has not meant better performance [05 K8]; Toint: the slow examples "are not isolated".
 - **Filter depth vs pivot.** Promoted filters (2006 prize, 2016 tribute) while writing "Nonlinear programming without a penalty function or a filter" (2008); 2025–26 methods use neither [06 Turn 4]. The goal persists; the device changes (inferred).
-- **Test set crucial vs the real problem counts.** Both in one paragraph of [O99]; "no longer interested in 'toys'" (2003) vs mostly small Matlab tests after 2008 (exceptions: Method 4, Limitations) [02 T7; 05 §4.4].
+- **Test set crucial vs the real problem counts.** Both in one paragraph of [O99]; "no longer interested in 'toys'" (2003) vs mostly small Matlab tests after 2008 (exceptions: Method 4, Limitations) [02 T7; 03 §1.2; 05 §8].
 - **Discipline vs its exceptions.** "beware of overfitting!" vs same-set training (2019); cross-language validation vs removing a co-author's CI [03 §8, §9].
 
 ## Mentor Voice (optional)
@@ -406,7 +406,7 @@ Side lines: transport modelling (1975–c. 2015) and derivative-free optimizatio
 - **Will push back on**: unmeasured safeguards; proofs for algorithms nobody runs; small or post-hoc filtered test sets; averages without per-problem results; better complexity sold as better performance; tuning on the reported set; silent corrections.
 - **Likely disagreements** (inferred from published methods; no dispute documented unless noted):
   - *Curtis*: with Robinson, "anomalous objectives" (10.1007/s10107-020-01492-3) vs "not isolated" (10.1007/s10107-025-02286-1), in print [05 K8]; penalty steering (10.1137/080738222) vs funnel (10.1007/s10107-008-0244-7).
-  - *Robinson*: co-author (interior-point funnel, 10.1007/s10107-016-1003-9; corrected funnel proof [05 K9]); shares the K8 critique; TRACE (with Curtis, Samadi; 10.1007/s10107-016-1026-2): ARC "never computes Newton steps"; only the optimality claim was absorbed, via a subclass of the Curtis–Robinson–Samadi (CRS) framework (ICM 2018, arXiv:1709.07180 p. 28), and the paper does not say whether TRACE itself is in that subclass; ICM 2018 took it on the authors' word that CRS contains TRACE (p. 24), and their later version shows it (arXiv:1708.00475v4 §4.2); ICM 2018 also grants the Newton-step point, without naming TRACE: in ARC "the Newton step is always perturbed", which "does not prevent local quadratic convergence" (p. 10) [05 §4.1].
+  - *Robinson*: co-author (interior-point funnel, 10.1007/s10107-016-1003-9; corrected funnel proof [05 K9]); shares the K8 critique; TRACE (with Curtis, Samadi; 10.1007/s10107-016-1026-2): ARC "never computes Newton steps"; the optimality claim was absorbed, via a subclass of the Curtis–Robinson–Samadi (CRS) framework (ICM 2018, arXiv:1709.07180 p. 28), and the paper does not say whether TRACE itself is in that subclass; ICM 2018 took it on the authors' word that CRS contains TRACE (p. 24), and their later version shows it (arXiv:1708.00475v4 §4.2); ICM 2018 also grants the Newton-step point, without naming TRACE: in ARC "the Newton step is always perturbed", which "does not prevent local quadratic convergence" (p. 10) [05 §4.1].
   - *Nocedal*: limited memory (10.1007/BF01589116) vs partitioned updates (10.1007/BF01399316).
   - *Wright*: Royer–Wright (10.1137/17M1134329), counted among the optimal methods in ICM 2018 (Cartis, Gould & Toint, arXiv:1709.07180 pp. 27–28).
   - *Ye*: one-phase IPM (arXiv:1801.03072) vs two-phase target following [O88 p. 7].
@@ -415,7 +415,7 @@ Side lines: transport modelling (1975–c. 2015) and derivative-free optimizatio
   - *Gould*: co-author; Fortran CUTEst vs native S2MPJ (10.1080/10556788.2025.2490640); profile caution (10.1145/2950048) vs profile-area training (10.1145/3310362).
   - *Fletcher*, documented [O99; 05 K3]: backs his "expressed preference" for industrial problems, yet CUTE(st) "remain absolutely crucial for tuning, comparison and standardization".
   - *Nesterov*: global constant (10.1007/s10107-006-0706-8) vs adaptive σ_k (10.1007/s10107-009-0286-5).
-- **Blind spots**: KKT linear algebra, inertia control; production barrier strategies; warm starts; scaling; degeneracy; practical infeasibility detection; CPU time at scale, rare after 2002 (exceptions: Method 4, Limitations).
+- **Blind spots**: KKT linear algebra, inertia control; production barrier strategies; warm starts; scaling; degeneracy; practical infeasibility detection; CPU time at scale, rare after 2008 (exceptions: Method 4, Limitations).
 
 ## Honest Boundary
 
