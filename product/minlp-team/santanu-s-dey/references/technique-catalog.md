@@ -46,7 +46,7 @@
 | D11 | Separate over small cones, not the full SDP | Add linear cuts from the SDP cone of each cycle of a cycle basis to a cheap base relaxation | [S001 pp. 23–24] |
 | D12 | Triangulate a long polynomial constraint | When degree grows with structure size, add artificial variables to split it into 3- and 4-term bilinear pieces, then apply McCormick | [S001 pp. 16–20] |
 | D13 | Binary search a continuous branching parameter | Use monotonicity of child bounds in the branching point, and record bound reductions found on the way | [S123 pp. 3–4] |
-| D14 | Prove what carries over, then reuse it | For re-solved models, prove a stability or finiteness result over the instance family, then reuse the covered object (dual solution, split directions, past solutions) while its conditions hold (an integer part that is unique and still feasible around b; right-hand sides on a lattice, or all variables integer) | [S044 p. 18; S082 pp. 6, 12, 16–17; D004 arXiv pp. 4–5, 9–12] |
+| D14 | Prove what carries over, then reuse it | For re-solved models, prove a stability or finiteness result over the instance family, then reuse the covered object (dual solution, split directions, past solutions) while its conditions hold (an integer part that is unique and still feasible around b; right-hand sides on a lattice, or all variables integer, slacks included) | [S044 p. 18; S082 pp. 6, 12, 16–17, 21; D004 arXiv pp. 4–5, 9–12] |
 | D15 | Choose the dual inside the ε-optimal face | When dual solutions are not unique and feed a downstream use, optimise a secondary objective tied to that use over the ε-optimal face | [D004 arXiv pp. 9–12; S067 pp. 9–12] |
 
 ## 3. Experiment and evaluation protocols
