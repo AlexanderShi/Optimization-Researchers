@@ -534,7 +534,7 @@ Cards: 11 evidence, 8 variant, 0 contradiction; works 11 / 8 / 0; read in full o
 **Limitations**: a **senior strategy** (early-career version: re-test a claim of your thesis or group, or a prescription implementations dropped). The strongest cases are 2026, unreviewed and AI-assisted; FP 2.0 itself used the static cutoff the 2026 study measures as lossy; no published reply to an outside critic was found (05 §13.7).
 ```
 
-*Correction (2026-12-22):* two lines above say more than their sources. Step 6 cites MBP26 p.8 for an effect that cannot be separated from a nuisance factor; the rule registered there guards an underpowered study against a false negative [S163 pp. 8, 15], and the case of the nuisance factor is the outcome, at B = 512, of a later registered control [S163 pp. 21–22]. In Limitations, *AI-assisted* holds for the pump study [S164 p. 25]; the minibatch re-test carries no statement on AI assistance [S163]. SKILL.md has the corrected lines.
+*Correction (2026-12-22):* two lines above say more than their sources. Step 6 cites MBP26 p.8 for an effect that cannot be separated from a nuisance factor; the rule registered there guards an underpowered study against a false negative [S163 pp. 8, 15], and the case of the nuisance factor (the position on the learning-rate schedule) is the outcome, at B = 512 with 8 seeds, of a later registered control, after which the estimate there is quoted only with that qualification [S163 pp. 21–22]. That such a case be reported as inconclusive is this skill's wording; the study says *not separable*. In Limitations, *AI-assisted* holds for the pump study [S164 p. 25]; the minibatch re-test carries no statement on AI assistance [S163]. SKILL.md has the corrected lines.
 
 ### Before T3.7 (moved verbatim)
 
@@ -1454,7 +1454,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 - **Tension 6: "Theorem. Using cuts within an enumerative scheme is good."** (ISMP18 PDF p.6) becomes "Conjecture: ..." on the same slide in 2026 (AIY26 PDF p.2).
 ```
 
-*Correction (2026-12-22):* *pre-registered* in Tension 1 above holds for the minibatch re-test [S163 p. 8], not for the factorial campaign under Holm's correction. That is the pump study, which names no registration: it fixed its design before looking at any result of the variants and calls it pre-declared [S164 pp. 1, 11–12]. SKILL.md has the corrected line.
+*Correction (2026-12-22):* *pre-registered* in Tension 1 above holds for the minibatch re-test [S163 p. 8], not for the factorial campaign under Holm's correction. That is the pump study, which names no registration: it fixed its design before looking at any result of the variants and calls it pre-declared [S164 pp. 1, 11–12]. It is one campaign, not several [S164 p. 10]. SKILL.md has the corrected line.
 
 ### Before T3.7 (moved verbatim)
 
@@ -1570,7 +1570,7 @@ This skill is distilled from public material and has these limits:
 - **Validation 2026-11-14**: sealed-item test 9 with the skill / 3 without (5 items; 2 points or less is a tie); task test 8 supported and 0 fabricated grounds with the skill (on the version before the after-validation fixes of 2026-11-14; retention re-test after them: 6 of 6 pass); see [FIDELITY.md](FIDELITY.md).
 ```
 
-*Correction (2026-12-22):* *declared AI assistants* under *Era and resources* above holds for most of the 2026 texts, not for all ([S163] carries no statement on it). SKILL.md has the corrected line.
+*Correction (2026-12-22):* *declared AI assistants* under *Era and resources* above holds for most of the 2026 texts, not for all ([S163] carries no statement on it). *One author* and *pinned open solvers* describe the pump study [S164 pp. 1, 9]; the wind-farm preprints are joint with Martina Fischetti and use Gurobi [S143 pp. 1, 20; S162 pp. 1, 14] or Gurobi and Hexaly [S150 pp. 1, 31]. SKILL.md has the corrected line.
 
 <a id="corrections"></a>
 
@@ -1667,6 +1667,15 @@ One line each; detail in the ledger (references/research/09-evidence-ledger.md#c
 - Numerics: by construction and checks, no exact arithmetic [D009 pp. 4–5] (Roundtable Card).
 - AI statements: absent in one 2026 re-test [S163] (Latest).
 ```
+
+<a id="corrections-catalog"></a>
+
+### Catalog and playbook lines corrected on 2026-12-22 (details behind the short wording)
+
+- **PD7, the rank certificate.** S102 gives it for lifted cycle inequalities, which define facets of the full-dimensional monotone polytope and have coefficients 0, 1 and 2 [S102 pp. 4, 35, 40]. *Inferred, this skill's own argument for the general rule:* an inequality that defines a facet of a full-dimensional integer hull and has coprime integer coefficients has rank 1 only if one rounded combination of the constraints gives it directly, and rounding lowers a right-hand side by less than 1, so no point of the LP relaxation can violate it by 1 or more. Both conditions are needed: over 0 ≤ x, y ≤ 1.9 the point (1.9, 1.9) violates 2x ≤ 2 (a facet, but the coefficients are not coprime) and x + y ≤ 2 (coprime, but no facet) by 1.8 each, yet both follow from the rank-1 cuts x ≤ 1 and y ≤ 1.
+- **PD15, two uses of lexicographic order.** With the lexicographic simplex the nogood method converges because only finitely many such cuts exist [D019 p. 7]. S137 p. 7 has no nogood: it prunes and fixes by the lexicographic optimality of the node LP.
+- **DM1 and playbook §3.2, the asymmetric form.** It counts only the 1→0 flips, so it is equivalent to the full distance only for supports of constant cardinality [S001 p. 4]; elsewhere the 0→1 flips go uncounted. The repair paper chooses it because it seems suited to set-covering problems with solutions of small support, "precisely the case of interest in our context" [S085 pp. 4–5].
+- **Playbook §4.5, from 63 to 14.** Preliminary tests cut the 63 combinations to 14 [S126 p. 12]; the portfolio was then picked by hand from the detailed results of the preliminary experiments [S126 p. 24], and stopping it after each stage showed what that stage adds [S126 pp. 24–25].
 
 <a id="promotions"></a>
 

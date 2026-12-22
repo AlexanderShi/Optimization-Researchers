@@ -21,7 +21,7 @@
 6. **2015–2022, machine learning, entered from the MILP side** (SVM training by MILP, deep neural networks as 0-1 MILPs). He arrived about one month after another group's MILP formulation of neural networks, so this was a concurrent start, not the first one. [practice + inferred]
 7. **2014–2026, wind-farm layout with Martina Fischetti**, and by analogy COVID social-distancing layouts (2020) [S9, S13]. [stated, P]
 8. **2020–2024, lower output.** His list shows 6 entries for 2020–24 against 25 for 2015–19 [S1]. The work runs through Padova colleagues and a PRIN 2022 grant [S15]. No reason for the dip was found. [practice; reason not stated]
-9. **September–November 2026, a burst of solo and two-author preprints.** They come with full replication packages, pre-registered or pre-declared designs (OSF pre-registration for the minibatch study; pre-declared comparisons and test sets in the FP and EndoWake work), pinned solver versions and **declared AI assistants** (Anthropic Claude; OpenAI ChatGPT or Codex; no declaration in the minibatch study, S31). Two of them revisit his own past claims: the 2005 feasibility-pump cutoff prescription and the 2018 minibatch-persistency speed-up [S23, S31–S34]. [stated/practice, P]
+9. **September–November 2026, a burst of solo and two-author preprints.** They come with full replication packages (not all public yet, §8), pre-registered or pre-declared designs (OSF pre-registration for the minibatch study; pre-declared comparisons and test sets in the FP and EndoWake work), pinned solver versions and **declared AI assistants** (Anthropic Claude; OpenAI ChatGPT or Codex; no declaration in the minibatch study, S31). Two of them revisit his own past claims: the 2005 feasibility-pump cutoff prescription and the 2018 minibatch-persistency speed-up [S23, S31–S34]. [stated/practice, P]
 
 ---
 
@@ -243,7 +243,7 @@ Scholar snapshot on 2026-11-08: 20,048 citations, h-index 75 [S53]. [S]
   - The yearly Aussois workshop served as the launch venue.
   - A laurea or master's thesis turned into a paper within 0–4 years.
   - Partnerships of about 10 years overlapped.
-  - In 2026 the work moved to solo and two-author projects with declared AI assistants (no declaration in the minibatch study) and public replication packages.
+  - In 2026 the work moved to solo and two-author projects with declared AI assistants (no declaration in the minibatch study) and replication packages: public for the pump study [S24–S26], to be released on acceptance for the minibatch study [S31 p.29], embargoed until 2028 for the EndoWake papers (Zenodo records of S28–S30, checked 2026-12-22).
 - **Caution for the skill.** The 2026 practices are new, unrefereed and tied to new tools; treat them as a separate era. The wind-farm and EndoWake work is joint with Martina Fischetti and is not his voice alone.
 
 ---
@@ -310,7 +310,7 @@ Totals over all periods: Toth 32 groups, Monaci 27, Salvagnin 24, Lodi 18, Capra
 
 1. **Minibatch persistency, 2018 against 2026.** In 2018 small reuse factors gave "significantly faster convergence" with comparable or better generalization (abstract of arXiv:1806.07353 [S35]). In 2026 reuse buys "neither speed nor energy but data", and only at large batch sizes; at B = 32 it reads more fresh tokens than the baseline (abstract of arXiv:2609.13922 [S31]). He accepts the critique as methodological [S31 p.2]. Both claims are kept as they stand. [stated, P]
 2. **"Theorem" or "Conjecture" on the same slide.** In 2018 and 2025 the branch-and-cut slide reads "Theorem. Using cuts within an enumerative scheme is good." (VeRoLog 2025, p.6 [S14]; same wording ISMP 2018 p.6 [S12]). In 2026 the same slide reads "Conjecture: Using cuts within an enumerative scheme is good." while still followed by "Proof." (AIROyoung, p.2 [S17]). Not reconciled. [practice, P]
-3. **The simplicity ethos against the 2026 apparatus.** In 2015 he urged simplicity ("Be simple (if you can)!" closes the Larnder lecture) and said the first quick implementation was good enough not to improve [S10 pp.26, 29]. In 2026 the same author ships pre-declared factorial campaigns: 25,440 runs, Holm-corrected comparison families, 2167 regenerated macros [S24, S30]. This tension is my reading, not a stated self-contradiction. [inferred]
+3. **The simplicity ethos against the 2026 apparatus.** In 2015 he urged simplicity ("Be simple (if you can)!" closes the Larnder lecture) and said the first quick implementation was good enough not to improve [S10 pp.26, 29]. In 2026 the same author ships a pre-declared factorial campaign of 25,440 runs with Holm-corrected comparisons [S24] and, with Martina Fischetti, a replication package whose script regenerates 2167 macros [S30]. This tension is my reading, not a stated self-contradiction. [inferred]
 4. **His homepage against Crossref.**
    - First paper: ORL volume 6 on the homepage, volume 5 in Crossref.
    - *Integrated layout and cable routing*: 2022 on the homepage (online), MS 69 (2023) in Crossref.
