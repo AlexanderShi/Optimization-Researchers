@@ -407,5 +407,365 @@
   "reach": 3,
   "cost": 3,
   "needs_user": true
+ },
+ {
+  "id": "F-027",
+  "skill": "tobias-achterberg",
+  "kind": "wrong",
+  "title": "论文测试集筛选规则被写成对全部实例生效：SKILL.md 说凡两个求解器 10 秒内都解出的实例一律删去，而论文只对 coral 和 mik 两个子集这样做。",
+  "evidence": [
+   "product/milp-team/tobias-achterberg/SKILL.md:296：drop what both solve within 10 s and thin one set (coral) to every second instance in CPLEX-time order",
+   "references/research/cards/b01.md:146 and :148 (card D004, file p. 334, steps 3 and 5); also references/research/03-process-evidence.md:197：remove coral instances that both solvers solve within 10 s, then drop every second remaining coral instance in Cplex-time order;"
+  ],
+  "next": "应写成：只从 coral 和 mik 两个子集中删去两者 10 秒内都解出的实例，再把 coral 剩余实例按 CPLEX 时间隔一取一；miplib、milp 等其他子集不按 10 秒规则删简单实例。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-028",
+  "skill": "tobias-achterberg",
+  "kind": "wrong",
+  "title": "启发式 3 说论文选用的 SAT 基线是 MiniSat 1.14、Siege v4、zChaff 三者中最强的一个，但论文实际用的是 MiniSat 2.0，这三个是试过后落选的。",
+  "evidence": [
+   "product/milp-team/tobias-achterberg/SKILL.md:428：Case: the strongest of MiniSat 1.14, Siege v4 and zChaff chosen, Siege's time reported where it wins (THESIS pp. 299, 303)",
+   "references/research/03-process-evidence.md:246 (THESIS p. 299); card D010, references/research/cards/c03.md:132 (p. 35); thesis text, D004 file p. 313：MiniSat 1.14, Siege v4 and zChaff were tried, and MiniSat 2.0 was best on most instances (S1 p. 299)."
+  ],
+  "next": "应写成：基线选用 MiniSat 2.0，因为它在多数实例上胜过同时试过的 MiniSat 1.14、Siege v4 和 zChaff；Siege 更快的那个性质另报 Siege 的时间。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-029",
+  "skill": "tobias-achterberg",
+  "kind": "wrong",
+  "title": "同行批评笔记说 2016 年 presolve 报告里检索不到对偶证明或冲突分析，因此 Gurobi 的说法未获证实，但该报告有一整节讲冲突传播，并说明 Gurobi 直接存储 Farkas 证明。",
+  "evidence": [
+   "product/milp-team/tobias-achterberg/references/research/05-peer-critique.md:261 (repeated at :483 and :502)：A text search of the 2016 ZIB-Report version of [S9] finds no mention of dual proofs or conflict analysis; the journal version was not read. The claim about Gurobi stays unconfirmed.",
+   "references/research/cards/c06.md:261 (card R021, file pp. 63–64, §8.3 and Table 37)：it stores the whole Farkas proof yᵀAx ≤ yᵀb as a linear row."
+  ],
+  "next": "应写成：2016 年报告第 8.3 节（文件页 63–64）写明 Gurobi 6.5 把 Farkas 证明整行存为线性约束且没有反向传播；关闭冲突传播后，≥10 s 档整体慢约 5%、受影响模型慢约 10%，全部模型档中受影响模型慢约 6%。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-030",
+  "skill": "tobias-achterberg",
+  "kind": "wrong",
+  "title": "出版物笔记把“冲突只用于传播、从不作为割”称为 2007 年的默认设置，但这是论文实验所用的参数，SCIP 0.90f 的 MIP 基准默认关闭冲突分析。",
+  "evidence": [
+   "product/milp-team/tobias-achterberg/references/research/01-publications.md:313：2007 default: never separated, propagation only (S1 p. 179).",
+   "references/research/cards/b01.md:245 (card D004, file pp. 193, 386); also references/method-records.md:31：So in the SCIP 0.90f MIP benchmarks, conflict analysis was off by default."
+  ],
+  "next": "应写成：2007 年论文第 11 章的实验设置是冲突只用于传播、不作为割；SCIP 0.90f 的 MIP 基准默认关闭冲突分析。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-031",
+  "skill": "tobias-achterberg",
+  "kind": "wrong",
+  "title": "出版物笔记说 2002 年分支实验用了 22 个 MIPLIB 3.0 实例，但其中只有 16 个来自 MIPLIB 3.0，另外 6 个是随机生成的 arborescence-flow 实例。",
+  "evidence": [
+   "product/milp-team/tobias-achterberg/references/research/01-publications.md:210：2002: on 22 MIPLIB 3.0 instances, history branching in SIP needed 3,533.5 s in total",
+   "references/research/cards/c01.md:153 (card R001, file p. 11, Table 2); also references/component-branching.md:38：Table 2 (p. 11) has 16 MIPLIB 3.0 instances plus 6 randomly generated arborescence-flow instances [Pfe00]."
+  ],
+  "next": "应写成：16 个 MIPLIB 3.0 实例加 6 个随机生成的 arborescence-flow 实例，共 22 个。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-032",
+  "skill": "edward-rothberg",
+  "kind": "wrong",
+  "title": "文中说 CPLEX 6.5 的启发式也会在不划算时自行关闭，但论文只给节点预处理写了关闭规则，启发式是在根节点全部运行、最成功者在树中定期使用。",
+  "evidence": [
+   "product/milp-developer-team/edward-rothberg/references/component-search-control.md:86：node presolve and the heuristics switch themselves off where they do not pay, the six cut families keep their own defaults [D035 pp. 12–16]",
+   "references/research/cards/c03.md:26 (card D035, pp. 15–16)：a concrete switch-off rule is described only for node presolve (p. 15) and the root race only for the heuristics (p. 16)"
+  ],
+  "next": "应改为：只有节点预处理有按效果关闭并定期重试的规则，五个启发式默认都在根节点运行、最成功者在后续节点定期使用，六类割平面各有默认设置；SKILL.md:433 与 references/method-records.md:87 同改。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-033",
+  "skill": "edward-rothberg",
+  "kind": "wrong",
+  "title": "文中说求解抛光是否随 CPLEX 发布未经核实，但批评笔记已依据他人把它当作 CPLEX 开关使用而确认它是 CPLEX 功能。",
+  "evidence": [
+   "product/milp-developer-team/edward-rothberg/references/component-primal-heuristics.md:159：Polishing: INFORMS Test of Time Paper Award (PR26); its shipping in CPLEX unverified",
+   "references/research/05-peer-critique.md:399 (also :87)：Prior fact 3, \"polishing became a CPLEX feature\". Confirmed through how others use it"
+  ],
+  "next": "应改为：抛光已随 CPLEX 发布（他人把它当作 CPLEX 开关使用，IBM 参数文档也有抛光参数），仍未核实的只是首次发布的版本；同文件第 83 行同改。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-034",
+  "skill": "qi-huangfu",
+  "kind": "wrong",
+  "title": "SKILL 称 2011 年的弱原型 ParISS 被“从零重写，而不是调优”，但所引论文第 16 页没有提到 ParISS，期刊论文说 PAMI 是在 ParISS 上反复修订改进得来的。",
+  "evidence": [
+   "product/lp-team/qi-huangfu/SKILL.md:204 (the same case is the basis of the rebuild rule at SKILL.md:274)：the weak 2011 prototype was rebuilt from scratch, not tuned [Th p.16]",
+   "references/research/03-process-evidence.md:409 (C-5) and :314 (F-2, ParISS 2.0); MPC 2018 p.126 decides (read in the preprint arXiv:1503.01889, PDF p. 9); Th p.16 gives unsuitable public-domain codes as the reason for writing HSOL and does not mention ParISS：The 2018 paper describes PAMI as the result of \"revisions and refinements\" of ParISS (S7 p. 126)."
+  ],
+  "next": "应写成：串行求解器 HSOL 因公开代码不适合作基础而从零编写 [Th p.16]，并行方案 PAMI 则由 ParISS 经多次修订改进而来 [MPC p.126]，HSOL 与 ParISS 是重写还是延续并不清楚，因此不能当作“停止调优、推倒重写”的实证案例。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-035",
+  "skill": "qi-huangfu",
+  "kind": "wrong",
+  "title": "方法 5 第 4 步把 1% 写成所有数据并行的“实测盈亏平衡密度”，但 1% 只是论文中 PRICE 和 CHUZC 所用的开关阈值，期刊论文对向量运算用的是 5–10%。",
+  "evidence": [
+   "product/lp-team/qi-huangfu/SKILL.md:227：switch data parallelism off below the measured break-even density (1%)",
+   "references/research/03-process-evidence.md:165 and :403-407 (C-3); MPC 2018 p.131 decides for vector operations; Th p.82 gives \"threshold 1%\" for price and chuzc, with no break-even measurement：The performance of pami is not sensitive to the thresholds of 5–10% which are used."
+  ],
+  "next": "应写成：PRICE/CHUZC 在 e_p 密度低于 1% 时关闭并行 [Th p.82]，向量运算的阈值为 5–10% 且性能对其不敏感 [MPC p.131]，两者都是采用的阈值而非实测盈亏平衡点，读者应在自己的机器上测定。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-036",
+  "skill": "qi-huangfu",
+  "kind": "wrong",
+  "title": "SKILL 两处说测试题 dcp2 不公开并把它列为实践缺陷，但 Hall 的网页提供该题的公开下载。",
+  "evidence": [
+   "product/lp-team/qi-huangfu/SKILL.md:300 (repeated as a practice flaw at SKILL.md:419)：Caveat: one instance (dcp2) is not public.",
+   "references/research/04-mentorship.md:200 (C2); Hall's PublicLP page decides (it lists DCP2, 32388 × 21087, 559390 nonzeros; dcp2.gz answers HTTP 200 with Last-Modified 22 Apr 2002, checked 2026-12-21); Hall's HuHa13 page links dcp2 to that page：Yet Hall's PublicLP page offers `DCP2` (32388 × 21087, 559390 nonzeros, the same dimensions) for download"
+  ],
+  "next": "应写成：dcp2 不来自公开测试集，Galabova 称其不公开，但它可从 Hall 的 PublicLP 页面下载，因此应从“实践缺陷”中删去这一条。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-037",
+  "skill": "qi-huangfu",
+  "kind": "wrong",
+  "title": "SKILL 说最近 12 个月没有他名下的新内容、最近一条有日期的记录是 2025 年 6 月 27 日的报告，但他署名第二作者的 COPT 用户指南 v4 发布于 2026 年 1 月 30 日，正好落在这 12 个月内。",
+  "evidence": [
+   "product/lp-team/qi-huangfu/SKILL.md:368：his latest dated item is the invited HiGHS Workshop talk of 27 Jun 2025",
+   "references/research/06-trajectory.md:209 (and :76); arXiv:2208.14314 submission history, v4 of 30 Jan 2026, decides：arXiv 2208.14314v4, COPT User Guide Ver 8.0.1; Huangfu still 2nd author"
+  ],
+  "next": "应写成：最近 12 个月没有新的研究论文、报告或公开提交，署他名字的最新记录是 2026 年 1 月 30 日的 COPT 用户指南 v4（团队文档），个人发言的最新记录是 2025 年 6 月 27 日的报告。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-038",
+  "skill": "qi-huangfu",
+  "kind": "wrong",
+  "title": "轨迹笔记说他在杉数科技的最早证据是 2021 年 8 月，但另外两份笔记引用的澎湃新闻报道在 2019 年 10 月 8 日就称他为杉数科技副总裁。",
+  "evidence": [
+   "product/lp-team/qi-huangfu/references/research/06-trajectory.md:139 (same range at :136 and :250)：The last FICO evidence is 13 Jul 2017; the first Cardinal evidence is 14 Aug 2021, as vice president.",
+   "references/research/04-mentorship.md:32 and references/research/02-methodology.md:66 (The Paper, 2019-10-08); SKILL.md:364 already has the right date：The Paper of 2019-10-08 calls him \"杉数科技副总裁\" (Cardinal Operations vice-president)."
+  ],
+  "next": "应写成：杉数科技的最早证据是 2019 年 10 月 8 日澎湃新闻报道中的副总裁头衔，入职时间的上限相应改为 2019 年 10 月。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-039",
+  "skill": "qi-huangfu",
+  "kind": "wrong",
+  "title": "轨迹笔记说 2025–2026 年没有找到他名下的任何报告，但他在 2025 年 6 月 27 日的 HiGHS Workshop 上做过特邀报告。",
+  "evidence": [
+   "product/lp-team/qi-huangfu/references/research/06-trajectory.md:158：No talk, paper or role change under his name was found for 2025–2026.",
+   "references/research/04-mentorship.md:120 and references/research/02-methodology.md:436 (slides and workshop schedule); SKILL.md:368 also cites the talk：\"Early history and recent observations of HiGHS\", HiGHS Workshop 2025, Edinburgh, 27 June 2025."
+  ],
+  "next": "应写成：2025 年 6 月 27 日他在 HiGHS Workshop 2025 做了特邀报告，此后没有找到新的报告、研究论文或职务变动。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-040",
+  "skill": "ivet-galabova",
+  "kind": "wrong",
+  "title": "Method 2 把强制原始单纯形提速至少 2.5 倍的模型说成一共五个，并称默认 Clp 在这五个上全选了对偶；论文里这样的模型有十个，另外五个默认 Clp 用的正是 crash 加原始单纯形。",
+  "evidence": [
+   "product/lp-team/ivet-galabova/SKILL.md:148：On all five models gaining at least 2.5-fold over forced primal, default Clp chose dual and matched or beat crash-plus-primal.",
+   "Galabova–Hall accepted manuscript ERGO-18-009 §3.2, p. 7 (PDF p. 8), linked at SKILL.md:435; the same in arXiv:1804.09172v1 §3.2; compare references/research/03-process-evidence.md:38：for ten of the 30 problems the speed-up is at least 2.5 […] For half of these problems there is a speed-up of at least 2.5, so ICA contributes significantly"
+  ],
+  "next": "应写成：提速至少 2.5 倍的有十个模型，其中五个（cre-b、pds-100、storm-125、storm_1000、stp3d）默认 Clp 选对偶且不慢于 crash 加原始单纯形，另外五个默认 Clp 本来就用 crash 加原始单纯形。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-041",
+  "skill": "ivet-galabova",
+  "kind": "wrong",
+  "title": "同一节里一处规定 🔴 绝不出现在回复中，紧接着又要求在用户要检查点时用 🔴 标出每个判定测试，两条规则不能同时遵守。",
+  "evidence": [
+   "product/lp-team/ivet-galabova/SKILL.md:88：When a request calls for checkpoints, mark each decision test with 🔴 unless the request specifies another format.",
+   "SKILL.md:85 (also SKILL.md:40, 'No emoji', and SKILL.md:32, where the Answer Standard replaces older wording about reply shape)：🔴 is this file's mark for a workflow checkpoint, never printed in the reply."
+  ],
+  "next": "以 Answer Standard 为准，删去第 88 行用 🔴 标记的要求，改为用文字写明每个判定测试。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-042",
+  "skill": "ivet-galabova",
+  "kind": "wrong",
+  "title": "著作笔记称 HiGHS v1.1.1 的 Presolve.cpp 文件头只列四位作者，漏掉了 Michael Feldmeier，与 SKILL 和源文件的五人名单不符。",
+  "evidence": [
+   "product/lp-team/ivet-galabova/references/research/01-publications.md:65：The v1.1.1 `src/presolve/Presolve.cpp` banner named Hall, Galabova, Huangfu and Gottwald.",
+   "HiGHS 31608db src/presolve/Presolve.cpp:9-10; also SKILL.md:385, references/research/02-methodology.md:59 and references/research/03-process-evidence.md:90：Authors: Julian Hall, Ivet Galabova, Qi Huangfu, Leona Gottwald and Michael Feldmeier"
+  ],
+  "next": "第 65 行和第 103 行都应写成五人：Hall、Galabova、Huangfu、Gottwald 和 Feldmeier。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-043",
+  "skill": "ivet-galabova",
+  "kind": "wrong",
+  "title": "用来证明零成本单列规则默认关闭的行号指错了位置：v1.1.1 的第 2212–2218 行是双元素行消元里改界和改成本的代码，恒假开关并不在那里。",
+  "evidence": [
+   "product/lp-team/ivet-galabova/references/research/05-peer-critique.md:17：The v1.1.1 source retains the singleton routine behind an always-false guard.",
+   "HiGHS 31608db src/presolve/Presolve.cpp:2366-2372; the same wrong anchor #L2212-L2218 stands at SKILL.md:452 and references/sources/RESOURCES.md:37：bool on_zero_cost = false && !mip;"
+  ],
+  "next": "把这里的行号以及 SKILL.md:452 和 references/sources/RESOURCES.md:37 的链接锚点都改为第 2366–2372 行，该规则默认关闭的结论不变。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-044",
+  "skill": "haihao-lu",
+  "kind": "wrong",
+  "title": "04 笔记说 Google 团队自适应步长与重启规则的个人提出者仍未核实，但它同时引用的 PDLP 论文（S16）的作者贡献声明已逐一署名。",
+  "evidence": [
+   "product/lp-team/haihao-lu/references/research/04-mentorship.md:33：Individual originators of the Google team's adaptive step-size and restart rules also remain unverified. (S1, S12–S16.)",
+   "references/research/cards/c16.md:53 (card D041, p. 19); also SKILL.md:524 and references/research/03-process-evidence.md:69：Hinder devised the practical restart and primal-weight schemes and proposed and demonstrated polishing."
+  ],
+  "next": "应写成：据 PDLP 论文的作者贡献声明（D041 第 19 页），实用重启与原始权重规则由 Hinder 提出，自适应步长规则由 Schudy 设计。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-045",
+  "skill": "michael-powell",
+  "kind": "wrong",
+  "title": "技巧目录 P2 说 Ξ = W − H⁻¹ 的误差在每个点都移动过一次后会全部消除，但它引用的 S124 第 10 页说右下角 (n+1)×(n+1) 块的误差永远保留。",
+  "evidence": [
+   "product/dfo-team/michael-powell/references/technique-catalog.md:29：*no error growth* and *errors erased once every point has moved* then follow without a floating-point analysis.",
+   "references/research/cards/c03.md:111 (card S124, p. 10)：Errors in the first m rows and columns are wiped out once each point has been replaced, but errors in the bottom-right (n+1)×(n+1) block persist for ever (p. 10)."
+  ],
+  "next": "P2（以及 references/research/08-deep-reading-synthesis.md 第 7.1 节 P2 的同一说法）应写明：完全消除只适用于完全二次插值的 Lagrange 系数矩阵；对最小 Frobenius 的 KKT 逆矩阵，只有前 m 行和列的误差被消除，右下角块的误差会保留，要靠 P4 的 ZSZᵀ 存储来保证该块为零。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-046",
+  "skill": "michael-powell",
+  "kind": "wrong",
+  "title": "技巧目录 P10b 把 S129 第 7–11 页列为“lim inf 升级为 lim”的依据，但 S129 在那里只证明了 lim inf，并用反例说明它的方法族在任意下降即接受时不能升级为 lim。",
+  "evidence": [
+   "product/dfo-team/michael-powell/references/technique-catalog.md:38：**Upgrade lim inf to lim** | Assume ‖∇F‖ > 10ε infinitely often; pair each such index ℓ with the next index m where ‖∇F‖ < ε",
+   "references/research/cards/c04.md:295 (card S129, pp. 11–13); the device itself is at references/research/cards/c05.md:58 (card S093, pp. 25–27)：So lim inf cannot be replaced by lim under any-decrease acceptance (pp. 11–13)."
+  ],
+  "next": "P10b 和 references/research/09-evidence-ledger.md:295 应只引 S093 pp. 25–27，并注明 S129 的方法族在任意下降即接受时只能得到 lim inf，S093 能得到 lim 靠的是它自己的方法族条件；SKILL.md:354 也应带上这个前提。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-047",
+  "skill": "michael-powell",
+  "kind": "wrong",
+  "title": "方法 2 第 4 步说绝不对短于 ½·RHO 的步计算 F，但 S025 说终止时会专门计算最后一个 Newton–Raphson 步，而且常有明显改进。",
+  "evidence": [
+   "product/dfo-team/michael-powell/SKILL.md:177：never spend an evaluation on a step shorter than ½·RHO [S047 p. 5]",
+   "references/research/cards/c02.md:33 (card S025, p. 14)：The last Newton–Raphson step is evaluated at termination, a \"device\" that \"often provides a substantial improvement\" (p. 14)."
+  ],
+  "next": "应改为：迭代过程中不对短于 ½·RHO 的步计算 F，但在 RHO 到达 RHOEND、算法终止时，要计算最后那个因太短而尚未试过的步；references/technique-catalog.md:59 的技巧 A2 同样补上这个例外。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-048",
+  "skill": "michael-powell",
+  "kind": "wrong",
+  "title": "方法 7 说 Powell 把收敛定理放宽到覆盖他自己的代码，但 S093 证明的是单半径的简化方法族，已发布的代码没有收敛理论。",
+  "evidence": [
+   "product/dfo-team/michael-powell/SKILL.md:279：widens the theorem to cover his one-F-per-iteration code [S093 pp. 3–6].",
+   "references/research/09-evidence-ledger.md:475; references/research/cards/c05.md:40 (card S093, p. 2)：the shipped codes themselves have no convergence theory [S029 p. 8; S007 p. 3]."
+  ],
+  "next": "应改为：他为每次迭代只算一个新 F 的简化单半径方法族证明了收敛，这个定理不覆盖 NEWUOA、BOBYQA 等已发布的代码；references/research/09-evidence-ledger.md:229 同改。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-049",
+  "skill": "michael-powell",
+  "kind": "wrong",
+  "title": "诚实边界一节把 S014 第 28 页的九条优先规则说成 COBYLA 的规则，但卡片说它们属于改用两个半径的线性模型新方案，而 COBYLA 只有一个半径 Δ = ρ。",
+  "evidence": [
+   "product/dfo-team/michael-powell/SKILL.md:526：the order of step types is documented by nine priority rules for COBYLA [S014 p. 28]",
+   "references/research/cards/c01.md:88 and :92 (card S014, pp. 26–28); SKILL.md:390：*(a) Two radii for the linear-model method.* This is the COBYLA lineage, rebuilt with two radii:"
+  ],
+  "next": "应改为：九条优先规则记录的是 S014 中由 COBYLA 改造而来的双半径线性模型方法，不是已发布的 COBYLA 代码的步型次序。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-050",
+  "skill": "michael-powell",
+  "kind": "wrong",
+  "title": "BOBYQA 剖析说除边界可行、ALTMOV 和 RESCUE 外什么都没改，但 S036 第 7 页只说多数特性沿用 NEWUOA，S007 还列出了改动过的信赖域子问题和新的 RHO 退出检验。",
+  "evidence": [
+   "product/dfo-team/michael-powell/SKILL.md:416：ALTMOV picks replacements with a large denominator, RESCUE restores linear independence; nothing else changes [S036 p. 7].",
+   "references/research/cards/c04.md:100 (card S036, p. 7) and :191 (card S007, pp. 30–31)：compared with the curvature along the CG directions (6.10) and with a bound-direction test (6.11) (pp. 30–31)"
+  ],
+  "next": "应改为：多数机制沿用 NEWUOA，改动包括带主动集的 TRSBOX、ALTMOV、RESCUE，以及使用曲率和边界方向的 RHO 退出检验；除 S036 p. 7 外，还应引 S007 pp. 9–13、20–25、30–31。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
  }
 ]
