@@ -1,0 +1,103 @@
+{
+ "id": "2026-12-21-f-045",
+ "issue": "F-045",
+ "issues": [
+  "F-045",
+  "F-046",
+  "F-047",
+  "F-048",
+  "F-049",
+  "F-050"
+ ],
+ "skill": "michael-powell",
+ "folder": "product/dfo-team/michael-powell",
+ "fault": "6 statement(s) that their own sources contradict, listed under evidence in the brief: F-045, F-046, F-047, F-048, F-049, F-050",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-045",
+   "title": "技巧目录 P2 说 Ξ = W − H⁻¹ 的误差在每个点都移动过一次后会全部消除，但它引用的 S124 第 10 页说右下角 (n+1)×(n+1) 块的误差永远保留。",
+   "places": [
+    "product/dfo-team/michael-powell/references/technique-catalog.md:29：*no error growth* and *errors erased once every point has moved* then follow without a floating-point analysis.",
+    "references/research/cards/c03.md:111 (card S124, p. 10)：Errors in the first m rows and columns are wiped out once each point has been replaced, but errors in the bottom-right (n+1)×(n+1) block persist for ever (p. 10)."
+   ],
+   "fix": "P2（以及 references/research/08-deep-reading-synthesis.md 第 7.1 节 P2 的同一说法）应写明：完全消除只适用于完全二次插值的 Lagrange 系数矩阵；对最小 Frobenius 的 KKT 逆矩阵，只有前 m 行和列的误差被消除，右下角块的误差会保留，要靠 P4 的 ZSZᵀ 存储来保证该块为零。"
+  },
+  {
+   "id": "F-046",
+   "title": "技巧目录 P10b 把 S129 第 7–11 页列为“lim inf 升级为 lim”的依据，但 S129 在那里只证明了 lim inf，并用反例说明它的方法族在任意下降即接受时不能升级为 lim。",
+   "places": [
+    "product/dfo-team/michael-powell/references/technique-catalog.md:38：**Upgrade lim inf to lim** | Assume ‖∇F‖ > 10ε infinitely often; pair each such index ℓ with the next index m where ‖∇F‖ < ε",
+    "references/research/cards/c04.md:295 (card S129, pp. 11–13); the device itself is at references/research/cards/c05.md:58 (card S093, pp. 25–27)：So lim inf cannot be replaced by lim under any-decrease acceptance (pp. 11–13)."
+   ],
+   "fix": "P10b 和 references/research/09-evidence-ledger.md:295 应只引 S093 pp. 25–27，并注明 S129 的方法族在任意下降即接受时只能得到 lim inf，S093 能得到 lim 靠的是它自己的方法族条件；SKILL.md:354 也应带上这个前提。"
+  },
+  {
+   "id": "F-047",
+   "title": "方法 2 第 4 步说绝不对短于 ½·RHO 的步计算 F，但 S025 说终止时会专门计算最后一个 Newton–Raphson 步，而且常有明显改进。",
+   "places": [
+    "product/dfo-team/michael-powell/SKILL.md:177：never spend an evaluation on a step shorter than ½·RHO [S047 p. 5]",
+    "references/research/cards/c02.md:33 (card S025, p. 14)：The last Newton–Raphson step is evaluated at termination, a \"device\" that \"often provides a substantial improvement\" (p. 14)."
+   ],
+   "fix": "应改为：迭代过程中不对短于 ½·RHO 的步计算 F，但在 RHO 到达 RHOEND、算法终止时，要计算最后那个因太短而尚未试过的步；references/technique-catalog.md:59 的技巧 A2 同样补上这个例外。"
+  },
+  {
+   "id": "F-048",
+   "title": "方法 7 说 Powell 把收敛定理放宽到覆盖他自己的代码，但 S093 证明的是单半径的简化方法族，已发布的代码没有收敛理论。",
+   "places": [
+    "product/dfo-team/michael-powell/SKILL.md:279：widens the theorem to cover his one-F-per-iteration code [S093 pp. 3–6].",
+    "references/research/09-evidence-ledger.md:475; references/research/cards/c05.md:40 (card S093, p. 2)：the shipped codes themselves have no convergence theory [S029 p. 8; S007 p. 3]."
+   ],
+   "fix": "应改为：他为每次迭代只算一个新 F 的简化单半径方法族证明了收敛，这个定理不覆盖 NEWUOA、BOBYQA 等已发布的代码；references/research/09-evidence-ledger.md:229 同改。"
+  },
+  {
+   "id": "F-049",
+   "title": "诚实边界一节把 S014 第 28 页的九条优先规则说成 COBYLA 的规则，但卡片说它们属于改用两个半径的线性模型新方案，而 COBYLA 只有一个半径 Δ = ρ。",
+   "places": [
+    "product/dfo-team/michael-powell/SKILL.md:526：the order of step types is documented by nine priority rules for COBYLA [S014 p. 28]",
+    "references/research/cards/c01.md:88 and :92 (card S014, pp. 26–28); SKILL.md:390：*(a) Two radii for the linear-model method.* This is the COBYLA lineage, rebuilt with two radii:"
+   ],
+   "fix": "应改为：九条优先规则记录的是 S014 中由 COBYLA 改造而来的双半径线性模型方法，不是已发布的 COBYLA 代码的步型次序。"
+  },
+  {
+   "id": "F-050",
+   "title": "BOBYQA 剖析说除边界可行、ALTMOV 和 RESCUE 外什么都没改，但 S036 第 7 页只说多数特性沿用 NEWUOA，S007 还列出了改动过的信赖域子问题和新的 RHO 退出检验。",
+   "places": [
+    "product/dfo-team/michael-powell/SKILL.md:416：ALTMOV picks replacements with a large denominator, RESCUE restores linear independence; nothing else changes [S036 p. 7].",
+    "references/research/cards/c04.md:100 (card S036, p. 7) and :191 (card S007, pp. 30–31)：compared with the curvature along the CG directions (6.10) and with a bound-direction test (6.11) (pp. 30–31)"
+   ],
+   "fix": "应改为：多数机制沿用 NEWUOA，改动包括带主动集的 TRSBOX、ALTMOV、RESCUE，以及使用曲率和边界方向的 RHO 退出检验；除 S036 p. 7 外，还应引 S007 pp. 9–13、20–25、30–31。"
+  }
+ ],
+ "started": "2026-12-21",
+ "base": "4b7de83462",
+ "candidate": "9114fd9101",
+ "salt": "fc14203164738b17",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-21",
+   "e3ada377d9356692b33cba557f27a0081998a79f84596f6fde1624a169440652"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

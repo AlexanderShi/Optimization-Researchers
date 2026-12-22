@@ -850,10 +850,19 @@
    "references/research/cards/c03.md:111 (card S124, p. 10)：Errors in the first m rows and columns are wiped out once each point has been replaced, but errors in the bottom-right (n+1)×(n+1) block persist for ever (p. 10)."
   ],
   "next": "P2（以及 references/research/08-deep-reading-synthesis.md 第 7.1 节 P2 的同一说法）应写明：完全消除只适用于完全二次插值的 Lagrange 系数矩阵；对最小 Frobenius 的 KKT 逆矩阵，只有前 m 行和列的误差被消除，右下角块的误差会保留，要靠 P4 的 ZSZᵀ 存储来保证该块为零。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-045",
+    "candidate": "9114fd9101",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-046",
@@ -865,10 +874,19 @@
    "references/research/cards/c04.md:295 (card S129, pp. 11–13); the device itself is at references/research/cards/c05.md:58 (card S093, pp. 25–27)：So lim inf cannot be replaced by lim under any-decrease acceptance (pp. 11–13)."
   ],
   "next": "P10b 和 references/research/09-evidence-ledger.md:295 应只引 S093 pp. 25–27，并注明 S129 的方法族在任意下降即接受时只能得到 lim inf，S093 能得到 lim 靠的是它自己的方法族条件；SKILL.md:354 也应带上这个前提。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-045",
+    "candidate": "9114fd9101",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-047",
@@ -880,10 +898,19 @@
    "references/research/cards/c02.md:33 (card S025, p. 14)：The last Newton–Raphson step is evaluated at termination, a \"device\" that \"often provides a substantial improvement\" (p. 14)."
   ],
   "next": "应改为：迭代过程中不对短于 ½·RHO 的步计算 F，但在 RHO 到达 RHOEND、算法终止时，要计算最后那个因太短而尚未试过的步；references/technique-catalog.md:59 的技巧 A2 同样补上这个例外。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-045",
+    "candidate": "9114fd9101",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-048",
@@ -895,10 +922,19 @@
    "references/research/09-evidence-ledger.md:475; references/research/cards/c05.md:40 (card S093, p. 2)：the shipped codes themselves have no convergence theory [S029 p. 8; S007 p. 3]."
   ],
   "next": "应改为：他为每次迭代只算一个新 F 的简化单半径方法族证明了收敛，这个定理不覆盖 NEWUOA、BOBYQA 等已发布的代码；references/research/09-evidence-ledger.md:229 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-045",
+    "candidate": "9114fd9101",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-049",
@@ -910,10 +946,19 @@
    "references/research/cards/c01.md:88 and :92 (card S014, pp. 26–28); SKILL.md:390：*(a) Two radii for the linear-model method.* This is the COBYLA lineage, rebuilt with two radii:"
   ],
   "next": "应改为：九条优先规则记录的是 S014 中由 COBYLA 改造而来的双半径线性模型方法，不是已发布的 COBYLA 代码的步型次序。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-045",
+    "candidate": "9114fd9101",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-050",
@@ -925,10 +970,19 @@
    "references/research/cards/c04.md:100 (card S036, p. 7) and :191 (card S007, pp. 30–31)：compared with the curvature along the CG directions (6.10) and with a bound-direction test (6.11) (pp. 30–31)"
   ],
   "next": "应改为：多数机制沿用 NEWUOA，改动包括带主动集的 TRSBOX、ALTMOV、RESCUE，以及使用曲率和边界方向的 RHO 退出检验；除 S036 p. 7 外，还应引 S007 pp. 9–13、20–25、30–31。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-045",
+    "candidate": "9114fd9101",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-051",

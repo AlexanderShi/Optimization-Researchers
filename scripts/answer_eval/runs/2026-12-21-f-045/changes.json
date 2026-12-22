@@ -1,0 +1,164 @@
+[
+ {
+  "id": "f5182b7d85",
+  "text": "Powell calls this \"a major strategic difference\" and widens the theorem to cover his one-F-per-iteration code [S093 pp. 3–6].",
+  "where": "SKILL.md:277",
+  "lost": {
+   "claim": [
+    "now theorem not cover"
+   ]
+  },
+  "now": "Powell calls this \"a major strategic difference\" and proves convergence for a simplified family with one radius and, as in COBYLA, one new F per iteration [S093 pp. 3–6]. The theorem does not cover the shipped codes [S093 p. 2; S029 p. 8; S007 p. 3].",
+  "reason": "wrong",
+  "evidence": "card S093 p. 2 (references/research/cards/c05.md:40): NEWUOA is not one of the methods analysed and is much more efficient; card S093 p. 5 (references/research/cards/c05.md:26): the family has a single radius; the codes have no convergence theory: card S029 p. 8 and card S007 p. 3 (references/research/cards/c04.md:30 and references/research/cards/c04.md:197)"
+ },
+ {
+  "id": "9855927627",
+  "text": "only lim inf → the index-pair upgrade to lim (P10);",
+  "where": "SKILL.md:354",
+  "lost": {
+   "source key": [
+    "P10"
+   ]
+  },
+  "now": "only lim inf → the index-pair upgrade to lim (P10b), if every pair lowers F by at least a fixed amount; any-decrease acceptance alone does not give that, and lim can then fail [S129 pp. 11–13];",
+  "reason": "wrong",
+  "evidence": "references/technique-catalog.md:38: the upgrade from lim inf to lim is entry P10b; entry P10 (references/technique-catalog.md:37) ends at lim inf"
+ },
+ {
+  "id": "2685553a22",
+  "text": "| Key insight | All trial points respect the bounds; ALTMOV picks replacements with a large denominator, RESCUE restores linear independence; nothing else changes [S036 p …",
+  "where": "SKILL.md:416",
+  "lost": {
+   "source key": [
+    "S036"
+   ],
+   "words": [
+    "nothing else"
+   ]
+  },
+  "now": "| Key insight | All trial points respect the bounds; most features are copied from NEWUOA [S036 p. 7; S007 pp. 3, 27–29, 32]. The main changes: TRSBOX takes the trust-region step by truncated CG with an active set [S007 pp. 9–11]; ALTMOV picks replacements with a large denominator [S007 pp. 12–13]; RESCUE rebuilds the stored inverse when rounding has spoiled the update denominator [S007 pp. 20–25], with new positions for a few points \"in case changes are needed to restore the linear independence of the interpolation conditions\" (`rescue.f`); the ρ-exit test adds a bound-direction check to NEWUOA's curvature check [S007 pp. 30–31]. |",
+  "reason": "wrong",
+  "evidence": "card S007 pp. 9-13, 20-25, 30-31 (references/research/cards/c04.md:188 to 191) lists TRSBOX, ALTMOV, RESCUE and a bound-direction test in the rho-exit check among the changes; card S036 p. 7 (references/research/cards/c04.md:100) says most features are copied, not that nothing else changes. S036 p. 7 is still cited, for what it says. RESCUE rebuilds H and Z after rounding damage (references/research/cards/c04.md:190); linear independence is what its code comment names as the purpose of the replaced points (references/research/03-process-evidence.md:28)"
+ },
+ {
+  "id": "5218adf0f1",
+  "text": "| 3 Executable, different from standard practice | ✅ | Steps below. Mainstream DFO convergence theory (Conn–Scheinberg–Vicente) secures model accuracy with a model-improv …",
+  "where": "references/research/08-deep-reading-synthesis.md:228",
+  "lost": {
+   "source key": [
+    "S129"
+   ]
+  },
+  "now": "| 3 Executable, different from standard practice | ✅ | Steps below. Mainstream DFO convergence theory (Conn–Scheinberg–Vicente) secures model accuracy with a model-improvement step that may spend extra F values [S093 pp. 3–4; S108 p. 3]; Powell calls it \"a major strategic difference\" and instead proves convergence for a simplified single-radius family that keeps one new F per iteration [S093 pp. 4–6] and does not include the shipped codes [S093 p. 2]; his gradient-based theorem is widened to admit any-decrease acceptance [S129 pp. 2, 5]. Design rules he argues for carry a small failing instance, and each surprise is either settled or printed as unexplained. |",
+  "reason": "wrong",
+  "evidence": "card S129 p. 2 (references/research/cards/c04.md:265) is gradient-based theory, so it does not support a theorem for the one-F-per-iteration code; card S093 p. 2 (references/research/cards/c05.md:40). S129 pp. 2, 5 is still cited, for any-decrease acceptance"
+ },
+ {
+  "id": "5483278dfb",
+  "text": "| P2 | Self-correcting update via an error matrix | Define Ξ = W - H⁻¹ (or Bᵀ - H⁻¹) and show that one update zeroes the touched row and column and leaves the rest unchan …",
+  "where": "references/technique-catalog.md:29",
+  "lost": {
+   "source key": [
+    "S124",
+    "S018"
+   ]
+  },
+  "now": "| P2 | Self-correcting update via an error matrix | Define Ξ = W - H⁻¹ (or Bᵀ - H⁻¹) and show that one update zeroes the touched row and column and leaves the rest unchanged. no error growth and errors erased once every point has moved then follow without a floating-point analysis, the second only in the rows and columns that belong to a point. That is all of Bᵀ - H⁻¹ for a fully determined model, but only the first m rows and columns of Ξ for a least-change model: errors in its bottom-right (n+1)×(n+1) block persist, so make that block zero by construction (P4). | [S068 pp. 6–8; S025 pp. 16–17; S045 pp. 14, 26–28; S124 p. 10; S018 p. 13] |",
+  "reason": "kept",
+  "evidence": "| P2 | **Self-correcting update via an error matrix** | Define Ξ = W − H⁻¹ (or Bᵀ − H⁻¹) and show that one update zeroes the touched row and column and leaves the rest unchanged. *no error growth* and *errors erased once every point has moved* then follow without a floating-point analysis, the second only in the rows and columns that belong to a point. That is all of Bᵀ − H⁻¹ for a fully determined model, but only the first m rows and columns of Ξ for a least-change model: errors in its bottom-right (n+1)×(n+1) block persist, so make that block zero by construction (P4). | [S068 pp. 6–8; S025 pp. 16–17; S045 pp. 14, 26–28; S124 p. 10; S018 p. 13] |"
+ },
+ {
+  "id": "e030aa6697",
+  "text": "| P10b | Upgrade lim inf to lim | Assume ‖∇F‖ > 10ε infinitely often; pair each such index ℓ with the next index m where ‖∇F‖ < ε, and sum the decreases between them; if …",
+  "where": "references/technique-catalog.md:38",
+  "lost": {
+   "source key": [
+    "S129"
+   ],
+   "number": [
+    "7"
+   ]
+  },
+  "now": "| P10b | Upgrade lim inf to lim | Assume ‖∇F‖ > 10ε infinitely often; pair each such index ℓ with the next index m where ‖∇F‖ < ε, and sum the decreases between them; if the total cannot stay finite while F is bounded below, the limit is zero. Check first that every pair lowers F by at least a fixed amount, as each passage does in an up-crossing argument (S030 pp. 11–12). S093's family ensures it, although it accepts any decrease: its single radius never increases, and every trust-region attempt succeeds once ‖∇F‖ exceeds a fixed multiple of that radius. Any-decrease acceptance alone does not: S129 proves only lim inf for its gradient-based family, and its two-variable example shows that lim can fail (S129 pp. 11–13). | [S093 pp. 5, 20–21, 25–27] |",
+  "reason": "wrong",
+  "evidence": "card S129 pp. 11-13 (references/research/cards/c04.md:295): S129 proves only lim inf and shows by example that lim can fail, so its pp. 7-11 are no source for the upgrade; the device is in card S093 pp. 25-27 (references/research/cards/c05.md:58)"
+ },
+ {
+  "id": "8d715cfeab",
+  "text": "BOBYQA changes only what bounds require [S036 p. 7]; the same move in 1968 [S019 pp. 5–7].",
+  "where": "SKILL.md:150",
+  "lost": {
+   "qualifier": [
+    "only"
+   ],
+   "number": [
+    "7"
+   ]
+  },
+  "now": "BOBYQA copies most of NEWUOA [S036 p. 7; S007 pp. 3, 27–29, 32] and adapts both step calculations to bounds [S007 pp. 9–13]; the same move in 1968, keeping Newton's fast convergence and removing its singular-Jacobian failure [S019 pp. 5–7]. ⚠ Not every change in BOBYQA is one that bounds require: its geometry step is a cheaper search along lines [S036 pp. 8–11; S007 p. 12], which alters unconstrained runs too [S007 p. 33], and RESCUE repairs rounding damage [S007 pp. 20–25].",
+  "reason": "wrong",
+  "evidence": "card S036 p. 7 (references/research/cards/c04.md:100) says that most features are copied, not that only what bounds require was changed; the simplified geometry step is a change that bounds do not require (card S036 pp. 8-11, references/research/cards/c04.md:90 and references/research/cards/c04.md:103; card S007 pp. 12, 33, references/research/cards/c04.md:189 and references/research/cards/c04.md:212), and neither do they require RESCUE (card S007 pp. 20-25, references/research/cards/c04.md:190). S036 p. 7 is still cited, for what it says; the exceptions stand in the new line below the Practice line"
+ },
+ {
+  "id": "1b634a4391",
+  "text": "BOBYQA copies NEWUOA and changes only what bounds require [S036 p. 7; S007 pp. 3, 27–29, 32].",
+  "where": "references/research/08-deep-reading-synthesis.md:48",
+  "lost": {
+   "qualifier": [
+    "only"
+   ],
+   "source key": [
+    "S036",
+    "S007"
+   ]
+  },
+  "now": "BOBYQA copies most of NEWUOA [S036 p. 7; S007 pp. 3, 27–29, 32] and adapts both step calculations to bounds [S036 pp. 7–10; S007 pp. 9–13]. Not every change is one that bounds require: the geometry step is a cheaper search along lines [S036 pp. 8–11; S007 p. 12], which alters unconstrained runs too [S007 p. 33], and RESCUE repairs rounding damage [S007 pp. 20–25].",
+  "reason": "wrong",
+  "evidence": "card S036 p. 7 (references/research/cards/c04.md:100) says that most features are copied, not that only what bounds require was changed; the simplified geometry step is a change that bounds do not require (card S036 pp. 8-11, references/research/cards/c04.md:90 and references/research/cards/c04.md:103; card S007 pp. 12, 33, references/research/cards/c04.md:189 and references/research/cards/c04.md:212), and neither do they require RESCUE (card S007 pp. 20-25, references/research/cards/c04.md:190). S036 p. 7 and S007 pp. 3, 27-29, 32 are still cited, for the machinery carried over (references/research/cards/c04.md:239)"
+ },
+ {
+  "id": "02799ded0b",
+  "text": "| 4 Exclusivity | ✅ | Counterexamples are common in mathematics. What is distinctive is using them systematically as the unit of argument for design rules and against pop …",
+  "where": "references/research/08-deep-reading-synthesis.md:229",
+  "lost": {
+   "source key": [
+    "R007",
+    "Q4"
+   ]
+  },
+  "now": "| 4 Exclusivity | ✅ | Counterexamples are common in mathematics. What is distinctive is using them systematically as the unit of argument for design rules and against popular defaults, together with fitting theorems to the code. The memoir singles this out [R007 pp. 3, 16]. Powell's DFO theory differs from the mainstream Conn–Scheinberg–Vicente theory in keeping COBYLA's one new F value per iteration, with no separate model-improvement phase [S093 pp. 3–4]; the family it covers does not include the shipped codes [S093 p. 2]. The proof-to-code fit (sub-cluster Q4) rests on works such as S129, whose gradient-based theorem is widened to admit any-decrease acceptance [S129 pp. 2, 5]. This supports Q4, not the counterexample core. |",
+  "reason": "wrong",
+  "evidence": "card S093 p. 2 (references/research/cards/c05.md:40): NEWUOA is not one of the methods analysed, and references/research/cards/c05.md:90 says that theory and code are deliberately decoupled, so S093's one new F per iteration is not a fit of the proof to the code. The fit rests on works such as S129 pp. 2, 5 (references/research/cards/c04.md:319). The memoir R007 pp. 3, 16 and sub-cluster Q4 are still in the row"
+ },
+ {
+  "id": "52b9a4f34e",
+  "text": "✅ Method 1: BOBYQA copies most of NEWUOA and changes only what bounds require (p. 7).",
+  "where": "references/research/cards/c04.md:153",
+  "lost": {
+   "qualifier": [
+    "only"
+   ],
+   "words": [
+    "changes",
+    "require"
+   ]
+  },
+  "now": "✅ Method 1: BOBYQA copies most of NEWUOA (p. 7) and adapts both step calculations to bounds (pp. 7–10).",
+  "reason": "wrong",
+  "evidence": "S036 p. 7, checked in the report DAMTP 2007/NA05, says only that most features of BOBYQA are copied from NEWUOA; that nothing beyond the bounds was changed is the card's own reading. The same card records a simplification that bounds do not require, Version 2 of the geometry step, pp. 8-11 (references/research/cards/c04.md:90 and references/research/cards/c04.md:103)"
+ },
+ {
+  "id": "f11f8e86d2",
+  "text": "| P10 | Convergence under weak hypotheses: counting successes (order ℓ/log ℓ), dyadic blocks with a harmonic sum, upgrading lim inf to lim by index pairs, an up-crossing …",
+  "where": "references/research/08-deep-reading-synthesis.md:333",
+  "lost": {
+   "number": [
+    "11"
+   ]
+  },
+  "now": "| P10 | Convergence under weak hypotheses: counting successes (order ℓ/log ℓ), dyadic blocks with a harmonic sum, upgrading lim inf to lim by index pairs (only where every pair lowers F by a fixed amount; any-decrease acceptance alone can stop at lim inf), an up-crossing argument, the largest step fraction inside the level set | S129 pp. 7–13; S093 pp. 25–27; S030 pp. 11–12 |",
+  "reason": "superseded",
+  "evidence": "the range S129 pp. 7-13 holds the pages 7-11 cited before and adds pp. 11-13, on which the clause about any-decrease acceptance rests (card S129 pp. 11-13, references/research/cards/c04.md:295)"
+ }
+]
