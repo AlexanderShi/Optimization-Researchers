@@ -35,6 +35,7 @@ Old generated text that may change freely.
 5. The run took 9688 evaluations against 13041 parameters [S045 p. 5]; quadratic models beat linear ones [S093 p. 29].
 6. Will push back on: tuning before the numerics are fixed; results on one seed; a table that hides failures.
 7. Stop at a tolerance of 10⁻⁶ when n > 100. Cost grows as O(n²) per step. *Co-signed.*
+8. The noise floor is O(√ε) for a smooth function. Smaller models took under 15 minutes each or were stopped early.
 
 | Anti-pattern | Why | Instead |
 |---|---|---|
@@ -87,10 +88,15 @@ class LossTests(unittest.TestCase):
             self.assertEqual(list(result), ["shortened"], old)
             self.assertTrue(result["shortened"][0]["lost"]["words"])
         self.assertEqual(list(self.found(("Keep the predecessor available", "Keep the predecessor ready"))), ["reworded"])
+        # New words at the end of the sentence do not stand in for one that was dropped in the middle.
+        thinned = self.found(("Use the threshold 0.7 for a successful step and shrink", "Use the threshold 0.7 for a step and shrink"),
+                             ("otherwise (inferred, not stated by the author)", "otherwise (inferred, not stated by the author), also after a restart"))
+        self.assertEqual(list(thinned), ["shortened"])
 
     def test_lost_condition_key_mark_or_sign_weakens_a_sentence(self):
         for old, new, kind in ((", unless the noise is larger", "", "qualifier"), (" [S014 p. 27]", "", "source key"), (" *Co-signed.*", "", "qualifier"),
-                               (" (inferred, not stated by the author)", "", "qualifier"), ("n > 100", "n < 100", "sign")):
+                               (" (inferred, not stated by the author)", "", "qualifier"), ("n > 100", "n < 100", "sign"),
+                               ("O(√ε)", "O(ε)", "sign"), ("under 15 minutes", "15 minutes", "sign"), ("each or were", "each and were", "qualifier")):
             result = self.found((old, new))
             self.assertEqual(list(result), ["weakened"], old)
             self.assertIn(kind, result["weakened"][0]["lost"])
@@ -113,7 +119,8 @@ class LossTests(unittest.TestCase):
         self.assertEqual(list(self.found((stop, ""))), ["demoted"])
         retyped = {"references/research/09-evidence-ledger.md": LEDGER + "- Anti-pattern: tuning before the numerics are fixed. Why: the best setting then hides the fault. Instead: fix the failures first.\n"}
         self.assertEqual(list(self.found((ROW, ""), files=retyped)), ["demoted"])
-        self.assertEqual(list(self.found((ROW, ""), files={"references/more.md": "| x | y | z |\n|---|---|---|\n" + ROW})), ["demoted"])
+        for name in ("references/more.md", "references/archive/component-a.md", "references/a.md"):      # no link, though the name looks familiar
+            self.assertEqual(list(self.found((ROW, ""), files={name: "| x | y | z |\n|---|---|---|\n" + ROW})), ["demoted"], name)
 
     def test_every_copy_counts(self):
         before = {"SKILL.md": "Use 2n+1 points here (derived, not stated).\n\nUse 2n+1 points here (derived, not stated).\n"}
@@ -218,6 +225,8 @@ class DeclarationTests(unittest.TestCase):
             (self.CUT, ledger, "moved", "references/research/09-evidence-ledger.md", 1, "storage"),
             (number, None, "duplicate", "SKILL.md", 1, "does not say this"),        # the changed sentence is no copy of the old one
             (number, None, "kept", "Use the threshold 0.9 for a successful step", 1, "does not hold"),
+            (("; a table that hides failures", ""), None, "kept", "Will push back on: tuning before the numerics are fixed; results on one seed.", 1, "no other words"),
+            (self.CUT, None, "moved", str(Path(tempfile.gettempdir()) / "notes.md"), 1, "outside the repository"),
         ):
             done = self.declare(self.folders(edit, files=files), reason, evidence)
             self.assertEqual(done.returncode, code, f"{reason} {evidence}\n{done.stdout}")
@@ -269,6 +278,10 @@ class DeclarationTests(unittest.TestCase):
                 (root / side / name).mkdir()
                 (root / side / name / "SKILL.md").write_text(SKILL, encoding="utf-8")
         self.assertEqual(self.gate(root).returncode, 0)
+        for name in ("first", "second"):        # the same sentence lost from two skills needs two reasons
+            (root / "now" / name / "SKILL.md").write_text(SKILL.replace(*self.CUT), encoding="utf-8")
+        self.assertIn("2 undeclared", self.gate(root).stdout)
+        (root / "now/first/SKILL.md").write_text(SKILL, encoding="utf-8")
         (root / "now/second/SKILL.md").unlink()
         (root / "now/second").rmdir()
         done = self.gate(root)

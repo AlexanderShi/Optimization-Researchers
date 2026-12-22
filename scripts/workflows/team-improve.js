@@ -229,7 +229,7 @@ async function reviseStage() {
 - What is in the skill stays: no shortening, merging or tidying of passages the fault does not touch. Length is never a reason to remove anything. If the core is full, ${py} scripts/skill_layout.py ensure --member ${rel} moves records out verbatim; run it before editing.
 - A statement about the researcher or a source needs a card and page that this skill holds; open the card. A rule that is this skill's own inference is called that where it stands. Existing marks such as "derived, not stated by ..." stay with their sentence.
 - Sealed: in ${ROUND} open only dev/. Do not open scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json: they hold test material. ${SEALED}
-- Do not commit, stash or check out.`
+- Temporary files go into ${ROUND}/dev/tmp, not into a shared scratch folder. Do not commit, stash or check out.`
   const report = obj({
     cause: str, edits: list(obj({ file: str, what: str, why: str })), removed: list(str),
     gates: list(obj({ name: str, passed: bool, detail: str })), open_points: list(str),

@@ -31,12 +31,12 @@ A web address or linked file that no page a reader is routed to points to any mo
 
 A declaration is one object in a JSON list: {"id": "<from the report>", "reason": …, "evidence": …}. One reason that
 covers several losses, such as a refreshed coverage table, can be given once with "ids": [...]. Reasons:
-    kept         the new wording still says it                      evidence: the new wording, word for word. It must hold
-                                                                    every number, key, sign and qualifier of the old one
+    kept         the new wording says it in other words             evidence: those words, copied. They must hold every number,
+                                                                    key, sign and qualifier of the old sentence
     duplicate    the skill says it elsewhere                        evidence: the file, from the skill folder (verified)
     moved        it now lives outside this folder                   evidence: the file that holds it now (verified)
-    wrong        the source contradicts it                          evidence: card and page, or file:line
-    superseded   newer evidence or a newer count replaces it        evidence: card and page, file:line, or the command
+    wrong        the source contradicts it                          evidence: card and page, source key, or file:line
+    superseded   newer evidence or a newer count replaces it        evidence: the same, or for a count the command
     sealed       it gave away sealed test material                  evidence: what was sealed, without quoting it
     user         the user asked for the removal                     evidence: the user's words
 Length is not a reason. Make room instead: skill_layout.py ensure --member <member>.
@@ -44,14 +44,16 @@ Length is not a reason. Make room instead: skill_layout.py ensure --member <memb
 The id stands for the sentence and for what it lost, so a reason given for a changed number does not cover a later
 deletion. --stub keeps the entries of an existing file that still apply and drops the others.
 
-It compares words, not meaning: "faster" replaced by "slower" is only listed by --report. Left out: front matter other than
-the trigger phrases, holdout.md, FIDELITY.md, private/, downloaded texts, a card index (07) that build_card_index.py wrote,
-and generated blocks.
+It compares words, not meaning: "faster" replaced by "slower" is only listed by --report. It does not see the order of
+steps, + and - exchanged in a formula, or files other than Markdown. Small losses can add up over many edits; a comparison
+with an older commit (--base) shows the sum. Left out: front matter other than the trigger phrases, holdout.md, FIDELITY.md,
+private/, downloaded texts, a card index (07) that build_card_index.py wrote, and generated blocks.
 Exit codes: 0 nothing undeclared, 1 undeclared or invalid, 2 the comparison could not be made (no earlier version found).
 """
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import cached_property
@@ -84,13 +86,13 @@ ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+")
 RULE = re.compile(r"^\s*(?:[-*_]\s*){3,}$|^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 LINK = re.compile(r"!?\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\((<[^>]*>|(?:[^()\s]|\([^()\s]*\))*)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\)")
-LINK_DEFINITION = re.compile(r"^ {0,3}\[[^\]]+\]:\s*(\S+).*$")
+LINK_DEFINITION = re.compile(r"^ {0,3}\[[^\]]+\]:\s*(\S+).*$", re.M)
 ADDRESS = re.compile(r"https?://[^\s<>()\[\]\"'`|，。；）]+(?:\([^\s()]*\)[^\s<>()\[\]\"'`|，。；）]*)*")
 ANCHOR = re.compile(r"</?a\b[^>]*>", re.I)
 # A period ends a sentence when a space and a capital, digit, quote, bracket or CJK character follow, except after the
 # abbreviations that precede page numbers and names in these files.
 STOP = re.compile(
-    r"(?<=[。！？；])|(?<=[.!?;])(?<!\bpp\.)(?<!\bp\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bcf\.)(?<!\bvs\.)(?<!\bal\.)"
+    r"(?<=[。！？；])|(?<=[.!?]\))(?=\s+\*\*[A-Z])\s+|(?<=[.!?;])(?<!\bpp\.)(?<!\bp\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bcf\.)(?<!\bvs\.)(?<!\bal\.)"
     r"(?<!\bch\.)(?<!\bsec\.)(?<!\bFig\.)(?<!\bfig\.)(?<!\bNo\.)(?<!\bno\.)(?<!\bvol\.)(?<!\bEq\.)(?<!\bSt\.)(?<!\bDr\.)"
     r"(?<!\b[A-Z]\.)\**\s+(?=[\"“「(\[*`A-Z0-9\u3400-\u9fff])")
 QUOTE = re.compile(r"“[^“”]{12,}”|「[^「」]{6,}」|\"[^\"]{12,}\"")
@@ -100,24 +102,25 @@ CITED = re.compile(r"\[[^\[\]]*\d[^\[\]]*\](?![(\[])[.;,]?\s*")
 LETTER, CJK = r"[^\W\d_\u3400-\u9fff]", r"[\u3400-\u9fff]"
 TOKEN = re.compile(
     rf"(?P<number>(?:(?<![\w)\]])-)?\d+(?:[.:]\d+)*(?:\^-?\d+|e[-+]?\d+)?(?:\s?%|×)?|\^-?\d+)"
-    rf"|(?P<cjk_mark>除非|至少|至多|除外|推断|推导|可能|大约|通常|往往|必须|几乎|[不未仅只无非约])"
+    rf"|(?P<cjk_mark>除非|以上|以下|以内|上界|下界|至少|至多|除外|推断|推导|可能|大约|通常|往往|必须|几乎|[不未仅只无非约])"
     rf"|(?P<cjk>{CJK})"
     rf"|(?P<word>{LETTER}(?:[^\W_\u3400-\u9fff]|[-'_](?=[^\W_\u3400-\u9fff]))*)"
-    rf"|(?P<sign><=|>=|[<>≤≥≠≈±])"
+    rf"|(?P<sign><=|>=|[<>≤≥≠≈±√∞∇∂∈∉]|~(?=\d))"
     rf"|(?P<mark>[⚠✗✅✓❌☑✔✘])")
 POWERS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "0123456789-+")
 JOINED = ((r"\bcan't\b|\bcannot\b", "can not"), (r"n't\b", " not"), (r"\bat (least|most)\b", r"at_\1"), (r"\bup to\b", "up_to"),
+          (r"\b(?:under|below|less than|fewer than)\s+(?=[$]?\d)", "< "), (r"\b(?:over|above|more than)\s+(?=[$]?\d)", "> "),
           (r"\bprovided that\b", "provided_that"), (r"\bif and only if\b", "iff"), (r"\bco-signed\b", "cosigned"),
-          (r"(?<=\d),(?=\d{3}(?!\d))", ""), (r"-{1,2}>|=>|<-{1,2}(?=\s)", " "), (r"</?([a-z][^<>\n]*)>", r" \1 "))
+          (r"(?<=\d),(?=\d{3}(?!\d))", ""), (r"(?<=\d)\s?per ?cent\b", "%"), (r"(?<=\d)\s?x\b", "×"), (r"-{1,2}>|=>|<-{1,2}(?=\s)", " "), (r"</?([a-z][^<>\n]*)>", r" \1 "))
 JOINED = tuple((re.compile(pattern, re.I), to) for pattern, to in JOINED)
 FUNCTION_WORDS = frozenset(
-    "a an the of to in on at by for from with as is are was were be been being am it its this that these those and or but if then "
+    "a an the of to in on at by for from with as is are was were be been being am it its this that these those and but if then "
     "so than there their they them he his him she her we us our you your i me my who whom whose which what when where while also "
-    "into onto over under per via do does did done has have had having will would could can p pp "
+    "into onto over under per via do does did done has have had having will would p pp "
     "的 了 是 在 和 与 及 等 也 就 都 而 把 被 对 为 以 其 这 那 个 之 于 上 下 有 会 可 要 或 并 但 则 时 中".split())
 QUALIFIERS = frozenset(
     "not no nor never none neither only unless except without until inferred derived unverified untested stated cosigned caption "
-    "may might must should usually often sometimes typically generally probably likely unlikely perhaps about approximately "
+    "or can could may might must should usually often sometimes typically generally probably likely unlikely perhaps about approximately "
     "roughly nearly almost at_least at_most up_to provided_that iff always all every any".split())
 KEY = re.compile(r"[A-Z]{1,5}(?:-[A-Z])?\d{1,4}|[a-z]\d+-\d\d")      # S045, DFO-S15, card c3-02
 IN_CITATIONS = frozenset("card tr preprint manuscript paper thesis report".split())
@@ -125,7 +128,7 @@ NEGATIONS = frozenset("not no never without 不 未 无 非".split())
 NUMBER_WORDS = dict(one="1", two="2", three="3", four="4", five="5", six="6", seven="7", eight="8", nine="9", ten="10", eleven="11",
                     twelve="12", twenty="20", hundred="100", thousand="1000", million="1000000", half="1/2", third="1/3",
                     quarter="1/4", fifth="1/5", tenth="1/10", twice="2×", double="2×", triple="3×")
-SIGNS = {"<=": "≤", ">=": "≥"}
+SIGNS = {"<=": "≤", ">=": "≥", "~": "≈"}
 
 
 class Token(NamedTuple):
@@ -209,6 +212,7 @@ class Unit:
     kind: str
     routed: bool        # a reader starting at SKILL.md gets to this file
     key: str
+    scope: str = ""     # the skill, so that the same sentence lost from two skills is two losses
 
     @property
     def where(self) -> str:
@@ -307,22 +311,35 @@ def sentences(text: str) -> list[str]:
     return joined
 
 
+def names(text: str, source: str, target: str, twins: bool) -> bool:
+    """Whether the text of one file names another. With two files of that name the folder in front of it has to agree."""
+    file, home = PurePosixPath(target), PurePosixPath(source).parent
+    for match in re.finditer(r"([\w./-]*/)?" + re.escape(file.name), text):
+        if match.start() and re.match(r"[\w.-]", text[match.start() - 1]):
+            continue
+        folder = (match[1] or "").strip("./")
+        if not twins or (PurePosixPath(folder).name == file.parent.name if folder else home == file.parent):
+            return True
+    return False
+
+
 def reached(files: dict[str, str]) -> set[str]:
     """Files a reader gets to: named in SKILL.md or in a file reached from it. Research notes are storage even when named."""
     shelf = {name for name in files if STORAGE.search(name)}
     if "SKILL.md" not in files:
         return set(files) - shelf
+    same_name = Counter(PurePosixPath(name).name for name in files)
     found, open_files = {"SKILL.md"}, ["SKILL.md"]
     while open_files:
-        text = files[open_files.pop()]
+        source = open_files.pop()
         for name in files.keys() - found - shelf:
-            if PurePosixPath(name).name in text:
+            if names(files[source], source, name, same_name[PurePosixPath(name).name] > 1):
                 found.add(name)
                 open_files.append(name)
     return found
 
 
-def units(files: dict[str, str]) -> list[Unit]:
+def units(files: dict[str, str], scope: str = "") -> list[Unit]:
     found, routed = [], reached(files)
     for name, text in files.items():
         if name.endswith("07-paper-cards.md") and MADE_BY_SCRIPT in text[:2000]:
@@ -335,7 +352,7 @@ def units(files: dict[str, str]) -> list[Unit]:
             for piece in pieces:
                 key = comparison_key(piece)
                 if re.search(r"\w", key):
-                    found.append(Unit(plain(piece), name, line, kind, name in routed, key))
+                    found.append(Unit(plain(piece), name, line, kind, name in routed, key, scope))
     return found
 
 
@@ -343,16 +360,16 @@ def targets(files: dict[str, str]) -> dict[str, tuple[str, bool]]:
     """Web addresses and linked files with the first place that names them, and whether a reader gets to that place."""
     found, routed = {}, reached(files)
     for name, text in files.items():
-        for number, line in enumerate(text.split("\n"), 1):
-            hits = ADDRESS.findall(line)
-            for link in [*(m[2] for m in LINK.finditer(line)), *(m[1] for m in LINK_DEFINITION.finditer(line))]:
-                link = link.strip("<>").split("#")[0]
-                if link and not re.match(r"[a-z][a-z0-9+.-]*:", link, re.I):
-                    hits.append(posixpath.normpath(posixpath.join(posixpath.dirname(name), link)))
-            for hit in hits:
-                hit = hit.rstrip(".,;:*")
-                if hit not in found or (name in routed and not found[hit][1]):
-                    found[hit] = f"{name}:{number}", name in routed
+        lines = [0, *(m.end() for m in re.finditer("\n", text))]
+        hits = [(m.start(), m[0]) for m in ADDRESS.finditer(text)]
+        for at, link in [*((m.start(), m[2]) for m in LINK.finditer(text)), *((m.start(), m[1]) for m in LINK_DEFINITION.finditer(text))]:
+            link = link.strip("<>").split("#")[0]
+            if link and not re.match(r"[a-z][a-z0-9+.-]*:", link, re.I):
+                hits.append((at, posixpath.normpath(posixpath.join(posixpath.dirname(name), link))))
+        for at, hit in sorted(hits):
+            hit = hit.rstrip(".,;:*")
+            if hit not in found or (name in routed and not found[hit][1]):
+                found[hit] = f"{name}:{bisect_right(lines, at)}", name in routed
     return found
 
 
@@ -430,15 +447,26 @@ class Text:
     def fits(self, tokens: list[Token], n: int, i: int) -> bool:
         """Whether token i of the text stands next to a word that token n stood next to, or a source key behind at least half
         of the words it was cited for."""
+        mine = {t.word for t in tokens}
         if tokens[n].kind == "source key":
-            mine = claim(tokens[:n])
-            return 2 * len(mine & claim(self.token[max(0, i - 80):i])) >= len(mine)
+            cited_for, first = claim(tokens[:n]), self.span[self.unit[i]][0]
+            before = [t for j, t in enumerate(self.token[max(0, i - 80):i], max(0, i - 80)) if j < first or t.kind != "source key" or t.word in mine]
+            return 2 * len(cited_for & claim(before)) >= len(cited_for)
         left = {t.word for t in tokens[max(0, n - 2):n]}
         right = {t.word for t in tokens[n + 1:n + 3]}
         if not left and not right:
             return True
-        near = lambda js: {self.token[j].word for j in js if 0 <= j < len(self.token) and abs(self.place[j] - self.place[i]) <= 3}
-        return bool(left & near(range(i - 3, i)) or right & near(range(i + 1, i + 4)))
+
+        def beside(step: int) -> set[str]:
+            """The next three words on one side, past numbers that are new, such as a page added to a citation."""
+            words, j = [], i + step
+            while len(words) < 3 and 0 <= j < len(self.token) and abs(self.place[j] - self.place[i]) <= 9:
+                if self.token[j].kind != "number" or self.token[j].word in mine:
+                    words.append(self.token[j].word)
+                j += step
+            return set(words)
+
+        return bool(left & beside(-1) or right & beside(1))
 
     def find(self, tokens: list[Token], routed: bool) -> Passage:
         """Where the text says this sentence. It may have been split over up to three places."""
@@ -453,6 +481,8 @@ class Text:
             have, low, high = self.window(wanted, span, routed)
             if high < 0 or (places and (have < 3 or have < len(left) / 2)):
                 break
+            if places and have < 6 and abs(self.place[low] - self.place[places[0][0]]) > span + 2 * len(tokens) + 60:
+                break       # a few words of it, somewhere else altogether
             places.append((low, high))
             for n in left:
                 token = tokens[n]
@@ -494,15 +524,21 @@ class Text:
                 lost[tokens[n].kind].append(tokens[n].shown)
         words = [n for n in gone if not tokens[n].kind]
         theirs = set(passage.matched.values())
-        fresh = any(i not in theirs and not self.used[i] and not self.token[i].kind
-                    for u in {self.unit[i] for i in theirs} for i in range(*self.span[u]))
+        fresh = [self.place[i] for u in {self.unit[i] for i in theirs} for i in range(*self.span[u])
+                 if not self.used[i] and i not in theirs and not self.token[i].kind]
+
+        def replaced(n: int) -> bool:
+            """Whether a new word stands beside a neighbour of the lost one. In a table row anywhere will do."""
+            beside = [max((m for m in passage.matched if m < n), default=None), min((m for m in passage.matched if m > n), default=None)]
+            return bool(fresh) and (tokens[-1].cell > 0 or any(abs(p - self.place[passage.matched[m]]) <= 3 for p in fresh for m in beside if m is not None))
+
         cells = defaultdict(list)
         for n, token in enumerate(tokens):
             if token.kind != "function":
                 cells[token.cell].append(n in passage.matched)
         emptied = {cell for cell, kept in cells.items() if len(cells) > 1 and not any(kept)}
         weight = sum(tokens[n].weight for n in words)
-        if words and (weight >= min(DROPPED, sum(t.weight for t in tokens if t.kind != "function") / 5) or not fresh
+        if words and (weight >= min(DROPPED, sum(t.weight for t in tokens if t.kind != "function") / 5) or not all(map(replaced, words))
                       or any(tokens[n].cell in emptied for n in words)):
             run = []
             for n in range(words[0], words[-1] + 1):    # phrases rather than single words
@@ -512,6 +548,16 @@ class Text:
                     lost["words"].append(" ".join(run))
                     run = []
             lost["words"].append(" ".join(run))
+        # Two numbers that changed places: each now has the neighbours of the other.
+        def around(side: list[Token], at: int) -> tuple[str, ...]:
+            return tuple(side[j].word if 0 <= j < len(side) else "" for j in (at - 1, at + 1))
+
+        figures = [(n, i) for n, i in sorted(passage.matched.items()) if tokens[n].kind == "number"]
+        for k, (n, i) in enumerate(figures):
+            for m, j in figures[k + 1:k + 5]:
+                if (tokens[n].word != tokens[m].word and around(tokens, n) != around(tokens, m)
+                        and around(self.token, i) == around(tokens, m) and around(self.token, j) == around(tokens, n)):
+                    lost["number"] += [tokens[n].shown, tokens[m].shown]
         # A "not" put between two words that stood next to each other turns the claim round.
         spot = {i: n for n, i in passage.matched.items()}
         solid = [n for n, t in enumerate(tokens) if t.kind != "function"]
@@ -526,36 +572,47 @@ class Text:
 
 def entry(kind: str, unit: Unit, **more) -> dict:
     lost = more.get("lost", {})
-    mark = json.dumps([unit.key, kind, sorted((k, sorted(v)) for k, v in lost.items())], ensure_ascii=False)
+    mark = json.dumps([unit.scope, unit.key, kind, sorted((k, sorted(v)) for k, v in lost.items())], ensure_ascii=False)
     return {"id": sha1(mark.encode("utf-8")).hexdigest()[:10], "where": unit.where, "text": unit.text, **more}
 
 
 def missing_copies(old: list[Unit], new: list[Unit]) -> list[tuple[Unit, str]]:
-    """Old sentences that are no longer there as often as before, with where an identical copy still stands."""
+    """Old sentences that no longer stand there as often as before. The second value says where an identical copy still
+    does: "same file", "routed" for another file a reader gets to, or the place in storage."""
     now, was = defaultdict(list), defaultdict(list)
     for side, table in ((new, now), (old, was)):
         for unit in side:
             table[unit.key].append(unit)
     missing = []
     for key, copies in was.items():
-        left = now.get(key, [])
-        routed = any(u.routed for u in left)
-        gone = len(copies) - len(left)
-        if gone <= 0 and any(u.routed for u in copies) and not routed:
-            gone = 1
-        if gone <= 0:
+        left = now[key]
+        read = any(u.routed for u in left)
+        gone = max(len(copies) - len(left), int(any(u.routed for u in copies) and not read))
+        if not gone:
             continue
-        in_file = Counter(u.file for u in left)
-        # The copies of files that have fewer now, those a reader meets first.
-        short = [u for u in sorted(copies, key=lambda u: not u.routed) if (in_file.subtract([u.file]) or in_file[u.file]) < 0]
+        # Take the copies from files that have fewer now, those a reader meets first.
+        have, short = Counter(u.file for u in left), []
+        for unit in sorted(copies, key=lambda u: not u.routed):
+            have[unit.file] -= 1
+            if have[unit.file] < 0:
+                short.append(unit)
         for unit in (short or copies)[:gone]:
-            same = any(u.file == unit.file for u in left)
-            missing.append((unit, "" if not left else "same file" if same and unit.routed else "routed" if routed else left[0].where if unit.routed else "routed"))
+            if not left:
+                copy = ""
+            elif unit.routed and any(u.file == unit.file for u in left):
+                copy = "same file"
+            elif unit.routed and not read:
+                copy = left[0].where
+            else:
+                copy = "routed"
+            missing.append((unit, copy))
     return missing
 
 
-def compare(before: dict[str, str], after: dict[str, str]) -> dict[str, list[dict]]:
-    old, new = units(before), units(after)
+def compare(before: dict[str, str], after: dict[str, str], scope: str = "") -> dict[str, list[dict]]:
+    if "SKILL.md" in before and "SKILL.md" not in after:
+        after = after | {"SKILL.md": ""}        # without its entry no reader gets to the other files
+    old, new = units(before, scope), units(after)
     known = {u.key for u in old}
     text = Text([u for u in new if u.key not in known])
     result = {name: [] for name in (*DECLARE, "reworded", "deduped")}
@@ -609,7 +666,7 @@ def compare(before: dict[str, str], after: dict[str, str]) -> dict[str, list[dic
         if not routed or (here and here[1]) or where in said or (inside and target not in after):
             continue
         name, line = where.rsplit(":", 1)
-        unit = Unit(f"link to {target}", name, int(line), "link", True, f"link to {target}")
+        unit = Unit(f"link to {target}", name, int(line), "link", True, f"link to {target}", scope)
         result["demoted" if here else "removed"].append(entry("demoted", unit, now=here[0]) if here else entry("removed", unit))
     place = {u.where: n for n, u in reversed(list(enumerate(old)))}
     for found in result.values():
@@ -697,7 +754,7 @@ def label(path: Path) -> str:
 def declared_ids(item) -> list[str]:
     if not isinstance(item, dict):
         return []
-    return [key for key in item.get("ids", [item.get("id")]) if isinstance(key, str) and key]
+    return [key for key in item.get("ids") or [item.get("id")] if isinstance(key, str) and key]
 
 
 def still_said(unit: dict, files: dict[str, str]) -> bool:
@@ -708,59 +765,100 @@ def still_said(unit: dict, files: dict[str, str]) -> bool:
     return passage.share >= FOUND and not text.lost(tokens, passage)
 
 
-def why_not(reason: str, evidence: str, unit: dict, folder: Path) -> str:
-    """What is wrong with the evidence, or nothing."""
-    name = evidence.strip("`' ").split("#")[0].split(":")[0].strip("`' ")
-    inside = folder / name
-    if reason in ("duplicate", "moved"):
-        path = inside if inside.is_file() else REPO / name
-        if not path.is_file():
-            return f"no file {name!r} in {label(folder)} or the repository"
-        own = path.resolve().is_relative_to(folder.resolve())
-        relative = path.resolve().relative_to(folder.resolve()).as_posix() if own else ""
-        now = on_disk(folder, True)
-        if own and relative not in reached(now):
-            return f"a copy in {relative} is storage, not text a reader meets"
-        if own != (reason == "duplicate"):
-            return f"{name} is in this skill: the reason is duplicate" if own else f"{name} is not in this skill: the reason is moved"
-        # Read as if a reader got there: outside this folder nothing says otherwise.
-        return "" if still_said(unit, {"SKILL.md": path.read_text(encoding="utf-8", errors="replace")}) else f"{name} does not say this"
-    if reason == "kept":
-        now, quote = on_disk(folder, True), [t.word for t in tokenize(plain(evidence))]
-        routed = reached(now)
-        for file in routed:
-            words = [t.word for u in units({"SKILL.md": now[file]}) for t in u.tokens]
-            if quote and any(words[i:i + len(quote)] == quote for i in (n for n, w in enumerate(words) if w == quote[0])):
-                break
-        else:
-            return "the evidence is not a passage of this skill, word for word"
-        quoted = Text([Unit(plain(evidence), "quote", 1, "text", True, "quote")])
-        tokens = tokenize(unit["text"], unit["text"].startswith("|"))
-        have = Counter(t.word for t in quoted.token)
-        gone = [t.shown for t in tokens if t.kind not in ("", "function") and (have.subtract([t.word]) or have[t.word]) < 0]
-        if gone:
-            return f"the new wording does not hold {', '.join(gone[:6])}"
-        return "" if quoted.find(tokens, False).share >= 0.5 else "the new wording has less than half of the words"
-    if reason in ("wrong", "superseded"):
-        if re.search(r"\b(?:save|fewer|shorter|condens\w*|concise|word (?:cap|limit|count))\b|字数|篇幅|精简|压缩", evidence, re.I):
-            return "length is not a reason. Make room with skill_layout.py ensure instead"
-        cards = re.findall(r"\b[a-z]\d+-\d\d\b", evidence)
-        shelves = [folder, *([p.parent for p in folder.glob("*/SKILL.md")] if (folder / "team.json").exists() else [])]
-        for card in cards:
-            if not any(card in p.name for shelf in shelves for p in (shelf / "references/research/cards").glob("*.md")):
-                return f"no card {card} in this skill"
-        files = [p for p in re.findall(r"[\w./-]+\.(?:md|py|js|mjs|json|sh|tex|c|cpp|h|txt)\b", evidence)]
-        for file in files:
-            if not (folder / file).exists() and not (REPO / file).exists():
-                return f"no file {file!r} in {label(folder)} or the repository"
-        keys = re.findall(r"(?<![A-Za-z0-9])[A-Z]{1,5}\d{2,4}(?![0-9])", evidence)
-        known = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in folder.rglob("*.md")) if keys else ""
+def said_elsewhere(reason: str, evidence: str, unit: dict, folder: Path) -> str:
+    """duplicate and moved: the named file says it, and a reader gets to that file."""
+    # "references/x.md:12", "`SKILL.md` (Method 2)", "references\\x.md#anchor": the file is the first word
+    name = re.sub(r"#.*|:\d+(?:[-–]\d+)?$", "", re.split(r"[\s,;()]", evidence.strip("`' "))[0].strip("`'")).replace("\\", "/")
+    path = (folder / name if (folder / name).is_file() else REPO / name).resolve()
+    home = folder.resolve()
+    own = path.is_relative_to(home)
+    if not own and not path.is_relative_to(REPO):
+        return f"{name} is outside the repository"
+    if not path.is_file():
+        return f"no file {name!r} in {label(folder)} or the repository"
+    skill = home if own else next((up for up in path.parents if (up / "SKILL.md").exists()), None)
+    if skill and path.relative_to(skill).as_posix() not in reached(on_disk(skill, True)):
+        return f"a copy in {name} is storage, not text a reader meets"
+    if not skill and not git("ls-files", "--", str(path)).strip():
+        return f"{name} is not a file of the repository"
+    if own != (reason == "duplicate"):
+        return f"{name} is in this skill: the reason is duplicate" if own else f"{name} is not in this skill: the reason is moved"
+    return "" if still_said(unit, {"SKILL.md": path.read_text(encoding="utf-8", errors="replace")}) else f"{name} does not say this"
+
+
+def said_otherwise(evidence: str, unit: dict, folder: Path) -> str:
+    """kept: the quoted words stand in the skill, hold everything that matters, and have other words for what was dropped.
+    The shortened sentence itself is no evidence that nothing was lost."""
+    now, quote = on_disk(folder, True), [t.word for t in tokenize(plain(evidence))]
+    for file in reached(now):
+        words = [t.word for u in units({"SKILL.md": now[file]}) for t in u.tokens]
+        if quote and any(words[n:n + len(quote)] == quote for n, w in enumerate(words) if w == quote[0]):
+            break
+    else:
+        return "the evidence is not a passage of this skill, word for word"
+    tokens = tokenize(unit["text"], unit["text"].startswith("|"))
+    if len(quote) > 1.5 * len(tokens) + 4:
+        return "quote only the words that still say it, not the text around them"
+    text = Text([Unit(plain(evidence), "quote", 1, "text", True, "quote")])
+    have, matter = Counter(quote), [t for t in tokens if t.kind not in ("", "function")]
+    missing = [t.shown for t in matter if (have.subtract([t.word]) or have[t.word]) < 0]
+    if missing:
+        return f"the new wording does not hold {', '.join(missing[:6])}"
+    passage = text.find(tokens, False)
+    if passage.share < 0.5:
+        return "the new wording has less than half of the words"
+    lost, order = text.lost(tokens, passage), iter(quote)
+    if "claim" in lost:
+        return f"the new wording turns it round: {', '.join(lost['claim'])}"
+    if lost.keys() - {"words"} and not all(t.word in order for t in matter):
+        return "numbers, sources or qualifiers changed places"
+    theirs = set(passage.matched.values())
+    dropped = [t for n, t in enumerate(tokens) if not t.kind and n not in passage.matched]
+    if 2 * sum(t.weight for i, t in enumerate(text.token) if not t.kind and i not in theirs) < sum(t.weight for t in dropped):
+        return f"the new wording has no other words for {', '.join(t.shown for t in dropped[:6])}"
+    return ""
+
+
+def sourced(evidence: str, unit: dict, folder: Path) -> str:
+    """wrong and superseded: a card, source, line or command that exists. Whether it says so is for the reviewer."""
+    if re.search(r"\bsav\w+ (?:\w+ )?(?:words?|space|room|tokens?)\b|\b(?:fewer|less|shorter) (?:words?|text|file|section|sentences?)\b"
+                 r"|\b(?:condens|trim|tighten)\w*|\bconcise|\bmak\w+ room|\bover (?:the )?(?:budget|limit)|\bword (?:cap|limit|count|budget)"
+                 r"|字数|篇幅|精简|压缩", evidence, re.I):
+        return "length is not a reason. Make room with skill_layout.py ensure instead"
+    evidence = evidence.replace("\\", "/")
+    team = next((up for up in (folder, folder.parent) if (up / "team.json").exists()), None)
+    shelves = [folder, *([p.parent for p in team.glob("*/SKILL.md")] if team else [])]      # a roundtable cites its members' cards
+    cards = re.findall(r"\b[a-z]\d+-\d\d\b", evidence)
+    for card in cards:
+        if not any(card in p.name for shelf in shelves for p in (shelf / "references/research/cards").glob("*.md")):
+            return f"no card {card} in this skill"
+    for file, line in re.findall(r"([\w./-]+\.(?:md|py|js|mjs|json|sh|tex|c|cpp|h|txt))\b(?::(\d+))?", evidence):
+        path = next((p for p in (folder / file, REPO / file) if p.is_file()), None)
+        if path is None:
+            return f"no file {file!r} in {label(folder)} or the repository"
+        if line and int(line) > len(path.read_text(encoding="utf-8", errors="replace").splitlines()):
+            return f"{file} has no line {line}"
+    keys = re.findall(r"(?<![A-Za-z0-9/])[A-Z]{1,5}\d{2,4}(?![0-9-])", evidence)
+    if keys:
+        known = "\n".join(p.read_text(encoding="utf-8", errors="replace") for shelf in dict.fromkeys(shelves) for p in shelf.rglob("*.md"))
         for key in keys:
             if key not in known:
                 return f"no source {key} in this skill"
-        if not (cards or files or keys or re.search(r"https?://|\b(?:python3?|bash|git|node) ", evidence)):
-            return "name the card and page, the file and line, the source key or the command"
-    return ""
+    if cards or keys or re.search(r"\.[a-z]+:\d+|https?://", evidence):
+        return ""
+    if not re.search(r"\b(?:python3?|bash|node) (?:-\S+ )*(?:\w+ )?\S+\.(?:py|sh|js|mjs)\b|\bgit (?:log|show|diff|blame|ls-files|rev-list)\b", evidence):
+        return "name the card and page, the file and line, the source key or the command"
+    counted = any(t.kind == "number" for t in tokenize(unit["text"]))
+    return "" if counted else "a command supersedes a count, and this sentence has none: name the card and page, or the file and line"
+
+
+def why_not(reason: str, evidence: str, unit: dict) -> str:
+    """What is wrong with the evidence, or nothing."""
+    if reason in ("duplicate", "moved"):
+        return said_elsewhere(reason, evidence, unit, unit["folder"])
+    if reason == "kept":
+        return said_otherwise(evidence, unit, unit["folder"])
+    return sourced(evidence, unit, unit["folder"]) if reason in ("wrong", "superseded") else ""
 
 
 def check_declarations(entries: list, needed: dict[str, dict]) -> list[str]:
@@ -783,7 +881,7 @@ def check_declarations(entries: list, needed: dict[str, dict]) -> list[str]:
             problems.append(f"{key}: {reason or 'no reason given'!r} is not one of {', '.join(REASONS)}.{hint}")
         elif not evidence:
             problems.append(f"{key}: {reason} needs evidence")
-        elif wrong := why_not(reason, evidence, unit, unit["folder"]):
+        elif wrong := why_not(reason, evidence, unit):
             problems.append(f"{key}: {reason}: {wrong}")
     return problems
 
@@ -840,10 +938,10 @@ def main() -> int:
                     new.append(label(path))
                     continue
                 if not path.exists():
-                    gone = Unit(f"the whole skill {path.name}, {len(before)} files", "SKILL.md", 1, "skill", True, f"skill {path.name}")
+                    gone = Unit(f"the whole skill {path.name}, {len(before)} files", "SKILL.md", 1, "skill", True, f"skill {path.name}", label(path))
                     result[label(path)] = {name: [] for name in (*DECLARE, "reworded", "deduped")} | {"removed": [entry("removed", gone)]}
                 else:
-                    result[label(path)] = compare(before, on_disk(path, recurse))
+                    result[label(path)] = compare(before, on_disk(path, recurse), label(path))
                 folder = path if path.is_dir() else path.parent
                 needed |= {unit["id"]: unit | {"folder": folder} for kind in DECLARE for unit in result[label(path)][kind]}
         if not result:
@@ -852,7 +950,7 @@ def main() -> int:
     except (OSError, ValueError) as error:
         print(f"check_loss: {error}", file=sys.stderr)
         return 2
-    declared = {key for item in entries for key in declared_ids(item)}
+    declared = {key: item for item in entries for key in declared_ids(item)}
     undeclared = [unit for key, unit in needed.items() if key not in declared]
     if args.stub:
         try:
@@ -864,6 +962,7 @@ def main() -> int:
         have = {key for item in kept for key in declared_ids(item)}
         kept += [{"id": u["id"], "text": clip(u["text"]), "where": u["where"], **{k: u[k] for k in ("lost", "now") if k in u},
                   "reason": "", "evidence": ""} for key, u in needed.items() if key not in have]
+        args.stub.parent.mkdir(parents=True, exist_ok=True)
         args.stub.write_text(json.dumps(kept, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if args.json:
         print(json.dumps({"undeclared": len(undeclared), "problems": problems, "scopes": result}, ensure_ascii=False, indent=1))
@@ -880,11 +979,13 @@ def main() -> int:
                     print(f"      now {clip(unit['now'])}")
                 elif details(unit):
                     print(f"      {details(unit)}")
+                if unit["id"] in declared:      # the reader of this report judges the reason
+                    print(f"      {declared[unit['id']].get('reason')}: {clip(str(declared[unit['id']].get('evidence')), 300)}")
             if len(shown) > args.show:
                 print(f"  … {len(shown) - args.show} more (--show, --json or --stub)")
         for name in new:
             print(f"{name}: new, nothing to compare")
-        for key in sorted(declared - needed.keys()):
+        for key in sorted(declared.keys() - needed.keys()):
             print(f"  · {key}: declared, but the text is back or was changed again")
         for problem in problems:
             print(f"  ✗ {problem}")
