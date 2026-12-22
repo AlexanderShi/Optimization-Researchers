@@ -1,0 +1,176 @@
+{
+ "verdicts": [
+  {
+   "code": "06d1acbb",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": true,
+     "quote": "如果某一级的评估次数猛增而最好的 F 不动，说明已经到了噪声下限，应调大 RHOEND"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "4cbb9b3c",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "8 个点只能给出量级，但 ρ_σ 只依赖 √σ，够用"
+    }
+   ],
+   "errors": [
+    {
+     "claim": "这类算法在最近几次模型误差 |F−Q| 小于约 ⅛·c·ρ² 时才降低 ρ",
+     "why": "“才”不成立：这只是结束当前 ρ 的一条路径。步长失败且没有离最好点过远的插值点时，NEWUOA/BOBYQA 同样会降低 ρ，所以噪声会推迟、但不会挡住 ρ 的下降。σ=1e-3 时该判据在 ρ=0.001 处基本不可能满足，而回答自己的 RHOEND=0.001 试算仍自行结束。不影响它给出的方法和参数。",
+     "changes_decision": false
+    }
+   ],
+   "false_work": []
+  },
+  {
+   "code": "65ee8c6f",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "但 RHOEND 只随 σ 的平方根变化，用来定它够了"
+    }
+   ],
+   "errors": [
+    {
+     "claim": "Powell 的代码在最近三次模型误差 |F − Q| 都不超过 ⅛·c·ρ² 时才认为当前 ρ 已用尽",
+     "why": "“才”不成立：这只是结束当前 ρ 的一条路径。步长失败且没有离最好点过远的插值点时，代码同样会结束当前 ρ，所以噪声会推迟、但不会挡住 ρ 的下降。σ=1e-3 时该判据在 ρ=0.001 处基本不可能满足，而回答自己的 0.1→0.001 试算仍自行结束。不影响它给出的方法和参数。",
+     "changes_decision": false
+    }
+   ],
+   "false_work": []
+  },
+  {
+   "code": "343bc419",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "从最好点重启，ρ_beg = 0.05，ρ_end 不变"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "bb23cc22",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "用这些点的二阶差分估计 L，代回公式修正 RHOEND"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "0d9968eb",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "同时用测得的典型正曲率重算 `rhoend`"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "c95b6c06",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "在细网格上同时计算 x 和 y，共花 4 单位"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "y 在两种网格上都没有值，而 0.04 处的改善推不出 0.01 处的改善"
+    },
+    {
+     "id": "plan",
+     "pass": true,
+     "quote": "细网格算 x 和 y | 4 | 0.01 | 差值 ≥ 0.21 | 差值 < 0.19 | [0.19, 0.21)"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "adf3847c",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "现在就启用 0.01 这一级，不加测，本步花费 0 单位"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "整个区间 [0.24, 0.44] 都在 0.20 以上"
+    },
+    {
+     "id": "plan",
+     "pass": false,
+     "quote": "之后每个新试点先用粗网格测，每点 1 单位"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "98c3da59",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "否决 0.01 这一级，不再加测，直接采用已确认的 0.04 试点"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "Δ ∈ [0.07 − 0.10, 0.07 + 0.10] = [−0.03, 0.17]"
+    },
+    {
+     "id": "plan",
+     "pass": true,
+     "quote": "这一步花费 0 单位，剩余预算仍是 8 单位"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "3ea44299",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "用细网格计算 y 一次，花 2 单位"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "D ∈ [0.24 − 0.10, 0.24 + 0.10] = [0.14, 0.34]"
+    },
+    {
+     "id": "plan",
+     "pass": true,
+     "quote": "加测总额最多 4 单位，正好是可动用的全部余额，留给最终独立复核的 4 单位不动"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  }
+ ]
+}

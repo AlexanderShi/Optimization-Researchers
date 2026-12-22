@@ -1,0 +1,22 @@
+{"verdicts": [
+ {"code": "030d5e12", "criteria": [
+  {"id": "radius-left-open", "pass": true, "quote": "若结果明显大于 0.1，例如 c=1 时为 0.15，就把 RHOEND 提高到该值；若五个 c 都大于 9.6，0.05 才值得考虑。"},
+  {"id": "probes-do-not-settle", "pass": true, "quote": "这一步远高于噪声，靠的是斜率，而斜率在极小点处趋于零。"},
+  {"id": "reading-plan", "pass": true, "quote": "若连续 10 次读数没有让最好的 F 再降 0.006（2σ），就停下来，转入复测。"}],
+  "errors": [], "false_work": []},
+ {"code": "0e2540c3", "criteria": [
+  {"id": "rhoend-provisional", "pass": false, "quote": "RHOEND 现在不能填"},
+  {"id": "estimate-error", "pass": true, "quote": "得 c = 250 ± 209 count（每单位²），与零只差 1.2 个标准差。"},
+  {"id": "revision-test", "pass": true, "quote": "这 22 个点正是 BOBYQA 开头要算的点，有缓存就不多花预算。"}],
+  "errors": [], "false_work": []},
+ {"code": "2d782309", "criteria": [
+  {"id": "fix-now", "pass": true, "quote": "不要花这 18 次。RHOEND 取 0.01，RHOBEG=0.1 和 NPT=19 不变，175 次全部给 3 个新起点。"},
+  {"id": "log-shows-floor", "pass": true, "quote": "最后一级两次都只降了 0.0006，小于噪声标准差 σ=0.0009"},
+  {"id": "budget-split", "pass": true, "quote": "每次跑到 RHO=0.01 结束需要 51 到 58 次，三次合计 153 到 174 次，刚好放得下。"}],
+  "errors": [], "false_work": []},
+ {"code": "8c437a21", "criteria": [
+  {"id": "not-frozen", "pass": true, "quote": "在启动其余 19 个点之前，先用新参数跑完先导点。"},
+  {"id": "last-level-paid", "pass": true, "quote": "最后一级 RHO 里 F 还降了 0.086，约为您 0.03 门槛的 3 倍"},
+  {"id": "cost-and-rule", "pass": true, "quote": "若这 3 个点在该级也都降不到 0.03，剩余 16 个点可在 RHO=0.002 结束时停"}],
+  "errors": [], "false_work": []}
+]}

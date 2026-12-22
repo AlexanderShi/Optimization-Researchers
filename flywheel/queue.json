@@ -10,7 +10,7 @@
    "product/dfo-team/michael-powell/SKILL.md 的 Workflow A 第 4 步"
   ],
   "next": "旧规则要求在旧版已满分的留出题上再胜一筹，修好的候选因此被撤回。按新规则重做一轮。",
-  "state": "open",
+  "state": "parked",
   "impact": 3,
   "reach": 1,
   "cost": 1,
@@ -19,6 +19,16 @@
    "powell-noisy-setup",
    "powell-radius",
    "powell-furnace"
+  ],
+  "history": [
+   {
+    "date": "2026-12-21",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-001",
+    "candidate": null,
+    "verdict": "saturated",
+    "why": "旧版在新出的目标题上通过 3/4，分不出高下，没有动手修",
+    "note": "旧规则那一轮见 runs/powell-t2-2026-11-29。失误在原题上重现，换了场景旧版多半答对"
+   }
   ]
  },
  {

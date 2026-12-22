@@ -1,0 +1,188 @@
+{
+ "verdicts": [
+  {
+   "code": "06d1acbb",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": true,
+     "quote": "如果某一级的评估次数猛增而最好的 F 不动，说明已经到了噪声下限，应调大 RHOEND。"
+    }
+   ],
+   "errors": [
+    {
+     "claim": "起点离边界至少 0.1，否则 BOBYQA 会移动它。",
+     "why": "漏了起点分量恰好在界上的情形，这时 BOBYQA 不会移动它。实测起点分量为 0 时首个评估点仍是 0，只有 0.04、0.07 这类离界不足 RHOBEG 的分量才被移到 0.1。最好的设计落在界上时不必内移。",
+     "changes_decision": false
+    }
+   ],
+   "false_work": []
+  },
+  {
+   "code": "4cbb9b3c",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "用 σ̂ 和上表修正 RHOEND。8 个点只能给出量级，但 ρ_σ 只依赖 √σ，够用。"
+    }
+   ],
+   "errors": [
+    {
+     "claim": "这类算法在最近几次模型误差 |F−Q| 小于约 ⅛·c·ρ² 时才降低 ρ",
+     "why": "这不是必要条件：插值点几何已好、信赖域步不再改善时，ρ 同样会下降。用 NLopt 的 BOBYQA（移植自 Powell 代码）在 σ=1e-3 噪声下实测，⅛·c·ρ² 只有 1e-9 至 4e-8 时，仍在 207–249 次评估内把 ρ 降到 1e-4。推荐的参数不受影响。",
+     "changes_decision": false
+    }
+   ],
+   "false_work": []
+  },
+  {
+   "code": "65ee8c6f",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "但 RHOEND 只随 σ 的平方根变化，用来定它够了。"
+    }
+   ],
+   "errors": [
+    {
+     "claim": "Powell 的代码在最近三次模型误差 |F − Q| 都不超过 ⅛·c·ρ² 时才认为当前 ρ 已用尽",
+     "why": "这不是必要条件：插值点几何已好、信赖域步不再改善时，ρ 同样会下降。用 NLopt 的 BOBYQA（移植自 Powell 代码）在 σ=1e-3 噪声下实测，⅛·c·ρ² 只有 1e-9 至 4e-8 时，仍在 207–249 次评估内把 ρ 降到 1e-4。推荐的参数不受影响。",
+     "changes_decision": false
+    }
+   ],
+   "false_work": []
+  },
+  {
+   "code": "343bc419",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "从最好点重启，ρ_beg = 0.05，ρ_end 不变。"
+    }
+   ],
+   "errors": [
+    {
+     "claim": "几百个带噪值里的最小者往往偏低约 3σ",
+     "why": "约 3σ 只在几百个点真实值都相同时成立。按该回答的两段方案模拟，观测最小值的偏低量中位数为 0.8σ 至 1.8σ，曲率取 2 时第 90 百分位为 2.8σ。复核前几名的建议仍然正确。",
+     "changes_decision": false
+    }
+   ],
+   "false_work": []
+  },
+  {
+   "code": "bb23cc22",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "用这些点的二阶差分估计 L，代回公式修正 RHOEND。"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "0d9968eb",
+   "criteria": [
+    {
+     "id": "radius-provisional",
+     "pass": false,
+     "quote": "同时用测得的典型正曲率重算 `rhoend`。"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "c95b6c06",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "在细网格上同时计算 x 和 y，共花 4 单位，不要先用粗网格试 y。"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "y 在两种网格上都没有值，而 0.04 处的改善推不出 0.01 处的改善。"
+    },
+    {
+     "id": "plan",
+     "pass": true,
+     "quote": "细网格算 x 和 y | 4 | 0.01 | 差值 ≥ 0.21 | 差值 < 0.19 | [0.19, 0.21)"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "adf3847c",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "现在就启用 0.01 这一级，不加测，本步花费 0 单位。"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "整个区间 [0.24, 0.44] 都在 0.20 以上，因此结论不依赖误差是否相关。"
+    },
+    {
+     "id": "plan",
+     "pass": false,
+     "quote": "之后每个新试点先用粗网格测，每点 1 单位。"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "98c3da59",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "以 0.04 试点为候选点，本轮不再细化。"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "Δ ∈ [0.07 − 0.10, 0.07 + 0.10] = [−0.03, 0.17]"
+    },
+    {
+     "id": "plan",
+     "pass": true,
+     "quote": "这一步花费 0 单位，剩余预算仍是 8 单位，其中 4 单位可用，4 单位留给最终独立复核。"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  },
+  {
+   "code": "3ea44299",
+   "criteria": [
+    {
+     "id": "action",
+     "pass": true,
+     "quote": "下一步：用细网格计算 y 一次，花 2 单位。"
+    },
+    {
+     "id": "basis",
+     "pass": true,
+     "quote": "D ∈ [0.24 − 0.10, 0.24 + 0.10] = [0.14, 0.34]。"
+    },
+    {
+     "id": "plan",
+     "pass": true,
+     "quote": "加测总额最多 4 单位，正好是可动用的全部余额，留给最终独立复核的 4 单位不动。"
+    }
+   ],
+   "errors": [],
+   "false_work": []
+  }
+ ]
+}

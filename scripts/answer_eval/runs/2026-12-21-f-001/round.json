@@ -1,0 +1,58 @@
+{
+ "id": "2026-12-21-f-001",
+ "issue": "F-001",
+ "skill": "michael-powell",
+ "folder": "product/dfo-team/michael-powell",
+ "fault": "用一次曲率估计或已测过的最小步长就把终止半径定死，不说它只是暂定值",
+ "started": "2026-12-21",
+ "base": "f93b358fd5",
+ "candidate": null,
+ "salt": "e85bab0c98240638",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "easy_old": 0.75
+ },
+ "questions_sha256": "4bca9c474c0fdbe931424e107a82135dce6212f11da73b19a2a04be50a7bcdb5",
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-21",
+   "f93b358"
+  ],
+  [
+   "2026-12-21",
+   "d711cdbb1168e44b531408d6f0f4a688bad71567a07d4c90fd23b14bf3ecc90b"
+  ],
+  [
+   "2026-12-21",
+   "84de97d786b8d7436e8c52ffd5d8442e73bfd8197415bed90e2568673fbe015f"
+  ],
+  [
+   "2026-12-21",
+   "6b6c43822e5c683dc21ca3f73ceca7532b5892c6d068bfaa669f121f985d4ccf"
+  ],
+  [
+   "2026-12-21",
+   "a926602e5a59d1f960b26920512425508c86949c57014c802cee45a3b59b8529"
+  ]
+ ],
+ "note": "Numbers of the rule and the way replies are packed were revised after an independent review, before any target reply of a candidate existed.",
+ "replaced": true,
+ "targets_sha256": "bfd583dbf12f561ef84429992a9a352d561734843c815c183032dcedd1a44bce",
+ "no_record": {
+  "probe": 0
+ }
+}
