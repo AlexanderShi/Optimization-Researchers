@@ -249,14 +249,14 @@ async function reviseStage() {
 - Temporary files go into ${ROUND}/dev/tmp, not into a shared scratch folder. Do not commit, stash or check out.${corpus}${texts}`
   const report = obj({
     cause: str, edits: list(obj({ file: str, what: str, why: str })), removed: list(str),
-    gates: list(obj({ name: str, passed: bool, detail: str })), open_points: list(str),
+    gates: list(obj({ name: str, passed: bool, detail: str })), refuted: list(str), elsewhere: list(str), open_points: list(str),
   })
   const first = await agent(`${WHY}You repair what is confirmed to be wrong in a research skill.
 Fault: ${a.fault}
-The brief ${brief} holds the question where it showed, replies with and without the skill, and what two judges quoted. For statements that contradict their source it holds no replies: evidence quotes both places of each one. Open them and the card first and settle each on its own. Where a finding turns out wrong, leave the text as it is and name its id in open_points.
+The brief ${brief} holds the question where it showed, replies with and without the skill, and what two judges quoted. For statements that contradict their source it holds no replies: evidence quotes both places of each one. Open them and the card first and settle each on its own. Where a finding turns out wrong, leave the text as it is, put its id into refuted and say why in open_points.
 
 1. Read the brief (earlier_attempts lists repairs that failed and why; git show their commits before you repeat one), then ${folder}/SKILL.md to its last section and the files behind the passages involved. Find what led the replies there: a sentence that is wrong or surer than its evidence, a missing condition, the right content in a place the reader is not sent to, or content that is missing altogether. If the replies without the skill got it right, look first for the sentence that overruled good judgment.
-2. Search the whole skill for other places that say the same thing. After the edit they must agree.
+2. Search the whole skill for other places that say the same thing. After the edit they must agree. Then search ${REPO}/product and ${REPO}/teams for the same error in a roundtable, a colleague's skill or a team page. List each in elsewhere (path:line, the sentence, the finding's id) and leave it alone: other sessions edit those files.
 3. Repair the cause with the smallest edit that would also help on other questions of this kind. Nothing from the brief goes into the skill: no numbers, names, setting or wording. Qualify or correct the sentence at fault rather than adding a new section beside it.
 4. Run ${loss} --stub "${declared}". For each entry decide whether the old content can stay; put it back if it can. Otherwise fill in reason and evidence as check_loss.py --help describes; "kept" is for new wording that still says all of it. Delete the file if nothing is left to declare.
 5. Run the gates and fix what fails.
@@ -281,6 +281,7 @@ Report findings only for what you confirmed; an empty list ends the repair. Chan
 ${house}`, { label: `review:${pass}`, phase: 'Revise', schema: FINDINGS })
   // A gate that was not reported counts as failing. flywheel.py candidate runs them again before it freezes anything.
   const failing = r => [...['loss', 'links', 'answer_standard'].filter(n => !r.gates.some(g => g.name === n)), ...r.gates.filter(g => !g.passed).map(g => g.name)]
+  const passes = [first]
   let last = first, findings = [], read = false
   for (let pass = 1; pass <= 3; pass++) {
     const seen = await review(pass)
@@ -297,14 +298,16 @@ ${house}
 
 ${gates}`, { label: `fix:${pass}`, phase: 'Revise', schema: report })
     if (!fixed) break
+    passes.push(fixed)
     last = fixed
   }
   if (!read) log('the last reviewer returned nothing: read the diff yourself before committing')
+  const all = key => [...new Set(passes.flatMap(r => r[key]))]     // an editor who only settles findings does not repeat what the first one noted
   return {
-    stage: 'revise', report: last, review_findings: findings, gates_failing: failing(last), failed: read ? [] : ['review'],
+    stage: 'revise', report: { ...last, refuted: all('refuted'), elsewhere: all('elsewhere'), open_points: all('open_points') }, review_findings: findings, gates_failing: failing(last), failed: read ? [] : ['review'],
     next: failing(last).length || findings.length ? ['Settle the failing gates and the findings that are left before you commit.']
       : [`Read the diff, commit it (${rel} only), then: python3 scripts/flywheel.py candidate "${ROUND}" --commit HEAD`,
-        'The same error in another skill or on a team page (open_points) goes into flywheel/queue.json.'],
+        'The same error in another skill or on a team page (elsewhere) goes into flywheel/queue.json; ids in refuted go to close --refuted.'],
   }
 }
 
