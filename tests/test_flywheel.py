@@ -403,6 +403,30 @@ class FlywheelTests(unittest.TestCase):
             self.assertIn(f"{name}.json 不能用", out)
         self.assertEqual({n: d["tree"] for n, d in scanned.items()}, {"haihao-lu": "old"})       # the version the readers saw
 
+    def test_a_long_skill_is_divided_among_readers(self):
+        folder = self.tmp / "long"
+        for name, size in {"SKILL.md": 60, "references/catalog.md": 30, "references/domains/a.md": 90, "references/domains/b.md": 40, "references/research/01.md": 500}.items():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
+            (folder / name).write_text("x" * size * 1000, encoding="utf-8")
+        self.assertEqual(fw.shares(folder), [["SKILL.md", "references/catalog.md"], ["references/domains/a.md", "references/domains/b.md"]])
+        with mock.patch.object(fw, "PRIVATE", self.tmp / "private"), mock.patch.object(fw, "SCANNED", self.tmp / "scanned.json"):
+            self.quiet(fw.scan, ["dimitris-bertsimas", "haihao-lu"], 7)
+            path = next((self.tmp / "private/scans").iterdir()) / "args.json"
+            self.preview(path)
+            divided = json.loads(path.read_text(encoding="utf-8"))["shares"]
+        self.assertEqual(list(divided), ["product/optimization-council/dimitris-bertsimas"])
+        self.assertGreater(len(divided["product/optimization-council/dimitris-bertsimas"]), 1)
+
+    def test_what_a_reader_left_out_is_recorded_and_comes_up_again(self):
+        out, _, scanned = self.scanned({"haihao-lu": {"findings": [], "unread": ["references/x.md"]}, "yinyu-ye": {"findings": [], "unread": []}})
+        self.assertIn("haihao-lu：没有读完", out)
+        self.assertEqual((scanned["haihao-lu"]["unread"], "unread" in scanned["yinyu-ye"]), (["references/x.md"], False))
+        with mock.patch.object(fw, "PRIVATE", self.tmp / "again"), mock.patch.object(fw, "SCANNED", self.tmp / "scanned.json"):
+            self.quiet(fw.scan, [], 100)
+            due = json.loads((next((self.tmp / "again/scans").iterdir()) / "args.json").read_text(encoding="utf-8"))["folders"]
+        self.assertTrue(due[-1].endswith("/haihao-lu"))          # skills nobody has read come first
+        self.assertFalse(any(f.endswith("/yinyu-ye") for f in due))
+
     def test_a_round_in_which_nothing_holds_can_be_closed(self):
         self.scanned({"michael-powell": {"findings": [self.FOUND]}})
         self.quiet(fw.start, "F-901", self.round, "HEAD", {})

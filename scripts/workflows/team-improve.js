@@ -23,7 +23,8 @@ export const meta = {
  *   args.model, args.effort   optional model and effort for the answering agents (default: the session model, "high").
  *                   All arms use the same ones. At "max" one reply can turn into half an hour of numerical experiments.
  *   args.judge_model  optional model for judge 2; a different one does not share judge 1's blind spots
- *   scan:    args.folders: skill folders, from the repository root (args.round is a folder for the results)
+ *   scan:    args.folders: skill folders, from the repository root (args.round is a folder for the results);
+ *            args.shares {folder: [[file, ...], ...]} for a skill that several readers divide
  *   answer:  args.phase, args.jobs [{code, skill}] (skill: file in the round folder, null in the no-skill arm)
  *   judge:   args.phase, args.codes; args.judges: the judges still missing ([1, 2], one of them, or [] when only the
  *            third is); args.ruling: number of the next adjudicator file
@@ -48,7 +49,7 @@ function need(keys) {
 need(['repo', 'round', 'date', 'skill', 'stage'])
 if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.date))) throw new Error(`${NAME}: args.date must be "YYYY-MM-DD"`)
 if (![a.repo, a.round].every(p => /^(?:[A-Za-z]:[\\/]|\/)/.test(String(p)))) throw new Error(`${NAME}: args.repo and args.round must be absolute paths`)
-const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'effort', 'judge_model', 'phase', 'jobs', 'codes', 'judges', 'ruling', 'fault', 'folder', 'base', 'folders']
+const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'effort', 'judge_model', 'phase', 'jobs', 'codes', 'judges', 'ruling', 'fault', 'folder', 'base', 'folders', 'shares']
 const unknownArgs = Object.keys(a).filter(k => !KNOWN_ARGS.includes(k))
 if (unknownArgs.length) log(`${NAME}.js ignores args key(s) it does not know (misspelt?): ${unknownArgs.join(', ')}`)
 
@@ -68,26 +69,35 @@ async function scanStage() {
   const folders = a.folders
   if (!Array.isArray(folders) || !folders.length || !folders.every(f => /^(?:product\/[^/]+|teams)\/[^/]+$/.test(f))) throw new Error(`${NAME}: args.folders needs skill folders such as product/<team>/<member>`)
   const name = f => f.split('/').pop()
-  const FOUND = obj({ findings: list(obj({ title: str, where: str, says: str, against: str, source_says: str, fix: str, changes_advice: bool })) })
+  const FOUND = obj({ findings: list(obj({ title: str, where: str, says: str, against: str, source_says: str, fix: str, changes_advice: bool })), unread: list(str) })
+  const jobs = folders.flatMap(f => ((a.shares && a.shares[f]) || [null]).map((files, k) => ({ folder: f, files, label: `scan:${name(f)}${files ? `:${k + 1}` : ''}` })))
   const fields = `Fields: title and fix in Chinese, one plain sentence each (what is wrong; what the text should say); where and against as path:line from the skill folder, against also with card and page when a card decides; says and source_says are verbatim quotes, at most 200 characters; changes_advice when a reader who follows the wrong statement would decide differently.`
   const closed = `${SEALED} Change nothing in the repository.`
-  const found = await parallel(folders.map(f => () => agent(`${WHY}You look for statements in a research skill that its own evidence contradicts. The skill: ${REPO}/${f}
-Read SKILL.md to its last section and the files it routes to. Take every rule, number, condition and attribution that decides something and compare the places that state it: SKILL.md, the part files, the Roundtable Card, and under references/research/ the ledger (09), the synthesis (08), the notes and the paper cards it cites. A roundtable or corpus skill: compare it with the member files, reports and source lists it names.
-Report a finding only when two places cannot both be right, or when the cited card says something else. Open both places and quote them, and settle from the card or the quoted source which one is right. Leave out style, layout, missing content, coverage counts, and differences that are only a matter of wording. At most 8, those that would mislead a reader first. An empty list is a good result.
+  const found = await parallel(jobs.map(j => () => agent(`${WHY}You look for statements in a research skill that its own evidence contradicts. The skill: ${REPO}/${j.folder}
+${j.files ? `Several readers divide this skill. Yours are ${j.files.join(', ')}: read them to the end, and SKILL.md as far as you need it to understand them.` : 'Read SKILL.md to its last section and the files it routes to.'} Take every rule, number, condition and attribution that decides something and compare the places that state it: SKILL.md, the part files, the Roundtable Card, and under references/research/ the ledger (09), the synthesis (08), the notes and the paper cards it cites. A roundtable or corpus skill: compare it with the member files, reports and source lists it names.
+Report a finding only when two places cannot both be right, or when the cited card says something else. Open both places and quote them, and settle from the card or the quoted source which one is right. The usual cause is a sentence that lost its condition, exception or scope when the source was condensed, so open the card behind each rule instead of trusting that it was copied well. Leave out style, layout, missing content, coverage counts, and differences that are only a matter of wording. At most 12, those that would mislead a reader first. An empty list is a good result.
+unread: what you did not get to, one short line each: files or sections you did not compare, or that there were more than 12. Empty when you are through.
 ${fields}
-${closed}`, { label: `scan:${name(f)}`, phase: 'Scan', effort: 'high', schema: FOUND })))
-  const read = folders.map((f, i) => ({ folder: f, findings: found[i] && found[i].findings })).filter(s => s.findings)
+${closed}`, { label: j.label, phase: 'Scan', effort: 'high', schema: FOUND })))
+  const read = folders.map(f => {
+    const mine = jobs.map((j, i) => ({ ...j, result: found[i] })).filter(j => j.folder === f), back = mine.filter(j => j.result)
+    return { folder: f, findings: back.flatMap(j => j.result.findings), unread: [...back.flatMap(j => j.result.unread), ...mine.filter(j => !j.result).flatMap(j => j.files || ['SKILL.md'])], back: back.length }
+  }).filter(s => s.back).map(({ back, ...s }) => s)
   const failed = folders.filter(f => !read.some(s => s.folder === f)).map(name)
   if (!read.length) return { stage: 'scan', failed }
   // Refuted by agents that did not make the findings; they write the files, so that only checked findings can be collected.
-  const groups = [0, 1].map(k => read.filter((_, i) => i % 2 === k)).filter(g => g.length)
+  const many = Math.max(2, Math.ceil(read.reduce((n, s) => n + s.findings.length, 0) / 15))
+  const groups = Array.from({ length: many }, () => [])
+  const load = g => g.reduce((n, s) => n + s.findings.length, 0)
+  for (const s of [...read].sort((x, y) => y.findings.length - x.findings.length)) groups.sort((x, y) => load(x) - load(y) || x.length - y.length)[0].push(s)
+  groups.splice(0, groups.length, ...groups.filter(g => g.length))
   const checked = await parallel(groups.map((group, k) => () => agent(`${WHY}Findings about research skills, each claiming that a statement is contradicted by the skill's own evidence. Try to refute every one before it is allowed to change a skill.
 ${JSON.stringify(group)}
 Paths are relative to ${REPO}/<folder>. Open both places, and the card and page where one is named. confirmed is true only if the two really cannot both be right and the evidence settles which one is; a difference explained by another version, date, problem class or by a qualifier nearby is refuted. Correct title, quotes, lines and fix where they are inexact.
-For each of the ${group.length} skill(s) write ${ROUND}/<last part of folder>.json with the Write tool: {"findings": [the finding's fields, plus "confirmed": true or false, "why": one sentence]}, an empty list when there were none. Parse each file once.
+For each of the ${group.length} skill(s) write ${ROUND}/<last part of folder>.json with the Write tool: {"findings": [the finding's fields, plus "confirmed": true or false, "why": one sentence], "unread": [copied unchanged]}, empty lists when there were none. Parse each file once.
 ${fields}
 ${closed}`, { label: `refute:${k + 1}`, phase: 'Scan', effort: 'high', schema: obj({ written: list(str), confirmed: { type: 'integer' }, refuted: { type: 'integer' } }) })))
-  return { stage: 'scan', skills: read.length, found: read.reduce((n, s) => n + s.findings.length, 0), confirmed: checked.reduce((n, c) => n + (c ? c.confirmed : 0), 0), failed: [...failed, ...groups.flatMap((g, k) => (checked[k] ? [] : g.map(s => name(s.folder))))] }
+  return { stage: 'scan', skills: read.length, found: read.reduce((n, s) => n + s.findings.length, 0), confirmed: checked.reduce((n, c) => n + (c ? c.confirmed : 0), 0), unread: read.filter(s => s.unread.length).map(s => ({ skill: name(s.folder), unread: s.unread })), failed: [...failed, ...groups.flatMap((g, k) => (checked[k] ? [] : g.map(s => name(s.folder))))] }
 }
 
 async function answerStage() {

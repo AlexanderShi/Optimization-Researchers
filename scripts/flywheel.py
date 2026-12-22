@@ -48,6 +48,7 @@ RUNS = REPO / "scripts" / "answer_eval" / "runs"
 PRIVATE = Path.home() / ".optimization-researchers"
 LOCAL_USER = re.compile(r"[\\/]" + re.escape(Path.home().name) + r"(?![\w-])|[A-Za-z]:[\\/]+Users")     # 本机路径，不许进公开仓库
 SEALED = {"holdout.md", "fidelity.md", "10-claim-audit.md"}
+SHARE = 135_000     # 自查时一位读者能逐句对完的正文，按字符数。更长的 skill 分给几位
 
 KINDS = {   # 问题类型: (说明, 走哪条流水线)
     "harm": ("带 skill 反而答错，或不如不带", "start → step（盲测一轮）"),
@@ -184,7 +185,8 @@ def status() -> int:
     print(f"\n题库 · {len(cases)} 组 {sum(len(set_questions(e)) for e in cases.values())} 题，"
           f"覆盖 {len(covered & everyone)}/{len(everyone)} 个 skill")
     done = read_json(SCANNED) if SCANNED.exists() else {}
-    print(f"自查 · {len(everyone & done.keys())}/{len(everyone)} 个 skill 和自己的出处对过")
+    partly = sorted(n for n in everyone & done.keys() if done[n].get("unread"))
+    print(f"自查 · {len(everyone & done.keys())}/{len(everyone)} 个 skill 和自己的出处对过" + (f"，其中没读完的：{'、'.join(partly)}" if partly else ""))
     tight = []
     for path in REPO.glob("product/*/*/SKILL.md"):
         text = path.read_text(encoding="utf-8")
@@ -840,6 +842,18 @@ def close(folder: Path, note: str, refuted: list[str] = ()) -> int:
 
 # ---------------------------------------------------------------- 信号
 
+def shares(folder: Path) -> list[list[str]]:
+    """正文太长的 skill 怎么分给几位读者。研究笔记、卡片和来源清单是拿来对照的，不算正文。"""
+    size = {p.relative_to(folder).as_posix(): len(p.read_text(encoding="utf-8")) for p in folder.rglob("*.md")
+            if not {"research", "sources", "private"} & set(p.relative_to(folder).parts) and p.name.lower() not in SEALED}
+    parts = [["SKILL.md"]]
+    for name in sorted(size.keys() - {"SKILL.md"}, key=lambda n: ("/" in n.removeprefix("references/"), n)):      # 顶层的小文件跟着 SKILL.md，成组的分文件连在一起
+        if sum(size[n] for n in parts[-1]) + size[name] > SHARE:
+            parts.append([])
+        parts[-1].append(name)
+    return parts
+
+
 def scan(names: list[str], most: int) -> int:
     """挑还没查过、或查过之后又改了的 skill，打印要启动的工作流。"""
     done = read_json(SCANNED) if SCANNED.exists() else {}
@@ -855,7 +869,8 @@ def scan(names: list[str], most: int) -> int:
     if unknown:
         raise ValueError(f"没有这些 skill：{'、'.join(unknown)}")
     size = lambda n: sum(p.stat().st_size for p in (REPO / folders[n]).rglob("*.md"))
-    due = names or sorted((n for n in folders if done.get(n, {}).get("tree") != trees[n]), key=lambda n: (n in done, -size(n)))   # 没查过的先查，字多的在前
+    # 没查过的先查，字多的在前。改过的和上次没读完的也要再查。
+    due = names or sorted((n for n in folders if done.get(n, {}).get("tree") != trees[n] or done[n].get("unread")), key=lambda n: (n in done, -size(n)))
     if not due:
         print("所有 skill 在现在的版本上都查过了")
         return 0
@@ -863,6 +878,9 @@ def scan(names: list[str], most: int) -> int:
     out.mkdir(parents=True, exist_ok=True)
     args = {"repo": REPO.as_posix(), "round": out.as_posix(), "date": dt.date.today().isoformat(), "skill": "scan", "stage": "scan",
             "folders": [folders[n] for n in due[:most]]}
+    split = {folders[n]: parts for n in due[:most] if len(parts := shares(REPO / folders[n])) > 1}
+    if split:
+        args["shares"] = split
     write_json(out / "args.json", args)
     write_json(out / "trees.json", {folders[n]: trees[n] for n in due[:most]})
     print(f"下一步：查 {len(args['folders'])} 个 skill，之后还剩 {max(0, len(due) - most)} 个")
@@ -888,15 +906,18 @@ def collect(folder: Path) -> int:
             print(f"{name}：扫描之后移走或删掉了，跳过")
             continue
         try:
-            confirmed = [f for f in read_json(report)["findings"] if f.get("confirmed")]
+            content = read_json(report)
+            confirmed, unread = [f for f in content["findings"] if f.get("confirmed")], [str(u) for u in content.get("unread") or []]
             if any(not f.keys() >= {"title", "where", "says", "against", "source_says", "fix", "changes_advice"} for f in confirmed):
                 raise ValueError("条目缺字段")
-            if LOCAL_USER.search(json.dumps(confirmed, ensure_ascii=False).replace("\\\\", "/")):
+            if LOCAL_USER.search(json.dumps([confirmed, unread], ensure_ascii=False).replace("\\\\", "/")):
                 raise ValueError("里面有本机路径")
         except (ValueError, KeyError, TypeError, AttributeError) as error:
             print(f"{report.name} 不能用（{error}），没有收。改好后再收一次，或下次再查")
             continue
-        done[name] = {"date": today, "tree": trees[path], "found": len(confirmed)}
+        done[name] = {"date": today, "tree": trees[path], "found": len(confirmed)} | ({"unread": unread} if unread else {})
+        if unread:
+            print(f"{name}：没有读完，下次还会排进来：{'；'.join(unread)}")
         for f in confirmed:
             evidence = [f"{path}/{f['where']}：{f['says']}", f"{f['against']}：{f['source_says']}"]
             if evidence[0] in known:
