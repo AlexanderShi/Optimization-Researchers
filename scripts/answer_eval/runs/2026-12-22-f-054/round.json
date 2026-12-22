@@ -1,0 +1,263 @@
+{
+ "id": "2026-12-22-f-054",
+ "issue": "F-054",
+ "issues": [
+  "F-054",
+  "F-055",
+  "F-056",
+  "F-057",
+  "F-058",
+  "F-059",
+  "F-060",
+  "F-061",
+  "F-062",
+  "F-063",
+  "F-064",
+  "F-065",
+  "F-066",
+  "F-067",
+  "F-068",
+  "F-069",
+  "F-070",
+  "F-071",
+  "F-072",
+  "F-073",
+  "F-074",
+  "F-075"
+ ],
+ "skill": "dimitris-bertsimas",
+ "folder": "product/optimization-council/dimitris-bertsimas",
+ "fault": "22 statement(s) that their own sources contradict, listed under evidence in the brief: F-054, F-055, F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-064, F-065, F-066, F-067, F-068, F-069, F-070, F-071, F-072, F-073, F-074, F-075",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-054",
+   "title": "技法目录把 S078 列为“代理指标偏向现行做法”的例子，但卡片写明它的模拟指标偏向模型自己，另一个匹配指标的偏差方向不定。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/technique-catalog.md:109：when the truth is unobservable, choose proxies whose bias favours the incumbent and say which way. Cards: [S078 pp. 14–16;",
+    "references/research/cards/c17.md:22 (card S078, pp. 15–16); also references/research/08-deep-reading-synthesis.md:146：a bias in the model's favour; the matching metric scores a regimen in another population, a bias either way (pp. 15–16)"
+   ],
+   "fix": "应把 S078 从“偏向现行做法”的例证中移出，改写为：它并用两个代理指标（模拟指标偏向模型，匹配指标偏差方向不定），逐一说明偏差，只有结果有利时才进入下一步试验。"
+  },
+  {
+   "id": "F-055",
+   "title": "轮询系统一行把“访问频率的凸界”列在“对每个策略都有效的界”之下，但该凸界只对静态策略成立，动态策略在切换时间小时可以低于它。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/technique-catalog.md:36：| Polling systems | convex bound on visit frequencies | a routing table rounded by an IP | [S185 pp. 29–31] |",
+    "references/research/cards/c03.md:76 (card S185, pp. 26–28); also references/research/cards/s2-02.md:109, 110, 112 (card S293, pp. 14–17, 31)：polling with Poisson arrivals, FIFO within each class and changeover times, the convex bound holding for static policies only (pp. 26–28)"
+   ],
+   "fix": "应写明该凸界只是静态策略的下界（S185 定理 5，pp. 27–28）；要给包括动态策略在内的所有策略定界，须用另外那条界（S185 定理 7，p. 29；S293 定理 4，pp. 21–23）。"
+  },
+  {
+   "id": "F-056",
+   "title": "“多任务少类型”一行丢了“目标为完工时间（makespan）”这个条件：换成持有成本目标时，流体最优值一般未被证明是下界，流体控制问题的复杂度也未解决。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/technique-catalog.md:37：| Many jobs of few types (job shop, packet routing) | fluid LP, solved in closed form | a schedule that tracks the fluid optimum, with an additive error |",
+    "references/research/cards/s2-04.md:46, 49 (card S207, pp. 4–5, 13); the row's own cards S130 (pp. 7–8) and S205 (pp. 7–9) treat the makespan only：The fluid optimum is a lower bound only when the weights do not depend on the stage; in general the paper proves Z_JS ≥ Z_F − O(N) and says it could not prove more (pp. 4–5)."
+   ],
+   "fix": "应限定为完工时间目标下流体松弛有闭式解且是下界，并注明持有成本目标下只有权重与工序阶段无关时流体值才是下界，否则只能证到相差 O(N)（S207）。"
+  },
+  {
+   "id": "F-057",
+   "title": "松弛层级一条笼统地说最高层是精确的并引了 S072，但 S072 的排队网络层级没有这个结论，卡片说网络情形仍留有间隙。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/technique-catalog.md:46：the k-th level is polynomial for fixed k and exact at the top, and its size limit is printed. Cards: [S185 pp. 22–24; S051 pp. 6–7; S368 pp. 4–8; S072 pp. 20–22].",
+    "references/research/cards/c2-01.md:86 (card S072, p. 21); exactness at order N is stated for restless bandits in references/research/cards/c06.md:101 (card S051, p. 7)：a gap remains for networks, attributed to a region that \"is not always a polyhedron\" (p. 21)"
+   ],
+   "fix": "应把“最高层精确”限定在不安分老虎机的 N 阶松弛（S051、S185），并注明多类排队网络的高阶松弛（S072）没有精确性保证，仍留有间隙。"
+  },
+  {
+   "id": "F-058",
+   "title": "文中说鲁棒 0–1 问题会原样继承名义问题的近似保证，漏掉了原文写明的例外：满足三角不等式的 TSP 的 3/2 近似不能传递。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/03-RO-robust-adaptive.md:31 (the same omission in references/domains/02-IO-integer-mixed-integer.md:35)：0–1 cost uncertainty by n + 1 nominal problems, approximability carried over [S004 pp. 8–11]",
+    "references/research/cards/c07.md:168, 195 (card S004, p. 11)：TSP under the triangle inequality (α = 3/2) does not transfer, because the modified instances may violate the inequality (p. 11)."
+   ],
+   "fix": "应写明：只有当 n + 1 个修改成本后的名义实例仍属于该近似算法适用的子类时，近似保证才传递；度量 TSP 的 3/2 近似就不传递。"
+  },
+  {
+   "id": "F-059",
+   "title": "文中把静态鲁棒解的 2 倍界和 1 + ρ/s 界说成一般成立，丢了适用条件：只有右端项不确定、覆盖型约束、不确定集在非负象限内。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/03-RO-robust-adaptive.md:43：Static robust is within 2 for symmetric sets and exact for hypercubes [S134 pp. 8–9, 20–21], 1 + ρ/s in general [S165 p. 21]",
+    "references/research/cards/s08.md:180–181 (card S165, pp. 21, 31); also references/research/cards/s07.md:347, 352 (card S134, pp. 2–4, 16, 19)：Without its assumptions it fails: gaps become unbounded outside the orthant or with uncertain A, B (p. 21)."
+   ],
+   "fix": "应写明：两个界针对右端项不确定的覆盖型问题，且不确定集在非负象限内；成本也不确定时变为 4（S134）和 (1 + ρ/s)²（S165）；S165 的模型中 A、B 不确定时差距可以无界。"
+  },
+  {
+   "id": "F-060",
+   "title": "文中断言没有一篇 Bertsimas 论文研究 LP/QP 线性代数或 KKT 求解，但 S040 的核心正是 QP 的 KKT 系统上的 Lemke 转轴、基更新和 LU 分解。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/01-LO-linear-optimization.md:131：no Bertsimas paper studies LP/QP linear algebra, active-set degeneracy or KKT solves.",
+    "references/research/cards/c12.md:15–20 (card S040, pp. 3–6)：with Lemke's pivoting method on the LCP formed by the QP's KKT conditions. It is warm-started from the parent's basis"
+   ],
+   "fix": "应改为：LO 主题的论文没有这类研究，但 S040（2009）在分支定界节点上用 Lemke 法求解 QP 的 KKT 系统，并研究了删行列后的基更新、LU 分解和热启动。"
+  },
+  {
+   "id": "F-061",
+   "title": "文中说基于检验的集合要用比矩集合更重的锥，与卡片相反：基于检验的模型多数化为 LP 或 SOCP，矩集合（Delage–Ye、S053）才需要 LMI/SDP。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/03-RO-robust-adaptive.md:157：moment sets (one convex program, no convergence as samples grow) against test-based sets (finite-sample and asymptotic guarantees, heavier cones)",
+    "references/research/cards/c19.md:44 (card S039, pp. 3, 16–23); also references/research/cards/c18.md:54 (card S013, p. 27) and references/research/cards/s07.md:163 (card S053, p. 5)：a data-driven DRO that reduces to an LP or SOCP for off-the-shelf solvers in most cases of practical interest"
+   ],
+   "fix": "应写明：基于检验的集合多数得到 LP 或 SOCP，只有部分检验（如 G 检验）需要指数锥；这里对比的矩集合（S053、Delage–Ye）需要 SDP/LMI。"
+  },
+  {
+   "id": "F-062",
+   "title": "批评表把 Cakmak 等人的批评写成“只处理实现误差”，但他们说的是该方法不适用于只有参数不确定性的情形，而且 S090 本身把参数不确定性并入了同一算法。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/03-RO-robust-adaptive.md:125：Zheng et al., Cakmak et al.: single objective, implementation errors only (note 05 §4.6)",
+    "references/research/05-peer-critique.md:237; also references/research/cards/c2-02.md:278 (card S090, p. 12) and references/domains/03-RO-robust-adaptive.md:191：Parameter uncertainty is folded in by treating the parameters as decision variables pinned at their estimates (problem (28), p. 12)."
+   ],
+   "fix": "应写明：Cakmak 等人的说法是该方法不适用于只有参数不确定性的情形；S090 本身能同时处理实现误差和参数不确定性。"
+  },
+  {
+   "id": "F-063",
+   "title": "文中无条件地说度约束不改变 LP 松弛值，漏掉了简约性质（parsimonious property）所需的三角不等式。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/02-IO-integer-mixed-integer.md:31：degree constraints leave the LP value unchanged; Held–Karp then gives the Steiner and k-connected LP values",
+    "references/research/cards/c02.md:15, 32 (card S052, pp. 5–7)：the property fails without the triangle inequality (p. 6), absorbed by Theorem 3"
+   ],
+   "fix": "应写明：在三角不等式下，度约束不改变 LP 值；一般成本要先换成最短路长度（定理 3）再用这一性质。"
+  },
+  {
+   "id": "F-064",
+   "title": "文中说基追踪去噪就是透视松弛，漏掉了只有正则参数 γ 足够大时才成立的条件。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/02-IO-integer-mixed-integer.md:96 (the same omission in line 52)：basis pursuit denoising is the perspective relaxation [S290 pp. 10–11]",
+    "references/research/cards/s20.md:26 (card S290, Theorem 4, p. 11)：When γ ≥ max_{x∈X} ‖Wx‖∞², its continuous relaxation is (weighted) Basis Pursuit Denoising (Theorem 4, p. 11)"
+   ],
+   "fix": "应写明：当 γ ≥ max‖Wx‖∞² 时，该 MISOCP 的透视松弛才等于（加权）基追踪去噪。"
+  },
+  {
+   "id": "F-065",
+   "title": "稀疏 PCA 的“差距低于 2%”丢了适用条件：它只属于已知最优解实例上的完整 PSD 松弛加舍入，换用 SOC 子式松弛后 arrhythmia 为 8.87%，放大规模后差距可到 54.4%。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/06-ML-machine-learning-statistics.md:37：p = 1300 certified at small k, nothing certified for p > 300 with k > 10 in 600 s, gaps under 2% [S183 pp. 20–21]",
+    "references/research/cards/s2-14.md:82–83 (card S183, p. 21 and Table 3, p. 22; pp. 23–25, Table 5)：With SOC minors: 8.87% on arrhythmia (k = 20) in 22 s, against 18.45% for Berk–Bertsimas in 600 s (p. 23). On 600 GB of RAM it reaches p = 8000, with gaps from 0.01% to 54.4% (Table 5, pp. 24–25)."
+   ],
+   "fix": "应写明：低于 2% 的差距只针对用松弛 (20) 加舍入、最优解已知的实例；改用 SOC 子式松弛后 arrhythmia（k = 20）为 8.87%，p 到 8000 时为 0.01%–54.4%。"
+  },
+  {
+   "id": "F-066",
+   "title": "“鲁棒模型在多数分出胜负的 UCI 数据集上领先”没写对手：只对名义模型（树对 CART）成立，对正则化模型和名义 OCT 反而输多赢少。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/06-ML-machine-learning-statistics.md:39：robust models ahead on most decided UCI sets [S104 p. 24]",
+    "references/research/cards/c19.md:134, 136–137 (card S104, Table 4, p. 24; Tables 6–8, pp. 27–29; the tallies are the card reader's)：My tally over all data sets: robust-in-both SVM against regularized SVM wins 26 and loses 35; logistic regression wins 32 and loses 33."
+   ],
+   "fix": "应写明领先是相对名义 SVM、名义逻辑回归和 CART 而言，并注明按卡片统计，对正则化 SVM 为 26 胜 35 负、对正则化逻辑回归为 32 胜 33 负、对名义 OCT 为 24 胜 28 负。"
+  },
+  {
+   "id": "F-067",
+   "title": "开放问题清单仍把“流体问题的最优算法”列为未解，而他与 Luo 在 1998 年的论文已给出有限收敛、以对偶间隙认证的算法。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/05-SD-stochastic-dynamic-queueing.md:158：an optimal algorithm for the fluid problem [S098 preprint p. 33]",
+    "references/research/cards/c2-01.md:139 (card S098, p. 33); also references/research/cards/c05.md:25 (card S156, Theorem 5, p. 29)：Its open problem, an optimal algorithm for the fluid problem (p. 33), is the subject of Luo–Bertsimas (S156, received October 1995), which cites Avram–Bertsimas–Ricard (card S156, p. 2)."
+   ],
+   "fix": "应从开放问题中移出，或注明这是 1994 年预印本的提法，后由 S156 的有限收敛算法处理，剩下的限制是求解时间随精度要求近乎指数增长。"
+  },
+  {
+   "id": "F-068",
+   "title": "开放问题清单把“网络的 SDP 松弛”列为未做，但他自己 1999 和 2000 年的论文已在网络上建立并计算过，CP 文件还引用了结果。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/05-SD-stochastic-dynamic-queueing.md:153：systematic policies from relaxations, bounds on the heuristic–relaxation gap, and SDP relaxations for networks [S185 p. 51]",
+    "references/research/cards/s04.md:129 (card H010, pp. 25–28); also references/domains/04-CP-convex-conic-moment.md:31 (S007 pp. 16–18)：it computes SDP relaxations on three small networks and proposes two network policies, though the policies are untested (pp. 25–28)."
+   ],
+   "fix": "应注明这是 1995 年综述的提法：网络 SDP 松弛已在 H010（1999，网络算例上增益不显著，单站算例上不精确）和 S007（2000，两站网络比 LP 界提高 55–60%）中算过，仍开放的是系统化的策略导出和差距界。"
+  },
+  {
+   "id": "F-069",
+   "title": "SKILL.md 说等额拆单“只在一个模型下最优”，但卡片和 SD 文件都记录了第二种情形：带禁止卖出约束的乘性冲击且 θ = 1 时等额拆单同样最优。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/SKILL.md:393：the equal split optimal under one model only [S009 pp. 4, 9–10, 43]",
+    "references/research/cards/c04.md:199 (card S009, pp. 36–37); also references/domains/05-SD-stochastic-dynamic-queueing.md:51：Under multiplicative impact the policy has a threshold structure (pp. 36–37): wait for the last period if θ ≤ 1/2; the naive split if θ = 1; front-load if θ > 1."
+   ],
+   "fix": "应写成：等额拆单在线性永久冲击加算术随机游走下最优，在带禁止卖出约束的乘性冲击模型 θ = 1 时也最优；“仅一种特例”是论文第 43 页自己的说法。"
+  },
+  {
+   "id": "F-070",
+   "title": "CP 文件称 SKILL.md 的 Domain Map 仍写着“未发现批评或过程材料”且更正未应用，但 SKILL.md 现在的文字已经改过，那句引文已不存在。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/04-CP-convex-conic-moment.md:91：The Domain Map's \"No critique or process artefact found\" predates both (correction candidate, not applied).",
+    "SKILL.md:138; also references/research/09-evidence-ledger.md:138：⚠ thin process evidence; one printed critique, via a guest card"
+   ],
+   "fix": "应删去这句，或改为：旧版 Domain Map（见 ledger）曾写“未发现”，现行 SKILL.md 已更正为一条经客座卡片得到的书面批评。"
+  },
+  {
+   "id": "F-071",
+   "title": "DA 文件把“正的 ε 在固定决策规则下不必要”写成无条件结论，丢了“只就避免渐近过拟合而言、小样本时仍有收益”的限定。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/07-DA-prescriptive-analytics.md:89：positive ε unnecessary with fixed decision rules [S113 p. 23]",
+    "references/research/cards/c2-06.md:197, 256 (card S113, p. 23)：With a fixed, finite-dimensional rule space a positive ε \"is not necessary\"; it pays off only at N ∈ {10, 25} (p. 23)."
+   ],
+   "fix": "应写成：决策规则空间固定且有限维时，正的 ε 对避免渐近过拟合不是必需的，但在小样本（N = 10、25）下仍降低样本外成本。"
+  },
+  {
+   "id": "F-072",
+   "title": "AP 文件说公平的代价只由参与者人数的函数界定，丢了效用集为凸紧集、各方最大可达效用相等这两个前提。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/09-AP-applications.md:52：lost efficiency bounded by a function of the number of players only [S012 pp. 7, 11–14]",
+    "references/research/cards/c13.md:190 (card S026, p. 8); also references/research/cards/c13.md:79, 88 (card S012, pp. 6–7, 11, 14)：unequal maxima give the bound (2), which depends on the ratio B/L (p. 8)"
+   ],
+   "fix": "应写明：效用集为凸紧集且各方最大可达效用相等时，效率损失的界只依赖人数；最大效用不等时界还依赖其比值，效用集非凸时损失可任意接近 1。"
+  },
+  {
+   "id": "F-073",
+   "title": "SKILL.md 说等额拆单只在一个模型下最优，但论文卡片和 AP 文件都记录了第二种情形：乘性冲击、禁止卖出约束下 θ = 1 时它同样最优。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/SKILL.md:393：the equal split optimal under one model only [S009 pp. 4, 9–10, 43]",
+    "references/research/cards/c04.md:199, 241 (card S009, pp. 36–37); also references/domains/09-AP-applications.md:48：Under multiplicative impact the policy has a threshold structure (pp. 36–37): wait for the last period if θ ≤ 1/2; the naive split if θ = 1; front-load if θ > 1."
+   ],
+   "fix": "应写成：等额拆单在线性永久冲击加算术随机游走下最优，在带禁止卖出约束的乘性冲击模型中 θ = 1 时也最优，其他情形一般不最优；references/research/09-evidence-ledger.md 第 973 和 1369 行的同一说法一并改。"
+  },
+  {
+   "id": "F-074",
+   "title": "AP 文件把 OCP 能源 LP 的先聚合再鲁棒化列在“不增加变量的手法”之下，而卡片记载该鲁棒对应式增加了大量新变量和新约束。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/09-AP-applications.md:74：routes as poset constraints [S037 pp. 2–5], an energy LP kept an LP by aggregating constraints before robustifying [S307 pp. 20–23]",
+    "references/research/cards/c30.md:49 (card S307, pp. 21–22)：The result is still an LP, and its size is counted: 2·|D|·(5·|N|·|H|·|M|·|Y| + 1) new variables"
+   ],
+   "fix": "应把能源 LP 从“不增加变量”的列举中分出来，写明它聚合约束后对偶化仍是 LP，但要增加变量和约束。"
+  },
+  {
+   "id": "F-075",
+   "title": "DA 文件说对偶间隙把逆均衡估计变成一个锥规划，丢了待估函数须对参数线性（或用核方法）的条件。",
+   "places": [
+    "product/optimization-council/dimitris-bertsimas/references/domains/07-DA-prescriptive-analytics.md:64：duality gaps that make inverse equilibrium estimation one conic program [S058 pp. 8–10]",
+    "references/research/cards/c15.md:19 (card S058, pp. 11–12); the condition is at references/research/cards/c15.md:16 (Remark 3, p. 10)：The paper prints the boundary: linear demand gives an LP (Eq. 15), multinomial-logit demand a non-convex problem (pp. 11–12)."
+   ],
+   "fix": "应写成：待估函数对参数线性时，对偶间隙把逆均衡估计化为一个锥规划（LP 或 SOCP），非参数核形式为凸 QP；多项 logit 需求等非线性参数化则可能是非凸问题。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "c67dc7ee8bb778d7",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

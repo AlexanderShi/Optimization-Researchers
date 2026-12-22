@@ -1,0 +1,189 @@
+[
+ {
+  "id": "2e79f0d1eb",
+  "text": "According to Wright (line 243) [observed, S], the group regretted not writing them up.",
+  "where": "references/research/04-mentorship.md:269",
+  "reason": "wrong",
+  "evidence": "references/sources/talks/2019-informs-margaret-wright-interview-autocaptions.txt:243: Wright speaks for herself, \"in retrospect I wish we had\"; references/research/06-trajectory.md:261 \"Wright regrets not publishing\""
+ },
+ {
+  "id": "f2aa471dab",
+  "text": "Publish the verdict, negative or not, at least as a report; the group regretted leaving its ellipsoid results unpublished [04 §2.4].",
+  "where": "SKILL.md:218",
+  "lost": {
+   "words": [
+    "group regretted leaving its",
+    "results unpublished"
+   ]
+  },
+  "now": "Publish the verdict, negative or not, at least as a report, better as a paper: the ellipsoid tests got a 1980 report but no paper, and Margaret H. Wright later wished they had written one [04 §2.4; 06 T3].",
+  "reason": "wrong",
+  "evidence": "references/sources/talks/2019-informs-margaret-wright-interview-autocaptions.txt:243: the wish is Wright's own and is about a paper; references/research/06-trajectory.md:139: a 1980 report exists, so the results were not unpublished"
+ },
+ {
+  "id": "b45538ffc6",
+  "text": "2023), https://www.ccom.ucsd.edu/~peg/papers/bfgsdev.pdf",
+  "where": "SKILL.md:554",
+  "lost": {
+   "words": [
+    "www",
+    "peg papers bfgsdev"
+   ]
+  },
+  "now": "2023), https://ccom.ucsd.edu/reports/UCSD-CCoM-22-04.pdf (the version quoted here; since 26 Oct 2026 https://www.ccom.ucsd.edu/~peg/papers/bfgsdev.pdf serves an older one, dated May 1, 2022, without the \"dismissed\" sentence)",
+  "reason": "superseded",
+  "evidence": "https://ccom.ucsd.edu/reports/UCSD-CCoM-22-04.pdf is the version whose words and pages the skill quotes; the old address serves the version of May 1, 2022 since 26 Oct 2026 and stays, with that note, in the GR22 line of the Sources and in references/sources/RESOURCES.md:139"
+ },
+ {
+  "id": "7a62ed8736",
+  "text": "Its fate is unknown (Gaps).",
+  "where": "references/research/01-publications.md:151",
+  "lost": {
+   "words": [
+    "gaps"
+   ]
+  },
+  "now": "The journal fate of the second is unknown.",
+  "reason": "superseded",
+  "evidence": "references/research/03-process-evidence.md:164: the abstracts cover the same ground, and the preprint's record cites the report number of the 2017 paper, CCoM-13-4 (https://optimization-online.org/2013/10/4102/)"
+ },
+ {
+  "id": "3d65c9ef74",
+  "text": "| 2013 second-order regularized SQP preprint | Optimization Online 2013/10; no journal version found under that title | practice; the fate is a gap |",
+  "where": "references/research/01-publications.md:168",
+  "lost": {
+   "words": [
+    "fate is a gap"
+   ]
+  },
+  "now": "| 2013 second-order regularized SQP preprint | Optimization Online 2013/10; no journal version found under that title | practice; it became the 2017 IMA JNA paper [inferred, 03 §3.5] |",
+  "reason": "superseded",
+  "evidence": "references/research/03-process-evidence.md:164: the abstracts cover the same ground, and the preprint's record cites the report number of the 2017 paper, CCoM-13-4 (https://optimization-online.org/2013/10/4102/)"
+ },
+ {
+  "id": "912daab884",
+  "text": "Journal fate unknown, per agent 01: \"A Regularized SQP Method with Convergence to Second-Order Optimal Points\" (Gill, Kungurtsev, Robinson; Optimization Online 2013);",
+  "where": "references/research/04-mentorship.md:272",
+  "lost": {
+   "words": [
+    "fate unknown"
+   ]
+  },
+  "now": "No journal version under its own title, per agent 01: \"A Regularized SQP Method with Convergence to Second-Order Optimal Points\" (Gill, Kungurtsev, Robinson; Optimization Online 2013);",
+  "reason": "superseded",
+  "evidence": "references/research/03-process-evidence.md:164: the fate of the first is inferred there; the second is still called unknown at the end of references/research/04-mentorship.md:272"
+ },
+ {
+  "id": "ac1c561bb1",
+  "text": "\"In the formulation of practical optimization methods, the choice of the numerical linear algebra method used in some inherent calculation can have a fundamental impact o …",
+  "where": "SKILL.md:12",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "\"In the formulation of practical optimization methods, the choice of the numerical linear algebra method used in some inherent calculation can have a fundamental impact on the formulation of the whole optimization algorithm.\" — Gill, abstract of the 28th Simon Stevin Lecture, KU Leuven, 18 Feb 2014, one of the few single-author methodological statements found (Honest Boundary, Voice) [SSL14]",
+  "reason": "wrong",
+  "evidence": "ANC11 slide 1 names Philip E. Gill alone (http://www.cl.eps.manchester.ac.uk/medialand/maths/archived-events/workshops/www.mims.manchester.ac.uk/events/workshops/ANC11/peg.pdf); references/research/01-publications.md:215"
+ },
+ {
+  "id": "6e96a636af",
+  "text": "The same group's MATLAB prototypes are judged on 124 HS + 16 COPS problems (2020), 158 problems (2013) or 10 hand-coded problems (2017), and PDB's parameters were tuned o …",
+  "where": "references/research/03-process-evidence.md:302",
+  "lost": {
+   "number": [
+    "10",
+    "2017"
+   ],
+   "words": [
+    "hand coded"
+   ]
+  },
+  "now": "The same group's MATLAB prototypes are judged on 124 HS + 16 COPS problems (2020), 158 problems (2013) or, in 2017, on four degenerate classes only, one of them 10 of the 12 MVW problems (§1.7), and PDB's parameters were tuned on the evaluation set (journal p. 1089).",
+  "reason": "wrong",
+  "evidence": "GKR17b journal pp. 404-407: four degenerate classes, and the ten problems \"could be coded directly or obtained from other sources\" (p. 406); references/research/03-process-evidence.md:91"
+ },
+ {
+  "id": "b3725164e3",
+  "text": "[inferred] The first matches ch. 9 of Kungurtsev's thesis (\"Second-Order Primal-Dual SQP\"), which may be a thesis line that never reached a journal.",
+  "where": "references/research/04-mentorship.md:272",
+  "lost": {
+   "qualifier": [
+    "may",
+    "never"
+   ]
+  },
+  "now": "[inferred] The first matches ch. 9 of Kungurtsev's thesis (\"Second-Order Primal-Dual SQP\"), a thesis line that reached a journal as the 2017 IMA JNA paper if the inference in 03 §3.5 holds.",
+  "reason": "superseded",
+  "evidence": "references/research/03-process-evidence.md:164: the preprint became the 2017 IMA JNA paper [inferred], so the line did reach a journal"
+ },
+ {
+  "id": "9332cb90ff",
+  "text": "| 94 | tech-report | A Regularized SQP Method with Convergence to Second-Order Optimal Points | Gill, Kungurtsev, Robinson | 2013 | Optimization Online 2013/10/4102 | htt …",
+  "where": "references/sources/RESOURCES.md:119",
+  "lost": {
+   "words": [
+    "fate unknown"
+   ],
+   "claim": [
+    "now 03 no journal"
+   ]
+  },
+  "now": "| 94 | tech-report | A Regularized SQP Method with Convergence to Second-Order Optimal Points | Gill, Kungurtsev, Robinson | 2013 | Optimization Online 2013/10/4102 | https://optimization-online.org/2013/10/4102/ | ✅ | 01,03,04,06, SKILL (Signature Work) | Page title matches; abstract read by 03; no journal version under this title (04, 06); inferred to have become the 2017 IMA JNA paper, whose report number, CCoM 13-4, its record carries (03 §3.5) |",
+  "reason": "superseded",
+  "evidence": "references/research/03-process-evidence.md:164: the abstracts cover the same ground, and the preprint's record cites the report number of the 2017 paper, CCoM-13-4 (https://optimization-online.org/2013/10/4102/)"
+ },
+ {
+  "id": "51535e6a9c",
+  "text": "Prototype papers judge on 124 HS + 16 COPS problems (2020), 158 (2013) or 10 of 12 (2017), and GKR20's parameters \"were chosen based on the empirical performance on the e …",
+  "where": "SKILL.md:237",
+  "lost": {
+   "number": [
+    "2017"
+   ]
+  },
+  "now": "Prototype papers judge on 124 HS + 16 COPS problems (2020), 158 (2013) or, in 2017, degenerate problems only: a CUTEst selection, 86 MPECs, a DEGEN subset and 10 of 12 from Mostafa, Vicente & S. J. Wright [GKR17b pp. 404–407]; GKR20's parameters \"were chosen based on the empirical performance on the entire collection of problems\" (p. 1089) before comparing with IPOPT (options not stated) on that set, and GZ22 chose its parameters the same way (p. 27) [03 §1.1, §1.7, §9].",
+  "reason": "wrong",
+  "evidence": "GKR17b journal pp. 404-407: the ten problems are one of four degenerate test classes (references/research/03-process-evidence.md:90); GKR20 pp. 1088-1091 states no options for IPOPT, so \"at defaults\" has no source"
+ },
+ {
+  "id": "301679f27a",
+  "text": "| J2 small or shared-subset comparisons mislead | Used against Andrei's 38-problem comparison. The group's own prototypes are often judged on HS-scale sets (124 HS + 16 C …",
+  "where": "references/research/03-process-evidence.md:278",
+  "lost": {
+   "number": [
+    "2017"
+   ]
+  },
+  "now": "| J2 small or shared-subset comparisons mislead | Used against Andrei's 38-problem comparison. The group's own prototypes are often judged on HS-scale sets (124 HS + 16 COPS in 2020; 158 in 2013) or on degenerate classes only (2017, §1.7: degenerate CUTEst problems, 86 MPECs, a DEGEN subset, 10 of 12 MVW problems); pdProj (CCoM 22-01, COAP 2024) is broader, five CUTEst subsets with a size cap, and so is the pdSQP run in Kungurtsev's 2013 thesis, 540 CUTEr problems with a size cap (04 §4.3) | tension (Contradictions 2) |",
+  "reason": "wrong",
+  "evidence": "GKR17b journal pp. 404-407: the ten problems are one of four degenerate test classes; references/research/03-process-evidence.md:90"
+ },
+ {
+  "id": "641d1d28ce",
+  "text": "Gill, Kungurtsev & Robinson, \"A Stabilized SQP Method: Global Convergence\", CCoM-13-4 (October 31, 2013, revised June 23, 2015), p. 2: \"Stabilized SQP methods are designe …",
+  "where": "references/research/05-peer-critique.md:68",
+  "lost": {
+   "number": [
+    "2013"
+   ]
+  },
+  "now": "Gill, Kungurtsev & Robinson, \"A Stabilized SQP Method: Global Convergence\", CCoM-13-4 (October 31, 2013, revised June 23, 2015), p. 2: \"Stabilized SQP methods are designed to resolve some of the numerical and theoretical difficulties associated with SQP methods when they are applied to ill-posed or degenerate nonlinear problems (see, e.g., … Fernández and Solodov [15], Izmailov and Solodov [23]).\" In 03 §1.7, the 2017 stabilized SQP paper on superlinear convergence (Gill, Kungurtsev & Robinson, Math. Program. 163) tests on degenerate sets that the rival groups had used, among them the DEGEN subset used by Izmailov and Solodov. [practice · P via 03]",
+  "reason": "wrong",
+  "evidence": "GR13 journal p. 2005 tests 111 HS and 47 equality-constrained problems (references/research/03-process-evidence.md:36); the DEGEN subset is in GKR17b journal p. 407 (references/research/03-process-evidence.md:91)"
+ },
+ {
+  "id": "f0328fa43f",
+  "text": "| Abandoned paths | the 2011 efficiency claim; a 2013 second-order preprint of unclear fate [03 §3.5] |",
+  "where": "SKILL.md:440",
+  "lost": {
+   "words": [
+    "second order",
+    "unclear fate"
+   ]
+  },
+  "now": "| Abandoned paths | the 2011 efficiency claim, gone from the 2013 journal version, though a 2013 thesis and GKR17b's 2014 preprint make a similar one, both times with lower reliability [03 §3.5] |",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:164: the cited section already infers that the preprint became GKR17a; the abstracts cover the same ground, and the preprint's record cites the report number of the 2017 paper, CCoM-13-4 (https://optimization-online.org/2013/10/4102/)"
+ }
+]

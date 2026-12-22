@@ -1,0 +1,123 @@
+[
+ {
+  "id": "5d6711a95e",
+  "text": "Limitations update: no statistical test and no seed or permutation protocol holds for the studies his group led [S065 p. 6; S073 p. 11; S050 preprint pp. 8, 10; S089 pp. …",
+  "where": "references/research/08-deep-reading-synthesis.md:106",
+  "lost": {
+   "source key": [
+    "S014",
+    "S019"
+   ]
+  },
+  "now": "Limitations update: no statistical test and no seed or permutation protocol holds for the studies his group led [S065 p. 6; S073 p. 11; S050 preprint pp. 8, 10; S089 pp. 27-28; S076 p. 28; S075 pp. 17, 22-23], but he co-signed such protocols in the suite reports (three or five seeds, permuted copies; all-seeds counting in the 4.0 report [S013 pp. 14, 70-71], every run counted as one observation in the later ones [S005 p. 13; S006 pp. 4-5, 59; S019 pp. 4-7] and in the 2023 SCIP account [S014 arXiv pp. 4-5, 9]).",
+  "reason": "wrong",
+  "evidence": "The old sentence credited all three sources with five seeds and all-seeds counting. S014 arXiv p. 4 (references/research/cards/c09.md:121) and S019 p. 4 (references/research/cards/c10.md:19, three seeds on MILP) count every run as one observation; only S013 pp. 14, 70-71 (references/research/cards/c05.md:50) asks for success in all runs. S014 and S019 stay in the sentence with their pages, now behind the count they use, S014 named as the 2023 SCIP account; S006 pp. 4-5, 59 (references/research/cards/c08.md:60) is added as the 8.0 report. The ledger keeps the old sentence with a dated note."
+ },
+ {
+  "id": "de4da1c3a6",
+  "text": "E13 Variability protocols he co-signed: five seeds or permuted copies, solved only if solved in all, the seed spread reported [S013 pp. 14, 70-71; S014 arXiv pp. 4-5, 9; …",
+  "where": "references/research/08-deep-reading-synthesis.md:388",
+  "lost": {
+   "source key": [
+    "S014"
+   ]
+  },
+  "now": "E13 Variability protocols he co-signed: five seeds or permuted copies; solved only if solved in all, the seed spread reported [S013 pp. 14, 70-71], or every run one observation [S014 arXiv pp. 4-5, 9; S005 pp. 13-15].",
+  "reason": "wrong",
+  "evidence": "S014 arXiv p. 4 (references/research/cards/c09.md:121) and S005 p. 13 (references/research/cards/c06.md:21) take each instance-seed pair as one observation; 'solved only if solved in all' and the seed spread are S013 pp. 14, 70-71 only (references/research/cards/c05.md:50). All three keys and pages stay in the row."
+ },
+ {
+  "id": "e90cb92f0b",
+  "text": "Run column and cut generation with heuristic pricing only on the shortlist [S006 pp. 72–74].",
+  "where": "references/solver-developer-playbook.md:200",
+  "lost": {
+   "number": [
+    "74"
+   ]
+  },
+  "now": "Spend column generation only on the shortlist: GCG 3.5 scores it by strong branching with column generation (phase 2) [S006 p. 72]. The two-phase scheme that the 2026 book reports from Pecin et al. (2017b) uses column and cut generation with heuristic pricing only [S077 p. 58].",
+  "reason": "wrong",
+  "evidence": "S006 p. 72 (references/research/cards/c08.md:73): partial or heuristic pricing inside strong branching is 'beyond the scope here'; GCG's last phase is strong branching with column generation. Heuristic pricing in the second phase is Pecin et al. in the book, S077 p. 58 (references/research/cards/c13.md:29), where the statement now stands."
+ },
+ {
+  "id": "00b524dc78",
+  "text": "| DM10 | Dual-side accelerators (H12) | Penalized dual boxes updated at each new best dual, the box narrowed to a share of the gap, smoothing with a mis-price check, dual …",
+  "where": "references/technique-catalog.md:42",
+  "lost": {
+   "source key": [
+    "S001",
+    "S032",
+    "S088"
+   ]
+  },
+  "now": "| DM10 | Dual-side accelerators (H12) | Penalized dual boxes updated at each new best dual, the box narrowed to a share of the gap, smoothing with a mis-price check, dual-optimal inequalities, duals seeded by estimates; choose by the master's share of time. Smoothing (Wentges): price at π̂_t = απ̂ + (1−α)π_t with α ∈ [0, 1) and π̂ the stability center; add a column only if it prices out at the RMP duals; after a misprice, if pricing at π̂_t was exact, the dual bound still rises to at least L(π̂) + (1−α)(v(RMP) − L(π̂)) ([this skill's own derivation](research/09-evidence-ledger.md#review-fixes); [S008 manuscript p. 12] prints α in place of 1−α, which fits a rule with α on the RMP duals, not this one) | [S001 report pp. 15, 21–22; S032 manuscript p. 5; S088 pp. 36–37, 51–52, 55–58; S008 manuscript pp. 11–12] |",
+  "reason": "wrong",
+  "evidence": "The factor alpha is contradicted by the rule in the same row, S088 p. 55 (references/research/cards/c18.md:150) and S008 manuscript p. 11: with alpha on the stability center the guaranteed share is 1 - alpha (derived in references/research/09-evidence-ledger.md, Review fixes, checked on random masters). S001, S032, S088 and S008 with their pages still stand in the row's last cell."
+ },
+ {
+  "id": "912b47b205",
+  "text": "| DM12 | Benders subproblems without an LP | When a subproblem's solution is determined (a unique flow), solve linear systems instead of LPs and reuse factorizations acro …",
+  "where": "references/technique-catalog.md:44",
+  "lost": {
+   "source key": [
+    "S076"
+   ]
+  },
+  "now": "| DM12 | Benders subproblems without an LP | When a subproblem's solution is determined (a unique flow), solve linear systems instead of LPs and reuse factorizations across scenarios by rank-1 updates; keep the base case in the master; solve only a subset of the subproblems per round: take them in random order first, the setting S075 kept after tuning (it describes orders by score but gives no result for them), and end the round at a limit on the cuts found [S075 pp. 17–18, 22]. End a round early only after it has found a cut, so that a master solution is accepted only once every subproblem was checked [S075 pp. 17–18]. S075 used a full round every 100 rounds with the selection alone and none in its final setting [S075 p. 22] | [S076 pp. 14–27; S075 pp. 15–19, 22–23] *(unreviewed)* |",
+  "reason": "wrong",
+  "evidence": "The source tuned and measured another setting than the one the old row gave. S075 p. 22, Table 2 (references/research/cards/c11.md:211, references/research/cards/c11.md:291): the subproblems come in random order, and no scored order has a result. S075 pp. 22-23 (references/research/cards/c11.md:220): tested alone, a round ends once 2 subproblems have given a cut, with a full round every 100 rounds; in the final setting once 5% of all subproblems have, with no full rounds; the paper explains the component by this limit and does not credit the order. S075 pp. 17-18 (references/research/cards/c11.md:193): a round may stop only once it has a cut. The key S076 and its pages still stand in the row's last cell."
+ },
+ {
+  "id": "0e709d2a8a",
+  "text": "| DM13 | Tiered strong branching for branch-and-price | Score candidates by re-optimizing the restricted master only, then run column and cut generation with heuristic pr …",
+  "where": "references/technique-catalog.md:45",
+  "lost": {
+   "source key": [
+    "S077"
+   ]
+  },
+  "now": "| DM13 | Tiered strong branching for branch-and-price | Score candidates by re-optimizing the restricted master only, then spend column generation on a shortlist: GCG 3.5 scores its last candidates with column generation [S006 p. 72]; the two-phase scheme that the book reports from Pecin et al. (2017b) uses column and cut generation with heuristic pricing only [S077 p. 58]. Stop when the cheap rule keeps agreeing [S006 p. 74] | [S006 pp. 72–74; S077 p. 58] |",
+  "reason": "wrong",
+  "evidence": "S006 p. 72 (references/research/cards/c08.md:73) leaves heuristic pricing out of scope, so the second phase with heuristic pricing belongs to S077 p. 58 alone (references/research/cards/c13.md:29); the exit rule is S006 p. 74. The key S077 p. 58 stands in the row twice."
+ },
+ {
+  "id": "b63fc0c5f6",
+  "text": "| EP13 | Variability protocols | Five seeds or permuted copies, an instance solved only if solved in all, the seed spread reported | [S013 pp. 14, 70–71; S014 arXiv pp. 4 …",
+  "where": "references/technique-catalog.md:71",
+  "lost": {
+   "source key": [
+    "S014"
+   ]
+  },
+  "now": "| EP13 | Variability protocols | Five seeds or permuted copies, counted in one of two ways: an instance solved only if solved in all, the seed spread reported [S013 pp. 14, 70–71]; or every run one observation [S005 pp. 13–15; S014 arXiv pp. 4–5, 9]. [inferred] Do not compare solved counts across the two: one counts instances, the other runs | [S013 pp. 14, 70–71; S014 arXiv pp. 4–5, 9; S005 pp. 13–15] *(co-signed)* |",
+  "reason": "wrong",
+  "evidence": "S014 arXiv p. 4 (references/research/cards/c09.md:121) and S005 p. 13 (references/research/cards/c06.md:21) count each instance-seed pair as one observation; the all-runs rule and the seed spread are S013 pp. 14, 70-71 only (references/research/cards/c05.md:50). All keys and pages still stand in the row's last cell. That the two solved counts cannot be compared is marked [inferred]: no cited page says it."
+ },
+ {
+  "id": "0df51f6b23",
+  "text": "Achterberg: defaults judged on broad sets (10.14279/depositonce-1634; 10.1287/ijoc.2018.0857), automatic Dantzig-Wolfe kept out (2023 interview, captions, https://www.you …",
+  "where": "SKILL.md:612",
+  "lost": {
+   "words": [
+    "kept out"
+   ]
+  },
+  "now": "Achterberg: defaults judged on broad sets (10.14279/depositonce-1634; 10.1287/ijoc.2018.0857), automatic Dantzig-Wolfe not in a solver's defaults, as he does not know yet how to get it there (2023 interview, captions, https://www.youtube.com/watch?v=8bhIW27vCUQ), against generic Dantzig-Wolfe as a probe (10.1007/978-3-642-13193-6_21; 10.1007/s10107-014-0761-5).",
+  "reason": "wrong",
+  "evidence": "card T002 of tobias-achterberg (his 2023 interview, 59:56-1:02:18): he reports no decision to keep it out; he says he does not know yet how to get it into a solver's default settings"
+ },
+ {
+  "id": "13b9d11cd9",
+  "text": "| 214 | interview | Subject to: Tobias Achterberg (podcast) | Achterberg (interviewee) | 2023 | YouTube channel Subject to, 2023-08-17 | https://www.youtube.com/watch?v=8 …",
+  "where": "references/sources/RESOURCES.md:243",
+  "lost": {
+   "quotation": [
+    "kept",
+    "out"
+   ]
+  },
+  "now": "| 214 | interview | Subject to: Tobias Achterberg (podcast) | Achterberg (interviewee) | 2023 | YouTube channel Subject to, 2023-08-17 | https://www.youtube.com/watch?v=8bhIW27vCUQ | ✅ | SKILL (Roundtable Card) | YouTube oEmbed title and channel match; upload date 2023-08-17 from the watch page; cited for Achterberg's side of a Likely disagreements line (\"automatic Dantzig-Wolfe not in a solver's defaults\", from captions per his files); captions not read in this run |",
+  "reason": "wrong",
+  "evidence": "card T002 of tobias-achterberg (his 2023 interview, 59:56-1:02:18): he reports no decision to keep it out; he says he does not know yet how to get it into a solver's default settings"
+ }
+]

@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-22-f-216",
+ "issue": "F-216",
+ "issues": [
+  "F-216",
+  "F-217",
+  "F-218",
+  "F-219",
+  "F-220",
+  "F-221",
+  "F-222",
+  "F-223"
+ ],
+ "skill": "charles-audet",
+ "folder": "product/dfo-team/charles-audet",
+ "fault": "8 statement(s) that their own sources contradict, listed under evidence in the brief: F-216, F-217, F-218, F-219, F-220, F-221, F-222, F-223",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-216",
+   "title": "圆桌卡在噪声分支推荐 StoMADS 和自适应精度，随后给整条推荐的理由是“对非光滑约束黑盒有保证”，但这两种噪声方法的收敛理论只覆盖无约束问题。",
+   "places": [
+    "product/dfo-team/charles-audet/SKILL.md:609：Noise: adaptive precision if more samples reduce it [S084], otherwise **StoMADS** (NOMAD 3 / MATLAB) or replications. Why: guarantees for nonsmooth constrained blackboxes",
+    "references/research/cards/c03.md:104 (S053 D8, pp. 22, 28); references/research/cards/s03.md:143 (S084 D3, p. 11) and :165 (S084 D8, p. 28)：The limits are specific: unconstrained problems only; sample sizes in practice below the theory (pp. 22, 28)"
+   ],
+   "fix": "在 SKILL.md:609 和 Workflow B 第 7 步（SKILL.md:385-386）注明 StoMADS 与 MpMads/DpMads 的收敛保证只针对无约束问题，“约束黑盒有保证”只适用于确定性情形的 MADS-EB/PB，有噪声约束时已读的 Audet 语料没有给出保证。"
+  },
+  {
+   "id": "F-217",
+   "title": "圆桌卡说没有可行初始点就做 LH 搜索，而指南的条件是“没有初始点”，来源说初始点不必可行，证据账本对同一情形的做法是让 PB 从不可行点启动。",
+   "places": [
+    "product/dfo-team/charles-audet/SKILL.md:609：default quadratic models; an LH search if there is no feasible x0",
+    "references/research/cards/c03.md:24 (S023 D3, p. 10); references/research/09-evidence-ledger.md:183; SKILL.md:209 and :379; references/research/cards/s01.md:163 (S019/S202 p. 74)：The only user requirement is a starting point where the simulation runs, i.e. f(x0) < ∞. The starting point need not be feasible (p. 10)."
+   ],
+   "fix": "改为“完全没有可用初始点时才加 LH 搜索；只有不可行初始点而约束可松弛、可量化时，直接用 PB 从该点启动”。"
+  },
+  {
+   "id": "F-218",
+   "title": "薄弱点一节称没有找到 BO 与 DFO 的对比结论，但 CatMADS 论文既与 BoTorch（贝叶斯优化）做了数值比较，也明确说 BO 缺乏收敛保证。",
+   "places": [
+    "product/dfo-team/charles-audet/SKILL.md:34：No Audet BO method or BO-versus-DFO verdict was found.",
+    "references/research/cards/c05.md:177 (S121, p. 3) and :148-149 (S121 D5, p. 22); same error at references/research/05-peer-critique.md:50-51：The main advantage of CatMADS over alternative methods is its convergence guarantees and theoretical results, which BO or metaheuristic methods lack."
+   ],
+   "fix": "改为“没有 Audet 的独立 BO 方法；与 BO 的对比见于 CatMADS 论文：在含分类变量的解析问题上与 BoTorch 比较（BoTorch 因耗时按自身准则提前停止），并称 BO 缺乏收敛保证 [S121 pp. 3, 22–23]”，同时改正 05-peer-critique.md 第 50–51 行。"
+  },
+  {
+   "id": "F-219",
+   "title": "反模式表和 Workflow B 把“一次只改一项”归于 NOMAD 指南第 74 页，但该页原话是这些建议可以逐个试，也可以一起试。",
+   "places": [
+    "product/dfo-team/charles-audet/SKILL.md:543：| Tuning many solver parameters at once | [S019 p. 74; S125 pp. 14–17] | One change at a time, at equal budget (Workflow B) |",
+    "references/research/09-evidence-ledger.md:800 (S019 p. 74, quoted); the same attribution stands at SKILL.md:379：The tricks table's suggestions \"can be tested one by one or all together\" [S019 p. 74]"
+   ],
+   "fix": "把“一次只改一项”的依据只归于 S125，并注明 S019 第 74 页允许逐个或一起测试；SKILL.md:379 处同样标明这是本 skill 的建议，不是指南的规定。"
+  },
+  {
+   "id": "F-220",
+   "title": "证据账本引 S021 第 14 页说新旧版对照要在旧版默认参数下做，但该论文把两版限制到共同功能，正是因为 NOMAD 3 的默认设置当时在 NOMAD 4 中尚未实现。",
+   "places": [
+    "product/dfo-team/charles-audet/references/research/09-evidence-ledger.md:301：If you redesign your own solver, first show it matches the previous version under the old defaults, restricted to their common features [S021 p. 14].",
+    "references/research/cards/c03.md:152 (S021 D5, p. 14); correct at SKILL.md:291：because NOMAD 3's defaults (ORTHO N+1 QUAD, model-based ordering) were not yet implemented in NOMAD 4 (p. 14). Both versions are thus restricted to their common feature set."
+   ],
+   "fix": "删去账本第 301 行的“under the old defaults”，改为“在两版共同的功能集上、用多个随机种子对照 [S021 p. 14]”；SKILL.md:80 的“same defaults”出自发行说明而非 S021，可保留或注明出处。"
+  },
+  {
+   "id": "F-221",
+   "title": "同行批评笔记称已核实的 Audet 语料中保证都是渐近的、标题和摘要里没有复杂度界，但 S140 的摘要就给出期望收敛速率，正文还证明了函数评估次数复杂度。",
+   "places": [
+    "product/dfo-team/charles-audet/references/research/05-peer-critique.md:42：In the verified Audet corpus, guarantees are asymptotic: Clarke stationarity, \"with probability one\" for StoMADS. No worst-case complexity bound appears in any verified Audet title or abstract.",
+    "references/research/cards/s04.md:324 (S140, pp. 1, 14–15, 21–22); SKILL.md:227：This paper states in its abstract that it derives a convergence rate in expectation (p. 1), and it proves a function-evaluation complexity (pp. 14–15, 21–22)."
+   ],
+   "fix": "改为“MADS 主线只有渐近保证；复杂度类的界出现在合著的零阶方法论文 S140 以及与 Hare 合著的 S120、S124 中”。"
+  },
+  {
+   "id": "F-222",
+   "title": "同行批评笔记把二次模型成为 NOMAD 默认搜索归于 2014 年的论文，但该文摘要讲的是把 Poll 减到 n+1 个点，不是 Search。",
+   "places": [
+    "product/dfo-team/charles-audet/references/research/05-peer-critique.md:32：Quadratic models became a default NOMAD search after *Reducing the number of function evaluations in MADS* (SIAM J. Optim. 2014) [B].",
+    "references/research/cards/a2-02.md:240 (S038 D2, abstract); SKILL.md:172; references/research/09-evidence-ledger.md:132：an algorithmic framework that dynamically reduces the poll to exactly n+1 points without affecting the theoretical guarantees (abstract)"
+   ],
+   "fix": "改为“2014 年论文把 Poll 缩减到 n+1 个点；NOMAD 默认的 ORTHO N+1 QUAD 用二次模型选第 n+1 个 Poll 方向”，不再把该文写成默认二次模型搜索的来源。"
+  },
+  {
+   "id": "F-223",
+   "title": "证据账本说 CatMADS 已集成进 NOMAD 4，但发行说明说分类变量由即将发布的 Python 版 NomadBBO 处理，CatMADS 的公开代码也只是概念验证原型。",
+   "places": [
+    "product/dfo-team/charles-audet/references/research/09-evidence-ledger.md:328：NOMAD 4 (TOMS 2022, complete redesign), with DMultiMads, Mads-PIP, ADS, CatMADS and sgtelib integrated",
+    "references/sources/software/nomad-and-bbopt-notes.md:43 (ReleaseNotes.rst) and :57 (bbopt/CatMADS_prototype README); references/research/09-evidence-ledger.md:333 (S021 pp. 4, 8, 14, 18)：\"Categorical variables are handled using the CatMads algorithm [...] in the python version of NOMAD 4 called NomadBBO soon available in PyPI.\""
+   ],
+   "fix": "把 CatMADS 从“已集成”的列表中移出（账本第 72、738 行同样处理），注明按所读发行说明它只在待发布的 Python 版 NomadBBO 和原型仓库中，不在 TOMS 2022 的 C++ 版 NOMAD 4 里。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "354b4a14cef47c50",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

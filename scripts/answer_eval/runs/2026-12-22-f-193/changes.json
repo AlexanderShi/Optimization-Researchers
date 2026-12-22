@@ -1,0 +1,113 @@
+[
+ {
+  "id": "e5c12a4ece",
+  "text": "MBP26 p.8 records the registration rule \"if D > 0.12 the study is reported as inconclusive, not as a negative result\".",
+  "where": "references/research/02-methodology.md:269",
+  "lost": {
+   "quotation": [
+    "d"
+   ]
+  },
+  "now": "MBP26 p.8 records the registration rule \"if σD > 0.12 the study is reported as inconclusive, not as a negative result\".",
+  "reason": "wrong",
+  "evidence": "S163 pp. 8, 15: the registered clause reads σD > 0.12, where σD is the standard deviation over seeds of the paired difference. The note had lost the σ, which made D the difference itself."
+ },
+ {
+  "id": "654f371add",
+  "text": "| 126 | paper | Minibatch persistency, eight years later: what batch reuse costs in steps and joules, and what it saves in data | Matteo Fischetti | 2026 | arXiv preprint …",
+  "where": "references/sources/RESOURCES.md:155",
+  "lost": {
+   "claim": [
+    "now solo no ai"
+   ]
+  },
+  "now": "| 126 | paper | Minibatch persistency, eight years later: what batch reuse costs in steps and joules, and what it saves in data | Matteo Fischetti | 2026 | arXiv preprint, 2026-09-12 | arXiv 2609.13922 | ✅ | 01,02,04,06, SKILL (Method 5, Anti-patterns, Sources) | arXiv API title matches. Solo; no AI-use declaration in its arXiv text (note 02). |",
+  "reason": "wrong",
+  "evidence": "S163 carries no AI-use declaration in its text (references/research/cards/c12.md:110; references/research/02-methodology.md:33, the very note the row pointed to)."
+ },
+ {
+  "id": "8d4bcdcc36",
+  "text": "| PD15 | Lexicographic nogood for finite convergence | A nogood that forces a strict lexicographic worsening proves finite convergence | [D019 p. 7; S137 p. 7] |",
+  "where": "references/technique-catalog.md:31",
+  "lost": {
+   "source key": [
+    "S137"
+   ],
+   "number": [
+    "7"
+   ]
+  },
+  "now": "| PD15 | Lexicographic nogood for finite convergence | A nogood that forces a strict lexicographic worsening proves finite convergence [D019 p. 7]; without a nogood, when enumerating for the lexicographically largest 0-1 solution, a lexicographically optimal node LP lets you prune the node if it is integral and fix the first free variable to 0 if its value is below 1 [S137 p. 7] | [D019 p. 7; S137 p. 7] |",
+  "reason": "wrong",
+  "evidence": "S137 p. 7 (references/research/cards/s09.md:13) prunes and fixes by lexicographic optimality and has no nogood; the nogood and its convergence argument are D019 p. 7 only (references/research/cards/s09.md:66). The row now gives each page the claim it supports."
+ },
+ {
+  "id": "4b42fc9540",
+  "text": "| DM1 | A neighbourhood as one linear constraint | Write the neighbourhood as one Hamming-distance constraint on the binaries around the incumbent and let the black-box s …",
+  "where": "references/technique-catalog.md:40",
+  "lost": {
+   "source key": [
+    "S085"
+   ]
+  },
+  "now": "| DM1 | A neighbourhood as one linear constraint | Write the neighbourhood as one Hamming-distance constraint on the binaries around the incumbent and let the black-box solver explore it; the complementary branch keeps the scheme exact; use the asymmetric form, which counts only the 1→0 flips, for supports of constant cardinality, where it is equivalent at half the radius [S001 p. 4], or, no longer equivalent, for set-covering problems, where solutions of small support are sought [S001 p. 13; S085 pp. 4–5] | [S001 pp. 3–5, 7, 13; S085 pp. 4–5] |",
+  "reason": "wrong",
+  "evidence": "S085 pp. 4–5 (references/research/cards/s05.md:58) uses the asymmetric form because it seems suited to set-covering problems with small-support solutions, precisely the case of interest in its repair setting, not for supports of constant cardinality, which is S001 p. 4 (references/research/cards/c03.md:62). The row now gives each page the claim it supports."
+ },
+ {
+  "id": "7cb2288e8c",
+  "text": "| PD7 | Rank-1 derivation as a cheap sufficient test | Where exact validity checking is NP-complete, use a known rank-1 derivation as a sufficient test; a point that viol …",
+  "where": "references/technique-catalog.md:23",
+  "lost": {
+   "source key": [
+    "S102"
+   ]
+  },
+  "now": "| PD7 | Rank-1 derivation as a cheap sufficient test | Where exact validity checking is NP-complete, use a known rank-1 derivation as a sufficient test [S058 p. 16]; for a lifted cycle inequality of the ATSP, a point x ≥ 0 that satisfies all degree and subtour elimination inequalities but violates it by more than 1 certifies Chvátal rank above 1 [S102 p. 40]. *Inferred, not stated in S102:* elsewhere use this test only with a point of the LP relaxation and an inequality that defines a facet of a full-dimensional integer hull and has coprime integer coefficients; others can be violated by more than 1 and still have rank 1 ([why](research/09-evidence-ledger.md#corrections-catalog)) | [S058 p. 16; S102 p. 40] |",
+  "reason": "wrong",
+  "evidence": "S102 p. 40 gives the certificate for lifted cycle inequalities and for a point that satisfies all degree and subtour elimination inequalities; p. 35 says that these inequalities define facets of the full-dimensional monotone polytope and have coefficients 0, 1 and 2. As a rule for any inequality the old sentence is false: 2x ≤ 2 over 0 ≤ x ≤ 1.9 is violated by 1.8 and has rank 1. S058 p. 16 supports the sufficient test only, not the certificate. The row now gives each page the claim it supports and marks the general rule as inferred."
+ },
+ {
+  "id": "2ed1830956",
+  "text": "For supports of constant cardinality the repair work also uses an asymmetric neighbourhood [S085 pp. 4–5].",
+  "where": "references/solver-developer-playbook.md:160",
+  "lost": {
+   "words": [
+    "constant cardinality"
+   ]
+  },
+  "now": "For supports of constant cardinality an equivalent asymmetric row counts only the 1→0 flips, Σ{j∈B₁}(1 - xⱼ) ≤ k/2 [S001 p. 4]; the repair work also uses an asymmetric neighbourhood, for another reason: it seems suited to set-covering problems, where solutions of small binary support are sought [S085 pp. 4–5].",
+  "reason": "wrong",
+  "evidence": "S085 pp. 4-5 uses the asymmetric form because it seems suited to set-covering problems with solutions of small binary support; constant cardinality is the condition of S001 p. 4. The line now gives each source its own condition."
+ },
+ {
+  "id": "13145edccb",
+  "text": "🔴 If the re-test cannot separate the effect from a nuisance factor, report it as inconclusive, not negative (a registration rule, MBP26 p.8; catalog EP21).",
+  "where": "SKILL.md:254",
+  "lost": {
+   "source key": [
+    "MBP26"
+   ]
+  },
+  "now": "🔴 If the re-test cannot separate the effect from a nuisance factor, report it as inconclusive, not negative (the minibatch re-test calls the two not separable at its largest batch size [S163 pp. 21–22]). An underpowered re-test that finds no effect is also inconclusive, by a rule registered in advance (MBP26 pp.8, 15; catalog EP21).",
+  "reason": "wrong",
+  "evidence": "S163 pp. 8, 15: the registered rule covers an underpowered study (sigma_D > 0.12), not an effect that cannot be separated from a nuisance factor; that case is S163 pp. 21-22. The rule now stands in the next sentence with its source, MBP26 pp.8, 15."
+ },
+ {
+  "id": "b1746e0f52",
+  "text": "In 2026 the same author ships pre-registered factorial campaigns: 25,440 runs, Holm-corrected comparison families, 2167 regenerated macros [S24, S30].",
+  "where": "references/research/06-trajectory.md:313",
+  "lost": {
+   "source key": [
+    "S30"
+   ],
+   "words": [
+    "registered",
+    "families"
+   ]
+  },
+  "now": "In 2026 the same author ships a pre-declared factorial campaign of 25,440 runs with Holm-corrected comparisons [S24] and, with Martina Fischetti, a replication package whose script regenerates 2167 macros [S30].",
+  "reason": "wrong",
+  "evidence": "S164 pp. 10-11, 25: one factorial campaign of 25,440 runs, pre-declared and not registered. The 2167 macros belong to S30, the replication package of S162 with Martina Fischetti (references/research/06-trajectory.md:222), and are now named as such in the same sentence."
+ }
+]

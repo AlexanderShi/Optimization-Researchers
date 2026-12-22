@@ -1,0 +1,196 @@
+[
+ {
+  "id": "1b0138cd5f",
+  "text": "| Worst-case evaluation complexity of directional DS is O(n²ε⁻²), and the n² factor is optimal for this class, so direct search is intrinsically dimension-hungry | Dodang …",
+  "where": "references/research/05-peer-critique.md:30",
+  "lost": {
+   "words": [
+    "direct search is intrinsically dimension hungry"
+   ]
+  },
+  "now": "| Worst-case evaluation complexity of directional DS (positive spanning sets, sufficient decrease, smooth f) is O(n²ε⁻²), and the n² factor is optimal only over the choice of positive spanning set in this upper bound; it is not a lower bound for the class [S041 pp. 1, 5, 8]. With m random directions the bound is O(mnε⁻²), with overwhelming probability [S019 p. 16] | Dodangeh, Vicente & Zhang 2016, https://link.springer.com/article/10.1007/s11590-015-0908-1 |",
+  "reason": "wrong",
+  "evidence": "Card c2-01, S041 pp. 5, 8: the n² result bounds the upper-bound expression over positive spanning sets and is not an oracle lower bound for direct search; card c05, S019 p. 16: m random directions give O(mnε⁻²), so the dimension cost is not intrinsic to the class."
+ },
+ {
+  "id": "b58919aadf",
+  "text": "Aggregating objectives before the front is known [S003 p. 1]; derivative-free line only, the ML papers sweep weights [S093 pp. 3, 15–17].",
+  "where": "SKILL.md:141",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "Aggregating objectives before the front is known [S003 p. 1]; the derivative-free line avoids it, and so do the ML papers that keep a nondominated list (stochastic multi-gradient [S016 pp. 2, 4, 13; S017 pp. 2–3, 18]); other ML papers sweep weights [S093 pp. 3, 15–17; S111 p. 4].",
+  "reason": "wrong",
+  "evidence": "Card c06, S017 p. 18 and card c05, S016 pp. 4, 13: the stochastic multi-gradient papers maintain a list of nondominated points without predefined weights, so the warning sign is not limited to the derivative-free line."
+ },
+ {
+  "id": "46134813a6",
+  "text": "H4 · If there are several objectives and no derivatives, then keep a nondominated list; do not aggregate. [S003 pp. 1–2; S016 pp. 2, 4, 13];",
+  "where": "SKILL.md:412",
+  "lost": {
+   "source key": [
+    "S016"
+   ]
+  },
+  "now": "H4 · If there are several objectives and no derivatives, then keep a nondominated list; do not aggregate. [S003 pp. 1–2]; with stochastic gradients, some ML papers keep the list too [S016 pp. 2, 4, 13; S017 pp. 2–3, 18; S065 pp. 4, 9], others sweep weights instead [S093 pp. 3, 17; S111 p. 4].",
+  "reason": "wrong",
+  "evidence": "Card c05, S016 pp. 4, 13: the fairness paper uses stochastic gradients, so it is no case of \"no derivatives\". The key stands in the next clause of the same item, with the same pages."
+ },
+ {
+  "id": "94f532e09c",
+  "text": "Method 3's contrast with stochastic approximation, and H4, hold only for the derivative-free line [S042; S093].",
+  "where": "SKILL.md:596",
+  "lost": {
+   "source key": [
+    "S093"
+   ]
+  },
+  "now": "Method 3's contrast with stochastic approximation holds only for the derivative-free line [S042]. H4 also holds for the ML papers that keep a nondominated list [S016 p. 13; S017 p. 18], not for those that sweep weights [S093; S111].",
+  "reason": "wrong",
+  "evidence": "Card c06, S017 p. 18 and card c05, S016 p. 13 follow H4 with stochastic gradients. S093 stays in the next sentence as an example of the papers that sweep weights (card s2-06, S093 pp. 3-4)."
+ },
+ {
+  "id": "1f23485951",
+  "text": "H4 (scoped) — keep \"nondominated list, no a-priori aggregation\" for the derivative-free line [S003 pp. 1–2; S016 pp. 2, 4, 13; S017 pp. 2–3, 18; S065 pp. 4, 9; S101 pp. 1 …",
+  "where": "references/research/08-deep-reading-synthesis.md:267",
+  "lost": {
+   "source key": [
+    "S016",
+    "S017",
+    "S065",
+    "S101",
+    "S113"
+   ]
+  },
+  "now": "H4 (scoped) — keep \"nondominated list, no a-priori aggregation\" for the derivative-free line [S003 pp. 1–2] and for the ML papers built on such a list [S016 pp. 2, 4, 13; S017 pp. 2–3, 18; S065 pp. 4, 9; S101 pp. 15–16, 27]; taught view [S113 pp. 18–21, 41–42].",
+  "reason": "wrong",
+  "evidence": "Cards c05 (S016 p. 13), c06 (S017 p. 18), s2-05 (S065 pp. 4, 9) and c2-05 (S101 p. 27) work with stochastic gradients or mini-batches, and card s4-01 (S113 p. 46) records that the talk names no derivative-free method. The keys stay in the same item, attached to the right line of work."
+ },
+ {
+  "id": "48193fa03f",
+  "text": "| 50 | paper | Worst-case complexity bounds of directional direct-search methods for multiobjective optimization | (authors not shown) | 2020 | J. Optim. Theory Appl. | h …",
+  "where": "references/sources/RESOURCES.md:58",
+  "lost": {
+   "qualifier": [
+    "not",
+    "not"
+   ],
+   "mark": [
+    "⚠"
+   ],
+   "words": [
+    "shown",
+    "authorship",
+    "confirmed",
+    "cited"
+   ]
+  },
+  "now": "| 50 | paper | Worst-case complexity bounds of directional direct-search methods for multiobjective optimization | A. L. Custódio, Y. Diouane, R. Garmanjani, E. Riccietti | 2021 (online 2020) | J. Optim. Theory Appl. 188(1):73–93 | https://doi.org/10.1007/s10957-020-01781-z ; arXiv:1909.08099 | ✅ | 03, 09, SKILL | Work by others: Vicente is not an author (Crossref and arXiv records, 2026-12-22); was ⚠️ in the first pass. No card; arXiv v3 pp. 1–17 read. For m smooth, possibly nonconvex objectives without constraints, DMS with sufficient decrease brings a criticality measure below ε in at most O(Lε^{-2m}) iterations, where L is the number of linked sequences of list points (Cor. 3.1, p. 13). The bound is for one iterate, not for the front, and it assumes that the poll directions approximate the criticality measure (Assumption 3.5, p. 9), which may need added directions (Remark 3.1, p. 9); a min-max variant that returns a single critical point needs O(ε⁻²) (Thm 4.1, p. 16) |",
+  "reason": "superseded",
+  "evidence": "The Crossref record of the DOI (https://api.crossref.org/works/10.1007/s10957-020-01781-z) and the arXiv record (https://arxiv.org/abs/1909.08099), both read on 2026-12-22, name A. L. Custódio, Y. Diouane, R. Garmanjani and E. Riccietti. The authorship is settled (Vicente is not an author), and SKILL.md:565 now cites the paper as work by others. The new note keeps the fact that the row was ⚠️ in the first pass."
+ },
+ {
+  "id": "2d1c84c310",
+  "text": "Distilled from 45 verified web sources plus his publication list (Google Scholar profile + DBLP + homepage: 124 works, one paper card per work; 108 read from full text, 9 …",
+  "where": "SKILL.md:14",
+  "lost": {
+   "number": [
+    "45"
+   ]
+  },
+  "now": "Distilled from 46 verified web sources plus his publication list (Google Scholar profile + DBLP + homepage: 124 works, one paper card per work; 108 read from full text, 92 of them in full and 16 in part; 16 at abstract or metadata level), and the open material on the 2009 book (table of contents, errata, an addendum, two external reviews; the book body is not open): 5 core methods, 10 heuristics, 6 stage workflows.",
+  "reason": "superseded",
+  "evidence": "Row 50 at references/sources/RESOURCES.md:58 went from ⚠️ to ✅ after the Crossref and arXiv records were read, so 46 of the web-source rows 1 to 50 are verified, not 45. The rest of the sentence is unchanged."
+ },
+ {
+  "id": "b2a507fadf",
+  "text": "The full ledger (60 rows: 55 ✅, 5 ⚠️) is `references/sources/RESOURCES.md`.",
+  "where": "SKILL.md:604",
+  "lost": {
+   "number": [
+    "55",
+    "5"
+   ]
+  },
+  "now": "The full ledger (60 rows: 56 ✅, 4 ⚠️) is `references/sources/RESOURCES.md`.",
+  "reason": "superseded",
+  "evidence": "Row 50 at references/sources/RESOURCES.md:58 went from ⚠️ to ✅ after the Crossref and arXiv records were read, so the 60 rows now split into 56 ✅ and 4 ⚠️ (rows 43, 46, 47 and 49)."
+ },
+ {
+  "id": "2a2045368a",
+  "text": "| Reception | Trust-region rates along §6's road map [S027 p. 3]; constrained extension [S045]; sequential-test and non-monotone successors [S102; S110]. Huang & Zhang (2 …",
+  "where": "references/research/09-evidence-ledger.md:533",
+  "lost": {
+   "qualifier": [
+    "without"
+   ]
+  },
+  "now": "| Reception | Trust-region rates along §6's road map [S027 p. 3]; constrained extension [S045]; sequential-test and non-monotone successors [S102; S110]. Huang & Zhang (2026, arXiv:2606.01320, v2; abstract and pp. 1–7, 19, 27 read, paper not read in full) report non-convergence strictly below the threshold; a direction count exactly on it is covered by neither theory (their pp. 3, 19). |",
+  "reason": "wrong",
+  "evidence": "Card c05, S019 p. 20: the convergence rule is strict, m > log₂[1 − ln θ / ln γ], so \"without the threshold condition\" also covers a direction count exactly on it. Row 41 at references/sources/RESOURCES.md:49 (Huang & Zhang, arXiv:2606.01320, v2 pp. 3 and 19): their non-convergence result holds only strictly below the threshold, and neither theory covers a count exactly on it. The rest of the row is unchanged, except that the reading note now gives the pages read."
+ },
+ {
+  "id": "6f867664f7",
+  "text": "Direction-count and step-factor thresholds cost little (m = 2 for γ = 2, θ = 1/2; one direction with 3 log γ + 11 log θ > 0, e.g. θ = 0.95, γ = 1.3 [S102 pp. 16–18]); bel …",
+  "where": "SKILL.md:232",
+  "lost": {
+   "words": [
+    "abstract",
+    "report"
+   ]
+  },
+  "now": "Strictly below the threshold Huang & Zhang (arXiv:2606.01320, v2; pp. 1–7, 19, 27 read) prove for convex f a positive probability of non-convergence; exactly on it, e.g. one direction with γ = 2, θ = 1/2, neither their result nor the convergence theorem applies (their p. 3), so use m = 2. Noisy f with the sequential test: one direction with 3 log γ + 11 log θ > 0, e.g. θ = 0.95, γ = 1.3 [S102 pp. 16–18], stricter because that proof counts on a success probability of only 3/14 [S102 p. 14]; below it the guarantee is void [S102 p. 17], which is no proof of non-convergence.",
+  "reason": "superseded",
+  "evidence": "references/research/09-evidence-ledger.md:174: more of arXiv:2606.01320 was read since; its abstract and Theorem 3.2 prove a positive probability of non-convergence, for convex f"
+ },
+ {
+  "id": "fc8c78f72d",
+  "text": "Savings hold only above a threshold (Huang & Zhang 2026, abstract read), yet tuned constants can sit below proven thresholds [S067 p. 20].",
+  "where": "SKILL.md:546",
+  "lost": {
+   "words": [
+    "abstract"
+   ]
+  },
+  "now": "Savings hold only above a threshold (Huang & Zhang 2026, pp. 1–7, 19, 27 read), yet tuned constants can sit below proven thresholds [S067 p. 20].",
+  "reason": "superseded",
+  "evidence": "references/research/09-evidence-ledger.md:174: more of arXiv:2606.01320 was read since; its abstract and Theorem 3.2 prove a positive probability of non-convergence, for convex f"
+ },
+ {
+  "id": "ec71732cec",
+  "text": "One point needed: knees after the front via Pareto sensitivity (scalarization, 1st/2nd derivatives) [S096 pp. 1, 4–5].",
+  "where": "SKILL.md:381",
+  "lost": {
+   "number": [
+    "one",
+    "1"
+   ],
+   "words": [
+    "point",
+    "after the front"
+   ]
+  },
+  "now": "The equal weights come from the definition of the knee, they are not a preference, and no derivative of x(λ) is needed. Three or more, with 1st/2nd derivatives: Pareto sensitivity (scalarization) [S096 pp. 1, 4–5].",
+  "reason": "wrong",
+  "evidence": "S096 pp. 2, 5 (card c2-04): the method is built to avoid approximating the front, so the knee does not come after it"
+ },
+ {
+  "id": "c61176141b",
+  "text": "| Reception | [S027 p. 3; S045; S102; S110]; Huang & Zhang (arXiv:2606.01320, abstract read) report non-convergence without the threshold. |",
+  "where": "SKILL.md:470",
+  "lost": {
+   "qualifier": [
+    "without"
+   ],
+   "words": [
+    "abstract",
+    "report"
+   ]
+  },
+  "now": "| Reception | [S027 p. 3; S045; S102; S110]; Huang & Zhang (arXiv:2606.01320, v2; pp. 1–7, 19, 27 read) prove for convex f a positive probability of non-convergence strictly below the threshold. |",
+  "reason": "superseded",
+  "evidence": "references/research/09-evidence-ledger.md:174: more of arXiv:2606.01320 was read since; its abstract and Theorem 3.2 prove a positive probability of non-convergence, for convex f"
+ }
+]

@@ -1,0 +1,161 @@
+[
+ {
+  "id": "fee61cc881",
+  "text": "Weak spots (no distillable Gould method): infeasibility detection; warm starts (contradictory statements, no practice); local convergence under degeneracy; choosing IPM o …",
+  "where": "SKILL.md:20",
+  "lost": {
+   "qualifier": [
+    "no"
+   ]
+  },
+  "now": "warm starts of a QP or an NLP (contradictory statements and mixed tests: in 2002 a warm-started active-set QP code often won, but Gould & Toint, \"disappointed\", judged a cold-started interior-point code preferable on degenerate or nonconvex QPs; in 2004 the LP warm starts inside the SLP-EQP code were \"not completely successful\" [02 C3, F3]; re-solving a trust-region subproblem at a smaller radius is covered, Method 3)",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:298 (TREK, S32 v3 p. 26: warm-started re-solves at smaller radii), references/research/02-methodology.md:373 and references/research/02-methodology.md:374 (C3: Gould & Toint 2002, pp. 168-169, tests of a warm-started active-set QP code; the 2003 GALAHAD paper, pp. 363-364, on the same tests) and references/research/02-methodology.md:376 (Byrd, Gould, Nocedal & Waltz 2004, pp. 39 and 46: warm-started LPs inside an NLP code). There is practice, so \"no practice\" cannot stay; \"contradictory statements\" is kept."
+ },
+ {
+  "id": "bda6847501",
+  "text": "Take subproblem instances from iteration k of real runs, never from the starting point.",
+  "where": "SKILL.md:224",
+  "lost": {
+   "qualifier": [
+    "never"
+   ]
+  },
+  "now": "Take subproblem instances from iteration k of real runs. Instances from the starting point are only a cheap first screen of the solvers: repeat any ranking they give on iteration-k instances [inferred].",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:297 (S10 p. 49: TRS instances built from the gradient and Hessian at the starting point) and references/research/03-process-evidence.md:298 (S32 v3 p. 14: TREK does the same). The preference for iteration k stays, with its stated reason (S27 p. 518, references/research/03-process-evidence.md:293); \"never\" does not hold for his own later papers."
+ },
+ {
+  "id": "c921437c4b",
+  "text": "Say–do consistency: ✅ for whole-collection testing and defaults. ⚠️ Stated only: testing against \"the best competitive algorithms on the same non-trivial problems\".",
+  "where": "SKILL.md:233",
+  "lost": {
+   "qualifier": [
+    "stated",
+    "only"
+   ]
+  },
+  "now": "Say–do consistency: ✅ for whole-collection testing and defaults. ⚠️ Partly practised: testing against \"the best competitive algorithms on the same non-trivial problems\".",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:487 (E2: \"Evaluation papers do this\", verdict \"partly contradicted\"), references/research/03-process-evidence.md:243 and references/research/03-process-evidence.md:244 (S21 and S22 run codes of other groups) and references/research/03-process-evidence.md:260 (S51 pp. 39-46: the 2004 SLP-EQP method paper runs KNITRO and SNOPT)."
+ },
+ {
+  "id": "1d6d17013e",
+  "text": "(a) In method papers the baseline is almost always his own earlier code, run under identical linear algebra, stopping rules and hardware.",
+  "where": "references/research/03-process-evidence.md:244",
+  "lost": {
+   "qualifier": [
+    "almost",
+    "always"
+   ]
+  },
+  "now": "(a) In method papers the baseline is usually his own earlier code, run under identical linear algebra, stopping rules and hardware: nine of the 13 papers in the table use no code from outside his group as a baseline.",
+  "reason": "wrong",
+  "evidence": "Four of the 13 method papers in the table at references/research/03-process-evidence.md:249 run a code from outside his group: S52 pp. 490, 493, 499-500 (MINOS's crash algorithm), S34 p. 32 (NITSOL), S51 pp. 39-46 (KNITRO and SNOPT) and S10 p. 47 (`dgqt`). \"Almost always\" does not describe nine of 13."
+ },
+ {
+  "id": "cd1ff43e4e",
+  "text": "| What happened next | [practice] SQP came back in papers (second-derivative SQP with Robinson, 2010; filter SQP with Loh and Robinson, 2014–2015), but as of HEAD 2026-09 …",
+  "where": "references/research/01-publications.md:194",
+  "lost": {
+   "words": [
+    "promoted out"
+   ]
+  },
+  "now": "| What happened next | [practice] SQP came back in papers (second-derivative SQP with Robinson, 2010; filter SQP with Loh and Robinson, 2014–2015), but as of HEAD 2026-09-26 no general-NLP SQP solver stands in `src` [S09]. FiSQP was there from the 2018 import, labelled \"alpha\", until it was \"moved back to forthcoming\" in March 2022; TRIMSQP, labelled \"old\", went from `src` to `oblivion` in May 2021 (03 §1.1). Judging by directory names, the only released general constrained-NLP solver is still `lancelot` (agent 03 to confirm); newer attempts (COLT 2023, EXPO 2024–25) are also in `forthcoming` [S09]. The interior-point / barrier NLP solver announced in 2003 does not appear as a released package either [inferred from the directory tree; confirm with agent 03] |",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:63 and references/research/03-process-evidence.md:66 (S01, git history): FiSQP was in `src` from the first import (957fe5d5, 2018-02-04) until commit 6c61889a (2022-03-08), so \"no … solver has been promoted out of `src/forthcoming`\" does not hold for the history. What holds is that none is in `src` at HEAD afa13a5."
+ },
+ {
+  "id": "0d575a582c",
+  "text": "Since LANCELOT (1992), `lancelot` is still the only package in `src/` for general nonlinearly constrained optimization.",
+  "where": "references/research/03-process-evidence.md:82",
+  "lost": {
+   "words": [
+    "since",
+    "still"
+   ]
+  },
+  "now": "At HEAD afa13a5, `lancelot` (LANCELOT, 1992) is the only package in `src/` for general nonlinearly constrained optimization.",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:62, references/research/03-process-evidence.md:63 and references/research/03-process-evidence.md:66 (S01, git history and `src/README.packages`): two solvers for general nonlinear constraints, the Gould-Robinson trust-region SQP package labelled \"old\" and FiSQP, stood in `src` beside LANCELOT until commits 4abe5710 (2021-05-03) and 6c61889a (2022-03-08). \"Since 1992 … still the only package\" is true of HEAD afa13a5 only."
+ },
+ {
+  "id": "29aeb7d133",
+  "text": "It fits note 03 §1.2: no general-constrained NLP solver after LANCELOT reached GALAHAD's `src/`.",
+  "where": "references/research/05-peer-critique.md:147",
+  "lost": {
+   "words": [
+    "reached"
+   ]
+  },
+  "now": "It fits note 03 §1.2: at HEAD no general-constrained NLP solver after LANCELOT is in GALAHAD's `src/`.",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:62, references/research/03-process-evidence.md:63 and references/research/03-process-evidence.md:66 (S01): the Gould-Robinson trust-region SQP package (\"old\") and FiSQP (\"alpha\") were in `src` in all five releases of 2018, v3.0.0 to v3.1.0, so \"no … solver … reached GALAHAD's `src/`\" is contradicted. None is there at HEAD afa13a5, which the sentence now says."
+ },
+ {
+  "id": "f22a01b47a",
+  "text": "Only the directory moves, and the 2016 and 2021 READMEs, record the decisions.",
+  "where": "references/research/03-process-evidence.md:502",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "The directory moves, and the 2016 and 2021 READMEs, record the decisions.",
+  "reason": "wrong",
+  "evidence": "The decisions are also recorded in commit messages (references/research/03-process-evidence.md:76: SCALING, commit 7beef6b2; references/research/03-process-evidence.md:62: METIS, a1c10214, and CPU_TIME, 54a99dec) and in GitHub threads (references/research/03-process-evidence.md:86: S53, issues #64, #404 and #550, pull requests #427, #449 and #471), so \"only\" the directory moves and the READMEs is contradicted."
+ },
+ {
+  "id": "95063642df",
+  "text": "No promotion or burial reason is public.",
+  "where": "SKILL.md:172",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:95: his status list of 2021-2023 marks defects package by package, and two READMEs list what a new package must bring"
+ },
+ {
+  "id": "615fb7083f",
+  "text": "S2QP sits in `oblivion`, reason not public [03 §1.2].",
+  "where": "SKILL.md:521",
+  "lost": {
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "S2QP sits in `oblivion`, marked \"(but fails)\" in his 2021 status list; no reason for the move was found [03 §1.1, §1.2].",
+  "reason": "superseded",
+  "evidence": "references/research/03-process-evidence.md:95: his status list of 2021-2023 marks defects package by package, and two READMEs list what a new package must bring"
+ },
+ {
+  "id": "386751ea6e",
+  "text": "Tacit knowledge. Not recoverable: how he decides to promote or bury a package (only directory moves are visible); how he reads a failing run; his code-review style (PR co …",
+  "where": "SKILL.md:527",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "Tacit knowledge. Not recoverable: how he decides to promote or bury a package (directory moves, READMEs, a status list with defect marks, a few commit messages and remarks in GitHub threads are visible; no rule beyond \"reliable and useful to all\" was found); how he reads a failing run; his code-review style (PR comments on it unverified, not used); how work was divided within CGT and Cartis–Gould–Toint; supervision beyond one student.",
+  "reason": "superseded",
+  "evidence": "references/research/03-process-evidence.md:95: his status list of 2021-2023 marks defects package by package, and two READMEs list what a new package must bring"
+ },
+ {
+  "id": "f3f72e53c9",
+  "text": "| 2014–2021 | Complexity programme: trust region vs ARC, worst-case examples, lower bounds | Curtis–Robinson–Samadi; Curtis–Robinson; Carmon–Duchi–Hinder–Sidford | compet …",
+  "where": "references/research/05-peer-critique.md:45",
+  "lost": {
+   "qualifier": [
+    "no"
+   ],
+   "number": [
+    "4"
+   ],
+   "words": [
+    "reply found"
+   ]
+  },
+  "now": "| 2014–2021 | Complexity programme: trust region vs ARC, worst-case examples, lower bounds | Curtis–Robinson–Samadi; Curtis–Robinson; Carmon–Duchi–Hinder–Sidford | competing algorithms and analyses | Partly: TRACE implemented in GALAHAD (still `forthcoming`); in print, ICM 2018 (arXiv:1709.07180, pp. 24–28) takes up the CRS framework and proves a subclass of it optimal | 4 |",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/abs/1709.07180 pp. 24-28: a printed reply exists"
+ }
+]

@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-22-f-116",
+ "issue": "F-116",
+ "issues": [
+  "F-116",
+  "F-117",
+  "F-118",
+  "F-119",
+  "F-120",
+  "F-121",
+  "F-122",
+  "F-123"
+ ],
+ "skill": "luis-nunes-vicente",
+ "folder": "product/dfo-team/luis-nunes-vicente",
+ "fault": "8 statement(s) that their own sources contradict, listed under evidence in the brief: F-116, F-117, F-118, F-119, F-120, F-121, F-122, F-123",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-116",
+   "title": "圆桌卡的默认推荐说清单里每个方法都有“已知的复杂度阶”，但全局收敛 ES 和尾界采样的卡片写明没有复杂度或速率结果，DMS 和 PSwarm 的卡片也只记录了平稳性结论。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/SKILL.md:564：Why: each combines practical efficiency with a convergence guarantee and a known complexity order.",
+    "references/research/cards/c2-01.md:220 (S050 pp. 1–19); references/research/cards/c2-02.md:73 (S067 p. 20); references/research/cards/c04.md:97 (S003 p. 26); references/research/cards/c02.md:194 (S005); SKILL.md:493：There are no rates and no complexity results (checked pp. 1–19)."
+   ],
+   "fix": "应改为：这些方法都有某种收敛保证，但有已知复杂度阶的只是其中一部分：带充分下降的方向直接搜索和概率下降有评估复杂度界，序贯检验有期望迭代数界 O(n/ε²)，Full-low 只有按成功 Full-Eval 迭代数计的界；DMS、PSwarm、全局收敛 ES 和尾界采样在所引论文中没有速率或复杂度结果。"
+  },
+  {
+   "id": "F-117",
+   "title": "工作流 E 说只需要一个点时要先求出前沿、再用 Pareto 灵敏度求 knee，而 S096 的方法正是为了不必计算前沿而设计的。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/SKILL.md:381：One point needed: knees after the front via Pareto sensitivity (scalarization, 1st/2nd derivatives) [S096 pp. 1, 4–5].",
+    "references/research/cards/c2-04.md:74 (S096 p. 2); references/research/cards/c2-04.md:76–77 (S096 pp. 7–8); same wording in references/research/09-evidence-ledger.md:348：it needs no explicit preferences, handles any number of objectives, does not approximate the efficient set and involves no interaction (p. 2)."
+   ],
+   "fix": "应改为：只需要一个折中点时，直接在权重单纯形上最小化 MCF 求 knee（每次求值解一个加权和问题），不必先算出前沿；前提是可标量化且有一、二阶导数。"
+  },
+  {
+   "id": "F-118",
+   "title": "“单个随机方向需要 3 log γ + 11 log θ > 0”被写成通用门槛，其实它只是 S102 带噪序贯检验算法的条件；无噪声的概率下降按 S019 的 m 规则，单方向只需 γθ > 1。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/SKILL.md:594 (also SKILL.md:232)：One random direction needs 3 log γ + 11 log θ > 0 [S102 p. 16].",
+    "references/research/cards/c05.md:122 (S019 p. 20); references/research/cards/c2-04.md:161 (S102 p. 16, Theorem 3.6); references/research/cards/c2-04.md:175–176 (S102 pp. 13–16); SKILL.md:231：Uniform random directions qualify when m > log₂[1 − ln θ / ln γ]."
+   ],
+   "fix": "应写明：无噪声、光滑时单方向的门槛由 m 规则给出，即 γθ > 1（如 γ=2、θ=0.6）；3 log γ + 11 log θ > 0 是 S102 带噪序贯检验算法的充分条件（成功概率下界 3/14），低于它并不等于 Huang & Zhang 所说的不收敛。"
+  },
+  {
+   "id": "F-119",
+   "title": "文中称“不预先聚合、保留非支配列表”只适用于无导数路线、ML 论文都靠扫权重，但基于随机梯度的 ML 论文 S016、S017 恰恰维护非支配列表。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/SKILL.md:141 (also SKILL.md:596; references/research/09-evidence-ledger.md:575 labels S016 \"derivative-free line\")：**Aggregating objectives before the front is known** [S003 p. 1]; derivative-free line only, the ML papers sweep weights [S093 pp. 3, 15–17].",
+    "references/research/cards/c06.md:39 (S017 p. 18); references/research/cards/c05.md:231 (S016 p. 13); references/research/08-deep-reading-synthesis.md:105：PF-SMG (Algorithm 2, p. 18) keeps a list of nondominated points."
+   ],
+   "fix": "应改为：无导数路线和部分 ML 论文（S016、S017 的 PF-SMG，以及 S065）保留非支配列表；另一部分 ML 论文（S093、S111）用步数权重扫出前沿；S016 使用随机梯度，不应归入无导数路线。"
+  },
+  {
+   "id": "F-120",
+   "title": "工作流 D 把 O(ε^{−q/(q−1)}) 写成降低 q 后的迭代复杂度，丢了“光滑确定性情形”的条件，而 S067 针对非光滑随机问题，没有速率，并把这一权衡列为未决。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/SKILL.md:363：Lower q: fewer samples per iteration, but a higher moment (q = 1.5: finite third moment) and iteration complexity O(ε^{−q/(q−1)}) [S067 pp. 7, 20].",
+    "references/research/cards/c2-02.md:73 (S067 p. 20, Remark 5.1); references/research/09-evidence-ledger.md:327 keeps \"in the smooth case\"; SKILL.md:493：In the smooth deterministic case the complexity is O(ε^{−q/(q−1)}) [37]. The nonsmooth trade-off is left open (p. 20)."
+   ],
+   "fix": "应补上条件：迭代复杂度 O(ε^{−q/(q−1)}) 只对光滑确定性情形成立；非光滑带噪时 q 与迭代次数的权衡没有已证结论。"
+  },
+  {
+   "id": "F-121",
+   "title": "研究笔记 05 仍说 n² 因子对整个方向直接搜索类最优、因而“本质上耗维度”，与 S041 的范围和 SKILL.md 的更正相矛盾。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/references/research/05-peer-critique.md:30：the n² factor is **optimal** for this class, so direct search is intrinsically dimension-hungry",
+    "references/research/cards/c2-01.md:335 (S041 pp. 5, 8); SKILL.md:591; references/research/cards/c05.md:152 (S019 pp. 16, 20, 22)：It is not an oracle lower bound on the evaluations that any direct-search run must use."
+   ],
+   "fix": "应改为：n² 只在充分下降的上界模板内、就正生成集的选择而言最优，不是该类方法的下界；光滑无约束时用 m 个随机方向可做到 O(mnε⁻²)。"
+  },
+  {
+   "id": "F-122",
+   "title": "研究笔记 03 把“按充分下降接受”写成包括 SID-PSM、PSwarm 和 MFN 在内的共同模板，而这三篇论文用的是简单下降。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/references/research/03-process-evidence.md:7：poll step and step-size control = where convergence comes from; acceptance by sufficient decrease.",
+    "references/research/cards/c03.md:23 (S008 pp. 3–4); references/research/cards/c02.md:192 (S005 pp. 10–11); references/research/cards/c04.md:65 (S012 p. 6); SKILL.md:590：Kept: the mesh/lattice, the poll, positive spanning sets, and acceptance by *simple* decrease f(x_{k+1}) < f(x_k) (p. 3–4)."
+   ],
+   "fix": "应按年代区分：2001–2012 年的 SID-PSM、PSwarm 用网格加简单下降，MFN 论文也按简单下降接受，2013 年起才以充分下降为主。"
+  },
+  {
+   "id": "F-123",
+   "title": "研究笔记 03 称每一种新的算法自由度（含多目标）都附有明确的复杂度结论，但多目标的 DMS 只证明了极限点结果，带噪的 S067 也没有速率。",
+   "places": [
+    "product/dfo-team/luis-nunes-vicente/references/research/03-process-evidence.md:32：each new algorithmic freedom (randomness, noise, nonsmoothness, non-monotonicity, multiple objectives) is paid for with an explicit complexity statement",
+    "references/research/cards/c04.md:97 (S003 p. 26); references/research/cards/c2-02.md:73 (S067 p. 20)：the theory guarantees only a limit point in a stationary form of the front"
+   ],
+   "fix": "应改为：随机方向、光滑化和非单调接受配有复杂度界；带噪的 S067 只给每次迭代的样本数而没有速率，多目标的 DMS 只给极限点的平稳性。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "744949b595ed79a6",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

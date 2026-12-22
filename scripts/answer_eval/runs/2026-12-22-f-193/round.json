@@ -1,0 +1,143 @@
+{
+ "id": "2026-12-22-f-193",
+ "issue": "F-193",
+ "issues": [
+  "F-193",
+  "F-194",
+  "F-195",
+  "F-196",
+  "F-197",
+  "F-198",
+  "F-199",
+  "F-200",
+  "F-201",
+  "F-202"
+ ],
+ "skill": "matteo-fischetti",
+ "folder": "product/milp-team/matteo-fischetti",
+ "fault": "10 statement(s) that their own sources contradict, listed under evidence in the brief: F-193, F-194, F-195, F-196, F-197, F-198, F-199, F-200, F-201, F-202",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-193",
+   "title": "常见误读第 2 条说 SCIP 的泵带有 FP 2.0 的传播舍入，但同行批评笔记和 S164 卡片都记载该选项在 SCIP 里默认关闭。",
+   "places": [
+    "product/milp-team/matteo-fischetti/SKILL.md:373：SCIP's pump is Achterberg and Berthold's objective pump (DOI 10.1016/j.disopt.2006.10.004) with FP 2.0's propagation rounding",
+    "references/research/05-peer-critique.md:137；references/research/cards/c13.md:20（S164 p. 9）：usefp20 and stage3 are off by default and in every run (p. 9)"
+   ],
+   "fix": "应写：SCIP 默认运行的是 Achterberg 与 Berthold 的目标泵，FP 2.0 的传播舍入（usefp20）和第 3 阶段虽已实现，但默认关闭。"
+  },
+  {
+   "id": "F-194",
+   "title": "手册把修复论文 S085 使用非对称邻域的条件写成“支撑基数恒定”，而卡片写的是小支撑、类覆盖的松弛；恒定基数是 S001 的条件。",
+   "places": [
+    "product/milp-team/matteo-fischetti/references/solver-developer-playbook.md:160：For supports of constant cardinality the repair work also uses an asymmetric neighbourhood [S085 pp. 4–5].",
+    "references/research/cards/s05.md:58（S085 pp. 4–5）；references/research/cards/c03.md:62（S001 p. 4）：the asymmetric LB constraint (11), counting only 1→0 flips, chosen for small-support, covering-like relaxations (pp. 4–5)"
+   ],
+   "fix": "应写：支撑基数恒定时可用非对称形式 [S001 p. 4]；修复论文则因松弛是小支撑、类覆盖结构而采用只计 1→0 翻转的非对称约束 [S085 pp. 4–5]。"
+  },
+  {
+   "id": "F-195",
+   "title": "泵的 2026 年一行把 176 个实例说成“它”（加了截断与恢复的泵）找到解的实例，实际上这个子集由未改动的基线泵的一次试运行划定。",
+   "places": [
+    "product/milp-team/matteo-fischetti/SKILL.md:415：added to SCIP's weighted pump it is better on 116 and worse on 9 of the 176 instances (of 424) where it finds a solution",
+    "references/research/cards/c13.md:23（S164 p. 11）；references/research/03-process-evidence.md:181：Subsets E1 (176) and E2 (248) are defined a priori by one pilot run of the plain pump at half budget on one seed, \"not a filter\" (p. 11)"
+   ],
+   "fix": "应写：176 个实例是未改动的 SCIP 泵在一次半预算、单种子试运行中能找到解的实例；手册第 225 行的 176 instances with solutions 也应同样说明。"
+  },
+  {
+   "id": "F-196",
+   "title": "方法 5 第 6 步把“不能与干扰因素分开就报不确定”记为 MBP26 第 8 页的注册规则，而该规则针对的是检验力不足的研究。",
+   "places": [
+    "product/milp-team/matteo-fischetti/SKILL.md:254：If the re-test cannot separate the effect from a nuisance factor, report it as inconclusive, not negative (a registration rule, MBP26 p.8; catalog EP21).",
+    "references/research/cards/c12.md:121（S163 p. 8）；references/research/02-methodology.md:269：Amendment 1 fixes in advance that an underpowered study is reported as inconclusive, not negative (p. 8)"
+   ],
+   "fix": "应写：注册规则是检验力不足的研究报为不确定而非否定（MBP26 p. 8）；效应无法与干扰因素分开时同样报不确定，依据是 E3 的结果 [S163 pp. 21–22]，不是这条注册规则。"
+  },
+  {
+   "id": "F-197",
+   "title": "方法 5 的局限说最强的几个 2026 年案例都有 AI 协助，但其中的核心案例 S163 没有任何 AI 声明，SKILL.md 第 467 行自己也这样写。",
+   "places": [
+    "product/milp-team/matteo-fischetti/SKILL.md:257：The strongest cases are 2026, unreviewed and AI-assisted",
+    "SKILL.md:467；references/research/06-trajectory.md:302；references/research/cards/c12.md:110（S163）：The text carries no statement on AI assistance (none found)"
+   ],
+   "fix": "应写：最强的案例都在 2026 年且未经评审，其中泵的研究声明了 AI 协助，小批量复检（S163）没有这类声明；第 503 行圆桌卡盲点中的 AI-assisted 也应相应限定。"
+  },
+  {
+   "id": "F-198",
+   "title": "手册 4.5 节说组合实验把 63 种组合减到 14 种，但卡片说这 14 种是初步测试后保留的变量与取值策略，组合成员是之后另外手工挑选的。",
+   "places": [
+    "product/milp-team/matteo-fischetti/references/solver-developer-playbook.md:261：The portfolio exercise reduced 63 combinations to 14 [S126 pp. 12, 24–25].",
+    "references/research/cards/c11.md:52,60（S126 pp. 12, 22, 24）：Of the 63 combinations, 14 were kept after preliminary tests (p. 12)."
+   ],
+   "fix": "应写：初步测试把 63 种变量与取值策略组合减到 14 种（p. 12），组合的成员随后根据初步结果手工挑选（pp. 22, 24）。"
+  },
+  {
+   "id": "F-199",
+   "title": "DM26 把 2cᵀx ≤ 2U − 1 写成对任何问题都成立的安全截断，漏了“目标系数全为整数”这个条件；系数为分数时它会切掉改进量不到 1/2 的更优解，也不能保证不在整数点上取等。",
+   "places": [
+    "product/milp-team/matteo-fischetti/references/technique-catalog.md:65：Write a cutoff that is tight at no integer point (2cᵀx ≤ 2U − 1)",
+    "references/solver-developer-playbook.md:78；references/research/cards/c05.md:78（D009 p. 2，D3 写明 integer data；截断见 p. 15）：In the integral-objective setting it writes the improving cutoff for incumbent value U as 2cᵀx ≤ 2U − 1, so no integer point lies on its boundary [D009 p. 15]."
+   ],
+   "fix": "应写成“目标系数全为整数时，用在任何整数点上都不取等的截断 2cᵀx ≤ 2U − 1”，SKILL.md 第 366 行启发式 10 里的“a cutoff tight at no integer point”也要补同一条件。"
+  },
+  {
+   "id": "F-200",
+   "title": "PD7 说任何违反量大于 1 的点都能证明不等式的秩大于 1，漏了这个点必须满足原松弛（度约束和子回路消除约束）的前提；没有这个前提，结论不成立。",
+   "places": [
+    "product/milp-team/matteo-fischetti/references/technique-catalog.md:23：a point that violates by more than 1 certifies rank above 1",
+    "references/research/cards/s03.md:149（S102 p. 40）：exhibit a point that satisfies the degree and subtour elimination constraints but violates the inequality by more than 1 (p. 40)"
+   ],
+   "fix": "应写成“一个满足原线性松弛（ATSP 中即度约束和子回路消除约束）、却违反该不等式超过 1 的点，才证明其 Chvátal 秩大于 1”。"
+  },
+  {
+   "id": "F-201",
+   "title": "DM1 把非对称形式限定在“支撑基数恒定”的情形并引用 S085，但 S085 选用它是因为松弛问题属于支撑小的覆盖型，与基数恒定无关。",
+   "places": [
+    "product/milp-team/matteo-fischetti/references/technique-catalog.md:40：use the asymmetric form for supports of constant cardinality | [S001 pp. 3–5, 7; S085 pp. 4–5]",
+    "references/research/cards/s05.md:58（S085 pp. 4–5）；references/research/08-deep-reading-synthesis.md:305：the asymmetric LB constraint (11), counting only 1→0 flips, chosen for small-support, covering-like relaxations (pp. 4–5)"
+   ],
+   "fix": "应分开写：支撑基数恒定时用非对称形式 [S001 p. 4]；支撑小的覆盖型问题也可用只计 1→0 翻转的非对称形式 [S085 pp. 4–5]；solver-developer-playbook.md 3.2 节第 2 步（第 160 行）有同样的错误。"
+  },
+  {
+   "id": "F-202",
+   "title": "PD15 用 S137 第 7 页支持“字典序 nogood 证明有限收敛”，但该页讲的是用字典序最优性在枚举中剪枝和固定变量；nogood 及其收敛论证只在 D019。",
+   "places": [
+    "product/milp-team/matteo-fischetti/references/technique-catalog.md:31：A nogood that forces a strict lexicographic worsening proves finite convergence | [D019 p. 7; S137 p. 7]",
+    "references/research/cards/s09.md:13（S137 p. 7）；references/research/cards/s09.md:66（D019 p. 7）；references/research/08-deep-reading-synthesis.md:298：Lex-optimality is the device: an integral lex-optimal node LP is the lex-optimal integer solution of its subtree"
+   ],
+   "fix": "这一条只应引用 D019 p. 7；S137 p. 7 应另写为“字典序最优性用于剪枝和固定变量”。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "ba007cd5471ec534",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-22-f-154",
+ "issue": "F-154",
+ "issues": [
+  "F-154",
+  "F-155",
+  "F-156",
+  "F-157",
+  "F-158",
+  "F-159",
+  "F-160"
+ ],
+ "skill": "stephen-j-wright",
+ "folder": "product/nonlinear-team/stephen-j-wright",
+ "fault": "7 statement(s) that their own sources contradict, listed under evidence in the brief: F-154, F-155, F-156, F-157, F-158, F-159, F-160",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-154",
+   "title": "SKILL 说他从未登上全局化这一级，但 2005 年 DNLP05 的摘要写明证明了整个框架的全局收敛。",
+   "places": [
+    "product/nonlinear-team/stephen-j-wright/SKILL.md:213：a nine-year, mostly single-authored ladder is a senior strategy; he never climbed the globalization rung [03 §4].",
+    "DNLP05 (SIAM J. Optim. 15, 2005, 10.1137/030601235), abstract on Crossref; cited at SKILL.md:526 and references/research/03-process-evidence.md:81. SKILL.md:404 and SKILL.md:506 lean the same way; references/research/05-peer-critique.md:129 already says his globalization work ran to 2005-06.：Results concerning rapid local convergence and global convergence of the proposed framework are proved."
+   ],
+   "fix": "应改为：DNLP05 把任意常规 NLP 方法、活动集估计和稳定化 Lagrange–Newton 组合成框架并证明了全局收敛，但没有发现他把它做进求解器或在退化测试集上检验全局化后的表现。"
+  },
+  {
+   "id": "F-155",
+   "title": "“孪生版本胜出”丢了范围：CRRW21 里无正则版本只在 Hessian-向量积次数上更好，迭代数和梯度次数相近。",
+   "places": [
+    "product/nonlinear-team/stephen-j-wright/SKILL.md:241：CRRW21's abstract still says the method \"retains the attractive practical behavior of classical trust-region Newton-CG\" while its §6 shows the twins winning (T-2).",
+    "CRRW21, arXiv:1912.04365v3, p. 22; also references/research/03-process-evidence.md:346 (\"in Hessian-vector products\"). Same wording in SKILL.md:473; the quote at SKILL.md:223 leaves \"in this respect\" unexplained.：Figure 1 shows the performance of all algorithms to be similar in terms of required iterations and gradient evaluations."
+   ],
+   "fix": "应写明：无正则版本只在 Hessian-向量积次数上占优，迭代和梯度次数相近；若梯度计算远贵于 Hessian-向量积，原文认为四种 Newton-CG 方法的计算时间没有实质差别。"
+  },
+  {
+   "id": "F-156",
+   "title": "SKILL 把 MC99 的省略说反了：没有详细分析的是跳过的主元全在右下角的特例，不是主元不在右下角的情形。",
+   "places": [
+    "product/nonlinear-team/stephen-j-wright/SKILL.md:158：toys miss what only large instances show (MC99 leaves out skipped pivots \"not confined to the lower right corner\" [MC99]); how he picks the instance is tacit.",
+    "MC99 preprint ANL/MCS-P600, PDF p. 28 (end of §5); PDF p. 32, Table 6.5 runs an m = 6 case whose pivots are not all confined to that corner. The truncated quote is at references/research/03-process-evidence.md:276.：when all the skipped pivots occur in the lower right corner of the matrix M (as happens on most of the smaller problems we tested), we can replace the bound"
+   ],
+   "fix": "应改为：小例中跳过的主元大多落在右下角，本可得到更紧的界；因为在一些大型 LP 上并非如此，MC99 没有展开这个特例，其一般分析和表 6.5 的小例都覆盖主元不全在右下角的情形。"
+  },
+  {
+   "id": "F-157",
+   "title": "SKILL 说 NESTA 测试中 GPSR 在 80 和 100 dB 不收敛，漏了这只是不带 continuation 的版本，带 continuation 的版本收敛了。",
+   "places": [
+    "product/nonlinear-team/stephen-j-wright/SKILL.md:270：commercial rivals need licences; NESTA still found GPSR \"does not converge for 80 and 100 dB signals\" [05 §3].",
+    "references/research/05-peer-critique.md:152; NESTA, arXiv:0904.3367v1, p. 24, Table 5.2 (GPSR: DNC at 80 and 100 dB; GPSR + Ct: 1837 and 9127 calls)：It does much better than the regular GPSR version on the high dynamic range signals, though it is slower than NESTA with continuation by more than a factor of 10."
+   ],
+   "fix": "应写明：不带 continuation 的 GPSR 在 80 和 100 dB 不收敛；带 continuation 的版本收敛，但原文称它比带 continuation 的 NESTA 慢 10 倍以上（表 5.2 中 100 dB 为 9127 对 685 次调用）。"
+  },
+  {
+   "id": "F-158",
+   "title": "SKILL 说他亲手写代码到 2004 年左右为止，但 LPS 代码由他本人在 2008–2011 年重写发布；笔记里的 2004 年只针对 OOQP。",
+   "places": [
+    "product/nonlinear-team/stephen-j-wright/SKILL.md:24：(his released codes are LP/QP, PCx and OOQP; his hands-on code role ends about 2004)",
+    "references/research/03-process-evidence.md:161 (LPS page) and :163 (script headers \"SJW 4/19/10\" to \"SJW 8/24/11\"); the 2004 remark at :152 is about OOQP only. SKILL.md:223 itself cites \"the LPS code (2010–11)\".：The codes were written initially by W. Shi and S. Wright in 2006-2008 and rewritten for distribution in 2008-2011 by S. Wright."
+   ],
+   "fix": "应改为：他在 OOQP 上的亲手工作约止于 2004 年，此后仍在 2008–2011 年亲自重写并发布 LPS（ℓ1 正则 logistic 回归）；他发布的代码还有 GPSR、SpaRSA 等，只是没有通用 NLP 求解器。"
+  },
+  {
+   "id": "F-159",
+   "title": "SKILL 把 CRRW21 的选题规则写成默认规模 100–1000 的问题，实际是默认规模不在区间内就取最接近的规模，并只报告 n ≥ 100 的 109 题。",
+   "places": [
+    "product/nonlinear-team/stephen-j-wright/SKILL.md:230：Benchmark both on a declared set with a size rule (CRRW21: CUTEst problems of default size 100–1000 [03 §1.2])",
+    "CRRW21, arXiv:1912.04365v3, p. 21; references/research/03-process-evidence.md:96 (233 problems, results on the 109 with n ≥ 100)：Otherwise, we choose the size closest to the range [100,1000] from the default value. This resulted in a test set of 233 problems."
+   ],
+   "fix": "应改为：默认规模落在 [100,1000] 就用默认值，否则取最接近该区间的规模，共 233 题，结果只讨论其中 n ≥ 100 的 109 题。"
+  },
+  {
+   "id": "F-160",
+   "title": "SKILL 说 CRRW21 在论文里记录了硬件，但该文没有硬件信息；笔记里的硬件描述属于 Xie & Wright（XW24）和 Ding & Wright（DW25）。",
+   "places": [
+    "product/nonlinear-team/stephen-j-wright/SKILL.md:390：OW06 records CPLEX cuts off and a tolerance tightened from 10^-6 to 10^-9; CRRW21 its CG cap and hardware [03 §1.2].",
+    "XW24, arXiv:2103.15989v3, p. 26, footnote 4; references/research/03-process-evidence.md:168. A text search of CRRW21, arXiv:1912.04365v3, finds only \"in Matlab\" and no hardware statement; 03 §1.2 lists none for it.：Experiments in this section are conducted using Matlab R2018b on MacBook Air 1.3 GHz Intel Core i5."
+   ],
+   "fix": "应改为：CRRW21 记录了 CG 迭代上限，记录硬件的是 XW24 和 DW25（见 03 §1.5）。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "b15621a98a13caf8",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

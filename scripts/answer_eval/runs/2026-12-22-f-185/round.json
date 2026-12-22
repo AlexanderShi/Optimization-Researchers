@@ -1,0 +1,83 @@
+{
+ "id": "2026-12-22-f-185",
+ "issue": "F-185",
+ "issues": [
+  "F-185",
+  "F-186",
+  "F-187",
+  "F-188"
+ ],
+ "skill": "dfo-roundtable",
+ "folder": "product/dfo-team/dfo-roundtable",
+ "fault": "4 statement(s) that their own sources contradict, listed under evidence in the brief: F-185, F-186, F-187, F-188",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-185",
+   "title": "分歧线1引用2018年论文的选法规则时，漏掉了“必须利用并行架构时除外”这个例外。",
+   "places": [
+    "product/dfo-team/dfo-roundtable/SKILL.md:210：direct search for \"a very badly behaved function\", models when it \"can be adequately approximated by a smooth function\"",
+    "../andrew-conn/references/research/cards/c2-05.md:315 (card S075 p. 2; same quote in ../charles-audet/references/research/cards/c2-04.md:94, card S063 p. 2)：If the function can be adequately approximated by a smooth function we would prefer a model-based approach unless it is essential to exploit some parallel architecture."
+   ],
+   "fix": "应写成：函数能被光滑函数足够好地近似时用模型法，但必须利用并行架构时除外。"
+  },
+  {
+   "id": "F-186",
+   "title": "选座表让Powell主持“选求解器/基准测试”，但Powell的圆桌卡把与其他团队求解器的比较列为盲点。",
+   "places": [
+    "product/dfo-team/dfo-roundtable/SKILL.md:190：| Choosing between solvers / benchmarking | Audet, Powell | Vicente |",
+    "../michael-powell/SKILL.md:506 (Roundtable Card); basis in ../michael-powell/references/research/09-evidence-ledger.md:178 (S018 pp. 30–37; S036 p. 11; S093 p. 30)：comparisons with other groups' solvers, and global optimization beyond multi-start."
+   ],
+   "fix": "这一行应由Audet和Vicente主持（Vicente的SKILL.md第25行把基准设计列为用途），Powell改任质疑者，因为他的无导数论文只和自己的早期方法比较。"
+  },
+  {
+   "id": "F-187",
+   "title": "选座表让Vicente主持数百变量以上的高维问题，但Vicente的圆桌卡只写了中等n，其概率下降实验也只到n=100。",
+   "places": [
+    "product/dfo-team/dfo-roundtable/SKILL.md:185：| High dimension (hundreds of variables or more) | Scheinberg, Vicente | Powell |",
+    "../luis-nunes-vicente/SKILL.md:562 (Roundtable Card); experiment sizes in ../luis-nunes-vicente/references/research/cards/c05.md:137 (card S019 pp. 6–7)：moderate n where random directions cut poll cost"
+   ],
+   "fix": "应把Vicente的主持范围限定为中等n；数百变量的光滑问题由Scheinberg和Powell主持（Powell的卡写明n从约2到几百），更高维时由Scheinberg的随机子空间视角主持。"
+  },
+  {
+   "id": "F-188",
+   "title": "诚实边界一节说演化方法完全不在本队范围内，但选座表和“Outside the Team”一节都说Vicente负责给CMA-ES这类启发式加上收敛保证。",
+   "places": [
+    "product/dfo-team/dfo-roundtable/SKILL.md:305：Bayesian optimization and evolutionary methods are outside this team.",
+    "SKILL.md:267 (also SKILL.md:186 and the Roundtable Card at ../luis-nunes-vicente/SKILL.md:562)：Only partly represented: the Vicente lens covers wrapping such heuristics in a globally convergent framework, not tuning them."
+   ],
+   "fix": "应写成：贝叶斯优化不在本队范围内；演化方法只覆盖由Vicente视角把它们包进全局收敛框架，不包括调参。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "8e9568d27d",
+ "candidate": "92d42218cb",
+ "salt": "5b902a66abe55cdc",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,280 @@
+[
+ {
+  "id": "416d294a0b",
+  "text": "I found no published reply to the AMPL-based benchmarks.",
+  "where": "references/research/05-peer-critique.md:47",
+  "reason": "wrong",
+  "evidence": "https://www.numerical.rl.ac.uk/media/people/nick-gould/GoulOrbaToin03a_toms.pdf p. 354 (Gould, Orban & Toint, ACM TOMS 29(4), 2003): of the comparative tests by “Dolan and Moré 2000, Benson et al. 2001, and Chin 2001” Toint's group writes that they “made frankly rather depressing reading for us”, “LANCELOT often, but far from always, being significantly outperformed”. That no rebuttal was found still stands in rows K1 and §7. Note: references/research/05-peer-critique.md:47"
+ },
+ {
+  "id": "3bb76005a8",
+  "text": "| Reception | 2006 Lagrange Prize with Fletcher and Leyffer [06 §1]; filters found \"superior in terms of efficiency\" to merit functions, but fragile inside an IPM (DOI 10 …",
+  "where": "SKILL.md:304",
+  "lost": {
+   "words": [
+    "fragile",
+    "ipm"
+   ]
+  },
+  "now": "| Reception | 2006 Lagrange Prize with Fletcher and Leyffer [06 §1]; filters found \"superior in terms of efficiency\" to merit functions alone inside one interior-point code, LOQO (DOI 10.1023/A:1020533003783) [05 §3]. There a multi-point filter, the Fletcher–Leyffer kind, may accept no step, however short, when the barrier parameter is not monotone, so the multi-point variants kept a merit function as fallback; the variant that compares only with the previous iterate needed none and ran best [05 §3]. Of that single-entry filter Toint and his co-authors wrote \"We are not sure that this device alone can guarantee convergence\", while calling LOQO's practical performance encouraging [BH p. 7]; for interior-point filters with a convergence theory they name Ulbrich et al. and Wächter–Biegler [BH p. 6]. When no step is acceptable, these two enter a restoration phase; LOQO's multi-point variants turn to a merit function instead. IPOPT (Wächter–Biegler) uses its filter only at fixed μ_k [BH pp. 6–7]. |",
+  "reason": "wrong",
+  "evidence": "https://vanderbei.princeton.edu/tex/loqo4/loqo4_4.pdf pp. 13 and 18: the efficiency result was itself measured inside the interior-point code, so the contrast is false; only the two multi-point filters are supplemented with a merit function, the third “obviates the need for a merit function” and outperforms the rest. The warning that “fragile” carried is now two exact ones: the multi-point stall, and Toint's own doubt about the single-entry filter (https://perso.unamur.be/~phtoint/pubs/TR06-04.pdf p. 7). Note: references/research/05-peer-critique.md:83"
+ },
+ {
+  "id": "cba2288a41",
+  "text": "Wright: Royer–Wright (10.1137/17M1134329), placed inside CGT's optimal class (arXiv:1709.07180).",
+  "where": "SKILL.md:411",
+  "lost": {
+   "words": [
+    "placed inside cgt",
+    "class"
+   ]
+  },
+  "now": "Wright: Royer–Wright (10.1137/17M1134329), counted among the optimal methods in ICM 2018 (Cartis, Gould & Toint, arXiv:1709.07180 pp. 27–28).",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/pdf/1709.07180v1 pp. 26–28: Section 6 treats the Royer–Wright line search apart from the paper's own class, Theorem 6.1 proves it optimal “with respect to” that class, and p. 28 leaves open whether the optimal methods form a single class. The paper is by Cartis, Gould and Toint (p. 1), while this file uses CGT for Conn, Gould and Toint (SKILL.md:381). Note: references/research/05-peer-critique.md:98"
+ },
+ {
+  "id": "558a899618",
+  "text": "| A multi-point filter can stall inside an interior-point method; a simpler one-point filter works better | Benson, Shanno, Vanderbei, \"Interior-point methods for nonconv …",
+  "where": "references/research/05-peer-critique.md:83",
+  "lost": {
+   "words": [
+    "anything i read"
+   ]
+  },
+  "now": "| A multi-point filter can stall inside an interior-point method; a simpler one-point filter works better | Benson, Shanno, Vanderbei, \"Interior-point methods for nonconvex nonlinear programming: filter methods and merit functions\", ORFE-00-06 (rev. Sept 2001) / COAP 23 (2002), conclusions p. 18: \"However, for nonmonotonic barrier parameter the algorithm might not produce an acceptable new point no matter how short a step is taken. To remedy this situation, both variants are supplemented with a traditional merit function that is used if the filter approach fails.\" And: \"The third variant is simpler than Fletcher and Leyffer's filter method, imposing filter-like conditions only on the previous iteration. This approach obviates the need for a merit function, and, numerically, it outperforms the current version of the algorithm as well as the other two filter-based variants.\" | [observed] P | The stall is not answered for Benson et al.'s multi-point variants, which the Brief History does not discuss, but that text describes the same symptom with another remedy [stated, P, co-authored]: in Wächter–Biegler's filter \"a poor step may never be acceptable no matter how small a step size is chosen. Therefore, [30] derives a lower bound that indicates when the algorithm should switch to a restoration phase\" (p. 7), and in the filter of Ulbrich et al. \"If no acceptable point can be found, then a restoration phase is entered to restore quasicentrality\" (p. 6). The cause given on p. 7 is the absence of a full-rank assumption, not a non-monotone barrier parameter. On the one-point filter there is a printed answer, in the Brief History (p. 7) [stated, P, co-authored]: \"The filter used in LOQO consists of a single entry. We are not sure that this device alone can guarantee convergence. The practical performance of LOQO has been encouraging, however, underlining the computational advantage of filter methods.\" For interior-point filters with a convergence theory the same text names Ulbrich et al. and Wächter–Biegler (p. 6), and it notes that IPOPT \"employs the filter only for fixed μ_k\" (p. 7). The critique targets the Fletcher–Leyffer multi-point filter in an interior-point method, not Toint's trust-region SQP-filter. The same study supports the general idea: \"the numerical results show that filter-based algorithms are superior in terms of efficiency to ones based only on a merit function\". |",
+  "reason": "wrong",
+  "evidence": "https://perso.unamur.be/~phtoint/pubs/TR06-04.pdf (Fletcher, Leyffer & Toint; its reference [2] is this study). P. 7 on the single-entry filter: “We are not sure that this device alone can guarantee convergence.” Pp. 6–7 report the same symptom with another remedy: “a poor step may never be acceptable no matter how small a step size is chosen. Therefore, [30] derives a lower bound that indicates when the algorithm should switch to a restoration phase.” That the multi-point variants themselves are not discussed there is still said. Note: references/research/05-peer-critique.md:83"
+ },
+ {
+  "id": "cbb7eae1b8",
+  "text": "ICM 2018 places Curtis et al.'s trust-region framework and the Royer–Wright line search inside the optimal class (arXiv:1709.07180) [05 K6].",
+  "where": "SKILL.md:167",
+  "lost": {
+   "number": [
+    "2018"
+   ],
+   "words": [
+    "icm",
+    "places",
+    "et al s",
+    "inside"
+   ]
+  },
+  "now": "ICM 2018 defines one class by conditions on the step, shows that it holds Newton's method, the regularization methods, Goldfeld–Quandt–Trotter methods and line-search variants (§2.2, pp. 8–15; for trust-region methods in general it calls this unclear, p. 13), proves the regularization methods, ARC included, optimal in it (Theorem 4.1, p. 22), and extends the optimality, by a separate theorem for each, to the Royer–Wright line search and to a subclass (tighter residual) of Curtis, Robinson and Samadi's inexact regularized Newton framework (CRS); that CRS contains their trust-region method TRACE it takes on their word (arXiv:1709.07180 pp. 24–28); whether one class can hold all known optimal second-order methods \"remains open\" (p. 28) [05 K6, §4.1].",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/pdf/1709.07180v1 p. 24: the class treated there is [36], Curtis, Robinson and Samadi's inexact regularized Newton framework, not their trust-region paper [37]; p. 28: optimal are “methods belonging to a subclass of that proposed in [36] and the linesearch algorithm of [65]”, and whether all optimal methods are members of a single class “remains open”. “ICM 2018” still opens the sentence. Note: references/research/05-peer-critique.md:98"
+ },
+ {
+  "id": "1460920b91",
+  "text": "So the CPU comparison deferred in 2007 was never made by Toint himself as far as the record read shows (the 2011 σ-update study compares ARC and trust-region, but in eval …",
+  "where": "references/research/03-process-evidence.md:211",
+  "lost": {
+   "qualifier": [
+    "never"
+   ]
+  },
+  "now": "As far as the record read shows, the CPU comparison deferred in 2007 was made once, with Gould and Porcelli, and only in part. The report of the 2011 σ-update study compares ARC and trust-region, but in evaluations; the published article (COAP 53(1), online 21 December 2011; read on 2026-12-22) adds CPU-time profiles (Figs.",
+  "reason": "wrong",
+  "evidence": "https://www.numerical.rl.ac.uk/media/people/nick-gould/GoulPorcToin12_coap.pdf pp. 20–21, Figs. 10 and 11: the published article (Gould, Porcelli & Toint, DOI 10.1007/s10589-011-9446-7) prints CPU-time performance profiles, ARC against the group's trust-region code among them. Only the February 2011 report stops at function evaluations. Note: references/research/03-process-evidence.md:211"
+ },
+ {
+  "id": "78456a33e6",
+  "text": "| K5 | Filter acceptance | Toint's own group (the Maratos-type counterexample); Ulbrich (2004); Wächter & Biegler (2005); Benson–Shanno–Vanderbei (2002) | Filters do not …",
+  "where": "references/research/05-peer-critique.md:24",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "objection was",
+    "taken",
+    "anything i read"
+   ]
+  },
+  "now": "| K5 | Filter acceptance | Toint's own group (the Maratos-type counterexample); Ulbrich (2004); Wächter & Biegler (2005); Benson–Shanno–Vanderbei (2002) | Filters do not avoid the Maratos effect; rival fixes change the filter itself; inside an interior-point method a pure multi-point filter may accept no point at all | Yes. He chose SOC steps and gave a stated reason. Of the interior-point study, the co-authored Brief History takes up only the one-point filter: \"We are not sure that this device alone can guarantee convergence\" (p. 7). The study's multi-point variants are not discussed there, but for the same symptom, no acceptable step however short, pp. 6–7 give the remedy of the interior-point filters that have a convergence theory: a restoration phase |",
+  "reason": "wrong",
+  "evidence": "https://perso.unamur.be/~phtoint/pubs/TR06-04.pdf (Fletcher, Leyffer & Toint; its reference [2] is this study). P. 7 on the single-entry filter: “We are not sure that this device alone can guarantee convergence.” Pp. 6–7 report the same symptom with another remedy: “a poor step may never be acceptable no matter how small a step size is chosen. Therefore, [30] derives a lower bound that indicates when the algorithm should switch to a restoration phase.” So the interior-point objection was taken up in part; that the multi-point variants themselves are not discussed is still said. Note: references/research/05-peer-critique.md:24"
+ },
+ {
+  "id": "b1ccecf458",
+  "text": "| Curtis, Robinson & Samadi, \"A trust region algorithm with a worst-case iteration complexity of O(ε^-3/2) for nonconvex optimization\" (TRACE), Math. Prog. 162 (2017) 1–3 …",
+  "where": "references/research/05-peer-critique.md:98",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "answered in anything i read"
+   ]
+  },
+  "now": "| Curtis, Robinson & Samadi, \"A trust region algorithm with a worst-case iteration complexity of O(ε^-3/2) for nonconvex optimization\" (TRACE), Math. Prog. 162 (2017) 1–32, DOI 10.1007/s10107-016-1026-2 (full text read from the Curtis agent's copy) | Abstract: \"This improves upon the O(ϵ-2) bound known to hold for some other trust region algorithms and matches the O(ϵ-3/2) bound for the recently proposed Adaptive Regularisation framework using Cubics, also known as the arc algorithm.\" On ARC's design (p. 11 by running heads): \"the arc algorithm only achieves its worst-case complexity bounds by imposing a uniform lower bound on the cubic regularization coefficient, which implies that the arc algorithm never computes Newton steps, even in a neighborhood of a strict local minimizer. (Nonetheless, quadratic convergence of arc has still been established.)\" | [observed] P | Friendly critique: the acknowledgments thank Cartis, Gould and Toint \"for enlightening discussions about the arc algorithm and its theoretical properties that were inspirational for the algorithm proposed in this paper\". Answer by absorption [stated, P: Cartis–Gould–Toint, ICM 2018, arXiv:1709.07180v1 p. 28]: \"methods belonging to a subclass of that proposed in [36] and the linesearch algorithm of [65] are optimal from a worst-case complexity point of view within a very wide class of second-order methods\", where [36] is Curtis–Robinson–Samadi's inexact regularized Newton framework and [65] is Royer–Wright. The paper's own class is defined by conditions on the step (eqs. (2.1)–(2.5), pp. 3–4). It holds Newton's method, the regularization methods, Goldfeld–Quandt–Trotter methods and line-search variants (§2.2, pp. 8–15); for trust-region methods in general it calls membership unclear (p. 13). The regularization methods, ARC included, are proved optimal in it (Theorem 4.1, p. 22); the subclass of [36] and [65] each get a theorem of their own (Theorem 5.1, p. 26; Theorem 6.1, p. 27). The subclass keeps the methods of [36] whose residual is also at most a fraction of the gradient norm, plus a mild technical condition (pp. 24–25). TRACE is a different reference, [37]: \"It is stated in [36] that both ARC … and TRACE [37] belong to the class, although the details are not given\" (p. 24); the later version of [36] gives them (source 42, §4.2, pp. 15–16). The ICM paper does not say whether TRACE is also in the subclass it proves optimal. The paper leaves open \"whether all known optimal second-order methods share enough design concepts to be made members of a single class\" (p. 28). The narrower point about Newton steps is granted there without naming TRACE (p. 10): keeping σ_k ≥ σ_min > 0 \"implies that the Newton step is always perturbed, but does not prevent local quadratic convergence of ARC\". |",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/pdf/1709.07180v1 p. 10: keeping σ_k away from zero “implies that the Newton step is always perturbed, but does not prevent local quadratic convergence of ARC”, so the narrower point about Newton steps is granted there. Note: references/research/05-peer-critique.md:98"
+ },
+ {
+  "id": "1eea6909b3",
+  "text": "| 2016–2021 | Curtis, Robinson, Samadi, Royer, Wright, Carmon et al. | TR and line search can be optimal; lower bounds are class-specific | Absorbed into a wider \"optimal …",
+  "where": "references/research/05-peer-critique.md:160",
+  "lost": {
+   "quotation": [
+    "class"
+   ],
+   "words": [
+    "absorbed into a wider"
+   ]
+  },
+  "now": "| 2016–2021 | Curtis, Robinson, Samadi, Royer, Wright, Carmon et al. | TR and line search can be optimal; lower bounds are class-specific | Royer–Wright and a subclass of the CRS framework counted among the optimal methods (ICM 2018); Carmon et al. cited as independent confirmation (2024) | [stated, P] |",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/pdf/1709.07180v1 p. 28: optimal are “methods belonging to a subclass of that proposed in [36] and the linesearch algorithm of [65]”; the words put in quotation marks do not occur in the paper. Note: references/research/05-peer-critique.md:98"
+ },
+ {
+  "id": "85f6eeb173",
+  "text": "10 papers or reports (1 not read, 1 abstract only); and 2 arXiv record sets.",
+  "where": "references/research/01-publications.md:6",
+  "lost": {
+   "number": [
+    "10"
+   ]
+  },
+  "now": "11 papers or reports (1 not read, 1 abstract only); and 2 arXiv record sets.",
+  "reason": "superseded",
+  "evidence": "references/research/01-publications.md:299: one source was added on 2026-12-22, so the list ends at 42; 5 pages, 13 slide decks, 11 papers or reports and 2 record sets are 31 primary sources"
+ },
+ {
+  "id": "510a816fdc",
+  "text": "30 of them are primary: Toint's homepage, its publications and talks pages, the trust-region book page and its errata (5);",
+  "where": "references/research/01-publications.md:6",
+  "lost": {
+   "number": [
+    "30"
+   ]
+  },
+  "now": "31 of them are primary: Toint's homepage, its publications and talks pages, the trust-region book page and its errata (5);",
+  "reason": "superseded",
+  "evidence": "references/research/01-publications.md:299: one source was added on 2026-12-22, so the list ends at 42; 5 pages, 13 slide decks, 11 papers or reports and 2 record sets are 31 primary sources"
+ },
+ {
+  "id": "ccba694baa",
+  "text": "Sources consulted: 41 (listed at the end).",
+  "where": "references/research/05-peer-critique.md:6",
+  "lost": {
+   "number": [
+    "41"
+   ]
+  },
+  "now": "Sources consulted: 43 (listed at the end; 42 and 43 were added on 2026-12-22).",
+  "reason": "superseded",
+  "evidence": "two files had this sentence. references/research/01-publications.md:299: one source was added on 2026-12-22, so the list ends at 42; 5 pages, 13 slide decks, 11 papers or reports and 2 record sets are 31 primary sources. references/research/05-peer-critique.md:267: two sources were added on 2026-12-22, so the list ends at 43; its marks count 34 P and 9 S (32 and 9 before the two additions, so the old 33 and 8 were each off by one)"
+ },
+ {
+  "id": "6a0ae7582f",
+  "text": "8 are secondary or bibliographic (metadata only, cross-references to notes 01–03 and to other members' folders, search results).",
+  "where": "references/research/05-peer-critique.md:6",
+  "lost": {
+   "number": [
+    "8"
+   ]
+  },
+  "now": "9 are secondary or bibliographic (metadata only, cross-references to notes 01–03 and to other members' folders, search results).",
+  "reason": "superseded",
+  "evidence": "references/research/05-peer-critique.md:267: two sources were added on 2026-12-22, so the list ends at 43; its marks count 34 P and 9 S (32 and 9 before the two additions, so the old 33 and 8 were each off by one)"
+ },
+ {
+  "id": "7dfa0617bb",
+  "text": "33 are primary: the critic's own text, or Toint's own text when it answers a critic.",
+  "where": "references/research/05-peer-critique.md:6",
+  "lost": {
+   "number": [
+    "33"
+   ]
+  },
+  "now": "34 are primary: the critic's own text, or Toint's own text when it answers a critic.",
+  "reason": "superseded",
+  "evidence": "references/research/05-peer-critique.md:267: two sources were added on 2026-12-22, so the list ends at 43; its marks count 34 P and 9 S (32 and 9 before the two additions, so the old 33 and 8 were each off by one)"
+ },
+ {
+  "id": "d416426db8",
+  "text": "TRACE (with Curtis, Samadi; 10.1007/s10107-016-1026-2): ARC \"never computes Newton steps\"; only the optimality claim was absorbed, via the CRS class (arXiv:1709.07180 p. …",
+  "where": "SKILL.md:409",
+  "lost": {
+   "qualifier": [
+    "only",
+    "no"
+   ],
+   "words": [
+    "class",
+    "reply found"
+   ]
+  },
+  "now": "TRACE (with Curtis, Samadi; 10.1007/s10107-016-1026-2): ARC \"never computes Newton steps\"; the optimality claim was absorbed, via a subclass of the Curtis–Robinson–Samadi (CRS) framework (ICM 2018, arXiv:1709.07180 p. 28), and the paper does not say whether TRACE itself is in that subclass;",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/pdf/1709.07180v1 p. 28 (only a subclass of the CRS framework is proved optimal) and p. 10 (the Newton-step point is granted as well), so neither \"only\" nor \"no reply found\" holds"
+ },
+ {
+  "id": "1cde998fae",
+  "text": "Limitations: representativeness of test sets is not solved (Tension 5); he removed the CI a co-author had added (\"removing testing stuff\") [03 §1.6], which a solver team …",
+  "where": "SKILL.md:214",
+  "lost": {
+   "number": [
+    "4.4"
+   ]
+  },
+  "now": "Limitations: representativeness of test sets is not solved (Tension 5); he removed the CI a co-author had added (\"removing testing stuff\") [03 §1.6], which a solver team should not copy; after 2008 his tests mostly count evaluations on small Matlab instances, not CPU time at scale [03 §1.2, §1.4; 05 §8].",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:177 and references/research/03-process-evidence.md:54 carry the statement; section 4.4 of note 05 holds reviews and a corrigendum, nothing on the years after 2008"
+ },
+ {
+  "id": "615ce24a8c",
+  "text": "\"no longer interested in 'toys'\" (2003) vs small Matlab tests after 2008 [02 T7; 05 §4.4].",
+  "where": "SKILL.md:390",
+  "lost": {
+   "number": [
+    "4.4"
+   ]
+  },
+  "now": "\"no longer interested in 'toys'\" (2003) vs mostly small Matlab tests after 2008 (exceptions: Method 4, Limitations) [02 T7; 03 §1.2; 05 §8].",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:177 and references/research/03-process-evidence.md:54 carry the statement; section 4.4 of note 05 holds reviews and a corrigendum, nothing on the years after 2008"
+ },
+ {
+  "id": "f2342263f7",
+  "text": "CPU time at scale after 2002.",
+  "where": "SKILL.md:418",
+  "lost": {
+   "number": [
+    "2002"
+   ]
+  },
+  "now": "CPU time at scale, rare after 2008 (exceptions: Method 4, Limitations).",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:177: the group printed CPU-time profiles on large CUTEr sets in 2003-2005 (report 03/17, the GALAHAD paper, report 04/03), so the change dates from 2008"
+ },
+ {
+  "id": "3274b3f648",
+  "text": "The critics' large-scale, CPU-time benchmarks are a kind of evidence the Toint record rarely supplies after 2002.",
+  "where": "references/research/05-peer-critique.md:177",
+  "lost": {
+   "number": [
+    "2002"
+   ]
+  },
+  "now": "The critics' large-scale, CPU-time benchmarks are a kind of evidence the Toint record rarely supplies after 2008.",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:177: the group printed CPU-time profiles on large CUTEr sets in 2003-2005 (report 03/17, the GALAHAD paper, report 04/03), so the change dates from 2008"
+ },
+ {
+  "id": "df9cf1e1f0",
+  "text": "| 130 | paper | A Filter-Trust-Region Method for Unconstrained Optimization | Gould, Sainvitu, Toint | 2005 | SIOPT 16(2):341–357 | https://doi.org/10.1137/040603851 | ✅ …",
+  "where": "references/sources/RESOURCES.md:155",
+  "lost": {
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "| 130 | paper | A Filter-Trust-Region Method for Unconstrained Optimization | Gould, Sainvitu, Toint | 2005 | SIOPT 16(2):341–357 | https://doi.org/10.1137/040603851 | ✅ | 01,04,05,06 | Joint paper with student Sainvitu (04). Report TR04-03 (https://perso.unamur.be/~phtoint/pubs/TR04-03.ps, title page checked): only the CPU-time profile (Fig. 4.2, p. 15) read for 05 on 2026-12-22 |",
+  "reason": "superseded",
+  "evidence": "https://perso.unamur.be/~phtoint/pubs/TR04-03.ps p. 15 (Fig. 4.2) was read on 2026-12-22, so the row no longer says the report was not read"
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-22-f-053",
+ "issue": "F-053",
+ "issues": [
+  "F-053"
+ ],
+ "skill": "ivet-galabova",
+ "folder": "product/lp-team/ivet-galabova",
+ "fault": "1 statement(s) that their own sources contradict, listed under evidence in the brief: F-053",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-053",
+   "title": "测试题 dcp2 仍写成不公开，Hall 的 PublicLP 页面提供下载",
+   "places": [
+    "product/lp-team/ivet-galabova：SKILL.md:276、references/research/01-publications.md:35 和 03-process-evidence.md:32 都以自己的口吻称 dcp2 不公开",
+    "product/lp-team/qi-huangfu/references/research/04-mentorship.md C2（2026-12-22 核对，页面能下载）"
+   ],
+   "fix": "标明这是 Galabova 论文里的说法，Hall 的网页提供下载。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "172577f0362d61d0",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

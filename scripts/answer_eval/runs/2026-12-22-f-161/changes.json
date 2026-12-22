@@ -1,0 +1,174 @@
+[
+ {
+  "id": "388eddd89e",
+  "text": "Robinson: restoration-free filter SQP (with Gould and Loh, DOI 10.1137/130920599) vs separate restoration, which he never settled how to implement without second derivati …",
+  "where": "SKILL.md:456",
+  "lost": {
+   "qualifier": [
+    "never"
+   ]
+  },
+  "now": "Robinson: restoration-free filter SQP (with Gould and Loh, DOI 10.1137/130920599) vs separate restoration, which in 2005 he had not settled how to implement without second derivatives (filterQN) [NA223 p.15] and then shipped in filterSD (2011), on first derivatives only [FSD §1, §7]; no reply found in print (05 R1); both built nonmonotone filters (DOI 10.1137/140996677; DOI 10.1007/s10589-011-9430-2).",
+  "reason": "wrong",
+  "evidence": "'never' is contradicted by filterSD.pdf (release 2.0) §1 p. 1 (first derivatives only; \"A generalisation of this idea is used to obtain feasibility in the NLP problem.\") and §7 p. 6 (\"feasibility restoration mode (phase 1)\"); quoted in references/research/03-process-evidence.md:206"
+ },
+ {
+  "id": "1e7a02524d",
+  "text": "| 2015 | Interviewed by Leyffer at a conference; the interview appeared in Optima 99 (Dec 2015). That the conference was EUROPT 2015 in Edinburgh is [inferred], not confi …",
+  "where": "references/research/06-trajectory.md:113",
+  "lost": {
+   "number": [
+    "three"
+   ]
+  },
+  "now": "| 2015 | Interviewed by Leyffer at a conference; the interview appeared in Optima 99 (Dec 2015). That the conference was EUROPT 2015 in Edinburgh is [inferred], not confirmed. His own talk there was on nonnegative QP, which he was \"quite excited about\" (image processing, dual QPs). Asked about open problems, he named \"that MINLP thing with PDE with differential equation constraints\", the subject of Leyffer's own talk (\"Of course, that's only because I just gave a talk on them.\"). Curtis commits one bug fix to filterSD's `schurQR.f` three times, to master, stable/2.0 and releases/2.0.1 (12 Nov 2015; 03 §1.1). | Aged 76, still coding | [stated] P; [practice] P | Optima 99 pp. 4–5; git log |",
+  "reason": "wrong",
+  "evidence": "one fix, committed three times: references/research/03-process-evidence.md:45; coin-or/filterSD commits 7a0f787, d0da7e7 and 8e4745c hold the same schurQR.f (blob 5087dcc)"
+ },
+ {
+  "id": "83195cfd4b",
+  "text": "| ERGO 09-014 (LMSD), 2009 | BB (m = 1) first; then BB-Raydan, CG-FR, CG-PR, BFGS, l-BFGS, all \"(my) implementations\" with the same line search and termination test (agen …",
+  "where": "references/research/03-process-evidence.md:106",
+  "lost": {
+   "words": [
+    "equal terms"
+   ]
+  },
+  "now": "| ERGO 09-014 (LMSD), 2009 | BB (m = 1) first; then BB-Raydan, CG-FR, CG-PR, BFGS, l-BFGS, all \"(my) implementations\" with the same termination test; lmsd, BFGS and l-BFGS also share the same line search, but \"The CG methods use a fairly accurate line search with a two sided test on the slope\" (p. 13; agent 02 §4.2), and Raydan's BB method has a nonmonotone test with an Armijo search (p. 9) | simplest predecessor first, then the state of the art, reimplemented by himself with one termination test; only lmsd, BFGS and l-BFGS share the line search |",
+  "reason": "wrong",
+  "evidence": "LMSD preprint (ERGO 09-014) p. 13: the CG codes use another, more accurate line search, only lmsd, BFGS and l-BFGS share one; p. 9: Raydan's BB method uses a nonmonotone test and an Armijo search. So the codes were not \"on equal terms\". Quoted in references/research/02-methodology.md:115"
+ },
+ {
+  "id": "168afab749",
+  "text": "Steve Wright's implementation was unpublished, per Fletcher.",
+  "where": "references/research/05-peer-critique.md:246",
+  "lost": {
+   "words": [
+    "fletcher"
+   ]
+  },
+  "now": "Steve Wright's implementation was unpublished, per Leyffer in the interview.",
+  "reason": "wrong",
+  "evidence": "Optima 99 p. 3: the sentence is in italics, the interviewer's type; Leyffer says it, not Fletcher. The skill says so itself at references/research/04-mentorship.md:177 and :247 and references/research/01-publications.md:163"
+ },
+ {
+  "id": "683cc37261",
+  "text": "Sl1QP as a filter competitor (no benchmark); failures being rare (no data); a return to applications (did not happen); advice on finding industry partners.",
+  "where": "SKILL.md:468",
+  "lost": {
+   "qualifier": [
+    "no"
+   ]
+  },
+  "now": "Sl1QP as a filter competitor (mixed tests, none independent: Tension T6); failures being rare (no data); a return to applications (did not happen); advice on finding industry partners.",
+  "reason": "wrong",
+  "evidence": "three head-to-head tests are public: NA/171, rev. 2000, p. 18, Table 1; the 1997 original of NA/171, pp. 17, 19; Vanaret & Leyffer, arXiv 2406.13454 v1, p. 25; recorded at references/research/03-process-evidence.md:87"
+ },
+ {
+  "id": "3db7f7ae7e",
+  "text": "| \"The line search or filter keeps rejecting steps\", \"the penalty parameter blows up\", \"restoration runs too often\" | Workflow B; restoration gets Method 1's ledger, no \" …",
+  "where": "SKILL.md:73",
+  "lost": {
+   "qualifier": [
+    "no"
+   ],
+   "quotation": [
+    "fletcher",
+    "recipe"
+   ],
+   "source key": [
+    "NA223"
+   ],
+   "number": [
+    "15"
+   ]
+  },
+  "now": "| \"The line search or filter keeps rejecting steps\", \"the penalty parameter blows up\", \"restoration runs too often\" | Workflow B; restoration gets Method 1's ledger, then Workflow B step 4 (another value for the filter's upper bound on the constraint violation) | Methods 1, 2, Heuristics 4–6 |",
+  "reason": "wrong",
+  "evidence": "his record does hold advice on frequent restoration: NA181 p. 10 (tighter ubd, tt), the filter paper in its report version NA/171, rev. 2000, pp. 8, 21 (SOC steps; other values of the bound) and FSD §8 p. 7 (restart with a smaller ubd); recorded at references/research/03-process-evidence.md:80-86 and :155, given with its values in SKILL.md:260-266 (Workflow B step 4). The open point of [NA223 p.15] stands there too, narrowed to what the page says: how best to restore without second derivatives"
+ },
+ {
+  "id": "8128fe0bca",
+  "text": "No head-to-head benchmark exists.",
+  "where": "SKILL.md:430",
+  "reason": "wrong",
+  "evidence": "three head-to-head tests are public: NA/171, rev. 2000, p. 18, Table 1; the 1997 original of NA/171, pp. 17, 19; Vanaret & Leyffer, arXiv 2406.13454 v1, p. 25; recorded at references/research/03-process-evidence.md:87",
+  "now": "- **Tension T6, filter vs penalty**: he invented the filter to escape solution-dependent penalty parameters, yet said of Sl1QP in 2015: \"I think that is something that would still be a competitor with filter methods\" [O99 p.3]. The head-to-head tests found are mixed, and none is independent. The authors' own favour the filter, although Sl1QP got its penalty parameter from the multipliers at the solution: on 186 small CUTE problems [FL02 report p.18], and on 62 larger ones except those with many more constraints than variables (CRESC*) [FL02 1997 p.19]. In a 2024 test a trust-region Sl1QP was as robust as filterSQP on 429 small CUTEst problems, with more objective evaluations (Vanaret & Leyffer, arXiv 2406.13454v1, p.25). Numbers: 03 §1.4."
+ },
+ {
+  "id": "b0dfdf1f82",
+  "text": "| Minimal evidence | \"extensive numerical results\" [O73]; the first convincing experiment is unknown (NA/171 not found) |",
+  "where": "SKILL.md:337",
+  "lost": {
+   "number": [
+    "171"
+   ],
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "na",
+    "found"
+   ]
+  },
+  "now": "| Minimal evidence | \"extensive numerical results\" [O73]: the 1997 report ran 186 small (n, m ≤ 25) and 62 larger CUTE problems against LANCELOT and the authors' own Sl1QP [FL02 1997 p.17]; the 2000 revision ran 159 larger ones, against LANCELOT only, with less encouraging results than before [FL02 report pp.19–20]; the first convincing experiment is unknown |",
+  "reason": "wrong",
+  "evidence": "the 1997 original of NA/171 is public (Wayback copy, opened 2026-12-22; link in references/sources/RESOURCES.md:112); what it tested is on its p. 17"
+ },
+ {
+  "id": "9caac354c4",
+  "text": "The reviewing history (rejections, revisions) is unknown: the Springer received/accepted dates were not reachable.",
+  "where": "references/research/01-publications.md:196",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "dates were",
+    "reachable"
+   ]
+  },
+  "now": "The Springer article page prints \"Received: October 17, 1997 / Accepted: August 17, 2000\" (opened on 2026-12-22). The rest of the reviewing history (rejections, further revisions) is unknown.",
+  "reason": "wrong",
+  "evidence": "the Springer article page of DOI 10.1007/s101070100244 prints \"Received: October 17, 1997 / Accepted: August 17, 2000\" (opened 2026-12-22; references/sources/RESOURCES.md:112)"
+ },
+ {
+  "id": "6528e529c6",
+  "text": "Full text and submission history of the 2002 filter paper (Springer challenge page; NA/171 not found online): no received/accepted dates; no evidence either way on reject …",
+  "where": "references/research/01-publications.md:308",
+  "lost": {
+   "qualifier": [
+    "no"
+   ]
+  },
+  "now": "Full text and submission history of the 2002 filter paper (Springer challenge page; NA/171 not found online in this run, all three versions found on 2026-12-22, the 2000 revision read, 03 §1.4): received and accepted dates are in §2.4; no evidence either way on rejections.",
+  "reason": "wrong",
+  "evidence": "same page: the received and accepted dates are printed; all three versions of NA/171 are public (references/sources/RESOURCES.md:112)"
+ },
+ {
+  "id": "7980fe251e",
+  "text": "A benchmark of Sl1QP against filterSQP, to test Fletcher's claim that Sl1QP \"would still be a competitor\": none found.",
+  "where": "references/research/05-peer-critique.md:246",
+  "lost": {
+   "qualifier": [
+    "none"
+   ]
+  },
+  "now": "A benchmark of Sl1QP against filterSQP, to test Fletcher's claim that Sl1QP \"would still be a competitor\": no independent one found.",
+  "reason": "wrong",
+  "evidence": "three head-to-head tests are public: NA/171, rev. 2000, p. 18, Table 1; the 1997 original of NA/171, pp. 17, 19; Vanaret & Leyffer, arXiv 2406.13454 v1, p. 25; recorded at references/research/03-process-evidence.md:87. None is independent, which the new wording says"
+ },
+ {
+  "id": "b02cfaa241",
+  "text": "| Minimal evidence | The Method 5 ladder, up to n = 10⁶ on a laptop [LMSD pp.5–13] |",
+  "where": "SKILL.md:373",
+  "lost": {
+   "number": [
+    "13"
+   ]
+  },
+  "now": "| Minimal evidence | The Method 5 ladder, up to n = 10⁶ on a laptop [LMSD pp.5–15] |",
+  "reason": "wrong",
+  "evidence": "LMSD preprint (https://optimization-online.org/2009/12/2487/) p. 15, Tables 6 and 7, holds the runs with n = 10⁶; p. 13 (Table 4) stops at n = 10⁵"
+ }
+]

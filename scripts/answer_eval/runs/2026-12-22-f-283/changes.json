@@ -1,0 +1,28 @@
+[
+ {
+  "id": "849694afe1",
+  "text": "The MILP Team's seats (the four rows after the stalled-gap row, and the seats added to the speed-up, LP re-solve and stalled-gap rows) come from its members' Roundtable C …",
+  "where": "SKILL.md:353",
+  "lost": {
+   "words": [
+    "kept out"
+   ]
+  },
+  "now": "The MILP Team's seats (the four rows after the stalled-gap row, and the seats added to the speed-up, LP re-solve and stalled-gap rows) come from its members' Roundtable Cards, \"Leads when\" for the delegates and \"Will push back on\" for the challenger (for the numerics row, where no card pushes back on exact solving, Achterberg's \"Likely disagreements\" with Gleixner: tolerances and models dropped where versions disagree, against exact solving with certificates; for the decomposition row, his \"Will push back on\" (class-specific defaults without a detector, single-instance conclusions) and his \"Likely disagreements\" with Lübbecke: automatic Dantzig–Wolfe, which he did not yet know how to get into a solver's defaults), since none of the lead's domain files has a §6 meeting point with that team yet: the code check above never adds it, the rows alone seat it, and the user's own `add MILP` still works.",
+  "reason": "wrong",
+  "evidence": "../../milp-team/milp-roundtable/SKILL.md:232: his 2023 interview leaves open when to enable automatic Dantzig-Wolfe decomposition; it reports no decision to keep it out"
+ },
+ {
+  "id": "477368a4c5",
+  "text": "Members without cards (all LP delegates; Wright, Ye, Wächter, Gill, Toint, Gould, Fletcher, Nesterov, Robinson; Grossmann) are cited through their own files: `[qi-huangfu …",
+  "where": "SKILL.md:381",
+  "lost": {
+   "qualifier": [
+    "all"
+   ]
+  },
+  "now": "Members without cards (the LP delegates except Lu; Wright, Ye, Wächter, Gill, Toint, Gould, Fletcher, Nesterov, Robinson; Grossmann) are cited through their own files: `[qi-huangfu SKILL.md, \"Method 4 · …\"]` is that section of that member's `SKILL.md`, and `[qi-huangfu note 05 §3]` is §3 of its `references/research/05-peer-critique.md` (notes 01–06: publications, methodology, process evidence, mentorship, peer critique, trajectory).",
+  "reason": "wrong",
+  "evidence": "../../lp-team/haihao-lu/references/research/07-paper-cards.md:13: Lu has 65 cards, 58 of them on works read in full"
+ }
+]

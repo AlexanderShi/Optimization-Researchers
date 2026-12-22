@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-22-f-101",
+ "issue": "F-101",
+ "issues": [
+  "F-101",
+  "F-102",
+  "F-103",
+  "F-104",
+  "F-105",
+  "F-106",
+  "F-107"
+ ],
+ "skill": "santanu-s-dey",
+ "folder": "product/minlp-team/santanu-s-dey",
+ "fault": "7 statement(s) that their own sources contradict, listed under evidence in the brief: F-101, F-102, F-103, F-104, F-105, F-106, F-107",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-101",
+   "title": "方法6把S082的有限性定理写成对整个重复求解的实例族都成立，漏掉“右端项必须落在格上”的条件，而论文自己的实验也不满足这个条件。",
+   "places": [
+    "product/minlp-team/santanu-s-dey/SKILL.md:308：finitely many useful split directions over the family [S082 pp. 6, 16–17]",
+    "references/research/cards/c15.md:18 (S082 pp. 5–6, 8, 12)；同一缺漏也在 SKILL.md:319–320：The heuristic is thus motivated by Theorem 1, not covered by it."
+   ],
+   "fix": "应写明：有限性只对固定的整数矩阵A、右端项取自有理向量生成的格成立（纯整数规划则为任意右端项），混合整数规划的任意右端项仍是未决问题，S082按±10%扰动做的复用是受定理启发的启发式，不在定理覆盖之内。"
+  },
+  {
+   "id": "F-102",
+   "title": "方法6说唯一最优解在b附近仍然最优，漏掉了“该整数解在b的邻域内保持可行”这一前提。",
+   "places": [
+    "product/minlp-team/santanu-s-dey/SKILL.md:308：a unique optimum stays optimal near b [S044 p. 18]",
+    "references/research/cards/c09.md:92 (S044 p. 18, Prop. 1)：If the integer part x* of an optimum is unique and stays feasible in a neighbourhood of b, then x* stays optimal for all nearby b̂."
+   ],
+   "fix": "应写成：最优解的整数部分唯一、并且在b的邻域内保持可行时，它对附近的右端项仍然最优。"
+  },
+  {
+   "id": "F-103",
+   "title": "QCQP一栏说有正定组合时三个二次式的凸包就是聚合之交，漏掉了严格不等式、n≥3、凸包非全空间，以及闭集情形的额外条件。",
+   "places": [
+    "product/minlp-team/santanu-s-dey/SKILL.md:504：Under a positive-definite combination, the hull of three quadratics is the intersection of aggregations, via a new symmetric S-lemma [S071 pp. 3–4]",
+    "references/research/cards/c12.md:18 (S071 pp. 4, 7–9)：Closed case (Thm 3, pp. 7-8) adds \"no low-dimensional components\" T ⊆ cl(int T). The authors admit this condition \"is not easy to verify\" (p. 9)"
+   ],
+   "fix": "应写明：该结论针对三个严格二次不等式，要求n≥3、存在正定组合且凸包不是全空间；对≤约束还要求没有低维分量，作者承认这一条不易验证。"
+  },
+  {
+   "id": "F-104",
+   "title": "启发式5说池化的MILP限制胜过全局求解器的原始侧，漏掉了规模条件：在全部算例上BARON找到最好解的比例最高。",
+   "places": [
+    "product/minlp-team/santanu-s-dey/SKILL.md:447：an MILP restriction that beat a global solver's primal side, far better than its own guarantee [S014 pp. 24–28]",
+    "references/research/cards/c04.md:20 (S014 pp. 25–26, 28)：BARON finds the best solution on the largest fraction overall but deteriorates for n ≥ 30"
+   ],
+   "fix": "应写明：MILP限制的优势出现在输出数n≥30的较大算例上，BARON在那里原始解变差；全部70个算例合计时，BARON取得最好解的比例最高。"
+  },
+  {
+   "id": "F-105",
+   "title": "激活规则把“超出一台PC的规模”列为他的记录之外，但S110就是他合著的多节点GPU集群线性规划论文。",
+   "places": [
+    "product/minlp-team/santanu-s-dey/SKILL.md:36：**Out of his record** (GDP, NLP subsolvers, solver software, scale beyond a PC)",
+    "references/research/cards/c19.md:169 (S110 p. 5)；SKILL.md:568；同一说法也在 SKILL.md:25 和 617：RQ2, scale: up to 13.604 B variables and 40.807 B nonzeros on 76 mixed GPUs across 29 nodes in 1,905 s (Table 2, p. 5)."
+   ],
+   "fix": "应写成：超出PC规模的记录有一篇2026年合著的GPU集群线性规划论文，但看不出他个人的贡献，因此没有可提炼的方法，而不是没有记录。"
+  },
+  {
+   "id": "F-106",
+   "title": "诚实边界说2014–17年的OPF结果都在4–8 GB的PC上得到，但它引用的笔记和S008卡片都记载2017年用的是16 GB机器。",
+   "places": [
+    "product/minlp-team/santanu-s-dey/SKILL.md:629：2014-17 OPF results ran on a 4-8 GB PC with commercial licences",
+    "references/research/03-process-evidence.md:261；references/research/cards/c07.md:38 (S008 p. 25)：Intel Core i5 3.33 GHz with 4 GB RAM (2014); laptop Core i7 2.00 GHz with 8 GB (2015); Core i5 2.50 GHz with 16 GB (2017)"
+   ],
+   "fix": "应写成：2014–17年的OPF结果在4–16 GB内存的个人电脑上得到。"
+  },
+  {
+   "id": "F-107",
+   "title": "圆桌卡说他与Sahinidis合著的网络论文都用BARON的证书，但水网论文S075用的是SCIP的对偶界，S109的一部分算例用的是自己的MILP下界。",
+   "places": [
+    "product/minlp-team/santanu-s-dey/SKILL.md:612：co-authors, their network papers take BARON's certificate [S059 pp. 13–15, 19].",
+    "references/research/cards/c16.md:61 (S075)；references/research/cards/c19.md:142 (S109 pp. 17, 19)；另见 SKILL.md:284：certified gaps come only from SCIP's dual bound."
+   ],
+   "fix": "应写成：燃气网论文S059在大算例上借用BARON的下界，水网论文S075用SCIP的对偶界，S109在城市管网上用BARON、在采出水算例上用去掉非线性约束的MILP下界。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "7875f93ebb890749",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

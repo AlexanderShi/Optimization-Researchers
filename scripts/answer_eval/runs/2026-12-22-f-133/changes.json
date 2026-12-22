@@ -1,0 +1,19 @@
+[
+ {
+  "id": "44e6e48c6a",
+  "text": "| Interior point, symmetry, cuts, branching, MINLP | Thin, not absent: OSL interior-point papers with Tomlin (1990, 1992), a basic Clp barrier (\"not my speciality\", 2003) …",
+  "where": "SKILL.md:99",
+  "lost": {
+   "qualifier": [
+    "only",
+    "none"
+   ],
+   "source key": [
+    "H10"
+   ]
+  },
+  "now": "| Interior point, symmetry, cuts, branching, MINLP | Thin, not absent: OSL interior-point papers with Tomlin (1990, 1992), a basic Clp barrier (\"not my speciality\", 2003); CbcSymmetry, cut generators and branching objects as engineering, not theory; MINLP: global optimization by special ordered sets, with Beale (1976), his linked-ordered-sets code in Cbc (CbcLinked, 2006; \"it is possible that it is a half finished project\", Cbc#297, 2020) and Bonmin, which reuses Cbc (2007, joint) [01 §2.3; 03 §2.4, §9]; conflict analysis: an experiment of his in Cbc (2013–2023, cuts from infeasible nodes) that no default build runs, although the README's 2.9.0 entry offers `-constraint conflict` for it [03 §2.1]; the conflict graphs, a different technique, are Santos's and Brito's code | Methods 2, 3; H10; beyond the record (inferred) |",
+  "reason": "wrong",
+  "evidence": "'only' and 'none' are contradicted by the sources. MINLP: https://github.com/coin-or/Cbc/issues/297 (2020-04-14, his OsiSolverLink \"is to do with solving non-linear problems which have integer variables and/or is non convex\") and references/research/03-process-evidence.md:232; Beale and Forrest 1976, https://doi.org/10.1007/BF01580653. Conflict analysis: references/research/03-process-evidence.md:195 and his commits https://github.com/coin-or/Cbc/commit/46fa71e (2013, option bit \"Conflict analysis\"), https://github.com/coin-or/Cbc/commit/3d1ee67 (2013, conflictCut) and https://github.com/coin-or/Cbc/commit/fe4801a (2023, the last to change what it does); what Santos and Brito wrote is, in the Cbc AUTHORS file, \"Conflict Graphs related code\". Nothing else left the row: H10 still stands in its last cell"
+ }
+]

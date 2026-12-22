@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-22-f-253",
+ "issue": "F-253",
+ "issues": [
+  "F-253",
+  "F-051",
+  "F-254",
+  "F-255",
+  "F-256",
+  "F-257",
+  "F-258"
+ ],
+ "skill": "robert-e-bixby",
+ "folder": "product/lp-team/robert-e-bixby",
+ "fault": "7 statement(s) that their own sources contradict, listed under evidence in the brief: F-253, F-051, F-254, F-255, F-256, F-257, F-258",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-253",
+   "title": "方法一第3步把2007年MIP测试的30,000秒当作“旧代码能跑完多数模型”的时限示例，但在这个时限下CPLEX 1.2只解出15.0%的模型。",
+   "places": [
+    "product/lp-team/robert-e-bixby/SKILL.md:164：set a limit at which the older code finishes most models (2002 LP: 350,000 s; 2007 MIP: 30,000 s)",
+    "references/research/03-process-evidence.md:640 (C-17, Koch et al. 2022 relaying Lodi); also references/research/05-peer-critique.md:138 and SKILL.md:284：On 1,852 models with a 30,000 s limit, 1.2 solved 15.0% and 11.0 solved 67.1%."
+   ],
+   "fix": "只保留2002年LP的350,000秒作为符合该规则的例子，并写明2007年MIP的30,000秒时限下最老的CPLEX 1.2只解出15.0%，多数运行被截断，因此不能当作达标时限照搬。"
+  },
+  {
+   "id": "F-051",
+   "title": "剖析说 CPLEX 6.5 的每项默认设置都会在无效时自行关闭，同一篇论文只给节点预处理写了关闭规则",
+   "places": [
+    "product/lp-team/robert-e-bixby/SKILL.md:375：each a default that helps when it can, hurts little otherwise and switches itself off [GAP00 pp.3, 13]",
+    "product/milp-developer-team/edward-rothberg/references/research/cards/c03.md:26（card D035, pp. 15–16，同一篇论文）"
+   ],
+   "fix": "打开论文第 13、15、16 页核对，再限定到节点预处理；第 192、205 行是一般规则，看是否也要标明出处。"
+  },
+  {
+   "id": "F-254",
+   "title": "方法一第8步说给厂商拼接加“假设”标签是本技能的推断、不是Bixby的做法，但他在2021年多伦多报告里亲口说这一等价“有争议”，并说先假设两者大致相同。",
+   "places": [
+    "product/lp-team/robert-e-bixby/SKILL.md:169：multiplies across the splice without a label [DOC12 pp.117–118]; the label is this skill's rule (inferred), not his.",
+    "references/research/02-methodology.md:327; references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:405-407 (caption)：it's based on the claim that the first version of gerobi that was released was roughly as fast as version 11 of cplex that's arguable"
+   ],
+   "fix": "改为：DOC12拼接时未加标签，但他在2021年的报告中说明这一等价有争议、只是假设（自动字幕），所以这条标注规则有他本人的口头依据。"
+  },
+  {
+   "id": "F-255",
+   "title": "方法五说他的报告不再说明数字偏向哪边，但2021年多伦多报告里他说明了测试集的偏差、三选一比较的争议和拼接的争议。",
+   "places": [
+    "product/lp-team/robert-e-bixby/SKILL.md:229：Papers keep the lean statements; talks drop them.",
+    "references/research/02-methodology.md:276, 327, 419; references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:185, 405, 493 (caption); references/research/05-peer-critique.md:151：there's certain biases built into it because it is based on the models that we have access to"
+   ],
+   "fix": "改为：论文保留偏向说明，幻灯片大多省略，但2021年多伦多报告口头说明了测试集偏向难模型（问答环节）、三选一比较可争议、厂商拼接可争议。"
+  },
+  {
+   "id": "F-256",
+   "title": "方法二说LP停滞的结论到2022年才修正，但他在2021年3月的多伦多报告里已经说LP算法近五年提升约3倍。",
+   "places": [
+    "product/lp-team/robert-e-bixby/SKILL.md:178 (also SKILL.md:389)：the LP-stagnation verdict, stated in 2012, restated in 2017 and revised only in 2022",
+    "references/research/05-peer-critique.md:294 and 355 (C7); references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:195 (caption, 19 March 2021)：that has changed fortunately in the last five years or so on some large on larger models now lp algorithms in general have improved independent of machines by about a factor of 3x"
+   ],
+   "fix": "改为：2012年提出，2017年重申，2021年3月在报告中首次修正（自动字幕），2022年写入幻灯片（HAUS22 PDF第28页）。"
+  },
+  {
+   "id": "F-257",
+   "title": "学术谱系说莱斯大学六篇计算类博士论文中有五篇基于或对照CPLEX，但来源的“五”是连同Kilgore硕士论文在内的七个学位中的五个。",
+   "places": [
+    "product/lp-team/robert-e-bixby/SKILL.md:429：six computational theses at Rice (1991–99), five of them on or against CPLEX (04 §1)",
+    "references/research/04-mentorship.md:51：Of the seven Rice degrees he advised or chaired (six PhDs and Kilgore's MA), five are shown to run on or against CPLEX (Saigal, Lee, Kilgore, Dadmehr, McZeal)"
+   ],
+   "fix": "改为：莱斯大学六篇计算类博士论文中有四篇（Saigal、Lee、Dadmehr、McZeal）可证实基于或对照CPLEX，另有Kilgore的硕士论文；Wu自写单纯形，Butera未核实。"
+  },
+  {
+   "id": "F-258",
+   "title": "技能声明自动字幕只在有书面来源印证时才使用，但“某一代码处处超时的基准毫无意义”这条评判标准只有多伦多报告字幕一个来源。",
+   "places": [
+    "product/lp-team/robert-e-bixby/SKILL.md:473 (same promise at SKILL.md:30)：TOR21, SUBJ23 and CLIP20 are automatic captions, used only where a written source agrees.",
+    "SKILL.md:134 and 435 (cited to TOR21 caption alone); references/research/02-methodology.md:119 and 305 (TOR21 is the only source listed)：Public benchmarks in which one code hits the time limit everywhere: \"the benchmarks tell you nothing\" (TOR21, auto-caption, about the open-source solver lp_solve)."
+   ],
+   "fix": "改为：自动字幕一般只在有书面来源印证时使用，个别仅有字幕依据的说法（如处处超时的基准无意义）在原处标注“caption”，应视为未经书面印证。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "fc1a61a27462f49d",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

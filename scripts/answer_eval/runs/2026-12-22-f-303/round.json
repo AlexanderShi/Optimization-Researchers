@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-22-f-303",
+ "issue": "F-303",
+ "issues": [
+  "F-303",
+  "F-304",
+  "F-305",
+  "F-306",
+  "F-307",
+  "F-308",
+  "F-309"
+ ],
+ "skill": "dfo-team",
+ "folder": "teams/dfo-team",
+ "fault": "7 statement(s) that their own sources contradict, listed under evidence in the brief: F-303, F-304, F-305, F-306, F-307, F-308, F-309",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-303",
+   "title": "选型规则把两点估计荐给一切「高维、随机噪声」问题，漏掉了来源的前提：两次评估必须用同一个随机样本。",
+   "places": [
+    "teams/dfo-team/SKILL.md:84（同见 03-heuristics.md:16、04-results.md:7-11）：高维随机噪声接受期望保证 → 随机 ZO 两点估计 [DFO-S4, S21]",
+    "DFO-S21 = arXiv:1312.2139v2 p.2 式(2)、p.13（01-canon.md:42 所列来源）：with only a single function evaluation per sample X, the minimax rate is d/√k, yet with m ≥ 2 function evaluations, it is possible to obtain rates of convergence scaling as √(d/m)/√k"
+   ],
+   "fix": "应写明「两点估计优先」及其 √d 结论仅当两次函数评估能共用同一随机样本（公共随机数）时成立，每次评估噪声独立、无法复用样本时只能按单次评估的更差速率预期。"
+  },
+  {
+   "id": "F-304",
+   "title": "把「模型型」整体当作有收敛保证的方法，但 Powell 发布的软件（COBYLA、NEWUOA、BOBYQA）没有收敛理论。",
+   "places": [
+    "teams/dfo-team/03-heuristics.md:43（同见 SKILL.md:67、03-heuristics.md:14）：任何正式对比里 NM 之外至少再放一个有保证的方法（MADS 或模型型）。",
+    "../../product/dfo-team/michael-powell/references/research/cards/c04.md:197（卡 S007 p.3；COBYLA 见同文件 :58，卡 S029 p.8）；../../product/dfo-team/michael-powell/SKILL.md:280：There is no convergence theory, and the report says convergence theory had nothing to do with NEWUOA's success (p. 3)."
+   ],
+   "fix": "应写明有保证的是 MADS 或 CSV 框架下带模型精度管理的信赖域方法 [DFO-S16]，Powell 的发布代码只能当强实证基线，不能充当「有保证的方法」。"
+  },
+  {
+   "id": "F-305",
+   "title": "把 √d 说成复杂度（评估次数）的倍数，而来源说的是收敛速率（误差）差 √d 倍，折成达到 ε 精度的迭代数是差 d 倍。",
+   "places": [
+    "teams/dfo-team/04-results.md:7-8（同见 SKILL.md:104）：zeroth-order 梯度估计把一阶复杂度乘上一个维度因子——高斯平滑单点路线是 O(n) 级因子；两点估计相对随机梯度方法的退化**至多 √d 因子**",
+    "DFO-S21 = arXiv:1312.2139v2 p.8（Corollary 3 后的讨论）；researchers/john-duchi.md:29-30：while O(1/ε²) iterations are required to achieve ε-optimization accuracy for mirror descent methods, the two-point method requires O(d/ε²) iterations to obtain the same accuracy"
+   ],
+   "fix": "应写明 √d 是 k 步后误差界（收敛速率）的退化因子，对应到达 ε 精度所需的迭代次数约多 d 倍，不能与高斯平滑迭代复杂度的 O(n) 因子直接比大小。"
+  },
+  {
+   "id": "F-306",
+   "title": "把 Nesterov–Spokoiny 的高斯平滑称为「单点」路线，实际上它每步用两次函数评估。",
+   "places": [
+    "teams/dfo-team/SKILL.md:104（同见 04-results.md:7-8、00-charter.md:47）：单点高斯平滑 O(n) 级因子",
+    "../../product/dfo-team/katya-scheinberg/references/research/cards/c06.md:18（卡 S006 p.2）；DFO-S21 = arXiv:1312.2139v2 p.7 也把 Nesterov 的方法列为两次评估：The Nesterov–Spokoiny two-evaluation estimator sets the stakes. It needs a step n times smaller, so its iteration complexity is n times larger (p. 2)."
+   ],
+   "fix": "应写成高斯平滑（每步两次评估的差分估计）的迭代复杂度带 O(n) 因子，删去「单点」，也不要用它与 [DFO-S21] 之差来说明「两点比单点好」。"
+  },
+  {
+   "id": "F-307",
+   "title": "(d+1) 口径被解释成 simplex 梯度算一次还是 d+1 次，而本地实验改的是解析梯度的计价，翻转的 3 个优胜者全是带解析梯度的 heavy-ball SGD。",
+   "places": [
+    "teams/dfo-team/03-heuristics.md:23-25（同见 SKILL.md:87-88、SKILL.md:124）：把 simplex 梯度算一次还是 d+1 次评估会改变算法排名",
+    "DFO-L2 工件 autoresearch-optimization/research_runs/deep-momentum-vs-dfo-v2/finding.json:2 与 :1098（同目录 evidence_report.md:21、:493）：Charging analytic gradients d+1 scalar-query equivalents changed 3 of 8 winners"
+   ],
+   "fix": "应写明 (d+1) 口径是把一次解析梯度折算成 d+1 次函数评估，它影响梯度法与 DFO 的对比且只是敏感性分析，而 simplex 梯度本来就要实付约 n+1 次评估，没有「算一次」的选项。"
+  },
+  {
+   "id": "F-308",
+   "title": "把 DFO-S23（随机平滑）归入「随机方向差分」的零阶流派，并在 R10 里只写「随机 oracle」，而该论文用的是随机次梯度 oracle，只有函数值的问题不能直接套用这条速率。",
+   "places": [
+    "teams/dfo-team/SKILL.md:68（同见 SKILL.md:113、04-results.md:79、02-schools.md:9）：Duchi（两点+下界）[DFO-S21, S23]",
+    "DFO-S23 = arXiv:1103.4296 p.2（01-canon.md:43 所列来源）；另对照 00-charter.md:7-8「没有梯度 oracle」：the optimizer has access to a black-box oracle that, given a point x ∈ X, returns an unbiased estimate of a (sub)gradient of the objective f at the point x"
+   ],
+   "fix": "R10 的假设应写成「凸、非光滑、可查询随机次梯度 oracle」，并在流派表里注明 [DFO-S23] 是一阶随机方法的结果，不是只用函数值的零阶速率。"
+  },
+  {
+   "id": "F-309",
+   "title": "F3 在谈零阶方法时说一步约等于 n+1 次评估，但随机零阶方法每步通常只有 2 次评估，维度代价体现在迭代数上。",
+   "places": [
+    "teams/dfo-team/05-failure-modes.md:18-19（同见 SKILL.md:52-53「zeroth-order 梯度估计每步付维度代价」）：同理，把「迭代数」当「评估数」偷换也是吞维度（一步 ≈ n+1 次评估）。",
+    "01-canon.md:34；../../product/dfo-team/katya-scheinberg/references/research/cards/c06.md:18（卡 S006 p.2）；DFO-S21 = arXiv:1312.2139v2 p.8：每步 2 次评估的随机扰动路线"
+   ],
+   "fix": "应写明一步 ≈ n+1 次评估只适用于 simplex 或完整前向差分梯度，而 SPSA 与两点估计每步 2 次评估，维度因子出现在所需迭代数里。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "f0738d8cbb7c0159",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

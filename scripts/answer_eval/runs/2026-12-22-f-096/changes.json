@@ -1,0 +1,28 @@
+[
+ {
+  "id": "730d384dc2",
+  "text": "| D9 | Slack and bounded-auxiliary reformulations | Move complementarity and domain violations into slacks or bounded auxiliaries so iterates stay evaluable and CQs hold …",
+  "where": "references/technique-catalog.md:39",
+  "lost": {
+   "words": [
+    "cqs hold"
+   ]
+  },
+  "now": "| D9 | Slack and bounded-auxiliary reformulations | Move complementarity and domain violations into slacks or bounded auxiliaries. For complementarity, adding slacks loses no CQ of the original MPEC [H004 p. 7], and SQP convergence needs them: applied directly to G(x)ᵀH(x) ≤ 0, SQP can converge to a nonstationary point [H004 pp. 8–9; S034 p. 11]. Slacks do not restore MFCQ, which the NLP form violates at every feasible point [S012 p. 2], so its QPs can be inconsistent arbitrarily close to a strongly stationary point [S020 p. 3]; the SQP solvers that coped in the 2002 tests relax the linearized constraint and restore feasibility, or have an elastic mode [S020 pp. 3, 6, 9], and interior methods relax or penalize the constraint itself [S012 pp. 2–3]. For domain violations, bounded slacks or auxiliaries let iterates stay evaluable [S074 p. 15; S002 p. 15] | [H004 pp. 7–9; S034 p. 11; S012 pp. 2–3; S020 pp. 3, 6, 9; S074 p. 15; S002 p. 15; S124 pp. 2–3] |",
+  "reason": "wrong",
+  "evidence": "Lost is only 'CQs hold'. Card S012 p. 2 (references/research/cards/c06.md:33): the slack form of a complementarity constraint violates MFCQ at every feasible point; S034 p. 11 says the same of the product form without slacks. What slacks do give stays in the row: they lose no CQ of the original MPEC (H004 p. 7), and SQP convergence needs them, since without them SQP can converge to a nonstationary point (H004 pp. 8-9, references/research/cards/c12.md:65; S034 p. 11, references/research/cards/s09.md:186 and references/research/cards/s09.md:197)."
+ },
+ {
+  "id": "8151386605",
+  "text": "Eliminate the states or superpose precomputed PDE solves [S084 p. 12] (D11); add TV regularization so minimizers exist [S065 pp. 2–3]; relax, round, then improve each rou …",
+  "where": "SKILL.md:96",
+  "lost": {
+   "source key": [
+    "S084"
+   ]
+  },
+  "now": "If the state equation is linear with the control only in its right-hand side, reuse one factorization for every iterate [S084 pp. 12, 31] or superpose precomputed PDE solves if the control also enters linearly [S093 pp. 23–24] (D11); otherwise neither shortcut applies, and with a nonlinear PDE the solution is recomputed for every iterate without reusable factors [S084 p. 12]. Add TV regularization so minimizers exist [S065 pp. 2–3]; relax, round, then improve each rounding with an integer trust region [S084 pp. 13–17, 25–30] (D13, D4).",
+  "reason": "wrong",
+  "evidence": "Lost is only the credit of superposition to S084 p. 12, which came without a condition. Card S084 p. 12 (references/research/cards/s10.md:139) has the elimination of the states and nothing on superposition; superposition is card S093 pp. 23-24 (references/research/cards/s11.md:50), for linear PDEs (references/research/cards/s11.md:51). The elimination was right and stays in SKILL.md:96 with S084 p. 12: Remark 1 there carries it over to nonlinear PDEs, and S144 pp. 7 and 11 (references/research/cards/c15.md:99 and references/research/cards/c15.md:100) uses it with the control in the PDE operator."
+ }
+]

@@ -1,0 +1,143 @@
+{
+ "id": "2026-12-22-f-168",
+ "issue": "F-168",
+ "issues": [
+  "F-168",
+  "F-169",
+  "F-170",
+  "F-171",
+  "F-172",
+  "F-173",
+  "F-174",
+  "F-175",
+  "F-176",
+  "F-177"
+ ],
+ "skill": "philip-e-gill",
+ "folder": "product/nonlinear-team/philip-e-gill",
+ "fault": "10 statement(s) that their own sources contradict, listed under evidence in the brief: F-168, F-169, F-170, F-171, F-172, F-173, F-174, F-175, F-176, F-177",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-168",
+   "title": "GZ22 只说基于传统内点法的 QP 求解器在 SQP 中成效有限，并且提出一种适合在 SQP 内求解 QP 子问题的内点法，SKILL 却引它说 SQP 内部拒绝内点 QP 求解器。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:291：interior QP solvers rejected inside SQP because \"they are difficult to “warm start” from a near-optimal point\" [GZ22 p. 5]",
+    "references/research/02-methodology.md:115；GZ22 report (CCoM 22-01) p. 5：The interior-point method proposed in this paper is particularly well-suited to solving the quadratic programming subproblem in an SQP method."
+   ],
+   "fix": "应写成：基于传统内点法的 QP 求解器因难以热启动而在 SQP 中成效有限，GZ22 用原始和对偶移位使内点法可以安全热启动，并认为它特别适合求解 SQP 的 QP 子问题。"
+  },
+  {
+   "id": "F-169",
+   "title": "失败类型清单把“不可行驻点”一律算作失败，但所引的 03 §3.1 把局部不可行列为成功结果，只有已知可行的问题才算失败。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:186：define failure types: false infeasibility, infeasible stationary point, iteration or time limit, numerical difficulty, no further improvement [03 §3.1]",
+    "references/research/03-process-evidence.md:138；references/research/02-methodology.md:196；GSW15 preprint pp. 9–10, Table 2：A run was considered to have “failed” if a final point of local infeasibility was declared for a problem that is known to be feasible."
+   ],
+   "fix": "应从失败类型中去掉“不可行驻点”，并写明：停在不可行驻点时，只有问题已知可行才计为失败（即假不可行），否则按 GSW15 计为成功（局部不可行）。"
+  },
+  {
+   "id": "F-170",
+   "title": "方法 1 的局限说证据只是 HS 规模测试集上的 MATLAB 原型，但该方法引用的 GZ22 在五类共 1266 个 CUTEst 问题上做了测试。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:172：no public code or outside replication; the evidence is MATLAB prototypes on HS-scale sets.",
+    "references/research/03-process-evidence.md:44（Gill & Zhang, COAP 2024 + CCoM 22-03 一行）；GZ22 report (CCoM 22-01) pp. 27–28：HS 126, BC 139, LC 212, NC 648, QP 141"
+   ],
+   "fix": "应写成：证据是 MATLAB 原型，2013 和 2020 年的论文以 HS 规模问题为主，GZ22/GZ24 则覆盖 HS、BC、LC、NC、QP 五类共 1266 个 CUTEst 问题，后四类的 KKT 阶数不超过约 2000。"
+  },
+  {
+   "id": "F-171",
+   "title": "SKILL 说 2017 年的原型论文只在 12 题中的 10 题上评判，实际上那只是该文四组测试中的一组。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:237：Prototype papers judge on 124 HS + 16 COPS problems (2020), 158 (2013) or 10 of 12 (2017)",
+    "references/research/03-process-evidence.md:90-91；GKR17b journal pp. 404, 406–407；SKILL.md:391 也写了 84 题：In particular, 84 problems were identified for which the active-constraint Jacobian is numerically rank deficient at the computed solution"
+   ],
+   "fix": "应写成：2017 年论文只测退化问题，包括退化 CUTEst 问题（84 题 Jacobian 秩亏、56 题有可忽略的界约束乘子、26 题两者兼有）、86 个 MPEC、DEGEN 子集，以及 Mostafa–Vicente–Wright 12 题中的 10 题；03 的第 278 和 302 行同样修改。"
+  },
+  {
+   "id": "F-172",
+   "title": "SKILL 说因子化 Hessian 的 BFGS 测了九个变体，其实九个是全部 BFGS 变体，其中因子化的只有四个。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:209：factored-Hessian BFGS, which the report says the community \"dismissed\", tested in nine variants [GR22 p. 37]",
+    "references/research/03-process-evidence.md:42, 67；GR22 pp. 25, 30：Out of all the variants considered in this report, the factored methods bfgsR, bfgsRS, bfgsZ, and bfgsZS exhibit the best results"
+   ],
+   "fix": "应写成：在同一套代码中比较九个 BFGS 变体，其中四个是因子化方法（bfgsR、bfgsRS 分解 Hessian，bfgsZ、bfgsZS 分解其逆），它们的结果最好。"
+  },
+  {
+   "id": "F-173",
+   "title": "工作流 A 把“68 题中的 24 题”当作用户撞墙的例子，但这 24 题正是 SNOPT7 更快的那部分。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:320：Choose a measurable wall a named user class hits (e.g., 24 of 68 problems with ndf > 4000).",
+    "SKILL.md:182；references/research/03-process-evidence.md:121；GSW15 preprint p. 13：on the 68 problems with ndf > 4000 only 24 problems are solved faster with SNOPT7"
+   ],
+   "fix": "应写成：例如 ndf > 4000 的 68 个问题中，SNOPT7 只在 24 个上比 IPOPT 快。"
+  },
+  {
+   "id": "F-174",
+   "title": "SKILL 称唯一的单作者陈述是 2014 年讲座摘要，但它多处引用的 2011 年曼彻斯特幻灯片同样由 Gill 单独署名。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:526：the only single-author statement is SSL14; the rest is collective or observed.",
+    "references/research/01-publications.md:215；references/research/06-trajectory.md:196, 374；ANC11 slides 1, 26, 33, 34：The 2011 slides are the only first-person retrospective found in this pass."
+   ],
+   "fix": "应写成：单独署名的陈述有 SSL14 摘要和 ANC11 幻灯片（其中第 34 页起的现代 SQP 部分注明与 Robinson 合作），其余为集体或他人叙述；第 12 行的“only”和 02 第 65 行同样修改。"
+  },
+  {
+   "id": "F-175",
+   "title": "SKILL 用“整个组后悔没有发表椭球法结果”来支持“至少发一份报告”，但 1980 年已有四人署名的报告，表示遗憾的是 Margaret Wright 本人，遗憾的是没有写成论文。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:218：Publish the verdict, negative or not, at least as a report; the group regretted leaving its ellipsoid results unpublished [04 §2.4].",
+    "references/research/06-trajectory.md:261；references/research/01-publications.md:123, 204；references/sources/talks/2019-informs-margaret-wright-interview-autocaptions.txt:243；SKILL.md:209（\"1980 report only\"）：No journal paper, a report only (DTIC ADA093617, 1980). Wright regrets not publishing"
+   ],
+   "fix": "应写成：椭球法只留下 1980 年的一份报告，没有写成论文，Margaret Wright 事后为此遗憾，所以这个例子支持的是把否定结果写成论文，而不只是留一份报告；04 第 129 和 269 行的“the group”同样改为 Wright。"
+  },
+  {
+   "id": "F-176",
+   "title": "05 说 2013 年的稳定化 SQP 论文用了对手的退化测试集（含 DEGEN），但那是 2017 年超线性收敛论文的实验。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/references/research/05-peer-critique.md:68：In 03 §1.7, the 2013 stabilized SQP paper tests on degenerate sets that the rival groups had used, among them the DEGEN subset used by Izmailov and Solodov.",
+    "references/research/03-process-evidence.md:36, 90-91；GR13 journal p. 2005；GKR17b journal pp. 406–407：MP 2017 (superlinear convergence of stabilized SQP) is tested only on degenerate problems."
+   ],
+   "fix": "应把“the 2013 stabilized SQP paper”改为 2017 年 Math. Program. 的超线性收敛论文（GKR17b）；2013 年 SIOPT 论文测的是 111 个 HS 问题和 47 个等式约束问题。"
+  },
+  {
+   "id": "F-177",
+   "title": "SKILL 把 2013 年二阶预印本列为去向不明的放弃路线，但所引的 03 §3.5 推断它已并入 2017 年 IMA JNA 论文。",
+   "places": [
+    "product/nonlinear-team/philip-e-gill/SKILL.md:440：Abandoned paths | the 2011 efficiency claim; a 2013 second-order preprint of unclear fate [03 §3.5]",
+    "references/research/03-process-evidence.md:162, 244：[inferred: the second-order preprint was absorbed into the 2017 paper under a new title. This refines the \"fate unknown\" entry in 01 §3.]"
+   ],
+   "fix": "应写成：放弃的只有 2011 年的效率说法；2013 年二阶预印本没有以原题发表，按摘要比对推断其内容并入了 2017 年 IMA JNA 论文（GKR17a）。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "0d4354d7721939d8",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,85 @@
+[
+ {
+  "id": "ab4c51af4b",
+  "text": "| 13 | Robust simulation-based optimization, Bertsimas–Nohadani–Teo 2010 (HS, RO) | Menickelly–Wild 2020; Zheng et al. 2024 (S); Cakmak et al. 2021 (S) | Its test problem …",
+  "where": "references/research/05-peer-critique.md:37",
+  "lost": {
+   "words": [
+    "implementation errors"
+   ]
+  },
+  "now": "| 13 | Robust simulation-based optimization, Bertsimas–Nohadani–Teo 2010 (HS, RO) | Menickelly–Wild 2020; Zheng et al. 2024 (S); Cakmak et al. 2021 (S) | Its test problem became the field's standard; scope limited to one objective (Zheng et al.), and no use when only parameter uncertainty matters (Cakmak et al.) | limit, uptake | n/a (§4.6) |",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:237 quotes the citing paper: the method \"does not work when one is only concerned about the parameter uncertainty\"; it does not say the scope stops at implementation errors, and card S090 p. 12 (text pp. 12-14) carries the method over to implementation errors and parameter uncertainty together"
+ },
+ {
+  "id": "486fb9dba2",
+  "text": "| Simulation-based RO (2010) | Menickelly–Wild: heavy computation, a test problem now standard; Zheng et al., Cakmak et al.: single objective, implementation errors only …",
+  "where": "references/domains/03-RO-robust-adaptive.md:125",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "| Simulation-based RO (2010) | Menickelly–Wild: heavy computation, a test problem now standard; Zheng et al.: single objective; Cakmak et al.: no use when only parameter uncertainty matters (note 05 §4.6), though S090 itself treats implementation errors and parameter uncertainty together [S090 pp. 12–14] | None found |",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:237 (the citing paper objects to the case of parameter uncertainty alone, not to a scope of implementation errors only); card S090 p. 12 (text pp. 12-14) treats both kinds of error in one algorithm"
+ },
+ {
+  "id": "e6ed4410ec",
+  "text": "The Domain Map's \"No critique or process artefact found\" predates both (correction candidate, not applied).",
+  "where": "references/domains/04-CP-convex-conic-moment.md:91",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "correction candidate",
+    "applied"
+   ]
+  },
+  "now": "An earlier Domain Map's \"No critique or process artefact found\" predates both (ledger `#domain-map`).",
+  "reason": "superseded",
+  "evidence": "SKILL.md:138 now carries the correction (\"thin process evidence; one printed critique, via a guest card\"); references/research/09-evidence-ledger.md:138 records it and keeps the earlier wording"
+ },
+ {
+  "id": "405c240aa5",
+  "text": "Under multiplicative impact the policy has a threshold structure (pp. 36–37): wait for the last period if θ ≤ 1/2; the naive split if θ = 1; front-load if θ > 1.",
+  "where": "references/research/cards/c04.md:199",
+  "lost": {
+   "words": [
+    "θ",
+    "θ"
+   ]
+  },
+  "now": "Under multiplicative impact the policy has a threshold structure (pp. 36–37): wait for the last period if κ ≤ 1/2; the naive split if κ = 1; front-load if κ > 1 (κ is the gross expected growth rate of the impact factor X_t; θ is the impact coefficient, p. 36).",
+  "reason": "wrong",
+  "evidence": "S009 p. 36 defines the threshold quantity as kappa, the gross expected growth rate E[X_t/X_{t-1}], and p. 37 states the thresholds on kappa; theta is the impact coefficient in equation (6.2). The line keeps its thresholds and pages, only the symbol is corrected"
+ },
+ {
+  "id": "1f4dd06075",
+  "text": "In the record, the SDP layer is computed six years later (card S007, pp. 16–18).",
+  "where": "references/research/cards/c2-01.md:90",
+  "lost": {
+   "number": [
+    "six"
+   ]
+  },
+  "now": "In the record, the SDP layer is computed five years later (H010, 1999, pp. 24–26, card s04) and again in 2000 (card S007, pp. 16–18).",
+  "reason": "wrong",
+  "evidence": "card H010 pp. 24-26 (card s04): SDP relaxations computed in 1999, five years after S072 (1994) and before S007 (2000)"
+ },
+ {
+  "id": "73be47a6bb",
+  "text": "The paper also partly answers the 1995 survey's two open problems, which 01-publications §2 SW1 records as \"followed only in part\": it computes SDP relaxations on three s …",
+  "where": "references/research/cards/s04.md:129",
+  "lost": {
+   "number": [
+    "three"
+   ]
+  },
+  "now": "The paper also partly answers the 1995 survey's two open problems, which 01-publications §2 SW1 records as \"followed only in part\": it computes SDP relaxations on two small systems (the Rybko–Stolyar network and a four-class single station; the changeover network has only the convex bound, p. 24) and proposes two network policies, though the policies are untested (pp. 25–28).",
+  "reason": "wrong",
+  "evidence": "card H010 pp. 24-26: SDP values are printed for two systems only (Tables 5 and 6, p. 25); the changeover network has only the convex bound Z_CONVEX (Table 4, p. 24)"
+ }
+]

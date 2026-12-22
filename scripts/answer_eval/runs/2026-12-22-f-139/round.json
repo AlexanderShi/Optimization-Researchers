@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-22-f-139",
+ "issue": "F-139",
+ "issues": [
+  "F-139",
+  "F-140",
+  "F-141",
+  "F-142",
+  "F-143",
+  "F-144",
+  "F-145",
+  "F-146",
+  "F-147"
+ ],
+ "skill": "nicholas-i-m-gould",
+ "folder": "product/nonlinear-team/nicholas-i-m-gould",
+ "fault": "9 statement(s) that their own sources contradict, listed under evidence in the brief: F-139, F-140, F-141, F-142, F-143, F-144, F-145, F-146, F-147",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-139",
+   "title": "方法 4 说子问题实例“绝不取自起点”，但他 2010 年的 TRS 论文和 2025 年的 TREK 论文正是用起点处的梯度和 Hessian 生成实例。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:224（SKILL.md:138 的自查项同样如此）：Take subproblem instances from iteration k of real runs, never from the starting point.",
+    "references/research/03-process-evidence.md:274-276（S10 p.49；S32）：TRS: c = ∇f(x₀) and H = ∇²f(x₀), radius 1, the same initial λ = 0 for both codes (S10 p.49)."
+   ],
+   "fix": "应写明：GLTR（1999）取第 10 次迭代的子问题以模拟实际情形，而 TRS（2010）和 TREK（2025）测试子问题求解器时用的是起点数据，所以优先取运行中途的实例，但“绝不取起点”不是他一贯的做法。"
+  },
+  {
+   "id": "F-140",
+   "title": "H6 把“随机扰动约束右端项”写成通用的稳健性习惯，丢掉了原文只把它当作对付退化的办法这一限定。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:373：Randomly perturb the constraints' right-hand sides, \"and only restore (and refine) the solution when optimal for the perturbed version\"",
+    "references/research/02-methodology.md:199（Gould & Toint 2002, p.156）：Anti-degeneracy: \"by far the easiest in our experience is to randomly perturb the right-hand-sides of the constraints"
+   ],
+   "fix": "应写明：随机扰动右端项是 2002 年非凸 QP 论文里对付退化的办法，不是对所有求解器都适用的默认数值卫生步骤。"
+  },
+  {
+   "id": "F-141",
+   "title": "H2 说迭代精化“没有改善”，漏掉了原文只针对固定精度迭代精化这一限定，读者会误以为精化整体无效。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:369：refinement \"found no improvement\"; then a residual update (doi:10.1137/S1064827598345667)",
+    "references/research/03-process-evidence.md:302（S30 p.1386）：\"The first is to use fixed-precision iterative refinement … This, however, will generally be unsuccessful … We have performed numerical tests and found no improvement from this strategy.\""
+   ],
+   "fix": "应写明：没有改善的是固定精度的迭代精化；该文随后仍有专门的迭代精化一节（§5），再到残差更新（§6）。"
+  },
+  {
+   "id": "F-142",
+   "title": "圆桌卡片说 LANCELOT 之后没有发布过任何全局化方法，丢掉了“一般约束 NLP”这个范围，而信赖域的 TRU、TRB 和三次正则化的 ARC 都在 src 里。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:522（SKILL.md:302 同样漏了范围）：no shipped globalization after LANCELOT",
+    "references/research/03-process-evidence.md:82；:56（TRB 于 2021 年正式发布）；:512（src/tru、src/arc）：Since LANCELOT (1992), `lancelot` is still the only package in `src/` for general nonlinearly constrained optimization."
+   ],
+   "fix": "应改为：LANCELOT 之后没有面向一般非线性约束的求解器进入 src，但信赖域和三次正则化求解器 TRU、TRB、ARC 是在 src 中正式发布的。"
+  },
+  {
+   "id": "F-143",
+   "title": "弱项说明称热启动“没有实践”，但笔记记录了 TREK 论文做过缩小半径后的热启动重解，还记录了 2002 年对热启动活动集 QP 的失望结论。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:20：warm starts (contradictory statements, no practice)",
+    "references/research/03-process-evidence.md:276（S32）；references/research/02-methodology.md:324（F3）、:373-374（Gould & Toint 2002, p.169；SIAG 2003, p.4）：TREK: the same generation, followed by warm-started re-solves at smaller radii (S32)."
+   ],
+   "fix": "应写明：他对 QP 热启动的说法前后矛盾（2002 年对热启动活动集法失望，认为退化或非凸问题上冷启动内点法更可取），实践记录只有 TREK 对信赖域子问题的热启动重解，因此没有成形的方法。"
+  },
+  {
+   "id": "F-144",
+   "title": "引用 oblivion 的 README 时，省略号删掉了另一种入库原因（没有精力或耐心做完），使进入 oblivion 看起来只等于没达标。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:155：prototypes \"that, honestly, didn't make the grade … We have cast them into oblivion as a warning to others\"",
+    "references/research/03-process-evidence.md:51（oblivion/README，2016 年 10 月）；另见 :106-115：honestly, didn't make the grade, or which we ran out of energy, effort or patience to finish."
+   ],
+   "fix": "应补上：有些包进 oblivion 是因为没有精力或耐心做完，还有些只是作对照的沙盒代码（如 TR2、AGD），因此不能仅凭所在目录断定该方法失败。"
+  },
+  {
+   "id": "F-145",
+   "title": "技能说 CUTEst 的固定稀疏结构不利于增广拉格朗日代码，范围过宽，原文只说它在 CPU 时间上不利于不加松弛变量、直接处理不等式的 Algencan。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:198：Its fixed sparsity structure is said to penalise augmented-Lagrangian codes (doi:10.1080/10556788.2020.1746962).",
+    "references/research/05-peer-critique.md:299-301（C18，arXiv 1907.02401 v1 pp.18–19）：of fully exploiting the potential advantage of dealing with inequality constraints without adding slack variables."
+   ],
+   "fix": "应改为：批评者说，固定的稀疏结构使 Algencan 无法充分利用不加松弛变量、直接处理不等式的优势，因此以 CPU 时间作比较时对它不利。"
+  },
+  {
+   "id": "F-146",
+   "title": "代表作表说 LANCELOT B 的发布在 2003 年被搁置，但搁置发生在 1997–2002 年间，而 2003 年的 GALAHAD 1.0 恰恰收入了 B 版。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:389：The LANCELOT B release was shelved in 2003, and the later routes went to `oblivion`",
+    "references/research/06-trajectory.md:46、:210；references/research/01-publications.md:125、:234（S18 p.354）：LANCELOT B shelved \"at that time\" (then shipped inside GALAHAD 1.0 as \"a stop-gap\")"
+   ],
+   "fix": "应写明：LANCELOT B 的发布计划在 2003 年之前（1997–2002 年间）已搁置，2003 年的论文公开说明了此事，同时 B 版随 GALAHAD 1.0 发布；后来的路线则分布在 oblivion 和 forthcoming。"
+  },
+  {
+   "id": "F-147",
+   "title": "方法 4 说与最佳竞争代码比较“只是口头主张”，但他与 Scott 等人的评测论文确实与外部代码作了比较。",
+   "places": [
+    "product/nonlinear-team/nicholas-i-m-gould/SKILL.md:233（SKILL.md:533 的 U1 同样把它列为未证实）：⚠️ Stated only: testing against \"the best competitive algorithms on the same non-trivial problems\".",
+    "references/research/03-process-evidence.md:462、:483；SKILL.md:483（T1 把评测论文列为例外）：Both regimes are real. The evaluation papers (2004, 2007, 2017, with Scott) do compare externally."
+   ],
+   "fix": "应改为：评测论文确实与外部代码比较，方法论文则基本只与自己的上一代代码比较，所以这条主张是部分做到，而不是只停留在口头。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "b9bd9d3947f59adf",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

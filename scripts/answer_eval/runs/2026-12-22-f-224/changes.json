@@ -1,0 +1,15 @@
+[
+ {
+  "id": "1859d40848",
+  "text": "| P24 | Three-point inequality with skipping steps | Telescope a three-point inequality while counting only the non-skipping steps; use a mode-dependent potential when th …",
+  "where": "references/technique-catalog.md:73",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "| P24 | Three-point inequality with skipping steps | Telescope a three-point inequality over all steps: a skipping step contributes one such inequality, a non-skipping step two. The number k_n of non-skipping steps is therefore added to k in the denominator, k + k_n, and O(1/k) survives even if every step skips; use a mode-dependent potential when the method alternates. | [cards S010, pp. 4, 10–11; S005, pp. 8–14] |",
+  "reason": "wrong",
+  "evidence": "card S010, p. 4 and card S005, pp. 9–11: the denominator is 2μ(k + k_n), so every step counts and a non-skipping step counts twice (references/research/cards/c01.md:130 and references/research/cards/c01.md:222)"
+ }
+]

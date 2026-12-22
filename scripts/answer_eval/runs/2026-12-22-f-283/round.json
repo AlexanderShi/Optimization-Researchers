@@ -1,0 +1,73 @@
+{
+ "id": "2026-12-22-f-283",
+ "issue": "F-283",
+ "issues": [
+  "F-283",
+  "F-284",
+  "F-285"
+ ],
+ "skill": "council-roundtable",
+ "folder": "product/optimization-council/council-roundtable",
+ "fault": "3 statement(s) that their own sources contradict, listed under evidence in the brief: F-283, F-284, F-285",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-283",
+   "title": "FL5 把“多花三个数量级时间”说成所有 SDP 类松弛的代价，来源只对其中最强的松弛（DNN/SRLT）这样说，而与之对比的 DLG1 本身也是 SDP 松弛。",
+   "places": [
+    "product/optimization-council/council-roundtable/SKILL.md:387：on 700 random QCQPs the SDP-based relaxations need \"three orders of magnitude more computational time\" for gaps averaging 3% against up to 19%, while DLG1 averages 13% in a few seconds",
+    "../../minlp-team/nikolaos-v-sahinidis/references/research/01-publications.md:303 (abstract of card S018); also ../../minlp-team/nikolaos-v-sahinidis/references/research/cards/c03.md:42 (card S018 pp. 18-19) and :20 (p. 7)：the strongest SDP relaxations \"require three orders of magnitude more computational time than the weaker relaxations, while providing relaxation gaps averaging 3% as opposed to gaps of up to 19%\""
+   ],
+   "fix": "应写成：最强的 SDP 松弛（等价的 DNN 与 SRLT）比较弱的松弛多用三个数量级的时间，平均间隙 3%，较弱者最高 19%；其中同为 SDP 松弛的 DLG1 几秒钟内平均 13%。"
+  },
+  {
+   "id": "F-284",
+   "title": "正文把 LP 团队全体（含 Haihao Lu）列为没有论文卡、只有网络调研的成员，但 Lu 已有 65 张论文卡，其中 58 篇读完全文。",
+   "places": [
+    "product/optimization-council/council-roundtable/SKILL.md:381 (also SKILL.md:516)：Members without cards (all LP delegates; Wright, Ye, Wächter, Gill, Toint, Gould, Fletcher, Nesterov, Robinson; Grossmann) are cited through their own files",
+    "../../lp-team/haihao-lu/references/research/07-paper-cards.md:13：Card entries: 65 (full 58, partial 7); works with a card: 65."
+   ],
+   "fix": "应把 Lu 从无卡名单和“仅网络调研”名单中移出，写明 LP 代表中只有 Huangfu、Forrest、Bixby、Galabova 无卡，Lu 按 [haihao-lu card <ID> p. N] 引用。"
+  },
+  {
+   "id": "F-285",
+   "title": "“理事会之外”一节说 Bertsimas 的仿真方法若不给梯度就需要自动微分，漏掉了论文给出的有限差分后备方案。",
+   "places": [
+    "product/optimization-council/council-roundtable/SKILL.md:442：His own simulation methods need gradients [dimitris-bertsimas card S090 pp. 2–3] or cheap evaluations with automatic differentiation [dimitris-bertsimas card S266 pp. 32–33].",
+    "../dimitris-bertsimas/references/research/cards/c29.md:134 (card S266 pp. 32-33; arXiv 2311.01742v1 p. 33, opened)：cheap evaluations and automatic differentiation assumed (finite differences offered as a fallback)"
+   ],
+   "fix": "应写成：S266 的方法假定函数评估便宜并默认用自动微分，论文说没有自动微分时可用有限差分近似梯度，因此主要的前提是评估便宜。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "8e9568d27d",
+ "candidate": "92d42218cb",
+ "salt": "12f6a050c64a3d1c",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

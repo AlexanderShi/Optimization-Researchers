@@ -1,0 +1,53 @@
+[
+ {
+  "id": "1febf97433",
+  "text": "Replace only the component the oracle breaks (a line search needs exact f) by steps from Lipschitz estimates, made once and shared by all methods [03 §4.1].",
+  "where": "SKILL.md:224",
+  "lost": {
+   "qualifier": [
+    "all"
+   ],
+   "number": [
+    "03",
+    "4.1"
+   ],
+   "words": [
+    "made once and shared by",
+    "methods"
+   ]
+  },
+  "now": "Replace only the component the oracle breaks (a line search needs exact f) by steps from Lipschitz estimates.",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:90 and [BCRZ21] arXiv v1 Algorithm 1 (p. 8) with p. 26: the deterministic algorithm that step 2 describes re-adapts its estimates in every iteration. Made once and shared by all methods is true of the stochastic tests of BCRZ21 (v1 p. 27) and of its rank-deficient sequel (arXiv:2106.13015 v2 p. 26); the inexact and the inequality sequel re-estimate along the run (arXiv:2107.03512 v1 p. 23; arXiv:2302.14790 v1 p. 24), and [CR19] shares only the starting values and raises them along each run (arXiv:1703.00412 v3 p. 22). Step 5 now says this, with the pointer to 03 §4.1"
+ },
+ {
+  "id": "0d29bb86f5",
+  "text": "FiSQP and TRACE-Fortran have sat in \"forthcoming\" since 2014; the C++ FaRSA has an unfilled license and is incomplete;",
+  "where": "references/research/03-process-evidence.md:240",
+  "lost": {
+   "number": [
+    "2014"
+   ],
+   "words": [
+    "sat in",
+    "since"
+   ]
+  },
+  "now": "FiSQP and TRACE-Fortran, both dated 2014, sit in \"forthcoming\" (FiSQP was in `src` as \"alpha\" until March 2022); the C++ FaRSA has an unfilled license and is incomplete;",
+  "reason": "wrong",
+  "evidence": "https://github.com/ralna/GALAHAD commit 6c61889a (2022-03-08) moved FiSQP from src to forthcoming, so it was not there without a break since 2014"
+ },
+ {
+  "id": "3c86ddcc5b",
+  "text": "\"Freely available software\" vs delivery (U1): released subproblem solvers (TRS, RQS, CQP, DQP, Gould principal author), FaRSA-L1-C (student) and StochasticSQP (Curtis) vs …",
+  "where": "SKILL.md:403",
+  "lost": {
+   "number": [
+    "2014"
+   ]
+  },
+  "now": "\"Freely available software\" vs delivery (U1): released subproblem solvers (TRS, RQS, CQP, DQP, Gould principal author), FaRSA-L1-C (student) and StochasticSQP (Curtis) vs S2QP in `oblivion`, FiSQP and the TRACE port (both dated 2014) in `forthcoming`, FiSQP after a spell in `src` as \"alpha\" that ended in March 2022, an unreleased funnel package, a C++ FaRSA with a \"???\" licence [03 C1, C8].",
+  "reason": "wrong",
+  "evidence": "https://github.com/ralna/GALAHAD commit 6c61889a (2022-03-08) moved FiSQP from src to forthcoming, so it was not there without a break since 2014"
+ }
+]

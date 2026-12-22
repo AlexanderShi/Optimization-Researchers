@@ -1,0 +1,103 @@
+{
+ "id": "2026-12-22-f-148",
+ "issue": "F-148",
+ "issues": [
+  "F-148",
+  "F-149",
+  "F-150",
+  "F-151",
+  "F-152",
+  "F-153"
+ ],
+ "skill": "yinyu-ye",
+ "folder": "product/nonlinear-team/yinyu-ye",
+ "fault": "6 statement(s) that their own sources contradict, listed under evidence in the brief: F-148, F-149, F-150, F-151, F-152, F-153",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-148",
+   "title": "启发式 2 把 Vavasis–Ye 算法当作“不依赖条件度量的界”的例子，但该算法本身要用到约束矩阵的条件度量 χ̄_A。",
+   "places": [
+    "product/nonlinear-team/yinyu-ye/SKILL.md:290：or seek a bound free of it (Vavasis & Ye, 10.1007/BF02592148)",
+    "references/research/05-peer-critique.md:58-59 (A3, Monteiro & Tsuchiya 与 Dadush 等人的摘要); references/research/02-methodology.md:49, 256, 262：Vavasis and Ye's algorithm requires explicit knowledge of χ̄_A (which is very hard to compute or even estimate) in order to compute the layers for the LLS direction."
+   ],
+   "fix": "“不含条件数的界”应引 Ye 1998 的非凸 QP 势函数结果（10.1007/BF01581726），而 Vavasis–Ye 应写成运行时间只依赖约束矩阵 A、但需要很难计算的条件度量 χ̄_A。"
+  },
+  {
+   "id": "F-149",
+   "title": "基准测试规则笼统要求删去“几乎可行”的算例，而来源只因两个求解器都判可行才删掉 CPLEX2 这一个问题，而且这条规则与同一方法第 6 步要求测试弱不可行族相冲突。",
+   "places": [
+    "product/nonlinear-team/yinyu-ye/SKILL.md:157（SKILL.md:260 重复同一规则）：add the NETLIB infeasible LPs, drop almost-feasible instances [03 §4.2]",
+    "references/research/03-process-evidence.md:101; references/research/05-peer-critique.md:275; SKILL.md:159：removes CPLEX2, \"an almost feasible problem that was declared feasible by both solvers\""
+   ],
+   "fix": "应写成：只剔除所有被测求解器在容差内都判为可行的个别算例并说明理由（如 CPLEX2），弱不可行算例必须保留并单独报告。"
+  },
+  {
+   "id": "F-150",
+   "title": "“批评者的修正”称每条都至少被提出过两次并出自 C1–C4，但“复杂度基线要取最快的现有算法”只见于 A8 的一篇论文评审，“按单位工作量比较”只见于 C2 的一位审稿人。",
+   "places": [
+    "product/nonlinear-team/yinyu-ye/SKILL.md:299：each raised at least twice [05 C1–C4]",
+    "references/research/05-peer-critique.md:101-107 (A8), 222 (C2), 227 (C4)：since it does not use the current fastest LP algorithms for the computations"
+   ],
+   "fix": "应删去“each raised at least twice”并逐条注明出处：基线偏弱见 C1（两篇论文），工作单位见 C2（一篇），复杂度基线见 A8（一篇），性能曲线见 C4（Gould & Scott 的一般性告诫，并非针对 Ye 的评审意见）。"
+  },
+  {
+   "id": "F-151",
+   "title": "圆桌卡把 Nesterov 一方写成“全局加速”，却引用了 2006 年的 Nesterov–Polyak 三次正则化论文，而加速版本是 Nesterov 后来另一篇独著论文。",
+   "places": [
+    "product/nonlinear-team/yinyu-ye/SKILL.md:421：*Nesterov*: local efficiency (2511.00680) vs global acceleration (10.1007/s10107-006-0706-8).",
+    "references/sources/RESOURCES.md:296 (row 271); ../yurii-nesterov/references/sources/RESOURCES.md:71 (row 46); ../yurii-nesterov/references/research/01-publications.md:227：Accelerating the cubic regularization of Newton’s method on convex problems | Nesterov | 2007 | Mathematical Programming 112(1), 159–181 | DOI 10.1007/s10107-006-0089-x"
+   ],
+   "fix": "“全局加速”应改引 10.1007/s10107-006-0089-x；若保留 10.1007/s10107-006-0706-8，则应改称“三次正则化的全局复杂度”。"
+  },
+  {
+   "id": "F-152",
+   "title": "诚实边界称 COPL 代码是死链，但来源表后来的复查表明软件页和 COPL 压缩包都能访问。",
+   "places": [
+    "product/nonlinear-team/yinyu-ye/SKILL.md:429：the COPL codes (dead links)",
+    "references/sources/RESOURCES.md:32 (row 7, 2026-10-17 复查)；旧记录见 references/research/03-process-evidence.md:206：the COPL_LP, COPL_QP, COPL_LC and COPL_SDP links on the page (relative yyye/*.zip) return HTTP 200 application/zip (archives not opened)"
+   ],
+   "fix": "应写成：COPL 代码可从 web.stanford.edu/~yyye/Col.html 下载，但未打开阅读。"
+  },
+  {
+   "id": "F-153",
+   "title": "U5 说 Ye 的幻灯片对讲义年份给出三个日期，而来源里只有“2005”和未填的“20??”两种写法。",
+   "places": [
+    "product/nonlinear-team/yinyu-ye/SKILL.md:437：his slides give three dates and the notes were not located",
+    "references/research/01-publications.md:265 (C3); references/sources/RESOURCES.md:41-42 (rows 16, 17)：The DRSOM slides of Nov 2022 say \"see the lecture notes by Y since 20??\" [S12, slide 7]. The HSODM slides of Aug 2023 say \"since 2005\" [S13, slide 3]."
+   ],
+   "fix": "应写成：三份幻灯片中两份写“since 2005”（2022-09、2023-08），一份写“since 20??”（2022-11），讲义本身未找到。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "f36a63f76ac22c2f",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

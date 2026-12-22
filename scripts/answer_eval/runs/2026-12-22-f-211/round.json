@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-22-f-211",
+ "issue": "F-211",
+ "issues": [
+  "F-211",
+  "F-212",
+  "F-213",
+  "F-214",
+  "F-215"
+ ],
+ "skill": "ruth-misener",
+ "folder": "product/minlp-team/ruth-misener",
+ "fault": "5 statement(s) that their own sources contradict, listed under evidence in the brief: F-211, F-212, F-213, F-214, F-215",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-211",
+   "title": "方法 1 的实践条目把 LMTD 说成“被证明为凸”，而论文证明严格凸的是它的倒数 RecLMTD，LMTD 本身是凹的。",
+   "places": [
+    "product/minlp-team/ruth-misener/SKILL.md:162：LMTD plotted, proved convex, exploited [S024 pp. 10–17]",
+    "references/research/cards/c05.md:17 (card S024 pp. 9, 11, 16-17)：RecLMTD^β is strictly convex for β > 0 (Proposition 2, p. 11; Table 3, p. 11)"
+   ],
+   "fix": "应写成：画出 LMTD 的倒数，补上 x=y 处的极限后证明该倒数严格凸，再用切平面割利用它；LMTD 本身是凹函数。"
+  },
+  {
+   "id": "F-212",
+   "title": "方法 2 的局限把 P-split 的假设只写成“可加可分”，漏掉了论文明说不满足就不宜使用的条件：每个析取项的约束数须远小于变量数。",
+   "places": [
+    "product/minlp-team/ruth-misener/SKILL.md:212：needs two known extremes and the P-split assumptions (additive separability; without them P-split formulations \"do not necessarily have an advantage\" [S046 p. 26])",
+    "references/research/cards/c16.md:29 (card S046 pp. 10, 26; Assumptions 1-4 on p. 3, c16.md:18)：Without Assumptions 1-4 there is no advantage (p. 26). Without Assumption 4 the formulations \"are inadvisable\" (p. 10)."
+   ],
+   "fix": "应写明假设包括凸且可加可分（部分可分也可）、有界，以及每个析取项约束很少而变量很多（|C_l| << n）；最后一条不是有效性的必要条件，但不成立时论文说不宜使用 P-split。"
+  },
+  {
+   "id": "F-213",
+   "title": "引语 “abstract away much of the nonlinear structure” 挂错了论文：它出自 He 与 Tawarmalani 的 arXiv:2205.01442，不在所标 DOI 的 SIAM J. Optim. 2024 论文里。",
+   "places": [
+    "product/minlp-team/ruth-misener/SKILL.md:183：factorable relaxations still \"abstract away much of the nonlinear structure\" (doi:10.1137/22m1515537)",
+    "references/research/05-peer-critique.md:90 (PC-03)：Unfortunately, the decomposition step abstracts away much of the nonlinear structure."
+   ],
+   "fix": "应把这句引语的出处改为 arXiv:2205.01442；若保留 doi:10.1137/22m1515537，应改引它自己的话 “solvers arguably ignore much of inner-function structure”。"
+  },
+  {
+   "id": "F-214",
+   "title": "启发式 5 把对两位审稿人的两次回复拼成一个连续动作，好像先让步再重申新颖性换来了 6→7 分；实际加分的审稿人只回应了新颖性，让步是对另一位审稿人作出的。",
+   "places": [
+    "product/minlp-team/ruth-misener/SKILL.md:428：concede the exact point, then \"The fundamental advancements novel to this work are (i) ... and (ii) ...\"; the score rose from 6 to 7 [03 PE-36]",
+    "references/research/03-process-evidence.md:137-138 (PE-36: concession to Reviewer Nod7; novelty reply to Reviewer bEy7)：I think the bullet 2 comment is convincing enough for me to realize the novelty of this paper. For that reason I decide to raise my score from 6 to 7."
+   ],
+   "fix": "应分开写：对 Nod7 精确让步，并用两输入节点的算例守住仍成立的论断；对 bEy7 把新颖性重述为两点贡献，是后者把分数从 6 提到 7。"
+  },
+  {
+   "id": "F-215",
+   "title": "内在张力一条说 2017-2020 年的检测论文都止于检测并引 S091，但 S091 随后把检测到的对称性用于点填充搜索，缺的只是分支定界内的增益测量。",
+   "places": [
+    "product/minlp-team/ruth-misener/SKILL.md:531：the 2017-2020 detection papers stop at detection [S120 p. 19; S091 pp. 7–10]",
+    "references/research/cards/c07.md:140 (card S091 pp. 8-9)：The symmetry is then exploited in a point-packing grid approximation whose search drops reflected arrangements (Algorithms 3–4, pp. 8–9)."
+   ],
+   "fix": "应写成：S120 止于检测；S091 只在一个 6 点填充实验中利用了对称性，没有在分支定界内测量增益。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "55a31eb5202bded0",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

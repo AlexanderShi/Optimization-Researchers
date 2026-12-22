@@ -26,6 +26,8 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
   只补缺的部分；半写的团队文件（DEEP-READING、圆桌）手工补完比盲目重跑便宜。
 - `resumeFromRunId` 跨会话**不命中缓存**，全部 agent 重跑；续跑前先 `git checkout` 被修改了一半的文件，
   检索 agent 半途留下的文件挪进 scratch 而不是删。
+- 成批修 skill 之前先量单价：2026-12-22 一次放出 34 个，按上次的数估算，实际贵了一倍多，约 1 亿 token，跑满一周的用量。先修三五个，
+  看每个花多少，再决定一次放几个。
 - 每个任务用独立的 scratch 目录（`%TEMP%\<team>-<task>-scratch`），不与别的会话共用。
 
 ## 3. Windows

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "657f6d480d",
+  "text": "Each 2026 paper had a 2022–2025 preprint; talks were not searched.",
+  "where": "SKILL.md:365",
+  "reason": "wrong",
+  "evidence": "references/research/06-trajectory.md:202 (arXiv:2607.16430 first appeared on 17 Jul 2026) and references/research/03-process-evidence.md:156 (it is a single-version paper), so a 2026 paper without an earlier preprint exists; the two SIOPT papers' preprints date from 2025 and 2024. That talks were not searched stays, as its own sentence."
+ },
+ {
+  "id": "f61c2d451c",
+  "text": "Every 2026 paper had its first preprint in 2022–2025.",
+  "where": "references/research/06-trajectory.md:205",
+  "reason": "wrong",
+  "evidence": "references/research/06-trajectory.md:202 (arXiv 2607.16430 first appeared on 17 Jul 2026) and references/research/03-process-evidence.md:156 (it is a single-version paper)."
+ },
+ {
+  "id": "1297df097b",
+  "text": "Say–do partial: automatic scaling is \"a heuristic that often doesn't do a good job\" (list, 2005-09-25), yet it stays Ipopt's default.",
+  "where": "SKILL.md:302",
+  "lost": {
+   "words": [
+    "say do partial automatic",
+    "yet it stays"
+   ]
+  },
+  "now": "Of MC19 scaling of variables and constraints, a non-default option, he wrote that it is \"a heuristic that often doesn't do a good job\" (list, 2005-09-25). Ipopt's default is milder: it only ever scales a function down, and only if its gradient at the starting point is large (RC 23149 p. 19);",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:132 (the quotation is about MC19 automatic scaling) and references/research/03-process-evidence.md:90 (MC19/MC29 equilibration stayed an option; the default is another, conservative scaling). The quotation and its date stay; only the say-do verdict built on the mix-up goes."
+ },
+ {
+  "id": "2287ebe35c",
+  "text": "Gurobi NL barrier: one WebSearch found no public description of its globalization (filter or merit), so whether his 2026 production work keeps or drops the filter is unkn …",
+  "where": "references/research/05-peer-critique.md:262",
+  "lost": {
+   "number": [
+    "2026"
+   ],
+   "qualifier": [
+    "or"
+   ],
+   "words": [
+    "whether his",
+    "production",
+    "keeps",
+    "drops the",
+    "unknown"
+   ]
+  },
+  "now": "Gurobi NL barrier: one WebSearch found no public description of its globalization (filter or merit), but the public \"What's New in Gurobi 13.0\" deck (25 Nov 2025), read for 03 §8 and 06 §5, lists \"Simple line search (without filter)\" among the 13.0 improvements.",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:195 (the public 13.0 deck lists \"Simple line search (without filter)\"); the same in references/research/06-trajectory.md:163. That the one WebSearch found nothing stays in the sentence."
+ },
+ {
+  "id": "79fc448110",
+  "text": "Its globalization is not documented publicly (Gap).",
+  "where": "references/research/05-peer-critique.md:214",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:195 (the public 13.0 deck lists \"Simple line search (without filter)\"), so its globalization is documented in part. The narrower gap stays, marked (Gap): the acceptance test was not found in the deck, the webinar slides or by WebSearch."
+ },
+ {
+  "id": "876f3de46d",
+  "text": "It made overall performance worse on CUTEr (RC 23149) and \"something is wrong with MC19 scaling at the moment\" (2005).",
+  "where": "references/research/03-process-evidence.md:164",
+  "lost": {
+   "source key": [
+    "MC19"
+   ]
+  },
+  "now": "MC19 scaling of the KKT linear system lost its default in 2005 (\"something is wrong with MC19 scaling at the moment\", commit of 2005-05-21) and by April 2006 ran only when iterative refinement failed (list, 2006-04-10, \"MA27 error message\"). The other scaling equilibrates the derivative matrices at x0; it made overall performance worse on CUTEr (RC 23149 p. 19).",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:90 (RC 23149's verdict is on equilibrating the derivative matrices at x0) and references/research/03-process-evidence.md:91 with https://github.com/coin-or/Ipopt/commit/22a3ca6cdeb3b4fd5a244f6c8583e2406950b8a5 (the 2005 remark is on the scaling of the linear system): the old sentence gave both verdicts to one scaling. Both statements, the year and the sources stay, each with its own scaling."
+ },
+ {
+  "id": "4aacddaeef",
+  "text": "The one exception is the restoration phase under a quasi-Newton Hessian, where the default switches to adaptive (\"Change default for quasi-Newton option (then we use adap …",
+  "where": "references/research/05-peer-critique.md:114",
+  "lost": {
+   "number": [
+    "one"
+   ]
+  },
+  "now": "The exception is a quasi-Newton Hessian (`hessian_approximation` = limited-memory): unless the user sets `mu_strategy`, the default then switches to adaptive, in the main algorithm (`BuildMuUpdate`) and in the restoration phase (`BuildLineSearch`), both under the comment \"Change default for quasi-Newton option (then we use adaptive)\".",
+  "reason": "wrong",
+  "evidence": "https://github.com/coin-or/Ipopt/commit/8904136d84b6477b77dd3fd1fd64795053fb8fb8 and the source at commit 1e71ba4e, recorded in references/research/05-peer-critique.md:114: under L-BFGS the main algorithm (BuildMuUpdate) makes the same switch as the restoration phase, so the restoration phase is not the one exception. It stays named as one of the two places."
+ }
+]

@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-22-f-096",
+ "issue": "F-096",
+ "issues": [
+  "F-096",
+  "F-097",
+  "F-098",
+  "F-099",
+  "F-100"
+ ],
+ "skill": "sven-leyffer",
+ "folder": "product/minlp-team/sven-leyffer",
+ "fault": "5 statement(s) that their own sources contradict, listed under evidence in the brief: F-096, F-097, F-098, F-099, F-100",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-096",
+   "title": "SQP-BB 解剖表把“QP 不可行即剪枝”写成无条件规则，丢了凸性和信赖域不起作用两个前提。",
+   "places": [
+    "product/minlp-team/sven-leyffer/SKILL.md:505：Branch after one QP iteration; fathom when a QP with a linearized objective cut is infeasible [S009 pp. 5–6]",
+    "references/research/cards/c02.md:168 (card S009, p. 8; convexity c02.md:167, pp. 5-6; nonconvex case c02.md:170, p. 10; also references/technique-catalog.md D14)：A trust-region guard: fathom on QP infeasibility only if the trust region is inactive; otherwise go through restoration (p. 8)."
+   ],
+   "fix": "应写成：在凸性下且信赖域不起作用时，带线性化目标割的 QP 不可行才可剪枝；信赖域起作用时转入恢复阶段，非凸时只在经典分支定界也会剪枝时才剪。"
+  },
+  {
+   "id": "F-097",
+   "title": "MPEC 解剖表说“标准 NLP 求解器”都能处理互补约束，但同一篇报告只支持 SQP 求解器，两个内点求解器约 15% 的题失败。",
+   "places": [
+    "product/minlp-team/sven-leyffer/SKILL.md:533：With slacks and z1ᵀz2 ≤ 0, standard NLP solvers handle complementarity [S020 pp. 1, 3]",
+    "references/research/cards/c04.md:56 (card S020, p. 17; Table 2, p. 9, at c04.md:24: catastrophic failures KNITRO 19, LOQO 20, filterMPEC 0 of 137; core idea c04.md:18)：Interior point methods are less robust, failing on about 15 % of problems."
+   ],
+   "fix": "应限定为：加松弛并写成 z1ᵀz2 ≤ 0 后，可靠的 SQP 求解器能处理互补约束；同一测试中 2002 年的内点求解器约 15% 失败。"
+  },
+  {
+   "id": "F-098",
+   "title": "整数控制简报建议消去状态或叠加预计算的 PDE 解，却没说所引结果只适用于线性 PDE。",
+   "places": [
+    "product/minlp-team/sven-leyffer/SKILL.md:96：Eliminate the states or superpose precomputed PDE solves [S084 p. 12] (D11)",
+    "references/research/cards/s10.md:139 (card S084, p. 12); also references/research/cards/s11.md:51 and s11.md:64 (card S093, pp. 5-6, 23-24)：linear steady-state PDE with nonsingular stiffness matrix, so the states can be eliminated (p. 12)"
+   ],
+   "fix": "应写明：状态方程是线性 PDE（离散后刚度矩阵非奇异）时，可消去状态 [S084 p. 12] 或叠加预计算的 PDE 解 [S093 pp. 23–24]；非线性 PDE 不能叠加。"
+  },
+  {
+   "id": "F-099",
+   "title": "整数控制简报说 SLIP 的理论只覆盖 d = 1，但同一句所引的笔记 05 §5.1 记录 d ≥ 2 的收敛理论已由 Manns 与 Schiemann 给出。",
+   "places": [
+    "product/minlp-team/sven-leyffer/SKILL.md:96：SLIP's theory covers d = 1 [S065 p. 8]; for d ≥ 2 no efficient subproblem solver is known [05 §5.1]",
+    "references/research/05-peer-critique.md:197 (arXiv 2608.10624v1, p. 6; [25] = Manns and Schiemann, SIAM J. Control Optim. 61(6), 2023)：Nevertheless, the convergence theory of [20] for d = 1 and [25] for d ≥ 2, still applies"
+   ],
+   "fix": "应写成：2022 年原文的理论只覆盖 d = 1 [S065 p. 8]，d ≥ 2 的收敛理论见 Manns 与 Schiemann 2023；d ≥ 2 仍缺的是高效的子问题求解器 [05 §5.1]。"
+  },
+  {
+   "id": "F-100",
+   "title": "品味第 4 条说保护措施“很少触发”，但同一页的统计显示违反度上界在 11% 和 21% 的迭代中起作用。",
+   "places": [
+    "product/minlp-team/sven-leyffer/SKILL.md:131：safeguards rarely fire [S001 pp. 23–24]",
+    "references/research/cards/c03.md:48 (card S001, pp. 23-24)：upper bound active in 11% / 21% of iterations, unblocking 1.4% / 2.3%, corner rules ≈ 0.3%"
+   ],
+   "fix": "应写成：解除阻塞和角点规则很少触发（约 0.3%–2.3%），但违反度上界在 11%/21% 的迭代中起作用。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "8b1ed7f39ff6b242",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

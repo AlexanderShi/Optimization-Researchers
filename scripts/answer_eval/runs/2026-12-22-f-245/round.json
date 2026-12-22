@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-22-f-245",
+ "issue": "F-245",
+ "issues": [
+  "F-245",
+  "F-246",
+  "F-247",
+  "F-248",
+  "F-249",
+  "F-250",
+  "F-251",
+  "F-252"
+ ],
+ "skill": "ignacio-e-grossmann",
+ "folder": "product/minlp-team/ignacio-e-grossmann",
+ "fault": "8 statement(s) that their own sources contradict, listed under evidence in the brief: F-245, F-246, F-247, F-248, F-249, F-250, F-251, F-252",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-245",
+   "title": "H3 和卡壳诊断把弹性约束、集合覆盖初始化写成修复“松弛 NLP 不可靠”的办法，而出处说弹性约束用于固定 0-1 变量后 NLP 子问题不可行的情形，集合覆盖初始化用于为各析取项生成线性化。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:410（同样的错误在 SKILL.md:331）：if the relaxed model cannot be solved reliably, fix that before the MINLP. Use elastic constraints and set-covering initialization",
+    "references/research/03-process-evidence.md:159-160；GAMS DICOPT 手册 infeasder=0 条目和“Solving the NLP Problems”一节（本次打开核对）：If many of the NLP subproblems are infeasible, we can try the following elastic formulation"
+   ],
+   "fix": "应写成：松弛模型解不稳时，先用缩放、初始点、变量界和换用其他 NLP 求解器把松弛本身修好，再解 MINLP；弹性约束用于 NLP 子问题不可行的情形，集合覆盖初始化用于在迭代前给每个非线性析取项生成线性化，两者都不是修复松弛的手段。"
+  },
+  {
+   "id": "F-246",
+   "title": "方法 1 第 3 步把 ε 扰动形式与 FSG 形式并列为同等可用的凸包写法，而它引用的 03 B5.2 说旧的 ε 形式有数值和可行性问题，FSG 正是为此提出的替代。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:169：For the hull, use the ε-perturbed or FSG perspective form (03 B5.2).",
+    "references/research/03-process-evidence.md:207（另见 03:154、03:203-206）；Pyomo hull.py 文档字符串（本次打开核对）：Pyomo's documentation now warns that both older forms \"have numerical and feasibility issues\""
+   ],
+   "fix": "应写成：凸包用 FSG 透视形式（Pyomo.GDP 的默认，文档强烈推荐），旧的 ε 扰动形式有数值和可行性问题，不要选用。"
+  },
+  {
+   "id": "F-247",
+   "title": "LP/NLP-BB 剖析表把 46–84% 的节点减少和“NLP 次数相近”说成是 ex3、ex4 上的结果，而报告的这个区间来自七道题，ex3、ex4 只减少约 46% 和 49%，而且恰恰是 NLP 次数增多的两道。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:460（SKILL.md:216 的截断引文还丢了 reductions 一词，读起来像要访问 46–84% 的节点）：46–84% fewer nodes, similar NLP counts, on canonical ex3 and ex4",
+    "references/research/01-publications.md:275；1991 年 EDRC 报告 DOI 10.1184/R1/6466757.v1，PDF p. 23（印刷页 20）与表 6（PDF p. 31，印刷页 28），本次打开核对：ex3 节点 39→21、NLP 3→6；ex4 节点 201→103、NLP 3→5：As is to be expected, this number can be larger in the proposed method, like in the case of problems ex3 and ex4."
+   ],
+   "fix": "应写成：七道凸测试题上节点减少 46%–84%，NLP 次数总体相近；其中 ex3、ex4 节点约减半，但 NLP 次数由 3 次分别增至 6 次和 5 次；SKILL.md:216 的引文应补回 reductions。"
+  },
+  {
+   "id": "F-248",
+   "title": "工作流 D 断言 2019 综述没有披露合著者在开发竞争求解器，但研究笔记说该文在求解器介绍中写明了开发者，缺的只是明确的利益冲突声明。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:370：A co-author develops a competing solver → disclose it (the 2019 review did not).",
+    "references/research/03-process-evidence.md:310（另见 01-publications.md:342，预印本 PDF p. 13）：The developers are named in the solver descriptions; there is no explicit conflict-of-interest statement."
+   ],
+   "fix": "应写成：合著者开发参评求解器时要明确声明利益冲突；2019 综述只在求解器介绍里点名了开发者，没有单独的利益冲突声明。"
+  },
+  {
+   "id": "F-249",
+   "title": "DICOPT 剖析表说可行性泵是 2020 年加入的，与本文件方法 4 及研究笔记中的 2015 年 GAMS 24.5 冲突，2020 年是论文刊出的年份。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:450：feasibility pump added 2020",
+    "references/research/03-process-evidence.md:127（另见 SKILL.md:231）：\"since version 24.5\" (p. 2); GAMS 24.5.1 was released 23 Sep 2015 (GAMS release notes)"
+   ],
+   "fix": "应写成：可行性泵 2015 年随 GAMS 24.5 加入 DICOPT，论文 2020 年刊出。"
+  },
+  {
+   "id": "F-250",
+   "title": "诚实边界说 2005 年也有一组评论与答复未读，但研究笔记只找到 Floudas 与 Janak 的评论，没有找到任何答复。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:551：the 1992 and 2005 comment–response pairs",
+    "references/research/05-peer-critique.md:276（另见 05:358 和 03-process-evidence.md:200，后者说 1992 年那组是唯一找到的评论与答复）：No reply by Maravelias & Grossmann was found in Crossref title searches."
+   ],
+   "fix": "应写成：未读的有 1992 年的评论与答复，以及 2005 年 Floudas 与 Janak 的评论（未找到答复）。"
+  },
+  {
+   "id": "F-251",
+   "title": "诚实边界把 2019 年后的 DICOPT 独立基准列为“没有查过”，而研究笔记显示已查看 Mittelmann 基准页，结果是没有找到。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:558：**Not searched**: published critiques of EWO; independent post-2019 benchmarks of DICOPT.",
+    "references/research/05-peer-critique.md:368（另见 05:140）：**Independent benchmark of DICOPT**: none found after 2019. Mittelmann's page lists only global solvers."
+   ],
+   "fix": "应写成：对 EWO 的公开批评没有检索；2019 年后含 DICOPT 的独立基准没有找到，Mittelmann 2026 年 2 月的页面不含 DICOPT。"
+  },
+  {
+   "id": "F-252",
+   "title": "轨迹表把 Kakkad 等 2024 列为 2008–2023 年可持续性、水、生物燃料、页岩气和电力方向的代表作，而该文是枚举 LP 替代最优解的算法，研究笔记把它归在代谢网络技术的回归。",
+   "places": [
+    "product/minlp-team/ignacio-e-grossmann/SKILL.md:497：| 2008–2023 | Sustainability, water, biofuels, shale gas, power | His own critique of the field; place; partners | Kakkad et al. 2024 (DOI 10.1007/s11081-024-09887-3) |",
+    "references/research/06-trajectory.md:164（该方向自己的记录在 06:176、06:181、06:184-185，书目在 06:450、06:457、06:465）：the 2000 idea of enumerating alternate optima of an LP with a recursive MILP reappears in Kakkad et al. 2024"
+   ],
+   "fix": "代表作应换成该方向的论文，例如 Martín 与 Grossmann 2011（生物燃料，DOI 10.1002/aic.12544）、Cafaro 与 Grossmann 2014（页岩气，DOI 10.1002/aic.14405）或 Lara 等 2018（电力规划，DOI 10.1016/j.ejor.2018.05.039）。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "8a2f90abfa21e420",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

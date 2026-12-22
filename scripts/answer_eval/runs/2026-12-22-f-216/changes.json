@@ -1,0 +1,204 @@
+[
+ {
+  "id": "26602abc71",
+  "text": "Unverified facts. The affiliations of some industry co-authors; the authorship of the stochastic progressive-barrier Math.",
+  "where": "SKILL.md:631",
+  "reason": "superseded",
+  "evidence": "references/sources/RESOURCES.md:60 (row 44): the authorship is verified, Crossref 10.1007/s10107-022-01787-7 and arXiv:2011.04225 name Dzahini, Kokkolaras and Le Digabel; the co-author item of the sentence stays at SKILL.md:543"
+ },
+ {
+  "id": "6d0b976fc9",
+  "text": "Program. paper (not on Audet's Scholar list); formal supervision roles other than Abramson's.",
+  "where": "SKILL.md:631",
+  "reason": "superseded",
+  "evidence": "references/sources/RESOURCES.md:60 (row 44) keeps \"Not on Audet's Google Scholar list\" and now names the verified authors (Crossref 10.1007/s10107-022-01787-7); \"formal supervision roles other than Abramson's\" stays at SKILL.md:543"
+ },
+ {
+  "id": "cba425da95",
+  "text": "Audet's published benchmarking practice (profiles over full problem sets, budgets reported, NOMAD 4 checked against NOMAD 3 under the same defaults) is the standard to ho …",
+  "where": "SKILL.md:80",
+  "lost": {
+   "words": [
+    "same defaults"
+   ]
+  },
+  "now": "Audet's published benchmarking practice (profiles over full problem sets, budgets reported, NOMAD 4 checked against NOMAD 3 on their common features [S021 p. 14]) is the standard to hold to.",
+  "reason": "wrong",
+  "evidence": "S021 p. 14 (card references/research/cards/c03.md, D5 Equalization): direction type and evaluation order were changed because two NOMAD 3 defaults were not yet implemented in NOMAD 4; both versions were held to their common features"
+ },
+ {
+  "id": "30d6ee1a68",
+  "text": "Quadratic models became a default NOMAD search after Reducing the number of function evaluations in MADS (SIAM J. Optim. 2014) [B].",
+  "where": "references/research/05-peer-critique.md:32",
+  "lost": {
+   "words": [
+    "became a",
+    "search after"
+   ]
+  },
+  "now": "2013), not to an Audet paper [S019 pp. 105, 115]. ✗ Corrected 2026-12-22: this line used to name Reducing the number of function evaluations in MADS (SIAM J. Optim. 2014) [B] as their origin. That paper cuts the Poll to n+1 points [S038 abstract]; the NOMAD 4 guide cites it for ORTHO N+1 QUAD (`../sources/software/nomad-and-bbopt-notes.md`), NOMAD's default direction type, in which a quadratic model chooses the (n+1)th poll direction [S019 pp. 55, 83].",
+  "reason": "wrong",
+  "evidence": "S019 pp. 99, 105, 115 (card references/research/cards/c02.md): the quadratic-model Search came with version 3.5 and is referred to Conn and Le Digabel; S038 abstract (card references/research/cards/a2-02.md): the 2014 paper cuts the Poll to n+1 points"
+ },
+ {
+  "id": "981e00d00a",
+  "text": "In the verified Audet corpus, guarantees are asymptotic: Clarke stationarity, \"with probability one\" for StoMADS.",
+  "where": "references/research/05-peer-critique.md:42",
+  "lost": {
+   "words": [
+    "verified audet corpus"
+   ]
+  },
+  "now": "In the MADS line, guarantees are asymptotic: Clarke stationarity, \"with probability one\" for StoMADS.",
+  "reason": "wrong",
+  "evidence": "S140 pp. 1, 14–15, 21–22 (card references/research/cards/s04.md): a rate in expectation and a bound on function evaluations; S120 pp. 15–16, S124 pp. 10–11; the claim now covers the MADS line only"
+ },
+ {
+  "id": "072c05ed4d",
+  "text": "Bayesian optimization practice. It appears only as machinery inside the MADS Search [S099 pp. 6–7, 15–16], as a route the mixed-variable framework accommodates [S058 pp. …",
+  "where": "SKILL.md:34",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "Bayesian optimization practice. It appears as machinery inside the MADS Search [S099 pp. 6–7, 15–16], as a route the mixed-variable framework accommodates [S058 pp. 24–28], as future work [S092 p. 27; S137 pp. 12–13], and as a rival for categorical variables: two papers say that BO lacks convergence guarantees [S121 p. 3; S157 p. 4], the second adds that under noise or nonsmoothness it may fail on the continuous variables too [S157 p. 4], and CatMADS beat BoTorch on analytical problems, with BoTorch under its own stopping criterion because of run time [S121 pp. 22–24].",
+  "reason": "wrong",
+  "evidence": "S121 pp. 3, 22–24 (card references/research/cards/c05.md) and S157 p. 4 (card references/research/cards/c08.md, D1): BO also appears as a benchmarked rival and is criticised for lacking convergence guarantees and for failing under noise or nonsmoothness"
+ },
+ {
+  "id": "cd8e69e3b8",
+  "text": "No Audet BO method or BO-versus-DFO verdict was found.",
+  "where": "SKILL.md:34",
+  "lost": {
+   "qualifier": [
+    "or"
+   ],
+   "words": [
+    "versus dfo verdict"
+   ]
+  },
+  "now": "No stand-alone Audet BO method and no other comparison with a BO solver was found.",
+  "reason": "wrong",
+  "evidence": "S121 pp. 3, 22–23 (card references/research/cards/c05.md): CatMADS is compared with BoTorch and dominates it in the data profiles; the part that still holds, no BO method of his own, is kept"
+ },
+ {
+  "id": "8278911045",
+  "text": "| Tuning many solver parameters at once | [S019 p. 74; S125 pp. 14–17] | One change at a time, at equal budget (Workflow B) |",
+  "where": "SKILL.md:543",
+  "lost": {
+   "source key": [
+    "S019"
+   ]
+  },
+  "now": "| Tuning many solver parameters at once | [S125 pp. 14–17]; ⚠ the guide allows one by one or all together [S019 p. 74] | One change at a time, at equal budget (Workflow B; this skill's rule); joint tuning only as in Heuristic 7 |",
+  "reason": "wrong",
+  "evidence": "S019 p. 74 (card references/research/cards/c02.md, D7; references/research/09-evidence-ledger.md:805): the suggestions \"can be tested one by one or all together\", so the page is no evidence against joint changes; it stays in the row as a ⚠"
+ },
+ {
+  "id": "21629c3b76",
+  "text": "Default recommendation: NOMAD 4 (MADS; https://github.com/bbopt/nomad, ACM TOMS 2022), outputs typed `OBJ`/`EB`/`PB` (`CSTR` if unsure), `EQPB` with Mads-PIP for equaliti …",
+  "where": "SKILL.md:609",
+  "lost": {
+   "name": [
+    "x0"
+   ]
+  },
+  "now": "Default recommendation: NOMAD 4 (MADS; https://github.com/bbopt/nomad, ACM TOMS 2022), outputs typed `OBJ`/`EB`/`PB` (`CSTR` if unsure), `EQPB` with Mads-PIP for equalities; default quadratic models; an LH search if there is no starting point at all (for PB an infeasible x0 is enough if the simulation runs there [S023 p. 10]);",
+  "reason": "wrong",
+  "evidence": "S023 p. 10 (card references/research/cards/c03.md, D3): the starting point need not be feasible, the simulation only has to run there; S019 p. 74: the LH search is the remedy for \"No initial point\""
+ },
+ {
+  "id": "d5683bef31",
+  "text": "Bayesian optimization (only as Search machinery [S099]); categorical variables with noise; misclassified constraints; reliance on a large software team.",
+  "where": "SKILL.md:616",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "Bayesian optimization (Search machinery [S099] and one BoTorch comparison [S121]); categorical variables or constraints with noise; misclassified constraints; reliance on a large software team.",
+  "reason": "wrong",
+  "evidence": "S121 pp. 22–23 (card references/research/cards/c05.md): BoTorch is also a benchmarked competitor, so \"only as Search machinery\" does not hold"
+ },
+ {
+  "id": "a5c725bb6e",
+  "text": "| Reception | PB became the standard idea exported to other method families: a PB trust-region method with Conn (P17), a stochastic PB (Math. Program. 2023, ⚠️ authors no …",
+  "where": "references/research/01-publications.md:110",
+  "lost": {
+   "mark": [
+    "⚠"
+   ],
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "authors",
+    "fully verified"
+   ]
+  },
+  "now": "| Reception | PB became the standard idea exported to other method families: a PB trust-region method with Conn (P17), a stochastic PB (Math. Program. 2023; by Dzahini, Kokkolaras and Le Digabel, not Audet, checked 2026-12-22), ADS-PB in 2026 (P27). |",
+  "reason": "superseded",
+  "evidence": "references/sources/RESOURCES.md:60 (row 44): authors verified by Crossref 10.1007/s10107-022-01787-7 and arXiv:2011.04225"
+ },
+ {
+  "id": "36f6d3a3ff",
+  "text": "No worst-case complexity bound appears in any verified Audet title or abstract.",
+  "where": "references/research/05-peer-critique.md:42",
+  "lost": {
+   "qualifier": [
+    "any",
+    "or"
+   ],
+   "words": [
+    "appears in",
+    "audet"
+   ]
+  },
+  "now": "No worst-case complexity bound was found in that line. This is absence of evidence, not a verified position. ✗ Corrected 2026-12-22: both sentences used to be about the whole verified corpus, titles and abstracts.",
+  "reason": "wrong",
+  "evidence": "S140 p. 1 (card references/research/cards/s04.md): the abstract announces a convergence rate in expectation, and pp. 21–22 prove a function-evaluation complexity"
+ },
+ {
+  "id": "4453e11992",
+  "text": "| 44 | paper | Constrained stochastic blackbox optimization using a progressive barrier and probabilistic estimates | ⚠️ authors not seen | ~2023 | Math. Program. | https …",
+  "where": "references/sources/RESOURCES.md:58",
+  "lost": {
+   "mark": [
+    "⚠",
+    "⚠"
+   ],
+   "qualifier": [
+    "not",
+    "likely",
+    "unverified"
+   ],
+   "sign": [
+    "~"
+   ],
+   "number": [
+    "01"
+   ],
+   "words": [
+    "authors",
+    "seen"
+   ]
+  },
+  "now": "| 44 | paper | Constrained stochastic blackbox optimization using a progressive barrier and probabilistic estimates (StoMADS-PB) | K.J. Dzahini, M. Kokkolaras, S. Le Digabel | 2023 (online 2022) | Math. Program. 198(1):675–732 | https://link.springer.com/article/10.1007/s10107-022-01787-7 ; arXiv:2011.04225 | ✅ (Crossref, arXiv; 2026-12-22) | 01, SKILL | Not on Audet's Google Scholar list (212 works), so do not attribute it to Audet. Abstract only, no card: noisy objective and constraints, probabilistic bounds on the violation, Clarke stationarity with probability one for the objective and the violation function |",
+  "reason": "superseded",
+  "evidence": "https://doi.org/10.1007/s10107-022-01787-7 (Crossref: Dzahini, Kokkolaras, Le Digabel; Math. Program. 198(1), pp. 675–732, 2023) and https://arxiv.org/abs/2011.04225, both read 2026-12-22; the row itself is references/sources/RESOURCES.md:60"
+ },
+ {
+  "id": "414a22a89b",
+  "text": "Research files: `references/research/01-publications.md` … `06-trajectory.md`; resource table: `references/sources/RESOURCES.md` (54 rows); publication extract: `referenc …",
+  "where": "SKILL.md:644",
+  "lost": {
+   "number": [
+    "54"
+   ]
+  },
+  "now": "Research files: `references/research/01-publications.md` … `06-trajectory.md`; resource table: `references/sources/RESOURCES.md` (55 rows); publication extract: `references/sources/publications/audet-publications-bbopt-bib.md`.",
+  "reason": "superseded",
+  "evidence": "references/sources/RESOURCES.md:71: row 55 (NomadBBO, arXiv:2609.19333) was added on 2026-12-22, so the table has 55 rows"
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "1b4daf747a",
+  "text": "Its report recalls the presolve study's Gurobi gain from implied-integer detection (13% less time and 18% fewer nodes on internal models taking more than 10 s), calls the …",
+  "where": "SKILL.md:341",
+  "lost": {
+   "number": [
+    "13%",
+    "18%"
+   ],
+   "words": [
+    "less",
+    "fewer"
+   ]
+  },
+  "now": "Its report recalls the presolve study's Gurobi gain from implied-integer detection (detection \"reduces the solving time by 13 % and the node count by 18 %\" in the report's words, on internal models taking more than 10 s; the study switched the detection off and measured 1.13 times the time and 1.18 times the nodes, so switching it on saves about 12% and 15% [edward-rothberg card D047 p. 60]), calls the performance impact of SCIP's new TU-based detection, after re-tuning, \"still only relatively neutral\", and leaves the detection off by default (pp. 12–13); a different detector in a different solver, so not a replication [edward-rothberg 05-peer-critique.md §1.3 C7; arXiv:2511.18580].",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/abs/2511.18580 pp. 12-13: the report prints \"reduces the solving time by 13 % and the node count by 18 %\"; the study behind it switched the detection off and measured ratios of 1.13 and 1.18"
+ }
+]

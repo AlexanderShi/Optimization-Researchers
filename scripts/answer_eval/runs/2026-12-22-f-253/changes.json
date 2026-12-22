@@ -1,0 +1,115 @@
+[
+ {
+  "id": "6c3f663a5e",
+  "text": "caption (YouTube automatic captions, used only where a written source agrees).",
+  "where": "SKILL.md:30",
+  "lost": {
+   "words": [
+    "used",
+    "agrees"
+   ]
+  },
+  "now": "caption (YouTube automatic captions; where no written source stands beside the mark, the captions are the only basis this skill has for the point).",
+  "reason": "wrong",
+  "evidence": "SKILL.md rests on captions with no written source beside them in several places: the tenure remark in the Limitations of Method 2 (SKILL.md:189, SUBJ23), for which references/research/02-methodology.md:162 lists SUBJ23 alone; the five seeds of Gurobi's internal tests (SKILL.md:475, TOR21), for which references/research/02-methodology.md:285 lists TOR21 alone; and the 1999 unit-commitment chase, which SKILL.md:475 itself marks \"captions only\" (references/research/02-methodology.md:142). So the captions were used where no written source agrees. The label now says what the mark means: with no written source beside it, the captions are the only basis this skill has."
+ },
+ {
+  "id": "79d606dbe8",
+  "text": "| Key insight | A barrage of cooperating techniques, each a default that helps when it can, hurts little otherwise and switches itself off [GAP00 pp.3, 13] |",
+  "where": "SKILL.md:375",
+  "lost": {
+   "words": [
+    "switches itself"
+   ]
+  },
+  "now": "| Key insight | A barrage of cooperating techniques with good defaults, each built to help when it can and hurt little otherwise, much of the work going into turning off automatically what is not helping [GAP00 pp.3, 12–13], a rule written out only for node presolve [GAP00 p.15] |",
+  "reason": "wrong",
+  "evidence": "GAP00 pp. 15–16 (references/research/03-process-evidence.md:79, where the paper is S7): a rule that switches a technique off is described for node presolve only (p. 15); the five heuristics all run at the root and the most successful one is repeated, and each cut family has its own defaults (p. 16). So not every technique switches itself off. What pages 3 and 12–13 do say stays, with those pages."
+ },
+ {
+  "id": "fd1b6ad078",
+  "text": "Tension 2, rigour in papers vs showcase in talks: papers state each bias and use library-wide geometric means; decks lead with chained products and one 43,500× model, wit …",
+  "where": "SKILL.md:434",
+  "lost": {
+   "words": [
+    "each bias"
+   ]
+  },
+  "now": "Tension 2, rigour in papers vs showcase in talks: papers state most of their biases (M5) and use library-wide geometric means; decks lead with chained products and one 43,500× model, without seeds or intervals, mostly without lean statements (inferred; for what he said aloud in 2021 see M5), and change figures between editions without a note.",
+  "reason": "wrong",
+  "evidence": "DOC12 pp. 117–118 (references/research/02-methodology.md:328 and references/research/02-methodology.md:329): the 2012 paper takes Gurobi 1.0 as roughly equivalent to CPLEX 11.0 and multiplies across that splice without marking it as an assumption, as step 8 of Method 1 in SKILL.md also records. So the papers do not state each bias; the sentence now says \"most of their biases\" and points to Method 5, which names that exception."
+ },
+ {
+  "id": "3fd06788de",
+  "text": "DOC12 takes Gurobi 1.0 as roughly CPLEX 11.0 from public benchmarks and multiplies across the splice without a label [DOC12 pp.117–118]; the label is this skill's rule (i …",
+  "where": "SKILL.md:169",
+  "lost": {
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "DOC12 takes Gurobi 1.0 as roughly CPLEX 11.0 from public benchmarks and multiplies across the splice without a label [DOC12 pp.117–118]; in the 2021 talk he did say aloud that the equivalence is arguable and only assumed (TOR21, caption; 02 §4.6). Putting the label in writing every time is this skill's rule (inferred).",
+  "reason": "wrong",
+  "evidence": "references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:405 and references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:407 (19 March 2021): he calls the equivalence of the two solvers arguable and says to assume it; references/research/02-methodology.md:329 records both. The label is therefore his too, spoken. That it goes into writing every time is still called this skill's rule (inferred)."
+ },
+ {
+  "id": "6381db3efd",
+  "text": "Practice: the 2002 re-run of CPLEX 1.0 on degen4 solved it in about 1.5 days, with one stretch of 4,897,095 iterations at a constant objective, and in about half an hour …",
+  "where": "SKILL.md:178",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "Practice: the 2002 re-run of CPLEX 1.0 on degen4 solved it in about 1.5 days, with one stretch of 4,897,095 iterations at a constant objective, and in about half an hour with a perturbation [OR02 p.8]; the LAU2 attempts [HAUS22 PDF pp.21–22]; the 1993 counter-measurement of Lustig, Marsten and Shanno [TR93-40]; the LP-stagnation verdict, stated in 2012, restated in 2017, revised in a talk in March 2021 (TOR21, caption) and on a slide in 2022 [DOC12 p.115; ECCO17 PDF p.16; HAUS22 PDF p.28] (03 PE-54, PE-58; 05 C7).",
+  "reason": "wrong",
+  "evidence": "references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:193 and references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:195 (19 March 2021), references/research/05-peer-critique.md:299 and references/research/05-peer-critique.md:360 (C7): the revision is in the 2021 talk, a year and a half before the 2022 slide."
+ },
+ {
+  "id": "e1d90438ff",
+  "text": "Numbers such as \"0.2\" (TOR21) and names are unreliable; the meaning is used only where a written source agrees.",
+  "where": "references/research/02-methodology.md:709",
+  "lost": {
+   "qualifier": [
+    "only"
+   ],
+   "words": [
+    "used",
+    "agrees"
+   ]
+  },
+  "now": "Numbers such as \"0.2\" (TOR21) and names are unreliable. An entry above that lists no written source beside them (the five random seeds in §4.2 and the machine-learning study in §1.6, for example) rests on the captions alone, so its meaning is unconfirmed unless another entry gives it from a written source.",
+  "reason": "wrong",
+  "evidence": "references/research/02-methodology.md:285 (the five random seeds) and references/research/02-methodology.md:121 (the machine-learning study) list no source but TOR21, so the note itself uses the meaning of a caption that no written source repeats. The warning stays: such an entry is unconfirmed unless another entry gives it from a written source."
+ },
+ {
+  "id": "1e33b9fa22",
+  "text": "Students (Mathematics Genealogy Project: 9, with 38 descendants): three matroid theses at Northwestern (1983–86) and six computational theses at Rice (1991–99), five of t …",
+  "where": "SKILL.md:429",
+  "lost": {
+   "number": [
+    "five"
+   ]
+  },
+  "now": "Students (Mathematics Genealogy Project: 9, with 38 descendants): three matroid theses at Northwestern (1983–86) and six computational theses at Rice (1991–99), four of them, and Kilgore's Rice MA, shown to run on or against CPLEX (04 §1).",
+  "reason": "wrong",
+  "evidence": "references/research/04-mentorship.md:51: the five are of seven Rice degrees, Kilgore's MA included. Of the six PhD theses four are shown to run on or against CPLEX (Saigal, Lee, Dadmehr, McZeal); Wu wrote his own simplex and Butera's thesis was not checked."
+ },
+ {
+  "id": "cab74f2bfc",
+  "text": "Sources: TOR21, SUBJ23 and CLIP20 are automatic captions, used only where a written source agrees.",
+  "where": "SKILL.md:473",
+  "lost": {
+   "qualifier": [
+    "only"
+   ],
+   "words": [
+    "used",
+    "agrees"
+   ]
+  },
+  "now": "Sources: TOR21, SUBJ23 and CLIP20 are automatic captions. A point marked caption with no written source beside it (for example, the five seeds of Gurobi's internal tests) rests on them alone: take it as unconfirmed in writing.",
+  "reason": "wrong",
+  "evidence": "SKILL.md rests on captions with no written source beside them in several places: the tenure remark in the Limitations of Method 2 (SKILL.md:189, SUBJ23), for which references/research/02-methodology.md:162 lists SUBJ23 alone; the five seeds of Gurobi's internal tests (SKILL.md:475, TOR21), for which references/research/02-methodology.md:285 lists TOR21 alone; and the 1999 unit-commitment chase, which SKILL.md:475 itself marks \"captions only\" (references/research/02-methodology.md:142). So the captions were used where no written source agrees. The new sentence says what the mark means instead: such a point rests on the captions alone."
+ }
+]

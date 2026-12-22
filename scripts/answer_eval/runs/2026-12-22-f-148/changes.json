@@ -1,0 +1,58 @@
+[
+ {
+  "id": "a1adde2e8d",
+  "text": "Chapter 10 of the 1997 book (normal equations versus augmented system); the 1996 and 1998 implementation papers; the COPL codes (dead links); his lecture notes (MS&E310, …",
+  "where": "SKILL.md:429",
+  "lost": {
+   "words": [
+    "dead links"
+   ]
+  },
+  "now": "Chapter 10 of the 1997 book (normal equations versus augmented system); the 1996 and 1998 implementation papers; the COPL codes (not opened; the archives download from https://web.stanford.edu/~yyye/Col.html); his lecture notes (MS&E310, MS&E311, CME307), apart from the pages behind U5; Wächter & Biegler 2000.",
+  "reason": "wrong",
+  "evidence": "references/sources/RESOURCES.md:32 (row 7): the software page and its COPL zip links return HTTP 200, re-checked 2026-10-17 and 2026-12-22; the archives were not opened"
+ },
+ {
+  "id": "d1b5e4bb81",
+  "text": "U5: fixed-radius trust-region O(ε^-3/2) in \"the lecture notes by Ye since 2005\": his slides give three dates and the notes were not located.",
+  "where": "SKILL.md:437",
+  "lost": {
+   "number": [
+    "three"
+   ],
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "give",
+    "dates and the",
+    "located"
+   ]
+  },
+  "now": "U5: fixed-radius trust-region O(ε^-3/2) in \"the lecture notes by Ye since 2005\": his decks say 2005 (one slide has \"since 20??\"), but the archived winter 2005 notes of his MS&E 311 course (lecture 4 found only in later versions) do not contain it; the notes of his other courses were not checked. The oldest notes found with this bound are a PDF of January 2018 and one labelled Winter 2015 but compiled in July 2022 [01 C3; 06 C9].",
+  "reason": "wrong",
+  "evidence": "references/research/01-publications.md:265 (C3) and references/sources/RESOURCES.md:41-43 (rows 16-18): no deck gives a year other than 2005; the Lehigh deck has \"20??\" on slide 7 and \"Ye 2005\" on slide 50, so there are not three dates. That the notes were not located is wrong too: the winter 2005 notes of MS&E 311 were found and do not have the bound, and later versions that have it were found (references/sources/RESOURCES.md:308, row 283)"
+ },
+ {
+  "id": "982fd122a4",
+  "text": "Critics' corrections (not Ye's own; each raised at least twice [05 C1–C4]): compare against the strongest baseline; compare per unit of work; take complexity baselines fr …",
+  "where": "SKILL.md:299",
+  "lost": {
+   "qualifier": [
+    "at least"
+   ],
+   "number": [
+    "twice"
+   ],
+   "source key": [
+    "C4"
+   ],
+   "words": [
+    "each raised"
+   ]
+  },
+  "now": "Critics' corrections (not Ye's own; counts are over the four NeurIPS 2018–2020 papers of his group whose reviews were read [05 §3]): compare against the strongest baseline (two papers) [05 C1]; compare per unit of work (one referee of one paper) [05 C2]; take complexity baselines from the fastest current algorithms (one paper: a referee and the meta-review) [05 A8]; heed Gould & Scott on performance profiles with more than two solvers (10.1145/2950048; a general caution, applied to his group's profiles by inference) [05 C4].",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:223 (C2: one referee of one paper) and references/research/05-peer-critique.md:102 (A8: one paper, and A8 is not among C1-C4), so \"each raised at least twice\" does not hold; the base of the counts, four papers, is at references/research/05-peer-critique.md:216. C4 at line 228 is a general caution, not a review of his papers; the key C4 is still cited, with the item it supports"
+ }
+]

@@ -1,0 +1,390 @@
+[
+ {
+  "id": "dcd3b108f8",
+  "text": "Limit failed repair attempts [D002 pp. 7, 12].",
+  "where": "references/solver-developer-playbook.md:180",
+  "reason": "wrong",
+  "evidence": "D002 p. 12 limits the number of repair calls, not the failures (references/research/cards/c10.md:338); the limit on consecutive failures is in S022 p. 14 (references/research/cards/c3-01.md:127)."
+ },
+ {
+  "id": "c3d9ab8928",
+  "text": "Minimum evidence. [stated, joint, P] S5 p. 485: comparing the clusters with manually assigned model groups from submitters' metadata shows the feature space describes the …",
+  "where": "references/research/01-publications.md:277",
+  "lost": {
+   "words": [
+    "comparing the clusters"
+   ]
+  },
+  "now": "Minimum evidence. [stated, joint, P] S5 p. 485: a comparison with manually assigned model groups from submitters' metadata shows the feature space describes the instances well.",
+  "reason": "wrong",
+  "evidence": "S002 p. 43 (printed p. 485) compares the feature space with the model groups, and p. 37 tests nearest-neighbour pairs, not clusters (references/research/cards/c11.md:36, references/research/cards/c11.md:54)."
+ },
+ {
+  "id": "cd1246ad05",
+  "text": "In your own papers, keep instances where floating-point and exact results disagree out of gap statistics [S022 p. 17; S036 p. 21].",
+  "where": "SKILL.md:344",
+  "lost": {
+   "source key": [
+    "S022"
+   ]
+  },
+  "now": "In your own papers, keep instances where floating-point and exact results disagree out of gap statistics [S036 p. 21] and out of the comparison of an exact with a floating-point solver [S022 p. 17].",
+  "reason": "wrong",
+  "evidence": "S022 p. 17 drops such instances from the comparison of exact with floating-point SCIP (solved counts and times), not from gap statistics (references/research/cards/c3-01.md:207); the gap statistics are those of S036 p. 21 (references/research/cards/c15.md:19). S022 now stands behind the clause it supports."
+ },
+ {
+  "id": "c1ee42f8f9",
+  "text": "Sets: the predecessor's plus a harder public one; the affected subset fixed before the runs (EP4) [H001 p. 5]; for a set you build, apply Method 6 steps 3–4; name each ex …",
+  "where": "SKILL.md:404",
+  "lost": {
+   "source key": [
+    "H001"
+   ]
+  },
+  "now": "Sets: the predecessor's plus a harder public one; the rule for the affected subset fixed before the runs (EP4): a model structure the component needs, with a control group [H001 p. 5], or, where only the runs can tell, arms that differ in simplex iterations [S021 p. 5]; for a set you build, apply Method 6 steps 3–4; name each exclusion (H8).",
+  "reason": "wrong",
+  "evidence": "H001 p. 5 splits by a model feature (references/research/cards/s01.md:73), but S021 p. 5 reads the affected instances off the finished runs by simplex iterations (references/research/cards/c16.md:77), so the rule is fixed before the runs and not always the subset."
+ },
+ {
+  "id": "881c2c1c66",
+  "text": "(iv) in paired runs inside one solver, deterministic work limits instead of wall-clock time [S012 pp. 4, 6, 18; S024 p. 11; S080 p. 20], while cross-solver tables keep ti …",
+  "where": "references/research/08-deep-reading-synthesis.md:227",
+  "lost": {
+   "source key": [
+    "S012",
+    "S024"
+   ]
+  },
+  "now": "(iv) where paired runs inside one solver only record what a component produces, without letting it act, so that every arm walks the same tree, deterministic work limits beside the time limit [S080 pp. 19–20], and a subroutine's own budget in deterministic units instead of wall-clock time [S012 pp. 4, 6, 18; S024 p. 11], while on/off tests of a component over the whole tree search [S022 p. 9; S073 p. 12; S080 pp. 18, 21–22], overall comparisons [S012 p. 11] and cross-solver tables keep time [S001 TR p. 14].",
+  "reason": "wrong",
+  "evidence": "S012 pp. 4, 6 bound one heuristic by deterministic proxies (references/research/cards/c13.md:42) and S012 p. 11 runs the experiments under a 2 h limit (references/research/cards/c13.md:50). Of the sources given for paired runs only S080 p. 20 sets node and call limits, beside the time limit and in the run that records conflicts without using them (references/research/cards/c17.md:267); its on/off test names the time limit alone, pp. 18, 21-22 (references/research/cards/c17.md:269), as do S022 p. 9 (references/research/cards/c3-01.md:86) and S073 p. 12, which says no node limit (references/research/cards/c17.md:152). S024 p. 11 bounds a subroutine by simplex pivots (references/research/cards/c13.md:211)."
+ },
+ {
+  "id": "625290edcb",
+  "text": "Extensions: (i) fix the affected subset by a mechanical criterion before the runs and keep a control group [H001 p. 5; S028 p. 7; S006 pp. 19–20; S021 p. 5; S044 pp. 16–1 …",
+  "where": "references/research/08-deep-reading-synthesis.md:227",
+  "lost": {
+   "source key": [
+    "S006",
+    "S021",
+    "S044"
+   ]
+  },
+  "now": "Extensions: (i) fix the mechanical criterion for the affected subset before the runs: a model structure the component needs, with a control group [H001 p. 5; S028 p. 7], or arms that differ in nodes or simplex iterations, which only the runs show [S006 pp. 19–20; S021 p. 5; S044 pp. 16–17];",
+  "reason": "wrong",
+  "evidence": "S021 p. 5 and S006 p. 19 define the affected instances by simplex iterations or nodes of the finished runs (references/research/cards/c16.md:77, references/research/cards/c08.md:30), so only the criterion can be fixed before the runs; H001 p. 5 and S028 p. 7 split by a model feature (references/research/cards/s01.md:73)."
+ },
+ {
+  "id": "ab27de797e",
+  "text": "Sets: the predecessor's plus a harder public one; a set the solver finds easy and one compiled to be numerically difficult (EP8) [S019 p. 9; S072 p. 8]; fix the affected …",
+  "where": "references/research/09-evidence-ledger.md:1311",
+  "lost": {
+   "source key": [
+    "H001",
+    "S021"
+   ]
+  },
+  "now": "Sets: the predecessor's plus a harder public one; a set the solver finds easy and one compiled to be numerically difficult (EP8) [S019 p. 9; S072 p. 8]; fix the mechanical criterion for the affected subset before the runs (EP4): a model structure the component needs, with a control group [H001 p. 5], or arms that differ in simplex iterations, which only the runs show [S021 p. 5]; for a set you build, apply Method 6 steps 3–4; name each exclusion (H8).",
+  "reason": "wrong",
+  "evidence": "S021 p. 5 reads the affected instances off the finished runs (references/research/cards/c16.md:77); only H001 p. 5 splits by a model feature with a control group (references/research/cards/s01.md:73)."
+ },
+ {
+  "id": "8471cba42a",
+  "text": "Keep tolerance-feasible but exactly infeasible cases out of the timing ratio [S036 p. 21].",
+  "where": "references/solver-developer-playbook.md:149",
+  "lost": {
+   "source key": [
+    "S036"
+   ]
+  },
+  "now": "Keep instances whose floating-point and exact solutions disagree out of the gap-closed averages [S036 p. 21]. Keep tolerance-feasible but exactly infeasible cases out of a timing ratio between an exact and a floating-point solver [S022 p. 17].",
+  "reason": "wrong",
+  "evidence": "S036 p. 21 excludes such instances from the gap-closed averages only (references/research/cards/c15.md:19); the comparison with solving times that excludes them is S022 p. 17 (references/research/cards/c3-01.md:207)."
+ },
+ {
+  "id": "f788e1df96",
+  "text": "In the conflict-driven heuristics study, disabling individual output channels showed that the motivating mechanism did not drive the measured gain [S034 pp. 17–19].",
+  "where": "references/solver-developer-playbook.md:319",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "motivating mechanism did",
+    "drive the measured"
+   ]
+  },
+  "now": "In the conflict-driven heuristics study, disabling individual output channels showed that Farkas diving, designed to generate conflict constraints, owes more of its gain to the solutions it finds, though both contribute [S034 pp. 17–19].",
+  "reason": "wrong",
+  "evidence": "For Farkas diving both outputs contribute and the solutions seem to be the main driver, S034 p. 18 (references/research/cards/c13.md:258); for conflict diving the conflicts are, S034 p. 25 (references/research/cards/c13.md:260). The old sentence stated the first for the whole study and without the share of the conflicts."
+ },
+ {
+  "id": "932e321642",
+  "text": "| PD1 | Analysis against a limited-precision oracle contract (his line; own in the thesis) | State what the floating-point solver delivers on inputs from F(p) = {n/2^p : …",
+  "where": "references/technique-catalog.md:11",
+  "lost": {
+   "sign": [
+    ">"
+   ]
+  },
+  "now": "| PD1 | Analysis against a limited-precision oracle contract (his line; own in the thesis) | State what the floating-point solver delivers on inputs from F(p) = {n/2^p : n ∈ Z, -2^(2p) ≤ n ≤ 2^(2p)} (doubles lie in F(1074)): residuals at most η < 1, complementarity at most σ, or failure; with growth limit α ≥ 2 the feasibility violations then shrink as ε^k, ε = max{η, 1/α} [S029 pp. 8–9]; prove convergence and oracle-polynomial running time of the exact layer against that contract alone (Method 7) | [S020 TR p. 7; S013 TR pp. 9–10, 26–27; S032 pp. 41–45, 83–84; S029 pp. 8–22; S058 pp. 7–11; S050 pp. 8–9] |",
+  "reason": "wrong",
+  "evidence": "Lemma 3 in S029 p. 9 has α ≥ 2; the text extraction prints ≥ as > (references/research/09-evidence-ledger.md:1191; page image checked on 2026-12-22)."
+ },
+ {
+  "id": "2d654c0e95",
+  "text": "| EP1 | Reduced and default baselines, both factors | Strip the incumbent of exactly the features the new code lacks, keep the default too, and print both factors on the …",
+  "where": "references/technique-catalog.md:54",
+  "lost": {
+   "source key": [
+    "S036",
+    "S074"
+   ]
+  },
+  "now": "| EP1 | Reduced and default baselines, both factors | Strip the incumbent of exactly the features the new code lacks, keep the default too, and print both factors on the same named subset [S022 pp. 17–18; S021 pp. 11–12]; to judge one component, switch it on and off inside the exact arm and inside the reduced floating-point arm and compare the relative effects, which gives no default factor [S036 pp. 20–21, 24–25; S074 pp. 8–10] and is blurred where the arms count different subsets [S074 p. 10] | [S022 pp. 17–18; S021 pp. 11–12]; one component only: [S036 pp. 20–21; S074 pp. 8–9] |",
+  "reason": "wrong",
+  "evidence": "S036 pp. 24-25 and S074 pp. 9-10 print no default-solver factor (references/research/cards/c15.md:27, references/research/cards/c15.md:135); both factors are in S022 pp. 17-18 (references/research/cards/c3-01.md:177) and S021 pp. 11-12 (references/research/cards/c16.md:54)."
+ },
+ {
+  "id": "eba0ee1733",
+  "text": "| EP4 | Affected subsets fixed before the runs | Define by a mechanical criterion, before measuring, the instances where a component can act, keep a control group, and co …",
+  "where": "references/technique-catalog.md:57",
+  "lost": {
+   "source key": [
+    "S039",
+    "S054",
+    "S043",
+    "S006",
+    "S014",
+    "S021"
+   ]
+  },
+  "now": "| EP4 | Affected subsets by a rule fixed before the runs | Define by a mechanical criterion, before measuring, the instances where a component can act, keep a control group, and count applicability before the effect. The criterion is fixed, not always the list: a model structure the component needs gives the list beforehand [H001 p. 5], a counting run can find it [S054 p. 10; S043 pp. 20–22], and a criterion such as arms that differ in simplex iterations or nodes yields it only after the runs [S021 p. 5; S006 p. 19] | [H001 p. 5; S039 pp. 7–8; S054 pp. 10–11; S043 pp. 19–25; S006 pp. 19–20; S014 p. 28; S021 p. 5] |",
+  "reason": "wrong",
+  "evidence": "S021 p. 5 and S006 p. 19 define the affected instances by simplex iterations or nodes of the finished runs (references/research/cards/c16.md:77, references/research/cards/c08.md:30), S054 pp. 10-11 by a counting run (references/research/cards/s01.md:234); only H001 p. 5 knows them from a model feature (references/research/cards/s01.md:73). The old How-to sentence stands word for word."
+ },
+ {
+  "id": "45379e1b0e",
+  "text": "The 2026-12-12 developer playbook draws on 28 paper, report and thesis cards.",
+  "where": "SKILL.md:636",
+  "lost": {
+   "number": [
+    "28"
+   ]
+  },
+  "now": "The 2026-12-12 developer playbook draws on 29 paper, report and thesis cards.",
+  "reason": "superseded",
+  "evidence": "references/solver-developer-playbook.md:307 now cites S080, the 29th card id in that file; the 28 earlier ones are all still cited."
+ },
+ {
+  "id": "73fbdabd9e",
+  "text": "This guide covers implementation and diagnosis using 28 paper, report and thesis cards, with no talks, patents or decks.",
+  "where": "references/solver-developer-playbook.md:3",
+  "lost": {
+   "number": [
+    "28"
+   ]
+  },
+  "now": "This guide covers implementation and diagnosis using 29 paper, report and thesis cards, with no talks, patents or decks.",
+  "reason": "superseded",
+  "evidence": "references/solver-developer-playbook.md:307 now cites S080, the 29th card id in that file; the 28 earlier ones are all still cited."
+ },
+ {
+  "id": "ea57d33ca4",
+  "text": "To \"analyze the reasons for their behavior by controlled scientific testing\", citing Hooker [Th p. 10; Hooker95]; attribution runs that print the null (group) [S034 pp. 1 …",
+  "where": "SKILL.md:152",
+  "lost": {
+   "source key": [
+    "S074"
+   ]
+  },
+  "now": "To \"analyze the reasons for their behavior by controlled scientific testing\", citing Hooker [Th p. 10; Hooker95]; attribution runs (group) [S034 pp. 17–19], printed also when the result is null [S074 pp. 11–12].",
+  "reason": "wrong",
+  "evidence": "S034 pp. 17-19 prints no null: every control run lowers the gain, from 12.1% to 6%, 3.2% and 3.5% (references/research/cards/c13.md:258). The null is that of S074 pp. 11-12 (references/research/cards/c15.md:129). Both sources stand in the sentence, each behind its own clause."
+ },
+ {
+  "id": "5184de712a",
+  "text": "Turn it on your own claim (group practice): name the mechanism behind a gain or loss, run the control that removes or forces it, print the null and restate the claim (EP5 …",
+  "where": "SKILL.md:207",
+  "lost": {
+   "source key": [
+    "EP5",
+    "S074",
+    "S022"
+   ]
+  },
+  "now": "Turn it on your own claim (group practice): name the mechanism behind a gain or loss, run the control that removes or forces it [S034 pp. 17–19], print the result even when it is null [S074 pp. 11–12] and restate the claim (EP5) [S022 p. 15].",
+  "reason": "wrong",
+  "evidence": "S034 pp. 17-19 removes a mechanism but prints no null (references/research/cards/c13.md:258); the null is that of S074 pp. 11-12 (references/research/cards/c15.md:129). S034, S074, S022 and EP5 all stand in the step, each behind its own clause."
+ },
+ {
+  "id": "8e44f5efdc",
+  "text": "A metric per component, with the shift of each shifted geometric mean (H7), e.g. 1 s and 100 nodes (MIP), 0.1 s and 10 iterations (LP), 7200 s, three seeds for MIP (group …",
+  "where": "SKILL.md:406",
+  "lost": {
+   "source key": [
+    "S012"
+   ],
+   "number": [
+    "6"
+   ]
+  },
+  "now": "A metric per component, with the shift of each shifted geometric mean (H7), e.g. 1 s and 100 nodes (MIP), 0.1 s and 10 iterations (LP), 7200 s, three seeds for MIP (group, 2025) [S050 p. 9]; limits: for on/off tests of a component over the whole tree search and for overall comparisons a wall-clock limit, the only limit these papers name for such runs [S022 p. 9; S073 p. 12; S080 pp. 18, 21–22; S012 p. 11]; deterministic work limits (nodes, calls) beside it where paired runs in one solver only record what a component produces, without letting it act, so that every arm walks the same tree (EP15) [S080 pp. 19–20]; a heuristic's own budget in deterministic units such as diving depth [S012 pp. 4, 6].",
+  "reason": "wrong",
+  "evidence": "S012 pp. 4, 6 bound one heuristic by deterministic proxies (references/research/cards/c13.md:42) and S012 p. 11 runs the experiments under a 2 h limit (references/research/cards/c13.md:50). Of the sources given for paired runs only S080 p. 20 sets node and call limits, beside the time limit and in the run that records conflicts without using them (references/research/cards/c17.md:267); its on/off test names the time limit alone, pp. 18, 21-22 (references/research/cards/c17.md:269), as do S022 p. 9 (references/research/cards/c3-01.md:86) and S073 p. 12, which says no node limit (references/research/cards/c17.md:152)."
+ },
+ {
+  "id": "58131e2212",
+  "text": "Step 9 in practice: tolerance-feasible but exactly infeasible instances kept out [S022 pp. 14, 17; S036 p. 21]; release reports drop numerically inconsistent runs from th …",
+  "where": "references/research/08-deep-reading-synthesis.md:92",
+  "lost": {
+   "source key": [
+    "S022"
+   ],
+   "number": [
+    "17"
+   ]
+  },
+  "now": "Step 9 in practice: tolerance-feasible but exactly infeasible instances kept out of the gap statistics [S036 p. 21] and of the comparison of an exact with a floating-point solver [S022 p. 17]; where they stay in the set, a limit on consecutive failures guards the repair heuristic against them [S022 p. 14]; release reports drop numerically inconsistent runs from their version comparisons [S021 p. 5].",
+  "reason": "wrong",
+  "evidence": "S022 p. 14 does not keep such instances out: they stay in the set, and a limit of 1000 consecutive failures guards the repair heuristic on them (references/research/cards/c3-01.md:45, references/research/cards/c3-01.md:207). They are kept out of the comparison of exact with floating-point SCIP in S022 p. 17 (references/research/cards/c3-01.md:207) and of the gap-closed averages in S036 p. 21 (references/research/cards/c15.md:19). All three pages stand in the sentence, each behind its own clause."
+ },
+ {
+  "id": "3c9107e30c",
+  "text": "Self-correction in print: the solutions, not the conflicts, drive Farkas diving, which \"may come as a surprise\" given the design motive (p. 18).",
+  "where": "references/research/cards/c13.md:274",
+  "lost": {
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "Self-correction in print: the solutions more than the conflicts drive Farkas diving, which \"may come as a surprise\" given the design motive (p. 18).",
+  "reason": "wrong",
+  "evidence": "S034 p. 18: both the primal and the dual side contribute, and the solutions seem to be the main driver; without the conflicts the gain falls from 12.1% to 6%, without the solutions to 3.2% (references/research/cards/c13.md:258). The conflicts are not without effect, as the old wording said."
+ },
+ {
+  "id": "9df38cc896",
+  "text": "Strongest cards. The reduced and default floating-point baselines with both factors and the attribution sentence [S022 pp. 8–11, 17–18] (group, his line); the same pairin …",
+  "where": "references/research/09-evidence-ledger.md:442",
+  "lost": {
+   "number": [
+    "9"
+   ],
+   "words": [
+    "same pairing"
+   ]
+  },
+  "now": "Strongest cards. The reduced and default floating-point baselines with both factors and the attribution sentence [S022 pp. 8–11, 17–18] (group, his line); only the component's on/off effect in the exact arm beside that in the reduced floating-point arm, no factor between the arms (§3.1 (c)), for safe Gomory cuts [S036 pp. 20–21, 24–27] and certified propagation [S074 pp. 8–10];",
+  "reason": "wrong",
+  "evidence": "Neither S036 nor S074 prints a factor between the exact and a floating-point arm, reduced or default; both compare the component's on/off effect inside each arm (references/research/cards/c15.md:27, references/research/cards/c15.md:135). S074 now cited to p. 10, where Tables 1 and 2 stand."
+ },
+ {
+  "id": "46a198e181",
+  "text": "| Reduced and default baselines, both factors | S022 pp. 17–18; S036 pp. 20–21; S074 pp. 8–9; S021 pp. 11–12 |",
+  "where": "references/research/08-deep-reading-synthesis.md:319",
+  "lost": {
+   "source key": [
+    "S036",
+    "S074"
+   ],
+   "number": [
+    "9"
+   ]
+  },
+  "now": "| Reduced and default baselines, both factors | S022 pp. 17–18; S021 pp. 11–12; one component on and off inside each arm, no factor between the arms: S036 pp. 20–21, 24–25; S074 pp. 8–10 |",
+  "reason": "wrong",
+  "evidence": "Neither S036 nor S074 prints a factor between the exact and a floating-point arm, reduced or default; both compare the component's on/off effect inside each arm (references/research/cards/c15.md:27, references/research/cards/c15.md:135). S074 now cited to p. 10, where Tables 1 and 2 stand."
+ },
+ {
+  "id": "828b09fc8d",
+  "text": "Practice: floating-point SCIP \"in a reduced setting with all features disabled that are not yet present in the current exact SCIP version\" [SU23 p. 809; S022 pp. 8–11, 17 …",
+  "where": "references/research/09-evidence-ledger.md:470",
+  "lost": {
+   "number": [
+    "9"
+   ],
+   "words": [
+    "same pairing"
+   ]
+  },
+  "now": "Practice: floating-point SCIP \"in a reduced setting with all features disabled that are not yet present in the current exact SCIP version\" [SU23 p. 809; S022 pp. 8–11, 17–18]; for safe Gomory cuts and certified propagation only the component's on/off effect in the exact arm beside that in the reduced floating-point arm, no factor between the arms [S036 pp. 20–21, 24–27; S074 pp. 8–10];",
+  "reason": "wrong",
+  "evidence": "Neither S036 nor S074 prints a factor between the exact and a floating-point arm, reduced or default; both compare the component's on/off effect inside each arm (references/research/cards/c15.md:27, references/research/cards/c15.md:135). S074 now cited to p. 10, where Tables 1 and 2 stand."
+ },
+ {
+  "id": "717f452d40",
+  "text": "A metric per component, with the shift of each shifted geometric mean (H7); in paired runs inside one solver, deterministic work limits instead of wall-clock time (EP15) …",
+  "where": "references/research/09-evidence-ledger.md:1313",
+  "lost": {
+   "source key": [
+    "EP15",
+    "S012"
+   ]
+  },
+  "now": "A metric per component, with the shift of each shifted geometric mean (H7); limits: for on/off tests of a component over the whole tree search and for overall comparisons a time limit, the only limit these papers name for such runs [S022 p. 9; S073 p. 12; S080 pp. 18, 21–22; S012 p. 11]; deterministic work limits beside it where paired runs inside one solver only record what a component produces, without letting it act, as in conflict analysis, where every arm then walks the same tree (EP15) [S080 pp. 19–20], while a heuristic recorded this way can still influence the search [S012 p. 18]; a heuristic's own budget in deterministic units instead of wall-clock time [S012 pp. 4, 6].",
+  "reason": "wrong",
+  "evidence": "S012 pp. 4, 6 bound one heuristic by deterministic proxies (references/research/cards/c13.md:42) and S012 p. 11 runs the experiments under a 2 h limit (references/research/cards/c13.md:50). Of the sources given for paired runs only S080 p. 20 sets node and call limits, beside the time limit and in the run that records conflicts without using them (references/research/cards/c17.md:267); its on/off test names the time limit alone, pp. 18, 21-22 (references/research/cards/c17.md:269), as do S022 p. 9 (references/research/cards/c3-01.md:86) and S073 p. 12, which says no node limit (references/research/cards/c17.md:152). S080 p. 19 prints the identical tree for conflict analysis only (references/research/cards/c17.md:267); S012 p. 18 says a heuristic's actions cannot all be hidden (references/research/cards/c13.md:47)."
+ },
+ {
+  "id": "084fa49779",
+  "text": "In a paired experiment within one solver, use deterministic work limits [S012 pp. 4, 6, 18].",
+  "where": "references/solver-developer-playbook.md:307",
+  "lost": {
+   "source key": [
+    "S012"
+   ],
+   "words": [
+    "experiment",
+    "use"
+   ]
+  },
+  "now": "Where paired runs within one solver only record what a component produces, without letting it act, add deterministic work limits, as the 2025 conflict-analysis study did with nodes and analysis calls [S080 pp. 19–20].",
+  "reason": "wrong",
+  "evidence": "S012 pp. 4, 6 bound one heuristic by deterministic proxies (references/research/cards/c13.md:42) and S012 p. 11 runs the experiments under a 2 h limit (references/research/cards/c13.md:50). Of the sources given for paired runs only S080 p. 20 sets node and call limits, beside the time limit and in the run that records conflicts without using them (references/research/cards/c17.md:267); its on/off test names the time limit alone, pp. 18, 21-22 (references/research/cards/c17.md:269), as do S022 p. 9 (references/research/cards/c3-01.md:86) and S073 p. 12, which says no node limit (references/research/cards/c17.md:152). S080 p. 19 prints the identical tree for conflict analysis only (references/research/cards/c17.md:267); S012 p. 18 says a heuristic's actions cannot all be hidden (references/research/cards/c13.md:47)."
+ },
+ {
+  "id": "03620a9f6d",
+  "text": "| DM15 | Valid dual bounds under heuristic or incomplete pricing (outside this lens: decomposition, marco-e-lubbecke) | Derive a dual bound that stays valid when pricing …",
+  "where": "references/technique-catalog.md:48",
+  "lost": {
+   "qualifier": [
+    "every"
+   ],
+   "source key": [
+    "S041",
+    "S085"
+   ]
+  },
+  "now": "| DM15 | Valid dual bounds under heuristic or incomplete pricing (outside this lens: decomposition, marco-e-lubbecke) | Derive a dual bound that stays valid when pricing is heuristic or stops early. An intermediate bound is reportable only where you have valid dual bounds on the pricing problems; a heuristic alone supplies none (inferred). Compute them at the restricted master's optimal duals: Lagrangian from one on each pricing problem [S087 p. 24], Farley where the master counts its priced columns and has a single pricing problem [S041 pp. 12–13, 19]. With other duals, as under dual smoothing, use Farley from the minimum lambda price, which S087 includes only where all subproblems are aggregated [S087 pp. 24–25]. Once unverified columns are fixed to zero, no new dual bound is valid [S041 p. 20]: keep the best one found before (inferred). In floating point, repair the duals and price in integer arithmetic [S085 pp. 13–14] (details) | [S041 pp. 12–13, 16, 18–21; S087 pp. 24–25; S085 pp. 13–14] |",
+  "reason": "wrong",
+  "evidence": "Not every intermediate bound: S041 p. 20 has no valid dual bound once unverified patterns are fixed to zero (references/research/cards/c10.md:75), and before that a bound needs valid dual bounds on the pricing problems, S041 p. 19 on its single one (references/research/cards/c10.md:74), S087 p. 24 on each. S087 p. 25 adds that its Lagrangian bound cannot be used with suboptimal duals and that Farley can (references/research/cards/c18.md:49). S041 and S085 are still cited in the row, each behind its clause."
+ },
+ {
+  "id": "044bf630a8",
+  "text": "| EP15 | Deterministic work limits for paired runs | Inside one solver, compare arms under deterministic work limits; keep wall-clock time for cross-solver tables | [S012 …",
+  "where": "references/technique-catalog.md:68",
+  "lost": {
+   "source key": [
+    "S012",
+    "S024",
+    "S001"
+   ]
+  },
+  "now": "| EP15 | Deterministic work limits for paired runs that only record | Where paired runs inside one solver only record what a component produces, without letting it act, set deterministic work limits (nodes, calls) beside the time limit, so that a stop by the clock does not give the arms different numbers of calls. In conflict analysis every arm then walks the same tree [S080 pp. 19–20]; a heuristic in shadow mode can still influence the search [S012 p. 18], so check first that the arms' node counts agree (inferred). Give a heuristic or subroutine its own budget in deterministic units (diving depth, sub-MIP nodes, simplex pivots) [S012 pp. 4, 6, 10, 18; S024 p. 11]; keep wall-clock time for on/off tests over the whole tree search [S022 p. 9; S073 p. 12; S080 pp. 18, 21–22], overall comparisons [S012 p. 11] and cross-solver tables [S001 TR p. 14] (details) | [S012 pp. 4, 6, 10–11, 18; S022 p. 9; S024 p. 11; S073 p. 12; S080 pp. 18–22; S001 TR p. 14] |",
+  "reason": "wrong",
+  "evidence": "S012 pp. 4, 6 bound one heuristic by deterministic proxies (references/research/cards/c13.md:42) and S012 p. 11 runs the experiments under a 2 h limit (references/research/cards/c13.md:50). Of the sources given for paired runs only S080 p. 20 sets node and call limits, beside the time limit and in the run that records conflicts without using them (references/research/cards/c17.md:267); its on/off test names the time limit alone, pp. 18, 21-22 (references/research/cards/c17.md:269), as do S022 p. 9 (references/research/cards/c3-01.md:86) and S073 p. 12, which says no node limit (references/research/cards/c17.md:152). S024 p. 11 bounds a subroutine by simplex pivots (references/research/cards/c13.md:211). All four old sources stand in the row, each behind the clause it supports. S080 p. 19 prints the identical tree for conflict analysis only (references/research/cards/c17.md:267); S012 p. 18 says a heuristic's actions cannot all be hidden (references/research/cards/c13.md:47)."
+ },
+ {
+  "id": "dd3f487630",
+  "text": "Practice: floating-point SCIP \"in a reduced setting with all features disabled that are not yet present in the current exact SCIP version\" [SU23 p. 809; S022 pp. 8–11, 17 …",
+  "where": "SKILL.md:221",
+  "lost": {
+   "number": [
+    "9"
+   ]
+  },
+  "now": "Practice: floating-point SCIP at default settings and \"in a reduced setting with all features disabled that are not yet present in the current exact SCIP version\" [SU23 p. 809; S022 pp. 8–11, 17–18]; the same pairing in SCIP 10 (group) [S021 pp. 4, 11–12]; for safe cuts and certified propagation only the component's on/off effect in the exact arm beside that in the reduced floating-point arm, no factor between the arms [S036 pp. 20–21, 24–25; S074 pp. 8–10]; earliest in 2012, one presolve on and off inside default SCIP [S017 TR pp. 15–17], and in 2013, a reduced setting with a default control run [S039 pp. 7–8].",
+  "reason": "wrong",
+  "evidence": "Neither S036 nor S074 prints a factor between the exact and a floating-point arm, reduced or default; both compare the component's on/off effect inside each arm (references/research/cards/c15.md:27, references/research/cards/c15.md:135). S074 now cited to p. 10, where Tables 1 and 2 stand."
+ }
+]

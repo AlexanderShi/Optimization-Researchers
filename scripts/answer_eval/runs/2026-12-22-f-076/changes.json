@@ -1,0 +1,170 @@
+[
+ {
+  "id": "d268bb12b1",
+  "text": "Noise-aware constrained work is equality-constrained only (SIOPT 33, 2023, doi:10.1137/21M1450999; arXiv:2411.02665) [S084 pp. 2–3, 20; S124 pp. 4–5]; general constraints …",
+  "where": "SKILL.md:218",
+  "lost": {
+   "qualifier": [
+    "only"
+   ],
+   "words": [
+    "aware constrained work is",
+    "constrained",
+    "noiseless"
+   ]
+  },
+  "now": "For noise with constraints, relaxed acceptance tests with convergence theory cover equality constraints (SIOPT 33, 2023, doi:10.1137/21M1450999; arXiv:2411.02665) [S084 pp. 2–3, 20; S124 pp. 4–5] and, for a projected-gradient line search, closed convex sets, tested on bounds [S128 pp. 8, 10, 15, 19]. For general inequality constraints there are only runs of deterministic KNITRO codes with noise-based difference intervals: its SQP is comparable with COBYLA [S080 arXiv pp. 27, 31], and in other runs the answers deteriorate as the noise grows [S084 pp. 2–3]. The 2026 DFO letter takes general constraints without noise [S150 pp. 5, 9–10].",
+  "reason": "wrong",
+  "evidence": "F-076. S080 arXiv pp. 27, 31; S084 pp. 2-3; S128 pp. 8, 10, 15, 19: constrained work under noise is not limited to equality constraints, and noisy inequality runs exist. The 2026 letter is still said to be without noise."
+ },
+ {
+  "id": "5a94aabfce",
+  "text": "Likely disagreements (inferred from each side's methods; no dispute documented):",
+  "where": "SKILL.md:506",
+  "lost": {
+   "qualifier": [
+    "no"
+   ]
+  },
+  "now": "Likely disagreements (inferred from each side's methods, except where marked documented: stated in his papers, most of them co-authored):",
+  "reason": "wrong",
+  "evidence": "F-082. S052 p. 2 names the switch of Fletcher and Leyffer and p. 5 the one in SNOPT; S042 p. 18 and S011 p. 5 answer a report by Wächter. references/research/cards/c06.md:147 says so too."
+ },
+ {
+  "id": "20ba8fb3ef",
+  "text": "Its topic is close to the group's predictor-corrector study S029 (cited in SKILL.md Method 2 and Method 4 step 3, S029 pp. 16–17, 20).",
+  "where": "references/research/cards/c5-03.md:198",
+  "lost": {
+   "number": [
+    "16",
+    "20"
+   ]
+  },
+  "now": "Its topic is close to the group's predictor-corrector study S029 (cited in SKILL.md Method 2 and Method 4 step 3, S029 pp. 17–21).",
+  "reason": "wrong",
+  "evidence": "F-078. S029 pp. 16-17 classify the failures of the quality-function rule; the predictor-corrector study is section 7, S029 pp. 17-21 (references/research/cards/c06.md:32), which includes p. 20."
+ },
+ {
+  "id": "f9e6681449",
+  "text": "| D15 | Change only the oracle and one acceptance test | Turn an existing derivative-based code into a noisy or derivative-free one by replacing the derivative oracle and …",
+  "where": "references/technique-catalog.md:55",
+  "lost": {
+   "source key": [
+    "S150",
+    "M3"
+   ],
+   "number": [
+    "3"
+   ]
+  },
+  "now": "| D15 | Change only the oracle and one acceptance test | Turn an existing derivative-based code into a noisy or derivative-free one by replacing the derivative oracle and relaxing one Armijo or ratio test; nothing else changes. A different one-part change serves cheap constraints around an expensive f: keep an unconstrained interpolation code, its ratio test included, and replace only the step subproblem by minimizing the model under the original constraints and the trust region, from a feasible start. | [S080 arXiv pp. 13, 26; S082 pp. 4–5; S124 p. 33]; step subproblem: [S150 pp. 2–4] | M3 |",
+  "reason": "wrong",
+  "evidence": "F-084. S150 pp. 3-4 starts from a derivative-free interpolation code, replaces the step subproblem and leaves the ratio test alone (references/research/cards/c14.md:169), so its key moved to that statement; its pages are now given as 2-4. M3 is unchanged in the last column."
+ },
+ {
+  "id": "e199c5b934",
+  "text": "| D9 | Line-search steps guarded by a trust-region fallback | Take the cheap line-search step when it is safe and fall back to a trust-region step with a radius hand-off …",
+  "where": "references/technique-catalog.md:49",
+  "lost": {
+   "source key": [
+    "S024",
+    "M6",
+    "H2"
+   ]
+  },
+  "now": "| D9 | Line-search steps guarded by a trust-region fallback | Take the cheap line-search step when it is safe and fall back to a trust-region step with a radius hand-off when it is not; count how often each trigger fires. The opposite order saves subproblem solves: the trust-region step comes first and, only if it fails to lower f, a backtracking line search starts from it, which is safe because the step is computed as a direction of sufficient descent. | [S013 pp. 5, 8, 12, 16; S011 pp. 5–7]; opposite order: [S024 pp. 2–3, 11–12] | M6, H2 |",
+  "reason": "wrong",
+  "evidence": "F-080. S024 pp. 3, 11-12 computes the trust-region step first and backtracks only after it fails (references/research/cards/c03.md:69), so its key moved to the opposite order. M6 and H2 are unchanged in the last column."
+ },
+ {
+  "id": "b14a2cdf2f",
+  "text": "Zero-noise collapse as the design check: the repaired method reduces exactly to the classical one when the estimate is zero [S071 pp. 13, 25; S082 pp. 11, 23; S084 p. 15; …",
+  "where": "references/research/08-deep-reading-synthesis.md:101",
+  "lost": {
+   "number": [
+    "25"
+   ],
+   "source key": [
+    "S084",
+    "S102",
+    "S124"
+   ]
+  },
+  "now": "Zero-noise collapse as the design check: the repaired method reduces exactly to the classical one when the estimate is zero [S071 p. 13; S082 pp. 11, 23], and it should cost no more than the classical one where that works [S071 p. 25]. A related check takes away what the paper adds and leaves the noise on: without constraints the noise-determined regions reduce to the unconstrained ones [S084 p. 15; S124 pp. 28–29], and without the added convex term (the indicator of the constraint set, or a regularizer) the sampling condition reduces to the unconstrained norm test [S102 pp. 1, 3, 5, 8, 11].",
+  "reason": "wrong",
+  "evidence": "Card c11, S071: p. 25 speaks of the cost where the classical method works, not of the zero-noise limit (p. 13); S084 p. 15, S102 and S124 pp. 28-29 describe the limit without constraints and stand in the next sentence"
+ },
+ {
+  "id": "924a881311",
+  "text": "Limitations confirmed: noise-aware constrained work remains equality-constrained [S084 pp. 2–3, 5, 20; S124 pp. 4–5]; general constraints appear only in the noiseless 202 …",
+  "where": "references/research/09-evidence-ledger.md:451",
+  "lost": {
+   "source key": [
+    "S084",
+    "S124"
+   ],
+   "qualifier": [
+    "only"
+   ],
+   "words": [
+    "confirmed",
+    "aware constrained work remains",
+    "constrained",
+    "appear",
+    "noiseless"
+   ]
+  },
+  "now": "General inequality constraints under noise have runs without a relaxed test and without theory: KNITRO's SQP with noise-based difference intervals, comparable with COBYLA on 32 inequality-only problems [S080 arXiv pp. 27–28, 31], and the KNITRO runs that prompted S084, on problems with equalities and inequalities, acceptable at low noise and markedly worse as it grew [S084 pp. 2–3]; how to handle noisy inequality constraints is left open there [S084 p. 20]. The 2026 DFO letter takes general constraints without noise, and its noise claim is untested [S150 pp. 5, 9–10].",
+  "reason": "wrong",
+  "evidence": "S128 pp. 8, 10, 15, 19; S080 arXiv pp. 27-28, 31; S084 pp. 2-3: constrained work under noise is not limited to equality constraints; S084 and S124 stay with the equality-constrained theory in the same paragraph"
+ },
+ {
+  "id": "b5758a3c25",
+  "text": "Variant notes (step details, not new methods): zero-noise collapse as the design check: the repaired method reduces exactly to the classical one when the estimate is zero …",
+  "where": "references/research/09-evidence-ledger.md:449",
+  "lost": {
+   "number": [
+    "25"
+   ],
+   "source key": [
+    "S084",
+    "S102",
+    "S124"
+   ]
+  },
+  "now": "Variant notes (step details, not new methods): zero-noise collapse as the design check: the repaired method reduces exactly to the classical one when the estimate is zero [S071 p. 13; S082 pp. 11, 23], and it should cost no more than the classical one where that works [S071 p. 25]; a related check takes away what the paper adds and leaves the noise on: without constraints the noise-determined regions reduce to the unconstrained ones [S084 p. 15; S124 pp. 28–29], and without the added convex term (the indicator of the constraint set, or a regularizer) the sampling condition reduces to the unconstrained norm test [S102 pp. 1, 3, 5, 8, 11]; the same reduction check is in Fletcher's (Method 5 step 1) and Gill's (Method 1) skills.",
+  "reason": "wrong",
+  "evidence": "Card c11, S071: p. 25 speaks of the cost where the classical method works, not of the zero-noise limit (p. 13); S084 p. 15, S102 and S124 pp. 28-29 describe the limit without constraints and stand in the next sentence"
+ },
+ {
+  "id": "7930f7701a",
+  "text": "| E16 | Zero-noise collapse check | Verify that the repaired method reduces exactly to the classical one when the estimate is zero. (Shared with Fletcher and Gill.) | [S0 …",
+  "where": "references/technique-catalog.md:87",
+  "lost": {
+   "number": [
+    "25"
+   ],
+   "source key": [
+    "S084",
+    "S124",
+    "M3"
+   ]
+  },
+  "now": "| E16 | Zero-noise collapse check | Verify that the repaired method reduces exactly to the classical one when the estimate is zero. (Shared with Fletcher and Gill.) A method extended to constraints has a second limit to check, with the noise left on: without constraints, its noise-determined regions should reduce to those of the unconstrained analysis. | zero noise: [S071 p. 13; S082 pp. 11, 23]; cost where the classical method works: [S071 p. 25]; no constraints: [S084 p. 15; S124 pp. 28–29] | M3 step 5 |",
+  "reason": "wrong",
+  "evidence": "Card c11, S071: p. 25 speaks of the cost where the classical method works, not of the zero-noise limit (p. 13); S084 p. 15, S102 and S124 pp. 28-29 describe the limit without constraints and stand in the next sentence"
+ },
+ {
+  "id": "29c941a7b5",
+  "text": "Step 2: the zero-noise collapse check [S071 pp. 13, 25; S082 pp. 11, 23]; the estimate validated (Heuristic 12).",
+  "where": "references/research/09-evidence-ledger.md:803",
+  "lost": {
+   "number": [
+    "25"
+   ]
+  },
+  "now": "Step 2: the zero-noise collapse check [S071 p. 13; S082 pp. 11, 23] and the cost where the classical method works [S071 p. 25]; the estimate validated (Heuristic 12).",
+  "reason": "wrong",
+  "evidence": "Card c11, S071: p. 25 speaks of the cost where the classical method works, not of the zero-noise limit (p. 13); S084 p. 15, S102 and S124 pp. 28-29 describe the limit without constraints and stand in the next sentence"
+ }
+]

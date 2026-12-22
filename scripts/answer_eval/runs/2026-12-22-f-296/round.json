@@ -1,0 +1,103 @@
+{
+ "id": "2026-12-22-f-296",
+ "issue": "F-296",
+ "issues": [
+  "F-296",
+  "F-297",
+  "F-298",
+  "F-299",
+  "F-300",
+  "F-301"
+ ],
+ "skill": "optimization-lead",
+ "folder": "product/optimization-council/optimization-lead",
+ "fault": "6 statement(s) that their own sources contradict, listed under evidence in the brief: F-296, F-297, F-298, F-299, F-300, F-301",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-296",
+   "title": "路由表把锥优化问题的成员意见派给 Toint，但 Toint 自己的 skill 写明锥优化在其范围之外。",
+   "places": [
+    "product/optimization-council/optimization-lead/SKILL.md:23：robust (DRO included) and conic questions, outside its corpus, get NLP member views (robust: Curtis, Wächter, Ye; conic: Ye, Toint, Nesterov)",
+    "../../nonlinear-team/philippe-l-toint/SKILL.md:426 (also ../../nonlinear-team/nonlinear-roundtable/SKILL.md:218, row \"Convex or conic sub-blocks inside the NLP\": Nesterov, Ye; ../dimitris-bertsimas/references/domains/04-CP-convex-conic-moment.md, section 6.1)：mixed-integer, global and conic are outside."
+   ],
+   "fix": "锥优化的成员意见应写 Ye、Nesterov，只有问题是用最坏情形复杂度来选方法时才加上 Toint。"
+  },
+  {
+   "id": "F-297",
+   "title": "路由表把离散黑盒问题同时派给 Audet 和 Vicente，但 Vicente 的卡片把整数和类别变量列为盲区，DFO 圆桌在这一行也只派 Audet。",
+   "places": [
+    "product/optimization-council/optimization-lead/SKILL.md:24：discrete, multi-objective or crashing ones and solver software get DFO member views (Audet, Vicente; Powell for his codes)",
+    "../../dfo-team/luis-nunes-vicente/SKILL.md:571 (Roundtable Card, Blind spots); ../../dfo-team/dfo-roundtable/SKILL.md:183 (row \"Integer, categorical or mixed variables\": Audet alone)：**Blind spots**: very small budgets, where model-based methods usually lead; integer and categorical variables; global optimality guarantees"
+   ],
+   "fix": "应写成离散（整数、类别）黑盒只找 Audet，多目标或会崩溃的黑盒才找 Audet、Vicente。"
+  },
+  {
+   "id": "F-298",
+   "title": "“最合适成员”规则取理事会座次行里最先列出的成员，用在原始启发式和小幅加速声明上会选出 Achterberg 或 Gleixner，与本文件路由表指定的 Fischetti 冲突。",
+   "places": [
+    "product/optimization-council/optimization-lead/SKILL.md:28：the team's first-listed member in the seating row the question matches best, delegates before the challenger; else the member whose Roundtable Card \"Leads when\" fits it best",
+    "../../milp-team/matteo-fischetti/SKILL.md:494 (Roundtable Card); also SKILL.md:22 (\"primal heuristics, big-M and symmetry, cut loops that tail off, speed-up claims (Fischetti)\"); ../council-roundtable/SKILL.md:345 and 348 list Achterberg and Gleixner first：**Leads when**: a primal heuristic or neighbourhood is proposed, or no incumbent is found;"
+   ],
+   "fix": "规则应先按路由表括号里指定的成员和成员卡片的 Leads when 选人，两者都没有覆盖时才取座次行里最先列出的成员。"
+  },
+  {
+   "id": "F-299",
+   "title": "路由表说 Bixby 回答生产级 LP 或 MIP 代码下一步开发什么，漏掉了他在 MIP 上只有测量和默认设置证据这一限定。",
+   "places": [
+    "product/optimization-council/optimization-lead/SKILL.md:21：what a production LP or MIP code builds next, release and algorithm benchmarks on real models (Bixby)",
+    "../../lp-team/robert-e-bixby/SKILL.md:28 (also :245 \"Choosing what to build next (LP; MIP as measurement)\" and :453, Roundtable Card)：**Domain fit**: builders and benchmarkers of production LP solvers; for MIP, measurement and default decisions only."
+   ],
+   "fix": "应写成 Bixby 回答 LP 代码下一步开发什么，MIP 方面只回答版本测量和某个功能是否设为默认，MIP 组件开发归 MILP Team。"
+  },
+  {
+   "id": "F-300",
+   "title": "第 5 步的核对要求答案里每条建议都出自团队答案、追问或复核，这会退回回答标准第 5 点要求加入的团队之外的关键手段。",
+   "places": [
+    "product/optimization-council/optimization-lead/SKILL.md:315：Every recommendation, setting and number in it is in a team answer, a follow-up or the review",
+    "SKILL.md:68 (Answer Standard, point 5); the synthesis brief at SKILL.md:237-238 has the same unqualified sentence：When the model, solver or bound most likely to meet the user's target lies outside every team answer, the answer includes it with its published evidence (checked with a tool and cited)"
+   ],
+   "fix": "核对步骤和综合任务书都应加上例外：经工具核实、有发表证据并附判定试验的团队外手段可以写入答案，并在参考文献里标明来自团队之外。"
+  },
+  {
+   "id": "F-301",
+   "title": "复核任务书把 C5 的限制写成适用于一切求解器内部，漏掉了“商业”二字，而 C5 更正的恰恰是他的团队自 2009 年起也自建算法。",
+   "places": [
+    "product/optimization-council/optimization-lead/SKILL.md:209：on solver internals your lens transfers only to models and bounds (C5), so judge only the sign-off",
+    "../dimitris-bertsimas/SKILL.md:80 (also :497; SKILL.md:339; ../dimitris-bertsimas/references/research/09-evidence-ledger.md:1570 and :1781, C5, card S040 pp. 2, 6, 10)：not to the internals of commercial solvers (C5)."
+   ],
+   "fix": "应写成在商业求解器内部他的视角只适用于模型和界，为离开求解器类别的模型定制的算法仍在他的证据之内。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "8e9568d27d",
+ "candidate": "92d42218cb",
+ "salt": "950a5df83fae7f03",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

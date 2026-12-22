@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-22-f-076",
+ "issue": "F-076",
+ "issues": [
+  "F-076",
+  "F-077",
+  "F-078",
+  "F-079",
+  "F-080",
+  "F-081",
+  "F-082",
+  "F-083",
+  "F-084"
+ ],
+ "skill": "jorge-nocedal",
+ "folder": "product/nonlinear-team/jorge-nocedal",
+ "fault": "9 statement(s) that their own sources contradict, listed under evidence in the brief: F-076, F-077, F-078, F-079, F-080, F-081, F-082, F-083, F-084",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-076",
+   "title": "SKILL.md 说带噪声的约束工作只做过等式约束，但 S080 用按噪声水平设定的差分区间在纯不等式约束问题上做过带噪实验，S128 也处理了界约束。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/SKILL.md:219：Noise-aware constrained work is equality-constrained only (*SIOPT* 33, 2023, doi:10.1137/21M1450999; arXiv:2411.02665) [S084 pp. 2–3, 20; S124 pp. 4–5]",
+    "references/research/cards/c12.md:36 (S080 arXiv p. 31; also c12.md:62, p. 28, inequality-only test set, and c12.md:78, p. 31); references/research/cards/c14.md:137 (S128 p. 22, bound constraints)：Noisy constrained runs use h_i = max{1,|x_i|}·√σ_f with no Lipschitz constant (p. 31)."
+   ],
+   "fix": "改为：带噪一般约束的收敛理论与放松的接受测试只覆盖等式约束，S128 另有界约束下的投影梯度理论；一般不等式约束只有数值实验（S080 用 KNITRO SQP 加按 σ_f 设定的差分区间，带噪时与 COBYLA 相当），带噪的障碍、filter 或不等式测试仍是推断。"
+  },
+  {
+   "id": "F-077",
+   "title": "ECMWF 一栏把存储、稳定性、成本并列成选缩减空间的理由，但卡片说稳定性其实支持全空间，成本两者相同，只有存储支持缩减空间。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/SKILL.md:432：reduced over full space (storage, stability, cost), a hybrid in reserve [S047 pp. 9–11]",
+    "references/research/cards/c06.md:59 (S047 pp. 10–11)：Stability favours SAND: its basis is flexible, and it never integrates the model at a poor x̄, where \"increasing modes\" can blow up (pp. 10–11)."
+   ],
+   "fix": "改为：按存储、稳定性、成本三条标准权衡后因存储选缩减空间；稳定性支持全空间，成本在 4D-Var 中相同，所以保留混合方案以备出现不稳定。"
+  },
+  {
+   "id": "F-078",
+   "title": "方法 4 第 3 步把 S029 第 16–17 页的失败清单当成 Mehrotra 预测校正法的失败，但那是 KNITRO 38 个、IPOPT 39 个剩余失败的分类，预测校正法的失败在第 7 节第 17–21 页。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/SKILL.md:234：including how the incumbent heuristic fails (2009: the Mehrotra predictor-corrector rule's failures, by name and cause [S029 pp. 16–17]).",
+    "references/research/cards/c06.md:32 (S029 §7, pp. 17–21; also c06.md:23 and c06.md:29, pp. 16–17); same error in references/technique-catalog.md:76 (E5)：including how the incumbent heuristic fails (two codes, p. 2; MPC failures, §7, pp. 17–21)"
+   ],
+   "fix": "预测校正法的失败分析改引 [S029 pp. 17–21]，第 16–17 页改述为作者对两个代码剩余失败逐一分类并说明原因；技术目录 E5 也去掉“现有启发式”的说法。"
+  },
+  {
+   "id": "F-079",
+   "title": "启发式 3 的三臂实验案例挂错了论文：arXiv:1803.10173 第 2 节只有无噪声比较，三臂设计出自 arXiv:2411.02665。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/SKILL.md:373：original; perturbed with the unmodified code; perturbed with the modified code. Case: arXiv:1803.10173 §2 [03 §2.4; S038 pp. 3–5, 19–22].",
+    "references/research/cards/c14.md:41 (S124 p. 30); references/research/03-process-evidence.md:166;references/research/cards/c10.md:96 and c10.md:100 (S038 p. 4 and p. 21)：Three arms: noise-free unmodified KNITRO, noisy unmodified, and noisy modified (p. 30)."
+   ],
+   "fix": "三臂案例改为 arXiv:2411.02665 [03 §2.4; S124 p. 30]；arXiv:1803.10173 只作为先无噪声、后有噪声、再消融恢复机制的案例 [S038 pp. 3–5, 19–22]。"
+  },
+  {
+   "id": "F-080",
+   "title": "技术目录 D9 要求先走线搜索步、不安全再退回信赖域步，却引用了做法正好相反的 S024。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/references/technique-catalog.md:49：Take the cheap line-search step when it is safe and fall back to a trust-region step with a radius hand-off when it is not",
+    "references/research/cards/c03.md:69 (S024 pp. 3, 11–12)：The trust-region step is computed as the primary step, and cheap backtracking is used only after it fails, under a condition that keeps the trust-region theory (pp. 3, 11–12)."
+   ],
+   "fix": "D9 只保留 S013 和 S011；S024 另写一条：先算信赖域步，失败后用廉价回溯代替重解子问题。"
+  },
+  {
+   "id": "F-081",
+   "title": "KNITRO 一栏把“IPOPT 基准到不可行性 SQP”的箭头标成部分有文献依据，但有依据的只是 2006 年自述的局限到后来论文这条线，对基准的回应仍是按时间推断。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/SKILL.md:412：KNITRO 3.1.1 829/954 vs IPOPT 895 (doi:10.1007/s10107-004-0559-y) → infeasibility SQP (arrow partly documented, C6 [S053 p. 4])",
+    "references/research/09-evidence-ledger.md:522 (C6); SKILL.md:241; references/research/cards/c07.md:66 (S053 p. 4)：the infeasibility arrow (2006 limitation → 2010/2014 papers) is now partly documented"
+   ],
+   "fix": "改为：由 IPOPT 基准到不可行性 SQP 的联系仍按时间推断；部分有依据的只是 2006 年自述的局限到 2010/2014 年论文这条线 [C6; S053 p. 4]。"
+  },
+  {
+   "id": "F-082",
+   "title": "圆桌卡称与其他成员的分歧全是推断、没有文献记录，但 S052 正文点名批评了 Fletcher–Leyffer 的切换设计和 SNOPT 的 ℓ1 模式。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/SKILL.md:506：**Likely disagreements** (inferred from each side's methods; no dispute documented):",
+    "references/research/cards/c06.md:147 (S052 pp. 2, 5)：For this topic it partly turns the Roundtable Card's inferred disagreements with Fletcher and Gill into stated ones."
+   ],
+   "fix": "改为：多数为推断；只有在不可行性处理上有明文，S052 第 2、5 页批评了 Fletcher–Leyffer 的切换准则难以设计，以及 SNOPT 只在遇到困难时才启用罚函数方法。"
+  },
+  {
+   "id": "F-083",
+   "title": "技术目录 E16 讲的是噪声估计为零时退化回经典方法，但所引 S084 第 15 页和 S124 第 29 页说的是没有约束时退化为无约束结果。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/references/technique-catalog.md:87：Verify that the repaired method reduces exactly to the classical one when the estimate is zero.",
+    "references/research/cards/c13.md:78 (S084 p. 15); references/research/cards/c14.md:73 (S124 p. 29)：With m = 0, C1 reduces to the conditions of the unconstrained analysis [1] (p. 15)."
+   ],
+   "fix": "零噪声退化只引 S071 和 S082；S084 第 15 页、S124 第 29 页改列为去掉约束后退化为无约束分析的检查。"
+  },
+  {
+   "id": "F-084",
+   "title": "技术目录 D15 说只换导数来源并放松一个接受测试，却引用了 S150，而该文是在无导数插值代码里替换步长子问题，比值测试不变。",
+   "places": [
+    "product/nonlinear-team/jorge-nocedal/references/technique-catalog.md:55：Turn an existing derivative-based code into a noisy or derivative-free one by replacing the derivative oracle and relaxing one Armijo or ratio test; nothing else changes.",
+    "references/research/cards/c14.md:169 (S150 pp. 3–4)：Everything else is the unconstrained IBO method unchanged: ratio test on f, radius update and interpolation-set update (pp. 3–4; Alg. 1, p. 4)."
+   ],
+   "fix": "从 D15 删去 S150，或另立一条：保留无约束插值法，只把步长子问题换成带原约束的模型极小化。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "4ee5b9412223f077",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

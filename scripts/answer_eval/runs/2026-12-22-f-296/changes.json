@@ -1,0 +1,28 @@
+[
+ {
+  "id": "6dfea6272a",
+  "text": "| NLP Team (folder `nonlinear-team`) | continuous, conic and robust nonlinear: first- and second-order methods, KKT systems, trust region, interior point, SQP, stochastic …",
+  "where": "SKILL.md:23",
+  "lost": {
+   "words": [
+    "toint"
+   ]
+  },
+  "now": "| NLP Team (folder `nonlinear-team`) | continuous, conic and robust nonlinear: first- and second-order methods, KKT systems, trust region, interior point, SQP, stochastic gradient | `nlp-team`, the corpus team skill (closed corpus, corpus IDs), for smooth NLP; robust (DRO included) and conic questions, outside its corpus, get NLP member views (robust: Curtis, Wächter, Ye; conic: Ye, Nesterov) | `nonlinear-roundtable`: 11 members, convened by the Nocedal lens, who sits with 3 members by default | Curtis, Nocedal, Wright, Ye, Wächter, Gill, Toint, Gould, Fletcher, Nesterov, Robinson |",
+  "reason": "wrong",
+  "evidence": "../../nonlinear-team/philippe-l-toint/SKILL.md:426: conic problems are outside his skill"
+ },
+ {
+  "id": "aab4b5e84a",
+  "text": "| LP Team | LP engines: dual simplex implementation and performance, parallel simplex (Huangfu); simplex defaults chosen by model statistics (crash, sifting, pricing), wr …",
+  "where": "SKILL.md:21",
+  "lost": {
+   "qualifier": [
+    "or"
+   ]
+  },
+  "now": "| LP Team | LP engines: dual simplex implementation and performance, parallel simplex (Huangfu); simplex defaults chosen by model statistics (crash, sifting, pricing), wrong or slow simplex answers debugged from the instance up (Forrest); what a production LP code builds next, release and algorithm benchmarks on real models, and for MIP only measurement and default decisions (Bixby). Lu covers first-order LP with restarted PDHG on CPUs and GPUs (PDLP, cuPDLP). Galabova covers LP presolve and postsolve, crash and open-source LP solver engineering in HiGHS. LP interior-point (barrier) internals go to NLP member views (Ye, Wright). General crossover implementation goes to a basis-recovery specialist | no team skill yet: its corpus (`teams/lp-team`) is not distilled into a skill. Its members, `qi-huangfu`, `john-j-h-forrest`, `robert-e-bixby`, `haihao-lu` and `ivet-galabova`, answer, each labelled a member view | `lp-roundtable`: 5 members, 3 seated by default (2 leads and 1 challenger where the cards support all three seats) | Huangfu, Forrest, Bixby, Lu, Galabova |",
+  "reason": "wrong",
+  "evidence": "../../lp-team/robert-e-bixby/SKILL.md:28: for MIP, measurement and default decisions only"
+ }
+]

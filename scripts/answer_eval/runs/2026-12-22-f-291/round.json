@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-22-f-291",
+ "issue": "F-291",
+ "issues": [
+  "F-291",
+  "F-292",
+  "F-293",
+  "F-294",
+  "F-295"
+ ],
+ "skill": "nlp-team",
+ "folder": "teams/nlp-team",
+ "fault": "5 statement(s) that their own sources contradict, listed under evidence in the brief: F-291, F-292, F-293, F-294, F-295",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-291",
+   "title": "把「L 必须已知」当作 Nesterov 1983 结果的假设是错的，原文自带回溯步长搜索，不需要预先知道 L。",
+   "places": [
+    "teams/nlp-team/SKILL.md:121：只对目标间隙、非下降法、**L 已知** | 凸、L-光滑(L 已知)、精确梯度；不含强凸参数化 | cited [NLP-S1]",
+    "../../product/nonlinear-team/yurii-nesterov/references/research/01-publications.md:106（全文读过俄文原文，细节见同文件:189，原文 p. 543）；本队条目来源 nesterov-1983-accelerated-gradient.md 自标 verified: false，未读 PDF：1983: the step-size search starts from the previous a_{k−1}, so L need not be known, at the cost of at most O(log₂ L) halvings."
+   ],
+   "fix": "应改为：1983 原文用从上一步 a_{k−1} 开始的回溯搜索，L 可以未知，04-results.md:13-15 同改；「L 须已知且不能低估」只适用于固定步长 1/L 的无线搜索版，SKILL.md:92-93、:142，03-heuristics.md:27-28 与 05-failure-modes.md:23 要写明这一点，且不再把它记在 1983 原文名下。"
+  },
+  {
+   "id": "F-292",
+   "title": "随机 Armijo 线搜索的条件只写了「高概率精度」，漏掉了原文对函数值估计另加的方差（期望型）条件。",
+   "places": [
+    "teams/nlp-team/SKILL.md:132：随机 Armijo 线搜索：估计以固定高概率、动态精度可得 → 期望复杂度匹配一阶方法，凸/强凸达确定性 GD 速率 | 高概率精度 oracle（概率下界与调整机制查原文）",
+    "../../product/dfo-team/katya-scheinberg/references/research/cards/c04.md:126（S015 = arXiv:1807.07994，pp. 5, 14；另见 :115 Assumption 2.4(iii) p. 5，:116 pp. 6, 19）：function-estimate failures are *not* arbitrary. They are controlled through a variance condition, \"the key reason for Assumption 2.4(iii)\" (pp. 5, 14)."
+   ],
+   "fix": "应写明：除梯度与函数值估计各以足够高概率达到动态精度外，函数值估计还须满足随步长收紧的方差界（仅当函数值以概率 1 准确时可免），凸情形还要求有界区域；SKILL.md:109-112、04-results.md:104-108 与 researchers/katya-scheinberg.md:28-29、33-35 同改。"
+  },
+  {
+   "id": "F-293",
+   "title": "诚实边界称 verified-local 的四条文献都是带 URL、可直接引用的 momentum 文献，但其中的 S1（Nesterov 1983）没有 URL，且自标未核实。",
+   "places": [
+    "teams/nlp-team/SKILL.md:166：verified-local 四条 momentum 文献带 URL 可直接引用。",
+    "01-canon.md:12：完整机器区：问题设定/假设/机制/主结果/局限，**该条目自标 verified: false，常数标注 unanchored**"
+   ],
+   "fix": "应改为：只有 S2、S3、S4 三条带 URL 可直接引用；S1 的本地条目自标 verified: false，写进论文前须核对原文，SKILL.md:173 的「URL 见语料」也应把 S1 排除。"
+  },
+  {
+   "id": "F-294",
+   "title": "H1 把 L-BFGS 限定推荐给中小规模问题，而它所引的 Liu–Nocedal 1989 是面向大规模优化的方法。",
+   "places": [
+    "teams/nlp-team/SKILL.md:86：光滑无约束中小规模 → L-BFGS 默认强基线 [NLP-S10, S5]",
+    "01-canon.md:26；另见 ../../product/nonlinear-team/jorge-nocedal/references/research/cards/c4-01.md:14（S002，题为 On the limited memory BFGS method for large scale optimization，试验维数 49 至 10000，p. 6）与同目录 c01.md:102（n 大，p. 2）：| NLP-S10 | Liu & Nocedal (1989), L-BFGS, Math. Programming | 大规模拟牛顿 |"
+   ],
+   "fix": "应改为：L-BFGS 是光滑无约束、梯度可得时的默认基线，尤其适合存不下稠密 Hessian 近似的大规模确定性问题，不应限定为中小规模；03-heuristics.md:7 同改。"
+  },
+  {
+   "id": "F-295",
+   "title": "一般凸情形 SGD 的 O(1/√k) 速率挂在 Bottou–Curtis–Nocedal 名下，但该综述的收敛率结果只针对强凸情形陈述。",
+   "places": [
+    "teams/nlp-team/SKILL.md:128：SGD：凸 O(1/√k)、强凸 O(1/k) 量级期望间隙；常步长到噪声球 | 无偏、方差有界、Robbins-Monro 步长 | cited [NLP-S15, S16]",
+    "../../product/nonlinear-team/frank-e-curtis/references/research/cards/c13.md:33（S001 = SIAM Review 2018，Inset 4.2, p. 25；固定步长到噪声底为强凸的 Theorem 4.6, pp. 26-27，见 :41）：convexity results are stated only for the strongly convex case, for three reasons: regularized models in practice, local strong convexity near minimizers, and extensions available elsewhere"
+   ],
+   "fix": "应改为：S16 支撑强凸的 O(1/k) 与强凸、固定步长下目标间隙收敛到噪声底；一般凸的 O(1/√k) 需另找出处并标为待核对，04-results.md:68-71 同改。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "4c5d252553ba5aa2",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

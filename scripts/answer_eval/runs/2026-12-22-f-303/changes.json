@@ -1,0 +1,62 @@
+[
+ {
+  "id": "fa01ade233",
+  "text": "」→ 前半应命中 [DFO-R1]：两点估计相对随机梯度至多 √d 因子、单点高斯平滑 O(n) 级因子、有信息论 下界证 sharp [DFO-S21, S20]，精确常数查原文；",
+  "where": "00-charter.md:46",
+  "lost": {
+   "source key": [
+    "S20"
+   ]
+  },
+  "now": "」→ 前半应命中 [DFO-R1]：两次评估用同一个随机样本时，两点估计的收敛速率相对随机梯度至多 √d 因子，有信息论下界证 sharp； 每个样本只评估一次时因子至少是 d，这只是下界 [DFO-S21]；高斯平滑 [DFO-S20] 每步也是两次评估，它的 O(n) 是迭代数的倍数，不能当作单点的代价，精确常数查原文；",
+  "reason": "wrong",
+  "evidence": "The probe expected 'single-point Gaussian smoothing, O(n)'. DFO-S20 p. 10 eq. (30) and p. 18 eq. (49) use two function values per step, and DFO-S21 (arXiv:1312.2139v2) p. 7 lists the same method under two function evaluations. The key DFO-S20 is kept, now beside what that source says. The bound that makes a rate sharp belongs to DFO-S21 (Propositions 1 and 2, pp. 11-12) and covers the two-point rates; for one evaluation per sample that paper proves a lower bound only (Proposition 3, p. 12) and leaves the optimal complexity open (p. 25)."
+ },
+ {
+  "id": "0a48cbf22a",
+  "text": "| 随机 zeroth-order | 随机方向上的差分估计梯度，接入一阶方法框架 | Kiefer-Wolfowitz [DFO-S18]、SPSA [DFO-S19]、Nesterov-Spokoiny [DFO-S20]、Ghadimi-Lan [DFO-S4]、Duchi（两点估计+下界，见 researchers/john-du …",
+  "where": "02-schools.md:9",
+  "lost": {
+   "source key": [
+    "S23"
+   ]
+  },
+  "now": "| 随机 zeroth-order | 随机方向上的差分估计梯度，接入一阶方法框架 | Kiefer-Wolfowitz [DFO-S18]、SPSA [DFO-S19]、Nesterov-Spokoiny [DFO-S20]、Ghadimi-Lan [DFO-S4]、Duchi（两点估计+下界，见 researchers/john-duchi.md）[DFO-S21]（他的随机平滑 [DFO-S23] 查询随机次梯度，是一阶随机方法，不算零阶速率）、SMTP [DFO-S5] | oracle 复杂度（含维度因子）；Duchi 支线强调上界必配信息论下界 |",
+  "reason": "wrong",
+  "evidence": "DFO-S23 no longer backs 'two-point estimates plus lower bound' in the zeroth-order row: its oracle returns an unbiased estimate of a (sub)gradient (arXiv:1103.4296v2 p. 2) and the algorithm samples subgradients at perturbed points (p. 4 eq. (6)). The key stays in the row with that remark."
+ },
+ {
+  "id": "a2ef59f7d6",
+  "text": "| 随机 zeroth-order | 随机方向差分 + 一阶框架 | KW [DFO-S18]、SPSA [DFO-S19]、Nesterov-Spokoiny [DFO-S20]、Ghadimi-Lan [DFO-S4]、Duchi（两点+下界）[DFO-S21, S23]、SMTP [DFO-S5] | oracle 复杂度（含维度 …",
+  "where": "SKILL.md:68",
+  "lost": {
+   "source key": [
+    "S23"
+   ]
+  },
+  "now": "| 随机 zeroth-order | 随机方向差分 + 一阶框架 | KW [DFO-S18]、SPSA [DFO-S19]、Nesterov-Spokoiny [DFO-S20]、Ghadimi-Lan [DFO-S4]、Duchi（两点+下界）[DFO-S21]（他的随机平滑 [DFO-S23] 查询随机次梯度，是一阶随机方法，不算零阶速率）、SMTP [DFO-S5] | oracle 复杂度（含维度因子）；Duchi 支线：上界必配下界 |",
+  "reason": "wrong",
+  "evidence": "Same correction as in 02-schools.md: DFO-S23 queries stochastic subgradients (arXiv:1103.4296v2 p. 2; p. 4 eq. (6)), so it is not a two-point zeroth-order result. The key stays in the row with that remark."
+ },
+ {
+  "id": "e9604911c9",
+  "text": "结论：zeroth-order 梯度估计把一阶复杂度乘上一个维度因子——高斯平滑 单点路线是 O(n) 级因子；",
+  "where": "04-results.md:7",
+  "lost": {
+   "words": [
+    "阶 复 杂",
+    "乘 上 一 个",
+    "路 线 是",
+    "级 因 子"
+   ]
+  },
+  "now": "结论：zeroth-order 梯度估计要付一个维度因子（n、d 都指维度），两种口径不能直接比大小。 按到 ε 精度的迭代数计：高斯平滑（每步取两次函数值作差，不是单点）在光滑凸问题上至多是 梯度法的 O(n) 倍 [DFO-S20]。",
+  "reason": "wrong",
+  "evidence": "Two parts contradicted. 'Single-point': DFO-S20 (Nesterov-Spokoiny, online-first version, DOI 10.1007/s10208-015-9296-2) p. 10 eq. (30) defines the oracle as a difference of two function values, and p. 4 contrasts it with the one-value form of earlier work. 'Multiplies the complexity' for both factors: DFO-S20 p. 1 counts iterations (at most n times more), while DFO-S21 (arXiv:1312.2139v2) p. 1 and p. 8 give a square-root-of-d factor in the convergence rate, d times the iterations. The dimension cost itself is still stated in the new sentence."
+ },
+ {
+  "id": "dd36b8e528",
+  "reason": "superseded",
+  "evidence": "git log -1 -- teams/dfo-team: the corpus was last changed in 690f5d2; the date and the old commit stay in the honest boundary"
+ }
+]

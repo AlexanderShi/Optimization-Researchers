@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-22-f-267",
+ "issue": "F-267",
+ "issues": [
+  "F-267",
+  "F-268",
+  "F-269",
+  "F-270",
+  "F-271",
+  "F-272",
+  "F-273"
+ ],
+ "skill": "andreas-wachter",
+ "folder": "product/nonlinear-team/andreas-wachter",
+ "fault": "7 statement(s) that their own sources contradict, listed under evidence in the brief: F-267, F-268, F-269, F-270, F-271, F-272, F-273",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-267",
+   "title": "工作流 C 的检查点说让库测试变差的变体一律注释掉，但他本人把让库测试变差的初始点均衡化缩放保留成了用户可选项。",
+   "places": [
+    "product/nonlinear-team/andreas-wachter/SKILL.md:268：a variant that worsens library results is commented out with its verdict, not silently deleted.",
+    "SKILL.md:177、SKILL.md:183、SKILL.md:87；references/research/03-process-evidence.md:90；原文 RC 23149 §3.8, p. 19：the overall performance on the considered test set became worse. Nevertheless, these procedures are available to users of our implementation as options."
+   ],
+   "fix": "应写成：让库测试变差的变体不得成为默认，可以保留为带说明的非默认选项，或连同结论注释掉，但不能悄悄删除（与 SKILL.md:87 的停止规则一致）。"
+  },
+  {
+   "id": "F-268",
+   "title": "启发式 2 把他批评 MC19 自动缩放的话当成对 Ipopt 默认缩放的批评，并据此断言言行不一，而默认的是另一种保守的梯度缩放。",
+   "places": [
+    "product/nonlinear-team/andreas-wachter/SKILL.md:302：automatic scaling is \"a heuristic that often doesn't do a good job\" (list, 2005-09-25), yet it stays Ipopt's default.",
+    "references/research/03-process-evidence.md:132（另见 references/research/03-process-evidence.md:90）；原文 RC 23149 §3.8 p. 19 与 p. 25（默认缩放解出 895 题，关闭后 872 题）；列表帖 2005-09-25（说的是 ISCALE=3，即 MC19/MC29/MC30）：on MC19 automatic scaling: \"But that is a heuristic that often doesn't do a good job."
+   ],
+   "fix": "应写明这句话说的是 MC19 自动缩放（ISCALE=3），它不是默认；默认的是按初始点梯度只缩小不放大的保守缩放，RC 23149 报告它提高了稳健性和效率，这里的言行不一判断应删去。"
+  },
+  {
+   "id": "F-269",
+   "title": "启发式 9 的热启动参数丢掉了只用于第一次求解之后各次迭代的条件，照做会把很小的初始障碍参数用在冷启动上。",
+   "places": [
+    "product/nonlinear-team/andreas-wachter/SKILL.md:309：lower μ₀ to about 1e-5 and bound_push and bound_frac to about 1e-6 (Peña-Ordieres thesis, p. 124)",
+    "references/research/04-mentorship.md:226（Peña-Ordieres 论文 p. 124）：For all iterations of Algorithm 5 after the first, we set Ipopt's parameters to tol = 10−8, mu init = 10−5, bound frac = 10−6, and bound push = 10−6."
+   ],
+   "fix": "应写明第一个问题不用这组设置，从第二个问题起、以上一次的解为起点时才把 μ₀ 降到约 1e-5、bound_push 和 bound_frac 降到约 1e-6。"
+  },
+  {
+   "id": "F-270",
+   "title": "启发式 1 说只要能得到二阶导数就提供精确 Hessian，漏掉了他明说的 Hessian 稠密时除外的条件。",
+   "places": [
+    "product/nonlinear-team/andreas-wachter/SKILL.md:301：**If** second derivatives can be had, **then** supply exact Hessians and keep L-BFGS as a labelled fallback",
+    "SKILL.md:349；references/research/02-methodology.md:142（列表帖 2004-12-27，标为 Stated exception）：I would always recommend to use second derivative information if available, and if the Hessian matrix is not dense."
+   ],
+   "fix": "应写成：能得到二阶导数且 Hessian 不稠密时提供精确 Hessian；Hessian 稠密时他的这条建议不适用，是否改用 L-BFGS 要另行比较。"
+  },
+  {
+   "id": "F-271",
+   "title": "方法 3 第 5 步把自适应 μ 列为吸收的对手想法，但它出自他自己合著的论文，早期代码也是他自己提交的。",
+   "places": [
+    "product/nonlinear-team/andreas-wachter/SKILL.md:185（references/research/05-peer-critique.md:177 有同样的归类）：**Absorb rival ideas as options, off by default**: the Chiang–Zavala inertia-free test (`neg_curv_test_tol` = 0; DOI 10.1007/s10589-015-9820-y), adaptive μ.",
+    "SKILL.md:378、SKILL.md:188；references/research/05-peer-critique.md:113；references/research/03-process-evidence.md:69：The critique comes from his own co-authored paper."
+   ],
+   "fix": "对手想法的例子应只留 Chiang–Zavala 的无惯性检验，自适应 μ 应改述为他与 Nocedal、Waltz 合著、但没有设为默认的改进。"
+  },
+  {
+   "id": "F-272",
+   "title": "同行批评笔记说 Gurobi 非线性障碍法的全局化机制没有公开描述，但公开的 13.0 幻灯片写明了用不带滤子的简单线搜索。",
+   "places": [
+    "product/nonlinear-team/andreas-wachter/references/research/05-peer-critique.md:262（同一说法见 references/research/05-peer-critique.md:214）：one WebSearch found no public description of its globalization (filter or merit), so whether his 2026 production work keeps or drops the filter is unknown.",
+    "references/research/03-process-evidence.md:195；references/research/06-trajectory.md:163；SKILL.md:377：The slide \"NL Barrier – 13.0 Improvements\" lists \"Feasibility Relaxation (feas relax)\", \"Simple line search (without filter)\""
+   ],
+   "fix": "应写成：2025-11-25 的公开幻灯片列出了不带滤子的简单线搜索，未知的是采用它的理由和具体接受准则。"
+  },
+  {
+   "id": "F-273",
+   "title": "最新动态说每篇 2026 年论文都有 2022–2025 年的预印本，但同一条列出的 arXiv:2607.16430 是 2026 年 7 月才首发的单版本预印本。",
+   "places": [
+    "product/nonlinear-team/andreas-wachter/SKILL.md:365（references/research/06-trajectory.md:205 有同样的说法）：Each 2026 paper had a 2022–2025 preprint",
+    "references/research/01-publications.md:102；references/research/06-trajectory.md:202；references/research/03-process-evidence.md:156：\"Smoothed Two-Stage Decomposition Algorithm for Solving Large-Scale Transmission and Distribution AC-OPF Problems\", arXiv:2607.16430 (17 Jul 2026)"
+   ],
+   "fix": "应限定为两篇 SIOPT 36(3) 论文此前已有预印本（2024 年 5 月和 2025 年 1 月），并注明 arXiv:2607.16430 是 2026 年 7 月的新预印本。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "f5f9195f60adf66b",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

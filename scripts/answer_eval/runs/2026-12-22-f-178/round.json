@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-22-f-178",
+ "issue": "F-178",
+ "issues": [
+  "F-178",
+  "F-179"
+ ],
+ "skill": "michael-perregaard",
+ "folder": "product/milp-developer-team/michael-perregaard",
+ "fault": "2 statement(s) that their own sources contradict, listed under evidence in the brief: F-178, F-179",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-178",
+   "title": "手册讲 CMB 下界时说质量会随深度变差，但原文说随层数变差的是基于三角分解的 TELI/TGLB，CMB 在各层保持稳定。",
+   "places": [
+    "product/milp-developer-team/michael-perregaard/references/solver-developer-playbook.md:211：Its quality experiment used a separate 100-run sample [D003 TR pp. 11–13]. Quality can deteriorate with depth as the remaining assignment structure changes [D003 TR pp. 11, 14].",
+    "D003 TR p. 11, with p. 14 on the triangle decomposition bounds; references/research/cards/s2-01.md:60 (card D003, D7)：the relative quality is maintained on all levels of the search tree"
+   ],
+   "fix": "应写明：随层数加深而质量下降的是三角分解类下界，尤其是 TELI；CMB 的相对质量在各层保持稳定，而且它的单次计算时间随层数快速下降（D003 TR 第 11、14 页）。"
+  },
+  {
+   "id": "F-179",
+   "title": "卡片把 R001 第 17–18 页的 S1、S2、全空间对比称为“五次迭代对比”，但原文是看完该表结果之后才决定在后续测试中设 5 次迭代上限。",
+   "places": [
+    "product/milp-developer-team/michael-perregaard/references/research/cards/cuts.md:25：The five-iteration comparison drops cuts with basic slack at the end (pp. 17–18).",
+    "R001 p. 18, text directly after Table 5：Since the number of iterations required is almost always less than 5, we choose to impose 5 as an iteration limit"
+   ],
+   "fix": "应写成：表 5 在单个 CGLP 上比较各子空间的迭代割，并删去最终 LP 基本解中松弛变量为基变量的割；5 次迭代上限是根据该表结果为之后的测试设定的。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "95d7b78bfa635641",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

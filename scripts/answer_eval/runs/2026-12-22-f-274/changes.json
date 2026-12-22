@@ -1,0 +1,65 @@
+[
+ {
+  "id": "92aec34e19",
+  "text": "Tie the regularization weight to an online Hölder estimate of the Hessian, as in super-universal Newton (DOI 10.1137/22M1519444), so each modified step carries a global g …",
+  "where": "SKILL.md:161",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:106, :108 and :109 (arXiv 2208.05888v1, https://arxiv.org/abs/2208.05888). Algorithm 2, p. 16, lines 3-8: the weight is multiplied by 4 and the step solved again until a test passes, so the trial increases stay; p. 17: on average one extra oracle call per iteration. Problem (2), p. 8: f is convex, so no guarantee reaches the nonconvex step this sentence was about. The first half of the sentence stays in the new wording."
+ },
+ {
+  "id": "00455fd86f",
+  "text": "Give up monotonicity for rate; restore control by restart.",
+  "where": "SKILL.md:299",
+  "lost": {
+   "words": [
+    "restore control"
+   ]
+  },
+  "now": "Give up monotonicity for rate; restart for the strongly convex rate.",
+  "reason": "wrong",
+  "evidence": "references/research/01-publications.md:189 (Dokl. 269(3), 1983, p. 545, https://www.mathnet.ru/eng/dan46009): the restart modifies the method for strongly convex f with a known constant m and gives the optimal linear rate; the paper does not use it to control the non-monotone steps. Restart against the ripples is O'Donoghue and Candes's, references/research/05-peer-critique.md:69, and the entry now says so."
+ },
+ {
+  "id": "0cbef15c21",
+  "text": "Practice: 5 of 11 solo papers read in full have numerics; none runs another group's method or code (03 §1.1).",
+  "where": "SKILL.md:189",
+  "lost": {
+   "qualifier": [
+    "or"
+   ]
+  },
+  "now": "Practice: 5 of 11 solo papers read in full have numerics; none runs another group's code, and only one runs another author's method: CORE DP 2012/2 times Polyak's subgradient method, in the paper's own implementation (pp. 2, 6, 17; 03 §1.1).",
+  "reason": "wrong",
+  "evidence": "CORE DP 2012/2, https://web.archive.org/web/20170814073133/https://cdn.uclouvain.be/public/Exports%20reddot/core/documents/coredp2012_2web.pdf: method (4.3), which the tables on p. 17 time, is introduced as 'the following optimization scheme [8]' (p. 6), and [8] is Polyak: 'the unconstrained minimization scheme by Polyak [8]' (p. 2). So one of the five papers does run another author's method. That none runs another group's code stays, and the sentence now names the exception (references/research/03-process-evidence.md:59 and :72)."
+ },
+ {
+  "id": "f0fde70fdd",
+  "text": "2 re-derives the 1983 coefficients as the weakest sequence that closes the proof (01 §4A); a former student teaches the same move (Doikov's 2026 lecture notes; 04 K1; med …",
+  "where": "SKILL.md:303",
+  "lost": {
+   "number": [
+    "2"
+   ],
+   "words": [
+    "re derives the",
+    "coefficients as the weakest sequence that closes"
+   ]
+  },
+  "now": "2 (p. 2966) replaces the 1983 recurrence for a_k by the simpler a_k = 1 + k/2, \"since in the proof we need only to ensure a²{k+1} - a²_k ≤ a{k+1}\" (01 §4A); a former student teaches the same move (Doikov's 2026 lecture notes; 04 K1; medium confidence, link inferred).",
+  "reason": "wrong",
+  "evidence": "references/research/01-publications.md:190 (ICM 2010, p. 2966, footnote 2): the footnote replaces the recurrence by a_k = 1 + k/2 because the proof needs only an inequality; it does not derive the 1983 coefficients again and does not call any sequence the weakest. The rest of the sentence, the former student and the confidence mark, is unchanged."
+ },
+ {
+  "id": "2ea2313155",
+  "text": "[practice, P] In DP 2012/2 the only measured comparison isolates one design choice, sparse updating versus standard matrix-vector products, inside the same algorithm (tab …",
+  "where": "references/research/03-process-evidence.md:101",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "[practice, P] In DP 2012/2 the first measured comparison isolates one design choice, sparse updating versus standard matrix-vector products, inside the same algorithm, Polyak's subgradient method (4.3) (pp. 2, 6; tables 7.7–7.8, p. 17).",
+  "reason": "wrong",
+  "evidence": "CORE DP 2012/2, p. 18, tables (7.10) and (7.11), https://web.archive.org/web/20170814073133/https://cdn.uclouvain.be/public/Exports%20reddot/core/documents/coredp2012_2web.pdf: method (6.3) is timed beside method (4.3) on the same problem ('the performance of both methods is quite similar'), so the comparison of p. 17 is not the only measured one. Everything else in the sentence stays."
+ }
+]

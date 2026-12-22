@@ -1,0 +1,83 @@
+{
+ "id": "2026-12-22-f-189",
+ "issue": "F-189",
+ "issues": [
+  "F-189",
+  "F-190",
+  "F-191",
+  "F-192"
+ ],
+ "skill": "nikolaos-v-sahinidis",
+ "folder": "product/minlp-team/nikolaos-v-sahinidis",
+ "fault": "4 statement(s) that their own sources contradict, listed under evidence in the brief: F-189, F-190, F-191, F-192",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-189",
+   "title": "SKILL.md 给的 2013 成功判据公式在最优值为负时比原文文字规则严得多，丢了绝对值，相对容差失效。",
+   "places": [
+    "product/minlp-team/nikolaos-v-sahinidis/SKILL.md:261：a mixed-tolerance test on the median of ten shared starts, f ≤ max(1.01 f*, f* + 0.01), EP5 [S001 p. 21]",
+    "references/research/03-process-evidence.md:210 (Rios & Sahinidis 2013, printed p. 1267 = card S001 p. 21); references/research/cards/c11.md:117 (card S270 p. 8, with the absolute value)：if it returned a solution with an objective function value within 1 % or 0.01 of the global optimum, whichever was larger."
+   ],
+   "fix": "把判据写成 f ≤ f* + max(0.01|f*|, 0.01)，并注明 2013 年论文印出的 max(1.01 f*, f*+0.01) 只在 f* ≥ 0 时与文字规则一致；技术目录 EP5（technique-catalog.md:71）同改。"
+  },
+  {
+   "id": "F-190",
+   "title": "工作流 C 说测试集“只能”按求解器接受、平凡和总超时三种情况过滤，但他组里的消融实验还剔除新组件从不触发的实例，技术目录也把这列为规则。",
+   "places": [
+    "product/minlp-team/nikolaos-v-sahinidis/SKILL.md:383：Use whole public libraries; filter only for solver acceptance, triviality and always-timeout cases, stating the rule",
+    "references/technique-catalog.md:88 (EP22); references/research/03-process-evidence.md:426 (Nohra thesis §2.4); references/research/cards/c06.md:226 (S133 pp. 21–22)：Drop the instances where the feature never fires and those every build solves trivially, and print both counts"
+   ],
+   "fix": "在允许的过滤情形里加上“消融实验中新组件从不触发的实例”，并要求同时报告剔除的数目。"
+  },
+  {
+   "id": "F-191",
+   "title": "反模式表“不公平的计时比较”一行引的那句话其实批评的是把支持集大小固定为真值的准确率实验设计，与计时无关。",
+   "places": [
+    "product/minlp-team/nikolaos-v-sahinidis/SKILL.md:513：| Unfair timing comparisons | \"it somewhat exaggerates the lasso's relative deficiencies\" (2020, co) [02 J3] |",
+    "references/research/02-methodology.md:241-242 (J3, S32 p. 5 on design, pp. 6–7 on timing); references/research/cards/c05.md:81 (S182 pp. 5–6)：On timing: \"However, this appears to be comparing the time needed to find a single cardinality-constrained solution set to the full solution path for glmnet.\""
+   ],
+   "fix": "这一行改引关于计时的那句（单个基数约束解对 glmnet 的整条解路径），或把行名改成“偏向一方的实验设计”。"
+  },
+  {
+   "id": "F-192",
+   "title": "技术目录 EP5 把 2022 年混合整数研究也列为“十个共享起点取中位数”的出处，但该研究每题只用五个起点。",
+   "places": [
+    "product/minlp-team/nikolaos-v-sahinidis/references/technique-catalog.md:71：A mixed-tolerance success test on the median of ten shared starts",
+    "references/research/cards/c06.md:37 (S063 p. 13); references/research/03-process-evidence.md:229：Starting points: every solver gets the same five starting points, drawn uniformly from the box."
+   ],
+   "fix": "给 S063 注明“五个起点”，把“十个”只用于 2013 年研究（S001）和 2026 年的两份报告（S270、S272）。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "b5153ebfb99dd009",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

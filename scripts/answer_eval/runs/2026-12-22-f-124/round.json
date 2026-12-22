@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-22-f-124",
+ "issue": "F-124",
+ "issues": [
+  "F-124",
+  "F-125",
+  "F-126",
+  "F-127",
+  "F-128",
+  "F-129",
+  "F-130",
+  "F-131",
+  "F-132"
+ ],
+ "skill": "samuel-burer",
+ "folder": "product/minlp-team/samuel-burer",
+ "fault": "9 statement(s) that their own sources contradict, listed under evidence in the brief: F-124, F-125, F-126, F-127, F-128, F-129, F-130, F-131, F-132",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-124",
+   "title": "方法4第2步把 Martínez 生成器的筛选写反了：原代码只保留普通 TRS 的 SDP 给出秩一解的情形，SKILL 却写成剔除秩一结果。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:244：add an ellipsoid that cuts off the TRS optimum; reject rank-one SDP runs; idea credited to Wolkowicz",
+    "references/research/03-process-evidence.md:164 (soctrust/martinez.m); also references/research/cards/c05.md:98 (S012 preprint p. 23: the 2013 pool is not filtered, the basic SDP solves 92.2% at n = 5)：Solve regular TRS (only considered successful if SDP delivers rank-1 solution, which is on the boundary)"
+   ],
+   "fix": "应写：先解普通 TRS，只有当 SDP 给出位于球面上的秩一解时才保留，再加一个切掉该最优解的椭球；2013 年的 TTRS 实例池本身没有剔除基础 SDP 已解出的实例。"
+  },
+  {
+   "id": "F-125",
+   "title": "方法1停止规则丢掉了 Bao 等人的比较对象：慢三个数量级是 DNN 与 Shor 加部分 RLT 两者相对于较弱的 SDP 松弛，不是 DNN 相对于 Shor 加部分 RLT，而且较弱松弛的界并不相当。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:168 (same at SKILL.md:542)：Bao, Sahinidis & Tawarmalani found DNN equal to Shor plus partial RLT at \"three orders of magnitude more computational time\"",
+    "references/research/05-peer-critique.md:210 (abstract, Math. Program. 129:129-157, 2011)：the two dominant relaxations require three orders of magnitude more computational time than the weaker relaxations, while providing relaxation gaps averaging 3% as opposed to gaps of up to 19%"
+   ],
+   "fix": "应写：DNN 与 Shor 加部分 RLT 等价，两者都比较弱的松弛慢三个数量级，但平均间隙为 3%，而较弱松弛最高达 19%；所以它说明的是强度与代价的取舍，不是便宜松弛能给出同样的界。"
+  },
+  {
+   "id": "F-126",
+   "title": "技术目录的精确性表在 TTRS 的“首次失败”一栏只写了 212 个实例全部解出，但 S065 已给出 slight-lift（beta）松弛在 TTRS 上不精确的实例。",
+   "places": [
+    "product/minlp-team/samuel-burer/references/technique-catalog.md:89：| QP over two general ellipsoids (TTRS) | slight-lift variant | no exactness theorem | empirical: all 212 hard instances of the 2013 set solved |",
+    "references/research/cards/c10.md:24, S065 p. 17; also references/research/03-process-evidence.md:490 (two-dimensional instance)：It then reports an instance on which Burer's own beta relaxation [4] is not exact (relative gap 0.75%), \"To our knowledge ... the first reported\" (p. 17)."
+   ],
+   "fix": "该栏应写：已知不精确，S065 第 17 页给出一个二维 TTRS 反例，相对间隙 0.75%；212 个实例全部解出只是经验结果。"
+  },
+  {
+   "id": "F-127",
+   "title": "方法2停止规则说 kitchen sink 若已等于凸包就没有新东西可发表，但它引用的 S021 的贡献正是证明这一已知松弛对任意 m 精确。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:195 (same rule at SKILL.md:178 and in the Workflow A checkpoint, SKILL.md:321)：If the kitchen sink already gives the hull, there is nothing new to claim.",
+    "references/research/cards/c06.md:17, S021 pp. 3, 7; also references/research/cards/c04.md:47 (S010 Theorem 2, p. 7: PSD ∩ RLT is the hull of the box at n = 2)：The relaxation itself is not new: it is the \"kitchen sink\" with every SOC-RLT and pairwise RLT constraint (p. 3). What is new is an extreme-point argument by induction on m that works for general m"
+   ],
+   "fix": "应写：若数值上 kitchen sink 已等于凸包，就不必再找更强的割；但若该精确性尚无证明，证明它及其成立条件本身就是可发表的结果。"
+  },
+  {
+   "id": "F-128",
+   "title": "方法2停止规则把 m ≥ 3 的球约束列为有认证反例的边界，但同一方法的证据行和卡片都说那里只有数值未解计数，没有精确反例。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:195：stop generalizing at the first dimension with a certified counterexample and publish the boundary",
+    "SKILL.md:184 and references/research/cards/c08.md:25, S049 arXiv pp. 3, 16-17：§3.4 shows only numerically unsolved instances (Tables 2-3, pp. 16-17) and gives no certified counterexample."
+   ],
+   "fix": "应把 m ≥ 3 的球约束从认证反例清单中分出来，写明那里只有数值证据（未解计数与间隙表）；相交割（n = 3）的反例是具体实例，但只有数值认证，也应注明。"
+  },
+  {
+   "id": "F-129",
+   "title": "2003 年低秩论文的解剖表把动态秩笼统列为放弃的路线，方法5停止规则也据此举例，但原文只在 Lovász theta 上不用它，maxcut 和 bisection 上报告的代码 LR5 正是动态秩版本。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:399 (same example at SKILL.md:275)：Dynamic rank, per-constraint penalties; convergence proof deferred to 2005",
+    "references/research/cards/c02.md:16, S001 pp. 8, 14, 20; also references/research/01-publications.md:304 (dropped for the Lovász SDP only) and :300 (the 25.7 s cited one row above is LR5)：It is tested as LR5 on maxcut and bisection and deliberately not used on Lovász theta (pp. 14, 20)."
+   ],
+   "fix": "应写：动态秩只在 Lovász theta 问题上弃用，因为那里无法保证正则性且小秩时收敛差；在可验证正则性的 maxcut 和 bisection 上它就是所报告的 LR5。"
+  },
+  {
+   "id": "F-130",
+   "title": "slight-lift 解剖表把两件事混为一谈：两个后续猜想是在 ballconstraints 仓库里用精确验证推翻的，不是 S065 里靠驻点枚举和 Gurobi 九位数字确认的 TTRS 反例。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:445：two follow-up conjectures refuted by hand-built counterexamples with rational data, certified by stationary-point enumeration and Gurobi to nine digits, no exact rational certificate printed",
+    "references/research/05-peer-critique.md:76 and references/research/03-process-evidence.md:334 (ballconstraints README); references/research/02-methodology.md:297 (\"False\", with exact certificates); references/research/cards/c10.md:16 and :24 (S065 pp. 16-17)：The repository adds a \"self-contained exact verification of two projection counterexamples discovered after the paper\"."
+   ],
+   "fix": "应分开写：仓库对两个投影猜想的反例做了不依赖求解器容差的精确验证；S065 第 16-17 页另外给出 SEP 加 Shor 以及 beta 松弛在 TTRS 上不精确的反例，其中第 16 页的反例由驻点枚举和 Gurobi 确认，只印出小数。"
+  },
+  {
+   "id": "F-131",
+   "title": "张力2称 2025 年 v1 的多项式时间论断为假，但来源只证明那个 SDP 在 n = 4 不紧，n ≥ 4 的复杂度仍未解决。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:516：a false polynomial-time claim (2025 v1)",
+    "references/research/05-peer-critique.md:66 and references/research/cards/c09.md:27, S058 p. 46; SKILL.md:219 already says \"not tractability\"：The complexity of minimizing a submodular quadratic over [0, 1]^n for n [≥] 4 remains open, and settling it will require either a different certificate or a hardness reduction."
+   ],
+   "fix": "应写：v1 中该 SDP 对所有 n 紧的定理是错的，由它推出的多项式时间论断因而失去证明并被撤回；n ≥ 4 是否多项式可解仍是开放问题。"
+  },
+  {
+   "id": "F-132",
+   "title": "SKILL 把 Burer 与 Ye 的 2020 年定理3称为假定理，但更正只说明证明失败并撤回它，没有判定一般随机 QCQP 的结论本身为假。",
+   "places": [
+    "product/minlp-team/samuel-burer/SKILL.md:516 (also SKILL.md:210)：a false Theorem 3 (2020)",
+    "references/research/cards/c3-01.md:24, S061 pp. 1-2：The note does not say whether S019's general-QCQP random claim is false or merely unproved."
+   ],
+   "fix": "应写：定理3的证明不成立，已撤回，并以只适用于对角实例的定理代替；一般情形的结论是未证，不是已被否定。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "e5a029f1647d79fa",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

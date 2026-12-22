@@ -1,0 +1,318 @@
+[
+ {
+  "id": "bc872968dc",
+  "text": "Build a generator from a theorem (2013: Martínez's local-nonglobal TRS minimizers; add an ellipsoid that cuts off the TRS optimum; reject rank-one SDP runs; idea credited …",
+  "where": "SKILL.md:244",
+  "lost": {
+   "words": [
+    "reject",
+    "runs"
+   ]
+  },
+  "now": "Build a generator from a theorem (2013: Martínez's local-nonglobal TRS minimizers; solve the plain TRS and keep the draw only if its SDP gives a rank-one solution on the boundary; add an ellipsoid that cuts off the TRS optimum [S012 preprint p. 18] [03 4.1.3]; idea credited to Wolkowicz).",
+  "reason": "wrong",
+  "evidence": "the generator does the reverse: a draw counts only if the SDP of the plain TRS gives a rank-one solution on the boundary (references/research/03-process-evidence.md:164); S012 preprint p. 18, step 3, saves that global minimizer and step 4 cuts it off"
+ },
+ {
+  "id": "92285b6d93",
+  "text": "Certificates by exact means appear early: an explicit counterexample with rational data in 2010 [S010 p. 8]; in 2009 an inequality whose validity an exact recursive proce …",
+  "where": "SKILL.md:211",
+  "lost": {
+   "source key": [
+    "C2"
+   ],
+   "number": [
+    "2025"
+   ]
+  },
+  "now": "Certificates by exact means appear early: an explicit counterexample with rational data in 2010 [S010 p. 8]; in 2009 an inequality whose validity an exact recursive procedure checks, violated by a rational point checkable by hand [S011 pp. 15-16]; certification in exact rational arithmetic is documented in 2026, in v3 of the submodular paper [S058 pp. 1, 43-44] and in the `ballconstraints` repository [02 Contradiction 8] (C2). ⚠ The TTRS counterexample of the same year rests on decimals plus stationary-point enumeration and a second solver, no exact certificate printed [S065 p. 16]. ⚠ Single-signal declarations also occur, in 2025 a rigorous dual bound against a Gurobi optimum [S024 preprint p. 28; S058 p. 27] (C3).",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3). 'In 2026 ... no exact certificate' held for S065 p. 16 only; references/research/05-peer-critique.md:76 has exact verification in the same year. C2 is still cited in the sentence"
+ },
+ {
+  "id": "0001989090",
+  "text": "| Abandoned paths | Dynamic rank, per-constraint penalties; convergence proof deferred to 2005 [S001 p. 27; S003 pp. 3, 13] |",
+  "where": "SKILL.md:399",
+  "lost": {
+   "source key": [
+    "S003"
+   ]
+  },
+  "now": "| Abandoned paths | Dynamic rank on the Lovász theta SDP only (on maxcut and bisection it is LR5, the code behind the 25.7 s), per-constraint penalties [S001 pp. 14-15, 20-25]; convergence proof deferred to 2005 [S001 p. 27; S003 pp. 3, 13] |",
+  "reason": "wrong",
+  "evidence": "S001 pp. 14-15 leaves dynamic rank out for the Lovász theta SDP only; S001 pp. 20-25 runs it on maxcut and bisection as LR5. The S003 citation for the 2005 proof stands unchanged at the end of the row"
+ },
+ {
+  "id": "6304e65c60",
+  "text": "SKILL.md and note 03 (⚠ on review): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16]; certification in exact arithmetic is documented in …",
+  "where": "references/research/01-publications.md:661",
+  "lost": {
+   "number": [
+    "2025"
+   ],
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "SKILL.md and note 03 (⚠ on review): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16]; certification in exact arithmetic is documented in 2026, in v3 of the submodular paper [S058 pp. 1, 43-44] (corrected 2026-12-22; this line had said 2025).",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3). 'Not first in 2026' therefore falls"
+ },
+ {
+  "id": "99df9a44b5",
+  "text": "| 2021 | Theorem 3 of Burer & Ye wrong; narrowed to diagonal instances; arXiv not updated | Correction; arXiv 1802.02688v2 | [stated-joint / practice, P] |",
+  "where": "references/research/03-process-evidence.md:485",
+  "lost": {
+   "number": [
+    "2021"
+   ]
+  },
+  "now": "| 2021 | The proof of Theorem 3 of Burer & Ye fails; theorem withdrawn and narrowed to diagonal instances, the general claim left unsettled; arXiv not updated | Correction; arXiv 1802.02688v2 | [stated-joint / practice, P] |",
+  "reason": "wrong",
+  "evidence": "S061 pp. 1-2 shows that the proof of Theorem 3 fails and withdraws it; card c3-01 (D8): the note does not say whether the general claim is false. The year 2021 stands in the row"
+ },
+ {
+  "id": "86f94f3326",
+  "text": "Exact certificates (§8 H6 \"from 2026\"): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16] (rational counterexample data in 2010 [S010 p. …",
+  "where": "references/research/06-trajectory.md:291",
+  "lost": {
+   "number": [
+    "2025"
+   ]
+  },
+  "now": "Exact certificates (§8 H6 \"from 2026\"): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16] (rational counterexample data in 2010 [S010 p. 8]); certification in exact arithmetic is documented in 2026, as H6 has it [S058 pp. 1, 43-44]; the TTRS counterexample of the 2026 Lorentz-cone paper is certified by exhaustive stationary-point enumeration and a second solver, not in exact arithmetic [S065 p. 16] (⚠, downgraded from ✗ on review; corrected 2026-12-22, the line had said 2025 and the 2026 counterexamples).",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3)"
+ },
+ {
+  "id": "b141a2b9fa",
+  "text": "Exact certification is older than SKILL.md says (⚠, downgraded from ✗ on review): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16] (rati …",
+  "where": "references/research/08-deep-reading-synthesis.md:51",
+  "lost": {
+   "number": [
+    "2025"
+   ]
+  },
+  "now": "Exact certification is older than SKILL.md says (⚠, downgraded from ✗ on review): an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16] (rational counterexample data in 2010 [S010 p. 8]); certification in exact arithmetic is documented in 2026, in v3 of the submodular paper [S058 pp. 1, 43-44]; the TTRS counterexample of the 2026 Lorentz-cone paper is certified by exhaustive stationary-point enumeration and a second solver, not in exact arithmetic [S065 p. 16] (⚠, downgraded from ✗ on review; corrected 2026-12-22, the line had said 2025 and the 2026 counterexamples).",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3)"
+ },
+ {
+  "id": "b25c9cb828",
+  "text": "| M3 Practice: exact rational certificates dated 2026; Tension 2 contrasts the 2008 floating-point remark [S007 p. 3] with 2026 | Explicit rational counterexample point a …",
+  "where": "references/research/08-deep-reading-synthesis.md:96",
+  "lost": {
+   "number": [
+    "2025",
+    "2025"
+   ]
+  },
+  "now": "| M3 Practice: exact rational certificates dated 2026; Tension 2 contrasts the 2008 floating-point remark [S007 p. 3] with 2026 | Explicit rational counterexample point already in 2009 [S011 pp. 15-16]; exact-arithmetic certificate in v3 of 2026 [S058 pp. 1, 43-44]; the 2026 TTRS counterexample decimals only [S065 p. 16] | ⚠ Date the rational counterexample point to 2009 (with Letchford); exact-arithmetic certification stays at 2026 (corrected 2026-12-22, the row had said 2025) |",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3)"
+ },
+ {
+  "id": "0bb339ad19",
+  "text": "An explicit counterexample with rational data in 2010 [S010 p. 8]; in 2009 an inequality whose validity an exact recursive procedure checks, violated by a rational point …",
+  "where": "references/research/09-evidence-ledger.md:190",
+  "lost": {
+   "number": [
+    "2025"
+   ]
+  },
+  "now": "An explicit counterexample with rational data in 2010 [S010 p. 8]; in 2009 an inequality whose validity an exact recursive procedure checks, violated by a rational point whose value 19/18 is checkable by hand [S011 pp. 15-16] (p. 14 holds only a conjecture credited to Anstreicher); certification in exact rational arithmetic (rational KKT enumeration) is documented in 2026, in v3 of the submodular paper [S058 pp. 1, 43-44], and the `ballconstraints` repository verifies two projection counterexamples exactly in the same year [05 §1.3] (corrected 2026-12-22; this bullet had said 2025).",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3)"
+ },
+ {
+  "id": "a2822831e2",
+  "text": "Tension 2 (computation-led conjectures vs rigour): an explicit rational counterexample point already in 2009 [S011 pp. 15-16], exact rational arithmetic in 2025 [S058 pp. …",
+  "where": "references/research/09-evidence-ledger.md:611",
+  "lost": {
+   "number": [
+    "2025"
+   ]
+  },
+  "now": "Tension 2 (computation-led conjectures vs rigour): an explicit rational counterexample point already in 2009 [S011 pp. 15-16], exact rational arithmetic in 2026 [S058 pp. 1, 43-44] (C2); the 2008 floating-point remark [S007 p. 3]; the withdrawn 2020 theorem [S019 arXiv pp. 15-17; S061 pp. 1-2].",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3)"
+ },
+ {
+  "id": "28c4ca52d1",
+  "text": "C2 ⚠ Method 3 Practice (\"2026 exact rational certificates\") and Tension 2 → an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16] (and ration …",
+  "where": "references/research/09-evidence-ledger.md:633",
+  "lost": {
+   "number": [
+    "2025"
+   ]
+  },
+  "now": "C2 ⚠ Method 3 Practice (\"2026 exact rational certificates\") and Tension 2 → an explicit rational counterexample point already appears in 2009 [S011 pp. 15-16] (and rational counterexample data in 2010 [S010 p. 8]); certification in exact arithmetic is documented in 2026 [S058 pp. 1, 43-44] [05 §1.3]; the TTRS counterexample of the 2026 Lorentz-cone paper is certified by exhaustive stationary-point enumeration and a second solver, not in exact arithmetic [S065 p. 16] (corrected 2026-12-22; this line had said 2025 and the 2026 counterexamples).",
+  "reason": "wrong",
+  "evidence": "S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3)"
+ },
+ {
+  "id": "7678b7fddc",
+  "text": "(b) A hand-built n = 2 instance with a positive gap: r⁺ ≈ -4.0360 vs v = -4, a gap of 0.9% (pp. 16-17, Fig. 1).",
+  "where": "references/research/cards/c05.md:93",
+  "lost": {
+   "words": [
+    "hand built"
+   ]
+  },
+  "now": "(b) An explicit n = 2 instance with a positive gap: r⁺ ≈ -4.0360 vs v = -4, a gap of 0.9% (pp. 16-17, Fig. 1).",
+  "reason": "wrong",
+  "evidence": "S012 preprint pp. 16-17 prints this n = 2 instance (\"Consider n = 2 and ...\") and does not say how it was found; gap, values and pages stay"
+ },
+ {
+  "id": "7b593ab7e4",
+  "text": "Method 3 ✅ evidence: non-exactness for TTRS is shown by a hand-built counterexample with rational data and two independent certifications (enumeration of stationary point …",
+  "where": "references/research/cards/c10.md:32",
+  "lost": {
+   "words": [
+    "hand built"
+   ]
+  },
+  "now": "Method 3 ✅ evidence: non-exactness for TTRS is shown by an explicit counterexample with rational data and two independent certifications (enumeration of stationary points and arc intersections, plus Gurobi to nine digits) (p. 16); a counterexample is also published against the author's own 2025 beta relaxation (p. 17);",
+  "reason": "wrong",
+  "evidence": "S065 p. 16 only says \"consider the instance of TTRS with n = 2, A = diag(a), and rational data\"; how it was found is not stated. Both certifications and the page stay"
+ },
+ {
+  "id": "287dd3d106",
+  "text": "Conjectures later proved (2013 → 2015; 2023 → Kılınç-Karzan & Sun) vs a false Theorem 3 (2020) and a false polynomial-time claim (2025 v1); floating-point concerns \"quite …",
+  "where": "SKILL.md:516",
+  "lost": {
+   "source key": [
+    "S007"
+   ],
+   "number": [
+    "2025"
+   ],
+   "words": [
+    "false",
+    "false"
+   ]
+  },
+  "now": "Conjectures later proved (2013 → 2015; 2023 → Kılınç-Karzan & Sun) vs two stated theorems later withdrawn: Theorem 3 (2020), whose proof fails, the general claim left unsettled [S061 pp. 1-2], and tightness of one SDP for all n (2025 v1), refuted at n = 4, which leaves its polynomial-time claim unproved, not refuted [S058 pp. 14, 46]; floating-point concerns \"quite irrelevant\" (2008) [S007 p. 3] vs certificates by exact means (an explicit rational counterexample point in 2009 with Letchford [S011 p. 16]; exact rational arithmetic again in 2026 [S058 pp. 1, 43-44]; C2).",
+  "reason": "wrong",
+  "evidence": "S061 pp. 1-2: the proof fails, the note does not call the general claim false; S058 p. 46: polynomial-time solvability is open for n >= 4, so neither is false on this evidence; date of the exact certificate: S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3). S007 p. 3 is still cited in the sentence and 2025 still dates v1"
+ },
+ {
+  "id": "48a41219c8",
+  "text": "This fits the 2009–2013 practice that SKILL.md says predates the exact certificates of 2025–26.",
+  "where": "references/research/cards/c04.md:64",
+  "lost": {
+   "number": [
+    "2025",
+    "26"
+   ]
+  },
+  "now": "This fits the 2009–2013 practice that SKILL.md says predates the exact certificates of 2026.",
+  "reason": "wrong",
+  "evidence": "SKILL.md dates exact-arithmetic certification to 2026: S058 p. 1 (the text read is v3, dated 31 Aug 2026) and pp. 43-44 (the exact certificate); references/research/03-process-evidence.md:395 (the counterexample first appears in v3)"
+ },
+ {
+  "id": "047e914833",
+  "text": "That habit produced both his confirmed conjectures and his one retracted theorem.",
+  "where": "references/research/05-peer-critique.md:354",
+  "lost": {
+   "number": [
+    "one"
+   ]
+  },
+  "now": "That habit produced both his confirmed conjectures and the submodular theorem he retracted (§1.2).",
+  "reason": "wrong",
+  "evidence": "the count does not hold: the 2021 correction withdraws Theorem 3 of Burer & Ye too, S061 p. 2 (references/research/05-peer-critique.md:48). The sentence means the submodular theorem named just before it, stated in v1 (references/research/05-peer-critique.md:61) and narrowed in v2 (references/research/05-peer-critique.md:62)"
+ },
+ {
+  "id": "bfc91ae86e",
+  "text": "In between, non-membership and counterexamples are certified numerically only [S010 pp. 9-11; S012 preprint p. 13].",
+  "where": "references/research/08-deep-reading-synthesis.md:51",
+  "lost": {
+   "source key": [
+    "S012"
+   ]
+  },
+  "now": "In between, the non-membership in S010 and the n = 3 gap in S012 are certified numerically only [S010 pp. 9-11; S012 preprint p. 13]; the d = 4, k = 2 counterexample of S048 is exact, rational matrices plus a rank proof [S048 arXiv pp. 39-41] (scope corrected 2026-12-22, the sentence had covered all non-membership results and counterexamples in between).",
+  "reason": "wrong",
+  "evidence": "S048 arXiv pp. 39-41: the d = 4, k = 2 counterexample is given by rational matrices, and Proposition G.1 proves by a rank argument that the point is outside the hull, so 'numerically' does not hold for every counterexample in the interval. It holds for the two cases the sentence cites, S010 p. 11 and S012 preprint p. 13, and both citations stand in the new sentence"
+ },
+ {
+  "id": "c7b5d1120a",
+  "text": "Other non-membership results and counterexamples are certified numerically [S010 pp. 9-11; S012 preprint p. 13].",
+  "where": "references/research/09-evidence-ledger.md:190",
+  "lost": {
+   "source key": [
+    "S012"
+   ]
+  },
+  "now": "Of the other non-membership results and counterexamples, the non-membership in S010 and the n = 3 gap in S012 are certified numerically [S010 pp. 9-11; S012 preprint p. 13]; the d = 4, k = 2 counterexample of S048 is exact, rational matrices plus a rank proof [S048 arXiv pp. 39-41] (scope corrected 2026-12-22, the sentence had said numerically of all of them).",
+  "reason": "wrong",
+  "evidence": "S048 arXiv pp. 39-41: the d = 4, k = 2 counterexample is given by rational matrices, and Proposition G.1 proves by a rank argument that the point is outside the hull, so 'numerically' does not hold for every counterexample in the interval. It holds for the two cases the sentence cites, S010 p. 11 and S012 preprint p. 13, and both citations stand in the new sentence"
+ },
+ {
+  "id": "a9421fa1e0",
+  "text": "| Reception | Kılınç-Karzan & Sun proved both conjectures (DOI 10.1007/s10107-025-02278-1). 2026: two follow-up conjectures refuted by hand-built counterexamples with rat …",
+  "where": "SKILL.md:445",
+  "lost": {
+   "words": [
+    "hand built counterexamples"
+   ]
+  },
+  "now": "| Reception | Kılınç-Karzan & Sun proved both conjectures (DOI 10.1007/s10107-025-02278-1). 2026: two follow-up conjectures about projections of the lifted formulations (not claims of the paper) refuted at n = 2 with exact certificates in his `ballconstraints` repository [02 J2] [05 §1.3]; separately, the paper's TTRS (beta) relaxation shown inexact at n = 2, 0.75% relative gap, on an instance with rational data whose optimum is certified by stationary-point enumeration and Gurobi to nine digits, no exact rational certificate printed [S065 pp. 16-17]; a uint8 overflow means the printed 0.374 s mean time came from mis-scaled instances (no correction registered) |",
+  "reason": "wrong",
+  "evidence": "the row merged two results. The two follow-up conjectures were refuted by exact verification in the ballconstraints repository (references/research/05-peer-critique.md:76, references/research/02-methodology.md:297); the rational data, the enumeration and the nine digits belong to the TTRS instance of S065 pp. 16-17, whose finding the paper does not describe, so hand-built falls"
+ },
+ {
+  "id": "d05a9a15bb",
+  "text": "exactly checked inequality plus a rational violating point (2009); [S065 pp. 12, 16-17]",
+  "where": "SKILL.md:209",
+  "lost": {
+   "number": [
+    "12"
+   ]
+  },
+  "now": "exactly checked inequality plus a rational violating point (2009); [S065 pp. 16-17]",
+  "reason": "wrong",
+  "evidence": "S065 p. 16 prints the instance and p. 17 the failure of the 2025 beta relaxation on it; p. 12 covers the max-distance instances and the relative gap (19) and mentions neither. Page 12 stays cited in Method 3 step 2"
+ },
+ {
+  "id": "9fbebd8183",
+  "text": "\"So we conjecture that the two values are equal when the cuts do not intersect.\" [S012 preprint p. 13], proved with student Yang [S021 pp. 3, 7, 10, 12]; a colleague's co …",
+  "where": "references/research/08-deep-reading-synthesis.md:49",
+  "lost": {
+   "source key": [
+    "S048"
+   ],
+   "number": [
+    "12"
+   ],
+   "words": [
+    "certified",
+    "bounding"
+   ]
+  },
+  "now": "\"So we conjecture that the two values are equal when the cuts do not intersect.\" [S012 preprint p. 13], proved with student Yang [S021 pp. 3, 7, 10, 12]; a colleague's conjecture credited, \"(This result was conjectured to us by Anstreicher [2].)\" [S011 p. 14]; a claim of the 2003 paper narrowed in 2005 [S003 pp. 7, 12]; an explicit counterexample, with an exact rank proof, that the relaxation's feasible set is not the convex hull [S048 arXiv pp. 39-41], and an example showing that its sufficient condition for tightness is not necessary [S048 arXiv pp. 9, 41-42]; a counterexample published against his own 2025 relaxation [S065 pp. 16-17].",
+  "reason": "wrong",
+  "evidence": "S048 arXiv pp. 39-41: the exact d = 4, k = 2 counterexample shows that the feasible set of the SDP is not the convex hull and says nothing about the sufficient condition; pp. 9 and 41-42 give a separate example that the sufficient condition is not necessary (references/research/cards/c08.md:49 keeps the two apart). Both are stated now, with their pages. S065 p. 16 prints the instance and p. 17 the failure of the 2025 beta relaxation on it; p. 12 covers the max-distance instances and the relative gap (19) and mentions neither"
+ },
+ {
+  "id": "e34f46915d",
+  "text": "\"So we conjecture that the two values are equal when the cuts do not intersect.\" [S012 preprint p. 13], proved with student Yang [S021 pp. 3, 7, 10, 12]; a colleague's co …",
+  "where": "references/research/09-evidence-ledger.md:189",
+  "lost": {
+   "source key": [
+    "S048"
+   ],
+   "number": [
+    "17"
+   ],
+   "words": [
+    "certified",
+    "bounding"
+   ]
+  },
+  "now": "\"So we conjecture that the two values are equal when the cuts do not intersect.\" [S012 preprint p. 13], proved with student Yang [S021 pp. 3, 7, 10, 12]; a colleague's conjecture credited, \"(This result was conjectured to us by Anstreicher [2].)\" [S011 p. 14]; a claim of the 2003 paper narrowed in 2005 [S003 pp. 7, 12]; an explicit counterexample, with an exact rank proof, that the relaxation's feasible set is not the convex hull [S048 arXiv pp. 39-41], and an example showing that its sufficient condition for tightness is not necessary [S048 arXiv pp. 9, 41-42]; a counterexample published against his own 2025 relaxation, \"To our knowledge, this is the first reported TTRS instance on which the beta relaxation fails to be exact.\" [S065 p. 17]; on the same instance Shor plus the new SEP constraint is not exact either, \"Although the addition of the SEP constraint to the Shor relaxation solves all of the problems considered above, we have determined that it is not sufficient to give an exact representation for TTRS.\" [S065 p. 16], where solved means a gap of at most 10⁻⁵ to a recovered feasible point [S065 pp. 12, 16]; what fails is named precisely, \"What fails at n ≥ 4 is therefore this particular semidefinite certificate, not necessarily tractability itself.\" [S058 p. 46]; an earlier error credited by name, \"We also would like to mention and give special thanks to Alex Wang who pointed out an error in a previous version of this manuscript and for his discussions on how to correct it.\" [S048 arXiv p. 15].",
+  "reason": "wrong",
+  "evidence": "S048 arXiv pp. 39-41: the exact d = 4, k = 2 counterexample shows that the feasible set of the SDP is not the convex hull and says nothing about the sufficient condition; pp. 9 and 41-42 give a separate example that the sufficient condition is not necessary (references/research/cards/c08.md:49 keeps the two apart). Both are stated now, with their pages. The sentence quoted behind the claim about his 2025 relaxation is about the 2026 paper's own SEP constraint added to Shor, S065 p. 16; the statement on the 2025 (beta) relaxation is on S065 p. 17 and is quoted there now. Pages 12, 16 and 17 are all still cited"
+ }
+]

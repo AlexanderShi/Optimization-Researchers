@@ -1,0 +1,15 @@
+[
+ {
+  "id": "ce27f97451",
+  "text": "Lübbecke: automatic Dantzig–Wolfe decomposition as in GCG, excellent on some classes, useless on others, stays out of Gurobi's defaults; users supply the partition (his 2 …",
+  "where": "SKILL.md:70",
+  "lost": {
+   "words": [
+    "stays out"
+   ]
+  },
+  "now": "Lübbecke: automatic Dantzig–Wolfe decomposition as in GCG, excellent on some classes, useless on others; Achterberg did not yet know how to get it into a solver's defaults. Gurobi instead lets users supply the partition, which in his view they may already know in most cases, and a heuristic exploits it (his 2023 interview, captions, https://www.youtube.com/watch?v=8bhIW27vCUQ) [T002 1:01:25–1:02:18]; only heuristics use it (Gurobi 9.1 webinar, 2020, captions) [T005 25:39–27:43], so it is not the input to this decomposition.",
+  "reason": "wrong",
+  "evidence": "[T002 1:01:25–1:02:18], card t3-04 (references/research/cards/t3-04.md:52 and references/research/cards/t3-04.md:70): he leaves open how automatic decomposition could be put into a solver's default settings. Neither the card nor the captions outside the sealed answer report a decision to keep it out of Gurobi's defaults. The rest of the old sentence stands: in Gurobi's approach users supply the partition. The new wording adds what it is used for, a heuristic (references/research/cards/t3-04.md:39), and that only heuristics use it ([T005 25:39–27:43], references/research/cards/t3-02.md:47), so it is not the input to this decomposition."
+ }
+]

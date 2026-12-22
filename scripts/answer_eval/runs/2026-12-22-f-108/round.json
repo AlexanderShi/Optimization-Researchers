@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-22-f-108",
+ "issue": "F-108",
+ "issues": [
+  "F-108",
+  "F-109",
+  "F-110",
+  "F-111",
+  "F-112",
+  "F-113",
+  "F-114",
+  "F-115"
+ ],
+ "skill": "frank-e-curtis",
+ "folder": "product/nonlinear-team/frank-e-curtis",
+ "fault": "8 statement(s) that their own sources contradict, listed under evidence in the brief: F-108, F-109, F-110, F-111, F-112, F-113, F-114, F-115",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-108",
+   "title": "方法4第3步说相对最小化剖面按“对手的预算”切片，而S004的预算取自作者自己的方法BFGS-SQP，按更快对手的预算画的图在论文里只有文字概括。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/SKILL.md:217：relative minimization profiles at the rivals' budgets [S004 pp. 19–22]",
+    "references/research/cards/c10.md:168 (card S004 p. 24; also c10.md:154 pp. 19–22 and c10.md:169 p. 26); references/research/09-evidence-ledger.md:243：Budgets: per-problem budgets come from BFGS-SQP's time, with β ∈ {1, 5, 10, ∞}."
+   ],
+   "fix": "应改为：按自己方法的逐题耗时乘以β切片（β=1、5、10、∞），对手更快时再说明以对手耗时为预算的结果；references/research/08-deep-reading-synthesis.md第66行的同一说法一起改。"
+  },
+  {
+   "id": "F-109",
+   "title": "方法2第4步要求证明罚参数“最终保持不变”并引S057，但S057第13–14页只证明单个QP子问题内更新有限次，全局上允许ρ趋于零，而同一步要求的不可行快速收敛正需要ρ趋于零。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/SKILL.md:178：prove the parameter eventually stays constant [S032 pp. 14–15; S057 pp. 13–14]",
+    "references/research/cards/c17.md:60 (card S057 p. 13; Theorem 14, p. 18, covers ρ → 0); references/research/cards/c04.md:138 (card S009 p. 11)：(Rφ) and (Rc) imply (Rv), so DUST triggers only finitely often in a subproblem"
+   ],
+   "fix": "应写明适用范围：在单个QP求解内（S057），或在满秩雅可比等正则条件下（S032），证明参数只更新有限次；趋近不可行驻点时则要让ρ足够快地趋于零（S009）；技术目录P6行对S057写的“整个运行一致有界”也要改。"
+  },
+  {
+   "id": "F-110",
+   "title": "BFGS-SQP剖析把两个测试集的结果并成一句，读起来像SQP-GS在Lipschitz组或所有问题上不限预算都更好，其实它只在非Lipschitz的谱半径组上更好。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/SKILL.md:359：BFGS-SQP \"14.4 times faster\" on the Lipschitz subset, SQP-GS better at unlimited budget but \"26.6 times longer\"",
+    "references/research/cards/c10.md:170 (card S004 p. 26; spectral set at c10.md:169, pp. 25–26)：BFGS-SQP finds 59% against SQP-GS's 34% even at β = ∞, while being 14.4 times faster."
+   ],
+   "fix": "应分开写：在Lipschitz的伪谱半径组上，BFGS-SQP不限预算也更好（59%对34%）且快14.4倍；在非Lipschitz的谱半径组上，SQP-GS不限预算更好（78%对22%）但耗时是26.6倍。"
+  },
+  {
+   "id": "F-111",
+   "title": "启发5说默认算法只有在步长低于10⁻³时才切换到有保证的步，漏掉了S036的第二个触发条件：预条件子最多加紧四次后内层求解仍失败也会切换。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/SKILL.md:324：which switches to the guaranteed step only when the steplength falls below 10⁻³ [S036 pp. 9–10, 12]",
+    "references/research/cards/c06.md:56 (card S036 p. 10; repeated under Transferable techniques, c06.md:77)：drop tolerances divided by 3 after 1,500 SQMR iterations, up to 4 attempts, then fall back to Algorithm 3, p. 10"
+   ],
+   "fix": "应写成两个触发条件：接受步长低于10⁻³，或预条件子最多加紧四次后内层求解仍不达标；第367行的“only when”也要同样改。"
+  },
+  {
+   "id": "F-112",
+   "title": "启发10给出的爬梯顺序把秩亏放在非凸之前、把非精确求解放在非凸之后，与S010明列的2008–2010年确定性路线相反。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/SKILL.md:329：climb the same rungs: full-rank equalities → rank deficiency → nonconvexity → inexact solves → inequalities → implementation",
+    "references/research/cards/c05.md:12 (card S010 p. 2); also references/research/cards/c05.md:56 (card S017 p. 1) and references/research/09-evidence-ledger.md:538：the inequality-constraint and production-code rung of the inexact Newton line: SQP 2008 → nonconvex (S017) → rank-deficient [16] → this paper (p. 2)"
+   ],
+   "fix": "应改为：确定性路线从满秩等式约束的非精确SQP起步，依次是非凸、秩亏、不等式与生产代码；随机路线从满秩等式约束起步，下一级是秩亏，顺序不同，需另行注明。"
+  },
+  {
+   "id": "F-113",
+   "title": "坏研究警示第4条断言仅靠逐步收紧的动态容差“不收敛”，而S064说的是除非对线性求解器提出很强的要求，否则不能保证收敛。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/SKILL.md:130：a shrinking dynamic tolerance alone does not converge [S064 p. 2]",
+    "references/research/cards/c10.md:60 (card S064 p. 2; degenerate runs, pp. 18–19)：will not ensure convergence unless one imposes strong requirements on the employed linear system solver"
+   ],
+   "fix": "应改为：仅靠逐步收紧容差不能保证收敛，除非对线性求解器提出很强的要求；它在S064的一个退化算例上用的Krylov迭代反而少于精确基线和SSN；第406行同改。"
+  },
+  {
+   "id": "F-114",
+   "title": "启发7把S030列为再次使用“所有迭代点满足LICQ”筛题的例子，但S030按目标值下界和求解器报错筛题，不是LICQ。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/SKILL.md:326：\"the LICQ held at all iterates in all runs of all algorithms that we ran\" (arXiv:2007.10525 v1; 03 PE2), and again in 2021–2024 [S037 p. 23; S030 p. 24]",
+    "references/research/cards/c23.md:65 (card S030 p. 24); references/research/09-evidence-ledger.md:462：f(x_k) ≥ −10²⁰ at all iterates in all runs of the authors' own algorithm, and no Gurobi errors, giving 323 problems (p. 24)"
+   ],
+   "fix": "应改为：LICQ筛选在2021年再次出现（S037），2024年的S030则按目标值在所有运行中不低于−10²⁰且Gurobi不报错来筛题，两者都属于按运行结果筛题。"
+  },
+  {
+   "id": "F-115",
+   "title": "技术目录E14引PIPAL（S033）第25–26页作为“运行前按规则筛题”的范例，但那两页的删题依据是没有算法能解出，正是启发7说的按结果筛题。",
+   "places": [
+    "product/nonlinear-team/frank-e-curtis/references/technique-catalog.md:70：Filter the test set by rules fixed before running (size, structure), and print the count after each rule. | [D002 p. 25; S063 pp. 30–31; S033 pp. 22, 25–26]",
+    "SKILL.md:326 and SKILL.md:350; references/research/cards/c06.md:22 (card S033 pp. 22–23, 25–27)：Dropping problems no solver solved is symmetric but still outcome-based; PIPAL did it and reported the pre-filter counts (438 → 417; 125 → 120 and 105;"
+   ],
+   "fix": "应从E14去掉S033第25–26页，或注明：PIPAL只有规模与无约束两条是事前规则，438→417、125→120和105都是按运行结果删题。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "4baac4b1f9471fea",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

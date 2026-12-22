@@ -1,0 +1,119 @@
+[
+ {
+  "id": "f3a088bd37",
+  "text": "Strongest practice: MIQP in NP with three counterexamples, \"tight with respect to the number of quadratic inequalities\" (from [S003 p. 3]); pooling: tight bound for every …",
+  "where": "references/research/09-evidence-ledger.md:294",
+  "lost": {
+   "words": [
+    "each",
+    "hypothesis is dropped"
+   ]
+  },
+  "now": "Strongest practice: MIQP in NP with three counterexamples, \"tight with respect to the number of quadratic inequalities\" (from [S003 p. 3]); pooling: tight bound for every scheme, inapproximability, a constructive attaining object, tightness of the restriction itself, a negative family [S014 pp. 6, 12, 16–18, 20]; aggregations: counterexamples without the positive-definite combination and for four quadratics, and the simple rigorous box, \"We just focus on a box whose validity proof is simple and rigorous.\" [S071 p. 18; pp. 5–9, 17–24]; forbidden vertices: each tractable case paired with hardness when one hypothesis is dropped [S022 pp. 2, 4–6, 8–10]; sparse cuts: upper bounds with near-matching random lower bounds and a negative packing class [S084 pp. 3–5];",
+  "reason": "wrong",
+  "evidence": "S071 pp. 6–9, 17–24 (batch file references/research/cards/c12.md): the paper has two counterexamples, without the positive-definite combination (Prop. 3) and with a fourth quadratic (Prop. 2). Prop. 4 drops n ≥ 3 and the combination and aggregations still give the hull; for low-dimensional components p. 9 only poses an open question."
+ },
+ {
+  "id": "364e66ffa2",
+  "text": "| Minimum evidence | A counterexample for each dropped hypothesis [S071 pp. 17–24]; pooling LP gap 18.65 → 3.82 on real Mining instances [S051 p. 19] |",
+  "where": "SKILL.md:505",
+  "lost": {
+   "number": [
+    "24"
+   ],
+   "words": [
+    "each dropped hypothesis"
+   ]
+  },
+  "now": "| Minimum evidence | Counterexamples without the positive-definite combination and for four quadratics [S071 pp. 6–7, 17–21]; pooling LP gap 18.65 → 3.82 on real Mining instances [S051 p. 19] |",
+  "reason": "wrong",
+  "evidence": "S071 pp. 6–9, 17–24 (batch file references/research/cards/c12.md): the paper has two counterexamples, without the positive-definite combination (Prop. 3) and with a fourth quadratic (Prop. 2). Prop. 4 drops n ≥ 3 and the combination and aggregations still give the hull; for low-dimensional components p. 9 only poses an open question. The new page range covers these two and their proofs."
+ },
+ {
+  "id": "36cbc656ea",
+  "text": "| 2024-2026 | Gas and water network design with Sahinidis | Primal-side frameworks, certificate from a global solver [S059 pp. 9–15; S109 pp. 2, 17–19] | arXiv preprints …",
+  "where": "SKILL.md:567",
+  "lost": {
+   "source key": [
+    "S075",
+    "S109"
+   ],
+   "words": [
+    "arxiv preprints"
+   ]
+  },
+  "now": "| 2024-2026 | Gas and water network design with Sahinidis | Primal-side frameworks, certificate from a global solver or a relaxation of their own [S059 pp. 9–15, 19; S109 pp. 2, 17–19] | doi:10.1016/j.compchemeng.2024.108897 [S075]; doi:10.1016/j.ejco.2026.100145 [S109] |",
+  "reason": "wrong",
+  "evidence": "references/sources/RESOURCES.md:311 and references/sources/RESOURCES.md:320: S075 is Comput. Chem. Eng. 192 (2025) and S109 EURO J. Comput. Optim. 14 (2026), both journal papers with no arXiv id in references/sources/publications/works.json. Both keys stand beside their DOIs now."
+ },
+ {
+  "id": "80f98026ca",
+  "text": "Method 5 contradictions (08 §3 row 9): [S044 pp. 4, 16; S058 p. 14]; borrowed certificates [S014 pp. 26, 28; D002 pp. 22, 25; S059 pp. 13–15, 19; S075 pp. 11, 24–25; S109 …",
+  "where": "references/research/09-evidence-ledger.md:1137",
+  "lost": {
+   "number": [
+    "13",
+    "15",
+    "17",
+    "19"
+   ]
+  },
+  "now": "Method 5 contradictions (08 §3 row 9): [S044 pp. 4, 16; S058 p. 14]; borrowed certificates [S014 pp. 26, 28; D002 pp. 22, 25; S059 pp. 19, 24; S075 pp. 11, 24–25; S109 p. 19], in S059 and S109 only in part (row 9).",
+  "reason": "wrong",
+  "evidence": "S059 pp. 13–15 describe the framework's own lower bound (infeasible budget, integer program with no-good cuts); BARON's bound, the borrowed one, is on S059 pp. 19 and 24. S109 p. 17 gives the paper's own MILP bound, BARON's is on S109 p. 19 (Table 6)."
+ },
+ {
+  "id": "c0d2717b76",
+  "text": "Taste 3 and Method 5 — against application work that borrows the dual bound [S014 pp. 26, 28; S059 pp. 13–15] and a heuristic without a certificate [S044 pp. 4, 16].",
+  "where": "SKILL.md:590",
+  "lost": {
+   "number": [
+    "13",
+    "15"
+   ]
+  },
+  "now": "Taste 3 and Method 5 — against application work that borrows the dual bound [S014 pp. 26, 28; S059 pp. 19, 24] and a heuristic without a certificate [S044 pp. 4, 16].",
+  "reason": "wrong",
+  "evidence": "S059 pp. 13–15 describe the framework's own lower bound (infeasible budget, integer program with no-good cuts); BARON's bound, the borrowed one, is on S059 pp. 19 and 24."
+ },
+ {
+  "id": "ca195b3d81",
+  "text": "New: certificate vs primal-only contributions (08 §3 row 9): borrowed certificates [S014 pp. 26, 28; S059 pp. 13–15; S075 pp. 24–25]; a heuristic without a certificate [S …",
+  "where": "references/research/09-evidence-ledger.md:1097",
+  "lost": {
+   "number": [
+    "13",
+    "15"
+   ]
+  },
+  "now": "New: certificate vs primal-only contributions (08 §3 row 9): borrowed certificates [S014 pp. 26, 28; S059 pp. 19, 24; S075 pp. 24–25]; a heuristic without a certificate [S044 pp. 4, 16].",
+  "reason": "wrong",
+  "evidence": "S059 pp. 13–15 describe the framework's own lower bound (infeasible budget, integer program with no-good cuts); BARON's bound, the borrowed one, is on S059 pp. 19 and 24."
+ },
+ {
+  "id": "182c1e154f",
+  "text": "A structural license is proved before or beside the reuse: a unique integer optimum stays optimal in a right-hand-side neighbourhood, because the value function is a mini …",
+  "where": "references/research/09-evidence-ledger.md:424",
+  "lost": {
+   "number": [
+    "17"
+   ]
+  },
+  "now": "A structural license is proved before or beside the reuse: a unique integer optimum stays optimal in a right-hand-side neighbourhood if it stays feasible there, because the value function is a minimum of finitely many LP value functions [S044 pp. 18, 32]; the set of useful split directions is finite over the whole instance family if its right-hand sides lie on a lattice generated by rational vectors or all variables are integer (otherwise open [S082 p. 12]), via a right-hand-side-independent certificate cone and Carathéodory [S082 pp. 6, 16–18]; local stability of the dual bound [S067 p. 7] and rhs-parametric dual bounds by weak duality [D004 arXiv pp. 4–5].",
+  "reason": "wrong",
+  "evidence": "S082 p. 18 (card file references/research/cards/c15.md, D4): the cone is defined on p. 17, but that it does not depend on the right-hand side, and the use of Carathéodory's theorem, are on p. 18. The range now runs from p. 16 to p. 18 and still covers p. 17."
+ },
+ {
+  "id": "54506ee55e",
+  "text": "⚠ The pooling and network-design application papers supply the primal side and borrow the certificate from BARON or SCIP [S014 pp. 26, 28; S059 pp. 13–15; S075 pp. 24–25] …",
+  "where": "SKILL.md:284",
+  "lost": {
+   "mark": [
+    "⚠"
+   ]
+  },
+  "now": "⚠ Five application papers, on pooling and on gas and water networks, supply the primal side and borrow the certificate from BARON or SCIP [S014 pp. 26, 28; D002 pp. 22, 25; S059 pp. 19, 24; S075 pp. 24–25; S109 p. 19], S059 and S109 only in part: a relaxation of their own gives the bound on the smaller gas networks, on some instances of the largest one and on produced water [S059 pp. 13–15, 17–19, 24–26; S109 pp. 17, 19] (counts: [08 §3 row 9]).",
+  "reason": "wrong",
+  "evidence": "S111 pp. 1–2, 26–27 and S051 pp. 18–23: a network-design paper and a pooling paper give dual bounds of their own, so the sentence holds for the five papers named, not for the class. S059 pp. 13–15 describe the framework's own lower bound (infeasible budget, integer program with no-good cuts); BARON's bound, the borrowed one, is on S059 pp. 19 and 24. On GasLib-582 the better of the two is given, and BARON runs only after the integer program has left an instance open (S059 pp. 17, 19; 11 of the 25 instances are closed by it, Tables 14–18, pp. 25–26; card file references/research/cards/c13.md, D5). Pages 13–15 are still cited in the bullet, now for the paper's own bound, and the ⚠ still opens it."
+ }
+]

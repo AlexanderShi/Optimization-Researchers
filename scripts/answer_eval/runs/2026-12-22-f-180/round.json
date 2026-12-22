@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-22-f-180",
+ "issue": "F-180",
+ "issues": [
+  "F-180",
+  "F-181"
+ ],
+ "skill": "milp-developer-roundtable",
+ "folder": "product/milp-developer-team/milp-developer-roundtable",
+ "fault": "2 statement(s) that their own sources contradict, listed under evidence in the brief: F-180, F-181",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-180",
+   "title": "关掉隐含整数检测后时间比是1.13、节点比是1.18，正文却把它写成打开时少用13%时间、少18%节点，方向换了而数字没有换算。",
+   "places": [
+    "product/milp-developer-team/milp-developer-roundtable/SKILL.md:341：the presolve study's Gurobi gain from implied-integer detection (13% less time and 18% fewer nodes on internal models taking more than 10 s)",
+    "../edward-rothberg/references/component-presolve.md:93; edward-rothberg card D047 p. 60 (../edward-rothberg/references/research/cards/c04.md, D5)：Disabling implied integer detection at ≥ 10 s gave a time ratio of 1.13 and node ratio of 1.18 on 1,233 models"
+   ],
+   "fix": "应写成：在≥10秒的模型上关掉隐含整数检测，时间变为1.13倍、节点变为1.18倍（折合打开时约少12%时间、约少15%节点），并注明13%和18%是SCIP 10报告的转述口径。"
+  },
+  {
+   "id": "F-181",
+   "title": "FL6把冲突分析的−50%节点、+15%时间说成是从完整默认配置里敲除组件测得的，其实是在不含冲突分析的SCIP默认上加进去测的。",
+   "places": [
+    "product/milp-developer-team/milp-developer-roundtable/SKILL.md:275：Achterberg reads total time with the component knocked out of the full default: conflict analysis cut branching nodes by 50% in the geometric mean yet raised total time by 15% on feasible instances",
+    "../../milp-team/tobias-achterberg/references/research/cards/c02.md:203 (card R004 p. 17); same variant noted in ../../milp-team/tobias-achterberg/references/research/cards/b01.md:245 (card D004 p. 193)：compares CPLEX 9.03, SCIP at default and SCIP with conflict analysis"
+   ],
+   "fix": "应写成：Achterberg看完整求解器的总时间，多数组件用敲除测量，而这一例是把冲突分析加到当时不含它的SCIP默认上比较。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "8e9568d27d",
+ "candidate": "92d42218cb",
+ "salt": "45ce5d44817f3758",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-22-f-052",
+ "issue": "F-052",
+ "issues": [
+  "F-052"
+ ],
+ "skill": "lp-roundtable",
+ "folder": "product/lp-team/lp-roundtable",
+ "fault": "1 statement(s) that their own sources contradict, listed under evidence in the brief: F-052",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-052",
+   "title": "争论线 4 说 Huangfu 与 Hall 的 30 个 LP 里只有 29 个公开，但所引的成员笔记已更正：剩下的 dcp2 也能公开下载，30 个题都在公开的测试集压缩包里。",
+   "places": [
+    "product/lp-team/lp-roundtable/SKILL.md:209：Huangfu and Hall used 30 varied LPs, 29 public.",
+    "../qi-huangfu/references/research/05-peer-critique.md:178：dcp2 can be downloaded. The HuHa13 page links it to Hall's PublicLP page, which offers the file, and HuHa13_TestSet.zip holds all 30 problems, dcp2 included"
+   ],
+   "fix": "应写成：Huangfu 与 Hall 用了 30 个各不相同的 LP，其中 29 个取自公共测试集，dcp2 不属于任何公共测试集，但 30 个都可以从 Hall 的网页下载。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "8e9568d27d",
+ "candidate": "92d42218cb",
+ "salt": "da7f2d62c49469ec",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

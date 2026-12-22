@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-22-f-085",
+ "issue": "F-085",
+ "issues": [
+  "F-085",
+  "F-086",
+  "F-087",
+  "F-088",
+  "F-089",
+  "F-090",
+  "F-091",
+  "F-092",
+  "F-093",
+  "F-094",
+  "F-095"
+ ],
+ "skill": "ambros-m-gleixner",
+ "folder": "product/milp-team/ambros-m-gleixner",
+ "fault": "11 statement(s) that their own sources contradict, listed under evidence in the brief: F-085, F-086, F-087, F-088, F-089, F-090, F-091, F-092, F-093, F-094, F-095",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-085",
+   "title": "停滞触发条件被写成两轮合计下降不足 2^4，而原文是连续两轮中每一轮的下降都不足 2^4。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/SKILL.md:368：stalling (violation down by less than 2^4 over two rounds; extracted as \"24\")",
+    "references/research/cards/c16.md:128 (card S050, arXiv v1 p. 6); same wording in references/solver-developer-playbook.md:102 and references/technique-catalog.md:37：(ii) stalling: two consecutive iterations in which the maximum violation falls by less than a factor of 2^4 (extracted as \"24\") (p. 6)"
+   ],
+   "fix": "应写成：连续两轮精化中，每一轮最大违反量的下降倍数都小于 2^4 时判为停滞（例如每轮各降 10 倍也触发，尽管两轮合计降 100 倍）。"
+  },
+  {
+   "id": "F-086",
+   "title": "“同一求解器内的配对实验用确定性工作量上限”引的是 S012，但该文的确定性代理只控制启发式时长，实验本身用两小时墙钟时限。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/solver-developer-playbook.md:307：In a paired experiment within one solver, use deterministic work limits [S012 pp. 4, 6, 18].",
+    "references/research/cards/c13.md:50 (card S012 p. 11), with c13.md:42 (S012 pp. 4, 6, 10, 18) for what the proxies control; the practice itself is in references/research/cards/c17.md:267 (card S080 p. 20); same citation in SKILL.md:406 and references/technique-catalog.md:68：The time limit is 2 h, and 4 h for data collection."
+   ],
+   "fix": "应改引 S080 p. 20，并限定为隔离单个组件的实验（5 万节点、5000 次冲突调用的上限）；S012 只说明用确定性代理控制单个启发式的时长，整体性能对比仍用墙钟时限。"
+  },
+  {
+   "id": "F-087",
+   "title": "剧本说把“容差内可行但精确不可行”的实例从计时比中剔除并引 S036 p. 21，而该页只在间隙闭合统计中剔除这类实例。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/solver-developer-playbook.md:149：Keep tolerance-feasible but exactly infeasible cases out of the timing ratio [S036 p. 21].",
+    "references/research/cards/c15.md:19 (card S036 p. 21); SKILL.md:344 also says \"out of gap statistics\"：Gap closed (arithmetic means) on 367 instance-seed pairs after removing infeasible instances and those where floating-point and exact solutions disagree"
+   ],
+   "fix": "应写成：在间隙闭合统计中剔除这类实例 [S036 p. 21]；精确与浮点求解器之间的计时对比剔除它们，应引 S022 p. 17。"
+  },
+  {
+   "id": "F-088",
+   "title": "剧本把“动机机制并非收益来源”说成整篇冲突驱动启发式研究的结论，但这只对 Farkas diving 成立，conflict diving 的收益主要正来自冲突约束。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/solver-developer-playbook.md:319：In the conflict-driven heuristics study, disabling individual output channels showed that the motivating mechanism did not drive the measured gain [S034 pp. 17–19].",
+    "references/research/cards/c13.md:260 (card S034 p. 25, Table 4); the Farkas diving result is c13.md:258 (S034 pp. 17-19)：Disabling conflict analysis inside conflict diving costs 13 solved instances and 3% time, and the dual integral worsens by 3.1%. So here the conflicts are the main driver (Table 4, p. 25)."
+   ],
+   "fix": "应限定为 Farkas diving：其收益主要来自可行解而非冲突约束；同文的 conflict diving 则相反，冲突约束是主要来源（p. 25）。"
+  },
+  {
+   "id": "F-089",
+   "title": "“限制失败的修复次数”引的是 D002，但该会议版限制的是修复调用频率，失败次数上限只出现在期刊版 S022。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/solver-developer-playbook.md:180：Limit failed repair attempts [D002 pp. 7, 12].",
+    "references/research/cards/c10.md:338 (card D002 p. 12); references/research/cards/c3-01.md:127 (card S022 p. 14)：it runs only if it has been called at most half as often as the exact LPs for bounding, and it is disabled above 80% continuous variables (p. 12)"
+   ],
+   "fix": "应写成：连续失败 1000 次后停用修复 [S022 p. 14]；D002 的规则是修复调用次数不超过精确定界 LP 次数的一半。"
+  },
+  {
+   "id": "F-090",
+   "title": "技术目录把精化收敛结论的增长上限写成 α > 2，与 SKILL 和剧本的 α ≥ 2 不一致，原文引理 3 是 α ≥ 2。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/technique-catalog.md:11：with growth limit α > 2 the violations then shrink as ε^k, ε = max{η, 1/α} [S029 pp. 8–9]",
+    "SKILL.md:366; references/solver-developer-playbook.md:66; card S029 file p. 9, Lemma 3 (page image of arXiv 1912.12820 checked)：With ε = max{η, 1/α} and α ≥ 2, the primal and dual feasibility violations are at most ε^k."
+   ],
+   "fix": "目录 PD1 应把 α > 2 改为 α ≥ 2。"
+  },
+  {
+   "id": "F-091",
+   "title": "剧本和 SKILL 说 MIPLIB 2017 用提交者的模型组验证了特征聚类，但第 37 页检验的是特征空间中的近邻实例对，不是聚类。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/solver-developer-playbook.md:310：The MIPLIB 2017 study validates feature clusters against submitters' model groups",
+    "references/research/cards/c11.md:54 (card S002 p. 37); same claim in SKILL.md:537：rests on a measurement between model-group pairs and top-5 nearest-neighbour pairs in the scaled feature space (p. 37), not between clusters and groups"
+   ],
+   "fix": "应写成：检验同一模型组的实例对落入特征空间前 5 近邻对的概率（约 0.734，基准约 0.007），验证的是特征空间的相似度，而不是聚类。"
+  },
+  {
+   "id": "F-092",
+   "title": "DM15 说在启发式或提前中止的定价下每个中间界都可报告，丢了条件：所引的 S041 明说未验证的候选列被固定为零之后，主问题 LP 不再给出有效对偶界。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/technique-catalog.md:48：Derive a dual bound that stays valid when pricing is heuristic or stops early, so every intermediate bound is reportable",
+    "references/research/cards/c10.md:75 (card S041, pp. 20-21); same condition in references/research/cards/c10.md:74 (S041 p. 19) and references/research/cards/c18.md:66 (S087 pp. 24-25)：If unverified candidates stay positive in the LP, all are fixed to zero, and the LP then no longer gives a valid dual bound (pp. 20-21)."
+   ],
+   "fix": "应改为：只有掌握定价问题本身的有效对偶界（用于 Farley 或 Lagrange 界）时，中间界才可报告；一旦把未验证的列固定为零，此后就不能再得到有效对偶界，只能保留此前的界。"
+  },
+  {
+   "id": "F-093",
+   "title": "EP4 要求受影响子集在运行之前就定好，但所引的 S021 第 5 页是按两臂运行后对偶单纯形迭代数是否不同来划定的，只有跑完才知道。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/technique-catalog.md:57：Affected subsets fixed before the runs | Define by a mechanical criterion, before measuring, the instances where a component can act",
+    "references/research/cards/c16.md:77 (card S021, p. 5); likewise references/research/cards/c08.md:30 (S006 p. 19) and references/research/cards/s01.md:234 (S054 pp. 10-11)：Define the \"affected\" subset mechanically, as the instances on which the arms differ in dual simplex iterations (p. 5)."
+   ],
+   "fix": "应改为：运行前固定的是判定规则；子集可以按结构特征事先划出（H001 第 5 页），也可以按求解路径是否改变在运行后机械地划出（S021、S006、S054）。"
+  },
+  {
+   "id": "F-094",
+   "title": "PD1 把缩放增长上限写成 α > 2，而 SKILL.md 和证据账本按原文引理 3 核对过的条件是 α ≥ 2。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/technique-catalog.md:11：with growth limit α > 2 the violations then shrink as ε^k, ε = max{η, 1/α} [S029 pp. 8–9]",
+    "references/research/09-evidence-ledger.md:1191 (card S029 p. 9, checked there against the typeset Lemma 3); also SKILL.md:366：with ε = max{η, 1/α}, α ≥ 2 [S029 p. 9] (checked against the [typeset Lemma 3]"
+   ],
+   "fix": "应把 α > 2 改为 α ≥ 2（等号在抽取文本时丢失），α = 2 也在定理范围内。"
+  },
+  {
+   "id": "F-095",
+   "title": "EP1 引 S036 和 S074 作为同时打印简化基线与默认基线两个倍数的例子，但这两张卡都写明没有打印默认求解器的倍数，S074 的两臂还用了不同子集。",
+   "places": [
+    "product/milp-team/ambros-m-gleixner/references/technique-catalog.md:54：Strip the incumbent of exactly the features the new code lacks, keep the default too, and print both factors on the same named subset",
+    "references/research/cards/c15.md:135 (card S074, pp. 9-10) and references/research/cards/c15.md:27 (card S036, pp. 24-25)：Method 2 ⚠ variant: the two arms are compared on different subsets, and no default-solver factor is printed (pp. 9–10)."
+   ],
+   "fix": "两个倍数的出处应只留 S022 第 17–18 页和 S021 第 11–12 页；S036 与 S074 应注明只是在精确臂和简化浮点臂内各自比较组件开与关，没有默认倍数。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "b67d34566e834f0a",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

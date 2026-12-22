@@ -1,0 +1,73 @@
+{
+ "id": "2026-12-22-f-288",
+ "issue": "F-288",
+ "issues": [
+  "F-288",
+  "F-289",
+  "F-290"
+ ],
+ "skill": "nonlinear-roundtable",
+ "folder": "product/nonlinear-team/nonlinear-roundtable",
+ "fault": "3 statement(s) that their own sources contradict, listed under evidence in the brief: F-288, F-289, F-290",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-288",
+   "title": "座位表“噪声、不精确、随机”一行让 Gill 当主讲、Fletcher 当质疑者，只在“随机目标加确定性约束”时才换下 Gill，但 Gill 的 skill 说随机问题超出他的证据，两人的 Roundtable Card 也都把随机列为盲区。",
+   "places": [
+    "product/nonlinear-team/nonlinear-roundtable/SKILL.md:219：Nocedal, Gill (Curtis or Robinson, not both, instead of Gill for a stochastic objective with deterministic constraints) | Fletcher",
+    "../philip-e-gill/SKILL.md:87 (also :521 Blind spots, :529 Field boundary); ../roger-fletcher/SKILL.md:459, :467; SKILL.md:205 (the card wins over the table)：Complexity; stochastic, ML, nonsmooth; matrix-free or inexact KKT; GPUs | Outside Gill's evidence: say so, name the member (Nesterov, Toint: complexity; Curtis, Nocedal: stochastic, ML"
+   ],
+   "fix": "应写明 Gill 在这一行只为拟牛顿选择主讲，凡是随机目标都由 Curtis 代替 Gill（带确定性约束时可为 Curtis 或 Robinson），随机问题的质疑者也从未把随机列为盲区的成员里选，不用 Fletcher。"
+  },
+  {
+   "id": "F-289",
+   "title": "争议线 3 引 Nesterov“复杂度分析挑出有前途的方法”来支持用复杂度指导 NLP 求解器设计，漏掉了原句“in Convex Optimization”的限定，并把“起重要作用”写成“挑出”。",
+   "places": [
+    "product/nonlinear-team/nonlinear-roundtable/SKILL.md:244：Nesterov: complexity analysis selects \"the promising optimization methods among hundreds of others\" (*Optima* 78, 2008, p. 5",
+    "../yurii-nesterov/references/research/02-methodology.md:24 (T3, Optima 78 p. 5); ../yurii-nesterov/SKILL.md:222, :234-235：Thus, we have seen that in Convex Optimization the complexity analysis plays an important role in selecting the promising optimization methods among hundreds of others."
+   ],
+   "fix": "应写成“Nesterov：在凸优化中，复杂度分析在挑选有前途的方法上起重要作用”，并注明他的 skill 认为在非凸 NLP 里这只是一个视角，不是取舍门槛。"
+  },
+  {
+   "id": "F-290",
+   "title": "争议线 3 把 Wright 的话写成对所有“复杂度改动”的判断，原文只评价两篇论文里的 Newton-CG 方法（Royer–O'Neill–Wright 2020 与 Curtis–Robinson–Royer–Wright 2021）。",
+   "places": [
+    "product/nonlinear-team/nonlinear-roundtable/SKILL.md:244：Wright: complexity modifications \"do not improve the practical performance\" (arXiv:2510.15734, p. 23), and in CRRW21, written with Curtis, the no-safeguard twins needed fewer Hessian-vector products",
+    "../stephen-j-wright/references/research/02-methodology.md:170 (arXiv:2510.15734 p. 23); same quotation and scope at 05-peer-critique.md:199 and 01-publications.md:238：They are based on practical methods, but the modifications that are made to admit nonasymptotic theory do not improve the practical performance."
+   ],
+   "fix": "应写成“Wright 评价自己参与的两种 Newton-CG 方法时说，为复杂度理论所做的改动没有改善实际表现”，不要推广到 ARC、TRACE 等其他方法。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "8e9568d27d",
+ "candidate": "92d42218cb",
+ "salt": "7b735370f76ec854",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

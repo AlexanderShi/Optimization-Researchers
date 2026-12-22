@@ -1,0 +1,28 @@
+[
+ {
+  "id": "ad2fd54c7c",
+  "text": "Quality can deteriorate with depth as the remaining assignment structure changes [D003 TR pp. 11, 14].",
+  "where": "references/solver-developer-playbook.md:211",
+  "lost": {
+   "qualifier": [
+    "can"
+   ]
+  },
+  "now": "For the study's two triangle decomposition bounds, above all the one built on the elimination bound (TELI), quality relative to GLB is high near the root of large instances and deteriorates with depth as the remaining assignment structure changes. The linear part comes to dominate and fewer triangles are left [D003 TR pp. 11, 14].",
+  "reason": "wrong",
+  "evidence": "D003 TR p. 11 (card s2-01, D7): the authors report the Carraresi-Malucelli bound as keeping its relative quality on all levels, and Tables 10 and 11 (pp. 15-16) show it lowest at the root, so the sentence was false for the bound it stood behind. D003 TR p. 14: for the triangle decomposition bounds the quality decreases as the level increases, stated as a finding, so the hedge goes and the bounds are named instead. The same passage reports very good results for these bounds at low levels of the tree on large problems (p. 11, with p. 14 for TELI at size 24 and above), and the new sentence says so beside the decline."
+ },
+ {
+  "id": "247d5bc378",
+  "text": "The deeper tree run also differs from one cut-generating LP and from a five-round outer iteration [R001 pp. 12, 18–22].",
+  "where": "references/research/03-process-evidence.md:5",
+  "lost": {
+   "words": [
+    "round"
+   ]
+  },
+  "now": "The deeper tree run also differs from one cut-generating LP and from the five outer iterations on one CGLP [R001 pp. 12, 18–22].",
+  "reason": "wrong",
+  "evidence": "R001 pp. 21, 23 (card cuts, D5): the limit of five counts iterations on one cut-generating LP; rounds per node were a fixed parameter"
+ }
+]

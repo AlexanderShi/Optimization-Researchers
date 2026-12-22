@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-22-f-203",
+ "issue": "F-203",
+ "issues": [
+  "F-203",
+  "F-204",
+  "F-205",
+  "F-206",
+  "F-207",
+  "F-208",
+  "F-209",
+  "F-210"
+ ],
+ "skill": "marco-e-lubbecke",
+ "folder": "product/milp-team/marco-e-lubbecke",
+ "fault": "8 statement(s) that their own sources contradict, listed under evidence in the brief: F-203, F-204, F-205, F-206, F-207, F-208, F-209, F-210",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-203",
+   "title": "分层强分支的第二步被写成对入围候选做“列和割生成、只用启发式定价”并引 SCIP 8.0 报告，但该报告的这一步用的是列生成，并明说部分或启发式定价不在讨论范围内。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/references/solver-developer-playbook.md:200：Run column and cut generation with heuristic pricing only on the shortlist [S006 pp. 72–74].",
+    "references/research/cards/c08.md:73 (card S006, p. 72); references/research/cards/c08.md:23 (card S006, pp. 72–73); references/research/cards/c13.md:29 (card S077, p. 58)：partial or heuristic pricing inside strong branching is \"beyond the scope here\" (p. 72)"
+   ],
+   "fix": "应写成：GCG 3.5 只对最后几个入围候选做带列生成的强分支评估 [S006 pp. 72–73]；对入围候选用启发式定价做列和割生成的两阶段做法应改引 [S077 p. 58]。"
+  },
+  {
+   "id": "F-204",
+   "title": "对偶平滑误定价后的界增量系数写反了：目录把 α 放在稳定中心上，却用了 α 乘当前 RMP 对偶时才成立的保证。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/references/technique-catalog.md:42：after a misprice the dual bound still rises to at least L(π̂) + α(v(RMP) − L(π̂))",
+    "references/research/cards/c18.md:150 (card S088, pp. 55–56); references/research/cards/c03.md:101 (card S008, p. 12)：Smoothed duals with a mis-price check: price at π̂t = απ̂ + (1 − α)πt (Wentges 1997)."
+   ],
+   "fix": "在 π̂_t = απ̂ + (1−α)π_t 的约定下，应写成误定价（且该次定价精确）后对偶界至少升到 L(π̂) + (1−α)(v(RMP) − L(π̂))；α 倍的说法只在 α 乘当前 RMP 对偶时成立。"
+  },
+  {
+   "id": "F-205",
+   "title": "2021 年 Benders 割研究的结论丢了适用范围：效果有限说的是经典问题，在可做时间分解的结构化模型上该研究报告了收益。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/references/solver-developer-playbook.md:227：Classical Benders cuts directed at redundant columns gave limited benefit in the 2021 study, including null results on textbook classes",
+    "references/research/cards/c09.md:63 (card S074, p. 2); references/research/cards/c09.md:37 (card S074, pp. 29–30)：While their efficacy is limited on classical problems, the benefits of applying the cuts is demonstrated on structured models to which a temporal decomposition can be applied."
+   ],
+   "fix": "应写明：这类割在经典问题类上几乎不产生、效果有限，但在可做时间分解的模型上，四个测试集中三个的求解时间下降（最多约 27%），uc-horizon12 变慢；SKILL.md:463 的误读第 3 条同样补上“在经典问题上”。"
+  },
+  {
+   "id": "F-206",
+   "title": "文中说算法论文都做到第 2 步（跑紧凑模型作基准），只在两种情形下跳过，但油轮嵌套列生成、2021 年 Benders 割和 2026 年 Benders 子问题三篇也没有跑紧凑模型，且不属于这两种情形。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/SKILL.md:196：step 2 ✅ in the algorithmic papers, ⚠ skipped where the extended formulation is the field's state of the art [S085 p. 10] or branch-and-price only bounds a heuristic [S035 pp. 13–15]",
+    "references/research/cards/s03.md:182 (card S029, pp. 3, 12); references/research/cards/c09.md:49 (card S074, pp. 23–30); references/research/cards/c12.md:174 (card S076, pp. 27–31)：no compact model is run as a yardstick; the decomposition is chosen from the argued failure of label dominance (p. 3)"
+   ],
+   "fix": "应写成：第 2 步在多数算法论文中做到，除这两种情形外，在 S029（油轮）、S074（Benders 割）和 S076（Benders 子问题）中也缺失；SKILL.md:215 的“算法论文保留紧凑模型作标尺”同样加上“多数”。"
+  },
+  {
+   "id": "F-207",
+   "title": "DM10 的误定价界把两张卡片里含义不同的 α 拼在一起：按它自己的平滑公式，保证的界增量应是间隙的 (1−α) 倍，不是 α 倍。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/references/technique-catalog.md:42：price at π̂_t = απ̂ + (1−α)π_t with α ∈ [0, 1) and π̂ the stability center",
+    "references/research/cards/c18.md:150 (card S088, pp. 55–56); references/research/cards/c03.md:122 (card S008, manuscript pp. 11–12)：price at π̂t = απ̂ + (1 − α)πt (Wentges 1997). If no column prices out at π̂t, check the RMP duals πt before stopping (pp. 55–56)."
+   ],
+   "fix": "在 π̂_t = απ̂ + (1−α)π_t 的记号下，应写成误定价（且该次定价精确）后对偶界至少升到 L(π̂) + (1−α)(v(RMP) − L(π̂))，间隙至多剩原来的 α 倍，并注明 S008 的 α 记号与 S088 不同。"
+  },
+  {
+   "id": "F-208",
+   "title": "DM21 说在分支切割定价器内部分离的割都可拿来作原 LP 的有效不等式，丢了来源的条件：来源只说定价问题根节点上找到的割对 conv(X) 有效。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/references/technique-catalog.md:53：cuts separated inside a branch-and-cut pricer, the original objective cut",
+    "references/research/cards/s04.md:271 (card S068, pp. 7–8); references/research/cards/s04.md:247 (card S068, pp. 7–8)：cuts found at the root of the pricing problem are valid for conv(X) (pp. 7–8)"
+   ],
+   "fix": "应写成“在定价问题分支切割的根节点上分离出的割（对 conv(X) 有效）”，树内节点的割除非证明全局有效，否则不能搬到原 LP；references/solver-developer-playbook.md 第 5.3 节第 4 步的同一说法也要加上根节点条件。"
+  },
+  {
+   "id": "F-209",
+   "title": "EP13 把“所有种子都解出才算解出”和“报告种子间差距”归给三份 SCIP 报告，但只有 S013 这样做；S005 和 S014 把每个实例-种子对当作一个观测来计数。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/references/technique-catalog.md:71：Five seeds or permuted copies, an instance solved only if solved in all, the seed spread reported",
+    "references/research/cards/c06.md:21 (card S005, pp. 13–14); references/research/cards/c09.md:121 (card S014, arXiv p. 4); references/research/cards/c09.md:122 (card S014, arXiv p. 5); references/research/cards/c05.md:50 (card S013, pp. 14, 70–71)：SCIP 6.0 against 5.0: five seeds including the release seed, each instance-seed pair one observation (2125 MIPs, 565 MINLPs)"
+   ],
+   "fix": "应分成两种口径：S013 是全部种子或置换都解出才计为解出，并报告最快与最慢种子的差距；S005 和 S014 是每个实例-种子对算一个观测，按运行次数计解出数和移位几何平均。"
+  },
+  {
+   "id": "F-210",
+   "title": "DM12 建议每轮按打分挑选 Benders 子问题，但来源在单独的调参集上选定的是随机顺序，表中测出的收益也来自随机顺序。",
+   "places": [
+    "product/milp-team/marco-e-lubbecke/references/technique-catalog.md:44：solve a scored subset of subproblems per round with periodic full rounds",
+    "references/research/cards/c11.md:291 (card S075, pp. 17–20, 22–23); references/research/cards/c11.md:211 (card S075, Table 2, pp. 22–23); references/research/cards/c11.md:229 (card S075, p. 22)：The scores of §§3.3 and 3.5 are described in detail, but the tuned settings reported are random order and the base case only, and the losing variants are not tabulated"
+   ],
+   "fix": "应写成每轮只解一部分子问题并定期做全轮，先用随机顺序（S075 调参后采用的设置，表中的时间收益来自它）；打分选择在论文中有描述，但调参没有选它，也没有列出结果。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "2745f4cd52122fa5",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,200 @@
+[
+ {
+  "id": "19fcbe2cdc",
+  "text": "不含强凸情形 （μ>0 是另一套参数化）。",
+  "where": "04-results.md:15",
+  "reason": "wrong",
+  "evidence": "https://www.mathnet.ru/eng/dan46009 p. 545 treats the strongly convex case: the same method (3)-(5) with the stopping and restart rule (7), the constant of strong convexity known, halves the objective gap in a fixed number of iterations. \"Another parametrization, not covered\" was the wording of the local entry, which marks itself verified: false (01-canon.md:40). What the paper does stands in 04-results.md:28."
+ },
+ {
+  "id": "47a500194d",
+  "text": "假设：凸、L-光滑（L 已知）、极小点存在、精确梯度；",
+  "where": "04-results.md:15",
+  "reason": "wrong",
+  "evidence": "The Russian original, https://www.mathnet.ru/eng/dan46009: step (4) on p. 543 finds the step by halving from the previous one, so L need not be known; a known L is only the fixed-step option at the end of p. 544. product/nonlinear-team/yurii-nesterov/references/research/01-publications.md:106 reads it the same way. The other assumptions of the sentence stand in 04-results.md:19."
+ },
+ {
+  "id": "807b01c452",
+  "text": "层级：定性 verified-local（对本地条目而言）；",
+  "where": "04-results.md:19",
+  "reason": "wrong",
+  "evidence": "The local entry marks itself verified: false (01-canon.md:40), so it cannot carry the verified-local tier, which standards/grounding.md:11 reserves for cross-checked artefacts. The tier now names what was checked on 2026-12-22: the Russian original, https://www.mathnet.ru/eng/dan46009 pp. 543-545."
+ },
+ {
+  "id": "ad6f3fa81d",
+  "text": "状态：cited — [NLP-S15, S16]。",
+  "where": "04-results.md:71",
+  "reason": "wrong",
+  "evidence": "S15 does not give these rates. S16 (https://arxiv.org/abs/1606.04838v3) p. 28 names Robbins and Monro for the stepsize requirement (4.19) only and proves the rates itself. Both sources stay, each with what it supports: 04-results.md:94."
+ },
+ {
+  "id": "c5ce0f6c13",
+  "text": "加速是调度的产物，不是更贵的迭代：Nesterov 加速每步成本与 GD 同阶 [NLP-S1 机器区 per_iteration_cost]。",
+  "where": "02-schools.md:26",
+  "lost": {
+   "words": [
+    "机 器 区 per_iteration_cost"
+   ]
+  },
+  "now": "加速是调度的产物，不是更贵的迭代：Nesterov 加速每步成本与 GD 同阶 [NLP-S1]（原文 p. 544）。",
+  "reason": "superseded",
+  "evidence": "Only the pointer went. It named a field of the local entry, which marks itself verified: false and is not to be cited (01-canon.md:40, SKILL.md:178). The page of the original replaces it: https://www.mathnet.ru/eng/dan46009 p. 544 counts one gradient and at least two function values per iteration. The sentence and its key stay: 02-schools.md:26."
+ },
+ {
+  "id": "6580b1dfde",
+  "text": "速率体系分层：凸 L-光滑下 GD 是 O(1/k)（目标间隙），加速到 O(1/k²) 且与一阶下界匹配 [NLP-S1 机器区, NLP-S13]；",
+  "where": "02-schools.md:16",
+  "lost": {
+   "source key": [
+    "NLP-S13"
+   ]
+  },
+  "now": "速率体系分层：凸 L-光滑下 GD 是 O(1/k)（目标间隙），加速到 O(1/k²) 且与一阶下界匹配 [NLP-S1（原文 p. 543）, NLP-S13]；",
+  "reason": "superseded",
+  "evidence": "Only the pointer to the local entry went, which marks itself verified: false (01-canon.md:40). The page of the original replaces it: https://www.mathnet.ru/eng/dan46009 p. 543 calls the rate unimprovable on this class. The sentence and both keys, NLP-S1 and NLP-S13, stay: 02-schools.md:17."
+ },
+ {
+  "id": "3db8d71611",
+  "text": "L 已知是加速方法的安静假设——没有线搜索时低估 L 直接破坏保证 [NLP-S1 机器区 assumptions]。",
+  "where": "03-heuristics.md:27",
+  "lost": {
+   "source key": [
+    "NLP-S1"
+   ],
+   "words": [
+    "机 器 区 assumptions"
+   ]
+  },
+  "now": "L 已知是固定步长 1/L 的加速方法的安静假设——没有线搜索时低估 L 直接破坏保证 （推论，见 NLP-R2）。",
+  "reason": "wrong",
+  "evidence": "The pointer led to the assumptions field of the local entry, which says the method has no line search. The Russian original has one (https://www.mathnet.ru/eng/dan46009 p. 543, step (4)), offers the fixed step 1/L only when L is known (p. 544) and does not discuss an underestimated L. The sentence stays for the fixed step, marked as an inference of this corpus: 03-heuristics.md:27."
+ },
+ {
+  "id": "5cd51d868a",
+  "text": "保证只对目标间隙，不是下降法、 要求 L 已知。",
+  "where": "04-results.md:12",
+  "lost": {
+   "claim": [
+    "now 法 不 求"
+   ]
+  },
+  "now": "保证只对目标间隙，不是下降法； 不要求 L 已知：原文每步从上一步的步长起试，不满足下降判据才减半，步长不回升， 全程至多减半 O(log₂ L) 次；",
+  "reason": "wrong",
+  "evidence": "https://www.mathnet.ru/eng/dan46009 p. 543: the step is found by halving from the previous one, at most O(log2 L) halvings in all, so L need not be known. The rest of the sentence (objective gap only, not a descent method) stays: 04-results.md:14."
+ },
+ {
+  "id": "cf95b7c578",
+  "text": "结论：经典 Armijo 回溯线搜索可随机化——不要求精确函数值/梯度， 只要求估计「以足够大的固定概率、在动态调整的精度内」可得；",
+  "where": "04-results.md:104",
+  "lost": {
+   "qualifier": [
+    "只"
+   ]
+  },
+  "now": "结论：经典 Armijo 回溯线搜索可随机化——不要求精确函数值/梯度， 要求估计「以足够大的固定概率、在动态调整的精度内」可得，函数值估计另须 满足方差条件；",
+  "reason": "wrong",
+  "evidence": "S23 (https://arxiv.org/abs/1807.07994v1) p. 5, Assumption 2.4(iii): the function-value estimates must also satisfy a variance condition, so accuracy with high probability is not all that is required. Same reading in product/dfo-team/katya-scheinberg/references/research/cards/c04.md:126."
+ },
+ {
+  "id": "e487a33e6d",
+  "text": "低估 L 破坏保证 [NLP-S1 机器区]。",
+  "where": "05-failure-modes.md:23",
+  "lost": {
+   "source key": [
+    "NLP-S1"
+   ],
+   "words": [
+    "机 器 区"
+   ]
+  },
+  "now": "只有不做试探、直接取固定步长 1/L 的写法才要求 L 已知（原文 p. 544 给 L 已知情形的选项），此时低估 L 破坏保证 （本语料的推论：由原文 (2) 式，步长大于 1/L 时下降判据 (4) 不再必然成立；",
+  "reason": "wrong",
+  "evidence": "https://www.mathnet.ru/eng/dan46009 pp. 543-547 do not discuss an underestimated L. The statement came from the local entry, which marks itself verified: false (01-canon.md:40). It does follow from inequalities (2) and (4) on p. 543, so it stays, marked as an inference of this corpus: 05-failure-modes.md:23."
+ },
+ {
+  "id": "adb5b152d8",
+  "text": "| NLP-R13 | 随机 Armijo 线搜索：估计以固定高概率、动态精度可得 → 期望复杂度匹配一阶方法，凸/强凸达确定性 GD 速率 | 高概率精度 oracle（概率下界与调整机制查原文） | verified-web [NLP-S23] |",
+  "where": "SKILL.md:132",
+  "lost": {
+   "source key": [
+    "NLP-S23"
+   ],
+   "words": [
+    "verified web"
+   ]
+  },
+  "now": "| NLP-R13 | 随机 Armijo 线搜索：估计以固定高概率、动态精度可得，且函数值估计满足方差条件 → 期望复杂度匹配一阶方法，凸/强凸达确定性 GD 速率 | L-光滑、有下界；高概率精度 oracle（概率下界与调整机制查原文）；函数值估计误差的条件二阶矩有动态调整的上界（随步长、梯度范数和算法控制量 Δ_k 变化，可紧可松），以概率 1 达标时可免；凸情形另设有界区域、梯度有界、Δ_k 有上界 | verified-web [NLP-S23] |",
+  "reason": "wrong",
+  "evidence": "S23 (https://arxiv.org/abs/1807.07994v1): accuracy with high probability is not all the theorems assume. Assumption 2.4(iii), p. 5, bounds the second moment of the function-value errors; Assumption 2.1, p. 3, asks for an L-smooth objective bounded below; Assumptions 4.12 and 4.13, pp. 19-20, come on top in the convex case. The row keeps its words and its key S23, with these conditions between them: SKILL.md:139."
+ },
+ {
+  "id": "1dea374a1f",
+  "text": "verified-local（URL 见语料 01-canon.md）： [NLP-S1] Nesterov 1983（本地完整机器区条目）· [NLP-S2] Sutskever 等 2013 · [NLP-S3] Kidambi 等 2018 · [NLP-S4] Ganesh 等 2023",
+  "where": "SKILL.md:173",
+  "lost": {
+   "source key": [
+    "NLP-S1",
+    "NLP-S2"
+   ]
+  },
+  "now": "的本地条目自标 verified: false，不能据它引用，要引 2026-12-22 核实过的俄文原文（URL 见 01-canon.md）。 verified-local（URL 见语料 01-canon.md）： [NLP-S2] Sutskever 等 2013 · [NLP-S3] Kidambi 等 2018 · [NLP-S4] Ganesh 等 2023",
+  "reason": "wrong",
+  "evidence": "NLP-S1 is not verified-local: its local entry marks itself verified: false and gives no address of the paper (01-canon.md:40). The item stands in the verified-web list of the same section with the original it was checked against, https://www.mathnet.ru/eng/dan46009: SKILL.md:197. The other three items are unchanged."
+ },
+ {
+  "id": "e6b256cfd6",
+  "text": "摘要核实内容：经典 Armijo 回溯线搜索的随机适配——不要求精确的函数值 与梯度，只要求「以足够大的固定概率、在动态调整的精度内」可得；",
+  "where": "researchers/katya-scheinberg.md:20",
+  "lost": {
+   "qualifier": [
+    "只"
+   ]
+  },
+  "now": "摘要核实内容：经典 Armijo 回溯线搜索的随机适配——不要求精确的函数值 与梯度，要求「以足够大的固定概率、在动态调整的精度内」可得；",
+  "reason": "wrong",
+  "evidence": "S23 (https://arxiv.org/abs/1807.07994v1): the abstract (p. 1) names accuracy with a fixed probability and does not say that this is all; Assumption 2.4(iii), p. 5, adds a variance condition on the function-value estimates."
+ },
+ {
+  "id": "88d5c72899",
+  "text": "| NLP-R2 | 加速梯度 O(1/k²)，匹配下界故最优；每步成本与 GD 同阶；只对目标间隙、非下降法、L 已知 | 凸、L-光滑(L 已知)、精确梯度；不含强凸参数化 | cited [NLP-S1]（本地机器区在档，常数 unanchored）+ 下界 [NLP-S13] |",
+  "where": "SKILL.md:121",
+  "lost": {
+   "qualifier": [
+    "不"
+   ],
+   "source key": [
+    "NLP-S1"
+   ],
+   "words": [
+    "含 强 凸 参",
+    "化"
+   ]
+  },
+  "now": "| NLP-R2 | 加速梯度 O(1/k²)，匹配下界故最优；每步成本与 GD 同阶（回溯版每步一次梯度、至少两次函数值）；只对目标间隙、非下降法；不要求 L 已知，1983 原文自带步长回溯（每步从上一步的步长起试，不满足系数 1/2 的下降判据才减半，步长不回升；起始步长取两点间距与梯度差之比） | 凸、L-光滑、精确梯度；只有固定步长 1/L 的写法才要求 L 已知；回溯版的证明用到步长不增和下降判据的系数 1/2，判据即在外推点 y_k 处 f(y_k) - f(y_k - α∇f(y_k)) ≥ (α/2)‖∇f(y_k)‖²；换成每步重新起搜的普通回溯，或把 1/2 换成线搜索常用的小 Armijo 常数，都不在其内，后一种迭代可能发散（推论）；强凸情形的线性速率不在本条之内，原文另用同一方法加重启得到，要求 μ 已知（见 NLP-R3） | cited [NLP-S1]（据俄文原文 pp. 543–545；本地机器区在档，自标 verified: false，常数 unanchored）+ 下界 [NLP-S13] |",
+  "reason": "wrong",
+  "evidence": "https://www.mathnet.ru/eng/dan46009: L need not be known (p. 543, step (4)), and the strongly convex case is in the paper, by restarts with its constant known (p. 545). The rest of the row and its key NLP-S1 stay: SKILL.md:128."
+ },
+ {
+  "id": "f4e1d64866",
+  "text": "| NLP-R9 | SGD：凸 O(1/√k)、强凸 O(1/k) 量级期望间隙；常步长到噪声球 | 无偏、方差有界、Robbins-Monro 步长 | cited [NLP-S15, S16] |",
+  "where": "SKILL.md:128",
+  "lost": {
+   "source key": [
+    "NLP-S15",
+    "S16"
+   ],
+   "words": [
+    "robbins monro",
+    "cited"
+   ]
+  },
+  "now": "| NLP-R9 | SGD：强凸、递减步长时 O(1/k) 量级期望间隙，常步长到噪声球；一般凸、步长 1/√k 时前 k 步目标值平均的期望间隙 O(1/√k)，不是末次迭代的保证 | 强凸：L-光滑、无偏、方差有界或至多随梯度平方增长（≤ M + M_V‖∇F‖²），O(1/k) 的保证要求 1/k 型步长（Robbins-Monro 型）的系数大于强凸常数的倒数，因此要知道强凸常数的一个正下界，高估强凸常数会使系数偏小、失去这条保证；常步长与递减步长的首步都不得超过同一个上限（无偏时是 1/(L(1+M_V))，方差一致有界时才等于 1/L，单样本最小二乘这类问题会小很多倍），所以递减步长取 β/(γ+k)，β 即上述系数，用 γ 把首步压到上限以内；一般凸：样本函数凸、样本梯度与迭代点到解的距离有界、噪声独立，步长 1/√k 不是 Robbins-Monro 型 | cited [NLP-S16]（强凸 Thm 4.6、4.7；一般凸 Inset 4.3），步长条件 [NLP-S15] |",
+  "reason": "wrong",
+  "evidence": "S16 (https://arxiv.org/abs/1606.04838v3): the two rates hold under different conditions. Strongly convex: Theorems 4.6 and 4.7, pp. 26-29, with an upper limit on the constant step and on the first step, (4.13) and (4.20), and with a step coefficient above the reciprocal of the strong-convexity constant, (4.20), which p. 29 calls critical for the rate. Merely convex: Inset 4.3, p. 39, with bounded sample gradients, bounded distance to the minimizer and steps 1/sqrt k, whose squares do not sum, so the Robbins-Monro requirement (4.19) of p. 28 fails. S15 stays as the source of that requirement: SKILL.md:135."
+ },
+ {
+  "id": "21ed1fc03b",
+  "reason": "superseded",
+  "evidence": "git log -1 -- teams/nlp-team: the corpus was last changed in 690f5d2; the date and the old commit stay in the honest boundary"
+ }
+]

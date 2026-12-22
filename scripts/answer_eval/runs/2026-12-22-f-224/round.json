@@ -1,0 +1,183 @@
+{
+ "id": "2026-12-22-f-224",
+ "issue": "F-224",
+ "issues": [
+  "F-224",
+  "F-225",
+  "F-226",
+  "F-227",
+  "F-228",
+  "F-229",
+  "F-230",
+  "F-231",
+  "F-232",
+  "F-233",
+  "F-234",
+  "F-235",
+  "F-236",
+  "F-237"
+ ],
+ "skill": "katya-scheinberg",
+ "folder": "product/dfo-team/katya-scheinberg",
+ "fault": "14 statement(s) that their own sources contradict, listed under evidence in the brief: F-224, F-225, F-226, F-227, F-228, F-229, F-230, F-231, F-232, F-233, F-234, F-235, F-236, F-237",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-224",
+   "title": "SKILL.md 说 α ≈ 0.27 时 100% 成功是在 53 个 CUTEr 问题上得到的，卡片记录的其实是玩具二次函数上的失败概率扫描。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/SKILL.md:420：100% success at α ≈ 0.27 on 53 CUTEr problems, far below theory (pp. 27–32).",
+    "references/research/cards/c03.md:191 (card S012, pp. 30–32); references/research/09-evidence-ledger.md:710：Empirically, at (1 − σ) = 0.998 and n = 10, 100% of runs succeed even though α ≈ 0.27."
+   ],
+   "fix": "应分开写：53 个 CUTEr 问题用于无偏噪声下的性能曲线对比（pp. 27–29）；α ≈ 0.27 仍 100% 成功只见于 f = Σ(x_i − 1)²、n = 10 的失败概率扫描（pp. 30–32）。"
+  },
+  {
+   "id": "F-225",
+   "title": "不可靠输入的阈值 p > 1/(m + 1) 漏掉了“函数值精确”这一条件，有噪声时阈值更高。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/SKILL.md:192：unreliable inputs p > 1/(m + 1) [card S083, pp. 15, 22]",
+    "references/research/08-deep-reading-synthesis.md:100 (card S083, pp. 15, 22); references/research/09-evidence-ledger.md:257：S083's p > 1/(m+1) is the exact-value case (p. 15), and under noise the threshold adds 4mε_f/h(ε) (p. 22)."
+   ],
+   "fix": "应写明 p > 1/(m + 1) 只适用于函数值精确的情形，有噪声时还要加上 4mε_f/h(ε)；references/open-problems.md 第 22 行的同一阈值也应补上这个条件。"
+  },
+  {
+   "id": "F-226",
+   "title": "模板 (b) 把“精确 f 或有界噪声”合在一起，却只给出精确 f 的常数 2p/(2p − 1)²；有界噪声下常数和概率门槛都不同。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/SKILL.md:225：constant 2p/(2p − 1)² [card S014, pp. 8–13].",
+    "references/research/cards/c05.md:107 (card S026, p. 13)：Theorem 3.13: for δ < 1/2 − √γ/2, E[N] ≤ 2(1−δ)/((1−2δ)² − γ) · (2Z/h(ᾱ) + (1−γ) log_τ(ᾱ/α0)) (p. 13)."
+   ],
+   "fix": "应写明 2p/(2p − 1)² 只对应精确 f；有界噪声的线搜索用 2p/((2p − 1)² − γ)，且要求 p > 1/2 + √γ/2（γ 为噪声占比参数）[S026, p. 13]。"
+  },
+  {
+   "id": "F-227",
+   "title": "B12 说 ISTA/FISTA 的高概率界可由 S057 直接得到，但卡片说直接的只是步长参数下界，高概率界本身仍是未来工作。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/open-problems.md:44：high-probability bounds (said to be straightforward via S057)",
+    "references/research/cards/c07.md:218 (card S068, p. 22)：high-probability bounds, where the step-parameter lower bound is said to be straightforward via Jin et al. 2025 (= S057);"
+   ],
+   "fix": "应改为：高概率界列为未来工作，其中只有步长参数下界一步被说成可由 S057 直接得到。"
+  },
+  {
+   "id": "F-228",
+   "title": "STORM 几乎必然定理的条件被写成固定的 (1 − α)(1 − β) ≤ 1/440，而这个数只是代入一组教科书常数后的示例值。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/SKILL.md:192：its almost-sure theorem (1 − α)(1 − β) ≤ 1/440 [card S012, pp. 20–22]",
+    "references/research/cards/c03.md:178 (card S012, Cor. 4.12 and Remark 4.13, pp. 20–21); references/research/09-evidence-ledger.md:257：Remark 4.13 plugs in textbook values (κ_ef = κ_eg = κ_bhm = 10L, κ_fcd = ½, γ = 2, η1 = ½)."
+   ],
+   "fix": "应写成：定理要求 α、β 足够接近 1，具体界由 C1、C3 等常数决定；代入教科书常数时为 (1 − α)(1 − β) ≤ 1/440。"
+  },
+  {
+   "id": "F-229",
+   "title": "“没有动量”与同一句引用的 S055 矛盾：那篇是她合著的 Nesterov 动量洗牌梯度法论文。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/SKILL.md:478：ML problems, but classical line search and trust region as the core and no momentum; the 2017–2022 estimator papers used tuned or prescribed steps [cards S002; S009; S055]",
+    "references/research/cards/s02.md:204 (card S055, p. 4)：then applies Nesterov extrapolation ỹ_t = x̃_t + (t−1)/(t+2)(x̃_t − x̃_{t−1}) **once per epoch** (p. 4)."
+   ],
+   "fix": "应限定为：自适应概率预言机这条主线不用动量；并行的机器学习论文中有动量方法（S055，每个 epoch 外推一次）。"
+  },
+  {
+   "id": "F-230",
+   "title": "P9 把“没有任何迭代需要认证模型”也归给 S088 和 S104，但这两篇确定性论文在缩小半径前仍要求几何或模型合格。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/technique-catalog.md:35：the radius then controls both step length and model accuracy, and no iteration needs a certified model.",
+    "references/research/cards/c08.md:88 (card S088, p. 7); references/research/cards/c09.md:221 (card S104, p. 4); references/technique-catalog.md:96：Only if the geometry is already good does it shrink Δ. So Δ is never reduced on a geometry-correcting iteration (p. 7)."
+   ],
+   "fix": "应写明：在概率模型下（S018、S013）无需逐次认证；在确定性的 S088、S104 中该检验只取代 criticality step，失败迭代仍须先确认模型或几何合格才能缩小半径。"
+  },
+  {
+   "id": "F-231",
+   "title": "自校正引理丢了前提：并非任何失败步都会逼出 |ℓ_j(x⁺)| 大的点，还要求没有远点且半径相对模型梯度足够小。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/proof-playbook.md:68 (same claim at references/technique-catalog.md:25, P7)：a failed step plus the interpolation error bound plus Σℓ_j = 1 forces a point with \\|ℓ_j(x⁺)\\| > Λ, so the rejected trial point repairs the set",
+    "references/research/cards/c01.md:179 (card S030, pp. 14–15, Lemma 5.2)：Suppose the iteration is unsuccessful, F_k = ∅ and Δ_k ≤ κ_Λ‖g_k‖."
+   ],
+   "fix": "应补上条件：仅当没有远点（F_k = ∅）且 Δ_k ≤ κ_Λ‖g_k‖ 时，失败步才保证存在可替换的 |ℓ_j(x⁺)| 大的点；不满足时该引理不给出保证。"
+  },
+  {
+   "id": "F-232",
+   "title": "T11 把 p > 1/(m + 1) 写成该框架的一般阈值，漏掉这只是函数值精确时的情形，而 T11 本身讨论的正是带噪函数值。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/proof-playbook.md:169：the threshold is p > 1/(m + 1), i.e. p·ln γ_inc + (1 − p)·ln γ_dec > 0, so a large increase factor tolerates p < 1/2 (pp. 15, 22)",
+    "references/research/08-deep-reading-synthesis.md:100 (card S083, pp. 15, 22); references/proof-playbook.md:220：S083's p > 1/(m+1) is the exact-value case (p. 15), and under noise the threshold adds 4mε_f/h(ε) (p. 22)."
+   ],
+   "fix": "应写明：函数值精确时阈值为 p > 1/(m + 1)，有噪声 ε_f 时还要加上 4mε_f/h(ε)。"
+  },
+  {
+   "id": "F-233",
+   "title": "E15 把扫描网格说成理论值的 0、1、2、4、8 倍，但论文扫描的是 ε_f 的倍数，而理论值是 2ε_f，照做会漏掉低于理论值的 r = ε_f。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/technique-catalog.md:161：Run the practical code at {0, 1, 2, 4, 8}× the theoretical value and compare the best multiple with the theory.",
+    "references/research/cards/c07.md:39 (card S041, p. 33); SKILL.md:389：In the adversarial setup, r ranges over {0, ε_f, 2ε_f, 4ε_f, 8ε_f}. Theory says r < 2ε_f may stall."
+   ],
+   "fix": "应改为：取 r ∈ {0, 1, 2, 4, 8}·ε_f（一阶理论值为 2ε_f，即理论值的 0、½、1、2、4 倍）。"
+  },
+  {
+   "id": "F-234",
+   "title": "P24 说只计非跳过步，但原界的分母是 k + k_n：所有步都计入，非跳过步只是再多计一次。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/technique-catalog.md:73：Telescope a three-point inequality while counting only the non-skipping steps",
+    "references/research/cards/c01.md:130 (card S010, p. 4); references/research/cards/c01.md:222 (card S005, pp. 9–11)：F(y^k) − F* ≤ ‖x⁰ − x*‖²/(2μ(k + k_n)), where k_n counts non-skipping iterations (p. 4). This is O(1/ε), with a bonus for every non-skipped step."
+   ],
+   "fix": "应改为：对所有步做 telescoping，并把非跳过步数 k_n 额外加进分母（k + k_n），这样即使全部跳过也仍有 O(1/k)。"
+  },
+  {
+   "id": "F-235",
+   "title": "P34 说夹逼界与近似矩阵的构造方式无关，却漏掉定理的前提：残差须半正定且迹有界。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/technique-catalog.md:79：Bound the optimal-value change of a QP with an approximated matrix on the same feasible set by a sandwich, independent of how the approximation was built.",
+    "references/research/cards/c2-01.md:114 (card S003, p. 15, Theorem 1); references/research/cards/c2-01.md:119：Theorem 1 needs Q − Q̃ PSD with tr(Q − Q̃) ≤ ε (p. 15)."
+   ],
+   "fix": "应补上条件：只要残差 Q − Q̃ 半正定且 tr(Q − Q̃) ≤ ε，该界就与构造方式无关；残差非半正定时要改用范数界。"
+  },
+  {
+   "id": "F-236",
+   "title": "E4 把“在优化轨迹点上评估并报告达标比例”也归给 D003，但 D003 用的是随机点，报告的是平均对数相对误差。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/technique-catalog.md:146：Evaluate estimators at points harvested from optimization trajectories and report the fraction meeting the theorem's threshold (θ < 1/2), not just the mean error.",
+    "references/research/cards/c04.md:68 (card D003, pp. 10–11); references/research/cards/c06.md:47 (card S006, pp. 29–30)：plus the 69 Schittkowski problems × 100 random points, and report the average log₁₀ relative error for a grid of N and σ"
+   ],
+   "fix": "该做法只应引用 S006 pp. 29–30；若保留 D003，应注明它在随机点上只报告平均误差。"
+  },
+  {
+   "id": "F-237",
+   "title": "E3 的“所有方法停在同一精度”引用了 D001 p. 27，但 D001 用的是相同计算预算，比较的是中位最优测试损失。",
+   "places": [
+    "product/dfo-team/katya-scheinberg/references/technique-catalog.md:145：Stop every method at the same accuracy against a common reference and count the dominant unit of work",
+    "references/research/cards/c06.md:180-181 (card D001, p. 27)：**Equal budget in inner products**: ADAM 100 epochs vs SASS 50 epochs, because SASS needs 2 inner products per iteration (p. 27)."
+   ],
+   "fix": "应把 D001 从等精度停止的出处中移出，或另写一句：D001 按主导工作量单位给各方法相同预算，再比较所得损失。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "4ec4ef2b65eab40c",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

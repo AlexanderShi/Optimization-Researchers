@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-22-f-282",
+ "issue": "F-282",
+ "issues": [
+  "F-282"
+ ],
+ "skill": "timo-berthold",
+ "folder": "product/milp-developer-team/timo-berthold",
+ "fault": "1 statement(s) that their own sources contradict, listed under evidence in the brief: F-282",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-282",
+   "title": "症状表把“在枚举前先跑 mRENS”当作枚举太贵的对策，但卡片和手册自己的数字表明，这样串联后总时间反而略长，换来的是更小的 gap。",
+   "places": [
+    "product/milp-developer-team/timo-berthold/references/solver-developer-playbook.md:369：| My pump’s enumeration is too expensive | [mRENS](#multi-pump) | Box width and total fallback work | Try the LP-history box before enumeration | [R008 pp. 7, 11–12] |",
+    "references/research/cards/c2-01.md:116（卡片 R008，D5，原文 p. 12 正文与表 1，本次打开原文核对）；同一数字也见 references/solver-developer-playbook.md:114：adding mRENS before Stage 3 lowers gap from 35.88 to 20.87% but increases time from 5.54 to 5.78 seconds (Table 1)."
+   ],
+   "fix": "该行应写：嫌枚举太贵时，用 mRENS 代替 Stage 3（论文报告单独的 mRENS 比 Stage 3 少用 62.8% 时间，但不保证子问题可行）；放在 Stage 3 之前串联能缩小 gap，但总时间从 5.54 秒略增到 5.78 秒。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "04544bfe82e722fb",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

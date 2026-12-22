@@ -994,10 +994,19 @@
    "product/milp-developer-team/edward-rothberg/references/research/cards/c03.md:26（card D035, pp. 15–16，同一篇论文）"
   ],
   "next": "打开论文第 13、15、16 页核对，再限定到节点预处理；第 192、205 行是一般规则，看是否也要标明出处。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-253",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-052",
@@ -1009,10 +1018,19 @@
    "../qi-huangfu/references/research/05-peer-critique.md:178：dcp2 can be downloaded. The HuHa13 page links it to Hall's PublicLP page, which offers the file, and HuHa13_TestSet.zip holds all 30 problems, dcp2 included"
   ],
   "next": "应写成：Huangfu 与 Hall 用了 30 个各不相同的 LP，其中 29 个取自公共测试集，dcp2 不属于任何公共测试集，但 30 个都可以从 Hall 的网页下载。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-052",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-053",
@@ -1024,10 +1042,19 @@
    "product/lp-team/qi-huangfu/references/research/04-mentorship.md C2（2026-12-22 核对，页面能下载）"
   ],
   "next": "标明这是 Galabova 论文里的说法，Hall 的网页提供下载。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-053",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-054",
@@ -1039,10 +1066,19 @@
    "references/research/cards/c17.md:22 (card S078, pp. 15–16); also references/research/08-deep-reading-synthesis.md:146：a bias in the model's favour; the matching metric scores a regimen in another population, a bias either way (pp. 15–16)"
   ],
   "next": "应把 S078 从“偏向现行做法”的例证中移出，改写为：它并用两个代理指标（模拟指标偏向模型，匹配指标偏差方向不定），逐一说明偏差，只有结果有利时才进入下一步试验。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-055",
@@ -1054,10 +1090,19 @@
    "references/research/cards/c03.md:76 (card S185, pp. 26–28); also references/research/cards/s2-02.md:109, 110, 112 (card S293, pp. 14–17, 31)：polling with Poisson arrivals, FIFO within each class and changeover times, the convex bound holding for static policies only (pp. 26–28)"
   ],
   "next": "应写明该凸界只是静态策略的下界（S185 定理 5，pp. 27–28）；要给包括动态策略在内的所有策略定界，须用另外那条界（S185 定理 7，p. 29；S293 定理 4，pp. 21–23）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-056",
@@ -1069,10 +1114,19 @@
    "references/research/cards/s2-04.md:46, 49 (card S207, pp. 4–5, 13); the row's own cards S130 (pp. 7–8) and S205 (pp. 7–9) treat the makespan only：The fluid optimum is a lower bound only when the weights do not depend on the stage; in general the paper proves Z_JS ≥ Z_F − O(N) and says it could not prove more (pp. 4–5)."
   ],
   "next": "应限定为完工时间目标下流体松弛有闭式解且是下界，并注明持有成本目标下只有权重与工序阶段无关时流体值才是下界，否则只能证到相差 O(N)（S207）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-057",
@@ -1084,10 +1138,19 @@
    "references/research/cards/c2-01.md:86 (card S072, p. 21); exactness at order N is stated for restless bandits in references/research/cards/c06.md:101 (card S051, p. 7)：a gap remains for networks, attributed to a region that \"is not always a polyhedron\" (p. 21)"
   ],
   "next": "应把“最高层精确”限定在不安分老虎机的 N 阶松弛（S051、S185），并注明多类排队网络的高阶松弛（S072）没有精确性保证，仍留有间隙。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-058",
@@ -1099,10 +1162,19 @@
    "references/research/cards/c07.md:168, 195 (card S004, p. 11)：TSP under the triangle inequality (α = 3/2) does not transfer, because the modified instances may violate the inequality (p. 11)."
   ],
   "next": "应写明：只有当 n + 1 个修改成本后的名义实例仍属于该近似算法适用的子类时，近似保证才传递；度量 TSP 的 3/2 近似就不传递。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-059",
@@ -1114,10 +1186,19 @@
    "references/research/cards/s08.md:180–181 (card S165, pp. 21, 31); also references/research/cards/s07.md:347, 352 (card S134, pp. 2–4, 16, 19)：Without its assumptions it fails: gaps become unbounded outside the orthant or with uncertain A, B (p. 21)."
   ],
   "next": "应写明：两个界针对右端项不确定的覆盖型问题，且不确定集在非负象限内；成本也不确定时变为 4（S134）和 (1 + ρ/s)²（S165）；S165 的模型中 A、B 不确定时差距可以无界。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-060",
@@ -1129,10 +1210,19 @@
    "references/research/cards/c12.md:15–20 (card S040, pp. 3–6)：with Lemke's pivoting method on the LCP formed by the QP's KKT conditions. It is warm-started from the parent's basis"
   ],
   "next": "应改为：LO 主题的论文没有这类研究，但 S040（2009）在分支定界节点上用 Lemke 法求解 QP 的 KKT 系统，并研究了删行列后的基更新、LU 分解和热启动。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-061",
@@ -1144,10 +1234,19 @@
    "references/research/cards/c19.md:44 (card S039, pp. 3, 16–23); also references/research/cards/c18.md:54 (card S013, p. 27) and references/research/cards/s07.md:163 (card S053, p. 5)：a data-driven DRO that reduces to an LP or SOCP for off-the-shelf solvers in most cases of practical interest"
   ],
   "next": "应写明：基于检验的集合多数得到 LP 或 SOCP，只有部分检验（如 G 检验）需要指数锥；这里对比的矩集合（S053、Delage–Ye）需要 SDP/LMI。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-062",
@@ -1159,10 +1258,19 @@
    "references/research/05-peer-critique.md:237; also references/research/cards/c2-02.md:278 (card S090, p. 12) and references/domains/03-RO-robust-adaptive.md:191：Parameter uncertainty is folded in by treating the parameters as decision variables pinned at their estimates (problem (28), p. 12)."
   ],
   "next": "应写明：Cakmak 等人的说法是该方法不适用于只有参数不确定性的情形；S090 本身能同时处理实现误差和参数不确定性。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-063",
@@ -1174,10 +1282,19 @@
    "references/research/cards/c02.md:15, 32 (card S052, pp. 5–7)：the property fails without the triangle inequality (p. 6), absorbed by Theorem 3"
   ],
   "next": "应写明：在三角不等式下，度约束不改变 LP 值；一般成本要先换成最短路长度（定理 3）再用这一性质。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-064",
@@ -1189,10 +1306,19 @@
    "references/research/cards/s20.md:26 (card S290, Theorem 4, p. 11)：When γ ≥ max_{x∈X} ‖Wx‖∞², its continuous relaxation is (weighted) Basis Pursuit Denoising (Theorem 4, p. 11)"
   ],
   "next": "应写明：当 γ ≥ max‖Wx‖∞² 时，该 MISOCP 的透视松弛才等于（加权）基追踪去噪。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-065",
@@ -1204,10 +1330,19 @@
    "references/research/cards/s2-14.md:82–83 (card S183, p. 21 and Table 3, p. 22; pp. 23–25, Table 5)：With SOC minors: 8.87% on arrhythmia (k = 20) in 22 s, against 18.45% for Berk–Bertsimas in 600 s (p. 23). On 600 GB of RAM it reaches p = 8000, with gaps from 0.01% to 54.4% (Table 5, pp. 24–25)."
   ],
   "next": "应写明：低于 2% 的差距只针对用松弛 (20) 加舍入、最优解已知的实例；改用 SOC 子式松弛后 arrhythmia（k = 20）为 8.87%，p 到 8000 时为 0.01%–54.4%。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-066",
@@ -1219,10 +1354,19 @@
    "references/research/cards/c19.md:134, 136–137 (card S104, Table 4, p. 24; Tables 6–8, pp. 27–29; the tallies are the card reader's)：My tally over all data sets: robust-in-both SVM against regularized SVM wins 26 and loses 35; logistic regression wins 32 and loses 33."
   ],
   "next": "应写明领先是相对名义 SVM、名义逻辑回归和 CART 而言，并注明按卡片统计，对正则化 SVM 为 26 胜 35 负、对正则化逻辑回归为 32 胜 33 负、对名义 OCT 为 24 胜 28 负。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-067",
@@ -1234,10 +1378,19 @@
    "references/research/cards/c2-01.md:139 (card S098, p. 33); also references/research/cards/c05.md:25 (card S156, Theorem 5, p. 29)：Its open problem, an optimal algorithm for the fluid problem (p. 33), is the subject of Luo–Bertsimas (S156, received October 1995), which cites Avram–Bertsimas–Ricard (card S156, p. 2)."
   ],
   "next": "应从开放问题中移出，或注明这是 1994 年预印本的提法，后由 S156 的有限收敛算法处理，剩下的限制是求解时间随精度要求近乎指数增长。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-068",
@@ -1249,10 +1402,19 @@
    "references/research/cards/s04.md:129 (card H010, pp. 25–28); also references/domains/04-CP-convex-conic-moment.md:31 (S007 pp. 16–18)：it computes SDP relaxations on three small networks and proposes two network policies, though the policies are untested (pp. 25–28)."
   ],
   "next": "应注明这是 1995 年综述的提法：网络 SDP 松弛已在 H010（1999，网络算例上增益不显著，单站算例上不精确）和 S007（2000，两站网络比 LP 界提高 55–60%）中算过，仍开放的是系统化的策略导出和差距界。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-069",
@@ -1264,10 +1426,19 @@
    "references/research/cards/c04.md:199 (card S009, pp. 36–37); also references/domains/05-SD-stochastic-dynamic-queueing.md:51：Under multiplicative impact the policy has a threshold structure (pp. 36–37): wait for the last period if θ ≤ 1/2; the naive split if θ = 1; front-load if θ > 1."
   ],
   "next": "应写成：等额拆单在线性永久冲击加算术随机游走下最优，在带禁止卖出约束的乘性冲击模型 θ = 1 时也最优；“仅一种特例”是论文第 43 页自己的说法。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-070",
@@ -1279,10 +1450,19 @@
    "SKILL.md:138; also references/research/09-evidence-ledger.md:138：⚠ thin process evidence; one printed critique, via a guest card"
   ],
   "next": "应删去这句，或改为：旧版 Domain Map（见 ledger）曾写“未发现”，现行 SKILL.md 已更正为一条经客座卡片得到的书面批评。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-071",
@@ -1294,10 +1474,19 @@
    "references/research/cards/c2-06.md:197, 256 (card S113, p. 23)：With a fixed, finite-dimensional rule space a positive ε \"is not necessary\"; it pays off only at N ∈ {10, 25} (p. 23)."
   ],
   "next": "应写成：决策规则空间固定且有限维时，正的 ε 对避免渐近过拟合不是必需的，但在小样本（N = 10、25）下仍降低样本外成本。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-072",
@@ -1309,10 +1498,19 @@
    "references/research/cards/c13.md:190 (card S026, p. 8); also references/research/cards/c13.md:79, 88 (card S012, pp. 6–7, 11, 14)：unequal maxima give the bound (2), which depends on the ratio B/L (p. 8)"
   ],
   "next": "应写明：效用集为凸紧集且各方最大可达效用相等时，效率损失的界只依赖人数；最大效用不等时界还依赖其比值，效用集非凸时损失可任意接近 1。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-073",
@@ -1324,10 +1522,19 @@
    "references/research/cards/c04.md:199, 241 (card S009, pp. 36–37); also references/domains/09-AP-applications.md:48：Under multiplicative impact the policy has a threshold structure (pp. 36–37): wait for the last period if θ ≤ 1/2; the naive split if θ = 1; front-load if θ > 1."
   ],
   "next": "应写成：等额拆单在线性永久冲击加算术随机游走下最优，在带禁止卖出约束的乘性冲击模型中 θ = 1 时也最优，其他情形一般不最优；references/research/09-evidence-ledger.md 第 973 和 1369 行的同一说法一并改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-074",
@@ -1339,10 +1546,19 @@
    "references/research/cards/c30.md:49 (card S307, pp. 21–22)：The result is still an LP, and its size is counted: 2·|D|·(5·|N|·|H|·|M|·|Y| + 1) new variables"
   ],
   "next": "应把能源 LP 从“不增加变量”的列举中分出来，写明它聚合约束后对偶化仍是 LP，但要增加变量和约束。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-075",
@@ -1354,10 +1570,19 @@
    "references/research/cards/c15.md:19 (card S058, pp. 11–12); the condition is at references/research/cards/c15.md:16 (Remark 3, p. 10)：The paper prints the boundary: linear demand gives an LP (Eq. 15), multinomial-logit demand a non-convex problem (pp. 11–12)."
   ],
   "next": "应写成：待估函数对参数线性时，对偶间隙把逆均衡估计化为一个锥规划（LP 或 SOCP），非参数核形式为凸 QP；多项 logit 需求等非线性参数化则可能是非凸问题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-054",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-076",
@@ -1369,10 +1594,19 @@
    "references/research/cards/c12.md:36 (S080 arXiv p. 31; also c12.md:62, p. 28, inequality-only test set, and c12.md:78, p. 31); references/research/cards/c14.md:137 (S128 p. 22, bound constraints)：Noisy constrained runs use h_i = max{1,|x_i|}·√σ_f with no Lipschitz constant (p. 31)."
   ],
   "next": "改为：带噪一般约束的收敛理论与放松的接受测试只覆盖等式约束，S128 另有界约束下的投影梯度理论；一般不等式约束只有数值实验（S080 用 KNITRO SQP 加按 σ_f 设定的差分区间，带噪时与 COBYLA 相当），带噪的障碍、filter 或不等式测试仍是推断。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-077",
@@ -1384,10 +1618,19 @@
    "references/research/cards/c06.md:59 (S047 pp. 10–11)：Stability favours SAND: its basis is flexible, and it never integrates the model at a poor x̄, where \"increasing modes\" can blow up (pp. 10–11)."
   ],
   "next": "改为：按存储、稳定性、成本三条标准权衡后因存储选缩减空间；稳定性支持全空间，成本在 4D-Var 中相同，所以保留混合方案以备出现不稳定。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-078",
@@ -1399,10 +1642,19 @@
    "references/research/cards/c06.md:32 (S029 §7, pp. 17–21; also c06.md:23 and c06.md:29, pp. 16–17); same error in references/technique-catalog.md:76 (E5)：including how the incumbent heuristic fails (two codes, p. 2; MPC failures, §7, pp. 17–21)"
   ],
   "next": "预测校正法的失败分析改引 [S029 pp. 17–21]，第 16–17 页改述为作者对两个代码剩余失败逐一分类并说明原因；技术目录 E5 也去掉“现有启发式”的说法。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-079",
@@ -1414,10 +1666,19 @@
    "references/research/cards/c14.md:41 (S124 p. 30); references/research/03-process-evidence.md:166;references/research/cards/c10.md:96 and c10.md:100 (S038 p. 4 and p. 21)：Three arms: noise-free unmodified KNITRO, noisy unmodified, and noisy modified (p. 30)."
   ],
   "next": "三臂案例改为 arXiv:2411.02665 [03 §2.4; S124 p. 30]；arXiv:1803.10173 只作为先无噪声、后有噪声、再消融恢复机制的案例 [S038 pp. 3–5, 19–22]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-080",
@@ -1429,10 +1690,19 @@
    "references/research/cards/c03.md:69 (S024 pp. 3, 11–12)：The trust-region step is computed as the primary step, and cheap backtracking is used only after it fails, under a condition that keeps the trust-region theory (pp. 3, 11–12)."
   ],
   "next": "D9 只保留 S013 和 S011；S024 另写一条：先算信赖域步，失败后用廉价回溯代替重解子问题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-081",
@@ -1444,10 +1714,19 @@
    "references/research/09-evidence-ledger.md:522 (C6); SKILL.md:241; references/research/cards/c07.md:66 (S053 p. 4)：the infeasibility arrow (2006 limitation → 2010/2014 papers) is now partly documented"
   ],
   "next": "改为：由 IPOPT 基准到不可行性 SQP 的联系仍按时间推断；部分有依据的只是 2006 年自述的局限到 2010/2014 年论文这条线 [C6; S053 p. 4]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-082",
@@ -1459,10 +1738,19 @@
    "references/research/cards/c06.md:147 (S052 pp. 2, 5)：For this topic it partly turns the Roundtable Card's inferred disagreements with Fletcher and Gill into stated ones."
   ],
   "next": "改为：多数为推断；只有在不可行性处理上有明文，S052 第 2、5 页批评了 Fletcher–Leyffer 的切换准则难以设计，以及 SNOPT 只在遇到困难时才启用罚函数方法。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-083",
@@ -1474,10 +1762,19 @@
    "references/research/cards/c13.md:78 (S084 p. 15); references/research/cards/c14.md:73 (S124 p. 29)：With m = 0, C1 reduces to the conditions of the unconstrained analysis [1] (p. 15)."
   ],
   "next": "零噪声退化只引 S071 和 S082；S084 第 15 页、S124 第 29 页改列为去掉约束后退化为无约束分析的检查。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-084",
@@ -1489,10 +1786,19 @@
    "references/research/cards/c14.md:169 (S150 pp. 3–4)：Everything else is the unconstrained IBO method unchanged: ratio test on f, radius update and interpolation-set update (pp. 3–4; Alg. 1, p. 4)."
   ],
   "next": "从 D15 删去 S150，或另立一条：保留无约束插值法，只把步长子问题换成带原约束的模型极小化。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-076",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-085",
@@ -1504,10 +1810,19 @@
    "references/research/cards/c16.md:128 (card S050, arXiv v1 p. 6); same wording in references/solver-developer-playbook.md:102 and references/technique-catalog.md:37：(ii) stalling: two consecutive iterations in which the maximum violation falls by less than a factor of 2^4 (extracted as \"24\") (p. 6)"
   ],
   "next": "应写成：连续两轮精化中，每一轮最大违反量的下降倍数都小于 2^4 时判为停滞（例如每轮各降 10 倍也触发，尽管两轮合计降 100 倍）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-086",
@@ -1519,10 +1834,19 @@
    "references/research/cards/c13.md:50 (card S012 p. 11), with c13.md:42 (S012 pp. 4, 6, 10, 18) for what the proxies control; the practice itself is in references/research/cards/c17.md:267 (card S080 p. 20); same citation in SKILL.md:406 and references/technique-catalog.md:68：The time limit is 2 h, and 4 h for data collection."
   ],
   "next": "应改引 S080 p. 20，并限定为隔离单个组件的实验（5 万节点、5000 次冲突调用的上限）；S012 只说明用确定性代理控制单个启发式的时长，整体性能对比仍用墙钟时限。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-087",
@@ -1534,10 +1858,19 @@
    "references/research/cards/c15.md:19 (card S036 p. 21); SKILL.md:344 also says \"out of gap statistics\"：Gap closed (arithmetic means) on 367 instance-seed pairs after removing infeasible instances and those where floating-point and exact solutions disagree"
   ],
   "next": "应写成：在间隙闭合统计中剔除这类实例 [S036 p. 21]；精确与浮点求解器之间的计时对比剔除它们，应引 S022 p. 17。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-088",
@@ -1549,10 +1882,19 @@
    "references/research/cards/c13.md:260 (card S034 p. 25, Table 4); the Farkas diving result is c13.md:258 (S034 pp. 17-19)：Disabling conflict analysis inside conflict diving costs 13 solved instances and 3% time, and the dual integral worsens by 3.1%. So here the conflicts are the main driver (Table 4, p. 25)."
   ],
   "next": "应限定为 Farkas diving：其收益主要来自可行解而非冲突约束；同文的 conflict diving 则相反，冲突约束是主要来源（p. 25）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-089",
@@ -1564,10 +1906,19 @@
    "references/research/cards/c10.md:338 (card D002 p. 12); references/research/cards/c3-01.md:127 (card S022 p. 14)：it runs only if it has been called at most half as often as the exact LPs for bounding, and it is disabled above 80% continuous variables (p. 12)"
   ],
   "next": "应写成：连续失败 1000 次后停用修复 [S022 p. 14]；D002 的规则是修复调用次数不超过精确定界 LP 次数的一半。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-090",
@@ -1579,10 +1930,19 @@
    "SKILL.md:366; references/solver-developer-playbook.md:66; card S029 file p. 9, Lemma 3 (page image of arXiv 1912.12820 checked)：With ε = max{η, 1/α} and α ≥ 2, the primal and dual feasibility violations are at most ε^k."
   ],
   "next": "目录 PD1 应把 α > 2 改为 α ≥ 2。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-091",
@@ -1594,10 +1954,19 @@
    "references/research/cards/c11.md:54 (card S002 p. 37); same claim in SKILL.md:537：rests on a measurement between model-group pairs and top-5 nearest-neighbour pairs in the scaled feature space (p. 37), not between clusters and groups"
   ],
   "next": "应写成：检验同一模型组的实例对落入特征空间前 5 近邻对的概率（约 0.734，基准约 0.007），验证的是特征空间的相似度，而不是聚类。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-092",
@@ -1609,10 +1978,19 @@
    "references/research/cards/c10.md:75 (card S041, pp. 20-21); same condition in references/research/cards/c10.md:74 (S041 p. 19) and references/research/cards/c18.md:66 (S087 pp. 24-25)：If unverified candidates stay positive in the LP, all are fixed to zero, and the LP then no longer gives a valid dual bound (pp. 20-21)."
   ],
   "next": "应改为：只有掌握定价问题本身的有效对偶界（用于 Farley 或 Lagrange 界）时，中间界才可报告；一旦把未验证的列固定为零，此后就不能再得到有效对偶界，只能保留此前的界。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-093",
@@ -1624,10 +2002,19 @@
    "references/research/cards/c16.md:77 (card S021, p. 5); likewise references/research/cards/c08.md:30 (S006 p. 19) and references/research/cards/s01.md:234 (S054 pp. 10-11)：Define the \"affected\" subset mechanically, as the instances on which the arms differ in dual simplex iterations (p. 5)."
   ],
   "next": "应改为：运行前固定的是判定规则；子集可以按结构特征事先划出（H001 第 5 页），也可以按求解路径是否改变在运行后机械地划出（S021、S006、S054）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-094",
@@ -1639,10 +2026,19 @@
    "references/research/09-evidence-ledger.md:1191 (card S029 p. 9, checked there against the typeset Lemma 3); also SKILL.md:366：with ε = max{η, 1/α}, α ≥ 2 [S029 p. 9] (checked against the [typeset Lemma 3]"
   ],
   "next": "应把 α > 2 改为 α ≥ 2（等号在抽取文本时丢失），α = 2 也在定理范围内。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-095",
@@ -1654,10 +2050,19 @@
    "references/research/cards/c15.md:135 (card S074, pp. 9-10) and references/research/cards/c15.md:27 (card S036, pp. 24-25)：Method 2 ⚠ variant: the two arms are compared on different subsets, and no default-solver factor is printed (pp. 9–10)."
   ],
   "next": "两个倍数的出处应只留 S022 第 17–18 页和 S021 第 11–12 页；S036 与 S074 应注明只是在精确臂和简化浮点臂内各自比较组件开与关，没有默认倍数。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-085",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-096",
@@ -1669,10 +2074,19 @@
    "references/research/cards/c02.md:168 (card S009, p. 8; convexity c02.md:167, pp. 5-6; nonconvex case c02.md:170, p. 10; also references/technique-catalog.md D14)：A trust-region guard: fathom on QP infeasibility only if the trust region is inactive; otherwise go through restoration (p. 8)."
   ],
   "next": "应写成：在凸性下且信赖域不起作用时，带线性化目标割的 QP 不可行才可剪枝；信赖域起作用时转入恢复阶段，非凸时只在经典分支定界也会剪枝时才剪。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-096",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-097",
@@ -1684,10 +2098,19 @@
    "references/research/cards/c04.md:56 (card S020, p. 17; Table 2, p. 9, at c04.md:24: catastrophic failures KNITRO 19, LOQO 20, filterMPEC 0 of 137; core idea c04.md:18)：Interior point methods are less robust, failing on about 15 % of problems."
   ],
   "next": "应限定为：加松弛并写成 z1ᵀz2 ≤ 0 后，可靠的 SQP 求解器能处理互补约束；同一测试中 2002 年的内点求解器约 15% 失败。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-096",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-098",
@@ -1699,10 +2122,19 @@
    "references/research/cards/s10.md:139 (card S084, p. 12); also references/research/cards/s11.md:51 and s11.md:64 (card S093, pp. 5-6, 23-24)：linear steady-state PDE with nonsingular stiffness matrix, so the states can be eliminated (p. 12)"
   ],
   "next": "应写明：状态方程是线性 PDE（离散后刚度矩阵非奇异）时，可消去状态 [S084 p. 12] 或叠加预计算的 PDE 解 [S093 pp. 23–24]；非线性 PDE 不能叠加。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-096",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-099",
@@ -1714,10 +2146,19 @@
    "references/research/05-peer-critique.md:197 (arXiv 2608.10624v1, p. 6; [25] = Manns and Schiemann, SIAM J. Control Optim. 61(6), 2023)：Nevertheless, the convergence theory of [20] for d = 1 and [25] for d ≥ 2, still applies"
   ],
   "next": "应写成：2022 年原文的理论只覆盖 d = 1 [S065 p. 8]，d ≥ 2 的收敛理论见 Manns 与 Schiemann 2023；d ≥ 2 仍缺的是高效的子问题求解器 [05 §5.1]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-096",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-100",
@@ -1729,10 +2170,19 @@
    "references/research/cards/c03.md:48 (card S001, pp. 23-24)：upper bound active in 11% / 21% of iterations, unblocking 1.4% / 2.3%, corner rules ≈ 0.3%"
   ],
   "next": "应写成：解除阻塞和角点规则很少触发（约 0.3%–2.3%），但违反度上界在 11%/21% 的迭代中起作用。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-096",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-101",
@@ -1744,10 +2194,19 @@
    "references/research/cards/c15.md:18 (S082 pp. 5–6, 8, 12)；同一缺漏也在 SKILL.md:319–320：The heuristic is thus motivated by Theorem 1, not covered by it."
   ],
   "next": "应写明：有限性只对固定的整数矩阵A、右端项取自有理向量生成的格成立（纯整数规划则为任意右端项），混合整数规划的任意右端项仍是未决问题，S082按±10%扰动做的复用是受定理启发的启发式，不在定理覆盖之内。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-101",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-102",
@@ -1759,10 +2218,19 @@
    "references/research/cards/c09.md:92 (S044 p. 18, Prop. 1)：If the integer part x* of an optimum is unique and stays feasible in a neighbourhood of b, then x* stays optimal for all nearby b̂."
   ],
   "next": "应写成：最优解的整数部分唯一、并且在b的邻域内保持可行时，它对附近的右端项仍然最优。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-101",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-103",
@@ -1774,10 +2242,19 @@
    "references/research/cards/c12.md:18 (S071 pp. 4, 7–9)：Closed case (Thm 3, pp. 7-8) adds \"no low-dimensional components\" T ⊆ cl(int T). The authors admit this condition \"is not easy to verify\" (p. 9)"
   ],
   "next": "应写明：该结论针对三个严格二次不等式，要求n≥3、存在正定组合且凸包不是全空间；对≤约束还要求没有低维分量，作者承认这一条不易验证。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-101",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-104",
@@ -1789,10 +2266,19 @@
    "references/research/cards/c04.md:20 (S014 pp. 25–26, 28)：BARON finds the best solution on the largest fraction overall but deteriorates for n ≥ 30"
   ],
   "next": "应写明：MILP限制的优势出现在输出数n≥30的较大算例上，BARON在那里原始解变差；全部70个算例合计时，BARON取得最好解的比例最高。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-101",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-105",
@@ -1804,10 +2290,19 @@
    "references/research/cards/c19.md:169 (S110 p. 5)；SKILL.md:568；同一说法也在 SKILL.md:25 和 617：RQ2, scale: up to 13.604 B variables and 40.807 B nonzeros on 76 mixed GPUs across 29 nodes in 1,905 s (Table 2, p. 5)."
   ],
   "next": "应写成：超出PC规模的记录有一篇2026年合著的GPU集群线性规划论文，但看不出他个人的贡献，因此没有可提炼的方法，而不是没有记录。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-101",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-106",
@@ -1819,10 +2314,19 @@
    "references/research/03-process-evidence.md:261；references/research/cards/c07.md:38 (S008 p. 25)：Intel Core i5 3.33 GHz with 4 GB RAM (2014); laptop Core i7 2.00 GHz with 8 GB (2015); Core i5 2.50 GHz with 16 GB (2017)"
   ],
   "next": "应写成：2014–17年的OPF结果在4–16 GB内存的个人电脑上得到。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-101",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-107",
@@ -1834,10 +2338,19 @@
    "references/research/cards/c16.md:61 (S075)；references/research/cards/c19.md:142 (S109 pp. 17, 19)；另见 SKILL.md:284：certified gaps come only from SCIP's dual bound."
   ],
   "next": "应写成：燃气网论文S059在大算例上借用BARON的下界，水网论文S075用SCIP的对偶界，S109在城市管网上用BARON、在采出水算例上用去掉非线性约束的MILP下界。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-101",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-108",
@@ -1849,10 +2362,19 @@
    "references/research/cards/c10.md:168 (card S004 p. 24; also c10.md:154 pp. 19–22 and c10.md:169 p. 26); references/research/09-evidence-ledger.md:243：Budgets: per-problem budgets come from BFGS-SQP's time, with β ∈ {1, 5, 10, ∞}."
   ],
   "next": "应改为：按自己方法的逐题耗时乘以β切片（β=1、5、10、∞），对手更快时再说明以对手耗时为预算的结果；references/research/08-deep-reading-synthesis.md第66行的同一说法一起改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-109",
@@ -1864,10 +2386,19 @@
    "references/research/cards/c17.md:60 (card S057 p. 13; Theorem 14, p. 18, covers ρ → 0); references/research/cards/c04.md:138 (card S009 p. 11)：(Rφ) and (Rc) imply (Rv), so DUST triggers only finitely often in a subproblem"
   ],
   "next": "应写明适用范围：在单个QP求解内（S057），或在满秩雅可比等正则条件下（S032），证明参数只更新有限次；趋近不可行驻点时则要让ρ足够快地趋于零（S009）；技术目录P6行对S057写的“整个运行一致有界”也要改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-110",
@@ -1879,10 +2410,19 @@
    "references/research/cards/c10.md:170 (card S004 p. 26; spectral set at c10.md:169, pp. 25–26)：BFGS-SQP finds 59% against SQP-GS's 34% even at β = ∞, while being 14.4 times faster."
   ],
   "next": "应分开写：在Lipschitz的伪谱半径组上，BFGS-SQP不限预算也更好（59%对34%）且快14.4倍；在非Lipschitz的谱半径组上，SQP-GS不限预算更好（78%对22%）但耗时是26.6倍。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-111",
@@ -1894,10 +2434,19 @@
    "references/research/cards/c06.md:56 (card S036 p. 10; repeated under Transferable techniques, c06.md:77)：drop tolerances divided by 3 after 1,500 SQMR iterations, up to 4 attempts, then fall back to Algorithm 3, p. 10"
   ],
   "next": "应写成两个触发条件：接受步长低于10⁻³，或预条件子最多加紧四次后内层求解仍不达标；第367行的“only when”也要同样改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-112",
@@ -1909,10 +2458,19 @@
    "references/research/cards/c05.md:12 (card S010 p. 2); also references/research/cards/c05.md:56 (card S017 p. 1) and references/research/09-evidence-ledger.md:538：the inequality-constraint and production-code rung of the inexact Newton line: SQP 2008 → nonconvex (S017) → rank-deficient [16] → this paper (p. 2)"
   ],
   "next": "应改为：确定性路线从满秩等式约束的非精确SQP起步，依次是非凸、秩亏、不等式与生产代码；随机路线从满秩等式约束起步，下一级是秩亏，顺序不同，需另行注明。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-113",
@@ -1924,10 +2482,19 @@
    "references/research/cards/c10.md:60 (card S064 p. 2; degenerate runs, pp. 18–19)：will not ensure convergence unless one imposes strong requirements on the employed linear system solver"
   ],
   "next": "应改为：仅靠逐步收紧容差不能保证收敛，除非对线性求解器提出很强的要求；它在S064的一个退化算例上用的Krylov迭代反而少于精确基线和SSN；第406行同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-114",
@@ -1939,10 +2506,19 @@
    "references/research/cards/c23.md:65 (card S030 p. 24); references/research/09-evidence-ledger.md:462：f(x_k) ≥ −10²⁰ at all iterates in all runs of the authors' own algorithm, and no Gurobi errors, giving 323 problems (p. 24)"
   ],
   "next": "应改为：LICQ筛选在2021年再次出现（S037），2024年的S030则按目标值在所有运行中不低于−10²⁰且Gurobi不报错来筛题，两者都属于按运行结果筛题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-115",
@@ -1954,10 +2530,19 @@
    "SKILL.md:326 and SKILL.md:350; references/research/cards/c06.md:22 (card S033 pp. 22–23, 25–27)：Dropping problems no solver solved is symmetric but still outcome-based; PIPAL did it and reported the pre-filter counts (438 → 417; 125 → 120 and 105;"
   ],
   "next": "应从E14去掉S033第25–26页，或注明：PIPAL只有规模与无约束两条是事前规则，438→417、125→120和105都是按运行结果删题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-108",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-116",
@@ -1969,10 +2554,19 @@
    "references/research/cards/c2-01.md:220 (S050 pp. 1–19); references/research/cards/c2-02.md:73 (S067 p. 20); references/research/cards/c04.md:97 (S003 p. 26); references/research/cards/c02.md:194 (S005); SKILL.md:493：There are no rates and no complexity results (checked pp. 1–19)."
   ],
   "next": "应改为：这些方法都有某种收敛保证，但有已知复杂度阶的只是其中一部分：带充分下降的方向直接搜索和概率下降有评估复杂度界，序贯检验有期望迭代数界 O(n/ε²)，Full-low 只有按成功 Full-Eval 迭代数计的界；DMS、PSwarm、全局收敛 ES 和尾界采样在所引论文中没有速率或复杂度结果。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-117",
@@ -1984,10 +2578,19 @@
    "references/research/cards/c2-04.md:74 (S096 p. 2); references/research/cards/c2-04.md:76–77 (S096 pp. 7–8); same wording in references/research/09-evidence-ledger.md:348：it needs no explicit preferences, handles any number of objectives, does not approximate the efficient set and involves no interaction (p. 2)."
   ],
   "next": "应改为：只需要一个折中点时，直接在权重单纯形上最小化 MCF 求 knee（每次求值解一个加权和问题），不必先算出前沿；前提是可标量化且有一、二阶导数。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-118",
@@ -1999,10 +2602,19 @@
    "references/research/cards/c05.md:122 (S019 p. 20); references/research/cards/c2-04.md:161 (S102 p. 16, Theorem 3.6); references/research/cards/c2-04.md:175–176 (S102 pp. 13–16); SKILL.md:231：Uniform random directions qualify when m > log₂[1 − ln θ / ln γ]."
   ],
   "next": "应写明：无噪声、光滑时单方向的门槛由 m 规则给出，即 γθ > 1（如 γ=2、θ=0.6）；3 log γ + 11 log θ > 0 是 S102 带噪序贯检验算法的充分条件（成功概率下界 3/14），低于它并不等于 Huang & Zhang 所说的不收敛。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-119",
@@ -2014,10 +2626,19 @@
    "references/research/cards/c06.md:39 (S017 p. 18); references/research/cards/c05.md:231 (S016 p. 13); references/research/08-deep-reading-synthesis.md:105：PF-SMG (Algorithm 2, p. 18) keeps a list of nondominated points."
   ],
   "next": "应改为：无导数路线和部分 ML 论文（S016、S017 的 PF-SMG，以及 S065）保留非支配列表；另一部分 ML 论文（S093、S111）用步数权重扫出前沿；S016 使用随机梯度，不应归入无导数路线。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-120",
@@ -2029,10 +2650,19 @@
    "references/research/cards/c2-02.md:73 (S067 p. 20, Remark 5.1); references/research/09-evidence-ledger.md:327 keeps \"in the smooth case\"; SKILL.md:493：In the smooth deterministic case the complexity is O(ε^{−q/(q−1)}) [37]. The nonsmooth trade-off is left open (p. 20)."
   ],
   "next": "应补上条件：迭代复杂度 O(ε^{−q/(q−1)}) 只对光滑确定性情形成立；非光滑带噪时 q 与迭代次数的权衡没有已证结论。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-121",
@@ -2044,10 +2674,19 @@
    "references/research/cards/c2-01.md:335 (S041 pp. 5, 8); SKILL.md:591; references/research/cards/c05.md:152 (S019 pp. 16, 20, 22)：It is not an oracle lower bound on the evaluations that any direct-search run must use."
   ],
   "next": "应改为：n² 只在充分下降的上界模板内、就正生成集的选择而言最优，不是该类方法的下界；光滑无约束时用 m 个随机方向可做到 O(mnε⁻²)。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-122",
@@ -2059,10 +2698,19 @@
    "references/research/cards/c03.md:23 (S008 pp. 3–4); references/research/cards/c02.md:192 (S005 pp. 10–11); references/research/cards/c04.md:65 (S012 p. 6); SKILL.md:590：Kept: the mesh/lattice, the poll, positive spanning sets, and acceptance by *simple* decrease f(x_{k+1}) < f(x_k) (p. 3–4)."
   ],
   "next": "应按年代区分：2001–2012 年的 SID-PSM、PSwarm 用网格加简单下降，MFN 论文也按简单下降接受，2013 年起才以充分下降为主。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-123",
@@ -2074,10 +2722,19 @@
    "references/research/cards/c04.md:97 (S003 p. 26); references/research/cards/c2-02.md:73 (S067 p. 20)：the theory guarantees only a limit point in a stationary form of the front"
   ],
   "next": "应改为：随机方向、光滑化和非单调接受配有复杂度界；带噪的 S067 只给每次迭代的样本数而没有速率，多目标的 DMS 只给极限点的平稳性。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-116",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-124",
@@ -2089,10 +2746,19 @@
    "references/research/03-process-evidence.md:164 (soctrust/martinez.m); also references/research/cards/c05.md:98 (S012 preprint p. 23: the 2013 pool is not filtered, the basic SDP solves 92.2% at n = 5)：Solve regular TRS (only considered successful if SDP delivers rank-1 solution, which is on the boundary)"
   ],
   "next": "应写：先解普通 TRS，只有当 SDP 给出位于球面上的秩一解时才保留，再加一个切掉该最优解的椭球；2013 年的 TTRS 实例池本身没有剔除基础 SDP 已解出的实例。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-125",
@@ -2104,10 +2770,19 @@
    "references/research/05-peer-critique.md:210 (abstract, Math. Program. 129:129-157, 2011)：the two dominant relaxations require three orders of magnitude more computational time than the weaker relaxations, while providing relaxation gaps averaging 3% as opposed to gaps of up to 19%"
   ],
   "next": "应写：DNN 与 Shor 加部分 RLT 等价，两者都比较弱的松弛慢三个数量级，但平均间隙为 3%，而较弱松弛最高达 19%；所以它说明的是强度与代价的取舍，不是便宜松弛能给出同样的界。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-126",
@@ -2119,10 +2794,19 @@
    "references/research/cards/c10.md:24, S065 p. 17; also references/research/03-process-evidence.md:490 (two-dimensional instance)：It then reports an instance on which Burer's own beta relaxation [4] is not exact (relative gap 0.75%), \"To our knowledge ... the first reported\" (p. 17)."
   ],
   "next": "该栏应写：已知不精确，S065 第 17 页给出一个二维 TTRS 反例，相对间隙 0.75%；212 个实例全部解出只是经验结果。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-127",
@@ -2134,10 +2818,19 @@
    "references/research/cards/c06.md:17, S021 pp. 3, 7; also references/research/cards/c04.md:47 (S010 Theorem 2, p. 7: PSD ∩ RLT is the hull of the box at n = 2)：The relaxation itself is not new: it is the \"kitchen sink\" with every SOC-RLT and pairwise RLT constraint (p. 3). What is new is an extreme-point argument by induction on m that works for general m"
   ],
   "next": "应写：若数值上 kitchen sink 已等于凸包，就不必再找更强的割；但若该精确性尚无证明，证明它及其成立条件本身就是可发表的结果。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-128",
@@ -2149,10 +2842,19 @@
    "SKILL.md:184 and references/research/cards/c08.md:25, S049 arXiv pp. 3, 16-17：§3.4 shows only numerically unsolved instances (Tables 2-3, pp. 16-17) and gives no certified counterexample."
   ],
   "next": "应把 m ≥ 3 的球约束从认证反例清单中分出来，写明那里只有数值证据（未解计数与间隙表）；相交割（n = 3）的反例是具体实例，但只有数值认证，也应注明。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-129",
@@ -2164,10 +2866,19 @@
    "references/research/cards/c02.md:16, S001 pp. 8, 14, 20; also references/research/01-publications.md:304 (dropped for the Lovász SDP only) and :300 (the 25.7 s cited one row above is LR5)：It is tested as LR5 on maxcut and bisection and deliberately not used on Lovász theta (pp. 14, 20)."
   ],
   "next": "应写：动态秩只在 Lovász theta 问题上弃用，因为那里无法保证正则性且小秩时收敛差；在可验证正则性的 maxcut 和 bisection 上它就是所报告的 LR5。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-130",
@@ -2179,10 +2890,19 @@
    "references/research/05-peer-critique.md:76 and references/research/03-process-evidence.md:334 (ballconstraints README); references/research/02-methodology.md:297 (\"False\", with exact certificates); references/research/cards/c10.md:16 and :24 (S065 pp. 16-17)：The repository adds a \"self-contained exact verification of two projection counterexamples discovered after the paper\"."
   ],
   "next": "应分开写：仓库对两个投影猜想的反例做了不依赖求解器容差的精确验证；S065 第 16-17 页另外给出 SEP 加 Shor 以及 beta 松弛在 TTRS 上不精确的反例，其中第 16 页的反例由驻点枚举和 Gurobi 确认，只印出小数。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-131",
@@ -2194,10 +2914,19 @@
    "references/research/05-peer-critique.md:66 and references/research/cards/c09.md:27, S058 p. 46; SKILL.md:219 already says \"not tractability\"：The complexity of minimizing a submodular quadratic over [0, 1]^n for n [≥] 4 remains open, and settling it will require either a different certificate or a hardness reduction."
   ],
   "next": "应写：v1 中该 SDP 对所有 n 紧的定理是错的，由它推出的多项式时间论断因而失去证明并被撤回；n ≥ 4 是否多项式可解仍是开放问题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-132",
@@ -2209,10 +2938,19 @@
    "references/research/cards/c3-01.md:24, S061 pp. 1-2：The note does not say whether S019's general-QCQP random claim is false or merely unproved."
   ],
   "next": "应写：定理3的证明不成立，已撤回，并以只适用于对角实例的定理代替；一般情形的结论是未证，不是已被否定。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-124",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-133",
@@ -2224,10 +2962,19 @@
    "coin-or/Clp@874465237db8 src/ClpSolve.cpp:2053-2068 and 2140-2142 (increaseSprint only sets up the Idiot object `info` and its passes; Sprint is decided earlier, lines 1597-1628; same code in stable/1.17)：if (increaseSprint) { info.setStartingWeight(1.0e3); info.setReduceIterations(6);"
   ],
   "next": "应写：±1 元素达到约 90% 时加大 Idiot 的遍数和起始权重（代码注释虽写“go for sprint”）；影响 Sprint 的是矩阵能否整体转成 ±1 矩阵（小模型的 ×20 规则）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-133",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-134",
@@ -2239,10 +2986,19 @@
    "references/research/03-process-evidence.md:230 (Cbc#297, 2020-04-14); also references/research/01-publications.md:97 (Beale-Forrest 1976), SKILL.md:24 (Linked is his by history) and SKILL.md:449：OsiSolverLink \"is to do with solving non-linear problems which have integer variables and/or is non convex\""
   ],
   "next": "应写：MINLP 证据薄弱但不止 Bonmin，还有 1976 年与 Beale 用特殊有序集做全局优化的论文，以及他自称可能只完成一半的 CbcLinked/OsiSolverLink 代码。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-133",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-135",
@@ -2254,10 +3010,19 @@
    "references/research/04-mentorship.md:139 (Cbc AUTHORS); also references/research/01-publications.md:123 and SKILL.md:24：H. G. Santos (\"MIPStart, Conflict Graphs related code\"); S. S. Brito (\"Conflict Graphs related code\")."
   ],
   "next": "应写：冲突分析在他的记录里没有证据；冲突图是 Santos 和 Brito 的代码，与冲突分析不是一回事。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-133",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-136",
@@ -2269,10 +3034,19 @@
    "https://github.com/coin-or/Cbc/discussions/350 (answer by John Forrest, 2020-12-06); shortened quote in references/research/02-methodology.md:320：You can go further and give up and down pseudo-costs or direction to branch on first - but I would not try to be too clever at first."
   ],
   "next": "应写：一开始别急着手工给伪成本和分支方向，先只给优先级；另外，给起始解时 mipstart 可能比 priorityIn 文件里的 solution 字段好。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-133",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-137",
@@ -2284,10 +3058,19 @@
    "references/research/02-methodology.md:114-117; references/research/05-peer-critique.md:380 and 543 (Cbc#704 is a wrong optimum under an odd option pair), 570 (Clp#245 is a QP barrier test file)：\"No sensible user would use that combination.\" (Cbc#704, 2025-04-17)"
   ],
   "next": "应写：对加速的质疑只引 Clp Discussion #210；Clp#245 和 Cbc#704 另列为他对刻意构造的缺陷报告的态度，其中 Cbc#704 他仍修改了代码。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-133",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-138",
@@ -2299,10 +3082,19 @@
    "SKILL.md:166; coin-or/Clp@874465237db8 src/ClpSolve.cpp, the lines just after the cost test in the automatic choice (same code in stable/1.17:1601-1604)：if (nFree) doIdiot = 0; if (nFree * 10 > numberRows) doSprint = 0;"
   ],
   "next": "笔记应改为：有自由变量就关 Idiot；自由变量数的十倍超过行数时才关 Sprint（代码注释的说法已与代码不符）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-133",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-139",
@@ -2314,10 +3106,19 @@
    "references/research/03-process-evidence.md:274-276（S10 p.49；S32）：TRS: c = ∇f(x₀) and H = ∇²f(x₀), radius 1, the same initial λ = 0 for both codes (S10 p.49)."
   ],
   "next": "应写明：GLTR（1999）取第 10 次迭代的子问题以模拟实际情形，而 TRS（2010）和 TREK（2025）测试子问题求解器时用的是起点数据，所以优先取运行中途的实例，但“绝不取起点”不是他一贯的做法。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-140",
@@ -2329,10 +3130,19 @@
    "references/research/02-methodology.md:199（Gould & Toint 2002, p.156）：Anti-degeneracy: \"by far the easiest in our experience is to randomly perturb the right-hand-sides of the constraints"
   ],
   "next": "应写明：随机扰动右端项是 2002 年非凸 QP 论文里对付退化的办法，不是对所有求解器都适用的默认数值卫生步骤。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-141",
@@ -2344,10 +3154,19 @@
    "references/research/03-process-evidence.md:302（S30 p.1386）：\"The first is to use fixed-precision iterative refinement … This, however, will generally be unsuccessful … We have performed numerical tests and found no improvement from this strategy.\""
   ],
   "next": "应写明：没有改善的是固定精度的迭代精化；该文随后仍有专门的迭代精化一节（§5），再到残差更新（§6）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-142",
@@ -2359,10 +3178,19 @@
    "references/research/03-process-evidence.md:82；:56（TRB 于 2021 年正式发布）；:512（src/tru、src/arc）：Since LANCELOT (1992), `lancelot` is still the only package in `src/` for general nonlinearly constrained optimization."
   ],
   "next": "应改为：LANCELOT 之后没有面向一般非线性约束的求解器进入 src，但信赖域和三次正则化求解器 TRU、TRB、ARC 是在 src 中正式发布的。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-143",
@@ -2374,10 +3202,19 @@
    "references/research/03-process-evidence.md:276（S32）；references/research/02-methodology.md:324（F3）、:373-374（Gould & Toint 2002, p.169；SIAG 2003, p.4）：TREK: the same generation, followed by warm-started re-solves at smaller radii (S32)."
   ],
   "next": "应写明：他对 QP 热启动的说法前后矛盾（2002 年对热启动活动集法失望，认为退化或非凸问题上冷启动内点法更可取），实践记录只有 TREK 对信赖域子问题的热启动重解，因此没有成形的方法。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-144",
@@ -2389,10 +3226,19 @@
    "references/research/03-process-evidence.md:51（oblivion/README，2016 年 10 月）；另见 :106-115：honestly, didn't make the grade, or which we ran out of energy, effort or patience to finish."
   ],
   "next": "应补上：有些包进 oblivion 是因为没有精力或耐心做完，还有些只是作对照的沙盒代码（如 TR2、AGD），因此不能仅凭所在目录断定该方法失败。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-145",
@@ -2404,10 +3250,19 @@
    "references/research/05-peer-critique.md:299-301（C18，arXiv 1907.02401 v1 pp.18–19）：of fully exploiting the potential advantage of dealing with inequality constraints without adding slack variables."
   ],
   "next": "应改为：批评者说，固定的稀疏结构使 Algencan 无法充分利用不加松弛变量、直接处理不等式的优势，因此以 CPU 时间作比较时对它不利。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-146",
@@ -2419,10 +3274,19 @@
    "references/research/06-trajectory.md:46、:210；references/research/01-publications.md:125、:234（S18 p.354）：LANCELOT B shelved \"at that time\" (then shipped inside GALAHAD 1.0 as \"a stop-gap\")"
   ],
   "next": "应写明：LANCELOT B 的发布计划在 2003 年之前（1997–2002 年间）已搁置，2003 年的论文公开说明了此事，同时 B 版随 GALAHAD 1.0 发布；后来的路线则分布在 oblivion 和 forthcoming。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-147",
@@ -2434,10 +3298,19 @@
    "references/research/03-process-evidence.md:462、:483；SKILL.md:483（T1 把评测论文列为例外）：Both regimes are real. The evaluation papers (2004, 2007, 2017, with Scott) do compare externally."
   ],
   "next": "应改为：评测论文确实与外部代码比较，方法论文则基本只与自己的上一代代码比较，所以这条主张是部分做到，而不是只停留在口头。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-139",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-148",
@@ -2449,10 +3322,19 @@
    "references/research/05-peer-critique.md:58-59 (A3, Monteiro & Tsuchiya 与 Dadush 等人的摘要); references/research/02-methodology.md:49, 256, 262：Vavasis and Ye's algorithm requires explicit knowledge of χ̄_A (which is very hard to compute or even estimate) in order to compute the layers for the LLS direction."
   ],
   "next": "“不含条件数的界”应引 Ye 1998 的非凸 QP 势函数结果（10.1007/BF01581726），而 Vavasis–Ye 应写成运行时间只依赖约束矩阵 A、但需要很难计算的条件度量 χ̄_A。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-148",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-149",
@@ -2464,10 +3346,19 @@
    "references/research/03-process-evidence.md:101; references/research/05-peer-critique.md:275; SKILL.md:159：removes CPLEX2, \"an almost feasible problem that was declared feasible by both solvers\""
   ],
   "next": "应写成：只剔除所有被测求解器在容差内都判为可行的个别算例并说明理由（如 CPLEX2），弱不可行算例必须保留并单独报告。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-148",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-150",
@@ -2479,10 +3370,19 @@
    "references/research/05-peer-critique.md:101-107 (A8), 222 (C2), 227 (C4)：since it does not use the current fastest LP algorithms for the computations"
   ],
   "next": "应删去“each raised at least twice”并逐条注明出处：基线偏弱见 C1（两篇论文），工作单位见 C2（一篇），复杂度基线见 A8（一篇），性能曲线见 C4（Gould & Scott 的一般性告诫，并非针对 Ye 的评审意见）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-148",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-151",
@@ -2494,10 +3394,19 @@
    "references/sources/RESOURCES.md:296 (row 271); ../yurii-nesterov/references/sources/RESOURCES.md:71 (row 46); ../yurii-nesterov/references/research/01-publications.md:227：Accelerating the cubic regularization of Newton’s method on convex problems | Nesterov | 2007 | Mathematical Programming 112(1), 159–181 | DOI 10.1007/s10107-006-0089-x"
   ],
   "next": "“全局加速”应改引 10.1007/s10107-006-0089-x；若保留 10.1007/s10107-006-0706-8，则应改称“三次正则化的全局复杂度”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-148",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-152",
@@ -2509,10 +3418,19 @@
    "references/sources/RESOURCES.md:32 (row 7, 2026-10-17 复查)；旧记录见 references/research/03-process-evidence.md:206：the COPL_LP, COPL_QP, COPL_LC and COPL_SDP links on the page (relative yyye/*.zip) return HTTP 200 application/zip (archives not opened)"
   ],
   "next": "应写成：COPL 代码可从 web.stanford.edu/~yyye/Col.html 下载，但未打开阅读。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-148",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-153",
@@ -2524,10 +3442,19 @@
    "references/research/01-publications.md:265 (C3); references/sources/RESOURCES.md:41-42 (rows 16, 17)：The DRSOM slides of Nov 2022 say \"see the lecture notes by Y since 20??\" [S12, slide 7]. The HSODM slides of Aug 2023 say \"since 2005\" [S13, slide 3]."
   ],
   "next": "应写成：三份幻灯片中两份写“since 2005”（2022-09、2023-08），一份写“since 20??”（2022-11），讲义本身未找到。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-148",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-154",
@@ -2539,10 +3466,19 @@
    "DNLP05 (SIAM J. Optim. 15, 2005, 10.1137/030601235), abstract on Crossref; cited at SKILL.md:526 and references/research/03-process-evidence.md:81. SKILL.md:404 and SKILL.md:506 lean the same way; references/research/05-peer-critique.md:129 already says his globalization work ran to 2005-06.：Results concerning rapid local convergence and global convergence of the proposed framework are proved."
   ],
   "next": "应改为：DNLP05 把任意常规 NLP 方法、活动集估计和稳定化 Lagrange–Newton 组合成框架并证明了全局收敛，但没有发现他把它做进求解器或在退化测试集上检验全局化后的表现。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-154",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-155",
@@ -2554,10 +3490,19 @@
    "CRRW21, arXiv:1912.04365v3, p. 22; also references/research/03-process-evidence.md:346 (\"in Hessian-vector products\"). Same wording in SKILL.md:473; the quote at SKILL.md:223 leaves \"in this respect\" unexplained.：Figure 1 shows the performance of all algorithms to be similar in terms of required iterations and gradient evaluations."
   ],
   "next": "应写明：无正则版本只在 Hessian-向量积次数上占优，迭代和梯度次数相近；若梯度计算远贵于 Hessian-向量积，原文认为四种 Newton-CG 方法的计算时间没有实质差别。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-154",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-156",
@@ -2569,10 +3514,19 @@
    "MC99 preprint ANL/MCS-P600, PDF p. 28 (end of §5); PDF p. 32, Table 6.5 runs an m = 6 case whose pivots are not all confined to that corner. The truncated quote is at references/research/03-process-evidence.md:276.：when all the skipped pivots occur in the lower right corner of the matrix M (as happens on most of the smaller problems we tested), we can replace the bound"
   ],
   "next": "应改为：小例中跳过的主元大多落在右下角，本可得到更紧的界；因为在一些大型 LP 上并非如此，MC99 没有展开这个特例，其一般分析和表 6.5 的小例都覆盖主元不全在右下角的情形。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-154",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-157",
@@ -2584,10 +3538,19 @@
    "references/research/05-peer-critique.md:152; NESTA, arXiv:0904.3367v1, p. 24, Table 5.2 (GPSR: DNC at 80 and 100 dB; GPSR + Ct: 1837 and 9127 calls)：It does much better than the regular GPSR version on the high dynamic range signals, though it is slower than NESTA with continuation by more than a factor of 10."
   ],
   "next": "应写明：不带 continuation 的 GPSR 在 80 和 100 dB 不收敛；带 continuation 的版本收敛，但原文称它比带 continuation 的 NESTA 慢 10 倍以上（表 5.2 中 100 dB 为 9127 对 685 次调用）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-154",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-158",
@@ -2599,10 +3562,19 @@
    "references/research/03-process-evidence.md:161 (LPS page) and :163 (script headers \"SJW 4/19/10\" to \"SJW 8/24/11\"); the 2004 remark at :152 is about OOQP only. SKILL.md:223 itself cites \"the LPS code (2010–11)\".：The codes were written initially by W. Shi and S. Wright in 2006-2008 and rewritten for distribution in 2008-2011 by S. Wright."
   ],
   "next": "应改为：他在 OOQP 上的亲手工作约止于 2004 年，此后仍在 2008–2011 年亲自重写并发布 LPS（ℓ1 正则 logistic 回归）；他发布的代码还有 GPSR、SpaRSA 等，只是没有通用 NLP 求解器。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-154",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-159",
@@ -2614,10 +3586,19 @@
    "CRRW21, arXiv:1912.04365v3, p. 21; references/research/03-process-evidence.md:96 (233 problems, results on the 109 with n ≥ 100)：Otherwise, we choose the size closest to the range [100,1000] from the default value. This resulted in a test set of 233 problems."
   ],
   "next": "应改为：默认规模落在 [100,1000] 就用默认值，否则取最接近该区间的规模，共 233 题，结果只讨论其中 n ≥ 100 的 109 题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-154",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-160",
@@ -2629,10 +3610,19 @@
    "XW24, arXiv:2103.15989v3, p. 26, footnote 4; references/research/03-process-evidence.md:168. A text search of CRRW21, arXiv:1912.04365v3, finds only \"in Matlab\" and no hardware statement; 03 §1.2 lists none for it.：Experiments in this section are conducted using Matlab R2018b on MacBook Air 1.3 GHz Intel Core i5."
   ],
   "next": "应改为：CRRW21 记录了 CG 迭代上限，记录硬件的是 XW24 和 DW25（见 03 §1.5）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-154",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-161",
@@ -2644,10 +3634,19 @@
    "references/research/03-process-evidence.md:144（只摘了同页的后一句）；原文 ANL/MCS-P1679-0909 §5 p.21，另见 p.2：FASTr does not use second-order correction steps."
   ],
   "next": "应写成：2009 年合著的 FASTr 完全不用 SOC，由接受完整 SQP 步的非单调局部滤子保证快速局部收敛 [NMF pp.2, 21]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-161",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-162",
@@ -2659,10 +3658,19 @@
    "references/research/03-process-evidence.md:80；NA/181 filterSQP 手册 p.10：On some problems, the solver re-enters feasibility restoration many times. In that case it may be better to use a tighter upper bound of say, ubd = 10, tt = 0.0001."
   ],
   "next": "应写成：恢复阶段反复进入时，filterSQP 手册建议试着收紧滤子的违反度上界（ubd 由默认 100 改为 10，tt 由 0.125 改为 0.0001）[NA181 p.10]；NA/223 说的未定，只指 2005 年没有二阶导数时怎样实现恢复。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-161",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-163",
@@ -2674,10 +3682,19 @@
    "references/research/03-process-evidence.md:164 与 :196；filterSD.pdf（2.0 版）§1 p.1、§7 p.6：A generalisation of this idea is used to obtain feasibility in the NLP problem."
   ],
   "next": "应写成：2005 年的 filterQN 在这一点上未定 [NA223 p.15]，后来只用一阶导数的 filterSD（2011）用滤子、信赖域和 Ritz 值方法实现了单独的恢复阶段 [FSD §1, §7]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-161",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-164",
@@ -2689,10 +3706,19 @@
    "references/research/02-methodology.md:115；ERGO 09-014 p.13：The CG methods use a fairly accurate line search with a two sided test on the slope"
   ],
   "next": "应写成：lmsd、BFGS 和 l-BFGS 共用同一 Wolfe-Powell 线搜索，CG 用更精确的双侧线搜索；所有代码共同的只有终止条件。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-161",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-165",
@@ -2704,10 +3730,19 @@
    "references/research/05-peer-critique.md:94（另见 :30）；SKILL.md:117 与 :338；BH pp.6–7：One undesirable assumption in [10] is the need for global solution to the QP subproblem (2.1)."
   ],
   "next": "应写成：全局 QP 假设是作者自己公开承认的，并已由 2002 年合著的信赖域 SQP 滤子论文去除；同行（Gould 与 Toint）指出的只有极限点性质这一项。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-161",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-166",
@@ -2719,10 +3754,19 @@
    "references/research/03-process-evidence.md:68；filterSD 1.0.0 源码 filterSD.f:377：`filterSD.f` passes a flag `iii` to the LCP solver, switched on at one chosen iteration: release 1.0 has `c     if(itn.eq.164)iii=1`"
   ],
   "next": "应把“in filterSD's driver”改为“a commented-out line in the solver source filterSD.f”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-161",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-167",
@@ -2734,10 +3778,19 @@
    "references/research/03-process-evidence.md:45；coin-or/filterSD 提交 7a0f787、8e4745c、d0da7e7（三者的 schurQR.f 完全相同）：**The only post-release bug fix** (2015, by Curtis) adds `double precision Q_` to two subroutines (`aqsol`, `eptsol`) in `schurQR.f`"
   ],
   "next": "应写成：Curtis 于 2015 年 11 月 12 日把同一个 schurQR.f 修复（补上 Q_ 的双精度声明）分别提交到 master、stable/2.0 和 releases/2.0.1。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-161",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-168",
@@ -2749,10 +3802,19 @@
    "references/research/02-methodology.md:115；GZ22 report (CCoM 22-01) p. 5：The interior-point method proposed in this paper is particularly well-suited to solving the quadratic programming subproblem in an SQP method."
   ],
   "next": "应写成：基于传统内点法的 QP 求解器因难以热启动而在 SQP 中成效有限，GZ22 用原始和对偶移位使内点法可以安全热启动，并认为它特别适合求解 SQP 的 QP 子问题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-169",
@@ -2764,10 +3826,19 @@
    "references/research/03-process-evidence.md:138；references/research/02-methodology.md:196；GSW15 preprint pp. 9–10, Table 2：A run was considered to have “failed” if a final point of local infeasibility was declared for a problem that is known to be feasible."
   ],
   "next": "应从失败类型中去掉“不可行驻点”，并写明：停在不可行驻点时，只有问题已知可行才计为失败（即假不可行），否则按 GSW15 计为成功（局部不可行）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-170",
@@ -2779,10 +3850,19 @@
    "references/research/03-process-evidence.md:44（Gill & Zhang, COAP 2024 + CCoM 22-03 一行）；GZ22 report (CCoM 22-01) pp. 27–28：HS 126, BC 139, LC 212, NC 648, QP 141"
   ],
   "next": "应写成：证据是 MATLAB 原型，2013 和 2020 年的论文以 HS 规模问题为主，GZ22/GZ24 则覆盖 HS、BC、LC、NC、QP 五类共 1266 个 CUTEst 问题，后四类的 KKT 阶数不超过约 2000。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-171",
@@ -2794,10 +3874,19 @@
    "references/research/03-process-evidence.md:90-91；GKR17b journal pp. 404, 406–407；SKILL.md:391 也写了 84 题：In particular, 84 problems were identified for which the active-constraint Jacobian is numerically rank deficient at the computed solution"
   ],
   "next": "应写成：2017 年论文只测退化问题，包括退化 CUTEst 问题（84 题 Jacobian 秩亏、56 题有可忽略的界约束乘子、26 题两者兼有）、86 个 MPEC、DEGEN 子集，以及 Mostafa–Vicente–Wright 12 题中的 10 题；03 的第 278 和 302 行同样修改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-172",
@@ -2809,10 +3898,19 @@
    "references/research/03-process-evidence.md:42, 67；GR22 pp. 25, 30：Out of all the variants considered in this report, the factored methods bfgsR, bfgsRS, bfgsZ, and bfgsZS exhibit the best results"
   ],
   "next": "应写成：在同一套代码中比较九个 BFGS 变体，其中四个是因子化方法（bfgsR、bfgsRS 分解 Hessian，bfgsZ、bfgsZS 分解其逆），它们的结果最好。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-173",
@@ -2824,10 +3922,19 @@
    "SKILL.md:182；references/research/03-process-evidence.md:121；GSW15 preprint p. 13：on the 68 problems with ndf > 4000 only 24 problems are solved faster with SNOPT7"
   ],
   "next": "应写成：例如 ndf > 4000 的 68 个问题中，SNOPT7 只在 24 个上比 IPOPT 快。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-174",
@@ -2839,10 +3946,19 @@
    "references/research/01-publications.md:215；references/research/06-trajectory.md:196, 374；ANC11 slides 1, 26, 33, 34：The 2011 slides are the only first-person retrospective found in this pass."
   ],
   "next": "应写成：单独署名的陈述有 SSL14 摘要和 ANC11 幻灯片（其中第 34 页起的现代 SQP 部分注明与 Robinson 合作），其余为集体或他人叙述；第 12 行的“only”和 02 第 65 行同样修改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-175",
@@ -2854,10 +3970,19 @@
    "references/research/06-trajectory.md:261；references/research/01-publications.md:123, 204；references/sources/talks/2019-informs-margaret-wright-interview-autocaptions.txt:243；SKILL.md:209（\"1980 report only\"）：No journal paper, a report only (DTIC ADA093617, 1980). Wright regrets not publishing"
   ],
   "next": "应写成：椭球法只留下 1980 年的一份报告，没有写成论文，Margaret Wright 事后为此遗憾，所以这个例子支持的是把否定结果写成论文，而不只是留一份报告；04 第 129 和 269 行的“the group”同样改为 Wright。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-176",
@@ -2869,10 +3994,19 @@
    "references/research/03-process-evidence.md:36, 90-91；GR13 journal p. 2005；GKR17b journal pp. 406–407：MP 2017 (superlinear convergence of stabilized SQP) is tested only on degenerate problems."
   ],
   "next": "应把“the 2013 stabilized SQP paper”改为 2017 年 Math. Program. 的超线性收敛论文（GKR17b）；2013 年 SIOPT 论文测的是 111 个 HS 问题和 47 个等式约束问题。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-177",
@@ -2884,10 +4018,19 @@
    "references/research/03-process-evidence.md:162, 244：[inferred: the second-order preprint was absorbed into the 2017 paper under a new title. This refines the \"fate unknown\" entry in 01 §3.]"
   ],
   "next": "应写成：放弃的只有 2011 年的效率说法；2013 年二阶预印本没有以原题发表，按摘要比对推断其内容并入了 2017 年 IMA JNA 论文（GKR17a）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-168",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-178",
@@ -2899,10 +4042,19 @@
    "D003 TR p. 11, with p. 14 on the triangle decomposition bounds; references/research/cards/s2-01.md:60 (card D003, D7)：the relative quality is maintained on all levels of the search tree"
   ],
   "next": "应写明：随层数加深而质量下降的是三角分解类下界，尤其是 TELI；CMB 的相对质量在各层保持稳定，而且它的单次计算时间随层数快速下降（D003 TR 第 11、14 页）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-178",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-179",
@@ -2914,10 +4066,19 @@
    "R001 p. 18, text directly after Table 5：Since the number of iterations required is almost always less than 5, we choose to impose 5 as an iteration limit"
   ],
   "next": "应写成：表 5 在单个 CGLP 上比较各子空间的迭代割，并删去最终 LP 基本解中松弛变量为基变量的割；5 次迭代上限是根据该表结果为之后的测试设定的。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-178",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-180",
@@ -2929,10 +4090,19 @@
    "../edward-rothberg/references/component-presolve.md:93; edward-rothberg card D047 p. 60 (../edward-rothberg/references/research/cards/c04.md, D5)：Disabling implied integer detection at ≥ 10 s gave a time ratio of 1.13 and node ratio of 1.18 on 1,233 models"
   ],
   "next": "应写成：在≥10秒的模型上关掉隐含整数检测，时间变为1.13倍、节点变为1.18倍（折合打开时约少12%时间、约少15%节点），并注明13%和18%是SCIP 10报告的转述口径。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-180",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-181",
@@ -2944,10 +4114,19 @@
    "../../milp-team/tobias-achterberg/references/research/cards/c02.md:203 (card R004 p. 17); same variant noted in ../../milp-team/tobias-achterberg/references/research/cards/b01.md:245 (card D004 p. 193)：compares CPLEX 9.03, SCIP at default and SCIP with conflict analysis"
   ],
   "next": "应写成：Achterberg看完整求解器的总时间，多数组件用敲除测量，而这一例是把冲突分析加到当时不含它的SCIP默认上比较。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-180",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-182",
@@ -2959,10 +4138,19 @@
    "../ambros-m-gleixner/references/research/cards/c17.md:86 (S072 pp. 12, 14–15); ../ambros-m-gleixner/references/research/cards/c17.md:66 (S072 pp. 7–8)：Printed limits: pure LP-based branch and bound only; exactly infeasible subproblems where slightly violated solutions trigger pruning are the troubling case, and tighter tolerances help only partly"
   ],
   "next": "应写明：该审计针对配置成纯 LP 分支定界、只做简单预处理的 SCIP 9.3，其关键剪枝决策绝大多数精确正确；割平面和完整预处理不在审计范围内，不能用它为这些环节的答案担保。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-182",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-183",
@@ -2974,10 +4162,19 @@
    "SKILL.md:237; ../ambros-m-gleixner/references/research/cards/c11.md:49 (S002 pp. 22–23)：the arithmetic is GMP arbitrary precision, but acceptance is a tolerance test (ε = 10^-5 relative-absolute, integrality 10^-4 absolute), because \"exact feasibility cannot be expected\""
   ],
   "next": "应改为：按书面规则选取，每个解用任意精度算术在给定容差内检查可行性（ε = 10^-5，整数性 10^-4）；通过检查不等于精确可行，也不证明最优。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-182",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-184",
@@ -2989,10 +4186,19 @@
    "../milp-roundtable/SKILL.md:232; references/research/cards/t3-04.md:39 and :52 (T002 59:56–1:02:18)：He describes a separate user-supplied partition interface for heuristics."
   ],
   "next": "成员圆桌卡应改为：他认为 GCG 式自动分解在某些类上很有效、在另一些类上很差，何时默认启用仍未解决；用户提供的分区服务于另外的启发式，不是分解的输入。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-184",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-185",
@@ -3004,10 +4210,19 @@
    "../andrew-conn/references/research/cards/c2-05.md:315 (card S075 p. 2; same quote in ../charles-audet/references/research/cards/c2-04.md:94, card S063 p. 2)：If the function can be adequately approximated by a smooth function we would prefer a model-based approach unless it is essential to exploit some parallel architecture."
   ],
   "next": "应写成：函数能被光滑函数足够好地近似时用模型法，但必须利用并行架构时除外。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-185",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-186",
@@ -3019,10 +4234,19 @@
    "../michael-powell/SKILL.md:506 (Roundtable Card); basis in ../michael-powell/references/research/09-evidence-ledger.md:178 (S018 pp. 30–37; S036 p. 11; S093 p. 30)：comparisons with other groups' solvers, and global optimization beyond multi-start."
   ],
   "next": "这一行应由Audet和Vicente主持（Vicente的SKILL.md第25行把基准设计列为用途），Powell改任质疑者，因为他的无导数论文只和自己的早期方法比较。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-185",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-187",
@@ -3034,10 +4258,19 @@
    "../luis-nunes-vicente/SKILL.md:562 (Roundtable Card); experiment sizes in ../luis-nunes-vicente/references/research/cards/c05.md:137 (card S019 pp. 6–7)：moderate n where random directions cut poll cost"
   ],
   "next": "应把Vicente的主持范围限定为中等n；数百变量的光滑问题由Scheinberg和Powell主持（Powell的卡写明n从约2到几百），更高维时由Scheinberg的随机子空间视角主持。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-185",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-188",
@@ -3049,10 +4282,19 @@
    "SKILL.md:267 (also SKILL.md:186 and the Roundtable Card at ../luis-nunes-vicente/SKILL.md:562)：Only partly represented: the Vicente lens covers wrapping such heuristics in a globally convergent framework, not tuning them."
   ],
   "next": "应写成：贝叶斯优化不在本队范围内；演化方法只覆盖由Vicente视角把它们包进全局收敛框架，不包括调参。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-185",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-189",
@@ -3064,10 +4306,19 @@
    "references/research/03-process-evidence.md:210 (Rios & Sahinidis 2013, printed p. 1267 = card S001 p. 21); references/research/cards/c11.md:117 (card S270 p. 8, with the absolute value)：if it returned a solution with an objective function value within 1 % or 0.01 of the global optimum, whichever was larger."
   ],
   "next": "把判据写成 f ≤ f* + max(0.01|f*|, 0.01)，并注明 2013 年论文印出的 max(1.01 f*, f*+0.01) 只在 f* ≥ 0 时与文字规则一致；技术目录 EP5（technique-catalog.md:71）同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-189",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-190",
@@ -3079,10 +4330,19 @@
    "references/technique-catalog.md:88 (EP22); references/research/03-process-evidence.md:426 (Nohra thesis §2.4); references/research/cards/c06.md:226 (S133 pp. 21–22)：Drop the instances where the feature never fires and those every build solves trivially, and print both counts"
   ],
   "next": "在允许的过滤情形里加上“消融实验中新组件从不触发的实例”，并要求同时报告剔除的数目。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-189",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-191",
@@ -3094,10 +4354,19 @@
    "references/research/02-methodology.md:241-242 (J3, S32 p. 5 on design, pp. 6–7 on timing); references/research/cards/c05.md:81 (S182 pp. 5–6)：On timing: \"However, this appears to be comparing the time needed to find a single cardinality-constrained solution set to the full solution path for glmnet.\""
   ],
   "next": "这一行改引关于计时的那句（单个基数约束解对 glmnet 的整条解路径），或把行名改成“偏向一方的实验设计”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-189",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-192",
@@ -3109,10 +4378,19 @@
    "references/research/cards/c06.md:37 (S063 p. 13); references/research/03-process-evidence.md:229：Starting points: every solver gets the same five starting points, drawn uniformly from the box."
   ],
   "next": "给 S063 注明“五个起点”，把“十个”只用于 2013 年研究（S001）和 2026 年的两份报告（S270、S272）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-189",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-193",
@@ -3124,10 +4402,19 @@
    "references/research/05-peer-critique.md:137；references/research/cards/c13.md:20（S164 p. 9）：usefp20 and stage3 are off by default and in every run (p. 9)"
   ],
   "next": "应写：SCIP 默认运行的是 Achterberg 与 Berthold 的目标泵，FP 2.0 的传播舍入（usefp20）和第 3 阶段虽已实现，但默认关闭。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-194",
@@ -3139,10 +4426,19 @@
    "references/research/cards/s05.md:58（S085 pp. 4–5）；references/research/cards/c03.md:62（S001 p. 4）：the asymmetric LB constraint (11), counting only 1→0 flips, chosen for small-support, covering-like relaxations (pp. 4–5)"
   ],
   "next": "应写：支撑基数恒定时可用非对称形式 [S001 p. 4]；修复论文则因松弛是小支撑、类覆盖结构而采用只计 1→0 翻转的非对称约束 [S085 pp. 4–5]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-195",
@@ -3154,10 +4450,19 @@
    "references/research/cards/c13.md:23（S164 p. 11）；references/research/03-process-evidence.md:181：Subsets E1 (176) and E2 (248) are defined a priori by one pilot run of the plain pump at half budget on one seed, \"not a filter\" (p. 11)"
   ],
   "next": "应写：176 个实例是未改动的 SCIP 泵在一次半预算、单种子试运行中能找到解的实例；手册第 225 行的 176 instances with solutions 也应同样说明。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-196",
@@ -3169,10 +4474,19 @@
    "references/research/cards/c12.md:121（S163 p. 8）；references/research/02-methodology.md:269：Amendment 1 fixes in advance that an underpowered study is reported as inconclusive, not negative (p. 8)"
   ],
   "next": "应写：注册规则是检验力不足的研究报为不确定而非否定（MBP26 p. 8）；效应无法与干扰因素分开时同样报不确定，依据是 E3 的结果 [S163 pp. 21–22]，不是这条注册规则。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-197",
@@ -3184,10 +4498,19 @@
    "SKILL.md:467；references/research/06-trajectory.md:302；references/research/cards/c12.md:110（S163）：The text carries no statement on AI assistance (none found)"
   ],
   "next": "应写：最强的案例都在 2026 年且未经评审，其中泵的研究声明了 AI 协助，小批量复检（S163）没有这类声明；第 503 行圆桌卡盲点中的 AI-assisted 也应相应限定。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-198",
@@ -3199,10 +4522,19 @@
    "references/research/cards/c11.md:52,60（S126 pp. 12, 22, 24）：Of the 63 combinations, 14 were kept after preliminary tests (p. 12)."
   ],
   "next": "应写：初步测试把 63 种变量与取值策略组合减到 14 种（p. 12），组合的成员随后根据初步结果手工挑选（pp. 22, 24）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-199",
@@ -3214,10 +4546,19 @@
    "references/solver-developer-playbook.md:78；references/research/cards/c05.md:78（D009 p. 2，D3 写明 integer data；截断见 p. 15）：In the integral-objective setting it writes the improving cutoff for incumbent value U as 2cᵀx ≤ 2U − 1, so no integer point lies on its boundary [D009 p. 15]."
   ],
   "next": "应写成“目标系数全为整数时，用在任何整数点上都不取等的截断 2cᵀx ≤ 2U − 1”，SKILL.md 第 366 行启发式 10 里的“a cutoff tight at no integer point”也要补同一条件。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-200",
@@ -3229,10 +4570,19 @@
    "references/research/cards/s03.md:149（S102 p. 40）：exhibit a point that satisfies the degree and subtour elimination constraints but violates the inequality by more than 1 (p. 40)"
   ],
   "next": "应写成“一个满足原线性松弛（ATSP 中即度约束和子回路消除约束）、却违反该不等式超过 1 的点，才证明其 Chvátal 秩大于 1”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-201",
@@ -3244,10 +4594,19 @@
    "references/research/cards/s05.md:58（S085 pp. 4–5）；references/research/08-deep-reading-synthesis.md:305：the asymmetric LB constraint (11), counting only 1→0 flips, chosen for small-support, covering-like relaxations (pp. 4–5)"
   ],
   "next": "应分开写：支撑基数恒定时用非对称形式 [S001 p. 4]；支撑小的覆盖型问题也可用只计 1→0 翻转的非对称形式 [S085 pp. 4–5]；solver-developer-playbook.md 3.2 节第 2 步（第 160 行）有同样的错误。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-202",
@@ -3259,10 +4618,19 @@
    "references/research/cards/s09.md:13（S137 p. 7）；references/research/cards/s09.md:66（D019 p. 7）；references/research/08-deep-reading-synthesis.md:298：Lex-optimality is the device: an integral lex-optimal node LP is the lex-optimal integer solution of its subtree"
   ],
   "next": "这一条只应引用 D019 p. 7；S137 p. 7 应另写为“字典序最优性用于剪枝和固定变量”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-193",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-203",
@@ -3274,10 +4642,19 @@
    "references/research/cards/c08.md:73 (card S006, p. 72); references/research/cards/c08.md:23 (card S006, pp. 72–73); references/research/cards/c13.md:29 (card S077, p. 58)：partial or heuristic pricing inside strong branching is \"beyond the scope here\" (p. 72)"
   ],
   "next": "应写成：GCG 3.5 只对最后几个入围候选做带列生成的强分支评估 [S006 pp. 72–73]；对入围候选用启发式定价做列和割生成的两阶段做法应改引 [S077 p. 58]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-204",
@@ -3289,10 +4666,19 @@
    "references/research/cards/c18.md:150 (card S088, pp. 55–56); references/research/cards/c03.md:101 (card S008, p. 12)：Smoothed duals with a mis-price check: price at π̂t = απ̂ + (1 − α)πt (Wentges 1997)."
   ],
   "next": "在 π̂_t = απ̂ + (1−α)π_t 的约定下，应写成误定价（且该次定价精确）后对偶界至少升到 L(π̂) + (1−α)(v(RMP) − L(π̂))；α 倍的说法只在 α 乘当前 RMP 对偶时成立。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-205",
@@ -3304,10 +4690,19 @@
    "references/research/cards/c09.md:63 (card S074, p. 2); references/research/cards/c09.md:37 (card S074, pp. 29–30)：While their efficacy is limited on classical problems, the benefits of applying the cuts is demonstrated on structured models to which a temporal decomposition can be applied."
   ],
   "next": "应写明：这类割在经典问题类上几乎不产生、效果有限，但在可做时间分解的模型上，四个测试集中三个的求解时间下降（最多约 27%），uc-horizon12 变慢；SKILL.md:463 的误读第 3 条同样补上“在经典问题上”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-206",
@@ -3319,10 +4714,19 @@
    "references/research/cards/s03.md:182 (card S029, pp. 3, 12); references/research/cards/c09.md:49 (card S074, pp. 23–30); references/research/cards/c12.md:174 (card S076, pp. 27–31)：no compact model is run as a yardstick; the decomposition is chosen from the argued failure of label dominance (p. 3)"
   ],
   "next": "应写成：第 2 步在多数算法论文中做到，除这两种情形外，在 S029（油轮）、S074（Benders 割）和 S076（Benders 子问题）中也缺失；SKILL.md:215 的“算法论文保留紧凑模型作标尺”同样加上“多数”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-207",
@@ -3334,10 +4738,19 @@
    "references/research/cards/c18.md:150 (card S088, pp. 55–56); references/research/cards/c03.md:122 (card S008, manuscript pp. 11–12)：price at π̂t = απ̂ + (1 − α)πt (Wentges 1997). If no column prices out at π̂t, check the RMP duals πt before stopping (pp. 55–56)."
   ],
   "next": "在 π̂_t = απ̂ + (1−α)π_t 的记号下，应写成误定价（且该次定价精确）后对偶界至少升到 L(π̂) + (1−α)(v(RMP) − L(π̂))，间隙至多剩原来的 α 倍，并注明 S008 的 α 记号与 S088 不同。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-208",
@@ -3349,10 +4762,19 @@
    "references/research/cards/s04.md:271 (card S068, pp. 7–8); references/research/cards/s04.md:247 (card S068, pp. 7–8)：cuts found at the root of the pricing problem are valid for conv(X) (pp. 7–8)"
   ],
   "next": "应写成“在定价问题分支切割的根节点上分离出的割（对 conv(X) 有效）”，树内节点的割除非证明全局有效，否则不能搬到原 LP；references/solver-developer-playbook.md 第 5.3 节第 4 步的同一说法也要加上根节点条件。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-209",
@@ -3364,10 +4786,19 @@
    "references/research/cards/c06.md:21 (card S005, pp. 13–14); references/research/cards/c09.md:121 (card S014, arXiv p. 4); references/research/cards/c09.md:122 (card S014, arXiv p. 5); references/research/cards/c05.md:50 (card S013, pp. 14, 70–71)：SCIP 6.0 against 5.0: five seeds including the release seed, each instance-seed pair one observation (2125 MIPs, 565 MINLPs)"
   ],
   "next": "应分成两种口径：S013 是全部种子或置换都解出才计为解出，并报告最快与最慢种子的差距；S005 和 S014 是每个实例-种子对算一个观测，按运行次数计解出数和移位几何平均。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-210",
@@ -3379,10 +4810,19 @@
    "references/research/cards/c11.md:291 (card S075, pp. 17–20, 22–23); references/research/cards/c11.md:211 (card S075, Table 2, pp. 22–23); references/research/cards/c11.md:229 (card S075, p. 22)：The scores of §§3.3 and 3.5 are described in detail, but the tuned settings reported are random order and the base case only, and the losing variants are not tabulated"
   ],
   "next": "应写成每轮只解一部分子问题并定期做全轮，先用随机顺序（S075 调参后采用的设置，表中的时间收益来自它）；打分选择在论文中有描述，但调参没有选它，也没有列出结果。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-203",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-211",
@@ -3394,10 +4834,19 @@
    "references/research/cards/c05.md:17 (card S024 pp. 9, 11, 16-17)：RecLMTD^β is strictly convex for β > 0 (Proposition 2, p. 11; Table 3, p. 11)"
   ],
   "next": "应写成：画出 LMTD 的倒数，补上 x=y 处的极限后证明该倒数严格凸，再用切平面割利用它；LMTD 本身是凹函数。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-211",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-212",
@@ -3409,10 +4858,19 @@
    "references/research/cards/c16.md:29 (card S046 pp. 10, 26; Assumptions 1-4 on p. 3, c16.md:18)：Without Assumptions 1-4 there is no advantage (p. 26). Without Assumption 4 the formulations \"are inadvisable\" (p. 10)."
   ],
   "next": "应写明假设包括凸且可加可分（部分可分也可）、有界，以及每个析取项约束很少而变量很多（|C_l| << n）；最后一条不是有效性的必要条件，但不成立时论文说不宜使用 P-split。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-211",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-213",
@@ -3424,10 +4882,19 @@
    "references/research/05-peer-critique.md:90 (PC-03)：Unfortunately, the decomposition step abstracts away much of the nonlinear structure."
   ],
   "next": "应把这句引语的出处改为 arXiv:2205.01442；若保留 doi:10.1137/22m1515537，应改引它自己的话 “solvers arguably ignore much of inner-function structure”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-211",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-214",
@@ -3439,10 +4906,19 @@
    "references/research/03-process-evidence.md:137-138 (PE-36: concession to Reviewer Nod7; novelty reply to Reviewer bEy7)：I think the bullet 2 comment is convincing enough for me to realize the novelty of this paper. For that reason I decide to raise my score from 6 to 7."
   ],
   "next": "应分开写：对 Nod7 精确让步，并用两输入节点的算例守住仍成立的论断；对 bEy7 把新颖性重述为两点贡献，是后者把分数从 6 提到 7。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-211",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-215",
@@ -3454,10 +4930,19 @@
    "references/research/cards/c07.md:140 (card S091 pp. 8-9)：The symmetry is then exploited in a point-packing grid approximation whose search drops reflected arrangements (Algorithms 3–4, pp. 8–9)."
   ],
   "next": "应写成：S120 止于检测；S091 只在一个 6 点填充实验中利用了对称性，没有在分支定界内测量增益。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-211",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-216",
@@ -3469,10 +4954,19 @@
    "references/research/cards/c03.md:104 (S053 D8, pp. 22, 28); references/research/cards/s03.md:143 (S084 D3, p. 11) and :165 (S084 D8, p. 28)：The limits are specific: unconstrained problems only; sample sizes in practice below the theory (pp. 22, 28)"
   ],
   "next": "在 SKILL.md:609 和 Workflow B 第 7 步（SKILL.md:385-386）注明 StoMADS 与 MpMads/DpMads 的收敛保证只针对无约束问题，“约束黑盒有保证”只适用于确定性情形的 MADS-EB/PB，有噪声约束时已读的 Audet 语料没有给出保证。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-217",
@@ -3484,10 +4978,19 @@
    "references/research/cards/c03.md:24 (S023 D3, p. 10); references/research/09-evidence-ledger.md:183; SKILL.md:209 and :379; references/research/cards/s01.md:163 (S019/S202 p. 74)：The only user requirement is a starting point where the simulation runs, i.e. f(x0) < ∞. The starting point need not be feasible (p. 10)."
   ],
   "next": "改为“完全没有可用初始点时才加 LH 搜索；只有不可行初始点而约束可松弛、可量化时，直接用 PB 从该点启动”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-218",
@@ -3499,10 +5002,19 @@
    "references/research/cards/c05.md:177 (S121, p. 3) and :148-149 (S121 D5, p. 22); same error at references/research/05-peer-critique.md:50-51：The main advantage of CatMADS over alternative methods is its convergence guarantees and theoretical results, which BO or metaheuristic methods lack."
   ],
   "next": "改为“没有 Audet 的独立 BO 方法；与 BO 的对比见于 CatMADS 论文：在含分类变量的解析问题上与 BoTorch 比较（BoTorch 因耗时按自身准则提前停止），并称 BO 缺乏收敛保证 [S121 pp. 3, 22–23]”，同时改正 05-peer-critique.md 第 50–51 行。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-219",
@@ -3514,10 +5026,19 @@
    "references/research/09-evidence-ledger.md:800 (S019 p. 74, quoted); the same attribution stands at SKILL.md:379：The tricks table's suggestions \"can be tested one by one or all together\" [S019 p. 74]"
   ],
   "next": "把“一次只改一项”的依据只归于 S125，并注明 S019 第 74 页允许逐个或一起测试；SKILL.md:379 处同样标明这是本 skill 的建议，不是指南的规定。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-220",
@@ -3529,10 +5050,19 @@
    "references/research/cards/c03.md:152 (S021 D5, p. 14); correct at SKILL.md:291：because NOMAD 3's defaults (ORTHO N+1 QUAD, model-based ordering) were not yet implemented in NOMAD 4 (p. 14). Both versions are thus restricted to their common feature set."
   ],
   "next": "删去账本第 301 行的“under the old defaults”，改为“在两版共同的功能集上、用多个随机种子对照 [S021 p. 14]”；SKILL.md:80 的“same defaults”出自发行说明而非 S021，可保留或注明出处。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-221",
@@ -3544,10 +5074,19 @@
    "references/research/cards/s04.md:324 (S140, pp. 1, 14–15, 21–22); SKILL.md:227：This paper states in its abstract that it derives a convergence rate in expectation (p. 1), and it proves a function-evaluation complexity (pp. 14–15, 21–22)."
   ],
   "next": "改为“MADS 主线只有渐近保证；复杂度类的界出现在合著的零阶方法论文 S140 以及与 Hare 合著的 S120、S124 中”。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-222",
@@ -3559,10 +5098,19 @@
    "references/research/cards/a2-02.md:240 (S038 D2, abstract); SKILL.md:172; references/research/09-evidence-ledger.md:132：an algorithmic framework that dynamically reduces the poll to exactly n+1 points without affecting the theoretical guarantees (abstract)"
   ],
   "next": "改为“2014 年论文把 Poll 缩减到 n+1 个点；NOMAD 默认的 ORTHO N+1 QUAD 用二次模型选第 n+1 个 Poll 方向”，不再把该文写成默认二次模型搜索的来源。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-223",
@@ -3574,10 +5122,18 @@
    "references/sources/software/nomad-and-bbopt-notes.md:43 (ReleaseNotes.rst) and :57 (bbopt/CatMADS_prototype README); references/research/09-evidence-ledger.md:333 (S021 pp. 4, 8, 14, 18)：\"Categorical variables are handled using the CatMads algorithm [...] in the python version of NOMAD 4 called NomadBBO soon available in PyPI.\""
   ],
   "next": "把 CatMADS 从“已集成”的列表中移出（账本第 72、738 行同样处理），注明按所读发行说明它只在待发布的 Python 版 NomadBBO 和原型仓库中，不在 TOMS 2022 的 C++ 版 NOMAD 4 里。",
-  "state": "open",
+  "state": "parked",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-216",
+    "verdict": "refuted",
+    "why": "修的时候核对出处，这一条不成立"
+   }
+  ]
  },
  {
   "id": "F-224",
@@ -3589,10 +5145,19 @@
    "references/research/cards/c03.md:191 (card S012, pp. 30–32); references/research/09-evidence-ledger.md:710：Empirically, at (1 − σ) = 0.998 and n = 10, 100% of runs succeed even though α ≈ 0.27."
   ],
   "next": "应分开写：53 个 CUTEr 问题用于无偏噪声下的性能曲线对比（pp. 27–29）；α ≈ 0.27 仍 100% 成功只见于 f = Σ(x_i − 1)²、n = 10 的失败概率扫描（pp. 30–32）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-225",
@@ -3604,10 +5169,19 @@
    "references/research/08-deep-reading-synthesis.md:100 (card S083, pp. 15, 22); references/research/09-evidence-ledger.md:257：S083's p > 1/(m+1) is the exact-value case (p. 15), and under noise the threshold adds 4mε_f/h(ε) (p. 22)."
   ],
   "next": "应写明 p > 1/(m + 1) 只适用于函数值精确的情形，有噪声时还要加上 4mε_f/h(ε)；references/open-problems.md 第 22 行的同一阈值也应补上这个条件。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-226",
@@ -3619,10 +5193,19 @@
    "references/research/cards/c05.md:107 (card S026, p. 13)：Theorem 3.13: for δ < 1/2 − √γ/2, E[N] ≤ 2(1−δ)/((1−2δ)² − γ) · (2Z/h(ᾱ) + (1−γ) log_τ(ᾱ/α0)) (p. 13)."
   ],
   "next": "应写明 2p/(2p − 1)² 只对应精确 f；有界噪声的线搜索用 2p/((2p − 1)² − γ)，且要求 p > 1/2 + √γ/2（γ 为噪声占比参数）[S026, p. 13]。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-227",
@@ -3634,10 +5217,19 @@
    "references/research/cards/c07.md:218 (card S068, p. 22)：high-probability bounds, where the step-parameter lower bound is said to be straightforward via Jin et al. 2025 (= S057);"
   ],
   "next": "应改为：高概率界列为未来工作，其中只有步长参数下界一步被说成可由 S057 直接得到。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-228",
@@ -3649,10 +5241,19 @@
    "references/research/cards/c03.md:178 (card S012, Cor. 4.12 and Remark 4.13, pp. 20–21); references/research/09-evidence-ledger.md:257：Remark 4.13 plugs in textbook values (κ_ef = κ_eg = κ_bhm = 10L, κ_fcd = ½, γ = 2, η1 = ½)."
   ],
   "next": "应写成：定理要求 α、β 足够接近 1，具体界由 C1、C3 等常数决定；代入教科书常数时为 (1 − α)(1 − β) ≤ 1/440。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-229",
@@ -3664,10 +5265,19 @@
    "references/research/cards/s02.md:204 (card S055, p. 4)：then applies Nesterov extrapolation ỹ_t = x̃_t + (t−1)/(t+2)(x̃_t − x̃_{t−1}) **once per epoch** (p. 4)."
   ],
   "next": "应限定为：自适应概率预言机这条主线不用动量；并行的机器学习论文中有动量方法（S055，每个 epoch 外推一次）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-230",
@@ -3679,10 +5289,19 @@
    "references/research/cards/c08.md:88 (card S088, p. 7); references/research/cards/c09.md:221 (card S104, p. 4); references/technique-catalog.md:96：Only if the geometry is already good does it shrink Δ. So Δ is never reduced on a geometry-correcting iteration (p. 7)."
   ],
   "next": "应写明：在概率模型下（S018、S013）无需逐次认证；在确定性的 S088、S104 中该检验只取代 criticality step，失败迭代仍须先确认模型或几何合格才能缩小半径。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-231",
@@ -3694,10 +5313,19 @@
    "references/research/cards/c01.md:179 (card S030, pp. 14–15, Lemma 5.2)：Suppose the iteration is unsuccessful, F_k = ∅ and Δ_k ≤ κ_Λ‖g_k‖."
   ],
   "next": "应补上条件：仅当没有远点（F_k = ∅）且 Δ_k ≤ κ_Λ‖g_k‖ 时，失败步才保证存在可替换的 |ℓ_j(x⁺)| 大的点；不满足时该引理不给出保证。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-232",
@@ -3709,10 +5337,19 @@
    "references/research/08-deep-reading-synthesis.md:100 (card S083, pp. 15, 22); references/proof-playbook.md:220：S083's p > 1/(m+1) is the exact-value case (p. 15), and under noise the threshold adds 4mε_f/h(ε) (p. 22)."
   ],
   "next": "应写明：函数值精确时阈值为 p > 1/(m + 1)，有噪声 ε_f 时还要加上 4mε_f/h(ε)。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-233",
@@ -3724,10 +5361,19 @@
    "references/research/cards/c07.md:39 (card S041, p. 33); SKILL.md:389：In the adversarial setup, r ranges over {0, ε_f, 2ε_f, 4ε_f, 8ε_f}. Theory says r < 2ε_f may stall."
   ],
   "next": "应改为：取 r ∈ {0, 1, 2, 4, 8}·ε_f（一阶理论值为 2ε_f，即理论值的 0、½、1、2、4 倍）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-234",
@@ -3739,10 +5385,19 @@
    "references/research/cards/c01.md:130 (card S010, p. 4); references/research/cards/c01.md:222 (card S005, pp. 9–11)：F(y^k) − F* ≤ ‖x⁰ − x*‖²/(2μ(k + k_n)), where k_n counts non-skipping iterations (p. 4). This is O(1/ε), with a bonus for every non-skipped step."
   ],
   "next": "应改为：对所有步做 telescoping，并把非跳过步数 k_n 额外加进分母（k + k_n），这样即使全部跳过也仍有 O(1/k)。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-235",
@@ -3754,10 +5409,19 @@
    "references/research/cards/c2-01.md:114 (card S003, p. 15, Theorem 1); references/research/cards/c2-01.md:119：Theorem 1 needs Q − Q̃ PSD with tr(Q − Q̃) ≤ ε (p. 15)."
   ],
   "next": "应补上条件：只要残差 Q − Q̃ 半正定且 tr(Q − Q̃) ≤ ε，该界就与构造方式无关；残差非半正定时要改用范数界。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-236",
@@ -3769,10 +5433,19 @@
    "references/research/cards/c04.md:68 (card D003, pp. 10–11); references/research/cards/c06.md:47 (card S006, pp. 29–30)：plus the 69 Schittkowski problems × 100 random points, and report the average log₁₀ relative error for a grid of N and σ"
   ],
   "next": "该做法只应引用 S006 pp. 29–30；若保留 D003，应注明它在随机点上只报告平均误差。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-237",
@@ -3784,10 +5457,19 @@
    "references/research/cards/c06.md:180-181 (card D001, p. 27)：**Equal budget in inner products**: ADAM 100 epochs vs SASS 50 epochs, because SASS needs 2 inner products per iteration (p. 27)."
   ],
   "next": "应把 D001 从等精度停止的出处中移出，或另写一句：D001 按主导工作量单位给各方法相同预算，再比较所得损失。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-224",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-238",
@@ -3799,10 +5481,19 @@
    "references/research/cards/s2-05.md:72 (S036 p. 5); also references/research/cards/s2-05.md:29-31 and references/research/09-evidence-ledger.md:684：it may be disastrous if an automatic choice of the initial trust region size produces a radius that is much smaller"
   ],
   "next": "应写成：停止步长和各容差取最小有意义位移的量级，初始半径用物理单位给定且不得远小于该位移；09-evidence-ledger.md:384 和 technique-catalog.md:63 (A18) 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-238",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-239",
@@ -3814,10 +5505,19 @@
    "references/research/cards/c2-05.md:315 (S075 p. 2); assumption at references/research/cards/c2-05.md:264 (S075 pp. 14–15)：Given a very badly behaved function we would use a direct-search method."
   ],
   "next": "应分开写：约束为仿真输出且函数可用光滑模型近似时用渐进障碍信赖域；函数非光滑时用直接搜索（MADS，可加二次模型搜索步）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-238",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-240",
@@ -3829,10 +5529,19 @@
    "references/research/cards/c2-05.md:256 (S075 p. 2); pass/fail constraints handled differently at references/research/cards/c2-03.md:227 (S020 p. 8)：Constraints are quantifiable, relaxable, simulation-based and known (QRSK) in the Le Digabel–Wild taxonomy, so infeasible points may be evaluated and there are no hidden constraints (p. 2)."
   ],
   "next": "应加条件：仅当约束可量化且可松弛（不可行点也能求值并给出违反量）时用渐进障碍；只返回成败的约束按 H13 处理。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-238",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-241",
@@ -3844,10 +5553,19 @@
    "references/research/cards/c2-05.md:280 (S075 pp. 22–23); also references/research/cards/c2-05.md:279, 281 and 285：On AIRCRAFT RANGE, COBYLA stalls near −1600 while NOMAD and PBTR reach about −4000, and NOMAD improves faster than PBTR (p. 22–23)."
   ],
   "next": "应写成：光滑测试集上与 COBYLA 相当、优于 NOMAD；工程问题上与 NOMAD 相当，AIRCRAFT RANGE 上优于 COBYLA；09-evidence-ledger.md:97、679、741 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-238",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-242",
@@ -3859,10 +5577,19 @@
    "references/research/cards/c01.md:68 (S010 p. 20); conjecture itself at references/research/cards/c2-01.md:302 (S011 p. 20)：it \"may not completely explain\" the trust-region SR1 vs line-search BFGS gap in [2], but \"throws some light\" on it (p. 20)"
   ],
   "next": "应写成：三年后在步长一致线性无关的强假设下证明了 SR1 矩阵收敛到真实 Hessian，只部分解释该优势；09-evidence-ledger.md:620、681、08-deep-reading-synthesis.md:187 与 SKILL.md:402、447、490 的「conjecture → theorem」同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-238",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-243",
@@ -3874,10 +5601,19 @@
    "references/research/cards/s2-07.md:138 (S065 p. 9); also references/research/cards/s2-07.md:136-137 and 158-159：A3.3: the iterates converge to the solution set X*. This is **assumed, not proved**"
   ],
   "next": "应写成：零残差问题在局部误差界成立、基点最终等于当前迭代点，并假设迭代收敛到解集时，有局部二次收敛率；09-evidence-ledger.md:467 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-238",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-244",
@@ -3889,10 +5625,19 @@
    "references/research/cards/c2-03.md:313 (S027 p. 4); also references/research/cards/c2-03.md:316：multipliers start at 1/n, because the KKT conditions of min z s.t. z ≥ c_i make the multipliers sum to −1"
   ],
   "next": "应写成：仅对 min z、z ≥ c_i 这类极小极大上图形式，把 n 个约束的乘子初值的大小取为 1/n（符号随求解器约定）；其他问题不适用；08-deep-reading-synthesis.md:288 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-238",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-245",
@@ -3904,10 +5649,19 @@
    "references/research/03-process-evidence.md:159-160；GAMS DICOPT 手册 infeasder=0 条目和“Solving the NLP Problems”一节（本次打开核对）：If many of the NLP subproblems are infeasible, we can try the following elastic formulation"
   ],
   "next": "应写成：松弛模型解不稳时，先用缩放、初始点、变量界和换用其他 NLP 求解器把松弛本身修好，再解 MINLP；弹性约束用于 NLP 子问题不可行的情形，集合覆盖初始化用于在迭代前给每个非线性析取项生成线性化，两者都不是修复松弛的手段。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-246",
@@ -3919,10 +5673,19 @@
    "references/research/03-process-evidence.md:207（另见 03:154、03:203-206）；Pyomo hull.py 文档字符串（本次打开核对）：Pyomo's documentation now warns that both older forms \"have numerical and feasibility issues\""
   ],
   "next": "应写成：凸包用 FSG 透视形式（Pyomo.GDP 的默认，文档强烈推荐），旧的 ε 扰动形式有数值和可行性问题，不要选用。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-247",
@@ -3934,10 +5697,19 @@
    "references/research/01-publications.md:275；1991 年 EDRC 报告 DOI 10.1184/R1/6466757.v1，PDF p. 23（印刷页 20）与表 6（PDF p. 31，印刷页 28），本次打开核对：ex3 节点 39→21、NLP 3→6；ex4 节点 201→103、NLP 3→5：As is to be expected, this number can be larger in the proposed method, like in the case of problems ex3 and ex4."
   ],
   "next": "应写成：七道凸测试题上节点减少 46%–84%，NLP 次数总体相近；其中 ex3、ex4 节点约减半，但 NLP 次数由 3 次分别增至 6 次和 5 次；SKILL.md:216 的引文应补回 reductions。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-248",
@@ -3949,10 +5721,19 @@
    "references/research/03-process-evidence.md:310（另见 01-publications.md:342，预印本 PDF p. 13）：The developers are named in the solver descriptions; there is no explicit conflict-of-interest statement."
   ],
   "next": "应写成：合著者开发参评求解器时要明确声明利益冲突；2019 综述只在求解器介绍里点名了开发者，没有单独的利益冲突声明。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-249",
@@ -3964,10 +5745,19 @@
    "references/research/03-process-evidence.md:127（另见 SKILL.md:231）：\"since version 24.5\" (p. 2); GAMS 24.5.1 was released 23 Sep 2015 (GAMS release notes)"
   ],
   "next": "应写成：可行性泵 2015 年随 GAMS 24.5 加入 DICOPT，论文 2020 年刊出。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-250",
@@ -3979,10 +5769,19 @@
    "references/research/05-peer-critique.md:276（另见 05:358 和 03-process-evidence.md:200，后者说 1992 年那组是唯一找到的评论与答复）：No reply by Maravelias & Grossmann was found in Crossref title searches."
   ],
   "next": "应写成：未读的有 1992 年的评论与答复，以及 2005 年 Floudas 与 Janak 的评论（未找到答复）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-251",
@@ -3994,10 +5793,19 @@
    "references/research/05-peer-critique.md:368（另见 05:140）：**Independent benchmark of DICOPT**: none found after 2019. Mittelmann's page lists only global solvers."
   ],
   "next": "应写成：对 EWO 的公开批评没有检索；2019 年后含 DICOPT 的独立基准没有找到，Mittelmann 2026 年 2 月的页面不含 DICOPT。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-252",
@@ -4009,10 +5817,19 @@
    "references/research/06-trajectory.md:164（该方向自己的记录在 06:176、06:181、06:184-185，书目在 06:450、06:457、06:465）：the 2000 idea of enumerating alternate optima of an LP with a recursive MILP reappears in Kakkad et al. 2024"
   ],
   "next": "代表作应换成该方向的论文，例如 Martín 与 Grossmann 2011（生物燃料，DOI 10.1002/aic.12544）、Cafaro 与 Grossmann 2014（页岩气，DOI 10.1002/aic.14405）或 Lara 等 2018（电力规划，DOI 10.1016/j.ejor.2018.05.039）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-245",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-253",
@@ -4024,10 +5841,19 @@
    "references/research/03-process-evidence.md:640 (C-17, Koch et al. 2022 relaying Lodi); also references/research/05-peer-critique.md:138 and SKILL.md:284：On 1,852 models with a 30,000 s limit, 1.2 solved 15.0% and 11.0 solved 67.1%."
   ],
   "next": "只保留2002年LP的350,000秒作为符合该规则的例子，并写明2007年MIP的30,000秒时限下最老的CPLEX 1.2只解出15.0%，多数运行被截断，因此不能当作达标时限照搬。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-253",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-254",
@@ -4039,10 +5865,19 @@
    "references/research/02-methodology.md:327; references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:405-407 (caption)：it's based on the claim that the first version of gerobi that was released was roughly as fast as version 11 of cplex that's arguable"
   ],
   "next": "改为：DOC12拼接时未加标签，但他在2021年的报告中说明这一等价有争议、只是假设（自动字幕），所以这条标注规则有他本人的口头依据。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-253",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-255",
@@ -4054,10 +5889,19 @@
    "references/research/02-methodology.md:276, 327, 419; references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:185, 405, 493 (caption); references/research/05-peer-critique.md:151：there's certain biases built into it because it is based on the models that we have access to"
   ],
   "next": "改为：论文保留偏向说明，幻灯片大多省略，但2021年多伦多报告口头说明了测试集偏向难模型（问答环节）、三选一比较可争议、厂商拼接可争议。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-253",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-256",
@@ -4069,10 +5913,19 @@
    "references/research/05-peer-critique.md:294 and 355 (C7); references/sources/talks/toronto-2021-optimization-past-present-future.transcript.txt:195 (caption, 19 March 2021)：that has changed fortunately in the last five years or so on some large on larger models now lp algorithms in general have improved independent of machines by about a factor of 3x"
   ],
   "next": "改为：2012年提出，2017年重申，2021年3月在报告中首次修正（自动字幕），2022年写入幻灯片（HAUS22 PDF第28页）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-253",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-257",
@@ -4084,10 +5937,19 @@
    "references/research/04-mentorship.md:51：Of the seven Rice degrees he advised or chaired (six PhDs and Kilgore's MA), five are shown to run on or against CPLEX (Saigal, Lee, Kilgore, Dadmehr, McZeal)"
   ],
   "next": "改为：莱斯大学六篇计算类博士论文中有四篇（Saigal、Lee、Dadmehr、McZeal）可证实基于或对照CPLEX，另有Kilgore的硕士论文；Wu自写单纯形，Butera未核实。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-253",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-258",
@@ -4099,10 +5961,19 @@
    "SKILL.md:134 and 435 (cited to TOR21 caption alone); references/research/02-methodology.md:119 and 305 (TOR21 is the only source listed)：Public benchmarks in which one code hits the time limit everywhere: \"the benchmarks tell you nothing\" (TOR21, auto-caption, about the open-source solver lp_solve)."
   ],
   "next": "改为：自动字幕一般只在有书面来源印证时使用，个别仅有字幕依据的说法（如处处超时的基准无意义）在原处标注“caption”，应视为未经书面印证。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-253",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-259",
@@ -4114,10 +5985,19 @@
    "references/research/05-peer-critique.md:83；原文 Benson–Shanno–Vanderbei ORFE-00-06（COAP 23, 2002）第 18 页结论：This approach obviates the need for a merit function, and, numerically, it outperforms the current version of the algorithm as well as the other two filter-based variants."
   ],
   "next": "应写成：在同一项内点法研究里，滤子型方法总体比只用价值函数更高效；其中多点（Fletcher–Leyffer 式）滤子在障碍参数非单调时可能无点可接受，需要价值函数兜底，而只与上一步比较的单点滤子不需要兜底且数值表现最好。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-259",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-260",
@@ -4129,10 +6009,19 @@
    "SKILL.md:167；Optima 88 第 4 页式 (6) 及其后一段；ARC Part I 报告 TR07-05a 第 3 页、第 16 页（TC.s）、第 22 页 Corollary 4.10、第 33–34 页 §7：We have shown that ARC with approximate model minimization inherits the fast local convergence [11, §4.2] and complexity of cubic regularization with exact model minimization"
   ],
   "next": "应写成：该准则（内层残差不超过 κ_θ min{1,‖s‖}‖g‖）没有被放弃，它支撑 O(ε^-3/2) 界并在 2012 年综述中沿用；只是在 2007 年 131 个小规模问题的迭代数比较中，只与梯度挂钩的 g 准则看起来更有前途。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-259",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-261",
@@ -4144,10 +6033,19 @@
    "references/research/05-peer-critique.md:98；arXiv:1709.07180v1 第 24 页（CRS 类与子类 CRSa）、第 28 页、第 30 页文献 [36] 与 [37]：methods belonging to a subclass of that proposed in [36] and the linesearch algorithm of [65] are optimal from a worst-case complexity point of view within a very wide class of second-order methods"
   ],
   "next": "应写成：ICM 2018 把 Curtis–Robinson–Samadi 非精确正则化牛顿框架的一个子类（残差精度更严）以及 Royer–Wright 线搜索列为最优；TRACE 属于该框架只是转述 [36] 的说法，论文注明未给细节。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-259",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-262",
@@ -4159,10 +6057,19 @@
    "references/research/05-peer-critique.md:41 与 05-peer-critique.md:194：It rests on a reading of Dolan–Moré's figures, not on the authors' own LANCELOT runs, so it is a second-hand verdict."
   ],
   "next": "应写成：一项比较研究（报告 2001/02，成书 2003）没有测试 LANCELOT，仅引 Dolan–Moré 称它在较大问题上“不具竞争力”并将其排除，而 Dolan–Moré 的正文并没有这样说。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-259",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-263",
@@ -4174,10 +6081,19 @@
    "references/research/02-methodology.md:109; references/research/03-process-evidence.md:90 (stochastic test only); ../frank-e-curtis/references/research/cards/c17.md card S007 pp. 8, 26-27; arXiv:2007.10525v1 Algorithm 1 (p. 8) and p. 26 (opened)：all Lipschitz constant estimates were set as 1/2 times the estimates from the previous iteration"
   ],
   "next": "应改为：确定性类比用自适应更新的Lipschitz估计（上界不成立就放大，每次迭代从上次估计的一半重新开始），只有在随机对比实验中才在起点附近估一次、固定并让各方法共用。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-263",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-264",
@@ -4189,10 +6105,19 @@
    "references/research/05-peer-critique.md:230 (arXiv:2408.16656v2 p. 34, opened)：as the noise level increases, the performance of SSQP degrades significantly with respect to infeasibility, while the performance of TSSQP is largely unchanged."
   ],
   "next": "应改为：噪声水平升高时，SSQP的不可行度误差显著变差，而双步长的TSSQP基本不变。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-263",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-265",
@@ -4204,10 +6129,19 @@
    "../frank-e-curtis/references/research/cards/c20.md card S053 p. 22; arXiv:2007.14951v1 §5.1, after eq. (47) (p. 22, opened)：a simple modification of our analysis would be to allow the update in (47) to increase the PG parameter at most a finite number of times, say 100 times"
   ],
   "next": "应改为：实验中的更新没有封顶且不在理论内；作者只指出若把参数增大的次数限为有限次（如100次），之后改用只减不增的更新，理论就能覆盖。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-263",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-266",
@@ -4219,10 +6153,19 @@
    "references/research/03-process-evidence.md:176; references/research/05-peer-critique.md:121; GitHub ralna/GALAHAD src/oblivion (listed 2026-12-22)：Today `src/oblivion/s2qp/s2qp.F90` (11,799 lines) carries the header \"! Author: Daniel Robinson\"."
   ],
   "next": "应改为：S2QP和TRIMSQP从未作为正式软件包发布，但两者的目录仍在GALAHAD仓库的 src/oblivion 下（s2qp、trimsqp）；SKILL.md中关于S2QP的写法是对的。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-263",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-267",
@@ -4234,10 +6177,19 @@
    "SKILL.md:177、SKILL.md:183、SKILL.md:87；references/research/03-process-evidence.md:90；原文 RC 23149 §3.8, p. 19：the overall performance on the considered test set became worse. Nevertheless, these procedures are available to users of our implementation as options."
   ],
   "next": "应写成：让库测试变差的变体不得成为默认，可以保留为带说明的非默认选项，或连同结论注释掉，但不能悄悄删除（与 SKILL.md:87 的停止规则一致）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-267",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-268",
@@ -4249,10 +6201,19 @@
    "references/research/03-process-evidence.md:132（另见 references/research/03-process-evidence.md:90）；原文 RC 23149 §3.8 p. 19 与 p. 25（默认缩放解出 895 题，关闭后 872 题）；列表帖 2005-09-25（说的是 ISCALE=3，即 MC19/MC29/MC30）：on MC19 automatic scaling: \"But that is a heuristic that often doesn't do a good job."
   ],
   "next": "应写明这句话说的是 MC19 自动缩放（ISCALE=3），它不是默认；默认的是按初始点梯度只缩小不放大的保守缩放，RC 23149 报告它提高了稳健性和效率，这里的言行不一判断应删去。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-267",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-269",
@@ -4264,10 +6225,19 @@
    "references/research/04-mentorship.md:226（Peña-Ordieres 论文 p. 124）：For all iterations of Algorithm 5 after the first, we set Ipopt's parameters to tol = 10−8, mu init = 10−5, bound frac = 10−6, and bound push = 10−6."
   ],
   "next": "应写明第一个问题不用这组设置，从第二个问题起、以上一次的解为起点时才把 μ₀ 降到约 1e-5、bound_push 和 bound_frac 降到约 1e-6。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-267",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-270",
@@ -4279,10 +6249,19 @@
    "SKILL.md:349；references/research/02-methodology.md:142（列表帖 2004-12-27，标为 Stated exception）：I would always recommend to use second derivative information if available, and if the Hessian matrix is not dense."
   ],
   "next": "应写成：能得到二阶导数且 Hessian 不稠密时提供精确 Hessian；Hessian 稠密时他的这条建议不适用，是否改用 L-BFGS 要另行比较。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-267",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-271",
@@ -4294,10 +6273,19 @@
    "SKILL.md:378、SKILL.md:188；references/research/05-peer-critique.md:113；references/research/03-process-evidence.md:69：The critique comes from his own co-authored paper."
   ],
   "next": "对手想法的例子应只留 Chiang–Zavala 的无惯性检验，自适应 μ 应改述为他与 Nocedal、Waltz 合著、但没有设为默认的改进。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-267",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-272",
@@ -4309,10 +6297,19 @@
    "references/research/03-process-evidence.md:195；references/research/06-trajectory.md:163；SKILL.md:377：The slide \"NL Barrier – 13.0 Improvements\" lists \"Feasibility Relaxation (feas relax)\", \"Simple line search (without filter)\""
   ],
   "next": "应写成：2025-11-25 的公开幻灯片列出了不带滤子的简单线搜索，未知的是采用它的理由和具体接受准则。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-267",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-273",
@@ -4324,10 +6321,19 @@
    "references/research/01-publications.md:102；references/research/06-trajectory.md:202；references/research/03-process-evidence.md:156：\"Smoothed Two-Stage Decomposition Algorithm for Solving Large-Scale Transmission and Distribution AC-OPF Problems\", arXiv:2607.16430 (17 Jul 2026)"
   ],
   "next": "应限定为两篇 SIOPT 36(3) 论文此前已有预印本（2024 年 5 月和 2025 年 1 月），并注明 arXiv:2607.16430 是 2026 年 7 月的新预印本。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-267",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-274",
@@ -4339,10 +6345,19 @@
    "references/sources/RESOURCES.md:116 (arXiv 2208.05888, Algorithm 2 lines 3-10, p. 16; cost remark after eq. (31), p. 17)：the price for the universality is, on average, just one extra oracle call per iteration."
   ],
   "next": "应写成：该方法仍要逐次试增权重（λ_k = 4^{j_k}·H_k·‖g_k‖^α，不满足检验就加大重试），只是证明了平均每步约多一次 oracle 调用；每次重试都要用新权重重解子问题，直接法下就是一次新分解，不能说免去试增。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-275",
@@ -4354,10 +6369,19 @@
    "references/sources/RESOURCES.md:116 (arXiv 2208.05888 abstract p. 1 and problem (2), §2: f convex); SKILL.md:18 names smooth constrained NLP as the user's problem：We analyze the performance of a variant of Newton method with quadratic regularization for solving composite convex minimization problems."
   ],
   "next": "应写明：全局复杂度保证只对复合凸最小化证明过；用到非凸、带约束的 NLP 时只是借用调权思路，没有已证明的界，非凸情形的参照是 ARC 或 TRACE。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-276",
@@ -4369,10 +6393,19 @@
    "references/research/01-publications.md:189 (1983 Doklady paper, p. 545); also references/research/05-peer-critique.md:66-68：**(2) Restart for strong convexity.** Every ⌈4√(L/m)⌉ − 1 iterations the method is restarted from x_N"
   ],
   "next": "应写明：1983 年的固定重启只在强凸且已知 L/m 时使用，作用是得到最优线性率；用重启压制波动的自适应重启来自 O'Donoghue 与 Candès，不是他的做法。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-277",
@@ -4384,10 +6417,19 @@
    "references/research/05-peer-critique.md:64 and :70-71 (O'Donoghue & Candès p. 3 on CORE DP 2007/76; that paper's §5.3, p. 22, opened)：His scheme achieves a convergence rate quite a bit slower than Algorithm 1 with a known value of µ."
   ],
   "next": "应把 μ 从该列表中拿出并注明：他 2007 年的 μ 估计方案（CORE DP 2007/76 §5.3）要多付一个 ln(L/μ) 量级的乘性因子，比已知 μ 时明显慢，实用的自适应重启来自别人，不能按常数倍代价计。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-278",
@@ -4399,10 +6441,19 @@
    "references/research/05-peer-critique.md:141 (ARC Part I preprint p. 13); ../philippe-l-toint/references/research/01-publications.md:186 (same preprint p. 4: \"can be globally minimized surprisingly efficiently\")：\"may be in general prohibitively expensive from a computational point of view, and thus, for most (large-scale) practical purposes, (highly) inefficient\""
   ],
   "next": "应写成：CGT 说精确全局步在多数大规模情形可能过于昂贵，但若 B_k 的分解便宜可得，模型可以很高效地全局极小化；本 skill 默认每步能做一次分解时，正属于后一种情形。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-279",
@@ -4414,10 +6465,19 @@
    "references/research/01-publications.md:190 (ICM 2010 p. 2966, footnote 2)：footnote 2 says a_k = 1 + k/2 suffices \"since in the proof we need only to ensure a²_{k+1} − a²_k ≤ a_{k+1}\" (p. 2966)"
   ],
   "next": "应写成：脚注 2 指出证明只需要 a²_{k+1} − a²_k ≤ a_{k+1}，因此可以用更简单的 a_k = 1 + k/2 代替 1983 年的递推系数（后者使该式取等号）。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-280",
@@ -4429,10 +6489,19 @@
    "references/research/01-publications.md:275 (also :239, signature work E, coordinate descent: \"Here, unlike A–D, he reports numerics.\")：His flagship theory works carry no computations: the 1983 paper, the 1994 book"
   ],
   "next": "应限定为：他的理论类旗舰工作（1983 年论文、1994 年专著、2006 年三次正则化论文）没有数值实验；坐标下降、universal 等一阶方法论文带有初步实验。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-281",
@@ -4444,10 +6513,19 @@
    "references/research/03-process-evidence.md:314 (also :59 and :345)：Wall-clock time appears in solo work only in DP 2012/2, measured against the same method implemented differently, and in the 2025 \"less than fifty seconds\" remark."
   ],
   "next": "应改为：独著论文没有与他人方法的计时比较；唯一的计时比较是 2012 年稀疏更新与普通矩阵向量乘两种自家实现之间的消融。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-274",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-282",
@@ -4459,10 +6537,19 @@
    "references/research/cards/c2-01.md:116（卡片 R008，D5，原文 p. 12 正文与表 1，本次打开原文核对）；同一数字也见 references/solver-developer-playbook.md:114：adding mRENS before Stage 3 lowers gap from 35.88 to 20.87% but increases time from 5.54 to 5.78 seconds (Table 1)."
   ],
   "next": "该行应写：嫌枚举太贵时，用 mRENS 代替 Stage 3（论文报告单独的 mRENS 比 Stage 3 少用 62.8% 时间，但不保证子问题可行）；放在 Stage 3 之前串联能缩小 gap，但总时间从 5.54 秒略增到 5.78 秒。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-282",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-283",
@@ -4474,10 +6561,19 @@
    "../../minlp-team/nikolaos-v-sahinidis/references/research/01-publications.md:303 (abstract of card S018); also ../../minlp-team/nikolaos-v-sahinidis/references/research/cards/c03.md:42 (card S018 pp. 18-19) and :20 (p. 7)：the strongest SDP relaxations \"require three orders of magnitude more computational time than the weaker relaxations, while providing relaxation gaps averaging 3% as opposed to gaps of up to 19%\""
   ],
   "next": "应写成：最强的 SDP 松弛（等价的 DNN 与 SRLT）比较弱的松弛多用三个数量级的时间，平均间隙 3%，较弱者最高 19%；其中同为 SDP 松弛的 DLG1 几秒钟内平均 13%。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-283",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-284",
@@ -4489,10 +6585,19 @@
    "../../lp-team/haihao-lu/references/research/07-paper-cards.md:13：Card entries: 65 (full 58, partial 7); works with a card: 65."
   ],
   "next": "应把 Lu 从无卡名单和“仅网络调研”名单中移出，写明 LP 代表中只有 Huangfu、Forrest、Bixby、Galabova 无卡，Lu 按 [haihao-lu card <ID> p. N] 引用。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-283",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-285",
@@ -4504,10 +6609,19 @@
    "../dimitris-bertsimas/references/research/cards/c29.md:134 (card S266 pp. 32-33; arXiv 2311.01742v1 p. 33, opened)：cheap evaluations and automatic differentiation assumed (finite differences offered as a fallback)"
   ],
   "next": "应写成：S266 的方法假定函数评估便宜并默认用自动微分，论文说没有自动微分时可用有限差分近似梯度，因此主要的前提是评估便宜。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-283",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-286",
@@ -4519,10 +6633,19 @@
    "SCIP 源文件 src/scip/scip_solvingstats.c @ b8eaf989，L3323-L3360（冲突分析打印）；separator.plugins 实际在 L3610-L3650。同一问题也在 references/pairs.md:36、37、39：SCIPmessageFPrintInfo(scip->messagehdlr, file, \"Conflict Analysis  :       Time      Calls    Success    DomReds  Conflicts"
   ],
   "next": "按该提交改行号：首轮与最终根迭代 L5429-L5433，LP 迭代计数 L503-L510，强分支 L4524-L4528，separator.plugins L3610-L3650，cutsel.plugins L3753-L3775，heuristics.plugins L4098-L4140。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-286",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-287",
@@ -4534,10 +6657,19 @@
    "SCIP 源文件 src/scip/clock.c @ b8eaf989，L306-L310 是变量声明；整秒读取在 L329-L331：clck->data.wallclock.sec -= time(NULL);"
   ],
   "next": "结论（只读整秒）正确，链接应改为 clock.c#L329-L331，即 SCIP_CLOCKTYPE_WALL 分支里的 time(NULL)。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-286",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-288",
@@ -4549,10 +6681,19 @@
    "../philip-e-gill/SKILL.md:87 (also :521 Blind spots, :529 Field boundary); ../roger-fletcher/SKILL.md:459, :467; SKILL.md:205 (the card wins over the table)：Complexity; stochastic, ML, nonsmooth; matrix-free or inexact KKT; GPUs | Outside Gill's evidence: say so, name the member (Nesterov, Toint: complexity; Curtis, Nocedal: stochastic, ML"
   ],
   "next": "应写明 Gill 在这一行只为拟牛顿选择主讲，凡是随机目标都由 Curtis 代替 Gill（带确定性约束时可为 Curtis 或 Robinson），随机问题的质疑者也从未把随机列为盲区的成员里选，不用 Fletcher。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-288",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-289",
@@ -4564,10 +6705,19 @@
    "../yurii-nesterov/references/research/02-methodology.md:24 (T3, Optima 78 p. 5); ../yurii-nesterov/SKILL.md:222, :234-235：Thus, we have seen that in Convex Optimization the complexity analysis plays an important role in selecting the promising optimization methods among hundreds of others."
   ],
   "next": "应写成“Nesterov：在凸优化中，复杂度分析在挑选有前途的方法上起重要作用”，并注明他的 skill 认为在非凸 NLP 里这只是一个视角，不是取舍门槛。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-288",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-290",
@@ -4579,10 +6729,19 @@
    "../stephen-j-wright/references/research/02-methodology.md:170 (arXiv:2510.15734 p. 23); same quotation and scope at 05-peer-critique.md:199 and 01-publications.md:238：They are based on practical methods, but the modifications that are made to admit nonasymptotic theory do not improve the practical performance."
   ],
   "next": "应写成“Wright 评价自己参与的两种 Newton-CG 方法时说，为复杂度理论所做的改动没有改善实际表现”，不要推广到 ARC、TRACE 等其他方法。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-288",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-291",
@@ -4594,10 +6753,19 @@
    "../../product/nonlinear-team/yurii-nesterov/references/research/01-publications.md:106（全文读过俄文原文，细节见同文件:189，原文 p. 543）；本队条目来源 nesterov-1983-accelerated-gradient.md 自标 verified: false，未读 PDF：1983: the step-size search starts from the previous a_{k−1}, so L need not be known, at the cost of at most O(log₂ L) halvings."
   ],
   "next": "应改为：1983 原文用从上一步 a_{k−1} 开始的回溯搜索，L 可以未知，04-results.md:13-15 同改；「L 须已知且不能低估」只适用于固定步长 1/L 的无线搜索版，SKILL.md:92-93、:142，03-heuristics.md:27-28 与 05-failure-modes.md:23 要写明这一点，且不再把它记在 1983 原文名下。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-291",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-292",
@@ -4609,10 +6777,19 @@
    "../../product/dfo-team/katya-scheinberg/references/research/cards/c04.md:126（S015 = arXiv:1807.07994，pp. 5, 14；另见 :115 Assumption 2.4(iii) p. 5，:116 pp. 6, 19）：function-estimate failures are *not* arbitrary. They are controlled through a variance condition, \"the key reason for Assumption 2.4(iii)\" (pp. 5, 14)."
   ],
   "next": "应写明：除梯度与函数值估计各以足够高概率达到动态精度外，函数值估计还须满足随步长收紧的方差界（仅当函数值以概率 1 准确时可免），凸情形还要求有界区域；SKILL.md:109-112、04-results.md:104-108 与 researchers/katya-scheinberg.md:28-29、33-35 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-291",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-293",
@@ -4624,10 +6801,19 @@
    "01-canon.md:12：完整机器区：问题设定/假设/机制/主结果/局限，**该条目自标 verified: false，常数标注 unanchored**"
   ],
   "next": "应改为：只有 S2、S3、S4 三条带 URL 可直接引用；S1 的本地条目自标 verified: false，写进论文前须核对原文，SKILL.md:173 的「URL 见语料」也应把 S1 排除。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-291",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-294",
@@ -4639,10 +6825,19 @@
    "01-canon.md:26；另见 ../../product/nonlinear-team/jorge-nocedal/references/research/cards/c4-01.md:14（S002，题为 On the limited memory BFGS method for large scale optimization，试验维数 49 至 10000，p. 6）与同目录 c01.md:102（n 大，p. 2）：| NLP-S10 | Liu & Nocedal (1989), L-BFGS, Math. Programming | 大规模拟牛顿 |"
   ],
   "next": "应改为：L-BFGS 是光滑无约束、梯度可得时的默认基线，尤其适合存不下稠密 Hessian 近似的大规模确定性问题，不应限定为中小规模；03-heuristics.md:7 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-291",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-295",
@@ -4654,10 +6849,19 @@
    "../../product/nonlinear-team/frank-e-curtis/references/research/cards/c13.md:33（S001 = SIAM Review 2018，Inset 4.2, p. 25；固定步长到噪声底为强凸的 Theorem 4.6, pp. 26-27，见 :41）：convexity results are stated only for the strongly convex case, for three reasons: regularized models in practice, local strong convexity near minimizers, and extensions available elsewhere"
   ],
   "next": "应改为：S16 支撑强凸的 O(1/k) 与强凸、固定步长下目标间隙收敛到噪声底；一般凸的 O(1/√k) 需另找出处并标为待核对，04-results.md:68-71 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-291",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-296",
@@ -4669,10 +6873,19 @@
    "../../nonlinear-team/philippe-l-toint/SKILL.md:426 (also ../../nonlinear-team/nonlinear-roundtable/SKILL.md:218, row \"Convex or conic sub-blocks inside the NLP\": Nesterov, Ye; ../dimitris-bertsimas/references/domains/04-CP-convex-conic-moment.md, section 6.1)：mixed-integer, global and conic are outside."
   ],
   "next": "锥优化的成员意见应写 Ye、Nesterov，只有问题是用最坏情形复杂度来选方法时才加上 Toint。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-296",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-297",
@@ -4684,10 +6897,19 @@
    "../../dfo-team/luis-nunes-vicente/SKILL.md:571 (Roundtable Card, Blind spots); ../../dfo-team/dfo-roundtable/SKILL.md:183 (row \"Integer, categorical or mixed variables\": Audet alone)：**Blind spots**: very small budgets, where model-based methods usually lead; integer and categorical variables; global optimality guarantees"
   ],
   "next": "应写成离散（整数、类别）黑盒只找 Audet，多目标或会崩溃的黑盒才找 Audet、Vicente。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-296",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-298",
@@ -4699,10 +6921,19 @@
    "../../milp-team/matteo-fischetti/SKILL.md:494 (Roundtable Card); also SKILL.md:22 (\"primal heuristics, big-M and symmetry, cut loops that tail off, speed-up claims (Fischetti)\"); ../council-roundtable/SKILL.md:345 and 348 list Achterberg and Gleixner first：**Leads when**: a primal heuristic or neighbourhood is proposed, or no incumbent is found;"
   ],
   "next": "规则应先按路由表括号里指定的成员和成员卡片的 Leads when 选人，两者都没有覆盖时才取座次行里最先列出的成员。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-296",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-299",
@@ -4714,10 +6945,19 @@
    "../../lp-team/robert-e-bixby/SKILL.md:28 (also :245 \"Choosing what to build next (LP; MIP as measurement)\" and :453, Roundtable Card)：**Domain fit**: builders and benchmarkers of production LP solvers; for MIP, measurement and default decisions only."
   ],
   "next": "应写成 Bixby 回答 LP 代码下一步开发什么，MIP 方面只回答版本测量和某个功能是否设为默认，MIP 组件开发归 MILP Team。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-296",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-300",
@@ -4729,10 +6969,19 @@
    "SKILL.md:68 (Answer Standard, point 5); the synthesis brief at SKILL.md:237-238 has the same unqualified sentence：When the model, solver or bound most likely to meet the user's target lies outside every team answer, the answer includes it with its published evidence (checked with a tool and cited)"
   ],
   "next": "核对步骤和综合任务书都应加上例外：经工具核实、有发表证据并附判定试验的团队外手段可以写入答案，并在参考文献里标明来自团队之外。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-296",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-301",
@@ -4744,10 +6993,19 @@
    "../dimitris-bertsimas/SKILL.md:80 (also :497; SKILL.md:339; ../dimitris-bertsimas/references/research/09-evidence-ledger.md:1570 and :1781, C5, card S040 pp. 2, 6, 10)：not to the internals of commercial solvers (C5)."
   ],
   "next": "应写成在商业求解器内部他的视角只适用于模型和界，为离开求解器类别的模型定制的算法仍在他的证据之内。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-296",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-303",
@@ -4759,10 +7017,19 @@
    "DFO-S21 = arXiv:1312.2139v2 p.2 式(2)、p.13（01-canon.md:42 所列来源）：with only a single function evaluation per sample X, the minimax rate is d/√k, yet with m ≥ 2 function evaluations, it is possible to obtain rates of convergence scaling as √(d/m)/√k"
   ],
   "next": "应写明「两点估计优先」及其 √d 结论仅当两次函数评估能共用同一随机样本（公共随机数）时成立，每次评估噪声独立、无法复用样本时只能按单次评估的更差速率预期。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-303",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-304",
@@ -4774,10 +7041,19 @@
    "../../product/dfo-team/michael-powell/references/research/cards/c04.md:197（卡 S007 p.3；COBYLA 见同文件 :58，卡 S029 p.8）；../../product/dfo-team/michael-powell/SKILL.md:280：There is no convergence theory, and the report says convergence theory had nothing to do with NEWUOA's success (p. 3)."
   ],
   "next": "应写明有保证的是 MADS 或 CSV 框架下带模型精度管理的信赖域方法 [DFO-S16]，Powell 的发布代码只能当强实证基线，不能充当「有保证的方法」。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-303",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-305",
@@ -4789,10 +7065,19 @@
    "DFO-S21 = arXiv:1312.2139v2 p.8（Corollary 3 后的讨论）；researchers/john-duchi.md:29-30：while O(1/ε²) iterations are required to achieve ε-optimization accuracy for mirror descent methods, the two-point method requires O(d/ε²) iterations to obtain the same accuracy"
   ],
   "next": "应写明 √d 是 k 步后误差界（收敛速率）的退化因子，对应到达 ε 精度所需的迭代次数约多 d 倍，不能与高斯平滑迭代复杂度的 O(n) 因子直接比大小。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-303",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-306",
@@ -4804,10 +7089,19 @@
    "../../product/dfo-team/katya-scheinberg/references/research/cards/c06.md:18（卡 S006 p.2）；DFO-S21 = arXiv:1312.2139v2 p.7 也把 Nesterov 的方法列为两次评估：The Nesterov–Spokoiny two-evaluation estimator sets the stakes. It needs a step n times smaller, so its iteration complexity is n times larger (p. 2)."
   ],
   "next": "应写成高斯平滑（每步两次评估的差分估计）的迭代复杂度带 O(n) 因子，删去「单点」，也不要用它与 [DFO-S21] 之差来说明「两点比单点好」。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-303",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-307",
@@ -4819,10 +7113,19 @@
    "DFO-L2 工件 autoresearch-optimization/research_runs/deep-momentum-vs-dfo-v2/finding.json:2 与 :1098（同目录 evidence_report.md:21、:493）：Charging analytic gradients d+1 scalar-query equivalents changed 3 of 8 winners"
   ],
   "next": "应写明 (d+1) 口径是把一次解析梯度折算成 d+1 次函数评估，它影响梯度法与 DFO 的对比且只是敏感性分析，而 simplex 梯度本来就要实付约 n+1 次评估，没有「算一次」的选项。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-303",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-308",
@@ -4834,10 +7137,19 @@
    "DFO-S23 = arXiv:1103.4296 p.2（01-canon.md:43 所列来源）；另对照 00-charter.md:7-8「没有梯度 oracle」：the optimizer has access to a black-box oracle that, given a point x ∈ X, returns an unbiased estimate of a (sub)gradient of the objective f at the point x"
   ],
   "next": "R10 的假设应写成「凸、非光滑、可查询随机次梯度 oracle」，并在流派表里注明 [DFO-S23] 是一阶随机方法的结果，不是只用函数值的零阶速率。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-303",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-309",
@@ -4849,6 +7161,43 @@
    "01-canon.md:34；../../product/dfo-team/katya-scheinberg/references/research/cards/c06.md:18（卡 S006 p.2）；DFO-S21 = arXiv:1312.2139v2 p.8：每步 2 次评估的随机扰动路线"
   ],
   "next": "应写明一步 ≈ n+1 次评估只适用于 simplex 或完整前向差分梯度，而 SPSA 与两点估计每步 2 次评估，维度因子出现在所需迭代数里。",
+  "state": "adopted",
+  "impact": 2,
+  "reach": 1,
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-22-f-303",
+    "candidate": "92d42218cb",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
+ },
+ {
+  "id": "F-310",
+  "skill": "tobias-achterberg",
+  "kind": "test",
+  "title": "两位复核会话的搜索命令写错了选项顺序，屏幕上打出了封存文件的几行",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md 第 (51) 条的运行教训；内容没有写进 skill"
+  ],
+  "next": "下次用这位成员的封存题之前先换成新题。提示里已写明 --include 要放在 --exclude 前面。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-311",
+  "skill": "philip-e-gill",
+  "kind": "evidence",
+  "title": "他的报告页列出两份 2026 年秋天的新报告，还没有读",
+  "evidence": [
+   "product/nonlinear-team/philip-e-gill/SKILL.md 的 Latest 一条：CCoM 26-01（Gill 与 Runnoe，BFGS）和 CCoM 26-02（Ansari-Önnestam、Forsgren 与 Gill，修正 Newton 法）"
+  ],
+  "next": "读完两份报告，更新因子化 BFGS 的几条和 Latest。",
   "state": "open",
   "impact": 2,
   "reach": 1,

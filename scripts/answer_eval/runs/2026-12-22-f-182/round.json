@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-22-f-182",
+ "issue": "F-182",
+ "issues": [
+  "F-182",
+  "F-183"
+ ],
+ "skill": "milp-roundtable",
+ "folder": "product/milp-team/milp-roundtable",
+ "fault": "2 statement(s) that their own sources contradict, listed under evidence in the brief: F-182, F-183",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-182",
+   "title": "故障线 2 引用的逐决策审计丢了适用范围：它只查了配置成纯 LP 分支定界、只带简单预处理的 SCIP，读者会误以为默认 SCIP 的决策几乎都精确正确。",
+   "places": [
+    "product/milp-team/milp-roundtable/SKILL.md:233：his group's per-decision audit finds the overwhelming majority of floating-point SCIP's decisions exactly correct",
+    "../ambros-m-gleixner/references/research/cards/c17.md:86 (S072 pp. 12, 14–15); ../ambros-m-gleixner/references/research/cards/c17.md:66 (S072 pp. 7–8)：Printed limits: pure LP-based branch and bound only; exactly infeasible subproblems where slightly violated solutions trigger pruning are the troubling case, and tighter tolerances help only partly"
+   ],
+   "fix": "应写明：该审计针对配置成纯 LP 分支定界、只做简单预处理的 SCIP 9.3，其关键剪枝决策绝大多数精确正确；割平面和完整预处理不在审计范围内，不能用它为这些环节的答案担保。"
+  },
+  {
+   "id": "F-183",
+   "title": "共享参考文献说 MIPLIB 2017 做的是精确解检查，但卡片说只是用任意精度算术做带容差的可行性检验，与本文件故障线 6 的写法也不一致。",
+   "places": [
+    "product/milp-team/milp-roundtable/SKILL.md:296：selected by written rules with exact solution checks",
+    "SKILL.md:237; ../ambros-m-gleixner/references/research/cards/c11.md:49 (S002 pp. 22–23)：the arithmetic is GMP arbitrary precision, but acceptance is a tolerance test (ε = 10^-5 relative-absolute, integrality 10^-4 absolute), because \"exact feasibility cannot be expected\""
+   ],
+   "fix": "应改为：按书面规则选取，每个解用任意精度算术在给定容差内检查可行性（ε = 10^-5，整数性 10^-4）；通过检查不等于精确可行，也不证明最优。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "8e9568d27d",
+ "candidate": "92d42218cb",
+ "salt": "b4c6228cfd27d3a2",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

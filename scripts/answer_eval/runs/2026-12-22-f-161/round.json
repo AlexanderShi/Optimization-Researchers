@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-22-f-161",
+ "issue": "F-161",
+ "issues": [
+  "F-161",
+  "F-162",
+  "F-163",
+  "F-164",
+  "F-165",
+  "F-166",
+  "F-167"
+ ],
+ "skill": "roger-fletcher",
+ "folder": "product/nonlinear-team/roger-fletcher",
+ "fault": "7 statement(s) that their own sources contradict, listed under evidence in the brief: F-161, F-162, F-163, F-164, F-165, F-166, F-167",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-161",
+   "title": "技能把 2009 年非单调滤子法说成只是“离解较远时不做二阶校正（SOC）”，而原文的算法和 FASTr 代码在任何位置都不用 SOC，靠第二个非单调滤子得到快速局部收敛。",
+   "places": [
+    "product/nonlinear-team/roger-fletcher/SKILL.md:144：no SOC far from the solution [NMF p.21]",
+    "references/research/03-process-evidence.md:144（只摘了同页的后一句）；原文 ANL/MCS-P1679-0909 §5 p.21，另见 p.2：FASTr does not use second-order correction steps."
+   ],
+   "fix": "应写成：2009 年合著的 FASTr 完全不用 SOC，由接受完整 SQP 步的非单调局部滤子保证快速局部收敛 [NMF pp.2, 21]。"
+  },
+  {
+   "id": "F-162",
+   "title": "路由表说恢复阶段频繁触发时没有 Fletcher 的做法，但他合著的 filterSQP 手册正好对这一症状给了具体参数建议。",
+   "places": [
+    "product/nonlinear-team/roger-fletcher/SKILL.md:73：restoration gets Method 1's ledger, no \"Fletcher recipe\" (unsettled for him [NA223 p.15])",
+    "references/research/03-process-evidence.md:80；NA/181 filterSQP 手册 p.10：On some problems, the solver re-enters feasibility restoration many times. In that case it may be better to use a tighter upper bound of say, ubd = 10, tt = 0.0001."
+   ],
+   "fix": "应写成：恢复阶段反复进入时，filterSQP 手册建议试着收紧滤子的违反度上界（ubd 由默认 100 改为 10，tt 由 0.125 改为 0.0001）[NA181 p.10]；NA/223 说的未定，只指 2005 年没有二阶导数时怎样实现恢复。"
+  },
+  {
+   "id": "F-163",
+   "title": "圆桌卡说他始终没有解决无二阶导数时怎样实现恢复阶段，这只是 2005 年 filterQN 的状态，后来只用一阶导数的 filterSD 已经实现并发布了恢复阶段。",
+   "places": [
+    "product/nonlinear-team/roger-fletcher/SKILL.md:456：separate restoration, which he never settled how to implement without second derivatives (filterQN) [NA223 p.15]",
+    "references/research/03-process-evidence.md:164 与 :196；filterSD.pdf（2.0 版）§1 p.1、§7 p.6：A generalisation of this idea is used to obtain feasibility in the NLP problem."
+   ],
+   "fix": "应写成：2005 年的 filterQN 在这一点上未定 [NA223 p.15]，后来只用一阶导数的 filterSD（2011）用滤子、信赖域和 Ritz 值方法实现了单独的恢复阶段 [FSD §1, §7]。"
+  },
+  {
+   "id": "F-164",
+   "title": "技能说 LMSD 与 CG、BFGS、l-BFGS 的比较都用同一线搜索，原文说 CG 用的是另一种更精确的双侧线搜索，只有 lmsd、BFGS 和 l-BFGS 相同。",
+   "places": [
+    "product/nonlinear-team/roger-fletcher/SKILL.md:212（同样的错误见 references/research/03-process-evidence.md:106）：then CG, BFGS and l-BFGS with the same line search and termination test, up to n = 10⁶ [LMSD p.13]",
+    "references/research/02-methodology.md:115；ERGO 09-014 p.13：The CG methods use a fairly accurate line search with a two sided test on the slope"
+   ],
+   "fix": "应写成：lmsd、BFGS 和 l-BFGS 共用同一 Wolfe-Powell 线搜索，CG 用更精确的双侧线搜索；所有代码共同的只有终止条件。"
+  },
+  {
+   "id": "F-165",
+   "title": "技能把全局 QP 解这一假设说成同行发现的漏洞，其实是 Fletcher 与 Leyffer、Toint 自己在 2006 年综述中指出的，而且他合著的 2002 年论文已经去掉了它。",
+   "places": [
+    "product/nonlinear-team/roger-fletcher/SKILL.md:171：Peers found gaps where proofs were delegated: the global-QP assumption, and a limit-point property",
+    "references/research/05-peer-critique.md:94（另见 :30）；SKILL.md:117 与 :338；BH pp.6–7：One undesirable assumption in [10] is the need for global solution to the QP subproblem (2.1)."
+   ],
+   "fix": "应写成：全局 QP 假设是作者自己公开承认的，并已由 2002 年合著的信赖域 SQP 滤子论文去除；同行（Gould 与 Toint）指出的只有极限点性质这一项。"
+  },
+  {
+   "id": "F-166",
+   "title": "技能说按迭代号触发的跟踪开关在 filterSD 的驱动程序里，它所引的笔记和源码都显示该开关在求解器文件 filterSD.f 中，而且是被注释掉的一行。",
+   "places": [
+    "product/nonlinear-team/roger-fletcher/SKILL.md:276：Trace only the failing iteration (`if(itn.eq.164)iii=1` in filterSD's driver, 03 §1.3); pin the failing start.",
+    "references/research/03-process-evidence.md:68；filterSD 1.0.0 源码 filterSD.f:377：`filterSD.f` passes a flag `iii` to the LCP solver, switched on at one chosen iteration: release 1.0 has `c     if(itn.eq.164)iii=1`"
+   ],
+   "fix": "应把“in filterSD's driver”改为“a commented-out line in the solver source filterSD.f”。"
+  },
+  {
+   "id": "F-167",
+   "title": "轨迹笔记说 Curtis 在 2015 年 11 月 12 日提交了三个错误修复，其实是同一个修复在三条发布线上各提交了一次。",
+   "places": [
+    "product/nonlinear-team/roger-fletcher/references/research/06-trajectory.md:113：Curtis commits three bug fixes to filterSD's `schurQR.f` (12 Nov 2015).",
+    "references/research/03-process-evidence.md:45；coin-or/filterSD 提交 7a0f787、8e4745c、d0da7e7（三者的 schurQR.f 完全相同）：**The only post-release bug fix** (2015, by Curtis) adds `double precision Q_` to two subroutines (`aqsol`, `eptsol`) in `schurQR.f`"
+   ],
+   "fix": "应写成：Curtis 于 2015 年 11 月 12 日把同一个 schurQR.f 修复（补上 Q_ 的双精度声明）分别提交到 master、stable/2.0 和 releases/2.0.1。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "3f94a700be625749",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

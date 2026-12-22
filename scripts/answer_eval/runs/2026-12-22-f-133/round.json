@@ -1,0 +1,103 @@
+{
+ "id": "2026-12-22-f-133",
+ "issue": "F-133",
+ "issues": [
+  "F-133",
+  "F-134",
+  "F-135",
+  "F-136",
+  "F-137",
+  "F-138"
+ ],
+ "skill": "john-j-h-forrest",
+ "folder": "product/lp-team/john-j-h-forrest",
+ "fault": "6 statement(s) that their own sources contradict, listed under evidence in the brief: F-133, F-134, F-135, F-136, F-137, F-138",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-133",
+   "title": "“±1 元素占 90% 有利于 Sprint”只照抄了代码注释；代码里这个标志只用来加大 Idiot 的力度，并不参与 Sprint 的取舍。",
+   "places": [
+    "product/lp-team/john-j-h-forrest/SKILL.md:166 (same reading in references/research/03-process-evidence.md:156)：a 90% share of ±1 elements favours Sprint.",
+    "coin-or/Clp@874465237db8 src/ClpSolve.cpp:2053-2068 and 2140-2142 (increaseSprint only sets up the Idiot object `info` and its passes; Sprint is decided earlier, lines 1597-1628; same code in stable/1.17)：if (increaseSprint) { info.setStartingWeight(1.0e3); info.setReduceIterations(6);"
+   ],
+   "fix": "应写：±1 元素达到约 90% 时加大 Idiot 的遍数和起始权重（代码注释虽写“go for sprint”）；影响 Sprint 的是矩阵能否整体转成 ±1 矩阵（小模型的 ×20 规则）。"
+  },
+  {
+   "id": "F-134",
+   "title": "“MINLP 只经由 Bonmin”与笔记矛盾：他自己的 CbcLinked/OsiSolverLink（链接有序集）就是用来解带整数变量或非凸的非线性问题的。",
+   "places": [
+    "product/lp-team/john-j-h-forrest/SKILL.md:99：MINLP only via Bonmin",
+    "references/research/03-process-evidence.md:230 (Cbc#297, 2020-04-14); also references/research/01-publications.md:97 (Beale-Forrest 1976), SKILL.md:24 (Linked is his by history) and SKILL.md:449：OsiSolverLink \"is to do with solving non-linear problems which have integer variables and/or is non convex\""
+   ],
+   "fix": "应写：MINLP 证据薄弱但不止 Bonmin，还有 1976 年与 Beale 用特殊有序集做全局优化的论文，以及他自称可能只完成一半的 CbcLinked/OsiSolverLink 代码。"
+  },
+  {
+   "id": "F-135",
+   "title": "把 Santos 和 Brito 的冲突图代码说成了“冲突分析”，两者是不同的技术，来源只写了冲突图。",
+   "places": [
+    "product/lp-team/john-j-h-forrest/SKILL.md:99：conflict analysis: none (Santos's and Brito's code)",
+    "references/research/04-mentorship.md:139 (Cbc AUTHORS); also references/research/01-publications.md:123 and SKILL.md:24：H. G. Santos (\"MIPStart, Conflict Graphs related code\"); S. S. Brito (\"Conflict Graphs related code\")."
+   ],
+   "fix": "应写：冲突分析在他的记录里没有证据；冲突图是 Santos 和 Brito 的代码，与冲突分析不是一回事。"
+  },
+  {
+   "id": "F-136",
+   "title": "反模式写成“起始解一开始别太聪明”，但原帖说的是在 priorityIn 文件里给伪成本和分支方向别太聪明，与起始解无关。",
+   "places": [
+    "product/lp-team/john-j-h-forrest/SKILL.md:373：Being too clever with starts at first | Cbc Discussion #350 (2020): mipstart before the solution field",
+    "https://github.com/coin-or/Cbc/discussions/350 (answer by John Forrest, 2020-12-06); shortened quote in references/research/02-methodology.md:320：You can go further and give up and down pseudo-costs or direction to branch on first - but I would not try to be too clever at first."
+   ],
+   "fix": "应写：一开始别急着手工给伪成本和分支方向，先只给优先级；另外，给起始解时 mipstart 可能比 priorityIn 文件里的 solution 字段好。"
+  },
+  {
+   "id": "F-137",
+   "title": "“来自人为构造算例的加速”引了 Clp#245 和 Cbc#704，但这两条是缺陷报告，与加速无关，后者还是参数组合而非算例。",
+   "places": [
+    "product/lp-team/john-j-h-forrest/SKILL.md:139：**Speed-ups from random, dense or contrived instances** (GPU simplex, Clp Discussion #210, 2021; Clp#245, 2022; Cbc#704, 2025).",
+    "references/research/02-methodology.md:114-117; references/research/05-peer-critique.md:380 and 543 (Cbc#704 is a wrong optimum under an odd option pair), 570 (Clp#245 is a QP barrier test file)：\"No sensible user would use that combination.\" (Cbc#704, 2025-04-17)"
+   ],
+   "fix": "应写：对加速的质疑只引 Clp Discussion #210；Clp#245 和 Cbc#704 另列为他对刻意构造的缺陷报告的态度，其中 Cbc#704 他仍修改了代码。"
+  },
+  {
+   "id": "F-138",
+   "title": "研究笔记说只要有一个自由变量就同时关掉 Idiot 和 Sprint，但代码只关 Idiot，Sprint 要自由变量数超过行数的十分之一才关；SKILL.md 第 166 行是对的。",
+   "places": [
+    "product/lp-team/john-j-h-forrest/references/research/03-process-evidence.md:154：Idiot and Sprint are switched off if any variable is free.",
+    "SKILL.md:166; coin-or/Clp@874465237db8 src/ClpSolve.cpp, the lines just after the cost test in the automatic choice (same code in stable/1.17:1601-1604)：if (nFree) doIdiot = 0; if (nFree * 10 > numberRows) doSprint = 0;"
+   ],
+   "fix": "笔记应改为：有自由变量就关 Idiot；自由变量数的十倍超过行数时才关 Sprint（代码注释的说法已与代码不符）。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "7bc567928aa5fa43",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

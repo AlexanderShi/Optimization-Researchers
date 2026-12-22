@@ -1,0 +1,113 @@
+{
+ "id": "2026-12-22-f-238",
+ "issue": "F-238",
+ "issues": [
+  "F-238",
+  "F-239",
+  "F-240",
+  "F-241",
+  "F-242",
+  "F-243",
+  "F-244"
+ ],
+ "skill": "andrew-conn",
+ "folder": "product/dfo-team/andrew-conn",
+ "fault": "7 statement(s) that their own sources contradict, listed under evidence in the brief: F-238, F-239, F-240, F-241, F-242, F-243, F-244",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-238",
+   "title": "排查流程要求把初始信赖域半径设在最小有意义位移上，而论文只警告半径不能远小于它，这是下限，不是取值。",
+   "places": [
+    "product/dfo-team/andrew-conn/SKILL.md:353：Scaling: initial radius, tolerances and stopping step at the smallest meaningful move, not machine precision [S036 p. 5] (A18).",
+    "references/research/cards/s2-05.md:72 (S036 p. 5); also references/research/cards/s2-05.md:29-31 and references/research/09-evidence-ledger.md:684：it may be disastrous if an automatic choice of the initial trust region size produces a radius that is much smaller"
+   ],
+   "fix": "应写成：停止步长和各容差取最小有意义位移的量级，初始半径用物理单位给定且不得远小于该位移；09-evidence-ledger.md:384 和 technique-catalog.md:63 (A18) 同改。"
+  },
+  {
+   "id": "F-239",
+   "title": "圆桌卡把 2018 年的渐进障碍信赖域列为非光滑函数的默认方法之一，但该文分析假设函数二次连续可微，并写明性态很差的函数用直接搜索。",
+   "places": [
+    "product/dfo-team/andrew-conn/SKILL.md:552：If constraints are simulation outputs or the function is nonsmooth, a hybrid (progressive-barrier trust region, 2018; MADS with a quadratic-model search step, 2013)",
+    "references/research/cards/c2-05.md:315 (S075 p. 2); assumption at references/research/cards/c2-05.md:264 (S075 pp. 14–15)：Given a very badly behaved function we would use a direct-search method."
+   ],
+   "fix": "应分开写：约束为仿真输出且函数可用光滑模型近似时用渐进障碍信赖域；函数非光滑时用直接搜索（MADS，可加二次模型搜索步）。"
+  },
+  {
+   "id": "F-240",
+   "title": "H5 对所有仿真输出约束都建议保留最优可行点和最优不可行点，丢掉了论文的前提：约束必须可量化、可松弛且已知。",
+   "places": [
+    "product/dfo-team/andrew-conn/SKILL.md:400：If constraints are simulation outputs, keep a best-feasible and a best-infeasible incumbent (progressive barrier), even inside a trust region.",
+    "references/research/cards/c2-05.md:256 (S075 p. 2); pass/fail constraints handled differently at references/research/cards/c2-03.md:227 (S020 p. 8)：Constraints are quantifiable, relaxable, simulation-based and known (QRSK) in the Le Digabel–Wild taxonomy, so infeasible points may be evaluated and there are no hidden constraints (p. 2)."
+   ],
+   "fix": "应加条件：仅当约束可量化且可松弛（不可行点也能求值并给出违反量）时用渐进障碍；只返回成败的约束按 H13 处理。"
+  },
+  {
+   "id": "F-241",
+   "title": "台账说 2018 年混合算法在每一层都与同派基线相当、优于另一派基线，但在工程问题层上结果相反。",
+   "places": [
+    "product/dfo-team/andrew-conn/references/research/09-evidence-ledger.md:269：competitive with the same-school baseline and preferable to the other school's on each tier [S075 pp. 22–23]",
+    "references/research/cards/c2-05.md:280 (S075 pp. 22–23); also references/research/cards/c2-05.md:279, 281 and 285：On AIRCRAFT RANGE, COBYLA stalls near −1600 while NOMAD and PBTR reach about −4000, and NOMAD improves faster than PBTR (p. 22–23)."
+   ],
+   "fix": "应写成：光滑测试集上与 COBYLA 相当、优于 NOMAD；工程问题上与 NOMAD 相当，AIRCRAFT RANGE 上优于 COBYLA；09-evidence-ledger.md:97、679、741 同改。"
+  },
+  {
+   "id": "F-242",
+   "title": "H10 的案例说 SR1 猜想三年后得到证明，但 1991 年定理证的是 SR1 矩阵在步长一致线性无关假设下收敛，作者自称未必能完全解释 SR1 的优势。",
+   "places": [
+    "product/dfo-team/andrew-conn/references/research/09-evidence-ledger.md:522：SR1's unexplained win in a trust region was written up as a conjecture [S011 p. 20] and proved three years later",
+    "references/research/cards/c01.md:68 (S010 p. 20); conjecture itself at references/research/cards/c2-01.md:302 (S011 p. 20)：it \"may not completely explain\" the trust-region SR1 vs line-search BFGS gap in [2], but \"throws some light\" on it (p. 20)"
+   ],
+   "fix": "应写成：三年后在步长一致线性无关的强假设下证明了 SR1 矩阵收敛到真实 Hessian，只部分解释该优势；09-evidence-ledger.md:620、681、08-deep-reading-synthesis.md:187 与 SKILL.md:402、447、490 的「conjecture → theorem」同改。"
+  },
+  {
+   "id": "F-243",
+   "title": "H2 说零残差问题就有局部二次收敛率，漏掉了论文的条件：局部误差界成立，且迭代收敛到解集是假设而非证明。",
+   "places": [
+    "product/dfo-team/andrew-conn/SKILL.md:397：Zero-residual problems get a local quadratic rate [S065 pp. 1–2, 26].",
+    "references/research/cards/s2-07.md:138 (S065 p. 9); also references/research/cards/s2-07.md:136-137 and 158-159：A3.3: the iterates converge to the solution set X*. This is **assumed, not proved**"
+   ],
+   "fix": "应写成：零残差问题在局部误差界成立、基点最终等于当前迭代点，并假设迭代收敛到解集时，有局部二次收敛率；09-evidence-ledger.md:467 同改。"
+  },
+  {
+   "id": "F-244",
+   "title": "技法 A19 把乘子初值取 1/n 写成通用热启动，但论文只对极小化上界变量 z 的极小极大形式这样做，依据是该形式的 KKT 条件固定了乘子之和。",
+   "places": [
+    "product/dfo-team/andrew-conn/references/technique-catalog.md:64：Start multipliers at 1/n, reuse the previous inner solution, use a linear surrogate of the solution map",
+    "references/research/cards/c2-03.md:313 (S027 p. 4); also references/research/cards/c2-03.md:316：multipliers start at 1/n, because the KKT conditions of min z s.t. z ≥ c_i make the multipliers sum to −1"
+   ],
+   "fix": "应写成：仅对 min z、z ≥ c_i 这类极小极大上图形式，把 n 个约束的乘子初值的大小取为 1/n（符号随求解器约定）；其他问题不适用；08-deep-reading-synthesis.md:288 同改。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "f11858db83283a73",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

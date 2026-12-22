@@ -1,0 +1,54 @@
+[
+ {
+  "id": "d2fecce651",
+  "text": "multipliers start at 1/n, because the KKT conditions of min z s.t. z ≥ c_i make the multipliers sum to -1;",
+  "where": "references/research/cards/c2-03.md:313",
+  "lost": {
+   "number": [
+    "1"
+   ]
+  },
+  "now": "multipliers start at -1/n, because the KKT conditions of min z s.t. z ≥ c_i make the multipliers sum to -1;",
+  "reason": "wrong",
+  "evidence": "S027 p. 4 (DAC 1999 text, page image read on 2026-12-22): the multipliers \"must sum up to -1 at the solution. Hence Lagrange multipliers were initialized to −1/n\"; the card's own line gives the sum as −1, which n values of 1/n cannot have"
+ },
+ {
+  "id": "0869992bd5",
+  "text": "For an epigraph min-max, they sum to -1, so start each at 1/n (p. 4).",
+  "where": "references/research/cards/c2-03.md:316",
+  "lost": {
+   "number": [
+    "1"
+   ]
+  },
+  "now": "For an epigraph min-max, they sum to -1, so start each at -1/n (p. 4).",
+  "reason": "wrong",
+  "evidence": "S027 p. 4 (DAC 1999 text, page image read on 2026-12-22): the multipliers \"must sum up to -1 at the solution. Hence Lagrange multipliers were initialized to −1/n\"; the card's own line gives the sum as −1, which n values of 1/n cannot have"
+ },
+ {
+  "id": "51bad12aa5",
+  "text": "[D2] Initialize the multipliers from structural KKT facts, here 1/n for an epigraph min-max (p. 4).",
+  "where": "references/research/cards/c2-03.md:358",
+  "lost": {
+   "number": [
+    "1"
+   ]
+  },
+  "now": "[D2] Initialize the multipliers from structural KKT facts, here -1/n for an epigraph min-max (p. 4).",
+  "reason": "wrong",
+  "evidence": "S027 p. 4 (DAC 1999 text, page image read on 2026-12-22): the multipliers \"must sum up to -1 at the solution. Hence Lagrange multipliers were initialized to −1/n\"; the card's own line gives the sum as −1, which n values of 1/n cannot have"
+ },
+ {
+  "id": "ae77c27a8b",
+  "text": "For noisy simulator outputs, set the initial trust-region radius, feasibility and bound tolerances, and the stopping step length in the application's physical units (the …",
+  "where": "references/research/cards/s2-05.md:66",
+  "lost": {
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "For noisy simulator outputs, judge the initial trust-region radius in the application's physical units, never far below the smallest meaningful move (p. 5, second quote); make the feasibility and bound tolerances looser than machine precision, because the errors in the values exceed it; and tie the stopping step length to the step size beneath which further progress is unlikely (p. 5).",
+  "reason": "wrong",
+  "evidence": "S036 p. 5 (ICCAD 1996 text read on 2026-12-22): only the initial radius is held against a physical move (\"movement of less than 0.001 microns\"); the tolerances for feasibility, line search discontinuities and bound activities had to be \"looser\" than the ones \"based upon machine precision in the original software\", with no physical unit named; the stopping criteria are related to \"step sizes beneath which further progress is unlikely\". So \"not in machine precision\" held for the tolerances alone, and the new wording says it of them (\"looser than machine precision\")"
+ }
+]

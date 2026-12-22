@@ -1,0 +1,83 @@
+{
+ "id": "2026-12-22-f-259",
+ "issue": "F-259",
+ "issues": [
+  "F-259",
+  "F-260",
+  "F-261",
+  "F-262"
+ ],
+ "skill": "philippe-l-toint",
+ "folder": "product/nonlinear-team/philippe-l-toint",
+ "fault": "4 statement(s) that their own sources contradict, listed under evidence in the brief: F-259, F-260, F-261, F-262",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-259",
+   "title": "正文把“比价值函数高效”和“在内点法内部脆弱”写成一对转折，但“更高效”本身就是在内点法里测得的，需要价值函数兜底的只是两个多点滤子变体，单点滤子不需要兜底且表现最好。",
+   "places": [
+    "product/nonlinear-team/philippe-l-toint/SKILL.md:304：filters found \"superior in terms of efficiency\" to merit functions, but fragile inside an IPM (DOI 10.1023/A:1020533003783) [05 §3]",
+    "references/research/05-peer-critique.md:83；原文 Benson–Shanno–Vanderbei ORFE-00-06（COAP 23, 2002）第 18 页结论：This approach obviates the need for a merit function, and, numerically, it outperforms the current version of the algorithm as well as the other two filter-based variants."
+   ],
+   "fix": "应写成：在同一项内点法研究里，滤子型方法总体比只用价值函数更高效；其中多点（Fletcher–Leyffer 式）滤子在障碍参数非单调时可能无点可接受，需要价值函数兜底，而只与上一步比较的单点滤子不需要兜底且数值表现最好。"
+  },
+  {
+   "id": "F-260",
+   "title": "ARC 解剖表把 Q-二次收敛的内层停止准则列为“放弃的路径”，但它就是方法 2 引用的 min{1,‖s‖}‖g‖ 准则，2012 年综述仍把它作为 ARC 的内层终止条件。",
+   "places": [
+    "product/nonlinear-team/philippe-l-toint/SKILL.md:315：Abandoned paths | ACO renamed ARC; a Q-quadratic stopping rule \"is not the most efficient\"",
+    "SKILL.md:167；Optima 88 第 4 页式 (6) 及其后一段；ARC Part I 报告 TR07-05a 第 3 页、第 16 页（TC.s）、第 22 页 Corollary 4.10、第 33–34 页 §7：We have shown that ARC with approximate model minimization inherits the fast local convergence [11, §4.2] and complexity of cubic regularization with exact model minimization"
+   ],
+   "fix": "应写成：该准则（内层残差不超过 κ_θ min{1,‖s‖}‖g‖）没有被放弃，它支撑 O(ε^-3/2) 界并在 2012 年综述中沿用；只是在 2007 年 131 个小规模问题的迭代数比较中，只与梯度挂钩的 g 准则看起来更有前途。"
+  },
+  {
+   "id": "F-261",
+   "title": "方法 2 说 ICM 2018 把 Curtis 等人的“信赖域框架”放进最优类，但论文放进去的是他们的非精确正则化牛顿框架（文献 [36]）的一个子类，信赖域方法 TRACE 是另一篇文献 [37]。",
+   "places": [
+    "product/nonlinear-team/philippe-l-toint/SKILL.md:167：ICM 2018 places Curtis et al.'s trust-region framework and the Royer–Wright line search inside the optimal class (arXiv:1709.07180) [05 K6].",
+    "references/research/05-peer-critique.md:98；arXiv:1709.07180v1 第 24 页（CRS 类与子类 CRSa）、第 28 页、第 30 页文献 [36] 与 [37]：methods belonging to a subclass of that proposed in [36] and the linesearch algorithm of [65] are optimal from a worst-case complexity point of view within a very wide class of second-order methods"
+   ],
+   "fix": "应写成：ICM 2018 把 Curtis–Robinson–Samadi 非精确正则化牛顿框架的一个子类（残差精度更严）以及 Royer–Wright 线搜索列为最优；TRACE 属于该框架只是转述 [36] 的说法，论文注明未给细节。"
+  },
+  {
+   "id": "F-262",
+   "title": "LANCELOT 的“不具竞争力”被写成某项研究在较大 AMPL 问题上的结果，但所引研究没有测试 LANCELOT，只是凭对 Dolan–Moré 图表的解读把它排除。",
+   "places": [
+    "product/nonlinear-team/philippe-l-toint/SKILL.md:339：\"not competitive\" on larger AMPL problems in one study (DOI 10.1007/978-1-4613-0241-4_5) [05 §1.1]",
+    "references/research/05-peer-critique.md:41 与 05-peer-critique.md:194：It rests on a reading of Dolan–Moré's figures, not on the authors' own LANCELOT runs, so it is a second-hand verdict."
+   ],
+   "fix": "应写成：一项比较研究（报告 2001/02，成书 2003）没有测试 LANCELOT，仅引 Dolan–Moré 称它在较大问题上“不具竞争力”并将其排除，而 Dolan–Moré 的正文并没有这样说。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "dc9b0543ee3dfdda",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

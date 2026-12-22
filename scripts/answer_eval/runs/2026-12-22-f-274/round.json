@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-22-f-274",
+ "issue": "F-274",
+ "issues": [
+  "F-274",
+  "F-275",
+  "F-276",
+  "F-277",
+  "F-278",
+  "F-279",
+  "F-280",
+  "F-281"
+ ],
+ "skill": "yurii-nesterov",
+ "folder": "product/nonlinear-team/yurii-nesterov",
+ "fault": "8 statement(s) that their own sources contradict, listed under evidence in the brief: F-274, F-275, F-276, F-277, F-278, F-279, F-280, F-281",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-274",
+   "title": "Method 2 的求解器建议说 super-universal Newton 能取代 δ 的逐次试增，但该论文的算法每步本身就靠把正则权重逐次乘 4 重试来定权重。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:165：as in super-universal Newton (DOI 10.1137/22M1519444), so each modified step carries a global guarantee instead of trial increases of δ.",
+    "references/sources/RESOURCES.md:116 (arXiv 2208.05888, Algorithm 2 lines 3-10, p. 16; cost remark after eq. (31), p. 17)：the price for the universality is, on average, just one extra oracle call per iteration."
+   ],
+   "fix": "应写成：该方法仍要逐次试增权重（λ_k = 4^{j_k}·H_k·‖g_k‖^α，不满足检验就加大重试），只是证明了平均每步约多一次 oracle 调用；每次重试都要用新权重重解子问题，直接法下就是一次新分解，不能说免去试增。"
+  },
+  {
+   "id": "F-275",
+   "title": "SKILL 把 super-universal Newton 用作非凸 NLP 中 Hessian 正则化与惯性修正的类比，并称每个修正步都带全局保证，但论文只对复合凸问题证明了该保证。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:165 (also the default recommendation at SKILL.md:404)：as in super-universal Newton (DOI 10.1137/22M1519444), so each modified step carries a global guarantee",
+    "references/sources/RESOURCES.md:116 (arXiv 2208.05888 abstract p. 1 and problem (2), §2: f convex); SKILL.md:18 names smooth constrained NLP as the user's problem：We analyze the performance of a variant of Newton method with quadratic regularization for solving composite convex minimization problems."
+   ],
+   "fix": "应写明：全局复杂度保证只对复合凸最小化证明过；用到非凸、带约束的 NLP 时只是借用调权思路，没有已证明的界，非凸情形的参照是 ARC 或 TRACE。"
+  },
+  {
+   "id": "F-276",
+   "title": "Heuristic 1 说 1983 年论文用重启来恢复对非单调性的控制，但论文里的重启只针对强凸情形、需要已知 L/m，目的是得到最优线性收敛率。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:299：**Give up monotonicity for rate; restore control by restart.** Case: 1983,",
+    "references/research/01-publications.md:189 (1983 Doklady paper, p. 545); also references/research/05-peer-critique.md:66-68：**(2) Restart for strong convexity.** Every ⌈4√(L/m)⌉ − 1 iterations the method is restarted from x_N"
+   ],
+   "fix": "应写明：1983 年的固定重启只在强凸且已知 L/m 时使用，作用是得到最优线性率；用重启压制波动的自适应重启来自 O'Donoghue 与 Candès，不是他的做法。"
+  },
+  {
+   "id": "F-277",
+   "title": "Method 3 把强凸参数 μ 列入可在线估计且只付常数倍或加性对数代价的常数，但他自己的 μ 估计方案要多付一个乘性对数因子，明显慢于已知 μ 的情形。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:168：Every other constant (L, μ, a Hölder exponent, an iteration budget) is estimated online at a proved cost of a constant factor or an additive log.",
+    "references/research/05-peer-critique.md:64 and :70-71 (O'Donoghue & Candès p. 3 on CORE DP 2007/76; that paper's §5.3, p. 22, opened)：His scheme achieves a convergence rate quite a bit slower than Algorithm 1 with a known value of µ."
+   ],
+   "fix": "应把 μ 从该列表中拿出并注明：他 2007 年的 μ 估计方案（CORE DP 2007/76 §5.3）要多付一个 ln(L/μ) 量级的乘性因子，比已知 μ 时明显慢，实用的自适应重启来自别人，不能按常数倍代价计。"
+  },
+  {
+   "id": "F-278",
+   "title": "SKILL 说 CGT 认为精确求三次模型全局极小步“代价高得无法承受”，丢掉了“一般可能”和“大规模”的限定，而同一论文说能便宜地分解矩阵时全局极小化出奇地高效。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:164 (also SKILL.md:407)：CGT call the exact global cubic step \"prohibitively expensive from a computational point of view\" (05 §3.1).",
+    "references/research/05-peer-critique.md:141 (ARC Part I preprint p. 13); ../philippe-l-toint/references/research/01-publications.md:186 (same preprint p. 4: \"can be globally minimized surprisingly efficiently\")：\"may be in general prohibitively expensive from a computational point of view, and thus, for most (large-scale) practical purposes, (highly) inefficient\""
+   ],
+   "fix": "应写成：CGT 说精确全局步在多数大规模情形可能过于昂贵，但若 B_k 的分解便宜可得，模型可以很高效地全局极小化；本 skill 默认每步能做一次分解时，正属于后一种情形。"
+  },
+  {
+   "id": "F-279",
+   "title": "Heuristic 5 说 ICM 2010 脚注 2 把 1983 年的系数重新推导为最弱的可行序列，实际脚注是换用另一组更简单的系数 a_k = 1 + k/2。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:303：Case: ICM 2010 fn. 2 re-derives the 1983 coefficients as the weakest sequence that closes the proof (01 §4A)",
+    "references/research/01-publications.md:190 (ICM 2010 p. 2966, footnote 2)：footnote 2 says a_k = 1 + k/2 suffices \"since in the proof we need only to ensure a²_{k+1} − a²_k ≤ a_{k+1}\" (p. 2966)"
+   ],
+   "fix": "应写成：脚注 2 指出证明只需要 a²_{k+1} − a²_k ≤ a_{k+1}，因此可以用更简单的 a_k = 1 + k/2 代替 1983 年的递推系数（后者使该式取等号）。"
+  },
+  {
+   "id": "F-280",
+   "title": "Taste 1 说他的旗舰工作都没有数值实验，但这只适用于理论类旗舰，坐标下降这篇代表作就报告了数值实验。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:107：His flagship works carry no numerics.",
+    "references/research/01-publications.md:275 (also :239, signature work E, coordinate descent: \"Here, unlike A–D, he reports numerics.\")：His flagship theory works carry no computations: the 1983 paper, the 1994 book"
+   ],
+   "fix": "应限定为：他的理论类旗舰工作（1983 年论文、1994 年专著、2006 年三次正则化论文）没有数值实验；坐标下降、universal 等一阶方法论文带有初步实验。"
+  },
+  {
+   "id": "F-281",
+   "title": "Method 4 的局限说他没有任何墙钟时间比较，但 CORE DP 2012/2 就用墙钟时间比较了同一方法的两种实现。",
+   "places": [
+    "product/nonlinear-team/yurii-nesterov/SKILL.md:200：no external baselines, no wall-clock comparisons, single-PC scale; it tests rates, not robustness.",
+    "references/research/03-process-evidence.md:314 (also :59 and :345)：Wall-clock time appears in solo work only in DP 2012/2, measured against the same method implemented differently, and in the 2025 \"less than fifty seconds\" remark."
+   ],
+   "fix": "应改为：独著论文没有与他人方法的计时比较；唯一的计时比较是 2012 年稀疏更新与普通矩阵向量乘两种自家实现之间的消融。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "bea05b1c4132dc8a",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

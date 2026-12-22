@@ -1,0 +1,70 @@
+[
+ {
+  "id": "ea4e5bfd0d",
+  "text": "Anti-example, ✗ not \"later dropped\" (C6): problems kept only where \"the LICQ held at all iterates in all runs of all algorithms that we ran\" (arXiv:2007.10525 v1; 03 PE2) …",
+  "where": "SKILL.md:326",
+  "lost": {
+   "source key": [
+    "S030"
+   ]
+  },
+  "now": "Anti-example, ✗ not \"later dropped\" (C6): problems kept only where \"the LICQ held at all iterates in all runs of all algorithms that we ran\" (arXiv:2007.10525 v1; 03 PE2), and again in 2021 [S037 p. 23]; in 2024 the filter was another run outcome, an objective never below -10²⁰ in any run of their own algorithm and no QP-solver error [S030 p. 24]; the 2024–2026 IPM papers filter by rule before running, with counts [D002 p. 25].",
+  "reason": "wrong",
+  "evidence": "Card S030 p. 24 (references/research/cards/c23.md:65): the 2024 paper kept problems whose objective never fell below -10^20 in any run of the authors' own algorithm and that raised no Gurobi error. It does not filter on LICQ, so S030 no longer stands behind the LICQ claim; it stands in the same sentence behind the filter it does describe. S037 p. 23 keeps the LICQ claim for 2021."
+ },
+ {
+  "id": "9584da3bcd",
+  "text": "| Subproblem solver as a black box | \"as opposed to treating the subproblem solver as a “black-box”\" (research page); a dynamic tolerance alone does not converge [S064 p. …",
+  "where": "SKILL.md:406",
+  "lost": {
+   "source key": [
+    "S016"
+   ]
+  },
+  "now": "| Subproblem solver as a black box | \"as opposed to treating the subproblem solver as a “black-box”\" (research page); a dynamic tolerance alone does not guarantee convergence unless the linear solver meets strong requirements [S064 p. 2], and in column-and-constraint generation a master problem solved only to a relative gap may not give a valid lower bound [S016 p. 4] | Inner tests from outer needs (Method 1) |",
+  "reason": "wrong",
+  "evidence": "Card S064 p. 2 (references/research/cards/c10.md:60) says such a tolerance will not ensure convergence unless strong requirements are put on the linear solver, not that it does not converge. Card S016 p. 4 (references/research/cards/c20.md:122) is about a master problem solved to a relative gap, whose lower bound may be invalid, and says nothing on dynamic tolerances; it now stands behind that statement."
+ },
+ {
+  "id": "4313a60bae",
+  "text": "When one rival is much faster (SNOPT, SFPP), add panels whose budgets come from that rival (p. 26).",
+  "where": "references/research/cards/c10.md:195",
+  "lost": {
+   "words": [
+    "much"
+   ]
+  },
+  "now": "When one rival is faster (SNOPT, SFPP), add panels whose budgets come from that rival (p. 26).",
+  "reason": "wrong",
+  "evidence": "Card S004 p. 26 (references/research/cards/c10.md:169): panels were also made relative to SFPP, which ran in 74.7% of BFGS-SQP's time, and the paper calls both rivals 'generally faster'; 'much' set a higher bar than the source."
+ },
+ {
+  "id": "cdc356e3ed",
+  "text": "438 → 417 CUTEr models after stated filters, Ipopt more efficient on the full set, PIPAL-a better on the 132 problems where ρ was reduced, degenerate (120) and infeasible …",
+  "where": "references/research/09-evidence-ledger.md:515",
+  "lost": {
+   "number": [
+    "417"
+   ],
+   "qualifier": [
+    "stated"
+   ]
+  },
+  "now": "438 CUTEr models after the size and constrained-only filters, 417 after dropping those no solver solved, Ipopt more efficient on the full set, PIPAL-a better on the 132 problems where ρ was reduced, degenerate (120) and infeasible (105) HS variants favour PIPAL, Ipopt engineering adopted, parameters tuned on the runs [S033 pp. 17–27]; stated limits: extra degrees of freedom may slow convergence, one type of degeneracy, a more sophisticated implementation needed [S033 pp. 24–25, 28].",
+  "reason": "wrong",
+  "evidence": "Card S033 p. 22 (references/research/cards/c06.md:22): 438 models meet the size and constrained-only criteria; 417 are left after removing problems none of the algorithms solved, so the cut from 438 to 417 is not a stated filter. The new sentence keeps both numbers."
+ },
+ {
+  "id": "0267ee91f6",
+  "text": "Reception: Cartis, Gould and Toint placed it in their optimality class (\"the details are not given\", arXiv:1709.07180);",
+  "where": "references/research/09-evidence-ledger.md:567",
+  "lost": {
+   "words": [
+    "placed it in their optimality"
+   ]
+  },
+  "now": "Reception: Cartis, Gould and Toint repeat the claim that it belongs to the Curtis–Robinson–Samadi class (\"the details are not given\") and prove only a subclass of that class optimal (arXiv:1709.07180, pp. 24, 26, 28);",
+  "reason": "wrong",
+  "evidence": "https://arxiv.org/abs/1709.07180 pp. 24, 26, 28: the paper repeats the claim that TRACE belongs to the CRS class and proves only a subclass optimal"
+ }
+]

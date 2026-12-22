@@ -1,0 +1,83 @@
+{
+ "id": "2026-12-22-f-263",
+ "issue": "F-263",
+ "issues": [
+  "F-263",
+  "F-264",
+  "F-265",
+  "F-266"
+ ],
+ "skill": "daniel-p-robinson",
+ "folder": "product/nonlinear-team/daniel-p-robinson",
+ "fault": "4 statement(s) that their own sources contradict, listed under evidence in the brief: F-263, F-264, F-265, F-266",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-263",
+   "title": "方法4步骤2说Lipschitz估计“只做一次、所有方法共用”，但原文的确定性算法是逐次自适应更新估计，只有随机实验里才在起点附近估一次后固定。",
+   "places": [
+    "product/nonlinear-team/daniel-p-robinson/SKILL.md:224：by steps from Lipschitz estimates, made once and shared by all methods [03 §4.1]",
+    "references/research/02-methodology.md:109; references/research/03-process-evidence.md:90 (stochastic test only); ../frank-e-curtis/references/research/cards/c17.md card S007 pp. 8, 26-27; arXiv:2007.10525v1 Algorithm 1 (p. 8) and p. 26 (opened)：all Lipschitz constant estimates were set as 1/2 times the estimates from the previous iteration"
+   ],
+   "fix": "应改为：确定性类比用自适应更新的Lipschitz估计（上界不成立就放大，每次迭代从上次估计的一半重新开始），只有在随机对比实验中才在起点附近估一次、固定并让各方法共用。"
+  },
+  {
+   "id": "F-264",
+   "title": "方法4停止规则写成“不可行度中的噪声损害性能”，而O'Neill说的是（梯度）噪声水平升高时SSQP的不可行度误差明显恶化，因果写反了。",
+   "places": [
+    "product/nonlinear-team/daniel-p-robinson/SKILL.md:230：noise in infeasibility degrades performance [O'N24 v2 p. 34]",
+    "references/research/05-peer-critique.md:230 (arXiv:2408.16656v2 p. 34, opened)：as the noise level increases, the performance of SSQP degrades significantly with respect to infeasibility, while the performance of TSSQP is largely unchanged."
+   ],
+   "fix": "应改为：噪声水平升高时，SSQP的不可行度误差显著变差，而双步长的TSSQP基本不变。"
+  },
+  {
+   "id": "F-265",
+   "title": "方法1说FaRSA-Group把理论未覆盖的参数更新“封顶为100次”，但论文实验用的是未封顶的更新，封顶只是文中提出的可行修改。",
+   "places": [
+    "product/nonlinear-team/daniel-p-robinson/SKILL.md:151 (also SKILL.md:143 \"uncovered heuristics disclosed and capped\")：(an update \"not covered by our analysis\" capped at \"say 100 times\" [CDR22])",
+    "../frank-e-curtis/references/research/cards/c20.md card S053 p. 22; arXiv:2007.14951v1 §5.1, after eq. (47) (p. 22, opened)：a simple modification of our analysis would be to allow the update in (47) to increase the PG parameter at most a finite number of times, say 100 times"
+   ],
+   "fix": "应改为：实验中的更新没有封顶且不在理论内；作者只指出若把参数增大的次数限为有限次（如100次），之后改用只减不增的更新，理论就能覆盖。"
+  },
+  {
+   "id": "F-266",
+   "title": "笔记01说TRIMSQP和S2QP今天都不在GALAHAD里，但笔记03、05查到S2QP就在GALAHAD的 src/oblivion 目录中（未发布）。",
+   "places": [
+    "product/nonlinear-team/daniel-p-robinson/references/research/01-publications.md:421 (same claim at line 216, U4)：2008–09 reports announce GALAHAD packages TRIMSQP and then S2QP; neither is in GALAHAD today.",
+    "references/research/03-process-evidence.md:176; references/research/05-peer-critique.md:121; GitHub ralna/GALAHAD src/oblivion (listed 2026-12-22)：Today `src/oblivion/s2qp/s2qp.F90` (11,799 lines) carries the header \"! Author: Daniel Robinson\"."
+   ],
+   "fix": "应改为：S2QP和TRIMSQP从未作为正式软件包发布，但两者的目录仍在GALAHAD仓库的 src/oblivion 下（s2qp、trimsqp）；SKILL.md中关于S2QP的写法是对的。"
+  }
+ ],
+ "started": "2026-12-22",
+ "base": "f66a46fb1d",
+ "candidate": "92d42218cb",
+ "salt": "63716224935a262a",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-22",
+   "8ba48df7c7211b73ffe0ca819ccc44a7f164a39a31c9c2d1ce0abbc3d34a530f"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "e25fcbe18d",
+  "text": "Bixby counts an idea only inside a solver with good defaults and wants a default that detects when it is not helping and switches itself off, not one left to users' tunin …",
+  "where": "SKILL.md:232",
+  "lost": {
+   "words": [
+    "wants a",
+    "switches itself"
+   ]
+  },
+  "now": "Bixby counts an idea only inside a solver with good defaults; where a default's losses are real, his skill asks for a rule that detects when it is not helping and turns it off, not one left to users' tuning (co-signed; the paper writes such a rule out only for node presolve) [robert-e-bixby SKILL.md §Research Taste, §Method 3; DOI 10.1007/978-0-387-35514-6_2].",
+  "reason": "wrong",
+  "evidence": "../../lp-team/robert-e-bixby/SKILL.md:201: the skill asks for an off-switch only where losses are real, and the paper writes such a rule out only for node presolve"
+ },
+ {
+  "id": "b4fdfacbbc",
+  "text": "Who decides a disputed answer (Gleixner ↔ Achterberg, Lübbecke, Forrest) — Gleixner lets a program independent of the solver decide: VIPR certificates (with Cheung and St …",
+  "where": "SKILL.md:233",
+  "lost": {
+   "words": [
+    "floating point"
+   ]
+  },
+  "now": "Who decides a disputed answer (Gleixner ↔ Achterberg, Lübbecke, Forrest) — Gleixner lets a program independent of the solver decide: VIPR certificates (with Cheung and Steffy), each statement checked by one of a few inference rules, whatever the solver did to find it [ambros-m-gleixner card S019 pp. 3–5, 8]; his group's per-decision audit, on SCIP set to pure LP-based branch and bound with simple presolve and no cuts, finds the overwhelming majority of its decisions exactly correct, and a feasibility tolerance tightened from 10^-6 to 10^-9 removes only part of the errors [ambros-m-gleixner card S072 pp. 7–8, 12, 14–15]; presolve lies outside the certificates except for binary programs with integer data [ambros-m-gleixner card S021 pp. 7, 11].",
+  "reason": "wrong",
+  "evidence": "Card S072 of ambros-m-gleixner, pp. 7-8, 12, 14-15: the audited code is SCIP set to pure LP-based branch and bound with simple presolve; the sentence now names that setting"
+ }
+]

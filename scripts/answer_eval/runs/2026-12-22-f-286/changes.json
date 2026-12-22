@@ -1,0 +1,64 @@
+[
+ {
+  "id": "99d6ee0efd",
+  "text": "link to https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/clock.c#L306-L310",
+  "where": "references/pairs.md:25",
+  "reason": "wrong",
+  "evidence": "SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip), C file clock, lines 306-310: only FILETIME and timeval declarations, no clock is read there. The Windows wall-clock branch calls time(NULL) at lines 329-331, which references/pairs.md:25 now links."
+ },
+ {
+  "id": "df9e2738b6",
+  "text": "link to https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/scip_solvingstats.c#L4935-L4949",
+  "where": "references/pairs.md:36",
+  "reason": "wrong",
+  "evidence": "SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip), C file scip_solvingstats, lines 4935-4949: printout about the first solution and its gap. The fields first_lp_iterations and final_root_iterations are written at lines 5429 and 5433, which references/pairs.md:36 now links."
+ },
+ {
+  "id": "1453257d63",
+  "text": "link to https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/scip_solvingstats.c#L458-L476",
+  "where": "references/pairs.md:37",
+  "reason": "wrong",
+  "evidence": "SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip), C file scip_solvingstats, lines 458-476: SCIPgetNLPs, the number of LPs, and the comment of the exact LP count. SCIPgetNLPIterations and its comment stand at lines 493-510, which references/pairs.md:37 now links."
+ },
+ {
+  "id": "02e1e674bb",
+  "text": "link to https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/scip_solvingstats.c#L4127-L4134",
+  "where": "references/pairs.md:37",
+  "reason": "wrong",
+  "evidence": "SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip), C file scip_solvingstats, lines 4127-4134: head of the loop over primal heuristics. The strongbranch_lp calls and iterations are written at lines 4524-4528, which references/pairs.md:37 now links."
+ },
+ {
+  "id": "d33efec839",
+  "text": "link to https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/scip_solvingstats.c#L3323-L3360",
+  "where": "references/pairs.md:38",
+  "reason": "wrong",
+  "evidence": "SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip), C file scip_solvingstats, lines 3323-3360: printout of conflict analysis. The separator plugins tree with its nested separators is written at lines 3610-3684, which references/pairs.md:38 now links."
+ },
+ {
+  "id": "1506e48adc",
+  "text": "link to https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/scip_solvingstats.c#L3445-L3456",
+  "where": "references/pairs.md:38",
+  "reason": "wrong",
+  "evidence": "SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip), C file scip_solvingstats, lines 3445-3456: head of SCIPcollectConflictStatistics. The cut selector plugins tree with selected, forced and filtered rows is written at lines 3753-3777, which references/pairs.md:38 now links."
+ },
+ {
+  "id": "ce80abda69",
+  "text": "link to https://github.com/scipopt/scip/blob/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip/scip_solvingstats.c#L3767-L3780",
+  "where": "references/pairs.md:39",
+  "reason": "wrong",
+  "evidence": "SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip), C file scip_solvingstats, lines 3767-3780: fields of the cut selectors. The heuristics plugins tree with calls and solutions found is written at lines 4098-4138, which references/pairs.md:39 now links."
+ },
+ {
+  "id": "f02b19575a",
+  "text": "In separator.plugins inspect root calls for a named separator, cuts found, rows sent to the pool and cuts applied.",
+  "where": "references/pairs.md:38",
+  "lost": {
+   "words": [
+    "rows sent"
+   ]
+  },
+  "now": "In separator.plugins inspect root calls for a named separator, cuts found, cuts added to the separation storage from the cut pool (`cuts_added_via_pool`) or directly (`cuts_added_direct`), and cuts applied.",
+  "reason": "wrong",
+  "evidence": "Only the words \"rows sent to the pool\" went, the rest of the sentence stands. SCIP v10.0.2 at the pinned commit (https://github.com/scipopt/scip/tree/b8eaf989f9168f966a471b2039ffb75d925d5202/src/scip): the count of added cuts that names the pool, cuts_added_via_pool (C file scip_solvingstats, line 3644), runs the other way. Line 3499 of that file defines it as cuts added to the sepastore from the cutpool, and C file sepa, lines 933-941, as cuts added to the sepastore via the cut pool. Cuts added to the pool are counted in C file cutpool, lines 769 and 1126-1134, and written only in the cut_pool entry (scip_solvingstats, line 3618). That cut_pool entry reads zero when the presolve of a restart finishes the problem, because C file scip_solve, lines 2710-2757, carries the counts over only when solving continues."
+ }
+]

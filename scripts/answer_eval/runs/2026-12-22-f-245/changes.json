@@ -1,0 +1,97 @@
+[
+ {
+  "id": "9c887de369",
+  "text": "| 191 | paper | Iterative MILP algorithm to find alternate solutions in linear programming models | Dev A. Kakkad, Ignacio E. Grossmann, Bianca Springub et al. | 2024 | O …",
+  "where": "references/sources/RESOURCES.md:216",
+  "lost": {
+   "words": [
+    "trajectory"
+   ]
+  },
+  "now": "| 191 | paper | Iterative MILP algorithm to find alternate solutions in linear programming models | Dev A. Kakkad, Ignacio E. Grossmann, Bianca Springub et al. | 2024 | Optimization and Engineering 25(4):2401-2424 | doi:10.1007/s11081-024-09887-3 | ✅ | 02, 03, 04, 06, SKILL (Method 5; Heuristic 6) | doi.org 302; Crossref title matches; read depth per notes: not read (06) |",
+  "reason": "wrong",
+  "evidence": "The pointer names a citation that is gone: SKILL.md:498 now lists the works of that direction. references/research/06-trajectory.md:164 files this paper under the alternative-optima technique, not under that direction."
+ },
+ {
+  "id": "fcabdad8f1",
+  "text": "For the hull, use the ε-perturbed or FSG perspective form (03 B5.2).",
+  "where": "SKILL.md:169",
+  "lost": {
+   "qualifier": [
+    "or"
+   ]
+  },
+  "now": "For the hull, use the FSG perspective form, Pyomo.GDP's default; Pyomo's documentation warns that the older plain and ε-perturbed forms \"have numerical and feasibility issues\" (03 B5.2).",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:207 (both older forms \"have numerical and feasibility issues\") and references/research/03-process-evidence.md:154 (the FSG form is the default and \"is strongly recommended\"). The old sentence offered the two as equals."
+ },
+ {
+  "id": "5f7671846f",
+  "text": "A co-author develops a competing solver → disclose it (the 2019 review did not).",
+  "where": "SKILL.md:370",
+  "lost": {
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "A co-author develops a competing solver → disclose it in an explicit conflict-of-interest statement (the 2019 review names the developers in its solver descriptions but has no such statement; 03 Contradictions 5).",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:311 (the developers are named in the solver descriptions; an explicit conflict-of-interest statement is what is missing). Checked in the journal version, pp. 411 (DICOPT), 415 (SHOT) and 438: https://doi.org/10.1007/s11081-018-9411-8"
+ },
+ {
+  "id": "3d5a2288e1",
+  "text": "| 2008–2023 | Sustainability, water, biofuels, shale gas, power | His own critique of the field; place; partners | Kakkad et al. 2024 (DOI 10.1007/s11081-024-09887-3) |",
+  "where": "SKILL.md:497",
+  "lost": {
+   "number": [
+    "2024",
+    "10.1007"
+   ],
+   "name": [
+    "s11081-024-09887-3"
+   ]
+  },
+  "now": "| 2008–2023 | Sustainability, water, biofuels, shale gas, power | His own critique of the field; place; partners | Biofuels: Martín & Grossmann 2011 (DOI 10.1002/aic.12544); shale gas: Cafaro & Grossmann 2014 (DOI 10.1002/aic.14405); power: Lara et al. 2018 (DOI 10.1016/j.ejor.2018.05.039) |",
+  "reason": "wrong",
+  "evidence": "references/research/06-trajectory.md:164 (Kakkad et al. enumerate alternative optima of a linear program for supply chains). The works recorded for this direction are in references/research/06-trajectory.md:176, references/research/06-trajectory.md:181 and references/research/06-trajectory.md:185. The paper keeps its place in SKILL.md:253 and SKILL.md:418."
+ },
+ {
+  "id": "f096cf8740",
+  "text": "Relaxed NLP unreliable → elastic constraints, set-covering initialization, convex case first (→ H3).",
+  "where": "SKILL.md:331",
+  "lost": {
+   "words": [
+    "elastic constraints"
+   ]
+  },
+  "now": "Relaxed NLP unreliable → bounds, scaling, starting point, another NLP solver, convex case first (→ H3).",
+  "reason": "wrong",
+  "evidence": "references/research/03-process-evidence.md:159 (elastic constraints keep the NLP subproblems feasible) and references/research/03-process-evidence.md:160 (set covering gives each nonlinear disjunct a linearization): neither is offered for a relaxation that fails, whose remedies are in references/research/03-process-evidence.md:158. The triage line stays with those remedies (SKILL.md:331). Both tools keep a line each, with their own symptom (SKILL.md:332, SKILL.md:333), and their place in H3 (SKILL.md:411)."
+ },
+ {
+  "id": "ab2d008641",
+  "text": "| Minimum evidence | [stated] The eight-process example as a GDP: 5 nodes against 17, root bound 62.48 against 15.08 (2002 review p. 26) |",
+  "where": "SKILL.md:472",
+  "lost": {
+   "number": [
+    "26"
+   ]
+  },
+  "now": "| Minimum evidence | [stated] The eight-process example as a GDP: 5 nodes against 17, root bound 62.48 against 15.08 (2002 review p. 25) |",
+  "reason": "wrong",
+  "evidence": "The page was wrong. In the author copy (https://egon.cheme.cmu.edu/Papers/GrossmannReviewNon.pdf, DOI 10.1023/A:1021039126272) the node counts 5 and 17 and the bounds 62.48 and 15.08 stand on p. 25; p. 26 holds the bound 8.541 and the iteration counts, which references/research/01-publications.md:285 still cites to p. 26."
+ },
+ {
+  "id": "a969d703c8",
+  "text": "Minimum evidence [stated, 2002 review, author copy]: the same 8-process network that Duran & Grossmann formulated as an MINLP in 1986, re-solved as a GDP: \"the branch and …",
+  "where": "references/research/01-publications.md:285",
+  "lost": {
+   "number": [
+    "26"
+   ]
+  },
+  "now": "Minimum evidence [stated, 2002 review, author copy]: the same 8-process network that Duran & Grossmann formulated as an MINLP in 1986, re-solved as a GDP: \"the branch and bound (BB) algorithm by Lee and Grossmann (2000) finds the optimal solution in only 5 nodes compared with 17 nodes of standard branch and bound method when applied to the MINLP formulation with big-M constraints\", with a root bound of 62.48 against 15.08 (PDF p. 25);",
+  "reason": "wrong",
+  "evidence": "The page was wrong. In the author copy (https://egon.cheme.cmu.edu/Papers/GrossmannReviewNon.pdf, DOI 10.1023/A:1021039126272) the node counts 5 and 17 and the bounds 62.48 and 15.08 stand on p. 25; p. 26 holds the bound 8.541 and the iteration counts, which references/research/01-publications.md:285 still cites to p. 26."
+ }
+]
