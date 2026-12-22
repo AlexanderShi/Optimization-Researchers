@@ -158,7 +158,7 @@ apt-get update && apt-get install -y tesseract-ocr ghostscript     # OCR；ps2pd
 
 T1 的 8,000 词和 T3.6 的 11,500 词指导研究者技能的内容分配。圆桌卡片约 350 词、圆桌约 4,000 词只供初稿参考。复跑时保留仍有依据的原文，包括操作步骤、适用条件、异议和证据。成员 SKILL.md 超过 13,000 预算词（`answer_standard.py --words` 第一列）才默认报 FULL。按[分文件布局](skill-layout.md)原样搬动或分页，保留核心中的操作步骤和适用边界。
 
-T3.6 和 T4 为每位成员记录 `status`，有 `layout.json` 时也记录 `check`，否则核实没有 manifest。缺结果时闸门不过。FULL 和 SPLIT 交给操作者按布局处理，修复员保留有据原文。核心方法已有七个时，把符合条件的新方法的步骤和证据记在 08，列为因方法数上限暂缓的候选，并汇报。
+T3.6 和 T4 动笔前先跑 `skill_layout.py ensure`，快写满时它把记录原样搬动或分页。改完为每位成员记录 `status`，有 `layout.json` 时也记录 `check`，否则核实没有 manifest。缺结果时闸门不过。`ensure` 腾不出位置时才报 FULL 或 SPLIT，交给操作者按布局分配，修复员保留有据原文。核心方法已有七个时，把符合条件的新方法的步骤和证据记在 08，列为因方法数上限暂缓的候选，并汇报。
 
 **工作流参数。** 五个共用参数（`repo`、`team`、`scratch`、`date`、`members`）、`request`（用户原话，T3.7 必填，其余可选）和各工作流的特有参数，见 [README 第二节](../scripts/workflows/README.md#二参数约定)。**不要手抄**：`node scripts/workflows/make_args.mjs <工作流> --team $T [--member a,b] [--set KEY=JSON]` 从 `team.json` 生成现成的 `{scriptPath, args}`，每人一个（T2、T3.8 一个），scratch 固定为 `${TMPDIR:-/tmp}/<team>-scratch`，所有阶段都用这一个。参数名一律 `snake_case`（如 `batch_files`、`word_budget`、`max_words`、`target_words`、`max_growth`、`root_readme`、`new_fault_lines`）；早期版本用过的 camelCase 旧名（`batchFiles`、`maxGrowth` 等）仍当别名接受，运行开头记一行日志提醒改名，新旧都给时用新名。按成员跑的工作流，`members` 只放一位（从 `team.json` 原样拷贝），每人起一个，在同一条消息里一起发出。T2 和 T3.8 放**全体**：圆桌要读每个人的卡片；`team-layer.js` 少了谁，圆桌 agent 会在返回值里报 `NOT-IN-RUN <slug>`，日志记一行 `team.json members missing from this run: …`；那人在圆桌里原有的行不删也不更新，要带全体重跑。团队有客座时，`make_args.mjs` 给这两个工作流另加 `guests`（每位客座在他主队 `team.json` 里的条目原样，加 `home`、`dir`；见 README 第二节）；客座不放进 `members`，按成员跑的工作流也不给客座跑（`--member <客座 slug>` 报错，要到 `product/<home>` 跑）。一个完整的调用：
 

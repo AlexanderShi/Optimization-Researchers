@@ -52,7 +52,7 @@ KINDS = {   # 问题类型: (说明, 走哪条流水线)
     "routing": ("该用的 skill 没被选中，或装的版本旧", "改完跑 check_triggers.py，再用新会话试"),
     "capacity": ("写满了，或读不全", "成员跑 scripts/skill_layout.py ensure；圆桌要人来分配"),
     "test": ("题目或评测本身有问题", "改题后先用旧版筛一遍"),
-    "kit": ("流程或脚本", "改完跑 scripts/workflows/selftest.sh"),
+    "kit": ("流程或脚本", "改完跑 PYTHONUTF8=1 bash scripts/workflows/selftest.sh"),
 }
 STATES = ("open", "adopted", "parked", "done")
 

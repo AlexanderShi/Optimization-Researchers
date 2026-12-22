@@ -28,7 +28,7 @@
 
 T3.6 和 T4 动笔前先跑 `skill_layout.py ensure`：快写满时原样搬动或分页，够用时什么都不做。T4 和 T3.8 改完必须过 `check_loss.py`：消失、变弱、只剩在研究笔记里或改了数字的句子，每条都要写理由和出处，长度不是理由。T3.6 把同一份清单交给复核员逐条看。
 
-T3.6 和 T4 在 SKILL.md 超过上限（默认 13,000 预算词）时报 FULL。成员没有布局时，先提交已复核的全文，再跑 `python3 scripts/skill_layout.py migrate --member <成员目录>` 原样搬动；已有布局时把记录原样移出核心，组件、方法记录或解剖文件过长时用 `split` 分页。分件超过 20,000 估算 token 报 SPLIT 警告，超过 25,000 闸门不过。有据内容全部保留。T2 和 T3.8 的资源树列出布局文件，成员简报保留 Parts Map 指引。T3.8 原位增量更新团队文件，保留仍正确的原文。[布局说明](../../references/skill-layout.md)
+T3.6 和 T4 动笔前先跑 `python3 scripts/skill_layout.py ensure`：SKILL.md 快到上限（默认 13,000 预算词）而成员没有布局时原样搬动，分件过长时分页。它腾不出位置才报 FULL，由操作者处理：先提交已复核的全文，没有布局的跑 `migrate --member <成员目录>`；已有布局时把记录原样移出核心，组件、方法记录或解剖文件过长时用 `split` 分页。分件超过 20,000 估算 token 报 SPLIT 警告，超过 25,000 闸门不过。有据内容全部保留。T2 和 T3.8 的资源树列出布局文件，成员简报保留 Parts Map 指引。T3.8 原位增量更新团队文件，保留仍正确的原文。[布局说明](../../references/skill-layout.md)
 
 T3.6 和 T4 缺 `status` 结果，或缺 `check` 结果且未核实没有布局时，成员闸门不过。修复员保留有据内容，结束说明给出 FULL 或 SPLIT 的操作命令。`profile.md` 或 `sources.md` 报 SPLIT 时由人工分配。T3.6 和 T4 在完整成员目录内编辑，新增条目、分文件或修改引用定义后运行 `python3 scripts/skill_layout.py refresh --member <member>`。T3.6、T3.7 和 T4 用 `assemble` 保存有布局成员的逻辑原文，与改动后的逻辑原文比较。预算词用物理 SKILL.md 比较。`scripts/quality_check.py` 要求核心方法有 3–7 个。核心已有七个方法时，把符合条件的新方法的步骤和证据完整写进 08，列为因方法数上限暂缓的候选，并汇报。
 
