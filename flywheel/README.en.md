@@ -2,11 +2,20 @@
 
 English | [中文](README.md)
 
-A loop that keeps the skills in this repository improving: start from a real fault, repair one thing, test it blind, adopt or withdraw it by a rule written down beforehand, and keep the used questions as a guard against regressions. Every turn leaves a set of tried questions behind that later changes to the same skill have to pass.
+A loop that keeps the skills in this repository improving: start from a real error, repair one thing, verify it, adopt or withdraw it by a rule written down beforehand, and keep the used questions as a guard against regressions.
 
 Say "run one flywheel round" to Claude to start. To see where things stand, run `python3 scripts/flywheel.py status`.
 
-## One turn
+## Two kinds of error, two ways to repair them
+
+| What is wrong | How it is verified | Cost |
+|---|---|---|
+| **The text contradicts itself or the source it cites** (`wrong`) | The source decides: one writer repairs one place, another agent checks it against the source, and it is adopted when every gate passes | about 3 sessions |
+| **A weakness of the replies** (worse with the skill, `harm`; the material is there but not used, `gap`) | No single sentence is to blame, so only a blind test tells: the full turn below | about 40 replies |
+
+When there are no new faults from real use, `flywheel.py scan` looks for the first kind itself. It takes seven skills that have not been checked, one reader each compares the text with the skill's own cards and ledger, two others try to refute what was found, and what stands goes into the queue. The wheel therefore turns even when the queue is empty.
+
+## One turn with a blind test
 
 ```mermaid
 flowchart LR
@@ -40,6 +49,7 @@ Not every entry needs a blind test. Missing sources go through `team-increment.j
 
 ```bash
 python3 scripts/flywheel.py next                       # what to repair next
+python3 scripts/flywheel.py scan                       # nothing left to repair: compare 7 skills with their own sources; scan --collect puts the result in the queue
 python3 scripts/flywheel.py start F-001                # freeze the old version, record question hashes and the rule
 python3 scripts/flywheel.py step <round folder>        # what to do now; repeat until it states a result
 python3 scripts/flywheel.py candidate <round folder>   # freeze the candidate once it is committed
@@ -66,7 +76,7 @@ A full round takes about 35 replies plus the authoring, repair and judging sessi
 2. Register it in [cases.json](cases.json): `{"id": "numeric-check", "skill": "gerald-gamrath", "role": "dev", "path": "scripts/answer_eval/cases/<name>/questions.json", "what": "one sentence"}`.
 3. Add `"cases": ["numeric-check"]` to the entry in [queue.json](queue.json), then run `start`.
 
-Target questions may be left out; an independent author writes them once the fault has been reproduced. Fields of a queue entry: `kind` (`harm` and `gap` take the blind test, for the others see the route `next` prints), `impact`, `reach` and `cost` from 1 to 3, `class` to notice faults of the same kind, and `route` to replace the default route.
+Target questions may be left out; an independent author writes them once the fault has been reproduced. Fields of a queue entry: `kind` (`wrong` is repaired against the source, `harm` and `gap` take the blind test, for the others see the route `next` prints), `impact`, `reach` and `cost` from 1 to 3, `class` to notice faults of the same kind, and `route` to replace the default route.
 
 ## Decision rule
 

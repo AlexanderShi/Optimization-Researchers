@@ -2,11 +2,20 @@
 
 [English](README.en.md) | 中文
 
-让这个库里的 skill 一直变好：从一个真实失误开始，修一处，盲测，按事先写好的规则采用或撤回，再把用过的题留下来防止以后退步。每转一圈都留下一组考过的题，这个 skill 以后的改动都要先过它们。
+让这个库里的 skill 一直变好：从一个真实的错开始，修一处，验证，按事先写好的规则采用或撤回，再把用过的题留下来防止以后退步。
 
 对 Claude 说「转一圈飞轮」就会开始。想自己看进度，跑 `python3 scripts/flywheel.py status`。
 
-## 一圈怎么走
+## 两种错，两种修法
+
+| 错在哪 | 怎么验证 | 花多少 |
+|---|---|---|
+| **正文自相矛盾，或和自己引的出处不符**（`wrong`） | 对错由出处定：一位写手修一处，另一位对着出处复核，闸门全过就采用 | 约 3 个会话 |
+| **回答的毛病**（带 skill 反而更差 `harm`，资料里有却没用上 `gap`） | 看不出是哪句话的错，只能盲测，走下面的完整一圈 | 约 40 份回答 |
+
+没有新的真实失误时，`flywheel.py scan` 自己找第一种错：每次挑 7 个还没查过的 skill，各由一位读者把正文和它自己的卡片、账本逐条对，另外两位专门反驳，站得住的进队列。所以队列空了也能接着转。
+
+## 盲测的一圈怎么走
 
 ```mermaid
 flowchart LR
@@ -40,6 +49,7 @@ flowchart LR
 
 ```bash
 python3 scripts/flywheel.py next                       # 下一步修什么
+python3 scripts/flywheel.py scan                       # 没有能修的了：查 7 个 skill 和自己的出处有没有矛盾，跑完用 scan --collect 收进队列
 python3 scripts/flywheel.py start F-001                # 冻结旧版，登记题目哈希和判定规则
 python3 scripts/flywheel.py step <轮次目录>             # 现在该做什么。反复跑这一条，直到给出结论
 python3 scripts/flywheel.py candidate <轮次目录>        # 候选提交之后冻结它
@@ -66,7 +76,7 @@ python3 scripts/flywheel.py usage                      # 本机会话里哪些 s
 2. 在 [cases.json](cases.json) 登记：`{"id": "numeric-check", "skill": "gerald-gamrath", "role": "dev", "path": "scripts/answer_eval/cases/<名字>/questions.json", "what": "一句话说明"}`。
 3. 在 [queue.json](queue.json) 那一条加上 `"cases": ["numeric-check"]`，再跑 `start`。
 
-目标题可以不写，失误重现后由独立出题者来写。队列条目的字段：`kind`（`harm`、`gap` 走盲测，其余见 `next` 打印的流水线），`impact`、`reach`、`cost` 各取 1 到 3，`class` 用来发现同一类失误，`route` 可以改写默认流水线。
+目标题可以不写，失误重现后由独立出题者来写。队列条目的字段：`kind`（`wrong` 对着出处修，`harm`、`gap` 走盲测，其余见 `next` 打印的流水线），`impact`、`reach`、`cost` 各取 1 到 3，`class` 用来发现同一类失误，`route` 可以改写默认流水线。
 
 ## 判定规则
 

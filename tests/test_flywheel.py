@@ -78,10 +78,10 @@ class FlywheelTests(unittest.TestCase):
     def result(self):
         return json.loads((self.round / "decision.json").read_text(encoding="utf-8"))
 
-    def preview(self):
+    def preview(self, args=None):
         """The arguments that step writes must launch the workflow as they are."""
         done = subprocess.run(["node", str(ROOT / "scripts/workflows/dry_run.mjs"), str(ROOT / "scripts/workflows/team-improve.js"),
-                               str(self.round / "args.json"), "--quiet", "--strict"], capture_output=True, encoding="utf-8")
+                               str(args or self.round / "args.json"), "--quiet", "--strict"], capture_output=True, encoding="utf-8")
         self.assertEqual(done.returncode, 0, done.stdout[-1500:] + done.stderr)
 
     def answer(self):
@@ -357,6 +357,29 @@ class FlywheelTests(unittest.TestCase):
         self.play(self.fault)
         self.close(adopted=True)
         self.assertIn("says a tenth", next(fw.RUNS.iterdir()).joinpath("noticed.md").read_text(encoding="utf-8"))
+
+    def test_a_scan_fills_the_queue_and_a_contradiction_is_repaired_without_questions(self):
+        with mock.patch.object(fw, "PRIVATE", self.tmp / "private"), mock.patch.object(fw, "SCANNED", self.tmp / "scanned.json"):
+            self.quiet(fw.scan, ["michael-powell", "haihao-lu"], 7)
+            folder = next((self.tmp / "private/scans").iterdir())
+            self.preview(folder / "args.json")
+            found = {"title": "radius", "where": "SKILL.md:9", "says": "a hundredth", "against": "SKILL.md:20", "source_says": "a tenth", "fix": "a tenth", "changes_advice": True}
+            fw.write_json(folder / "michael-powell.json", {"findings": [found | {"confirmed": True}, found | {"where": "SKILL.md:10", "confirmed": False},
+                                                                          found | {"where": "SKILL.md:11", "says": "2n", "confirmed": True}]})
+            for _ in range(2):      # collecting twice adds nothing
+                self.quiet(fw.collect, folder)
+            self.assertEqual({n: d["found"] for n, d in json.loads(fw.SCANNED.read_text(encoding="utf-8")).items()}, {"michael-powell": 2})
+        queue = json.loads(fw.QUEUE.read_text(encoding="utf-8"))
+        self.assertEqual([(i["id"], i["kind"]) for i in queue], [("F-900", "harm"), ("F-901", "wrong"), ("F-902", "wrong")])
+        self.quiet(fw.start, "F-901", self.round, "HEAD", {})
+        self.preview()
+        self.assertEqual(self.args()["stage"], "revise")
+        brief = (self.round / "dev/brief.json").read_text(encoding="utf-8")
+        self.assertTrue("a hundredth" in brief and "2n" in brief)       # both contradictions of this skill in one round
+        self.assertEqual(self.play(self.fault)["verdict"], "adopted")
+        self.trees["HEAD"] = "fixed"
+        self.quiet(fw.close, self.round, "", ["F-902"])
+        self.assertEqual([i["state"] for i in json.loads(fw.QUEUE.read_text(encoding="utf-8"))], ["open", "adopted", "parked"])
 
     def test_questions_cannot_change_during_a_round(self):
         self.begin()

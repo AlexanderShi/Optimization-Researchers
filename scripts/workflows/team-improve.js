@@ -1,8 +1,9 @@
 export const meta = {
   name: 'team-improve',
-  description: 'One step of a flywheel round: answer test questions, judge the replies blind, write sealed questions, or repair one confirmed fault in a skill',
+  description: 'One step of the skill flywheel: look for statements a skill\'s own sources contradict, answer test questions, judge the replies blind, write sealed questions, or repair one confirmed fault',
   whenToUse: 'Launched with the args that python3 scripts/flywheel.py step <round> writes to <round>/args.json (flywheel/README.md). One launch does one stage; run step again afterwards.',
   phases: [
+    { title: 'Scan', detail: 'one reader per skill compares its statements with the sources it cites; two others try to refute what was found' },
     { title: 'Answer', detail: 'one fresh session per reply; it sees the question and, except in the no-skill arm, one frozen copy of the skill' },
     { title: 'Judge', detail: 'two blind judges mark every criterion; a third rules only on what they disagree about' },
     { title: 'Author', detail: 'an independent author writes the sealed questions, a checker solves them and tries fixed answers against them' },
@@ -17,18 +18,20 @@ export const meta = {
  *
  * Args (all written by flywheel.py):
  *   args.repo, args.round, args.date, args.skill   repository, round folder (outside the repository), day, skill name
- *   args.stage      "answer" | "judge" | "author" | "revise"
+ *   args.stage      "scan" | "answer" | "judge" | "author" | "revise"
  *   args.request    optional: the user's own words, put first in every prompt except the answering and judging ones
  *   args.model, args.effort   optional model and effort for the answering agents (default: the session model, "high").
  *                   All arms use the same ones. At "max" one reply can turn into half an hour of numerical experiments.
  *   args.judge_model  optional model for judge 2; a different one does not share judge 1's blind spots
+ *   scan:    args.folders: skill folders, from the repository root (args.round is a folder for the results)
  *   answer:  args.phase, args.jobs [{code, skill}] (skill: file in the round folder, null in the no-skill arm)
  *   judge:   args.phase, args.codes; args.judges: the judges still missing ([1, 2], one of them, or [] when only the
  *            third is); args.ruling: number of the next adjudicator file
  *   author:  args.fault, args.folder
  *   revise:  args.fault, args.folder, args.base (commit)
- * Files in the round folder: ask/<code>.md, skills/<tag>/, answers/<code>.md, judge/<phase>-j<n>.json, verdicts/,
- *   sealed/targets.json, dev/brief.json, dev/changes.json. Whoever repairs the skill may open dev/ only.
+ * Files in the round folder: ask/<code>.md, skills/<tag>/, answers/<code>.md, noticed/<code>.md, judge/<phase>-j<n>.json,
+ *   verdicts/, sealed/targets.json, dev/brief.json, dev/changes.json. Whoever repairs the skill may open dev/ only.
+ *   A scan writes <skill>.json, one per skill.
  *
  * Writes: replies, verdicts and questions into the round folder. Only the revise stage edits the repository, inside
  *   args.folder. No agent commits; the operator reviews the diff, commits it and runs flywheel.py candidate.
@@ -45,7 +48,7 @@ function need(keys) {
 need(['repo', 'round', 'date', 'skill', 'stage'])
 if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.date))) throw new Error(`${NAME}: args.date must be "YYYY-MM-DD"`)
 if (![a.repo, a.round].every(p => /^(?:[A-Za-z]:[\\/]|\/)/.test(String(p)))) throw new Error(`${NAME}: args.repo and args.round must be absolute paths`)
-const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'effort', 'judge_model', 'phase', 'jobs', 'codes', 'judges', 'ruling', 'fault', 'folder', 'base']
+const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'effort', 'judge_model', 'phase', 'jobs', 'codes', 'judges', 'ruling', 'fault', 'folder', 'base', 'folders']
 const unknownArgs = Object.keys(a).filter(k => !KNOWN_ARGS.includes(k))
 if (unknownArgs.length) log(`${NAME}.js ignores args key(s) it does not know (misspelt?): ${unknownArgs.join(', ')}`)
 
@@ -58,6 +61,33 @@ const obj = properties => ({ type: 'object', properties, required: Object.keys(p
 const list = items => ({ type: 'array', items })
 const withModel = (opts, model) => (model ? { ...opts, model } : opts)
 const FINDINGS = obj({ findings: list(obj({ severity: { type: 'string', enum: ['blocker', 'major', 'minor'] }, where: str, problem: str, fix: str })) })
+
+async function scanStage() {
+  need(['folders'])
+  const folders = a.folders
+  if (!Array.isArray(folders) || !folders.length || !folders.every(f => /^(?:product\/[^/]+|teams)\/[^/]+$/.test(f))) throw new Error(`${NAME}: args.folders needs skill folders such as product/<team>/<member>`)
+  const name = f => f.split('/').pop()
+  const FOUND = obj({ findings: list(obj({ title: str, where: str, says: str, against: str, source_says: str, fix: str, changes_advice: bool })) })
+  const fields = `Fields: title and fix in Chinese, one plain sentence each (what is wrong; what the text should say); where and against as path:line from the skill folder, against also with card and page when a card decides; says and source_says are verbatim quotes, at most 200 characters; changes_advice when a reader who follows the wrong statement would decide differently.`
+  const closed = 'Never open holdout.md, FIDELITY.md, 10-claim-audit.md or anything under private/. Change nothing in the repository.'
+  const found = await parallel(folders.map(f => () => agent(`${WHY}You look for statements in a research skill that its own evidence contradicts. The skill: ${REPO}/${f}
+Read SKILL.md to its last section and the files it routes to. Take every rule, number, condition and attribution that decides something and compare the places that state it: SKILL.md, the part files, the Roundtable Card, and under references/research/ the ledger (09), the synthesis (08), the notes and the paper cards it cites. A roundtable or corpus skill: compare it with the member files, reports and source lists it names.
+Report a finding only when two places cannot both be right, or when the cited card says something else. Open both places and quote them, and settle from the card or the quoted source which one is right. Leave out style, layout, missing content, coverage counts, and differences that are only a matter of wording. At most 8, those that would mislead a reader first. An empty list is a good result.
+${fields}
+${closed}`, { label: `scan:${name(f)}`, phase: 'Scan', effort: 'high', schema: FOUND })))
+  const read = folders.map((f, i) => ({ folder: f, findings: found[i] && found[i].findings })).filter(s => s.findings)
+  const failed = folders.filter(f => !read.some(s => s.folder === f)).map(name)
+  if (!read.length) return { stage: 'scan', failed }
+  // Refuted by agents that did not make the findings; they write the files, so that only checked findings can be collected.
+  const groups = [0, 1].map(k => read.filter((_, i) => i % 2 === k)).filter(g => g.length)
+  const checked = await parallel(groups.map((group, k) => () => agent(`${WHY}Findings about research skills, each claiming that a statement is contradicted by the skill's own evidence. Try to refute every one before it is allowed to change a skill.
+${JSON.stringify(group)}
+Paths are relative to ${REPO}/<folder>. Open both places, and the card and page where one is named. confirmed is true only if the two really cannot both be right and the evidence settles which one is; a difference explained by another version, date, problem class or by a qualifier nearby is refuted. Correct title, quotes, lines and fix where they are inexact.
+For each of the ${group.length} skill(s) write ${ROUND}/<last part of folder>.json with the Write tool: {"findings": [the finding's fields, plus "confirmed": true or false, "why": one sentence]}, an empty list when there were none. Parse each file once.
+${fields}
+${closed}`, { label: `refute:${k + 1}`, phase: 'Scan', effort: 'high', schema: obj({ written: list(str), confirmed: { type: 'integer' }, refuted: { type: 'integer' } }) })))
+  return { stage: 'scan', skills: read.length, found: read.reduce((n, s) => n + s.findings.length, 0), confirmed: checked.reduce((n, c) => n + (c ? c.confirmed : 0), 0), failed: [...failed, ...groups.flatMap((g, k) => (checked[k] ? [] : g.map(s => name(s.folder))))] }
+}
 
 async function answerStage() {
   need(['phase', 'jobs'])
@@ -203,9 +233,9 @@ async function reviseStage() {
     cause: str, edits: list(obj({ file: str, what: str, why: str })), removed: list(str),
     gates: list(obj({ name: str, passed: bool, detail: str })), open_points: list(str),
   })
-  const first = await agent(`${WHY}You repair one confirmed fault in a research skill.
+  const first = await agent(`${WHY}You repair what is confirmed to be wrong in a research skill.
 Fault: ${a.fault}
-The brief ${brief} holds the question where it showed, replies with and without the skill, and what two judges quoted.
+The brief ${brief} holds the question where it showed, replies with and without the skill, and what two judges quoted. For statements that contradict their source it holds no replies: evidence quotes both places of each one. Open them and the card first and settle each on its own. Where a finding turns out wrong, leave the text as it is and name its id in open_points.
 
 1. Read the brief (earlier_attempts lists repairs that failed and why; git show their commits before you repeat one), then ${folder}/SKILL.md to its last section and the files behind the passages involved. Find what led the replies there: a sentence that is wrong or surer than its evidence, a missing condition, the right content in a place the reader is not sent to, or content that is missing altogether. If the replies without the skill got it right, look first for the sentence that overruled good judgment.
 2. Search the whole skill for other places that say the same thing. After the edit they must agree.
@@ -252,6 +282,6 @@ ${gates}`, { label: 'fix', phase: 'Revise', schema: report }) || first
   }
 }
 
-const STAGES = { answer: answerStage, judge: judgeStage, author: authorStage, revise: reviseStage }
+const STAGES = { scan: scanStage, answer: answerStage, judge: judgeStage, author: authorStage, revise: reviseStage }
 if (!STAGES[a.stage]) throw new Error(`${NAME}: args.stage must be one of ${Object.keys(STAGES).join(', ')}`)
 return await STAGES[a.stage]()

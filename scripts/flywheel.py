@@ -11,6 +11,8 @@ scripts/workflows/team-improve.js 完成。一轮的状态全部来自磁盘上�
     python3 scripts/flywheel.py step <轮次目录>            # 现在该做什么；需要跑工作流时把参数写进 args.json
     python3 scripts/flywheel.py candidate <轮次目录> --commit <提交> [--declared <申报.json>]
     python3 scripts/flywheel.py close <轮次目录> [--note <一句话>]   # 归档到 scripts/answer_eval/runs/，更新队列和题库
+    python3 scripts/flywheel.py scan [skill ...] [-n 7]      # 没有新信号时：查哪几个 skill 的话和自己的出处矛盾
+    python3 scripts/flywheel.py scan --collect <目录>        # 把核实过的矛盾写进队列
     python3 scripts/flywheel.py usage [--projects] [--save]   # 扫本机会话：哪些 skill 被用过，多少求解器会话没用
 
 轮次目录放在仓库之外（默认 ~/.optimization-researchers/rounds/ 下），封存题和作答时的映射表都在里面，修订者只能打开其中的 dev/。
@@ -41,6 +43,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 QUEUE = REPO / "flywheel" / "queue.json"
 CASES = REPO / "flywheel" / "cases.json"
+SCANNED = REPO / "flywheel" / "scanned.json"
 RUNS = REPO / "scripts" / "answer_eval" / "runs"
 PRIVATE = Path.home() / ".optimization-researchers"
 SEALED = {"holdout.md", "fidelity.md", "10-claim-audit.md"}
@@ -48,6 +51,7 @@ SEALED = {"holdout.md", "fidelity.md", "10-claim-audit.md"}
 KINDS = {   # 问题类型: (说明, 走哪条流水线)
     "harm": ("带 skill 反而答错，或不如不带", "start → step（盲测一轮）"),
     "gap": ("资料里有，回答里没用上", "start → step（盲测一轮）"),
+    "wrong": ("正文自相矛盾，或和自己引的出处不符", "start → step（对着出处修一处，独立复核，不盲测）"),
     "evidence": ("缺出处，要先读文献", "成员有论文卡片：scripts/workflows/team-increment.js；没有：手册的 T3；语料：DISTILL.md。过出处闸门即可保留"),
     "routing": ("该用的 skill 没被选中，或装的版本旧", "改完跑 check_triggers.py，再用新会话试"),
     "capacity": ("写满了，或读不全", "成员跑 scripts/skill_layout.py ensure；圆桌要人来分配"),
@@ -198,6 +202,8 @@ def status() -> int:
     everyone = {p.parent.name for p in REPO.glob("product/*/*/SKILL.md")} | {p.parent.name for p in REPO.glob("teams/*/SKILL.md")}
     print(f"\n题库 · {len(cases)} 组 {sum(len(set_questions(e)) for e in cases.values())} 题，"
           f"覆盖 {len(covered & everyone)}/{len(everyone)} 个 skill")
+    done = read_json(SCANNED) if SCANNED.exists() else {}
+    print(f"自查 · {len(everyone & done.keys())}/{len(everyone)} 个 skill 和自己的出处对过")
     tight = []
     for path in REPO.glob("product/*/*/SKILL.md"):
         text = path.read_text(encoding="utf-8")
@@ -233,9 +239,10 @@ def file_hash(path: Path) -> str:
 
 
 def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
-    issue = next((i for i in load_queue() if i["id"] == issue_id), None)
-    if issue is None or issue["kind"] not in ("harm", "gap"):
-        raise ValueError(f"{issue_id} 不在队列里，或不是能盲测的类型（harm、gap）")
+    queue = load_queue()
+    issue = next((i for i in queue if i["id"] == issue_id), None)
+    if issue is None or issue["kind"] not in ("harm", "gap", "wrong"):
+        raise ValueError(f"{issue_id} 不在队列里，或这一类不走 start（harm、gap、wrong 才走）")
     skill = skill_folder(issue["skill"])
     if skill is None:
         raise ValueError(f"{issue['skill']} 不是单个 skill。改共用来源时，把 skill 换成一个有代表性的，见 flywheel/README.md「局限」")
@@ -259,14 +266,20 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
         random.Random(f"{salt}-guards").shuffle(group)
     guards = [q for turn in itertools.zip_longest(*pool.values()) for q in turn if q]
     chosen = [q for q in chosen if q["role"] != "guard"] + guards[:RULE["guard_questions"]]
-    if not any(q["role"] == "dev" for q in chosen):
+    together = [issue]
+    if issue["kind"] == "wrong":        # 对错由出处定，不用考回答。同一个 skill 的这类错各有各的出处，一起修
+        chosen = []
+        together += [i for i in queue if i["kind"] == "wrong" and i["skill"] == issue["skill"] and i["state"] == "open" and i is not issue]
+    elif not any(q["role"] == "dev" for q in chosen):
         raise ValueError(f"{issue_id} 还没有开发题。先按 flywheel/README.md「加一道开发题」把暴露失误的原题写进题库，并列进这条问题的 cases")
     repeated = {i for i, n in Counter(q["id"] for q in chosen).items() if n > 1}
     questions = [q | {"id": f"{q['set']}.{q['id']}" if q["id"] in repeated else q["id"]} for q in chosen]
     base = commit_id(base)
     write_json(folder / "round.json", {
-        "id": folder.name, "issue": issue_id, "skill": issue["skill"], "folder": skill.relative_to(REPO).as_posix(),
-        "fault": issue["title"], "started": today, "base": base, "candidate": None, "salt": salt, "rule": RULE,
+        "id": folder.name, "issue": issue_id, "issues": [i["id"] for i in together], "skill": issue["skill"], "folder": skill.relative_to(REPO).as_posix(),
+        "fault": issue["title"] if len(together) == 1 else "\n".join(f"{i['id']}: {i['title']}" for i in together), "kind": issue["kind"],
+        "evidence": [{"id": i["id"], "places": i["evidence"], "fix": i["next"]} for i in together] if issue["kind"] == "wrong" else issue["evidence"],
+        "started": today, "base": base, "candidate": None, "salt": salt, "rule": RULE,
         "options": options, "tools": [[today, file_hash(Path(__file__))]], "attempts": issue.get("history", []),
     })
     write_json(folder / "sealed" / "questions.json", questions)
@@ -274,6 +287,9 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
     write_json(folder / "round.json", info)
     rnd = Round(folder)
     export(skill, base, rnd.dir / rnd.arm("old"))
+    if issue["kind"] == "wrong":
+        print(f"已开始 {folder.name}：旧版 {base}，对着出处修 {len(together)} 处，不出题")
+        return step(folder)
     print(f"已开始 {folder.name}：旧版 {base}，{len(questions)} 题，判定数值和题目哈希已写进 round.json"
           + ("" if rnd.given else "。还没有目标题，失误重现之后由独立出题者来写")
           + (f"。回归题抽 {len(rnd.role('guard'))} 道，共有 {len(guards)} 道" if guards else "。这个 skill 还没有回归题，这一轮查不出别处退步"))
@@ -564,6 +580,8 @@ def guard_items(rnd: Round, phases: tuple[str, ...]) -> dict[tuple[str, str], di
 def decision(rnd: Round, done: list[str]) -> dict | None:
     """按 round.json 里的规则给结论，只看已经评完的阶段。还需要更多回答时返回 None。"""
     rule = rnd.rule
+    if rnd.info.get("kind") == "wrong":
+        return {"verdict": "adopted", "why": "和出处对过，独立复核和闸门都过了"} if rnd.info["candidate"] else None
     dev = rnd.tally(("screen",), "dev")
     fails = {arm: sum(not ok for replies in dev[arm].values() for ok in replies) for arm in ("old", "none")}
     asked = sum(len(v) for v in dev["old"].values())
@@ -634,7 +652,7 @@ def decision(rnd: Round, done: list[str]) -> dict | None:
 
 def before(rnd: Round, phase: str) -> int | None:
     """进入一个阶段之前必须先有的东西：目标题、候选版本。"""
-    if phase == "probe" and not rnd.role("target"):
+    if phase == "probe" and not rnd.role("target") and rnd.info.get("kind") != "wrong":
         easy = [rnd.questions[q]["prompt"] for q in rnd.role("spent")]
         (rnd.dir / "ask").mkdir(exist_ok=True)
         (rnd.dir / "ask" / "examples.md").write_text("\n\n".join(
@@ -649,15 +667,15 @@ def before(rnd: Round, phase: str) -> int | None:
             return 0
         (rnd.dir / "ask" / "examples.md").unlink(missing_ok=True)
         merged = rnd.verdicts("screen")
-        sides = rnd.judge_files("screen")
+        sides = rnd.judge_files("screen") if merged else []
         write_json(rnd.dir / "dev" / "brief.json", {
-            "fault": rnd.info["fault"], "skill": folder, "base": rnd.info["base"], "earlier_attempts": rnd.info.get("attempts", []),
+            "fault": rnd.info["fault"], "evidence": rnd.info.get("evidence", []), "skill": folder, "base": rnd.info["base"], "earlier_attempts": rnd.info.get("attempts", []),
             "replies": [{"question": rnd.questions[job["question"]]["prompt"], "version": "with the skill" if job["arm"] == "old" else "no skill",
                          "passed": all(merged[job["code"]]["criteria"].values()), "judges": [side[job["code"]] for side in sides],
                          "reply": rnd.answer(job).read_text(encoding="utf-8", errors="replace"), "noticed_in_the_skill": rnd.noticed(job["code"])}
                         for job in rnd.jobs("screen") if rnd.questions[job["question"]]["role"] == "dev"]})
         return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": folder, "base": rnd.info["base"]},
-                        "失误已重现，目标题也考住了旧版。修订一处", f"跑完看一遍差异，提交 {folder}，再执行：{call}")
+                        "失误已重现，目标题也考住了旧版。修订一处" if merged else "对着出处修订一处", f"跑完看一遍差异，提交 {folder}，再执行：{call}")
     return None
 
 
@@ -748,7 +766,7 @@ def candidate(folder: Path, commit: str, declared: Path | None) -> int:
     return step(folder)
 
 
-def close(folder: Path, note: str) -> int:
+def close(folder: Path, note: str, refuted: list[str] = ()) -> int:
     rnd = Round(folder)
     done = [p for p in PHASES if not rnd.jobs(p) or (rnd.dir / "verdicts" / f"{p}-j1.json").exists()]
     done = done[:next((i for i, p in enumerate(PHASES) if i >= len(done) or done[i] != p), len(PHASES))]
@@ -807,7 +825,11 @@ def close(folder: Path, note: str) -> int:
                       "path": (path.relative_to(REPO) if path.is_relative_to(REPO) else path).as_posix(), "questions": rnd.role("target"),
                       "what": rnd.info["fault"], "results": [record(None)]})
     for item in queue:
-        if item["id"] == rnd.info["issue"]:
+        if item["id"] in refuted:
+            item["state"] = "parked"
+            item.setdefault("history", []).append({"date": today, "round": f"scripts/answer_eval/runs/{rnd.info['id']}", "verdict": "refuted",
+                                                   "why": "修的时候核对出处，这一条不成立"})
+        elif item["id"] in rnd.info.get("issues", [rnd.info["issue"]]):
             item.setdefault("history", []).append({"date": today, "round": f"scripts/answer_eval/runs/{rnd.info['id']}", "candidate": new,
                                                    "verdict": result["verdict"], "why": result["why"], **({"note": note} if note else {})})
             tries = sum(h["verdict"] in ("rejected", "not-reproduced") for h in item["history"])
@@ -821,7 +843,58 @@ def close(folder: Path, note: str) -> int:
     return 0
 
 
-# ---------------------------------------------------------------- 使用信号
+# ---------------------------------------------------------------- 信号
+
+def scan(names: list[str], most: int) -> int:
+    """挑还没查过、或查过之后又改了的 skill，打印要启动的工作流。"""
+    done = read_json(SCANNED) if SCANNED.exists() else {}
+    folders = {p.parent.name: p.parent.relative_to(REPO).as_posix() for p in [*REPO.glob("product/*/*/SKILL.md"), *REPO.glob("teams/*/SKILL.md")]}
+    unknown = [n for n in names if n not in folders]
+    if unknown:
+        raise ValueError(f"没有这些 skill：{'、'.join(unknown)}")
+    size = lambda n: sum(p.stat().st_size for p in (REPO / folders[n]).rglob("*.md"))
+    due = names or sorted((n for n in folders if done.get(n, {}).get("tree") != tree("HEAD", folders[n])), key=lambda n: (n in done, -size(n)))   # 没查过的先查，字多的在前
+    if not due:
+        print("所有 skill 在现在的版本上都查过了")
+        return 0
+    out = PRIVATE / "scans" / dt.datetime.now().strftime("%Y-%m-%d-%H%M")
+    out.mkdir(parents=True, exist_ok=True)
+    args = {"repo": REPO.as_posix(), "round": out.as_posix(), "date": dt.date.today().isoformat(), "skill": "scan", "stage": "scan",
+            "folders": [folders[n] for n in due[:most]]}
+    write_json(out / "args.json", args)
+    print(f"下一步：查 {len(args['folders'])} 个 skill，之后还剩 {max(0, len(due) - most)} 个")
+    print(f"  Workflow scriptPath: {(REPO / 'scripts/workflows/team-improve.js').as_posix()}")
+    print(f"  args: {json.dumps(args, ensure_ascii=False)}")
+    print(f"  跑完执行：python3 scripts/flywheel.py scan --collect {out.as_posix()}")
+    return 0
+
+
+def collect(folder: Path) -> int:
+    """核实过的矛盾每条进队列，查过的 skill 记下当时的版本。"""
+    queue, done, today = load_queue(), read_json(SCANNED) if SCANNED.exists() else {}, dt.date.today().isoformat()
+    number, added = max(int(i["id"][2:]) for i in queue), []
+    known = {e for i in queue for e in i["evidence"]}
+    for path in read_json(folder / "args.json")["folders"]:
+        name = path.rsplit("/", 1)[-1]
+        report = folder / f"{name}.json"
+        if not report.exists():
+            print(f"{name}：没有结果，下次再查")
+            continue
+        confirmed = [f for f in read_json(report)["findings"] if f.get("confirmed")]
+        done[name] = {"date": today, "tree": tree("HEAD", path), "found": len(confirmed)}
+        for f in confirmed:
+            evidence = [f"{path}/{f['where']}：{f['says']}", f"{f['against']}：{f['source_says']}"]
+            if evidence[0] in known:
+                continue
+            number += 1
+            added.append({"id": f"F-{number:03d}", "skill": name, "kind": "wrong", "title": f["title"], "evidence": evidence, "next": f["fix"],
+                          "state": "open", "impact": 2 if f["changes_advice"] else 1, "reach": 1, "cost": 1})
+    write_json(QUEUE, queue + added)
+    write_json(SCANNED, done)
+    show(added)
+    print(f"{len(added)} 条进了队列。先看一遍标题和出处，再 start")
+    return 0
+
 
 def usage(projects: bool, save: bool) -> int:
     """只数次数，不打印会话内容，默认也不打印项目名。--save 把每条线索（会话文件、项目、用过的 skill 和时间）存到仓库之外。"""
@@ -891,6 +964,11 @@ def main() -> int:
             sub.add_argument("--declared", type=Path)
         if name == "close":
             sub.add_argument("--note", default="")
+            sub.add_argument("--refuted", nargs="*", default=[], help="修的时候发现不成立的条目")
+    sub = commands.add_parser("scan", help="查 skill 的话和自己的出处有没有矛盾")
+    sub.add_argument("skills", nargs="*")
+    sub.add_argument("-n", type=int, default=7, help="一次查几个（默认 7）")
+    sub.add_argument("--collect", type=Path, help="把这个目录里核实过的结果写进队列")
     sub = commands.add_parser("usage", help="本机会话里的使用情况")
     sub.add_argument("--projects", action="store_true", help="列出项目名（不要抄进公开文件）")
     sub.add_argument("--save", action="store_true", help="把线索存到 ~/.optimization-researchers/usage/")
@@ -909,7 +987,9 @@ def main() -> int:
         if args.command == "candidate":
             return candidate(args.dir, args.commit, args.declared)
         if args.command == "close":
-            return close(args.dir, args.note)
+            return close(args.dir, args.note, args.refuted)
+        if args.command == "scan":
+            return collect(args.collect) if args.collect else scan(args.skills, args.n)
         return usage(args.projects, args.save)
     except (OSError, ValueError, KeyError) as error:
         print(f"flywheel: {error}", file=sys.stderr)
