@@ -2,7 +2,7 @@
 
 ## Establish the unit of intervention
 
-- The 1997 experiment freezes MIPO except for separation. Its initial 1,000-second cap and later 2,000-second comparison answer different questions. The deeper tree run also differs from one cut-generating LP and from a five-round outer iteration [R001 pp. 12, 18–22].
+- The 1997 experiment freezes MIPO except for separation. Its initial 1,000-second cap and later 2,000-second comparison answer different questions. The deeper tree run also differs from one cut-generating LP and from the five outer iterations on one CGLP [R001 pp. 12, 18–22].
 - The later survey compares a full versus screened multiplier model without reducing the original variable space. A separate table varies adjacent original LP targets [D008 TR pp. 23–27, 30–32]. The 2003 pivot comparison measures one root round, conditional on a 2,000-iteration selection screen, with different implicit and explicit implementations [D009 pp. 21–23].
 - The selector experiment crosses eager and lazy bounding with best-first and depth-first order. Only then does it strip incumbent-dependent operations [D006 pp. 8–10, 12]. Transplanting the final ranking would lose the experiment.
 - The public parallel deck varies task count on 123 cases and delay on 117. It reports occupied thread equivalents and relative speed separately [R002 pp. 14–16, 22–23]. The barrier report distinguishes an initial LP gain from first feasibility and overall proof [D012 TR pp. 5–7].
