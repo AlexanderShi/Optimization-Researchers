@@ -673,10 +673,19 @@
    "references/research/cards/c16.md:53 (card D041, p. 19); also SKILL.md:524 and references/research/03-process-evidence.md:69：Hinder devised the practical restart and primal-weight schemes and proposed and demonstrated polishing."
   ],
   "next": "应写成：据 PDLP 论文的作者贡献声明（D041 第 19 页），实用重启与原始权重规则由 Hinder 提出，自适应步长规则由 Schudy 设计。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-044",
+    "candidate": "9c805cf014",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-045",

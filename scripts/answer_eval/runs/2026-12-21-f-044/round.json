@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-21-f-044",
+ "issue": "F-044",
+ "issues": [
+  "F-044"
+ ],
+ "skill": "haihao-lu",
+ "folder": "product/lp-team/haihao-lu",
+ "fault": "1 statement(s) that their own sources contradict, listed under evidence in the brief: F-044",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-044",
+   "title": "04 笔记说 Google 团队自适应步长与重启规则的个人提出者仍未核实，但它同时引用的 PDLP 论文（S16）的作者贡献声明已逐一署名。",
+   "places": [
+    "product/lp-team/haihao-lu/references/research/04-mentorship.md:33：Individual originators of the Google team's adaptive step-size and restart rules also remain unverified. (S1, S12–S16.)",
+    "references/research/cards/c16.md:53 (card D041, p. 19); also SKILL.md:524 and references/research/03-process-evidence.md:69：Hinder devised the practical restart and primal-weight schemes and proposed and demonstrated polishing."
+   ],
+   "fix": "应写成：据 PDLP 论文的作者贡献声明（D041 第 19 页），实用重启与原始权重规则由 Hinder 提出，自适应步长规则由 Schudy 设计。"
+  }
+ ],
+ "started": "2026-12-21",
+ "base": "4b7de83462",
+ "candidate": "9c805cf014",
+ "salt": "0817c9c16d2e2aa2",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-21",
+   "e3ada377d9356692b33cba557f27a0081998a79f84596f6fde1624a169440652"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

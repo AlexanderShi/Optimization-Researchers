@@ -60,6 +60,7 @@ const str = { type: 'string' }, bool = { type: 'boolean' }
 const obj = properties => ({ type: 'object', properties, required: Object.keys(properties) })
 const list = items => ({ type: 'array', items })
 const withModel = (opts, model) => (model ? { ...opts, model } : opts)
+const SEALED = 'Never open holdout.md, FIDELITY.md, 10-claim-audit.md or anything under private/, and keep them out of searches: grep -r --exclude=holdout.md --exclude=FIDELITY.md --exclude=10-claim-audit.md --exclude-dir=private.'
 const FINDINGS = obj({ findings: list(obj({ severity: { type: 'string', enum: ['blocker', 'major', 'minor'] }, where: str, problem: str, fix: str })) })
 
 async function scanStage() {
@@ -69,7 +70,7 @@ async function scanStage() {
   const name = f => f.split('/').pop()
   const FOUND = obj({ findings: list(obj({ title: str, where: str, says: str, against: str, source_says: str, fix: str, changes_advice: bool })) })
   const fields = `Fields: title and fix in Chinese, one plain sentence each (what is wrong; what the text should say); where and against as path:line from the skill folder, against also with card and page when a card decides; says and source_says are verbatim quotes, at most 200 characters; changes_advice when a reader who follows the wrong statement would decide differently.`
-  const closed = 'Never open holdout.md, FIDELITY.md, 10-claim-audit.md or anything under private/. Change nothing in the repository.'
+  const closed = `${SEALED} Change nothing in the repository.`
   const found = await parallel(folders.map(f => () => agent(`${WHY}You look for statements in a research skill that its own evidence contradicts. The skill: ${REPO}/${f}
 Read SKILL.md to its last section and the files it routes to. Take every rule, number, condition and attribution that decides something and compare the places that state it: SKILL.md, the part files, the Roundtable Card, and under references/research/ the ledger (09), the synthesis (08), the notes and the paper cards it cites. A roundtable or corpus skill: compare it with the member files, reports and source lists it names.
 Report a finding only when two places cannot both be right, or when the cited card says something else. Open both places and quote them, and settle from the card or the quoted source which one is right. Leave out style, layout, missing content, coverage counts, and differences that are only a matter of wording. At most 8, those that would mislead a reader first. An empty list is a good result.
@@ -227,7 +228,7 @@ async function reviseStage() {
 - Edit only files in ${folder}, with located replacements. Never write a section or a file anew.
 - What is in the skill stays: no shortening, merging or tidying of passages the fault does not touch. Length is never a reason to remove anything. If the core is full, ${py} scripts/skill_layout.py ensure --member ${rel} moves records out verbatim; run it before editing.
 - A statement about the researcher or a source needs a card and page that this skill holds; open the card. A rule that is this skill's own inference is called that where it stands. Existing marks such as "derived, not stated by ..." stay with their sentence.
-- Sealed: in ${ROUND} open only dev/. Do not open scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json, nor any holdout.md or FIDELITY.md. They hold test material.
+- Sealed: in ${ROUND} open only dev/. Do not open scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json, They hold test material. ${SEALED}
 - Do not commit, stash or check out.`
   const report = obj({
     cause: str, edits: list(obj({ file: str, what: str, why: str })), removed: list(str),
