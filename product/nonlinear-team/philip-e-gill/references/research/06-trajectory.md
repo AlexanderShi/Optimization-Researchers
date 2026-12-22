@@ -263,7 +263,7 @@ This is the best-documented turn, because Gill narrated it himself.
 | Shifted barrier LP (SOL 87-9, 1987) | No journal version found | [practice] P (homepage R37; DBLP) |
 | SnadiOpt (2001), IOTR (2003) | Manuals published; the codes are not on the current distribution site | [practice] P; "abandoned" [inferred] |
 | SNOPT 9 | "forthcoming" in 2015; "Currently in development" in 2026 | [stated] P, both dates |
-| Optimization Online 2013/10 "A Regularized SQP Method with Convergence to Second-Order Optimal Points" | No journal version located by 01-publications or in DBLP (checked here) | [practice] P |
+| Optimization Online 2013/10 "A Regularized SQP Method with Convergence to Second-Order Optimal Points" | No journal version under this title located by 01-publications or in DBLP (checked here); 03 §3.5 infers that it became the 2017 IMA JNA paper, so it is not an abandoned direction | [practice] P; the match [inferred] |
 | Gill & Runnoe BFGS report (CCoM 22-04, rev. Oct 2023) | Report only. No journal version in Crossref, DBLP or S2 as of 2026-09-28 | [practice] P |
 | Peripheral application lines (tensegrity, neuroscience, video) | Each produced 1–3 papers and ended | [practice] P; "ended" means no later item found |
 
@@ -376,7 +376,7 @@ The **latest dated activity** is the SISC publication of 17 Oct 2024. The latest
 24. P. E. Gill, W. Murray, M. A. Saunders, "SNOPT: An SQP Algorithm for Large-Scale Constrained Optimization", *SIAM Review* 47 (2005) 99–131, DOI 10.1137/S0036144504446096. PDF https://web.stanford.edu/group/SOL/papers/SNOPT-SIGEST.pdf; pp. 101 and 127 read. Primary.
 25. P. E. Gill, M. A. Saunders, E. Wong, "On the Performance of SQP Methods for Nonlinear Optimization", CCoM 15-01 / Springer PROMS 147 (2015) 95–123, DOI 10.1007/978-3-319-23699-5_5. Preprint http://www.ccom.ucsd.edu/~peg/papers/mopta.pdf; pp. 6 and 26 read. Primary.
 26. P. E. Gill, E. Wong, "Sequential Quadratic Programming Methods", NA 10-03, Aug 2010 (IMA Vol. 154, DOI 10.1007/978-1-4614-1927-3_6), http://www.ccom.ucsd.edu/~peg/papers/sqpReview.pdf; pp. 1–3 read. Primary.
-27. P. E. Gill, J. H. Runnoe, "On Recent Developments in BFGS Methods for Unconstrained Optimization", CCoM 22-04 (1 Jul 2022, rev. 17 Oct 2023), http://www.ccom.ucsd.edu/~peg/papers/bfgsdev.pdf; p. 1, §5.2 and p. 37 read. Primary.
+27. P. E. Gill, J. H. Runnoe, "On Recent Developments in BFGS Methods for Unconstrained Optimization", CCoM 22-04 (1 Jul 2022, rev. 17 Oct 2023), http://www.ccom.ucsd.edu/~peg/papers/bfgsdev.pdf (since 26 Oct 2026 this address serves an older version, dated May 1, 2022; the revised report is at https://ccom.ucsd.edu/reports/UCSD-CCoM-22-04.pdf); p. 1, §5.2 and p. 37 read. Primary.
 28. J. J. Brust, P. E. Gill, "An LDLᵀ Quasi-Newton Trust-Region Method", CCoM 23-01 (Nov 2023; arXiv 2312.06884; SISC 46 (2024), DOI 10.1137/23M1623380), http://www.ccom.ucsd.edu/~peg/papers/trustRegionQN.pdf; pp. 1–3 read. Primary.
 29. P. E. Gill, M. Zhang, "A Projected-Search Interior Method for Nonlinear Optimization", CCoM 22-01 (COAP 88 (2024), DOI 10.1007/s10589-023-00549-1), http://www.ccom.ucsd.edu/~peg/papers/pdprojReport.pdf; pp. 28–29 read. Primary.
 30. A. Forsgren, P. E. Gill, M. H. Wright, "Interior Methods for Nonlinear Optimization", *SIAM Review* 44 (2002) 525–597, DOI 10.1137/S0036144502414942. Abstract read via Crossref. Primary.

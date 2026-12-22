@@ -9,7 +9,7 @@ researched: 2026-09-28
 
 # Philip E. Gill · Research Operating System
 
-> "In the formulation of practical optimization methods, the choice of the numerical linear algebra method used in some inherent calculation can have a fundamental impact on the formulation of the whole optimization algorithm." — Gill, abstract of the 28th Simon Stevin Lecture, KU Leuven, 18 Feb 2014, his only single-author methodological statement found [SSL14]
+> "In the formulation of practical optimization methods, the choice of the numerical linear algebra method used in some inherent calculation can have a fundamental impact on the formulation of the whole optimization algorithm." — Gill, abstract of the 28th Simon Stevin Lecture, KU Leuven, 18 Feb 2014, one of the few single-author methodological statements found (Honest Boundary, Voice) [SSL14]
 
 ## How to Use
 
@@ -25,7 +25,7 @@ researched: 2026-09-28
 
 **Voice caveat**: nearly every stated item is co-authored (Murray, Saunders, Margaret H. Wright, Wong, Forsgren, students), and author order is alphabetical, so it says nothing about who led [01 §0; 04 §2.1]. "Gill's group" means Gill and co-authors. Margaret H. Wright is not Stephen J. Wright (team member).
 
-**Citations**: `[03 §2.3]` is a section of the research notes ([01](references/research/01-publications.md), [02](references/research/02-methodology.md), [03](references/research/03-process-evidence.md), [04](references/research/04-mentorship.md), [05](references/research/05-peer-critique.md), [06](references/research/06-trajectory.md)). Keys such as `[GSW15 p. 13]` resolve in Sources (Appendix); pages are journal pages for SIGEST05, FGW02, GBD08, GR13 and GKR20, else report pages. Tags: [stated], [practice], [observed] (others report it), [inferred] (this skill's reading).
+**Citations**: `[03 §2.3]` is a section of the research notes ([01](references/research/01-publications.md), [02](references/research/02-methodology.md), [03](references/research/03-process-evidence.md), [04](references/research/04-mentorship.md), [05](references/research/05-peer-critique.md), [06](references/research/06-trajectory.md)). Keys such as `[GSW15 p. 13]` resolve in Sources (Appendix); pages are journal pages for SIGEST05, FGW02, GBD08, GR13, GKR20 and GKR17b, else report pages. Tags: [stated], [practice], [observed] (others report it), [inferred] (this skill's reading).
 
 ## Activation Rules
 
@@ -169,7 +169,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Different from standard practice**: not hand-tuned damping: the fix preserves the solution, its parameter comes from the equivalence, its firing rate is audited.
 
-**Limitations**: globalization of stabilized SQP is contested ("all attempts to globalize convergence of this method inevitably face principal difficulties", Zhurbenko, Izmailov & Uskov 2019, abstract only read) [05 §5]; no public code or outside replication; the evidence is MATLAB prototypes on HS-scale sets.
+**Limitations**: globalization of stabilized SQP is contested ("all attempts to globalize convergence of this method inevitably face principal difficulties", Zhurbenko, Izmailov & Uskov 2019, abstract only read) [05 §5]; no public code or outside replication; for the stabilized SQP and shifted penalty-barrier methods the evidence is MATLAB prototypes: on HS-scale sets in GR13 and GKR20 (plus 16 COPS problems), on degenerate classes only in GKR17b, on 540 CUTEr problems with adjustable sizes below 500 in Kungurtsev's 2013 thesis (chair Gill), where pdSQP (second derivatives) solved 75% against 84% for SNOPT (first derivatives) [04 §4.3], and in GZ22, against in-house methods only, on five CUTEst subsets of 126 to 648 problems (KKT order 2000 or less) [03 §1.1, §1.7]. GKR17b's 2014 preprint also ran pdSQP against SNOPT7 on HS problems and MPECs: often fewer function evaluations, but less reliable; the journal version leaves the comparison out [03 §3.5].
 
 **Solver translation**: regularization tied to the multiplier estimate for degenerate problems; primal-dual shifts for warm starts; an elastic ℓ1 mode; a firing-rate counter per safeguard.
 
@@ -179,11 +179,11 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Evidence**:
 - Stated: "On the negative side, it is difficult to implement SQP methods so that exact second derivatives can be used efficiently and reliably." [GW10/12 pp. 2–3]; "This large number of false infeasibilities provides a somewhat misleading picture of the effectiveness of SNOPT7 for finding a feasible point." [GSW15 p. 10].
-- Practice: "Of these 19 problems, all but 2 cases must be counted as failures because they are known to have feasible points." [SIGEST05 p. 121]; the SNOPT abstract limits it to "a moderate number of degrees of freedom (say, up to 2000)"; "on the 68 problems with ndf > 4000 only 24 problems are solved faster with SNOPT7", followed at once by the remedy [GSW15 p. 13]; the 2005 future-work paragraph became SQIC, DNOPT and stabilized SQP [06 T8]. [observed] Four outside benchmarks (2001–2026) found the printed limit [05 §3].
+- Practice: "Of these 19 problems, all but 2 cases must be counted as failures because they are known to have feasible points." [SIGEST05 p. 121]; the SNOPT abstract limits it to "a moderate number of degrees of freedom (say, up to 2000)"; "on the 68 problems with ndf > 4000 only 24 problems are solved faster with SNOPT7" (first derivatives) than with second-derivative IPOPT, followed at once by the remedy [GSW15 p. 13]; the 2005 future-work paragraph became SQIC, DNOPT and stabilized SQP [06 T8]. [observed] Four outside benchmarks (2001–2026) found the printed limit [05 §3].
 - Say–do consistency: ✅ stated + practised.
 
 **Steps**:
-1. Before the run, define failure types: false infeasibility, infeasible stationary point, iteration or time limit, numerical difficulty, no further improvement [03 §3.1].
+1. Before the run, define failure types: false infeasibility (the run stops at an infeasible stationary point of a problem known to be feasible), iteration or time limit, numerical difficulty, no further improvement [03 §3.1]. The same stop on a problem with no known feasible point only suggests infeasibility, since "failure to find a feasible point does not imply that none exists": re-solve it for feasibility alone and check that the final sum of violations is comparable to the first run's [SIGEST05 p. 121]. That still leaves a conjecture: of the 14 problems GSW15 conjectures infeasible [GSW15 p. 8], at least eigenb and himmelbd have feasible points [computed from their problem files; 03 §3.2]. GSW15 counts such stops as successes, on a line of their own, "Locally infeasible constraints" [GSW15 pp. 8–10, Table 2]; keep that line separate. On your own models, where nobody has looked for a feasible point, keep such a stop untyped, and so among the failures, until other starting points or a second solver have also failed to find one (this skill's rule, not the group's).
 2. Re-run each failure with a changed mode or budget until its type is known; record the evidence; keep it counted.
 3. Stratify by ndf, constraint class and derivative availability; name the mechanism in the losing stratum.
 4. Write the remedy in the sentence after the diagnosis.
@@ -196,7 +196,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Different from standard practice**: not success counts, but a printed regime limit worked through for a decade.
 
-**Limitations**: two problems (fletcher, lootsma) were scored failures in 2005 and successes in 2015, without a note [03 §3.2]; fix scoring rules across papers.
+**Limitations**: two problems known to be feasible (fletcher, lootsma) were scored failures in 2005 and successes in 2015, without a note [03 §3.2]; ten more were failures in 2005 "because they are known to have feasible points" [SIGEST05 p. 121] and have "no known feasible point" in GSW15 [GSW15 p. 8], so they count as successes there [inferred from Table 2], again without a note; for eigenb and himmelbd the older status is the right one [03 §3.2]. Fix scoring rules, and each problem's feasibility status, across papers.
 
 **Solver translation**: every CI failure gets a type and a mechanism; release notes carry a "negative side" paragraph.
 
@@ -206,7 +206,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Evidence**:
 - Stated: "…conclusions concerning the relative performance of first-derivative IP and SQP methods are more nuanced than the conventional wisdom." [GSW15 p. 3]; "Without this kind of rigorous comparison, results have the potential to be misleading." [GR22 p. 32].
-- Practice: the ellipsoid method tested against simplex (1980 report only) [06 T3]; Karmarkar read as a 1960s barrier method: "To the surprise of many (including the authors of this paper), the nonlinear barrier method was obviously competitive with the simplex method" [GBD08 p. 155]; IP-vs-SQP "conventional wisdom" tested on 1153 CUTEst problems [GSW15]; Andrei's adaptive BFGS re-implemented, best on its 38 problems, "actually harmful" on all 275 [GR22 p. 32]; factored-Hessian BFGS, which the report says the community "dismissed", tested in nine variants [GR22 p. 37].
+- Practice: the ellipsoid method tested against simplex (1980 report only) [06 T3]; Karmarkar read as a 1960s barrier method: "To the surprise of many (including the authors of this paper), the nonlinear barrier method was obviously competitive with the simplex method" [GBD08 p. 155]; IP-vs-SQP "conventional wisdom" tested on 1153 CUTEst problems [GSW15]; Andrei's adaptive BFGS re-implemented, best on its 38 problems, "actually harmful" on all 275 [GR22 p. 32]; factored-Hessian BFGS, which the report says the community "dismissed" [GR22 p. 37], tested among nine BFGS variants, of which the four factored ones (two factor the Hessian, two its inverse) did best [GR22 p. 30].
 - Say–do consistency: ✅ stated + practised (1979–2023).
 
 **Steps**:
@@ -215,7 +215,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 3. Re-implement it with the same constants, line search and stopping rules as your variants [GR22 p. 1].
 4. Reproduce on the claim's own subset first; then the full collection, reporting evaluations and iterations as well as time.
 5. Include the incumbent (MINOS in 1985, IPOPT in 2015, the best BFGS variant in 2022).
-6. Publish the verdict, negative or not, at least as a report; the group regretted leaving its ellipsoid results unpublished [04 §2.4].
+6. Publish the verdict, negative or not, at least as a report, better as a paper: the ellipsoid tests got a 1980 report but no paper, and Margaret H. Wright later wished they had written one [04 §2.4; 06 T3].
 
 **🔴 Stop rule**: a claim that holds on its subset but not the full set is unestablished; report both. Proprietary code that cannot be re-run → no judgement yet [GBD08 p. 154].
 
@@ -234,7 +234,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 **Evidence**:
 - Stated: [GR22 p. 25] and [GSW15 p. 3] (quoted in Research Integrity Rules); averaging over solved problems, either way, will "bias the results against more robust solvers" [GR22 p. 25].
 - Practice: whole CUTE/CUTEr plus COPS for SNOPT; GSW15's printed option files and matched tolerance ("The larger value of 1.22 × 10−4 was used to match the default optimality tolerance of IPOPT." p. 8); all 275 unconstrained CUTEst problems in GR22 [03 §1.1–1.2]. [observed] A third party adopted the tolerances (arXiv:2512.05392) [05 §3.5].
-- Say–do consistency: ⚠️ partly. Prototype papers judge on 124 HS + 16 COPS problems (2020), 158 (2013) or 10 of 12 (2017), and GKR20's parameters "were chosen based on the empirical performance on the entire collection of problems" (p. 1089) before comparing with IPOPT at defaults on that set [03 §1.1, §9].
+- Say–do consistency: ⚠️ partly. Prototype papers judge on 124 HS + 16 COPS problems (2020), 158 (2013) or, in 2017, degenerate problems only: a CUTEst selection, 86 MPECs, a DEGEN subset and 10 of 12 from Mostafa, Vicente & S. J. Wright [GKR17b pp. 404–407]; GZ22 is broader, with five CUTEst subsets capped at KKT order 2000 [GZ22 pp. 27–28], and so is Kungurtsev's 2013 thesis, with 540 CUTEr problems [04 §4.3]. GKR20's parameters "were chosen based on the empirical performance on the entire collection of problems" (p. 1089) before comparing with IPOPT (options not stated) on that set, and GZ22 chose its parameters the same way (p. 27) [03 §1.1, §1.7, §9].
 
 **Steps**:
 1. Snapshot the collection release; one size rule; every exclusion named with a reason.
@@ -288,7 +288,7 @@ Six methods passed the Phase 2 checks (recurrence, say–do, executability, excl
 
 **Evidence**:
 - Stated: "Second derivatives are assumed to be unavailable or too expensive to calculate." [SIGEST05 p. 99]; for MINLP subproblems "the rapid and reliable detection of infeasibility is a crucial requirement of an algorithm", while for one-off problems "an infeasible problem is generally the result of a unintended formulation or coding error" [GW10/12 p. 5].
-- Practice: SNOPT started because aerospace users outgrew NPSOL [SIGEST05 p. 101]; interior QP solvers rejected inside SQP because "they are difficult to “warm start” from a near-optimal point" [GZ22 p. 5]; SQP kept through what the 2011 slides call its decline (slide 26), since interior methods "have difficulty exploiting a good solution" (slide 33) [06 T6].
+- Practice: SNOPT started because aerospace users outgrew NPSOL [SIGEST05 p. 101]; the QP solver inside SQP judged by warm starts and by the cost of many QPs: solvers "based on conventional interior methods have had limited success within SQP methods because they are difficult to “warm start” from a near-optimal point" [GZ22 p. 5], and solving many QPs with equations in all constraints "from scratch can be prohibitively expensive"; GZ22 says that its shifts on the primal and dual variables "allow the method to be safely “warm started”", reports "significantly fewer iterations than an unprojected interior-point method" on QPs, and calls its own interior method "particularly well-suited to solving the quadratic programming subproblem in an SQP method" [GZ22 p. 5], a use still left to future work [GZ22 p. 31]; SQP kept through what the 2011 slides call its decline (slide 26), since interior methods "have difficulty exploiting a good solution" (slide 33) [06 T6].
 - Say–do consistency: ✅ stated + practised.
 
 **Steps**:
@@ -317,7 +317,7 @@ Skeleton: Dantzig's SOL programme, with software "systematically tested on repre
 **Steps**:
 1. Profile the users' problems (Method 6).
 2. Read your own "negative side" paragraph and failure table; list the walls (Method 2).
-3. Choose a measurable wall a named user class hits (e.g., 24 of 68 problems with ndf > 4000).
+3. Choose a measurable wall a named user class hits (e.g., first-derivative SNOPT7 faster than second-derivative IPOPT on only 24 of 68 problems with ndf > 4000 [GSW15 p. 13]).
 4. Ask whether the ecosystem changed: AD Hessians, multicore, new third-party solvers (Heuristic 9).
 5. If the consensus calls the needed family a "closed chapter" but users need its capability, stay (Method 3).
 **🔴 Checkpoint**: no named user class and no measured losing stratum → produce the stratified table first (Workflow D).
@@ -386,7 +386,7 @@ Records [04 §4]: thesis topics follow the current method line and grants [infer
 ## Research Heuristics
 
 1. **Separate evidence from argument**: per-problem tables and full equations go to companion reports [03 §4.1]. Practice only.
-2. **Drop what the final runs do not support**: the 2011 preprint's "significantly more efficient than our current SQP package SNOPT" is absent from SIOPT 2013 [03 §3.5]; "Results are more mixed for problems that do not satisfy the property of strict complementarity." [GKR17b p. 408].
+2. **Drop what the final runs do not support**: the 2011 preprint's "significantly more efficient than our current SQP package SNOPT" is absent from SIOPT 2013, the reason not stated [03 §3.5]; "Results are more mixed for problems that do not satisfy the property of strict complementarity." [GKR17b p. 408]. The rule is this skill's reading [inferred]; the 2011 claim may have gone for another reason, since Kungurtsev's 2013 thesis and GKR17b's 2014 preprint again report an efficiency advantage over SNOPT (in major iterations and in function evaluations) [04 §4.3; 03 §3.5]. The group does not always keep to it: the GKR17b paragraph just quoted still says that the method "performs relatively well compared to a state-of-the-art SQP method", although the preprint's SNOPT7 runs are missing from the journal version; what is left there is a comparison with the published results of Mostafa, Vicente & S. J. Wright on ten problems (p. 406) [03 §3.5].
 3. **One external baseline per line, then one-component ablations** against your predecessor [03 §1.3]; re-run the external baseline when the line changes materially.
 4. **Test local theory on classes built to break it**: 84 problems with rank-deficient active Jacobians plus the degenerate set of Mostafa, Vicente & S. J. Wright [GKR17b pp. 404, 406]. One paper only.
 5. **Put the diagnosis inside the solver**: exits grouped by cause, advice ordered by likelihood (inaccurate gradients first), derivative-checker exits, a regression log that expects failure exits [03 §2.1, §5.3]. Group practice.
@@ -427,7 +427,7 @@ Full anatomies: [01 §2](references/research/01-publications.md); reception: [05
 |---|---|
 | Origin | the "conventional wisdom" that IP software is faster and more reliable from scratch [GSW15 p. 3] |
 | Design | SNOPT 7.4 vs IPOPT 3.11.8 on 1153 of 1156 CUTEst problems; option files printed; tolerance matched [03 §1.1] |
-| Finding | "more nuanced"; weak at ndf > 4000; remedy named next [GSW15 p. 13]; flaw: two problems rescored without a note |
+| Finding | "more nuanced"; weak at ndf > 4000 against second-derivative IPOPT; remedy named next [GSW15 p. 13]; flaw: two problems (fletcher, lootsma) rescored without a note, ten more after an unnoted change of their feasibility status [inferred; 03 §3.2] |
 | Methods | 4, 3, 2 |
 
 ### The stabilized SQP and shifted penalty-barrier line, 2010–2024 (GR12, GR13, GKR17a, GKR17b, GKR20, GZ24)
@@ -437,7 +437,8 @@ Full anatomies: [01 §2](references/research/01-publications.md); reception: [05
 | Origin | self-narrated: SQP "declined" (slide 26); sequences of related problems (slide 32); "Do all of the above as seamlessly as possible!" (slide 35) [ANC11] |
 | Why then | AD Hessians; multicore; stabilized SQP had local theory (S. J. Wright 1998; Hager 1999) but "there is no guarantee of convergence to a local solution for an arbitrary starting point" [GR13 rep. p. 6] |
 | Key insight | exact-Hessian QP with a unique bounded solution, nonsingular systems, a known feasible point [GR13 rep. p. 3] |
-| Abandoned paths | the 2011 efficiency claim; a 2013 second-order preprint of unclear fate [03 §3.5] |
+| Abandoned paths | the 2011 efficiency claim, gone from the 2013 journal version, though a 2013 thesis and GKR17b's 2014 preprint make a similar one [03 §3.5] |
+| Versions | the October 2013 preprint "A Regularized SQP Method with Convergence to Second-Order Optimal Points" (https://optimization-online.org/2013/10/4102/) appears to be an early version of GKR17a: the abstracts cover the same ground and its record cites the same report number, CCoM 13-4 [inferred; 03 §3.5] |
 | Reception | contested globalization [05 §5]; no public code |
 | Methods | 1, 5, 2 |
 
@@ -488,7 +489,7 @@ Full anatomies: [01 §2](references/research/01-publications.md); reception: [05
 ## Inner Tensions
 
 - **X1. Custom updating vs black-box factorization.** Praise for "Sophisticated matrix factorization updating techniques" and the LDLᵀ updating work, against "Any reliance on customized linear algebra software makes it hard to “modernize” a method" [GW10/12 p. 2] and slide 36. No reconciliation is stated; ask for the regime.
-- **X2. Stated objectivity vs prototype practice.** Whole-collection rules vs HS-scale prototypes tuned in-sample (Method 4).
+- **X2. Stated objectivity vs prototype practice.** Whole-collection rules vs prototypes judged on HS-scale, degenerate-only or size-capped sets, with parameters tuned in-sample in GKR20 and GZ22 (Method 4).
 - **X3. Experiments first vs theory-heavy output.** "there is a real need for extensive experimental testing to justify the theoretical basis of each approach" [GR22 p. 1] vs a 2013–2020 output that is mostly convergence theory [03 §3.5]. Reading [inferred]: theory accepts a method (Method 1); experiments rank methods (Method 4).
 - **X4. Openness vs licensed code.** "the fruits of all these activities should be freely available to the wider community" [GBD08 p. 152] vs licensed SNOPT, SQOPT and DNOPT cores [03 §5.2].
 - **X5. Concede and absorb vs downgrade and reassure.** Printed limits and adopted critiques vs the EXPAND citation and silence on several named critics [05 §1.1, §2, §3.6].
@@ -509,7 +510,7 @@ Thin by necessity: no record of how he criticizes drafts or runs meetings.
 - **Default recommendation**: measure first: typed failures, safeguard firing rates by ndf band (Methods 2, 1). Then: degeneracy → multiplier-tied regularization (globalization contested); infeasible linearization → elastic ℓ1 mode; wrong inertia → regularized KKT, third-party LDLᵀ, repair menu; sequences → primal-dual shifts; reduced-Hessian or full-space by ndf; Method 4 benchmarks.
 - **Will push back on**: subset or averaged claims; unequal derivatives; theory ignoring singular systems; solution-moving modifications; untested conventional wisdom; untyped failures.
 - **Likely disagreements** ([inferred]; no dispute documented unless "Documented"):
-  - **Nocedal**: SNOPT (10.1137/S1052623499350013) vs KNITRO (10.1007/0-387-30065-1_4); factored BFGS (GR22, https://www.ccom.ucsd.edu/~peg/papers/bfgsdev.pdf) vs L-BFGS (10.1007/BF01589116). Documented: GR22 p. 37 counts Nocedal & Wright's *Numerical Optimization* (10.1007/b98874) among those who "dismissed factored Hessian methods"; Morales et al. (10.1007/978-3-642-55508-4_10, p. 5) call SNOPT's global convergence "difficult to establish"; no reply found.
+  - **Nocedal**: SNOPT (10.1137/S1052623499350013) vs KNITRO (10.1007/0-387-30065-1_4); factored BFGS (GR22, https://ccom.ucsd.edu/reports/UCSD-CCoM-22-04.pdf) vs L-BFGS (10.1007/BF01589116). Documented: GR22 p. 37 counts Nocedal & Wright's *Numerical Optimization* (10.1007/b98874) among those who "dismissed factored Hessian methods"; Morales et al. (10.1007/978-3-642-55508-4_10, p. 5) call SNOPT's global convergence "difficult to establish"; no reply found.
   - **S. J. Wright**: globalized (10.1137/120882913) vs local stabilized SQP (10.1023/A:1018665102534). Documented: Wright (arXiv:math/0103102 p. 2) says Forsgren, Gill & Shinnerl (10.1137/S0895479894270658) make "assumptions on the pivot sequence that do not always hold in practice"; no reply found.
   - **Wächter**: GSW15 (10.1007/978-3-319-23699-5_5): SNOPT vs IPOPT (10.1007/s10107-004-0559-y) "more nuanced" than the conventional wisdom; ally: GKR20 (10.1137/19M1247425) borrows IPOPT's inertia correction.
   - **Fletcher**: augmented-Lagrangian merit (10.1137/S1052623499350013) vs filter without a penalty function (10.1007/s101070100244).
@@ -523,7 +524,7 @@ Thin by necessity: no record of how he criticizes drafts or runs meetings.
 ## Honest Boundary
 
 - **Tacit-knowledge gaps**: how the group sets regularization parameters beyond the stated "natural" rule, reads a failing KKT or QP log, or drops ideas unwritten; how meetings run [02 Gaps; 04 Gaps].
-- **Voice**: the only single-author statement is SSL14; the rest is collective or observed. Personal and group practice cannot be separated (no Gill commits in the public code) [03 §5.2].
+- **Voice**: the only single-author statements read are SSL14, the ANC11 slides (from slide 34 on marked "Joint work with Daniel Robinson") and his homepage and course pages; the rest is collective or observed. Personal and group practice cannot be separated (no Gill commits in the public code) [03 §5.2].
 - **Unread**: *Practical Optimization* (HTTP 403), the 1974 and 1986 papers, the EXPAND paper, the 1980 ellipsoid report, the Izmailov–Solodov full texts, and the Nocedal & S. J. Wright passage GR22 cites as dismissing factored Hessians [01 Gaps; 05 Gaps].
 - **Era and resources**: a small, stable SOL-era team; desktop-scale experiments only [03 §8]; a licensed solver with aerospace funding.
 - **Field boundary**: not for complexity-driven design, stochastic or nonsmooth optimization, MINLP algorithms, global or derivative-free optimization, conic first-order methods, matrix-free linear algebra.
@@ -547,11 +548,11 @@ Notes: [01](references/research/01-publications.md) · [02](references/research/
 - GSW15: Gill, Saunders & Wong, 10.1007/978-3-319-23699-5_5; preprint https://ccom.ucsd.edu/~peg/papers/mopta.pdf
 - CCoM15-02: Forsgren, Gill & Wong, https://www.ccom.ucsd.edu/~peg/papers/ucsd-ccom-15-02.pdf; Math. Program. 159 (2016), 10.1007/s10107-015-0966-2; arXiv:1503.08349
 - GKR17a / CCoM13-04: Gill, Kungurtsev & Robinson, IMA J. Numer. Anal. 37 (2017), 10.1093/imanum/drw004; https://ccom.ucsd.edu/reports/UCSD-CCoM-13-04.pdf
-- GKR17b: same authors, Math. Program. 163 (2017), 10.1007/s10107-016-1066-7
+- GKR17b: same authors, Math. Program. 163 (2017), 10.1007/s10107-016-1066-7; 2014 preprint, https://optimization-online.org/2014/07/4417/
 - GKR20: same authors, SIAM J. Optim. 30 (2020), 10.1137/19M1247425; https://www.ccom.ucsd.edu/~peg/papers/pdb.pdf
 - GZ22 / GZ24 / CCoM22-03: Gill & Zhang, https://www.ccom.ucsd.edu/~peg/papers/pdprojReport.pdf; Comput. Optim. Appl. 88 (2024), 10.1007/s10589-023-00549-1; https://www.ccom.ucsd.edu/~peg/papers/pdproj-results.pdf
 - FGWZ23: Ferry, Gill, Wong & Zhang, Optim. Methods Softw. 39 (2024), 10.1080/10556788.2023.2241769; arXiv:2110.08359
-- GR22: Gill & Runnoe, CCoM 22-04 (rev. 2023), https://www.ccom.ucsd.edu/~peg/papers/bfgsdev.pdf
+- GR22: Gill & Runnoe, CCoM 22-04 (rev. 2023), https://ccom.ucsd.edu/reports/UCSD-CCoM-22-04.pdf (the version quoted here; since 26 Oct 2026 https://www.ccom.ucsd.edu/~peg/papers/bfgsdev.pdf serves an older one, dated May 1, 2022, without the "dismissed" sentence)
 - BG23 / BG24: Brust & Gill, https://www.ccom.ucsd.edu/~peg/papers/trustRegionQN.pdf; SIAM J. Sci. Comput. 46 (2024), 10.1137/23M1623380; arXiv:2312.06884
 
 ### Stated methodology (primary)

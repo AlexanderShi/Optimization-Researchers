@@ -62,7 +62,7 @@ Page numbers are journal pages where the PDF is the journal version (SIGEST05, F
 [stated], P.
 
 - "These results server [sic] as a reminder that numerical stability must be taken into account in numerical optimization. A method may have wonderful theoretical properties, but if it fails to deal with numerical issues these properties simply cannot be realized." (GR22, p. 38, 2023 revision; with Runnoe, a PhD student)
-- "In the formulation of practical optimization methods, the choice of the numerical linear algebra method used in some inherent calculation can have a fundamental impact on the formulation of the whole optimization algorithm." (SSL14 abstract, 18 Feb 2014; the only single-author statement found)
+- "In the formulation of practical optimization methods, the choice of the numerical linear algebra method used in some inherent calculation can have a fundamental impact on the formulation of the whole optimization algorithm." (SSL14 abstract, 18 Feb 2014; the only single-author statement found in this pass besides his web pages; the 2011 Manchester slides, read for 01 and 06, are also under his name alone)
 - "Since linear algebra is a special interest of the authors, we have devoted extra attention to linear algebraic issues associated with interior methods." (FGW02, p. 528)
 
 **T3. The target is "favorable theoretical properties" *and* suitability for large practical problems. Neither alone suffices.**
@@ -112,7 +112,7 @@ Page numbers are journal pages where the PDF is the journal version (SIGEST05, F
 - "(It may be argued that almost all subsequent developments in SQP methods are based on attempts to correct perceived theoretical and practical deficiencies in the Wilson-Han-Powell approach.)" (GW10/12, p. 16)
 - 2005 agenda: "Future work must take into account the fact that second derivatives are increasingly available. The QP solver should allow for indefinite QP Hessians, and additional techniques are needed to handle even more degrees of freedom." (SIGEST05, p. 127)
 - 2015: "These extensions are motivated by some comparisons of first-derivative SQP methods with second-derivative IP methods." (GSW15, p. 3)
-- 2022: interior QP solvers "have had limited success within SQP methods because they are difficult to “warm start” from a near-optimal point". The paper's own method is pitched so that "The shifts on the primal and dual variables allow the method to be safely “warm started”". (GZ22, report p. 5)
+- 2022: interior QP solvers "based on conventional interior methods have had limited success within SQP methods because they are difficult to “warm start” from a near-optimal point". "In addition, the need to solve many QP subproblems using a method that must solve equations involving all of the constraints from scratch can be prohibitively expensive." The paper's own interior method is pitched as "particularly well-suited to solving the quadratic programming subproblem in an SQP method": "The shifts on the primal and dual variables allow the method to be safely “warm started”". (GZ22, report p. 5)
 - 2023: trust-region methods are regarded as more robust but cost more, so "the most popular quasi-Newton implementations use line-search methods. To fill this gap, we develop a trust-region method…" (BG23, abstract)
 - **[inferred]** The 2005 agenda (second derivatives, indefinite QP, more degrees of freedom) is exactly what the 2010–2015 work (GW15 SQIC, GSW15 convexification) says it addresses. The stated agenda was followed for a decade.
 
@@ -194,6 +194,7 @@ Page numbers are journal pages where the PDF is the journal version (SIGEST05, F
 [stated], P.
 
 - "A run was considered to have “failed” if a final point of local infeasibility was declared for a problem that is known to be feasible." (GSW15, pp. 9–10)
+- Its condition: "In the nonlinear case, the failure of an algorithm to find a feasible point does not imply that the problem is infeasible." (GSW15, p. 8) A stop at local infeasibility on a problem with no known feasible point is still counted as a success (Table 2, p. 9; 03 §3.2).
 - "As this study does not recognize a qualitative distinction between a local and global solution, the outcomes for fletcher and lootsma are listed as successful." (GSW15, p. 10)
 
 **E5. Stratify results by problem characteristics.** Degrees of freedom, constraint type and derivative availability are used instead of a single aggregate.
@@ -351,7 +352,7 @@ Single-mention items that are **not** yet established beliefs: I2 (transfer from
 ## Failures, limitations and abandoned directions, as stated
 
 - **SNOPT's own weaknesses, stated by its authors.**
-  - Inefficiency as the degrees of freedom grow: "methods that maintain an explicit reduced Hessian … become less efficient as the number of degrees of freedom increases", and "on the 68 problems with ndf > 4000 only 24 problems are solved faster with SNOPT7" (GSW15, p. 13).
+  - Inefficiency as the degrees of freedom grow: "methods that maintain an explicit reduced Hessian … become less efficient as the number of degrees of freedom increases", and "on the 68 problems with ndf > 4000 only 24 problems are solved faster with SNOPT7" (GSW15, p. 13; first-derivative SNOPT7 against second-derivative IPOPT).
   - 25 false-infeasibility terminations (p. 10).
   - 96 total failures out of 1153 (Table 2).
   - [stated + practice], P.
@@ -419,7 +420,7 @@ One line each: title; authors; date; identifier or URL; primary (P) or secondary
 3. SNOPT: An SQP Algorithm for Large-Scale Constrained Optimization; Gill, Murray, Saunders; SIAM Review 47(1):99–131, 2005; doi:10.1137/S0036144504446096 (read via https://web.stanford.edu/group/SOL/papers/SNOPT-SIGEST.pdf; originally SIAM J. Optim. 12(4):979–1006, 2002, doi:10.1137/S1052623499350013) ; P
 4. Sequential Quadratic Programming Methods; Gill, Wong; UCSD report NA 10-03 (Aug 2010), published in *Mixed Integer Nonlinear Programming*, IMA Vol. 154, pp. 147–224 (2012); doi:10.1007/978-1-4614-1927-3_6 ; read https://ccom.ucsd.edu/~peg/papers/sqpReview.pdf ; P
 5. On the Performance of SQP Methods for Nonlinear Optimization; Gill, Saunders, Wong; *Modeling and Optimization: Theory and Applications*, Springer Proc. Math. Stat. 147, pp. 95–123 (2015); doi:10.1007/978-3-319-23699-5_5 ; read preprint https://ccom.ucsd.edu/~peg/papers/mopta.pdf ; P
-6. On Recent Developments in BFGS Methods for Unconstrained Optimization; Gill, Runnoe; UCSD CCoM report 22-04, July 2022, revised Oct 2023; https://ccom.ucsd.edu/~peg/papers/bfgsdev.pdf ; P
+6. On Recent Developments in BFGS Methods for Unconstrained Optimization; Gill, Runnoe; UCSD CCoM report 22-04, July 2022, revised Oct 2023; https://ccom.ucsd.edu/~peg/papers/bfgsdev.pdf (since 26 Oct 2026 this address serves an older version, dated May 1, 2022; the revised report is at https://ccom.ucsd.edu/reports/UCSD-CCoM-22-04.pdf) ; P
 7. George B. Dantzig and systems optimization; Gill, Murray, Saunders, Tomlin, M. H. Wright; *Discrete Optimization* 5(2):151–158 (2008); doi:10.1016/j.disopt.2007.01.002 ; read https://ccom.ucsd.edu/~peg/papers/gbd.pdf ; P
 8. Interior Methods for Nonlinear Optimization; Forsgren, Gill, M. H. Wright; SIAM Review 44(4):525–597 (2002); doi:10.1137/S0036144502414942 ; read https://ccom.ucsd.edu/~peg/papers/survey.pdf ; P
 9. User's Guide for SNOPT Version 7.5: Software for Large-Scale Nonlinear Programming; Gill, Wong, Murray, Saunders; Dec 2015; https://ccom.ucsd.edu/~peg/papers/sndoc7.pdf ; P
