@@ -17,7 +17,7 @@ Gould took his D.Phil at Oxford in 1982 under Walter Murray and has been in the 
 
 **Strengths**: Workflows A–E below: diagnosis and stuck projects, subproblem components, benchmarks, judging and writing, release and critics.
 
-**Weak spots** (no distillable Gould method): infeasibility detection; warm starts (contradictory statements, no practice); local convergence under degeneracy; choosing IPM or SQP for a new solver (none of his routes after LANCELOT passed his own gate); literature search, supervision, refereeing, talks, grants. Mark such advice "not Gould-style"; Research Task Routing names who leads.
+**Weak spots** (no distillable Gould method): infeasibility detection; warm starts of a QP or an NLP (contradictory statements and mixed tests: in 2002 a warm-started active-set QP code often won, but Gould & Toint, "disappointed", judged a cold-started interior-point code preferable on degenerate or nonconvex QPs; in 2004 the LP warm starts inside the SLP-EQP code were "not completely successful" [02 C3, F3]; re-solving a trust-region subproblem at a smaller radius is covered, Method 3); local convergence under degeneracy; choosing IPM or SQP for a new solver (none of his general-constraint NLP routes after LANCELOT passed his own gate); literature search, supervision, refereeing, talks, grants. Mark such advice "not Gould-style"; Research Task Routing names who leads.
 
 **Domain fit**: smooth large-scale NLP whose cost lies in sparse linear algebra; Methods 1–4 transfer directly to an IPM/SQP solver team. Re-measure Method 3's QP-dominance claim (1997–2003 hardware).
 
@@ -88,7 +88,7 @@ The first matching row, top to bottom, sets the start. A later workflow starts o
 | "Is this result good? Make it the default? How do we write it up?" | Workflow C checkpoint, then D, then E step 1 | Methods 4, 5, 1 |
 | "Design a benchmark / compare with our old version or IPOPT" / "Tune our constants" / "Adopt this rival technique?" | Workflow C (constants: step 2, defaults moved only through E; rival technique: with Method 5) | Methods 4, 2, 5; H3 |
 | "A critic or rival benchmark hit us" / "We found an error" | Workflow E | Methods 5, 6; H4 |
-| Warm starts, degenerate local theory, IPM-vs-SQP choice, noisy derivatives | Outside Gould's evidence; name who leads: Wright, Gill (warm starts, degeneracy); Gill, Nocedal (IPM vs SQP); Nocedal (noise) | — |
+| Warm starts of a QP or an NLP, degenerate local theory, IPM-vs-SQP choice, noisy derivatives | Outside Gould's evidence; name who leads: Wright, Gill (warm starts, degeneracy); Gill, Nocedal (IPM vs SQP); Nocedal (noise). Two warm-start results to pass on [02 C3]. The first is "somewhat provisional" in its authors' words: on re-solves of nearly identical QPs, a warm-started active-set code often beat a cold-started interior-point one, unless the QP was close to degenerate, very ill-conditioned or nonconvex, where the cold start was preferable (Gould & Toint 2002, doi:10.1007/978-1-4613-0263-6_8, p. 169; GALAHAD 2003, doi:10.1145/962437.962438, pp. 363–364). The second comes from the LPs inside the 2004 SLP-EQP code: warm starts paid off when only the penalty parameter had changed (p. 39), but not reliably from one outer iteration to the next, because the LP's active set often includes trust-region bounds that may change each time; SNOPT's QP warm starts did work there (Byrd, Gould, Nocedal & Waltz, doi:10.1007/s10107-003-0485-4, p. 46). A trust-region subproblem re-solved at a smaller radius stays here (Method 3, step 3) | — |
 | Literature search, supervision, refereeing, talks, grants | No distillable Gould method: generic advice marked "not Gould-style" | — |
 
 ## Agentic Protocol
@@ -135,7 +135,7 @@ Conclusion first → numbered next steps, each labelled with its method → 🔴
 - [ ] Does an implementation run on the whole relevant collection at defaults? (Method 1)
 - [ ] Have you measured the share of each iteration spent in linear algebra or the subproblem, and can that solve be truncated? (Method 3)
 - [ ] Is the gain shown against the previous generation in the same code, with the same linear solver and stopping rules, and one mechanism changed? (Method 4)
-- [ ] Were the subproblem instances taken mid-run, not at the starting point? (Method 4)
+- [ ] Were the subproblem instances taken mid-run, not at the starting point? If at the starting point, was any ranking of the solvers repeated on iteration-k instances? (Method 4)
 - [ ] Does the change remove an arbitrary parameter rather than add one? (Mark 4)
 - [ ] Would the conclusion survive larger, non-random, non-HS problems? (H7)
 - [ ] Have you written down which outside result would end this route? (Method 6)
@@ -145,31 +145,32 @@ A "no" on any of the first three is the strongest warning.
 
 ## Core Research Methods
 
-Six methods, most exclusive first; each passed the recurrence, say–do, executable and exclusivity checks. Stated-only claims are U1–U10.
+Six methods, most exclusive first; each passed the recurrence, say–do, executable and exclusivity checks. Stated-only claims are U1–U10, except U1, which is practised in part.
 
 ### Method 1: Release by tier, not by paper
-**One line**: A new algorithm lives in one of three public tiers: the default path (`src`), a waiting room (`forthcoming`) or a graveyard (`oblivion`). What promotes it is robustness on the whole collection at defaults, not the acceptance of its paper. Failures stay visible.
+**One line**: A new algorithm lives in one of three public tiers: the default path (`src`), a waiting room (`forthcoming`) or a graveyard (`oblivion`) for expired or unfinished code. What promotes it is robustness on the whole collection at defaults [inferred], not the acceptance of its paper. Failures stay visible.
 **Evidence**:
 - Stated: the READMEs, signed "Nick Gould (for the GALAHAD team)" in October 2016:
   - `forthcoming`: packages that need "a bit of loving care to move it from an "idea" to something that is reliable and useful to all";
-  - `oblivion`: prototypes "that, honestly, didn't make the grade … We have cast them into oblivion as a warning to others".
+  - `oblivion`: prototypes "that, honestly, didn't make the grade, or which we ran out of energy, effort or patience to finish. Most will work to some extent, but we do not believe that they have met their initial promise. We have cast them into oblivion as a warning to others".
   - Co-auth. (doi:10.1145/962437.962438, p. 354): GALAHAD 1.0 "is a stop-gap", and the QP packages went out "before we have finalized our SQP solver(s)".
+  - Sole, GitHub comments of 2025 on what a package still lacked [03 §1.1]. CCQP, then in `src`, was "still very much in beta (no docs, etc)". BNLS, also in `src`, "is simply a placeholder, and should be in forthcoming" (moved out that day, back with version 5.5 in 2026). EXPO had "no C, Python, Julia, Matlab, docs or anything else useful at the moment" on 12 July; on 28 July, with a C interface working, it would still "remain in forthcoming for a while as it is far from beta".
 - Practice:
-  - 12 general-NLP packages (2002–2025) sit in `oblivion` or `forthcoming`, several with published papers (e.g. doi:10.1137/080744554). LANCELOT is still the only general-constraint solver in `src` [03 §1.2].
+  - 12 general-NLP packages (2002–2025) sit in `oblivion` or `forthcoming`, several with published papers (e.g. doi:10.1137/080744554). At HEAD, LANCELOT is the only solver in `src` for optimization with general nonlinear constraints; two of the twelve stood beside it, TRIMSQP (labelled "old") until 2021 and FiSQP ("alpha") until 2022 [03 §1.1, §1.2].
   - TREK went from `forthcoming` (May 2025) to `src` (November 2025).
   - Steering was "more efficient and reliable" (doi:10.1080/10556788.2015.1071813), yet HEAD still has `steering = .FALSE.`.
-- Say–do consistency: ✅ stated and practised, 2003–2026.
+- Say–do consistency: ✅ stated and practised, 2003–2026. Lapses: by his own account CLLS, CCQP and BNLS stood in `src` unfinished [03 §1.1].
 **Steps**:
 1. Give every new mechanism a tier on day one, and post each tier's one-line rule.
 2. Ship four artefacts [03 §1.4]: the module; a specification example with expected output; a test program that exercises error exits and every storage format; a whole-collection driver.
-3. Publish when ready, but promote only on "reliable and useful to all": no robustness loss across the collection at defaults.
+3. Publish when ready, but promote only on "reliable and useful to all": no robustness loss across the collection at defaults [inferred], and none of the gaps he names himself: missing documentation, missing language interfaces, unfinished code, an algorithm still changing [03 §1.1].
 4. Keep new mechanisms behind an option, off by default, until they pass.
 5. Move failures to the graveyard with a one-line reason. Keep them compiling.
 6. Keep reference methods and rivals' algorithms in non-default tiers as baselines (Method 4).
 **Applies to stage**: release; research agenda.
 **Different from standard practice**: the release decision is separate from the paper, and failures stay public.
 **Limitations**:
-- No promotion or burial reason is public.
+- Beyond "reliable and useful to all", no promotion rule is public. The READMEs and the commit log give no reason for any single promotion, and his GitHub comments say only what a package still lacks. For the NLP solvers that were dropped (SUPERB, FUNNEL, S2QP) there is no burial reason beyond the README's general one: in 2016 the authors did not believe that the packages then in `oblivion` had met their initial promise. That is not the same as a method tested and found to fail [inferred]. Some packages were never finished; of the later arrivals, SCALING was superseded by SCALE (2023), and TR2 "for comparisons" and AGD were written straight into the directory [03 §1.1, §1.3].
 - The gate passed no general NLP solver in 21 years (T4), and defaults lag his own evidence (T5).
 - For the user [inferred]: an options namespace, a graveyard branch that records reasons, and a written regression gate.
 
@@ -195,7 +196,7 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
 **Applies to stage**: experiment design; judging results.
 **Different from standard practice**: few groups keep bugs under new names so that old results stay reproducible.
 **Limitations**:
-- Critics call CUTEst's constrained problems "not representative of real-world problems" (arXiv:2507.23054, p. 19). Its fixed sparsity structure is said to penalise augmented-Lagrangian codes (doi:10.1080/10556788.2020.1746962). No printed reply was found [05 §6].
+- Critics call CUTEst's constrained problems "not representative of real-world problems" (arXiv:2507.23054, p. 19). Its fixed sparsity structure is said, by Algencan's authors, to penalise that augmented-Lagrangian code in CPU-time comparisons: it cannot profit there from treating inequalities without slack variables (doi:10.1080/10556788.2020.1746962; arXiv:1907.02401 v1, pp. 18–19). No printed reply was found [05 §6].
 - Thirty years of hand encoding is not reproducible: use CUTEst, Maros–Mészáros or COPS plus a small logged in-house set.
 
 ### Method 3: The subproblem is the product
@@ -205,12 +206,12 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
   - The gap between what "logically should have happened in the 1980s" and what did is put "almost entirely to a single factor: quadratic programming (QP) methods (and their underlying sparse matrix technology) were not then capable of solving large problems" (doi:10.1007/978-0-387-35514-6_7, p. 150; co-auth.).
   - Sole, 2003: "Without QP truncation, the cost of the QP solution so dominates that other non-SQP approaches … in which truncation is possible, have made significant progress even before our QP code had solved its first subproblem!" (SIAG 2003, p. 4).
   - The 2010 redesign: "we never require the global minimizer of a general indefinite quadratic program (QP)" (doi:10.1137/080744554, p. 2049).
-- Practice: an unbroken line from QP (1984) through GLTR (doi:10.1137/S1052623497322735), constraint preconditioning (doi:10.1137/S0895479899351805), projected CG (doi:10.1137/S1064827598345667) and TRS/RQS (doi:10.1007/s12532-010-0011-7) to TREK (arXiv:2511.11135) and GALAHAD's own LDLᵀ (2025–26); full list in [01 §1.1]. His subproblem packages sit in `src`; his NLP solvers do not [03 §7b].
+- Practice: an unbroken line from QP (1984) through GLTR (doi:10.1137/S1052623497322735), constraint preconditioning (doi:10.1137/S0895479899351805), projected CG (doi:10.1137/S1064827598345667) and TRS/RQS (doi:10.1007/s12532-010-0011-7) to TREK (arXiv:2511.11135) and GALAHAD's own LDLᵀ (2025–26); full list in [01 §1.1]. His subproblem packages sit in `src`; his general-constraint NLP solvers after LANCELOT do not [03 §7b].
 - Say–do consistency: ✅ stated and practised, 1984–2026.
 **Steps**:
 1. **Profile.** Split time per outer iteration into evaluations, factorization or iterative solves, and subproblem iterations; split failures into inner-solve and globalization failures. If the inner solve dominates, the next question lives inside it, not in the merit function.
 2. **Ask whether it can be truncated** without losing convergence (a GLTR-style boundary stop, Cauchy-point conditions, a Krylov-subspace model minimizer as in ARC). Needing the global solution of a nonconvex QP is a design defect: split the step into a strictly convex predictor plus a correction, as S2QP did.
-3. **Build the inner solver as a standalone package** usable by several outer methods: a "library of independent but interrelated packages" (doi:10.1145/962437.962438, p. 354).
+3. **Build the inner solver as a standalone package** usable by several outer methods: a "library of independent but interrelated packages" (doi:10.1145/962437.962438, p. 354). Let it restart from its stored data when only the trust-region radius shrinks, as TREK, TRS and GLTR do; TREK then needed further Krylov iterations "in only six of ninety three cases examined" (arXiv:2511.11135 v3, pp. 10, 26).
 4. **Test it on subproblems taken from real runs** (Method 4) and on hand-made hard cases.
 5. **Exploit structure and metric**: "weighting the norm is essential for many large-scale problems" (GLTR, p. 504); preconditioners that keep the constraint blocks exactly.
 6. **Reopen an old subproblem** when linear algebra offers a new tool (H5). Keep residuals and refinement honest (H6).
@@ -221,20 +222,22 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
 - For IPM, look at KKT factorization, inertia correction and inexact steps; for SQP, at QP cost, truncation and convexity by construction.
 
 ### Method 4: Same-harness controlled experiments on mid-run instances
-**One line**: Compare against the previous generation inside the same code, with the same linear algebra, stopping rules and hardware, changing one mechanism. Take subproblem instances from iteration k of real runs, never from the starting point. Filter the test set by stated rules, and ship the pathological examples as drivers.
+**One line**: Compare against the previous generation inside the same code, with the same linear algebra, stopping rules and hardware, changing one mechanism. Take subproblem instances from iteration k of real runs. Instances from the starting point are only a cheap first screen of the solvers: repeat any ranking they give on iteration-k instances [inferred]. Filter the test set by stated rules, and ship the pathological examples as drivers.
 **Evidence**:
 - Stated (co-auth.):
   - "Our first decision was to test and report on a large number of test cases" (doi:10.1007/BF02592099, p. 86).
   - "we normally use the default or otherwise recommended settings; no attempt is made to tune the parameters for a particular problem" (doi:10.1145/3014057).
 - Practice:
-  - GLTR took "the trust-region subproblem at iteration 10" of CUTE runs, "not those which result at the starting point for the algorithm, as such points frequently have special (favorable) properties" (p. 518).
+  - GLTR took "the trust-region subproblem at iteration 10" of CUTE runs, "not those which result at the starting point for the algorithm, as such points frequently have special (favorable) properties" (p. 518). That test compared GLTR with Steihaug–Toint on isolated subproblems (§6.1); the outer method was tested separately (§6.2).
+  - The projected-CG paper (2001) took its QPs from "the last iteration of the interior point method for nonlinear programming", run on CUTE problems (doi:10.1137/S1064827598345667, p. 1390).
+  - TRS (2010, p. 49) and TREK (2025; arXiv:2511.11135 v3, p. 14) did use the starting point: its gradient and Hessian, with set radii, for all unconstrained collection problems in a chosen size range [03 §3.3].
   - TRS 2010 changed the external baseline only "to record and print required details, and to allow consistent stopping rules" (p. 47).
   - Adaptive AL: "Our only modification to Lancelot was to incorporate a basic form of steering" (arXiv:1408.4500 v1). FiSQO counted how often its new mechanism fired (doi:10.1137/140996677).
-- Say–do consistency: ✅ for whole-collection testing and defaults. ⚠️ Stated only: testing against "the best competitive algorithms on the same non-trivial problems". His method papers use his own previous generation (T1).
+- Say–do consistency: ✅ for whole-collection testing and defaults. ⚠️ Partly practised: testing against "the best competitive algorithms on the same non-trivial problems". The evaluation papers with Scott run other groups' codes (doi:10.1145/1236463.1236465; doi:10.1145/3014057); his method papers usually use his own previous generation (T1). The clearest exception among them is the 2004 SLP-EQP paper with Byrd, Nocedal and Waltz, which runs KNITRO (his co-authors' code) and SNOPT on 560 CUTEr problems (doi:10.1007/s10107-003-0485-4, pp. 39–42). ⚠️ Run-generated instances: used in 1999 (iteration 10, with the reason stated) and 2001 (last iteration of an interior-point run); the 2010 and 2025 solver papers use the starting point, for the kind of solver comparison in which the 1999 paper refused it.
 **Steps**:
 1. Write numbered questions first, and answer them in order.
 2. Baseline: your own previous generation, or an external code changed only for printing and shared stopping rules. Fix and state the linear solver, flags and hardware.
-3. Run the outer algorithm k iterations per problem, and save the KKT system, QP or trust-region problem at iteration k.
+3. Run the outer algorithm k iterations per problem, and save the KKT system, QP or trust-region problem at iteration k. Instances from the starting point are cheaper and will do as a first screen of the solvers; label them as such, repeat any ranking on iteration-k instances, and conclude nothing about the outer method from them [inferred].
 4. Filter: whole collection → a structural filter fair to the weakest baseline → remove duplicates → keep non-trivial problems → profile only problems some variant solves → exclude only with a named reason.
 5. Change one mechanism, and count how often it fires.
 6. Ship tiny pathological cases (easy, hard, nearly hard) and contrived large cases with known solutions as drivers. Confirm best values independently.
@@ -288,7 +291,7 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
   - The goal was kept: 12 later NLP packages covering at least ten designs [03 §1.2].
   - SQP returned in 2008 with the missing ingredient, a convex predictor QP.
   - LANCELOT B still ships and was updated in 2025.
-- Say–do consistency: ✅ for the 2003 exits. ⚠️ Later abandonments (SUPERB, FUNNEL, S2QP) were only directory moves, never announced in print (T4).
+- Say–do consistency: ✅ for the 2003 exits, told in print that year (large-scale SQP, and LANCELOT B, shelved earlier). ⚠️ Later abandonments (SUPERB, FUNNEL, S2QP) were only directory moves, never announced in print (T4).
 **Steps**:
 1. Before starting a route, write down the outside result that would end it.
 2. Track rivals' comparisons against your code. When they are consistently negative, conclude that the route's limit "had probably been reached".
@@ -299,7 +302,7 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
 **Applies to stage**: research agenda; stopping.
 **Different from standard practice**: flagships are usually defended until the funding ends, or left to fade. Here an outside result triggers the exit, and the exit is announced.
 **Limitations**:
-- It produced no successor: no Gould NLP solver after LANCELOT reached `src` or appears in Mittelmann's 2026 benchmark [05 §2.3].
+- It produced no successor: no Gould NLP solver for general constraints after LANCELOT is in `src` today or appears in Mittelmann's 2026 benchmark [05 §2.3]. Two stood in `src` for years, never labelled "ok": TRIMSQP ("old") until it went to `oblivion` in May 2021, and FiSQP ("alpha") until it was "moved back to forthcoming" in March 2022 [03 §1.1]. TRU and ARC (unconstrained), TRB (bound-constrained) and FILTRANE (nonlinear equations, inequalities and least squares) did reach `src` and are still there [03 §1.2].
 - It needs rivals who publish benchmarks against you.
 
 ## Stage Workflows
@@ -308,7 +311,7 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
 **Input**: logs on a fixed collection version at defaults; failures by exit status; rivals' benchmarks. No split log → no-data mode (Activation Rules).
 **Steps**:
 1. Record the collection version and filters (Method 2).
-2. Split time and failures between the inner solve (factorization, inertia correction, subproblem iterations) and the globalization layer (Method 3). Inner solve dominates → truncation or a better inner solver, checked first against GALAHAD (Workflow B next), not a new merit function. Globalization dominates → hand the design off (routing table); Gould's part is the test: one mechanism changed, its firings counted, fewer arbitrary parameters preferred (Method 4, Mark 4). Failures on a few named problems → `sif.updates` first (Method 2).
+2. Split time and failures between the inner solve (factorization, inertia correction, subproblem iterations) and the globalization layer (Method 3). Inner solve dominates → truncation or a better inner solver, checked first against GALAHAD (Workflow B next), not a new merit function. Globalization dominates → hand the design off (routing table), or, if there are no constraints beyond simple bounds, compare with his shipped TRU, ARC or TRB first [inferred]; Gould's part is the test: one mechanism changed, its firings counted, fewer arbitrary parameters preferred (Method 4, Mark 4). Failures on a few named problems → `sif.updates` first (Method 2).
 3. Dissect the worst problem: full trace, a quantity that should be zero, every failed remedy recorded (H2; doi:10.1007/s12532-010-0011-7, p. 49).
 4. Drop fixes that do not scale (H7); look for theorems without numbers at the bottleneck (H1).
 5. Stuck: park each mechanism changed since the last gain that has not beaten the previous generation in one harness on the whole collection (Method 4): behind an option, or in the graveyard with a one-line reason (Method 1).
@@ -325,7 +328,7 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
 1. Design for truncation. If a global nonconvex solve seems needed, use a convex predictor plus a correction instead (Method 3).
 2. Look for a new linear-algebra tool (H5), and unify the scattered variants (H1).
 3. Create the package in the opt-in tier, with the four artefacts (Method 1).
-4. Build in residuals, refinement and a perturbation option, and test the error exits first (H6).
+4. Build in residuals and refinement; add a perturbation option where the solver has a known degenerate case (degenerate constraints in an active-set QP; the hard case in a trust-region solver, arXiv:2511.11135 v3, p. 14); and test the error exits first (H6).
 5. Encode the pathological cases and a large known-solution family as drivers (Method 4).
 **🔴 Checkpoint**: no benchmarking until the stand-alone tests pass their error-exit and storage-format sections.
 **Output**: an opt-in package with its specification, tests and drivers.
@@ -356,21 +359,21 @@ Six methods, most exclusive first; each passed the recurrence, say–do, executa
 ### Workflow E: Release, correction and critique
 **Input**: a published opt-in package; critiques; bug reports; rivals' new benchmarks.
 **Steps**:
-1. Promote only after the whole collection passes at defaults (Method 1).
+1. Promote only after the whole collection passes at defaults, with the code, its documentation and its interfaces finished (Method 1, step 3).
 2. Publish short, separate errata, and correct test problems by renaming them (H4, Method 2).
 3. Answer critics with new runs of their variants (Method 5).
 4. If rivals beat the route, say so and move on. Move failures to the graveyard with a reason (Methods 6, 1).
-**🔴 Checkpoint**: never promote on publication, overwrite a published test problem, or answer a critique without new runs. Before promoting, list the problems the current default solves and the candidate loses; treat any loss as blocking unless the user sets a tolerance ("not Gould-style") [inferred: no promotion reason is public].
+**🔴 Checkpoint**: never promote on publication, overwrite a published test problem, or answer a critique without new runs. Before promoting, list the problems the current default solves and the candidate loses; treat any loss as blocking unless the user sets a tolerance ("not Gould-style") [inferred: no promotion rule is public beyond "reliable and useful to all"].
 **Output**: a release note, an erratum, a reply, or a graveyard entry.
 
 ## Research Heuristics
 
 1. **H1 Enter on a theorem with no numbers.** If a result has proofs but no numbers, or its variants are scattered, then unify them, implement the result, and test it on the whole collection. Case: ARC I. Nesterov–Polyak gave "no numerical results", and the aim was "to unify and extend these contributions into a coherent and numerically efficient algorithmic framework" (doi:10.1007/s10107-009-0286-5, p. 247).
-2. **H2 Instrument the failure.** If an iterative method fails, then plot a quantity that should be zero, and print the remedy that failed before the one that works. Case: a cosine "which should be zero in exact arithmetic, increases"; refinement "found no improvement"; then a residual update (doi:10.1137/S1064827598345667).
+2. **H2 Instrument the failure.** If an iterative method fails, then plot a quantity that should be zero, and print the remedy that failed before the one that works. Case, projected CG that drifts off the constraints (doi:10.1137/S1064827598345667): a cosine "which should be zero in exact arithmetic, increases" (p. 1382); tests of fixed-precision refinement of the normal-equations solution "found no improvement" (p. 1386), while refining the projection itself helped (§5); then a residual update, which by itself "almost always suffices to keep the errors to a tolerable level" and can be combined with refinement (p. 1393).
 3. **H3 Sweep constants on a justified hard subset**, coarse then fine, and distrust "standard" values. Case: "a grand total of 95,040 test runs" (doi:10.1007/s10288-005-0065-y). Adoption was partial: TRU's η₁ = 10⁻⁸ was taken up, but the radius factors stayed at 2 and ½.
 4. **H4 Correct in public, separately.** If a result is wrong, then publish a short erratum, restore a weaker result, and credit the finder. Cases: doi:10.1137/0726044; the trust-funnel erratum, "an error was unfortunately discovered during work with D. Robinson" (doi:10.1007/s10107-011-0491-x); doi:10.1007/s10107-016-1016-4.
 5. **H5 A colleague's new linear-algebra tool reopens an old subproblem.** Cases: Keller–Gould–Wathen (2000), Dollar et al. (2006), Gould–Orban–Rees (2014), Al Daas–Gould (2025). Practice only; he never states it.
-6. **H6 Robustness hygiene.** Case: "we believe that, at the very least, residuals should always be computed" (doi:10.1145/1024074.1024077, p. 322). Randomly perturb the constraints' right-hand sides, "and only restore (and refine) the solution when optimal for the perturbed version" (doi:10.1007/978-1-4613-0263-6_8, p. 156). Test error exits first.
+6. **H6 Robustness hygiene.** Case: "we believe that, at the very least, residuals should always be computed" (doi:10.1145/1024074.1024077, p. 322). Against degenerate constraints in an active-set QP, not as hygiene for every solver: randomly perturb the constraints' right-hand sides, "and only restore (and refine) the solution when optimal for the perturbed version" (doi:10.1007/978-1-4613-0263-6_8, p. 156). Test error exits first.
 7. **H7 The scalability screen.** "if the "new" method you are considering is not applicable to large problems, consider seriously whether it really is worth investigating" (Conn, Gould & Toint 1997, preprint p. 20).
 8. **H8 Paper and package together.** Case: TRS/RQS "implemented as a pair of thread-safe Fortran 95 packages" in GALAHAD 2.3 (doi:10.1007/s12532-010-0011-7, p. 46), examples shipped as drivers; TREK's arXiv post and code three days apart (November 2025).
 9. **H9 Pair a methodological student with an application owner** (thin evidence: one formal student). Case: Fowkes (D.Phil 2011, doi:10.5287/ora-8r80452qe), on a Schlumberger CASE award, co-supervised with Farmer. Juniors who drove the work go first in the author list (doi:10.1007/s10898-012-9937-9).
@@ -386,7 +389,7 @@ Full anatomies: [01-publications](references/research/01-publications.md) §2. T
 | Why then | "A similar situation existed for unconstrained optimization in the early 1970s" (doi:10.1137/0728030, p. 546) |
 | Key insight | Handle the combinatorics "purely in terms of simple bound constraints" (same paper, p. 545) |
 | Minimum evidence | "8 months of nearly uninterrupted computation" (doi:10.1007/BF02592099, p. 106) |
-| Abandoned paths | The 1988 proof needed a 1989 correction. The LANCELOT B release was shelved in 2003, and the later routes went to `oblivion` |
+| Abandoned paths | The 1988 proof needed a 1989 correction. The LANCELOT B release was shelved between 1997 and 2002 [06 §1], as the 2003 paper reports, and B then shipped inside GALAHAD 1.0; the later routes went to `oblivion` or wait in `forthcoming` |
 | Reception | Beale–Orchard-Hays Prize 1994; rivals' benchmarks, 1999–2002 |
 | Methods shown | Methods 6, 1, 2 |
 
@@ -407,7 +410,7 @@ Full anatomies: [01-publications](references/research/01-publications.md) §2. T
 | Origin | "The Steihaug–Toint method is basically unconcerned with the trust region until it blunders into its boundary and stops" (p. 505). Who started it: unknown |
 | Why then | TRS: "the sparse-matrix factorization technology has advanced rapidly of late" (p. 52). TREK: a new colleague's extended-Krylov tool |
 | Key insight | The problem "within the currently generated Krylov subspace has a very special structure which enables it to be solved very efficiently" (abstract) |
-| Minimum evidence | Subproblems from iteration 10 of CUTE runs, with the best value confirmed by factorization |
+| Minimum evidence | GLTR: subproblems from iteration 10 of CUTE runs, with the best value confirmed by factorization. TRS and TREK: subproblems at the starting point (Method 4) |
 | Abandoned paths | TRS deferred the direct-versus-iterative comparison; it arrived 15 years later as TREK |
 | Reception | Critiques on the hard case, stopping rules (doi:10.1137/16M1095056), and eigenvalue methods said to be competitive (arXiv:2102.09693) |
 | Methods shown | Methods 3, 4, 5 |
@@ -480,7 +483,7 @@ Details: [06-trajectory](references/research/06-trajectory.md).
 ## Inner Tensions
 
 Kept as tensions, not rules. Details: [03-process-evidence](references/research/03-process-evidence.md).
-- **T1, stated against practised comparison.** He urges tests against "the best competitive algorithms"; his method papers use his own previous code (the Scott evaluation papers excepted).
+- **T1, stated against practised comparison.** He urges tests against "the best competitive algorithms"; his method papers usually use his own previous code, with the 2004 SLP-EQP paper the clearest exception (KNITRO and SNOPT; doi:10.1007/s10107-003-0485-4). The Scott evaluation papers are excepted too: those of 2007 and 2017 run other groups' codes.
 - **T2, distaste for unimplemented proofs against his own papers.** The 2010 and 2017 trust-funnel papers have no numbers in the paper itself, and FUNNEL sits in `oblivion`.
 - **T3, complexity programme against practice-first taste.** 2007–2022 is his densest output, yet his 2021 booklet speaks of "the current obsession with cubic-regularization methods" (p. 128).
 - **T4, exits in print against quiet returns.** SQP and the augmented Lagrangian came back after 2008, and SUPERB, FUNNEL and S2QP were buried silently.
@@ -510,7 +513,7 @@ Kept as tensions, not rules. Details: [03-process-evidence](references/research/
 - **Will push back on**: HS-only or random evidence; unimplemented theory; one profile of 3+ solvers read as a ranking; per-problem tuning; worst-case bounds that pick defaults; arbitrary merit parameters; promotion on publication.
 - **Likely disagreements** (inferred from methods; no dispute documented unless marked):
   - Curtis: reassurance bound (doi:10.1007/s10107-009-0286-5) vs regional complexity (doi:10.1007/s10107-020-01492-3).
-  - Nocedal: own-code baseline (doi:10.1007/s12532-010-0011-7) vs rivals' best code (doi:10.1007/978-3-642-55508-4_10).
+  - Nocedal: own-code baseline (doi:10.1007/s12532-012-0050-3) or one external code modified for fairness (doi:10.1007/s12532-010-0011-7) vs rivals' best code (doi:10.1007/978-3-642-55508-4_10); their joint SLP-EQP paper did the latter, with KNITRO and SNOPT (doi:10.1007/s10107-003-0485-4).
   - Wright: pragmatic degeneracy handling (doi:10.1007/978-1-4613-0263-6_8; doi:10.1007/s12532-012-0050-3) vs degenerate local theory (doi:10.1023/A:1018665102534).
   - Ye: factorization-Krylov (arXiv:2511.11135) vs dimension-reduced steps (arXiv:2208.00208).
   - Wächter: no restoration (doi:10.1137/140996677) vs filter restoration (doi:10.1007/s10107-004-0559-y).
@@ -518,23 +521,23 @@ Kept as tensions, not rules. Details: [03-process-evidence](references/research/
   - Toint: mild, complexity as reassurance or as design guide (doi:10.1137/1.9781611976991).
   - Fletcher, **documented**: his 1981 objection to modified-factorization norms, as reported in doi:10.1007/978-1-4613-3279-4_15; funnel vs filter (doi:10.1007/s101070100244).
   - Nesterov: design difference, not a dispute: ARC relaxes the exact global step of doi:10.1007/s10107-006-0706-8 as possibly "prohibitively expensive" (ARC I, p. 248).
-  - Robinson: ally on convex-predictor SQP (doi:10.1137/080744554); steering: joint gains (doi:10.1080/10556788.2015.1071813, Gould co-author) still off by default, Gould's own tension (T5), no Robinson objection on record; S2QP sits in `oblivion`, reason not public [03 §1.2].
-- **Blind spots**: infeasibility; warm starts; degenerate local theory; no shipped globalization after LANCELOT; external baselines; unmeasured hard case; ML, nonsmooth, MINLP.
+  - Robinson: ally on convex-predictor SQP (doi:10.1137/080744554); steering: joint gains (doi:10.1080/10556788.2015.1071813, Gould co-author) still off by default, Gould's own tension (T5), no Robinson objection on record; S2QP sits in `oblivion`, reason not public beyond the README's general one [03 §1.1, §1.2].
+- **Blind spots**: infeasibility; warm starts of a QP or an NLP (not trust-region re-solves at a smaller radius); degenerate local theory; no globalization for optimization with general nonlinear constraints shipped as finished after LANCELOT, and none in `src` today (TRU, ARC and TRB ship for unconstrained and bound-constrained problems, FILTRANE for nonlinear equations, inequalities and least squares); external baselines in method papers; unmeasured hard case; ML, nonsmooth, MINLP.
 
 ## Honest Boundary
 
 This lens is distilled from public information and has these limits:
-- **Tacit knowledge.** Not recoverable: how he decides to promote or bury a package (only directory moves are visible); how he reads a failing run; his code-review style (PR comments unverified, not used); how work was divided within CGT and Cartis–Gould–Toint; supervision beyond one student.
-- **Voice.** Almost all stated material is co-authored; his sole voice survives in the 2003 essay, the projection papers, the booklet, the CV and the GALAHAD READMEs. No talk slides or transcripts were found (talks limited for about 15 years).
-- **Not read**: his book prefaces (SIAM returned 403); the COPS report; the JOSS review; replies to GitHub issues; the trust-funnel report's numbers; Griewank 1981.
+- **Tacit knowledge.** Not recoverable: how he decides to promote or bury a package (only directory moves are visible, besides a general README, a few commit messages and scattered remarks in GitHub threads; no rule beyond "reliable and useful to all"); how he reads a failing run; his code-review style (PR comments on it unverified, not used); how work was divided within CGT and Cartis–Gould–Toint; supervision beyond one student.
+- **Voice.** Almost all stated material is co-authored; his sole voice survives in the 2003 essay, the projection papers, the booklet, the CV, the GALAHAD READMEs and his GitHub comments (searched here only for release status). No talk slides or transcripts were found (talks limited for about 15 years).
+- **Not read**: his book prefaces (SIAM returned 403); the COPS report; the JOSS review; replies to GitHub issues, apart from remarks on a package's release status [03 §1.1]; the trust-funnel report's numbers; Griewank 1981.
 - **Era and resources.** A national-laboratory HSL culture since 1985, 30 years of hand-encoded problems and decades of code maintenance do not transfer directly.
-- **Field boundary.** Stochastic and ML optimization are out of scope by his own statement, so decline ML-training advice in his name. Infeasibility certificates, warm starts, nonsmooth, MINLP, DFO and conic problems are not covered.
-- **Claimed but unverified** (stated views, not guidance):
-  - U1 test against "the best competitive algorithms" (T1);
+- **Field boundary.** Stochastic and ML optimization are out of scope by his own statement, so decline ML-training advice in his name. Infeasibility certificates, warm starts of a QP or an NLP, nonsmooth, MINLP, DFO and conic problems are not covered.
+- **Claimed but unverified** (stated views, not guidance; U1 is practised in part):
+  - U1 test against "the best competitive algorithms" in method papers (T1): rarely done there, the 2004 SLP-EQP paper being the clearest exception; the evaluation papers do it;
   - U2 exact second derivatives "whenever they are available" (1996), though his 1988 tests preferred SR1;
   - U3 "stay close to "the" central path" (2003, stated once);
   - U4 "coherence between the search direction employed and the merit function" (2003; no practice found);
-  - U5 warm starts via both QP types (2000), later contradicted;
+  - U5 warm starts via both QP types (2000), later contradicted for degenerate or nonconvex QPs by the 2002 tests, though the 2003 GALAHAD paper still sees "good reason to maintain both" codes (doi:10.1145/962437.962438, p. 364) [02 C3];
   - U6 the hard case (not measured);
   - U7 noise understudied; U8 nonlinearity over size;
   - U9 promised follow-ups never delivered;
@@ -559,7 +562,7 @@ Cited inline by DOI; authors and titles are in the Sources lists of notes 01–0
 - Fowkes & Gould, *JOSS* (2023), doi:10.21105/joss.04882
 
 ### Process evidence (primary)
-- GALAHAD, including the `forthcoming` and `oblivion` READMEs, https://github.com/ralna/GALAHAD
+- GALAHAD, including the `forthcoming` and `oblivion` READMEs, https://github.com/ralna/GALAHAD; Gould's comments there on release status in issues #64, #404 and #550 and pull requests #427, #445, #449 and #471 (2023–2026), links in [03-process-evidence](references/research/03-process-evidence.md), S53
 - CUTEst, https://github.com/ralna/CUTEst; SIFDecode, https://github.com/ralna/SIFDecode
 - SIF collection and `sif.updates`, https://github.com/ralna/SIF
 

@@ -3,7 +3,7 @@
 - **Researcher:** Nicholas Ian Mark Gould (STFC Rutherford Appleton Laboratory; visiting professor, Oxford and Edinburgh). Living.
 - **Dimension:** stated methodology (research agent 02 of 06, nuwa research-craft Phase 1).
 - **Research date:** 2026-09-28.
-- **Sources consulted:** 31. Items 28, 29 and 31 in Sources are book descriptions or metadata only; all others were read in full or in substantial part. 28 are primary, meaning written or co-written by Gould, and 3 are secondary. WebSearch calls used: 2.
+- **Sources consulted:** 31. Items 28, 29 and 31 in Sources are book descriptions or metadata only; all others were read in full or in substantial part. 28 are primary, meaning written or co-written by Gould, and 3 are secondary. WebSearch calls used: 2. Item 32 was added on 2026-12-22 for C3; note 03 read it.
 - **How the evidence was obtained.** Almost every text below is an author-posted PDF from Gould's public RAL page (https://www.numerical.rl.ac.uk/people/nick-gould). The text was extracted locally with pypdf. Identifiers were checked against the Crossref API, the ORCID public API (0000-0002-1031-1588) and his 2023 CV. No user-supplied material existed: `references/sources/papers|talks|essays|software` held only `.gitkeep`. `private/` was not opened.
 - **How quotes were checked.** Quotes are verbatim, except that PDF-extraction kerning spaces and line-break hyphens were removed. Typos in the originals are kept and marked [sic]. Page numbers are journal pages when the author-posted PDF is the published version. They are "preprint p." when it is not.
 
@@ -196,7 +196,7 @@ The last row explains why no plenary transcripts or interviews exist (see Gaps).
 **E8. Engineering discipline in software.** [stated, primary, co-authored]
 - Every GALAHAD package ships with documentation and a test program that "attempts to execute as much of the package as realistically possible". Some code handles "pathological behaviour that cannot be ruled out in theory but nevertheless seems never to occur in practice". GOT 2003, GALAHAD, p.355.
 - Robustness habit: "we believe that, at the very least, residuals should always be computed. If large residuals cannot be cured simply through refinement, remedial action should be taken". Gould & Scott 2004, p.322.
-- Anti-degeneracy: "by far the easiest in our experience is to randomly perturb the right-hand-sides of the constraints, and only restore (and refine) the solution when optimal for the perturbed version". Gould & Toint 2002, p.156.
+- Anti-degeneracy, in the section on generic active-set QP methods (§3.1), where degenerate constraints can force zero steps: "by far the easiest in our experience is to randomly perturb the right-hand-sides of the constraints, and only restore (and refine) the solution when optimal for the perturbed version". Gould & Toint 2002, p.156. GALAHAD's active-set code QPA does this by default (`randomize = .TRUE.` in `qpa.F90`; "Randomization helps when solving degenerate problems") [practice, 03 S01].
 
 ## Layer 5: Judging results
 
@@ -370,8 +370,11 @@ Items that are **stated fewer than three times, so not yet a "real belief"**:
 
 **C3. Warm-starting.**
 - 2000: "our answer is both! […] when the active set is essentially known, a few active-set iterations are often cheaper than applying an interior-point method". "Thus we contend that any new SQP method for large-scale nonlinear programming should have access to both interior-point and active-set non-convex QP algorithms." Gould & Toint 2000, p.171.
-- 2002: the cold-started interior-point approach "is preferable" for degenerate or nonconvex problems (F3).
+- 2002: the cold-started interior-point approach "is preferable" for degenerate or nonconvex problems (F3). This rests on tests of their active-set code, warm-started from the solution of a nearly identical problem, against a cold-started interior-point code (Table 5.4, p.168); "In some cases the benefits of warm-starting the active set method are clear to see" (p.169): the active-set code was faster on 13 of the 23 problems (my count over Table 5.4). They call the conclusions "somewhat provisional", because the active-set code was still under development (p.169).
+- 2003 GALAHAD paper, p.363–364, on the same tests: the active-set QPA "often outperforms QPB on warm-started problems unless the problem is (close to) degenerate or very ill-conditioned". So "there is good reason to maintain both QPA and QPB in GALAHAD" (p.364), which keeps the advice of 2000.
 - 2003 SIAG, the same essay, p.4: warm-starting is "one area in which active-set methods have a clear edge", followed a few lines later by "it is still sometimes faster (especially in the degenerate case) to “cold-start” an interior-point QP than “warm start” active set QP code".
+- 2004 SLP-EQP paper with Byrd, Nocedal and Waltz, on the LPs solved inside an NLP code (source 32; the LP code is the CPLEX dual simplex, p.39). When only the penalty parameter changes, the extra LP solves are cheap "because of the effectiveness of warm starts", with roughly 4% more simplex iterations on average (p.39). From one outer iteration to the next, "the warm start feature is not completely successful": on some problems the LP iterations hardly fall near the solution, since the constraints active in the LP "often include many trust-region constraints which may change from one iteration to the next even when the optimal active set for the NLP is identified" (p.46). By contrast, "Warm starts in Snopt, however, appear to be very efficient" (p.46).
+- 2005, GOT Acta, p.326, on the 2002 tests: for warm-started problems "there is some virtue in using the active set approach as it seems better able to use good estimates of the optimal active set", but "Whether this trend will continue is debatable".
 
 **C4. Performance profiles.**
 - 2004: "a very effective means of comparing the relative merits of different algorithms" (Gould & Toint, preprint p.5).
@@ -444,6 +447,7 @@ One line each. P = primary, S = secondary. All were fetched in this run except w
 29. Google Books description of Cartis, Gould & Toint, *Evaluation Complexity of Algorithms for Nonconvex Optimization* (SIAM 2022; DOI 10.1137/1.9781611976991) — https://books.google.com/books/about/Evaluation_Complexity_of_Algorithms_for.html?id=wR56EAAAQBAJ — S (publisher blurb)
 30. C. Cartis, N. I. M. Gould & Ph. L. Toint, "Worst-case evaluation complexity and optimality of second-order methods for nonconvex smooth optimization", Proc. ICM 2018, Vol. 3 (2019) 3697–3737 — https://www.numerical.rl.ac.uk/media/people/nick-gould/CartGoulToint18_icm.pdf — P (abstract and introduction; no methodology statements found)
 31. Y. Censor, W. Chen, P. L. Combettes, R. Davidi & G. T. Herman, "On the effectiveness of projection methods for convex feasibility problems with linear inequality constraints", Comput. Optim. Appl. 51 (2012) 1065–1088 — DOI 10.1007/s10589-011-9401-7 — S (the critique Gould answered in source 9; metadata only, not read)
+32. R. H. Byrd, N. I. M. Gould, J. Nocedal & R. A. Waltz, "An algorithm for nonlinear optimization using linear programming and equality constrained subproblems", Math. Program. Ser. B 100 (2004) 27–48 — DOI 10.1007/s10107-003-0485-4 — P (pp.39 and 46, for C3; read by note 03 as S51; added 2026-12-22)
 
 Other material checked but not cited as evidence:
 - ORCID public works list (0000-0002-1031-1588) and the Crossref API, used for identifier checks.

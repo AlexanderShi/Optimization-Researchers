@@ -143,7 +143,7 @@ Each turn gives the trigger, his stated reason (when there is one), the timing, 
 
 - **Trigger (practice)**: Daniel P. Robinson, then at the Oxford Mathematical Institute (affiliation on the 2010 paper), and EPSRC grants EP/E053351/1 and EP/F005369/1, the second with Gould as PI, "Algorithms for Large-Scale Nonlinearly Constrained Optimization", 2007–10 (CV p.3) [T24 p.2049 footnotes; T02, primary].
 - **How the 2003 obstacle was handled (stated)**: "One novel difference, however, is that we never require the global minimizer of a general indefinite quadratic program (QP). This is accomplished by computing trial steps as the sum of two well-defined steps." The predictor step "is the unique solution to a strictly convex QP" (SQP Part II, p.2049 [T24]) [stated, primary]. [inferred] This answers the 2003 complaint that the nonconvex QP cost dominates SQP.
-- **Outcome**: papers in 2010–2015, first with Robinson, then with Loh and Robinson: "A Filter Method with Unified Step Computation for Nonlinear Optimization", *SIOPT* 24 (2014), 10.1137/130920599, and "A Nonmonotone Filter SQP Method: Local Convergence and Numerical Results", *SIOPT* 25 (2015), 10.1137/140996677. The Fortran filter-SQP (FiSQP, translated 2014) is still in `src/forthcoming` in 2026 [T13, practice]. So SQP returned **as papers but not as a released solver**.
+- **Outcome**: papers in 2010–2015, first with Robinson, then with Loh and Robinson: "A Filter Method with Unified Step Computation for Nonlinear Optimization", *SIOPT* 24 (2014), 10.1137/130920599, and "A Nonmonotone Filter SQP Method: Local Convergence and Numerical Results", *SIOPT* 25 (2015), 10.1137/140996677. The Fortran filter-SQP (FiSQP, translated 2014) is still in `src/forthcoming` in 2026, after a spell in `src` that ended in March 2022 (03 §1.1) [T13, practice]. So SQP returned **as papers but not as a released solver**.
 
 ### Turn 5 (2013–2020): grant-led excursions (materials, least squares, applications)
 
@@ -212,7 +212,7 @@ The details and quotes are in notes 01–03. This list only dates them.
 | 2003 | The announced barrier NLP solver was never released | [T13] tree, and note 03 [practice] |
 | 2011–12 | Trust-funnel erratum | 10.1007/s10107-011-0491-x [practice] |
 | 2014–17 | Complexity corrigendum, received 11 Nov 2014, accepted 31 Mar 2016: "the proof of Lemma 3.5 in that paper uses a result from an earlier paper in an incorrect way, and indeed the result of the lemma is false." 10.1007/s10107-016-1016-4 | author PDF p.1 [T34] [stated, primary] |
-| 2008 → 2026 | BARC (2008) and FiSQP (2014) still in `src/forthcoming` | [T13] |
+| 2008 → 2026 | BARC (2008) and FiSQP (2014) still in `src/forthcoming`; FiSQP stood in `src` until March 2022 (03 §1.1) | [T13] |
 | 2023 CV → 2026 | Two books "in preparation" (a solo optimization-algorithms book, and *Computational quadratic programming* with Toint). Four technical reports "in preparation", including Coulibaly–Gould–Orban (IPMs without strict complementarity), Gould–Kočvara–Robinson–Toint (enriched recursive multilevel) and Gould (linear least squares over polyhedral sets). The last two map onto a small 2009 multilevel grant (EP/G038643/1) and the later CLLS/SLLSB packages. **None found published** by Crossref/arXiv queries in this run | CV p.20 [T02]; [T08][T11] [practice] |
 | 2020–21 | Three complexity preprints without journal versions (probably absorbed into the 2022 book, see Turn 6) | [T08][T10][T11] |
 

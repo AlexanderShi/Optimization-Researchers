@@ -7,6 +7,7 @@
   - **Primary, 43**: 4 code repositories read through their full git histories and source trees (S01–S04); the JOSS review page and 2 GitHub issue pages, metadata and opening posts only (S05–S07); 31 papers or preprints read in their experimental sections or in full (S10–S39); arXiv abstract pages and the RAL staff page (S46, S48); 2 papers used through note 01 with their DOIs re-checked (S40, S41); and one critique identified but not read (S20a).
   - **Secondary, 7**: metadata-only items (S42, S43, S44), the Crossref checks (S45), the WebSearch result (S47), and notes 01 and 02 of this team (S49, S50), used only for cross-reference.
   - WebSearch calls used: 1 of 2.
+  - Added on 2026-12-22, beyond the 50, all primary: 2 papers for §3.1 (S51, S52), read in the parts named in their entries; and for §1.1 and §1.2 Gould's own comments in the GALAHAD issues and pull requests (S53), searched for remarks on a package's release status. The tier of every package was also read at each main-line commit of S01.
 - **Local corpus**: `references/sources/papers`, `talks`, `essays` and `software` held only `.gitkeep`, so there was no user-supplied material. `private/` was not opened. No transcript was found, so nothing was saved under `sources/talks/`.
 - **Method**:
   - I cloned the full histories of GALAHAD, CUTEst, SIFDecode and the SIF test-problem collection. I read the directory trees, the READMEs, the package headers (each records its release date and principal author), the test programs, the default parameter values and the commit logs.
@@ -42,7 +43,7 @@ Each item is also marked **P** (primary) or **S** (secondary).
 
 ### 1.1 A three-tier pipeline: `src/` → `forthcoming/` → `oblivion/`
 
-[practice, P, S01] The GALAHAD source tree keeps three tiers. `src/README.packages` labels each package "ok", "beta" or "alpha" and states the rules in one line each:
+[practice, P, S01] The GALAHAD source tree keeps three tiers. `src/README.packages` labels each package "ok", "beta" or "alpha" (some are "old", "dead" or "stub") and states the rules in one line each:
 - "packages that are far from ready but seem promising are in forthcoming/"
 - "expired/unfinished packages have been cast into oblivion/"
 
@@ -55,17 +56,24 @@ What actually moves between the tiers [practice, P, S01, git history]:
   - LPB, a new package on 2018-08-26;
   - TRB, "officially released" on 2021-08-01;
   - UGO, BGO, DGO and LHS, moved together on 2022-03-07;
+  - SSLS, the linear solver that EXPO relies on, on 2025-07-27 (commit 96f0e0a5);
   - TREK, which went from an "alpha" forthcoming package (2025-05-27) to `src/trek` on 2025-11-17.
+- **Moved out of `src`** (read on 2026-12-22 from the directory listings at all 1,985 main-line commits up to HEAD afa13a5):
+  - to `oblivion`: TRIMSQP and QPS on 2021-05-03 (commit 4abe5710, whose message does not mention them); CQPS and QTRANS on 2021-05-14 (26950c7d, likewise silent); CPU_TIME on 2022-10-31 ("ancient cpu_time module removed", 54a99dec); SCALING on 2023-08-09 (below); METIS on 2025-03-21 ("remove metis package, and adjust to use nodend throughout instead", a1c10214);
+  - to `forthcoming`: PDQP on 2021-05-14 (26950c7d); FiSQP on 2022-03-08 ("fisqp moved back to forthcoming", 6c61889a);
+  - to `forthcoming` and back: CLLS, moved out by Montoison (d75da0f2, written 2023-01-12, committed 2023-06-22) and returned by Gould (20429c6a, written 2023-07-01, committed 2023-08-31); BNLS, moved out by Montoison on 2025-08-02 (17be48dd) and returned with GALAHAD 5.5 on 2026-06-12 (b6a26057).
+
+  TRIMSQP and FiSQP are solvers for general nonlinear constraints (§1.2). Both stood in `src` from the first import (2018-02-04, commit 957fe5d5) and in the five releases of 2018, v3.0.0 to v3.1.0. `README.packages` labelled them "old" and "alpha" throughout, never "ok".
 - **Still waiting in `forthcoming`**, with the dates in their own headers:
   - BARC, adaptive cubic regularization with bounds, "originally released GALAHAD Version 2.2. February 7th 2008";
-  - PDQP, "development started August 21st 2009";
+  - PDQP, "development started August 21st 2009" (in `src` until May 2021);
   - TRAL, trust-region augmented Lagrangian, 2012;
   - TRACE, 2014;
-  - FiSQP, 2014;
+  - FiSQP, 2014 (in `src` until March 2022);
   - COLT, 2023;
   - EPF/EXPO, 2024–25;
   - QPF, 2024.
-- **In `oblivion`**: 27 directories. 22 are solvers and 5 are utilities (QPS, QTRANS and SCALING for QP data scaling and shifting; CPU_TIME; a METIS copy). The 22 solvers include:
+- **In `oblivion`**: 27 directories. 22 are solvers and 5 are utilities (QPS, QTRANS and SCALING for QP data scaling and shifting; CPU_TIME; a METIS copy). SCALING went there on 2023-08-09, when it was superseded: "replaced calls to obsolete package scaling by scale", "move scaling to oblivion" (commit 7beef6b2). The 22 solvers include:
   - 8 directories of general-NLP solvers, covering 7 designs (§1.2);
   - the nonlinear least-squares code NLLSRT;
   - trust-region and subspace methods: TR1, TR2, TR2A, GSM, ISM, ERMO, TRTN;
@@ -73,13 +81,24 @@ What actually moves between the tiers [practice, P, S01, git history]:
   - the projection code LCF (§4.1);
   - AGD (§1.3).
 
-Caveat [practice, P]: `README.packages` is partly stale. Its `forthcoming` list still includes LPB and TRB, which now live in `src/`. The "alpha" and "beta" labels quoted in §1.2 come from that file.
+Caveat [practice, P]: `README.packages` is partly stale. Its `forthcoming` list still includes LPB and TRB, which now live in `src/`. The "alpha" and "beta" labels quoted in §1.2 come from that file. The "beta" for EXPO is Montoison's entry of 2026-08-18 (commit 9bcbb71b); Gould's own words put EXPO lower (next paragraph).
 
-[inferred] "Released" in a package header means "put in the repository with a version number", not "recommended". A package can be "released" and sit in `forthcoming` for 18 years (BARC). The directory tree, not the paper, says what Gould actually trusts.
+**What a package still lacks, in his own words** [stated, sole, P, S53: his comments in GALAHAD issues and pull requests]:
+- CLLS, 2023-01-12 (issue #64): "it is work in progress and not close to being ready for public use"; "Really it should be in the forthcoming directory".
+- CCQP, 2025-04-25 (issue #404): "I am not even sure why ccqp is amongst the supported packages"; it is "still very much in beta (no docs, etc)". It was still in `src` at HEAD afa13a5.
+- EXPO:
+  - 2025-07-12 (pull request #427): "There is a huge amount still to do, so I would not suggest we make this widely available"; "there is no C, Python, Julia, Matlab, docs or anything else useful at the moment".
+  - 2025-07-28 (#449): "expo will remain in forthcoming for a while as it is far from beta"; "I anticipate this changing a lot over the next year as we refine the algorithm".
+  - 2026-09-03 (issue #550): "this code is only alpha at the moment".
+- BNLS, 2025-08-02 (#471): "it is simply a placeholder, and should be in forthcoming"; "It will be a major task to finish this, and other things have overtaken it in my priorities". Its header now reads "originally released GALAHAD Version 5.5 April 14th 2026".
+
+[inferred] He names four gaps: documentation, interfaces to other languages, unfinished code, and an algorithm that is still changing. A working interface is not enough. On 2025-07-26 he wrote "I now have working C interfaces to expo and ssls, just tidying the docs" (#445); SSLS moved to `src` the next day and EXPO stayed. None of these comments states a rule, gives robustness on CUTEst as the test, or says why a package was promoted.
+
+[inferred] "Released" in a package header means "put in the repository with a version number", not "recommended". A package can be "released" and sit in `forthcoming` for 18 years (BARC). The directory tree, not the paper, says what Gould actually trusts. The tree can lag behind him, though: CLLS, CCQP and BNLS stood in `src` while he called them unfinished.
 
 ### 1.2 The fate of every general-constrained NLP solver he started (answers the gap left by note 01)
 
-Since LANCELOT (1992), `lancelot` is still the only package in `src/` for general nonlinearly constrained optimization. FILTRANE covers nonlinear least squares and feasibility, not optimization [practice, P, S01 README.packages]. Every successor attempt that the tree records is in `forthcoming` or `oblivion`:
+At HEAD afa13a5, `lancelot` (LANCELOT, 1992) is the only package in `src/` for general nonlinearly constrained optimization. TRIMSQP and FiSQP stood beside it until 2021 and 2022, labelled "old" and "alpha" (§1.1). FILTRANE (principal author Toint, "originally released with GALAHAD Version 1.4" in June 2003) covers nonlinear least squares and feasibility, that is "general sets of nonlinear equations and/or inequalities" (S37, abstract), not optimization [practice, P, S01 README.packages and package header]. For problems without general constraints, later solvers did reach `src/`: TRU ("a trust-region algorithm for unconstrained optimization", 2008), ARC (cubic regularization "for unconstrained optimization", 2011) and TRB ("a trust-region algorithm for bound-constrained optimization", in `src/` since 2021, §1.1) [practice, P, S01 package headers]. Every successor attempt for general constraints that the tree records is now in `forthcoming` or `oblivion`:
 
 | Package (tier) | What it is (header text) | Dates in header / git | Linked papers | Fate |
 |---|---|---|---|---|
@@ -89,18 +108,18 @@ Since LANCELOT (1992), `lancelot` is still the only package in `src/` for genera
 | FUNNEL, FUNNEL_EQUALITY (oblivion, "alpha") | "FUNNEL, a trust-funnel method for nonlinear optimization" | "originally released GALAHAD Version 2.1, October 17th 2007 for equalities"; "version for inequalities GALAHAD Version 2.6, July 13th 2013" | Gould & Toint, *Math. Program.* 122 (2010) 155–196, 10.1007/s10107-008-0244-7; erratum 10.1007/s10107-011-0491-x; Curtis–Gould–Robinson–Toint, *Math. Program.* 161 (2017) 73–134, 10.1007/s10107-016-1003-9 | Oblivion |
 | S2QP (oblivion, "beta") | "trust-region SQP for NLP"; module header "Author: Daniel Robinson" | present at the 2018 svn import | Gould & Robinson, *SIOPT* 20 (2010) 2023–2048, 10.1137/080744542, and 2049–2079, 10.1137/080744554 | Oblivion. The 2010a paper had promised "(4) provide numerical experiments with our evolving GALAHAD package S2QP" (p.2046–2047) [stated, P, S14] |
 | SQP (oblivion, "alpha") | "SQP without any globalization" | present at the 2018 import | — | Oblivion |
-| TRIMSQP (oblivion) | "trimSQP: a trust-region SQP method … in which descent is imposed explicitely as an additional constraint" [sic]; "Author: Nick Gould and Daniel Robinson" | — | — | Oblivion |
+| TRIMSQP (oblivion, "old") | "trimSQP: a trust-region SQP method … in which descent is imposed explicitely as an additional constraint" [sic]; "Author: Nick Gould and Daniel Robinson" | "GALAHAD 2.1 - 22/03/2007" in the header of the 2018 import; in `src/` from that import to 2021-05-03 (commit 4abe5710) | — | Oblivion, after at least three years in `src/` |
 | TRAL (forthcoming, "alpha") | "TRAL, a trust-region augmented Lagrangian algorithm" | released 2.5, June 25th 2012 | — | Waiting |
-| FiSQP (forthcoming, "alpha") | "FiSQP, a Filter SQP method"; "originally written in Matlab by Yueling Loh and Daniel P. Robinson"; "initial Fortran translation … November 23th 2014" [sic] | 2014, header revised 2025 | Gould–Loh–Robinson, *SIOPT* 24 (2014) 175–209, 10.1137/130920599; *SIOPT* 25 (2015) 1885–1911, 10.1137/140996677 | Waiting |
+| FiSQP (forthcoming, "alpha") | "FiSQP, a Filter SQP method"; "originally written in Matlab by Yueling Loh and Daniel P. Robinson"; "initial Fortran translation … November 23th 2014" [sic] | 2014, header revised 2025; in `src/` from the 2018 import to 2022-03-08, then "moved back to forthcoming" (commit 6c61889a) | Gould–Loh–Robinson, *SIOPT* 24 (2014) 175–209, 10.1137/130920599; *SIOPT* 25 (2015) 1885–1911, 10.1137/140996677 | Waiting, after at least four years in `src/` |
 | COLT (forthcoming) | "COLT: Constrained Optimization via Least-squares Targets"; Farmer, Fowkes, Gould | "initial version, GALAHAD Version 4.2, October 13th 2023" | none found | Waiting |
-| EPF → EXPO (forthcoming, "beta") | "EXPO, an EXponential Penalty function algorithm" | "originally released as EPF, GALAHAD Version 5.1. May 9th 2024"; "renamed EXPO, GALAHAD Version 5.3. June 15th 2025" | none found | Waiting |
+| EPF → EXPO (forthcoming, "beta"; in Gould's words "only alpha at the moment", September 2026, §1.1) | "EXPO, an EXponential Penalty function algorithm" | "originally released as EPF, GALAHAD Version 5.1. May 9th 2024"; "renamed EXPO, GALAHAD Version 5.3. June 15th 2025" | none found | Waiting |
 | QPF (forthcoming) | "QPF, a quadratic penalty/augmented Lagrangian function algorithm" | released 5.1, October 28th 2024 | none found | Waiting |
 
 Sources: headers of the `.F90` files at HEAD afa13a5e (2026-09-26), `src/README.packages`, and git history [practice, P, S01].
 
 Readings [inferred]:
-- (a) After the 2003 abandonment of LANCELOT B and SQP (01 §1.7), he and his collaborators started **twelve** further general-NLP packages over 21 years. They cover at least ten distinct designs: barrier, l_p-penalty SQP, filter active-set, trust funnel, second-derivative SQP, filter SQP, trust-region augmented Lagrangian, least-squares targets, exponential penalty and quadratic penalty. There is also an unglobalized SQP and a descent-constrained trust-region SQP. None displaced LANCELOT in `src/`.
-- (b) Papers were published for several of these (trust funnel, S2QP, filter SQP) while the code stayed below release grade. So **publication was not his threshold for release; robustness on CUTEst was** (compare §1.4).
+- (a) After the 2003 abandonment of SQP, and of LANCELOT B between 1997 and 2002 (01 §1.7, 06 §1), he and his collaborators started **twelve** further general-NLP packages over 21 years. They cover at least ten distinct designs: barrier, l_p-penalty SQP, filter active-set, trust funnel, second-derivative SQP, filter SQP, trust-region augmented Lagrangian, least-squares targets, exponential penalty and quadratic penalty. There is also an unglobalized SQP and a descent-constrained trust-region SQP. None displaced LANCELOT in `src/`.
+- (b) Papers were published for several of these (trust funnel, S2QP, filter SQP) while the code stayed below release grade. So **publication was not his threshold for release; robustness on CUTEst was** (compare §1.4). His own comments name other gaps and not this one (§1.1), so the CUTEst half rests on practice alone.
 - (c) Not one of these attempts is described in a paper as abandoned. The abandonments are recorded only by the directory move and the README. The practice is candid in code and silent in print, with the 2003 SIAG essay as the exception.
 
 ### 1.3 `oblivion` is also a sandbox and a comparison bench
@@ -225,10 +244,11 @@ Readings [inferred]:
 | Gould & Scott, *ACM TOMS* 43(4) Art. 36 (2017), 10.1145/3014057 [S22] | Direct solvers, preconditioners and Krylov codes from several groups | When a competitor's research code was unusable at scale, they rebuilt it: the BA-GMRES codes "employ automatic arrays … and they contain "stop" statements … As a result, we implemented a modified version of BA-GMRES. This also allowed us to use the stopping criteria C1 and C2 for consistency" (PDF p.17). When a code had no usable interface, it was tried on single problems and left out of the main comparison with the reason given: SYM-ILDL "offers no procedure to take that data and use it as a preconditioner … we were restricted to running individual problems one at a time" (PDF p.13) [practice, P] |
 | Gould 2008 [S19] and Gould 2012 [S20] (sole author) | Four, then six, projection variants against GALAHAD's own interior-point code LSQP | Built a full module (LCF) for the evaluation. Critics' methods were added to the same module in 2012 (§4.5) |
 
-**Regime B: method papers.** He compares the new idea against his own previous generation, or against a baseline modified to be fair. In the 2010s he also used deliberate self-built counterparts.
+**Regime B: method papers.** He compares the new idea against his own previous generation, or against a baseline modified to be fair. In the 2010s he also used deliberate self-built counterparts. A few of these papers also run codes from outside his own group (last column).
 
 | Paper | New method | Baseline(s) | External code? |
 |---|---|---|---|
+| Gould & Reid, *Math. Program.* 45 (1989) 475–501, 10.1007/BF01589115 [S52] | Three crash procedures for LP | One another; and, for the number of infeasibilities only, the crash algorithm of MINOS, on 5 of the 13 Harwell problems (p.490) and most of the Netlib ones (p.493). Theirs "show better performance than the simple crash algorithm in Minos on most (but not all) of our test problems" (p.499–500) | yes, one; M. Saunders supplied the MINOS data (p.500) |
 | GLTR, *SIOPT* 9 (1999) 504–525, 10.1137/S1052623497322735 [S27] | GLTR (HSL_VF05) | Steihaug–Toint, inside the same trust-region code | no |
 | Gould & Nocedal, in *High Performance Algorithms and Software in Nonlinear Optimization*, Applied Optimization, Kluwer (1998) 225–241, 10.1007/978-1-4613-3279-4_15 [S29] | Modified absolute-value norm (HSL_VF06) | ℓ2 norm and modified-Cholesky norm in the same code | no |
 | Gould, Robinson & Thorne, *Math. Program. Comput.* 2 (2010) 21–57, 10.1007/s12532-010-0011-7 [S10] | TRS, RQS | MINPACK-2 `dgqt`: "we slightly modified this software to record and print required details, and to allow consistent stopping rules" (p.47) | yes, one, modified for fairness |
@@ -237,13 +257,14 @@ Readings [inferred]:
 | Gould, Loh & Robinson, *SIOPT* 25 (2015) 1885–1911, 10.1137/140996677 [S13] | FiSQO (Matlab) | Their own PenSQO. "We comment up front that we do not compare FiSQO to methods that use a feasibility restoration phase" (p.1903). Three reasons follow: formulations differ; restoration phases carry heuristics; and avoiding restoration is the paper's point. Then: "Since we have complete control over both algorithms, we are able to isolate any aspect of interest (e.g., the influence of b-pairs), design and perform revealing numerical tests, and confidently present the numerical results." (p.1903) | no (Cplex only as subproblem solver) |
 | Curtis, Gould, Jiang & Robinson, *OMS* 31 (2016) 157–186, 10.1080/10556788.2015.1071813 [S12] | Adaptive AL with steering | Basic AL in the same Matlab code, and LANCELOT with and without steering: "Our only modification to Lancelot was to incorporate a basic form of steering … In this manner, we were also able to isolate the effect that steering had on numerical performance" (online PDF p.11) | no |
 | Gould, Leyffer & Toint, *SIOPT* 15 (2004) 17–38, 10.1137/S1052623403422637 [S34]; Gould, Sainvitu & Toint, *SIOPT* 16 (2005) 341–357, 10.1137/040603851 [S35] | Multidimensional filter; filter trust region | LANCELOT B (both papers); NITSOL (2004). Taken from the codes named in the numerical sections, which were not read in detail | NITSOL only |
+| Byrd, Gould, Nocedal & Waltz, *Math. Program.* B 100 (2004) 27–48, 10.1007/s10107-003-0485-4 [S51] | SLP-EQP (SLIQUE 1.0) | KNITRO 2.1, the interior-point code of his co-authors (refs [3], [23]), and SNOPT 6.1: "we test it here on the CUTEr [1, 15] set of problems and compare it with the state-of-the-art codes Knitro [3, 23] and Snopt [11]" (p.39). All at default settings, apart from a raised superbasics limit for SNOPT and common limits and tolerance (p.40); the stopping conditions of SLIQUE and KNITRO "were constructed to be very similar to that used in Snopt" (p.40–41). 560 CUTEr problems (p.41), of which SLIQUE solved 81.4%, KNITRO 90.4% and SNOPT 81.3% (p.42); profiles and timings pp.43–46 | **yes, two** |
 | Gould, Rees & Scott, *COAP* 73 (2019) 1–35, 10.1007/s10589-019-00064-2 [S36] | Tensor-Newton | Gauss–Newton and Newton "found in our RALFit" library | no |
 | Al Daas & Gould, arXiv:2511.11135 (v1 2025, v3 2026) [S32] | TREK | TRS (2010) and GLTR (1999), "from the same library"; same compiler flags and the same MA57 factorization | no |
 
 Readings [inferred]:
-- (a) In method papers the baseline is almost always **his own earlier code, run under identical linear algebra, stopping rules and hardware**. The single external baseline (`dgqt`) was edited to match stopping rules. The stated rationale is control and isolation.
+- (a) In method papers the baseline is usually **his own earlier code, run under identical linear algebra, stopping rules and hardware**: nine of the 13 papers in the table use no code from outside his group as a baseline. External baselines are few: `dgqt` (2010) and NITSOL (2004), both edited to match stopping rules; MINOS's crash algorithm on part of the problems (1989); and KNITRO and SNOPT in the SLP-EQP paper with Byrd, Nocedal and Waltz (2004), which comes closest to his stated rule (02 E2). The stated rationale is control and isolation.
 - (b) The 2013 CQP paper argues from the literature that "insufficient numerical evidence of the above algorithms is a gross oversight" (p.118), yet it runs none of the commercial QP codes it lists. This sits against the stated rule "experience with the best competitive algorithms on the same non-trivial problems" (02 E2); see Contradictions C1.
-- (c) External comparisons do happen, but in dedicated evaluation papers, often with J. A. Scott, where the other codes' authors are brought in.
+- (c) External comparisons do happen, but, apart from the exceptions in (a), in dedicated evaluation papers, often with J. A. Scott, where the other codes' authors are brought in. An early one, the 1997 comparison of LANCELOT with MINOS, has MINOS's author Saunders as a co-author (RAL-TR-97-054; known here from the RAL publication list only, see Gaps).
 
 ### 3.2 How test sets are built: explicit, stated filters
 
@@ -269,11 +290,15 @@ Readings [inferred]:
 
 ### 3.3 How test instances are generated
 
-- **Mid-run subproblems, not start-point ones.** "Our test examples are generated by running Algorithm 6.1 on the CUTE set for 10 iterations and taking the trust-region subproblem at iteration 10 as our example. The idea here is to simulate the kind of subproblems which occur in practice, not those which result at the starting point for the algorithm, as such points frequently have special (favorable) properties." (S27 p.518) [practice + stated, P]
+- **Mid-run subproblems, not start-point ones.** "Our test examples are generated by running Algorithm 6.1 on the CUTE set for 10 iterations and taking the trust-region subproblem at iteration 10 as our example. The idea here is to simulate the kind of subproblems which occur in practice, not those which result at the starting point for the algorithm, as such points frequently have special (favorable) properties." (S27 p.518) [practice + stated, P] The test is §6.1, a comparison on isolated subproblems ("Can we get much better model values than Steihaug–Toint?"); the outer trust-region method is tested separately in §6.2 (p.518–522).
+- **Subproblems from the last iteration of a run.** The QPs of the projected-CG tests "were generated during the last iteration of the interior point method for nonlinear programming described in [9] when this method was applied to a set of test problems from the CUTE [6] collection" (S30 p.1390; its [9] is Byrd, Hribar & Nocedal, 1999). The outer method, KNITRO, is then run with and without the residual update as a separate test (p.1391–1392) [practice, P].
 - **Verify the "best" value independently.** In GLTR, "a factorization of H + λM was used to confirm that the matrix was positive semidefinite" (S27 p.518) [practice, P].
-- **Start-point data when the solver is the object** [practice, P]:
+- **Start-point data in two solver papers** [practice, P]:
   - TRS: c = ∇f(x₀) and H = ∇²f(x₀), radius 1, the same initial λ = 0 for both codes (S10 p.49).
-  - TREK: the same generation, followed by warm-started re-solves at smaller radii (S32).
+  - TREK: the same generation (v3 p.14), followed by warm-started re-solves at smaller radii, in which TRS and GLTR re-use their data as well (S32 v3 p.26).
+  - [inferred] The record is split on one kind of test, solvers compared on isolated subproblems. The 1999 paper refuses start-point data for it and says why; the 2010 and 2025 papers use them and give no reason. The 2001 paper took its instances from runs, like that of 1999.
+- **Warm starts of the LP inside an NLP code** [practice + stated, P]: tried in SLIQUE, the 2004 SLP-EQP code, with mixed results (S51 p.39, 46; 02 C3).
+- **Warm starts of a QP** [practice, P]: tested in 2002 (02 C3). In GALAHAD, QPA, BQP and BLLS accept one through `cold_start = 0`, which is not the default, and `src/warm` (2012) is "a test of the warmstart capabilities of the GALAHAD qp solver DQP" (S01). Results of that test were not looked for.
 - **Hand-made 3×3 cases for the pathological regimes**, easy, hard and "nearly hard", with every iteration printed for both codes (S10 p.47–49), and shipped as `trs_paper.F90` (§1.4) [practice, P].
 - **Contrived large problems with known solutions to test accuracy.** "The solutions to most of our test problems are not known exactly, so we illustrate how our methods work on a few (contrived) large examples, DEGDIAG, DEGTRID, DEGTRID2 and DEGTRIDL" (S11 p.138). These were added to the SIF collection by Gould (§2.1) [practice, P].
 - **Worst-case constructions checked by plotting.** The 2010 complexity paper builds one- and two-dimensional examples by Hermite interpolation and plots f and its first three derivatives: "this figure confirms the properties inherited from the construction of the function f(x), namely, that it is twice continuously differentiable and has uniformly bounded second derivatives" (Cartis, Gould & Toint, *SIOPT* 20 (2010) 2833–2852, 10.1137/090774100, p.2842) [practice, P, S25].
@@ -299,7 +324,7 @@ Readings [inferred]:
 
 - **Instrument the failure, then attack its cause.** Gould, Hribar & Nocedal, *SISC* 23 (2001) 1376–1395, 10.1137/S1064827598345667 [S30]. The paper plots, on CUTE CVXQP3, the null-space residual norm and "the cosine of the angle between the preconditioned residual g and the rows of A. Note that this cosine, which should be zero in exact arithmetic, increases and indicates that the CG iterates leave the constraint manifold Ax = b" (p.1382).
 
-  A candidate remedy that failed is reported as such: "The first is to use fixed-precision iterative refinement … This, however, will generally be unsuccessful … We have performed numerical tests and found no improvement from this strategy." (p.1386) The paper's structure is: failure example (§3), error analysis (§4), iterative refinement (§5), residual update (§6), then numerical results (§7) [practice, P].
+  A candidate remedy that failed is reported as such: "The first is to use fixed-precision iterative refinement … to attempt to improve the solution v⁺ of the normal equations (3.6). This, however, will generally be unsuccessful … We have performed numerical tests and found no improvement from this strategy." (p.1386) Only that use of refinement failed. Repeating the projection (Algorithm 5.1, p.1385) and refining the augmented-system solution in fixed precision (Algorithm 5.2, p.1386–1387: "one iterative refinement step is normally enough to provide good accuracy") both worked on the paper's example. The residual update is meant to "nearly eliminate the need to use iterative refinement" (p.1387), and the conclusion says that "updating the residual almost always suffices to keep the errors to a tolerable level" (p.1393). It ranks refinement by itself below the residual update and uses the two together: "this combined strategy is both economical and accurate" (p.1393). The paper's structure is: failure example (§3), error analysis (§4), iterative refinement (§5), residual update (§6), then numerical results (§7) [practice, P].
 - **Dissect the worst case.** The TRS paper prints the full λ trace for its worst problem ("The worst performance is for problem GROWTHLS, and in detail we see the following for TRS", p.49) [practice, P, S10].
 - **Test cheaper diagnostics, and admit their limits.** Dependent constraints are removed via an LBLᵀ factorization: "We recognize that this is not as robust as, for example, a singular-value decomposition or a rank-revealing QR factorization, but fortunately has proved remarkably reliable in our tests." (S19 p.8) [practice + stated, P]
 - **Leave the trail in the code history.** Commits such as "still on the trail of the ldlt_tpp_factor issue" (2026-08-06), "try to debug bgo actions error" (2025-11-25) and "blunder with qpat fix ... try again" (2024-06-06) [practice, P, S01].
@@ -391,7 +416,7 @@ Readings [inferred]:
 | 2010 | "provide numerical experiments with our evolving GALAHAD package S2QP" (S14 p.2047) | Small HS tests only (S15). S2QP in `oblivion` |
 | 2010 | TRS paper: "We leave a more general comparison between direct and iterative approaches … to follow-up work" and "We plan to update the relevant GALAHAD packages GLTR and GLRT to take account of this" (S10 p.52) | The direct-versus-iterative comparison appears 15 years later as TREK against TRS against GLTR (S32). Whether GLTR/GLRT were updated was not checked |
 | 2016 | Steering "re-branded as Lancelot in the next official release, Galahad 2.6" (S12 PDF p.21) | Shipped as an option, off by default [S01] |
-| 2016 (README) | `forthcoming`: "let us know" to move packages up | TRB, UGO, BGO, DGO, LHS and TREK were promoted (2021–2025). No record of why these and not others (Gaps) |
+| 2016 (README) | `forthcoming`: "let us know" to move packages up | TRB, UGO, BGO, DGO, LHS, SSLS and TREK were promoted (2021–2025). No record of why these and not others, apart from his remarks on what EXPO still lacked (§1.1, Gaps) |
 | 2025 | TREK/NREK "will be rolled out as optional subproblem solvers in other GALAHAD packages in due course" (S32 v3 p.16) | Not checked (too recent) |
 
 ---
@@ -438,7 +463,7 @@ Readings [inferred]:
 
 This agent's brief is behaviour. The items below are what the code and the papers show about layers 1–3. The stated versions are in note 02.
 
-- **Layer 1, taste: the release bar is robustness on the whole collection, not a publication** [practice, P, S01].
+- **Layer 1, taste: the release bar is robustness on the whole collection, not a publication** [practice, P, S01]. This is read from §1.2 (b); the gaps he names himself are documentation, interfaces, unfinished code and a changing algorithm (§1.1).
   - Subproblem and QP solvers pass the bar. TRS, RQS, GLTR, GLRT, DPS, CQP, DQP, BQP and TREK are all in `src/`.
   - General-NLP solvers do not pass it (§1.2).
   - Named methods by others are kept in `forthcoming` (TRACE) or `oblivion` (AGD) until they prove themselves in his harness.
@@ -459,7 +484,7 @@ This agent's brief is behaviour. The items below are what the code and the paper
 | Stated (02) | Practice found here | Verdict |
 |---|---|---|
 | E1: test on many problems; small sets bias | Whole-collection subsets of 97–457 problems; the 24-problem subset is justified as a trade-off (§3.2) | consistent |
-| E2: compare with "the best competitive algorithms on the same non-trivial problems" | Evaluation papers do this (§3.1 A). Method papers compare against own earlier code or self-built counterparts (§3.1 B). CQP 2013 names 8 commercial or academic QP codes and runs none | **partly contradicted** (C1) |
+| E2: compare with "the best competitive algorithms on the same non-trivial problems" | Evaluation papers do this (§3.1 A). Method papers compare against own earlier code or self-built counterparts (§3.1 B), with a few exceptions, above all the 2004 SLP-EQP paper, which runs KNITRO and SNOPT. CQP 2013 names 8 commercial or academic QP codes and runs none | **partly contradicted** (C1) |
 | E3: public test data | SIF collection public, with a correction log; supplements list every problem | consistent |
 | E4: use defaults, no per-problem tuning | "default values for most control parameters" with the exceptions listed (S11 p.135; S12) | consistent |
 | E5: parameters matter; measure them | 95,040-run sweep; but defaults change conservatively (§1.6) | consistent in study, partial in adoption (C5) |
@@ -469,7 +494,7 @@ This agent's brief is behaviour. The items below are what the code and the paper
 | J5: rerun the critics' variants and concede what they show | Done exactly, in the same code (§4.5) | consistent |
 | R12: report negatives and own failures | Printed in papers (§4.1), logged in code (`oblivion`), corrected in errata (§4.4). But no paper announces the abandonment of SUPERB, FUNNEL or S2QP | consistent, but the abandonments show only in code |
 | O2: build a library of interrelated packages | Every method paper since 1999 ships a package; the pipeline tiers (§1.1) | consistent |
-| F1–F2: LANCELOT B and SQP abandoned in 2003 | Twelve later general-NLP packages; none released (§1.2) | **the "abandonment" was of a route, not of the goal** (C4) |
+| F1–F2: LANCELOT B (1997–2002) and SQP (2003) abandoned, both reported in 2003 | Twelve later general-NLP packages; none released (§1.2) | **the "abandonment" was of a route, not of the goal** (C4) |
 
 ---
 
@@ -477,10 +502,10 @@ This agent's brief is behaviour. The items below are what the code and the paper
 
 - **C1. Comparison with the best competitors, stated against practised.**
   - Stated in 1994 and 1996, co-authored: test against "the best competitive algorithms on the same non-trivial problems" (02 E2).
-  - Practised in 1999–2025 method papers: the baseline is his own earlier package, or a self-built counterpart (§3.1 B).
+  - Practised in 1999–2025 method papers: the baseline is his own earlier package, or a self-built counterpart (§3.1 B). The clearest exception is the 2004 SLP-EQP paper with Byrd, Nocedal and Waltz, which runs KNITRO and SNOPT on 560 CUTEr problems (S51 p.39–46); the others are in §3.1 (a).
   - The 2013 CQP paper calls "insufficient numerical evidence … a gross oversight" (p.118) while running only internal variants.
   - The 2015 FiSQO paper states the reasons for not comparing externally (p.1903).
-  - Both regimes are real. The evaluation papers (2004, 2007, 2017, with Scott) do compare externally.
+  - Both regimes are real. The evaluation papers (2004, 2007, 2017, with Scott) do compare externally, except that the 2004 one covers only HSL, RAL's own library, and leaves non-HSL codes to a later study (10.1145/1024074.1024077, p.301).
 - **C2. Small test sets.**
   - GOT 2005 blames SIQP's popularity on "favourable empirical evidence accumulated on small-scale problems (Hock and Schittkowski 1981)" (02 J2).
   - S2QP 2010 reports only HS results, calling them useful "during early stages of code development" (S15 p.2073). No later-stage S2QP experiments were found in his publication list.
@@ -497,9 +522,9 @@ This agent's brief is behaviour. The items below are what the code and the paper
 
 ## Gaps (what could not be found or read)
 
-- **GitHub issue and review discussions.** WebFetch returns only the opening post of GALAHAD and CUTEst issues. The repository-scoped GitHub API is not enabled for this session. So Gould's replies to bug reports (for example CUTEst #110 on sparsity patterns; GALAHAD #341, a Julia user's QPA questions) and the JOSS review comments by Curtis and Hall were **not read**. This is the largest gap for "how he answers criticism" in software.
+- **GitHub issue and review discussions.** WebFetch returns only the opening post of GALAHAD and CUTEst issues. The repository-scoped GitHub API is not enabled for this session. So Gould's replies to bug reports (for example CUTEst #110 on sparsity patterns; GALAHAD #341, a Julia user's QPA questions) and the JOSS review comments by Curtis and Hall were **not read**. This is the largest gap for "how he answers criticism" in software. On 2026-12-22 his GALAHAD comments could be read through the GitHub API; they were searched only for remarks on release status (S53, §1.1), so the gap stays open.
 - **Rejected papers and referee reports**: none public. No OpenReview record exists; he does not publish at ML venues.
-- **Why packages were promoted or abandoned.** Only the directory moves, and the 2016 and 2021 READMEs, record the decisions. No note explains why SUPERB, FUNNEL or S2QP failed. `src/changes` turned out to be a code-migration checklist ("Files "really using pointers""), not a decision log. The pre-2018 CCPForge svn history is not public.
+- **Why packages were promoted or abandoned.** The directory moves, and the 2016 and 2021 READMEs, record the decisions. No note explains why SUPERB, FUNNEL or S2QP failed. Nor does any README, commit message or comment that was read say why a package was promoted. For other packages a reason turns up in passing: in commit messages, for example for SCALING, METIS and CPU_TIME (§1.1) and for TR2 and TR2A (§1.3); and in GitHub threads for CLLS, CCQP, EXPO and BNLS (§1.1). `src/changes` turned out to be a code-migration checklist ("Files "really using pointers""), not a decision log. The pre-2018 CCPForge svn history is not public.
 - **Numerical reports not read**: the trust-funnel Namur report 07/2 (the numbers behind the 2010 abstract); the FiSQO technical report tables; the COR@L 14T-006 report appendices for the adaptive AL paper; the LANCELOT-versus-MINOS report RAL-TR-97-054 (unextractable fonts, see 01).
 - **Early versus final versions** were compared only where two public versions exist: TREK (arXiv v1/v2/v3) and adaptive AL (arXiv v1 against journal). Most of his papers have no arXiv version: technical reports first, arXiv only from 2014 (01 §1.4).
 - **GLTR/GLRT updates promised in 2010** were not checked in the code history.
@@ -509,13 +534,14 @@ This agent's brief is behaviour. The items below are what the code and the paper
 ## Sources
 
 Code repositories (primary, practice)
-- S01 · GALAHAD, ralna/GALAHAD, full git history (1,993 commits, 2018-02-03 to HEAD afa13a5e, 2026-09-26): `src/README.packages`, `src/forthcoming/README.forthcoming`, `src/oblivion/README`, headers of all `forthcoming` and `oblivion` packages, `src/trs/trs_paper*.F90`, `src/lancelot/lancelot_types.F90`, `src/tru/tru.F90`, `src/arc/arc.F90`, 120 `*t.F90` test programs, `doc/paper_v4/paper.md` history, `.github/`, https://github.com/ralna/GALAHAD · P
+- S01 · GALAHAD, ralna/GALAHAD, full git history (1,993 commits, 2018-02-03 to HEAD afa13a5e, 2026-09-26): `src/README.packages`, `src/forthcoming/README.forthcoming`, `src/oblivion/README`, headers of all `forthcoming` and `oblivion` packages, `src/trs/trs_paper*.F90`, `src/lancelot/lancelot_types.F90`, `src/tru/tru.F90`, `src/arc/arc.F90`, 120 `*t.F90` test programs, `doc/paper_v4/paper.md` history, `.github/`; on 2026-12-22 also the listings of `src`, `src/forthcoming` and `src/oblivion` at every main-line commit and the history of `README.packages`, https://github.com/ralna/GALAHAD · P
 - S02 · CUTEst, ralna/CUTEst, full git history (297 commits, HEAD 733acc7, 2026-09-27): `src/` interfaces, `src/trial`, `src/test`, https://github.com/ralna/CUTEst · P
 - S03 · SIF test-problem collection, optrove/sif (120 commits, HEAD 29adac9, 2026-06-01): `sif.updates`, problem headers (1,542 top-level SIF files), https://bitbucket.org/optrove/sif · P
 - S04 · SIFDecode, ralna/SIFDecode (147 commits, HEAD 979967c, 2026-07-06), commit authorship only, https://github.com/ralna/SIFDecode · P
 - S05 · JOSS review thread for GALAHAD 4.0, openjournals/joss-reviews #4882 (opened 2022-10-26), metadata only, comments **not read**, https://github.com/openjournals/joss-reviews/issues/4882 · P
 - S06 · GALAHAD issue list filtered by commenter nimgould (titles only), and issue #341 and #371 opening posts, https://github.com/ralna/GALAHAD/issues · P
 - S07 · CUTEst issue list filtered by commenter nimgould (titles only), and issue #110 opening post (J. Haffner, 2026-01-14), https://github.com/ralna/CUTEst/issues/110 · P (observed)
+- S53 · N. I. M. Gould (login `nimgould`), comments in GALAHAD issues and pull requests, read through the GitHub REST API on 2026-12-22. All 1,180 of them (2018-08-26 to 2026-12-20; inline code-review comments not included) were searched by keyword for remarks on release status, and the quoted ones were read in full: https://github.com/ralna/GALAHAD/issues/64#issuecomment-1380333153, https://github.com/ralna/GALAHAD/issues/64#issuecomment-1380352906, https://github.com/ralna/GALAHAD/issues/404#issuecomment-2830733202, https://github.com/ralna/GALAHAD/issues/550#issuecomment-5524037616, https://github.com/ralna/GALAHAD/pull/427#issuecomment-3065476503, https://github.com/ralna/GALAHAD/pull/445#issuecomment-3121519873, https://github.com/ralna/GALAHAD/pull/449#issuecomment-3125785336, https://github.com/ralna/GALAHAD/pull/449#issuecomment-3125833705, https://github.com/ralna/GALAHAD/pull/471#issuecomment-3146395313 · P (stated)
 
 Papers and preprints (primary; experimental sections read unless noted)
 - S10 · N. I. M. Gould, D. P. Robinson & H. S. Thorne, "On solving trust-region and other regularised subproblems in optimization", *Math. Program. Comput.* 2 (2010) 21–57, 10.1007/s12532-010-0011-7 · P
@@ -555,6 +581,8 @@ Papers and preprints (primary; experimental sections read unless noted)
 - S42 · N. Marumo & A. Takeda, "Parameter-free accelerated gradient descent for nonconvex minimization", *SIAM J. Optim.* 34 (2024) 2093–2120, 10.1137/22m1540934 (metadata only; cited because GALAHAD AGD implements it) · S
 - S43 · F. E. Curtis, H. Jiang & D. P. Robinson, "An adaptive augmented Lagrangian method for large-scale constrained optimization", *Math. Program.* 152 (2015) 201–245, 10.1007/s10107-014-0784-y (metadata only) · S
 - S44 · Gould & Scott 2004 HSL evaluation, 10.1145/1024074.1024077; Gould & Scott 2016 performance profiles, 10.1145/2950048; GALAHAD 2003, 10.1145/962437.962438; CUTEr 2003, 10.1145/962437.962439; CUTEst 2015, 10.1007/s10589-014-9687-3; CGT correction 1989, 10.1137/0726044; Keller, Gould & Wathen 2000, 10.1137/S0895479899351805: DOIs re-checked in this run; content via notes 01 and 02 · S (bibliographic)
+- S51 · R. H. Byrd, N. I. M. Gould, J. Nocedal & R. A. Waltz, "An algorithm for nonlinear optimization using linear programming and equality constrained subproblems", *Math. Program. Ser. B* 100 (2004) 27–48, 10.1007/s10107-003-0485-4 (author PDF; §§1–2, 10–12, p.39 of §9 and the references read, 2026-12-22) · P
+- S52 · N. I. M. Gould & J. K. Reid, "New crash procedures for large systems of linear constraints", *Math. Program.* 45 (1989) 475–501, 10.1007/BF01589115 (author PDF; §§1–2, 6 and 9 read, 2026-12-22) · P
 
 Other
 - S45 · Crossref REST API metadata checks for all DOIs above, 2026-09-28, https://api.crossref.org · S (bibliographic)

@@ -144,7 +144,7 @@ Fletcher & Leyffer, "Solving mathematical programs with complementarity constrai
   - The same CQP rows appeared in the 12 June 2018 version of the table (ISMP 2018 slides, pp.13–14 [C49]).
   - [inferred] Robustness is near the top among free codes. Speed on some large or dense-Hessian instances is poor. The benchmark still runs GALAHAD **version 3**, while GALAHAD is at 5.x, so current code may do better. That is not tested here.
 - **General NLP.** Mittelmann, "AMPL-NLP Benchmark", 9 Sep 2026, https://plato.asu.edu/ftp/ampl-nlp.html [C50, observed, S]. It runs IPOPT, KNITRO, SNOPT, CONOPT, WORHP, FMINCON, COPT, UNO and POUNCE. **No Gould solver (LANCELOT, or any GALAHAD NLP package) is included.**
-  - [inferred] Nothing in the page says why. It fits note 03 §1.2: no general-constrained NLP solver after LANCELOT reached GALAHAD's `src/`.
+  - [inferred] Nothing in the page says why. It fits note 03 §1.2: at HEAD no general-constrained NLP solver after LANCELOT is in GALAHAD's `src/`. TRIMSQP and FiSQP stood there until 2021 and 2022, labelled "old" and "alpha" (03 §1.1).
 - **Reply**: none found. The 2013 CQP paper's own remark that "insufficient numerical evidence … is a gross oversight" (03 C1) sits beside the fact that the only external CQP comparison found is Mittelmann's.
 
 ---
@@ -327,7 +327,7 @@ Gould & Nocedal, "The modified absolute-value factorization norm for trust-regio
 
 | School | Representative critics in this note | What they reject or dispute | Gould's position |
 |---|---|---|---|
-| Interior-point NLP (IPOPT, KNITRO, LOQO) | Dolan & Moré; Benson–Shanno–Vanderbei; Morales–Nocedal–Waltz et al. (via Gould's own citations) | Augmented-Lagrangian (LANCELOT) and large-scale SQP as general NLP engines | Conceded in 2003 [stated, P]. His own general NLP successors never left `forthcoming`/`oblivion` (03 §1.2) |
+| Interior-point NLP (IPOPT, KNITRO, LOQO) | Dolan & Moré; Benson–Shanno–Vanderbei; Morales–Nocedal–Waltz et al. (via Gould's own citations) | Augmented-Lagrangian (LANCELOT) and large-scale SQP as general NLP engines | Conceded in 2003 [stated, P]. His own general NLP successors were never labelled "ok", and at HEAD all are in `forthcoming` or `oblivion` (03 §1.1, §1.2) |
 | Safeguarded AL (ALGENCAN) | Andreani, Birgin, Martínez, Schuverdt | LICQ-based theory; slacks and bounds for inequalities; CUTEst's fixed sparsity | No reply found |
 | Projection / splitting (imaging) | Censor, Combettes, Herman et al. | Judging projection methods on Netlib LPs with simple variants | Conceded the variants, kept the scoped conclusion (§1) |
 | Quasi-Newton theory (Byrd–Schnabel) | Khalfan, Byrd, Schnabel | The ULI assumption in SR1 theory | No reply found |
