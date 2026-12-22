@@ -85,7 +85,7 @@ Route method questions directly. For factual or mixed questions, establish the r
 Form and order: the Answer Standard above. The text below lists what the reply must contain; the methods behind the steps are credited in the Basis footer, in words, rather than tagged inline; the workflow's name is not printed; and 🔴 is this file's mark for a workflow checkpoint, never printed in the reply.
 
 
-Follow the Answer Standard. When a request calls for checkpoints, mark each decision test with 🔴 unless the request specifies another format. Name each test's method in the Basis footer.
+Follow the Answer Standard. When a request calls for checkpoints, mark each decision test as a checkpoint in words unless the request specifies another format. Name each test's method in the Basis footer.
 
 ## Research Taste
 
@@ -145,7 +145,7 @@ Follow the Answer Standard. When a request calls for checkpoints, mark each deci
 **Evidence**
 
 - **Stated.** Galabova explains the choice of Format's EMSOL as HSOL's comparator. She and Hall document the edit that forced crash followed by primal simplex in Clp 1.16.10. [Thesis Table 5.2][format] · [Accepted manuscript §3.2][clp-test]
-- **Practice.** On one industrial LP the HSOL team crossed presolve and crash on/off. The Clp study included presolve in both totals. On all five models gaining at least 2.5-fold over forced primal, default Clp chose dual and matched or beat crash-plus-primal. Galabova also compared sums of primal infeasibilities, dual infeasibilities and dual residuals on the original LP after direct solves and after postsolve. [HSOL configurations][format] · [Clp §3.2][clp-test] · [Thesis §3.7, p. 25, Tables 3.2–3.4][accuracy]
+- **Practice.** On one industrial LP the HSOL team crossed presolve and crash on/off. The Clp study included presolve in both totals. On five of the ten models gaining at least 2.5-fold over forced primal, default Clp chose dual and matched or beat crash-plus-primal. On the other five it already used crash plus primal. Galabova also compared sums of primal infeasibilities, dual infeasibilities and dual residuals on the original LP after direct solves and after postsolve. [HSOL configurations][format] · [Clp §3.2][clp-test] · [Thesis §3.7, p. 25, Tables 3.2–3.4][accuracy]
 - **Say–do consistency: ✅ stated + practised.** Two studies, with independent models and baselines.
 
 **Steps**
@@ -286,7 +286,7 @@ Follow the Answer Standard. When a request calls for checkpoints, mark each deci
 | Each presolve rule earned its default through an independent timing trial. | The singleton decision used a matched Glop rule set, elimination counts and a combination test against the fixed-column update. The later timing table measured the complete presolver. [Thesis §§3.3–3.5][rules] · [Table 3.1][times] |
 | Presolve was 1.67 times faster on all 74 harder LPs. | Forty both shrank and solved to optimality both ways under a 3,600 s limit. Seventeen had no reductions and 17 failed in at least one setting. The 1.67 geometric mean is for the 40 paired speed-ups. The ratio of shifted geometric-mean times, 111 s to 82 s, was 1.35. [Thesis §3.7][timing-text] |
 | Substituting the eliminated primal values completes postsolve. | Restoring a bound can leave a column interior with an incompatible nonbasic status. Old bounds, dual signs and a basis assignment enter the doubleton inverse. Original-model residuals and cleanup reveal consequences that primal substitution alone misses. [Thesis §3.3][doubleton] · [Shared postsolve code][postsolve] |
-| A large forced-primal crash gain establishes a better production default. | On five such gains Clp normally selected dual, which matched or beat the improved primal route. In a separate HiGHS experiment an iCrash point still required crossover and simplex to produce a basic answer. [Clp §3.2][clp-test] · [HiGHS Table 4.5][icrash] |
+| A large forced-primal crash gain establishes a better production default. | On five of the ten such gains (at least 2.5-fold) Clp normally selected dual, which matched or beat the improved primal route. On the other five it already used crash plus primal. In a separate HiGHS experiment an iCrash point still required crossover and simplex to produce a basic answer. [Clp §3.2][clp-test] · [HiGHS Table 4.5][icrash] |
 | The early presolve, serial simplex, both crash procedures and newer rules all belong to Galabova. | She supplied the early presolve. Huangfu supplied the serial dual simplex. Hall reimplemented the Maros–Mitra crash. Forrest implemented the Clp Idiot crash that Galabova and Hall analysed. Each subsequent reduction needs its own credit. [Galabova's account][format] · [Joint analysis][journal] · [Example of later feature authorship][fourier] |
 
 ## Signature Work Anatomy
@@ -308,7 +308,7 @@ Follow the Answer Standard. When a request calls for checkpoints, mark each deci
 
 **Origin and timing.** Galabova and Hall investigated Forrest's sparsely documented crash after Clp performed unexpectedly well on difficult LPs. The 2018 preprint became a journal article online in 2019 and in print in 2020. [arXiv:1804.09172][preprint] · [Edinburgh publication record][journal]
 
-**Smallest public test.** The authors forced primal simplex without and with crash on 30 LPs in Clp 1.16.10, including presolve in both totals. They used an Intel i7-6700T at 2.80 GHz with 16 GB RAM. The 1.9-fold geometric-mean speed-up describes that pairing. On `truss` the crash increased total time by 20%. Default Clp chose dual on five strong forced-primal gains. Thread count is unverified. [Accepted manuscript, §3.2 and Table 1][clp-design]
+**Smallest public test.** The authors forced primal simplex without and with crash on 30 LPs in Clp 1.16.10, including presolve in both totals. They used an Intel i7-6700T at 2.80 GHz with 16 GB RAM. The 1.9-fold geometric-mean speed-up describes that pairing. On `truss` the crash increased total time by 20%. Default Clp chose dual on five of the ten strong forced-primal gains (at least 2.5-fold) and already used crash plus primal on the other five. Thread count is unverified. [Accepted manuscript, §3.2 and Table 1][clp-design]
 
 **Failed route and reception.** Applying the crash to the dual gave lower bounds too weak for the proposed bracketing of the optimum. The authors acknowledged a reviewer. Table 4's NUG15 crash objective changed from 1265.14 to 1041.38 between versions. The reason is unknown. **Method 2.** [2018 Table 4][v1-table] · [Accepted Table 4 and bound experiment][weak-bound]
 
@@ -373,7 +373,7 @@ On request, use the documented contributor-review style. Ask for the specific mo
 
   **Qi Huangfu** might test parallel iterations first. Galabova would hold the reduced workload fixed and include recovery. [Huangfu and Hall, *Parallelizing the dual revised simplex method*, Mathematical Programming Computation 10 (2018), 119–142][huangfu]
 
-  **John J. H. Forrest** might try a cheap approximate start. His joint crew-pairing work used the volume algorithm. For his distinct Clp crash, Galabova and Hall also tested default dual. [Anbil, Forrest and Pulleyblank, *Column generation and the airline crew pairing problem*, Documenta Mathematica, ICM 1998, vol. III, 677–686][forrest] · [Clp class header][idiot] · [Galabova and Hall, Optimization Methods and Software (2020)][journal]
+  **John J. H. Forrest** might try a cheap approximate start. His joint crew-pairing work used the volume algorithm. For his distinct Clp crash, Galabova and Hall also tested default Clp, which chose dual on five of the ten models gaining at least 2.5-fold over forced primal and already used his crash plus primal on the other five. [Anbil, Forrest and Pulleyblank, *Column generation and the airline crew pairing problem*, Documenta Mathematica, ICM 1998, vol. III, 677–686][forrest] · [Clp class header][idiot] · [Galabova and Hall, Optimization Methods and Software (2020)][journal] · [Accepted manuscript §3.2][clp-test]
 
   **Robert E. Bixby** might compare releases over real models. Galabova would isolate presolve and account for excluded pairs. [Bixby, *Solving Real-World Linear Programs: A Decade and More of Progress*, Operations Research 50 (2002), 3–15][bixby]
 
@@ -449,7 +449,7 @@ The [signature-work notes](references/research/01-publications.md#four-signature
 [ctest]: https://raw.githubusercontent.com/mattmilten/h2gmp/ccbcccdf965c53b6c8504578f42c0356fe417607/check/CMakeLists.txt
 [test-merge]: https://github.com/mattmilten/h2gmp/commit/53f91cc
 [postsolve]: https://raw.githubusercontent.com/ERGO-Code/HiGHS/31608db682ed3e0fddcdbc5bc899e03fec38c324/src/presolve/Presolve.cpp
-[guard]: https://github.com/ERGO-Code/HiGHS/blob/31608db682ed3e0fddcdbc5bc899e03fec38c324/src/presolve/Presolve.cpp#L2212-L2218
+[guard]: https://github.com/ERGO-Code/HiGHS/blob/31608db682ed3e0fddcdbc5bc899e03fec38c324/src/presolve/Presolve.cpp#L2366-L2372
 [modern-presolve]: https://raw.githubusercontent.com/ERGO-Code/HiGHS/f3f113d/highs/presolve/HPresolve.cpp
 [capi]: https://raw.githubusercontent.com/ERGO-Code/HiGHS/31608db/src/interfaces/highs_c_api.cpp
 [api-tests]: https://raw.githubusercontent.com/ERGO-Code/HiGHS/31608db/check/CMakeLists.txt
