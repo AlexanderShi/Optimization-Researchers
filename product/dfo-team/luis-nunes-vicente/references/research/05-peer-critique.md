@@ -12,14 +12,14 @@
 ## C2 · Sharpness check on probabilistic descent (critique that confirms)
 
 - **What**: Huang & Zhang, "Non-convergence Analysis of Probabilistic Direct Search", arXiv:2606.01320 (May 2026). Zhang co-authored the original 2015 paper.
-- **Content**: asks whether the submartingale-like assumption in the existing theory "is essential or merely an artifact". For convex objectives, when polling directions satisfy a probabilistic *ascent* condition, non-convergence has positive probability. For uniform random directions on the sphere, fewer directions than the theory's threshold means the method is **not** globally convergent. So the assumption is essential.
-- **Implication**: the GRVZ threshold is sharp, which validates the theory. It is also a hard limit: "use 1 random direction to save evaluations" is unsafe; the direction count must meet the probabilistic-descent threshold.
+- **Content**: asks whether the submartingale-like assumption in the existing theory "is essential or merely an artifact". For convex objectives, when polling directions satisfy a probabilistic *ascent* condition, non-convergence has positive probability. For uniform random directions on the sphere, fewer directions than the theory's threshold means the method is **not** globally convergent. So the assumption is essential. Exactly on the threshold, e.g. one direction with γ = 2 and θ = 1/2, neither theory applies, except trivially for n = 1 (v2 pp. 3, 19).
+- **Implication**: the GRVZ threshold is sharp, which validates the theory. It is also a hard limit: "use 1 random direction to save evaluations" is unsafe unless the step factors allow it (γθ > 1, by algebra the threshold at m = 1 [S019 p. 20]); the direction count must meet the probabilistic-descent threshold.
 - Source: https://arxiv.org/abs/2606.01320 (secondary, peer)
 
 ## C3 · Competing globalization school: mesh / integer lattice (Audet–Dennis MADS line)
 
 - **Evidence**: Audet, Dennis & Le Digabel, "Globalization strategies for Mesh Adaptive Direct Search", COAP 46 (2010) 193–215, DOI 10.1007/s10589-009-9266-1. The search summary says the convergence theory "does not enforce a notion of sufficient decrease" because iterates lie on a scaled, translated integer lattice.
-- **Contrast with Vicente**: Vicente's line relies on sufficient decrease (a forcing function ρ(α)) and needs no mesh. That choice is what makes iteration counting possible (Vicente 2013 abstract: "based on imposing sufficient decrease"). The MADS line keeps simple decrease and mesh structure, which is natural for discrete or granular variables and for the progressive-barrier constraint handling of that school.
+- **Contrast with Vicente**: from 2013 on, Vicente's line relies on sufficient decrease (a forcing function ρ(α)) and needs no mesh. That choice is what makes iteration counting possible (Vicente 2013 abstract: "based on imposing sufficient decrease"). The algorithms of his earlier solvers SID-PSM and PSwarm (2007) used a mesh with simple decrease [S008 pp. 3–4; S005 pp. 9–11], although PSwarm's code skips the mesh projection in the search step [S005 p. 15; S018 p. 7]; DMS (2011) and the discontinuous-functions paper (2012) already allow either test [S003 pp. 4, 28–31; S024 pp. 6, 9, 21]. The MADS line keeps simple decrease and mesh structure, which is natural for discrete or granular variables and for the progressive-barrier constraint handling of that school.
 - **Where they collide**: multiobjective (DMS 2011 vs DMulti-MADS, COAP 2021, which reports Δ-spread profiles comparing BiMADS, DMS, DMulti-MADS, MOIF, NSGA-II per search summary), constraints (merit function + extreme barrier in Gratton & Vicente 2014 vs progressive barrier in MADS), and discontinuous analysis (C1).
 - Sources: https://link.springer.com/article/10.1007/s10589-009-9266-1 ; https://link.springer.com/article/10.1007/s10589-021-00272-9 (primary for the other school)
 
@@ -27,7 +27,7 @@
 
 | Limit | Source |
 |---|---|
-| Worst-case evaluation complexity of directional DS is O(n²ε⁻²), and the n² factor is **optimal** for this class, so direct search is intrinsically dimension-hungry | Dodangeh, Vicente & Zhang 2016, https://link.springer.com/article/10.1007/s11590-015-0908-1 |
+| Worst-case evaluation complexity of directional DS (positive spanning sets, sufficient decrease, smooth f) is O(n²ε⁻²), and the n² factor is **optimal** only over the choice of positive spanning set in this upper bound; it is not a lower bound for the class [S041 pp. 1, 5, 8]. With m random directions the bound is O(mnε⁻²), with overwhelming probability [S019 p. 16] | Dodangeh, Vicente & Zhang 2016, https://link.springer.com/article/10.1007/s11590-015-0908-1 |
 | Nonsmooth via smoothing costs "roughly one order of magnitude" in complexity | Garmanjani & Vicente 2013 |
 | Pareto-sensitivity knees need scalarization and 1st/2nd derivatives | arXiv:2501.16993 |
 | Non-monotone acceptance makes analysis "significantly more challenging" | arXiv:2609.11567 |

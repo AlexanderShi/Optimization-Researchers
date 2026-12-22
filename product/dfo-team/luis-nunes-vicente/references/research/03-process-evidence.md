@@ -1,10 +1,12 @@
 # 03 · Process Evidence (what Vicente actually DID)
 
 > Behaviour traces: algorithm-design moves visible across papers, analysis templates, released software, benchmarking protocol, corrections. Reconstructed from abstracts, software pages and repository titles relayed by search. **No code or full text was opened** (all fetch hosts blocked; GitHub MCP limited to this repo), so "practice" here means *what the published artefacts show was done*, not how it was done day to day.
+>
+> **Update 2026-12-22.** The note above describes the first pass. Passages marked **[full text]** were corrected later from the paper cards (`07-paper-cards.md`).
 
 ## P1 · Design move: put the useful heuristic inside a provably convergent direct-search skeleton
 
-Recurring template: **search step = anything you like (heuristic, model, swarm, ES offspring); poll step and step-size control = where convergence comes from; acceptance by sufficient decrease.**
+Recurring template: **search step = anything you like (heuristic, model, swarm, ES offspring); poll step and step-size control = where convergence comes from; acceptance by sufficient decrease from 2013 on, by simple decrease on an integer-lattice mesh in the earlier algorithms.** **[full text]** DMS (2011) and the discontinuous-functions paper (2012) already cover both tests in one algorithm [S003 pp. 4, 28–31; S024 pp. 6, 9]; the DMS runs use simple decrease [S003 p. 20], and the 2012 paper runs a sufficient-decrease version, ρ(t) = t², next to MADS [S024 p. 21]. In the table, SID-PSM [S008 pp. 3–4], PSwarm [S005 pp. 9–11] (its code skips the mesh projection in the search step [S005 p. 15; S018 p. 7]) and the MFN search step [S012 p. 6] are mesh papers; the ES and Full-low papers use sufficient decrease [S050 pp. 4–6; S073 p. 5], the choice made in 2013 [S023 p. 4].
 
 | Instance | Heuristic kept | Guarantee added | Source (credibility) |
 |---|---|---|---|
@@ -23,13 +25,13 @@ Cross-project count: ≥6 projects over 2007–2026 → passes the cross-project
 |---|---|---|
 | Establish the smooth nonconvex bound | O(ε⁻²) iterations, like steepest descent (Vicente 2013) | https://link.springer.com/article/10.1007/s13675-012-0003-7 |
 | Specialize to convex | O(ε⁻¹), like the gradient method (Dodangeh & Vicente 2016) | https://link.springer.com/article/10.1007/s10107-014-0847-0 |
-| Track dimension and check optimality | O(n²ε⁻²) evaluations, and the n² factor is optimal (Dodangeh, Vicente & Zhang 2016) | https://link.springer.com/article/10.1007/s11590-015-0908-1 |
+| Track dimension and check optimality | O(n²ε⁻²) evaluations, and the n² factor is optimal (Dodangeh, Vicente & Zhang 2016) among positive spanning sets in this upper bound, not a lower bound for the class **[full text]** [S041 pp. 1, 5, 8] | https://link.springer.com/article/10.1007/s11590-015-0908-1 |
 | Price in nonsmoothness | smoothing DS is "roughly one order of magnitude worse" (Garmanjani & Vicente 2013) | https://optimization-online.org/2012/01/3331/ |
 | Price in randomness | probabilistic descent: better bounds with overwhelming probability (GRVZ 2015); trust-region with probabilistic models: global rates (GRVZ 2018) | https://dx.doi.org/10.1093/imanum/drx043 |
 | Price in noise | samples per iteration reduced from O(δ⁻⁴) to O(δ⁻²q) (tail bound; talk abstract paraphrase) | https://doi.org/10.1137/22M1543446 |
 | Price in non-monotonicity | "comprehensive complexity theory" for max-M acceptance (2026) | https://arxiv.org/abs/2609.11567 |
 
-**Observed discipline**: each new algorithmic freedom (randomness, noise, nonsmoothness, non-monotonicity, multiple objectives) is paid for with an explicit complexity statement, not only with numerics.
+**Observed discipline** **[full text]**: a new algorithmic freedom is often paid for with an explicit complexity statement, not only with numerics: randomness [S019 p. 16; S027 pp. 9–11], nonsmoothness handled by smoothing [S034 p. 1], non-monotonicity [S110 pp. 9–10, 13]. Noise and multiple objectives are covered only in part. For noise, the sequential test has an expected iteration bound [S102 p. 16], but the tail-bound paper counts samples per iteration and gives no rate [S067 pp. 7, 20]. For multiple objectives, the DMS paper proves only that a limit point lies in a stationary form of the front [S003 p. 26], and an iteration bound for DMS came later, from others (`../sources/RESOURCES.md` row 50); the rates in his multiobjective papers are for gradient methods [S015 pp. 4–5; S017 pp. 13–16; S093 p. 6].
 
 ## P3 · Probabilistic relaxation of deterministic requirements
 

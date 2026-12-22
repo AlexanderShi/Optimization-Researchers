@@ -37,7 +37,7 @@ Rohollah Garmanjani (smoothing complexity 2013), Mahdi Dodangeh (complexity 2016
 ## 5. Academic lineage
 
 John E. Dennis Jr. (Rice; PhD advisor, 1996) → **Vicente** → Custódio, Diouane (co-adv.), Royer (co-adv.), Liu, + ~10 other listed students (Math Genealogy count).
-Note: Dennis is also a co-author of the Mesh Adaptive Direct Search line with Audet (e.g., Audet, Dennis & Le Digabel, COAP 46 (2010) 193–215). Vicente and the Audet school therefore share a direct-search ancestor, but they chose different globalization devices (see 05).
+Note: Dennis is also a co-author of the Mesh Adaptive Direct Search line with Audet (e.g., Audet, Dennis & Le Digabel, COAP 46 (2010) 193–215). Vicente and the Audet school therefore share a direct-search ancestor, but from 2013 on they chose different globalization devices (see 05).
 
 ## 6. Recollections
 
