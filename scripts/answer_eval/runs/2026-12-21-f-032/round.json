@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-21-f-032",
+ "issue": "F-032",
+ "issues": [
+  "F-032",
+  "F-033"
+ ],
+ "skill": "edward-rothberg",
+ "folder": "product/milp-developer-team/edward-rothberg",
+ "fault": "2 statement(s) that their own sources contradict, listed under evidence in the brief: F-032, F-033",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-032",
+   "title": "文中说 CPLEX 6.5 的启发式也会在不划算时自行关闭，但论文只给节点预处理写了关闭规则，启发式是在根节点全部运行、最成功者在树中定期使用。",
+   "places": [
+    "product/milp-developer-team/edward-rothberg/references/component-search-control.md:86：node presolve and the heuristics switch themselves off where they do not pay, the six cut families keep their own defaults [D035 pp. 12–16]",
+    "references/research/cards/c03.md:26 (card D035, pp. 15–16)：a concrete switch-off rule is described only for node presolve (p. 15) and the root race only for the heuristics (p. 16)"
+   ],
+   "fix": "应改为：只有节点预处理有按效果关闭并定期重试的规则，五个启发式默认都在根节点运行、最成功者在后续节点定期使用，六类割平面各有默认设置；SKILL.md:433 与 references/method-records.md:87 同改。"
+  },
+  {
+   "id": "F-033",
+   "title": "文中说求解抛光是否随 CPLEX 发布未经核实，但批评笔记已依据他人把它当作 CPLEX 开关使用而确认它是 CPLEX 功能。",
+   "places": [
+    "product/milp-developer-team/edward-rothberg/references/component-primal-heuristics.md:159：Polishing: INFORMS Test of Time Paper Award (PR26); its shipping in CPLEX unverified",
+    "references/research/05-peer-critique.md:399 (also :87)：Prior fact 3, \"polishing became a CPLEX feature\". Confirmed through how others use it"
+   ],
+   "fix": "应改为：抛光已随 CPLEX 发布（他人把它当作 CPLEX 开关使用，IBM 参数文档也有抛光参数），仍未核实的只是首次发布的版本；同文件第 83 行同改。"
+  }
+ ],
+ "started": "2026-12-21",
+ "base": "4b7de83462",
+ "candidate": "1a5f5aff5c",
+ "salt": "9e5954634d51bece",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-21",
+   "e3ada377d9356692b33cba557f27a0081998a79f84596f6fde1624a169440652"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

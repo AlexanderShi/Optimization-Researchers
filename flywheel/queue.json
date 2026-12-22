@@ -538,10 +538,19 @@
    "references/research/cards/c03.md:26 (card D035, pp. 15–16)：a concrete switch-off rule is described only for node presolve (p. 15) and the root race only for the heuristics (p. 16)"
   ],
   "next": "应改为：只有节点预处理有按效果关闭并定期重试的规则，五个启发式默认都在根节点运行、最成功者在后续节点定期使用，六类割平面各有默认设置；SKILL.md:433 与 references/method-records.md:87 同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-032",
+    "candidate": "1a5f5aff5c",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-033",
@@ -553,10 +562,19 @@
    "references/research/05-peer-critique.md:399 (also :87)：Prior fact 3, \"polishing became a CPLEX feature\". Confirmed through how others use it"
   ],
   "next": "应改为：抛光已随 CPLEX 发布（他人把它当作 CPLEX 开关使用，IBM 参数文档也有抛光参数），仍未核实的只是首次发布的版本；同文件第 83 行同改。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-032",
+    "candidate": "1a5f5aff5c",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-034",

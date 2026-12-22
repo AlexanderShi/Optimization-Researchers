@@ -1,0 +1,28 @@
+[
+ {
+  "id": "2fc0bdb23f",
+  "text": "| Reception | RINS in CPLEX 9 (co-author's summary); critiques under Method 4. Polishing: INFORMS Test of Time Paper Award (PR26); its shipping in CPLEX unverified |",
+  "where": "references/component-primal-heuristics.md:159",
+  "lost": {
+   "qualifier": [
+    "unverified"
+   ]
+  },
+  "now": "| Reception | RINS in CPLEX 9 (co-author's summary); critiques under Method 4. Polishing: INFORMS Test of Time Paper Award (PR26); shipped in CPLEX, where later papers use it as a switch (observed, 05 §1.2), its first release not in the record |",
+  "reason": "wrong",
+  "evidence": "references/research/05-peer-critique.md:399 confirms that polishing became a CPLEX feature, through how others use it; references/research/05-peer-critique.md:87 has the count behind it (113 citing records, which mostly use it as a CPLEX switch or cite it as a general refinement procedure). What stays open is stated: the first release in this cell, the default and the patent's settings in the entry's Not in the record line."
+ },
+ {
+  "id": "cd94a720a6",
+  "text": "| Key insight | A barrage of cooperating defaults [D035 p. 3]: node presolve and the heuristics switch themselves off where they do not pay, the six cut families keep the …",
+  "where": "references/component-search-control.md:86",
+  "lost": {
+   "source key": [
+    "D035"
+   ]
+  },
+  "now": "| Key insight | A barrage of cooperating defaults [D035 p. 3], much of the work going into turning off what does not help [D035 pp. 12–13]: node presolve switches itself off where it does not pay, the only such rule written out [D035 p. 15]; the five heuristics all run at the root and the most successful then periodically in the tree, and the six cut families keep their own defaults [D035 p. 16]; for LP, hypersparse solves [D035 p. 5] |",
+  "reason": "wrong",
+  "evidence": "Card D035 p. 16 (references/research/cards/c03.md:26): for the heuristics the paper describes only the root race; a switch-off rule stands only for node presolve, p. 15. The true half of the old wording is kept, and the citation pp. 12–16 is split into the pages that carry each part (pp. 12–13, p. 15, p. 16)."
+ }
+]
