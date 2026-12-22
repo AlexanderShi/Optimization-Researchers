@@ -1,0 +1,100 @@
+[
+ {
+  "id": "4654f451cf",
+  "text": "a text search finds no mention of seeds or variability.",
+  "where": "references/research/05-peer-critique.md:334",
+  "reason": "wrong",
+  "evidence": "references/research/cards/c06.md:236 and :331 (card R021, file p. 40 = printed p. 38): the report does mention performance variability, for the speed-up of Table 23. The half on seeds is right and stays"
+ },
+ {
+  "id": "a5b166fb5d",
+  "text": "| Q7 | Graph-based conflict analysis reasons with clauses (resolution), weaker than cut-based reasoning; complemented by dual proofs | Witzig-Berthold-Heinz 2017, 2021 [S …",
+  "where": "references/research/05-peer-critique.md:72",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "found in the",
+    "analysis"
+   ]
+  },
+  "now": "| Q7 | Graph-based conflict analysis reasons with clauses (resolution), weaker than cut-based reasoning; complemented by dual proofs | Witzig-Berthold-Heinz 2017, 2021 [S31, S32]; Mexi et al. 2023, 2024-25 [S33, S34] (team: Gleixner) | In 2005 he reported that it slowed feasible MIPs by 15% and named better LP-conflict heuristics and clause-database management as future work [S3]. Gurobi's reliance on dual proofs is relayed by [S32] and described for Gurobi 6.5 in the co-signed 2016 presolve report ([S9] pp. 61-62) | Extended; graph analysis is still SCIP default and the fallback of the cut-based method |",
+  "reason": "wrong",
+  "evidence": "references/research/cards/c06.md:261-262 (card R021, file pp. 63-64 = printed pp. 61-62, section 8.3 and Table 37): the 2016 report says Gurobi 6.5 stores the whole Farkas proof as a linear row and prints the knock-out of its propagation, so the result is found there"
+ },
+ {
+  "id": "798653d9c6",
+  "text": "[S32] p. 776 attributes to it a dual-proof result that the report version does not contain (section 3.3).",
+  "where": "references/research/05-peer-critique.md:429",
+  "lost": {
+   "qualifier": [
+    "not"
+   ]
+  },
+  "now": "[S32] p. 776 attributes to it a dual-proof result, which the report version contains in its section 8.3 (see section 3.3).",
+  "reason": "wrong",
+  "evidence": "references/research/cards/c06.md:261-262 (card R021, file pp. 63-64 = printed pp. 61-62, section 8.3 and Table 37): the 2016 report says Gurobi 6.5 stores the whole Farkas proof as a linear row and prints the knock-out of its propagation, so the report version does contain it"
+ },
+ {
+  "id": "6a7a112d88",
+  "text": "The dual-proof claim is not found in the 2016 report version of [S9].",
+  "where": "references/research/05-peer-critique.md:483",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "claim is",
+    "found"
+   ]
+  },
+  "now": "The 2016 report version of [S9] describes such dual proofs for Gurobi 6.5 and measures 5% in the ≥ 10 s bracket, against the 12% he reported for SCIP (pp. 61-62, Table 37).",
+  "reason": "wrong",
+  "evidence": "references/research/cards/c06.md:261-262 (card R021, file pp. 63-64 = printed pp. 61-62, section 8.3 and Table 37): the 2016 report says Gurobi 6.5 stores the whole Farkas proof as a linear row and prints the knock-out of its propagation, so the claim is found there"
+ },
+ {
+  "id": "e3c119f564",
+  "text": "| 2002 | Alpha 21264 750 MHz, 2 GB; SIP + CPLEX LP; CPLEX 7.5 as reference | MIPLIB 3.0 subset (22), 3,600 s | S2 pp. 9–10 |",
+  "where": "references/research/01-publications.md:275",
+  "lost": {
+   "number": [
+    "22"
+   ]
+  },
+  "now": "| 2002 | Alpha 21264 750 MHz, 2 GB; SIP + CPLEX LP; CPLEX 7.5 as reference | 22 instances: MIPLIB 3.0 subset (16) and 6 randomly generated arborescence-flow instances, 3,600 s | S2 pp. 9–10 |",
+  "reason": "wrong",
+  "evidence": "references/research/cards/c01.md:153 (card R001, file p. 11, Table 2): the MIPLIB 3.0 subset has 16 instances; 22 is the total with the 6 generated arborescence-flow instances, and the new cell gives it as the total"
+ },
+ {
+  "id": "fdf7929d32",
+  "text": "2007 default: never separated, propagation only (S1 p. 179).",
+  "where": "references/research/01-publications.md:313",
+  "lost": {
+   "number": [
+    "2007"
+   ]
+  },
+  "now": "2007, in the thesis's experiment setting: never separated, propagation only (S1 pp. 178–179).",
+  "reason": "wrong",
+  "evidence": "references/research/cards/b01.md:257 and :245 (card D004, file pp. 192-193 and 386, Table B.191) and references/research/cards/c03.md:129 (card D010, p. 20): these are the thesis's experiment settings, and SCIP 0.90f had conflict analysis off by default"
+ },
+ {
+  "id": "6184929b16",
+  "text": "A text search of the report finds no mention of an objective cutoff, so the cutoff-plus-recovery remedy proposed by Fischetti, Glover and Lodi was not a baseline.",
+  "where": "references/research/05-peer-critique.md:301",
+  "lost": {
+   "qualifier": [
+    "no"
+   ],
+   "words": [
+    "text",
+    "finds",
+    "cutoff"
+   ]
+  },
+  "now": "The report names the original authors' own fixes, an objective limit updated after each new solution with a re-run of the pump, or local search (Local Branching, RINS), and says it takes a different approach (p. 3). It runs only the two pumps (pp. 5-6), so the cutoff-plus-recovery remedy proposed by Fischetti, Glover and Lodi was not a baseline.",
+  "reason": "wrong",
+  "evidence": "references/research/cards/c02.md:425 (card R006, file pp. 4-5 = printed pp. 3-4): the report names the original authors' own fix, an objective limit updated after each new solution with a re-run of the pump, and says it takes a different approach. The other half, that this remedy was not a baseline, is right and stays"
+ }
+]

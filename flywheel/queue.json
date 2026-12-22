@@ -418,10 +418,19 @@
    "references/research/cards/b01.md:146 and :148 (card D004, file p. 334, steps 3 and 5); also references/research/03-process-evidence.md:197：remove coral instances that both solvers solve within 10 s, then drop every second remaining coral instance in Cplex-time order;"
   ],
   "next": "应写成：只从 coral 和 mik 两个子集中删去两者 10 秒内都解出的实例，再把 coral 剩余实例按 CPLEX 时间隔一取一；miplib、milp 等其他子集不按 10 秒规则删简单实例。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-027",
+    "candidate": "bc20744dc4",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-028",
@@ -433,10 +442,19 @@
    "references/research/03-process-evidence.md:246 (THESIS p. 299); card D010, references/research/cards/c03.md:132 (p. 35); thesis text, D004 file p. 313：MiniSat 1.14, Siege v4 and zChaff were tried, and MiniSat 2.0 was best on most instances (S1 p. 299)."
   ],
   "next": "应写成：基线选用 MiniSat 2.0，因为它在多数实例上胜过同时试过的 MiniSat 1.14、Siege v4 和 zChaff；Siege 更快的那个性质另报 Siege 的时间。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-027",
+    "candidate": "bc20744dc4",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-029",
@@ -448,10 +466,19 @@
    "references/research/cards/c06.md:261 (card R021, file pp. 63–64, §8.3 and Table 37)：it stores the whole Farkas proof yᵀAx ≤ yᵀb as a linear row."
   ],
   "next": "应写成：2016 年报告第 8.3 节（文件页 63–64）写明 Gurobi 6.5 把 Farkas 证明整行存为线性约束且没有反向传播；关闭冲突传播后，≥10 s 档整体慢约 5%、受影响模型慢约 10%，全部模型档中受影响模型慢约 6%。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-027",
+    "candidate": "bc20744dc4",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-030",
@@ -463,10 +490,19 @@
    "references/research/cards/b01.md:245 (card D004, file pp. 193, 386); also references/method-records.md:31：So in the SCIP 0.90f MIP benchmarks, conflict analysis was off by default."
   ],
   "next": "应写成：2007 年论文第 11 章的实验设置是冲突只用于传播、不作为割；SCIP 0.90f 的 MIP 基准默认关闭冲突分析。",
-  "state": "open",
+  "state": "adopted",
   "impact": 2,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-027",
+    "candidate": "bc20744dc4",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-031",
@@ -478,10 +514,19 @@
    "references/research/cards/c01.md:153 (card R001, file p. 11, Table 2); also references/component-branching.md:38：Table 2 (p. 11) has 16 MIPLIB 3.0 instances plus 6 randomly generated arborescence-flow instances [Pfe00]."
   ],
   "next": "应写成：16 个 MIPLIB 3.0 实例加 6 个随机生成的 arborescence-flow 实例，共 22 个。",
-  "state": "open",
+  "state": "adopted",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "history": [
+   {
+    "date": "2026-12-22",
+    "round": "scripts/answer_eval/runs/2026-12-21-f-027",
+    "candidate": "bc20744dc4",
+    "verdict": "adopted",
+    "why": "和出处对过，独立复核和闸门都过了"
+   }
+  ]
  },
  {
   "id": "F-032",

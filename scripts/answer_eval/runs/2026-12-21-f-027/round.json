@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-21-f-027",
+ "issue": "F-027",
+ "issues": [
+  "F-027",
+  "F-028",
+  "F-029",
+  "F-030",
+  "F-031"
+ ],
+ "skill": "tobias-achterberg",
+ "folder": "product/milp-team/tobias-achterberg",
+ "fault": "5 statement(s) that their own sources contradict, listed under evidence in the brief: F-027, F-028, F-029, F-030, F-031",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-027",
+   "title": "论文测试集筛选规则被写成对全部实例生效：SKILL.md 说凡两个求解器 10 秒内都解出的实例一律删去，而论文只对 coral 和 mik 两个子集这样做。",
+   "places": [
+    "product/milp-team/tobias-achterberg/SKILL.md:296：drop what both solve within 10 s and thin one set (coral) to every second instance in CPLEX-time order",
+    "references/research/cards/b01.md:146 and :148 (card D004, file p. 334, steps 3 and 5); also references/research/03-process-evidence.md:197：remove coral instances that both solvers solve within 10 s, then drop every second remaining coral instance in Cplex-time order;"
+   ],
+   "fix": "应写成：只从 coral 和 mik 两个子集中删去两者 10 秒内都解出的实例，再把 coral 剩余实例按 CPLEX 时间隔一取一；miplib、milp 等其他子集不按 10 秒规则删简单实例。"
+  },
+  {
+   "id": "F-028",
+   "title": "启发式 3 说论文选用的 SAT 基线是 MiniSat 1.14、Siege v4、zChaff 三者中最强的一个，但论文实际用的是 MiniSat 2.0，这三个是试过后落选的。",
+   "places": [
+    "product/milp-team/tobias-achterberg/SKILL.md:428：Case: the strongest of MiniSat 1.14, Siege v4 and zChaff chosen, Siege's time reported where it wins (THESIS pp. 299, 303)",
+    "references/research/03-process-evidence.md:246 (THESIS p. 299); card D010, references/research/cards/c03.md:132 (p. 35); thesis text, D004 file p. 313：MiniSat 1.14, Siege v4 and zChaff were tried, and MiniSat 2.0 was best on most instances (S1 p. 299)."
+   ],
+   "fix": "应写成：基线选用 MiniSat 2.0，因为它在多数实例上胜过同时试过的 MiniSat 1.14、Siege v4 和 zChaff；Siege 更快的那个性质另报 Siege 的时间。"
+  },
+  {
+   "id": "F-029",
+   "title": "同行批评笔记说 2016 年 presolve 报告里检索不到对偶证明或冲突分析，因此 Gurobi 的说法未获证实，但该报告有一整节讲冲突传播，并说明 Gurobi 直接存储 Farkas 证明。",
+   "places": [
+    "product/milp-team/tobias-achterberg/references/research/05-peer-critique.md:261 (repeated at :483 and :502)：A text search of the 2016 ZIB-Report version of [S9] finds no mention of dual proofs or conflict analysis; the journal version was not read. The claim about Gurobi stays unconfirmed.",
+    "references/research/cards/c06.md:261 (card R021, file pp. 63–64, §8.3 and Table 37)：it stores the whole Farkas proof yᵀAx ≤ yᵀb as a linear row."
+   ],
+   "fix": "应写成：2016 年报告第 8.3 节（文件页 63–64）写明 Gurobi 6.5 把 Farkas 证明整行存为线性约束且没有反向传播；关闭冲突传播后，≥10 s 档整体慢约 5%、受影响模型慢约 10%，全部模型档中受影响模型慢约 6%。"
+  },
+  {
+   "id": "F-030",
+   "title": "出版物笔记把“冲突只用于传播、从不作为割”称为 2007 年的默认设置，但这是论文实验所用的参数，SCIP 0.90f 的 MIP 基准默认关闭冲突分析。",
+   "places": [
+    "product/milp-team/tobias-achterberg/references/research/01-publications.md:313：2007 default: never separated, propagation only (S1 p. 179).",
+    "references/research/cards/b01.md:245 (card D004, file pp. 193, 386); also references/method-records.md:31：So in the SCIP 0.90f MIP benchmarks, conflict analysis was off by default."
+   ],
+   "fix": "应写成：2007 年论文第 11 章的实验设置是冲突只用于传播、不作为割；SCIP 0.90f 的 MIP 基准默认关闭冲突分析。"
+  },
+  {
+   "id": "F-031",
+   "title": "出版物笔记说 2002 年分支实验用了 22 个 MIPLIB 3.0 实例，但其中只有 16 个来自 MIPLIB 3.0，另外 6 个是随机生成的 arborescence-flow 实例。",
+   "places": [
+    "product/milp-team/tobias-achterberg/references/research/01-publications.md:210：2002: on 22 MIPLIB 3.0 instances, history branching in SIP needed 3,533.5 s in total",
+    "references/research/cards/c01.md:153 (card R001, file p. 11, Table 2); also references/component-branching.md:38：Table 2 (p. 11) has 16 MIPLIB 3.0 instances plus 6 randomly generated arborescence-flow instances [Pfe00]."
+   ],
+   "fix": "应写成：16 个 MIPLIB 3.0 实例加 6 个随机生成的 arborescence-flow 实例，共 22 个。"
+  }
+ ],
+ "started": "2026-12-21",
+ "base": "4b7de83462",
+ "candidate": "bc20744dc4",
+ "salt": "c7cc315b4849808b",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-21",
+   "e3ada377d9356692b33cba557f27a0081998a79f84596f6fde1624a169440652"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}
