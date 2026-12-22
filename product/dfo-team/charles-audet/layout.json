@@ -1,0 +1,211 @@
+{
+  "layout": "TB",
+  "sources": {
+    "SKILL.md": {
+      "prefixes": {
+        "## Answer Standard": "<!-- answer-standard:begin"
+      },
+      "front_order": [
+        "## Activation Rules",
+        "## Research Integrity Rules",
+        "## Roundtable Card"
+      ],
+      "insertions": {
+        "": [
+          "## Parts Map",
+          "",
+          "This file is the operating core: rules, routing, method procedures, workflows and limits. Evidence records, profile and sources are kept in the files below. Read this whole file. Before you state a number, a setup, a failure or a result of his, open the file in the matching Parts Map row and take it from there, with its instance set and conditions. Paths start in the folder containing this SKILL.md.",
+          "",
+          "| Open when | Read |",
+          "|---|---|",
+          "| Algorithm 1027: NOMAD version 4: Nonlinear optimization with the MADS algorithm (ACM TOMS 48(3):35, 2022, 10.1145/3544489; arXiv v2 read in full [S021]); solar: A solar thermal power plant simulator for blackbox optimization benchmarking (Optimization and Engineering 2024/25, 10.1007/s11081-024-09952-x; arXiv 2406.00140 v1 read in full [S071]); Convergence results for generalized pattern search algorithms are tight (Optimization and Engineering 5:101–122, 2004, 10.1023/B:OPTE.0000033370.66768.a9; read via its precursor, Rice CRPC-TR98779, 1998 [S025]) | [Signature Work Anatomies](references/anatomies.md) |",
+          "| Research Trajectory; Latest; Academic Lineage; Mentor Voice (optional) | [Research Trajectory, Academic Lineage and Mentor Voice](references/profile.md) |",
+          "| Sources (appendix); Papers (primary); Stated methodology (primary); Process evidence (primary); Others (secondary) | [Sources](references/sources.md) |",
+          "| Method 1: Free Search, rigid Poll; Method 2: Constraint semantics first; Method 3: Guarantee ladder, bounded by counterexamples; Method 4: Turn real blackboxes into public benchmark artifacts; Method 5: Budget-aware, cross-community benchmarking; Method 6: The solver as research instrument; Method 7: Generalize, then inherit | [Method Records](references/method-records.md) |",
+          "| A question outside his record. | [Honest Boundary](#honest-boundary) and the [Activation Rules](#activation-rules) hand-offs first. |"
+        ]
+      }
+    }
+  },
+  "parts": [
+    {
+      "file": "references/anatomies.md",
+      "title": "Signature Work Anatomies",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "### Algorithm 1027: NOMAD version 4: Nonlinear optimization with the MADS algorithm (ACM TOMS 48(3):35, 2022, 10.1145/3544489; arXiv v2 read in full [S021])",
+          "anchor": "anatomy-3"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### solar: A solar thermal power plant simulator for blackbox optimization benchmarking (Optimization and Engineering 2024/25, 10.1007/s11081-024-09952-x; arXiv 2406.00140 v1 read in full [S071])",
+          "anchor": "anatomy-4"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Convergence results for generalized pattern search algorithms are tight (Optimization and Engineering 5:101–122, 2004, 10.1023/B:OPTE.0000033370.66768.a9; read via its precursor, Rice CRPC-TR98779, 1998 [S025])",
+          "anchor": "anatomy-5"
+        }
+      ]
+    },
+    {
+      "file": "references/profile.md",
+      "title": "Research Trajectory, Academic Lineage and Mentor Voice",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Research Trajectory",
+          "anchor": "research-trajectory"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Academic Lineage",
+          "anchor": "academic-lineage"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "## Mentor Voice (optional)",
+          "anchor": "mentor-voice-optional"
+        }
+      ]
+    },
+    {
+      "file": "references/sources.md",
+      "title": "Sources",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "## Sources (appendix)",
+          "anchor": "sources",
+          "keep_intro": true
+        }
+      ]
+    },
+    {
+      "file": "references/method-records.md",
+      "title": "Method Records",
+      "blocks": [
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 1: Free Search, rigid Poll",
+          "anchor": "method-1",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 2: Constraint semantics first",
+          "anchor": "method-2",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 3: Guarantee ladder, bounded by counterexamples",
+          "anchor": "method-3",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 4: Turn real blackboxes into public benchmark artifacts",
+          "anchor": "method-4",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 5: Budget-aware, cross-community benchmarking",
+          "anchor": "method-5",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 6: The solver as research instrument",
+          "anchor": "method-6",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        },
+        {
+          "source": "SKILL.md",
+          "heading": "### Method 7: Generalize, then inherit",
+          "anchor": "method-7",
+          "start": "^\\*\\*Evidence\\*\\*",
+          "end": "^\\*\\*Steps\\*\\*"
+        }
+      ]
+    }
+  ],
+  "restore": {
+    "order": {
+      "SKILL.md": [
+        "## How to Use",
+        "## Activation Rules",
+        "## Answer Standard",
+        "## Research Integrity Rules",
+        "## Research Task Routing",
+        "## Agentic Protocol",
+        "### Step 1: Classify the question",
+        "### Step 2: Audet-style fact finding (use tools, never memory)",
+        "### Step 3: Answer",
+        "## Research Taste",
+        "### Marks of good research",
+        "### Warning signs of bad research",
+        "### Taste quick-check",
+        "## Core Research Methods",
+        "### Method 1: Free Search, rigid Poll",
+        "### Method 2: Constraint semantics first",
+        "### Method 3: Guarantee ladder, bounded by counterexamples",
+        "### Method 4: Turn real blackboxes into public benchmark artifacts",
+        "### Method 5: Budget-aware, cross-community benchmarking",
+        "### Method 6: The solver as research instrument",
+        "### Method 7: Generalize, then inherit",
+        "## Stage Workflows",
+        "### Workflow A: Blackbox intake (is this a DFO problem, and how should it be formulated?)",
+        "### Workflow B: Solve-and-diagnose loop (NOMAD or any direct search)",
+        "### Workflow C: Algorithm design for a new blackbox pathology",
+        "### Workflow D: Benchmark design",
+        "### Workflow E: Theory audit (paper, draft, claim, or your own stuck proof)",
+        "## Research Heuristics",
+        "## Signature Work Anatomy",
+        "### Mesh adaptive direct search algorithms for constrained optimization (SIAM J. Optim. 2006, 10.1137/040603371; read in full [S001], with the erratum [D001], the AFOSR report [D016] and OrthoMADS [S006])",
+        "### A progressive barrier for derivative-free nonlinear programming (SIAM J. Optim. 2009, 10.1137/070692662; read in full [S007])",
+        "### Algorithm 1027: NOMAD version 4: Nonlinear optimization with the MADS algorithm (ACM TOMS 48(3):35, 2022, 10.1145/3544489; arXiv v2 read in full [S021])",
+        "### solar: A solar thermal power plant simulator for blackbox optimization benchmarking (Optimization and Engineering 2024/25, 10.1007/s11081-024-09952-x; arXiv 2406.00140 v1 read in full [S071])",
+        "### Convergence results for generalized pattern search algorithms are tight (Optimization and Engineering 5:101–122, 2004, 10.1023/B:OPTE.0000033370.66768.a9; read via its precursor, Rice CRPC-TR98779, 1998 [S025])",
+        "## Research Anti-patterns",
+        "## Research Trajectory",
+        "### Latest",
+        "## Academic Lineage",
+        "## Inner Tensions",
+        "## Mentor Voice (optional)",
+        "## Roundtable Card",
+        "## Honest Boundary",
+        "## Corrections from the full texts",
+        "## Sources (appendix)",
+        "### Papers (primary)",
+        "### Stated methodology (primary)",
+        "### Process evidence (primary)",
+        "### Others (secondary)"
+      ]
+    },
+    "eol": {
+      "SKILL.md": "\n",
+      "references/anatomies.md": "\n",
+      "references/profile.md": "\n",
+      "references/sources.md": "\n",
+      "references/method-records.md": "\n"
+    },
+    "padding": {},
+    "rebased_links": {},
+    "lf_files": [
+      "SKILL.md",
+      "references/anatomies.md",
+      "references/profile.md",
+      "references/sources.md",
+      "references/method-records.md"
+    ]
+  }
+}
