@@ -48,7 +48,7 @@ Chosen by Scholar counts in the pack, his own folders (Stochastic Networks, Queu
 
 **SW-SD4 · Optimal control of execution costs** [S009; S145] (1,606, his most cited SD-tagged work).
 - *Forced*: the law requires best execution, which nobody had defined [S009 pp. 2–3].
-- *Insight*: best execution as the optimum of a stochastic dynamic program with the trade's own impact in the law of motion; the paper calls the practitioners' equal split "optimal only in one very special case" (linear permanent impact, arithmetic random walk) [S009 pp. 8–9, 43], though its constrained multiplicative-impact case recovers the split at θ = 1 [S009 pp. 36–37]; the LPT law makes impact temporary and keeps the closed form [S009 pp. 20–22].
+- *Insight*: best execution as the optimum of a stochastic dynamic program with the trade's own impact in the law of motion; the paper calls the practitioners' equal split "optimal only in one very special case" (linear permanent impact, arithmetic random walk) [S009 pp. 8–9, 43], though its constrained multiplicative-impact case recovers the split at κ = 1, zero expected growth of the impact factor [S009 pp. 36–37]; the LPT law makes impact temporary and keeps the closed form [S009 pp. 20–22].
 - *Evidence*: simulated savings in cents per share against the equal split, a losing path printed [S009 pp. 14, 23–24]; the portfolio version calibrated on ITG's proprietary trade records [S145 pp. 7–11].
 - *Reception*: limits self-identified (note 05 §5.3, corrected by C18). The 25–40% headline is not a row of its table [S009 pp. 24–25].
 - *Methods*: 5 (the practitioners' rule), 1 (stay linear-quadratic; constraints create 3^k pieces [S009 p. 35]), Heuristic 1. Full anatomy: [09 ledger](../research/09-evidence-ledger.md#anatomy-execution-costs).
@@ -150,12 +150,12 @@ team.json lists no repository team for SD, so the domain is the lead's own groun
 ## 7. Open problems
 
 **Stated in his papers**:
-- systematic policies from relaxations, bounds on the heuristic–relaxation gap, and SDP relaxations for networks [S185 p. 51]; "To the best of our knowledge, there is no systematic approach to derive policies from relaxations." [S368 p. 2];
+- systematic policies from relaxations, bounds on the heuristic–relaxation gap, and SDP relaxations for networks [S185 p. 51]: the 1995 list, whose third item his group has since computed on small instances. On the Rybko–Stolyar network the SDP gain depends on the LP it is added to: 55–60% over S007's LP at ρ ≥ 0.75 but 1–2% at ρ ≤ 0.25 [S007 pp. 16–18], and no significant gain over H010's stronger LP (80.766 against S007's 51.854 at ρ = 0.983) [H010 pp. 24–25; S007 p. 17]; that S007's unnamed network is the same one is [inferred] from identical rates, ρ grid and simulated policy values. On a four-class single station the SDP is short of exact [H010 pp. 25–26]; "To the best of our knowledge, there is no systematic approach to derive policies from relaxations." [S368 p. 2];
 - laws for systems with overtaking, multiserver queues and networks [S336 p. 34; S173 p. 38];
 - large deviations with feedback, several traffic types and scheduling [S177 p. 40]; more than two streams [S187 p. 26];
 - necessity of the stability condition beyond two stations, and the fluid–stochastic equivalence [S181 p. 13]; removing the square in the heavy-traffic order [S123 p. 29];
 - the routing constant gap, which "probably requires a new approach" [S597 p. 39]; partitioning conjectures and networks instead of the plane [S032 p. 16];
-- provably near-optimal dynamic polling policies [S293 p. 37]; an optimal algorithm for the fluid problem [S098 preprint p. 33]; the job-shop additive constant [S205 pp. 27, 41];
+- provably near-optimal dynamic polling policies [S293 p. 37]; an optimal algorithm for the fluid problem [S098 preprint p. 33], open in 1994 and answered in 1998 by his algorithm with Luo, finitely convergent and stopped by its duality gap [S156 pp. 22–23, 29]; what stays open is the cost, with time almost exponential in the accuracy [S156 p. 32] and polynomial-time solvability unknown in 2003 [S207 p. 4]; the job-shop additive constant [S205 pp. 27, 41];
 - a CLT for the optimal TSP, MST and matching [S829 pp. 2–3; S126 p. 5];
 - general fluid MDPs and adaptive parameters [S681 p. 27]; Wordle beyond six rounds [D021 p. 8].
 

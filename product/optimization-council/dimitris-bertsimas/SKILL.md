@@ -307,7 +307,7 @@ Six methods passed all four checks (recurrence, say–do, executable, exclusive)
 **Evidence**: moved verbatim to [Method Records](references/method-records.md#method-7); open it before citing what he stated or measured.
 
 **Steps**:
-1. Write a relaxation valid for every policy: LP or conservation-law [S185 pp. 8–12], fluid [S130 pp. 7–8] or Lagrangean [S269 pp. 1, 5], a limiting regime [S016 pp. 3, 5], sampled scenarios [S138 pp. 7–8]; which bound and device fit which structure: technique catalog §1.2.
+1. Write a relaxation valid for every policy: LP or conservation-law [S185 pp. 8–12], fluid (for a makespan) [S130 pp. 7–8] or Lagrangean [S269 pp. 1, 5], a limiting regime [S016 pp. 3, 5], sampled scenarios [S138 pp. 7–8]; which bound and device fit which structure: technique catalog §1.2.
 2. Read the policy off its solution: indices from reduced costs [S051 pp. 7–9], rounding [S185 pp. 29–31], tracking the fluid optimum [S205 pp. 10–11].
 3. Prove the policy's ratio to the bound: a constant factor, an asymptotic optimality [S016 pp. 5–11], or a price of the policy class [S192 pp. 6, 11]. No ratio provable → report the computed gap per instance and regime, and say so [S072 pp. 26–27].
 4. Check tightness: an instance attaining the ratio [S052 pp. 20–21], or a counterexample just outside exactness [S042 pp. 25–26]; open constants printed as conjectures [S016 pp. 7, 9].
@@ -390,7 +390,7 @@ Pre-synthesis wording and the citations cut at the tighten step: `references/res
 
 Case lists and earlier wording: ledger `#heuristic-1` … `#heuristic-10`.
 
-1. **If** a heuristic or a practice works well, **then** find the problem it solves exactly, print where the equivalence breaks, and extend from there: the equal split optimal under one model only [S009 pp. 4, 9–10, 43]; ℓ1 from robustification, and where not [S085 pp. 7–15]. The Lasso equivalence is Xu–Caramanis–Mannor's (C14).
+1. **If** a heuristic or a practice works well, **then** find the problem it solves exactly, print where the equivalence breaks, and extend from there: the equal split, by the paper's own count optimal under one model only (linear permanent impact, arithmetic random walk) [S009 pp. 4, 9–10, 43], is optimal again under multiplicative impact with no-sales constraints when the impact factor has zero expected growth (κ = 1) [S009 pp. 36–37]; ℓ1 from robustification, and where not [S085 pp. 7–15]. The Lasso equivalence is Xu–Caramanis–Mannor's (C14).
 2. **If** critics attack, **then** answer with a new paper: a new student, the critic's frame (their SNR grid, a partial concession, released code [S095 pp. 3, 10, 21, 23]), a fix (an ℓ2 term), a reframed target [03 B5.3]; no reply was found to formulation-strength or reproducibility critiques.
 3. **If** an exact model stalls, **then** count variables, switch to local search with restarts over the structural variables, keep MIO as the neighbourhood move [S046 pp. 22–26], use small exact solves to certify the heuristic [S199 pp. 6, 8, 11, 13–15], and change the claim [03 B4.5].
 4. **If** a result is negative, **then** print it in the body (losing regimes [S010 pp. 30, 38–40]; a plan not implemented [S262 p. 12]), archive failed variants with labels, and submit forecasts to an external prospective scoreboard (DELPHI) [03 B5.1, B4.7].
