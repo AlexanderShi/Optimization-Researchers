@@ -68,6 +68,14 @@ python -X utf8 scripts/skills.py --pack milp-developer-roundtable --out ../solve
 
 **把 MILP 技能装到 Codex。** 在仓库根目录运行 `python scripts/export_milp_skills.py milp-skills.zip`，指定一个不存在的输出文件。脚本读取本地已提交的 HEAD，导出两个团队、两位 LP 客座和工程入口，共 13 个同级目录。先解压到空目录，再把需要的目录复制到 `~/.agents/skills/`，更新前保留已有的个人改动。只需代码与实验诊断时，可以单独复制 `milp-solver-developer`。脚本会适配技能元数据和内部链接，排除论文全文、原始字幕、私有目录和评测文件。旁引的仓库外部材料只标出处，需查原文时回到来源核对。
 
+### 一条命令装到本机
+
+```sh
+python -X utf8 scripts/skills.py --install all              # 或只写要更新的名字
+```
+
+写进 `~/.claude/skills/`（`--to` 可换目录）。和上面的导出包不同，这是完整的一份：论文卡片、笔记和演讲转写都在，只去掉封存题和审计记录。跨队链接改成同级目录。换下来的旧副本整个挪到 `~/.claude/skills-replaced/<时间>/`，不删。`python -X utf8 scripts/flywheel.py status` 会报还有几个不是最新。
+
 ### 手动安装 Claude Code 技能
 
 把某个研究者目录整体复制到 `~/.claude/skills/<name>/`（例如

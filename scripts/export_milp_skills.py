@@ -84,6 +84,10 @@ def rebase(text, source, target, destinations):
         if key in destinations:
             new = posixpath.relpath(destinations[key], posixpath.dirname(target))
             return f"[{label}]({new}{marker}{anchor})"
+        for file, place in destinations.items():     # a link to a folder that is in the bundle
+            rest = file.removeprefix(key + "/")
+            if rest != file and place.endswith("/" + rest):
+                return f"[{label}]({posixpath.relpath(place[:-len(rest) - 1], posixpath.dirname(target))}/)"
         # Material outside this runtime bundle is identified as a repository reference.
         return f"{label} (in repository `{key}{marker}{anchor}`)"
 

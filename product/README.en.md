@@ -69,6 +69,14 @@ Export moves `type` and `researched` into `metadata`, adjusts cross-team links a
 
 **MILP skills for Codex.** From the repository root run `python scripts/export_milp_skills.py milp-skills.zip` with a new output filename. The script exports both teams, two LP guests and the engineering entry point from the local committed HEAD as 13 sibling folders. Unzip into an empty directory, then copy the desired folders to `~/.agents/skills/`. Preserve local customizations before updating. For direct code and experiment reviews, `milp-solver-developer` also works alone. The exporter adapts metadata and internal links and omits paper full texts, raw transcripts, private directories and evaluation files. Follow repository references for material outside the bundle.
 
+### One command for this machine
+
+```sh
+python -X utf8 scripts/skills.py --install all              # or only the names to update
+```
+
+It writes to `~/.claude/skills/` (`--to` for another folder). Unlike the bundle above this is the complete copy: paper cards, notes and talk transcripts are all there, only sealed test material and audit records are left out. Links between teams become links between neighbouring folders. Older copies are moved whole to `~/.claude/skills-replaced/<time>/`, never deleted. `python -X utf8 scripts/flywheel.py status` says how many are not the newest.
+
 ### Manual installation for Claude Code
 
 Copy a researcher's folder as a whole to `~/.claude/skills/<name>/` (for example

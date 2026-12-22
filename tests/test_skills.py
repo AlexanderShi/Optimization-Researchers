@@ -1,6 +1,7 @@
 """Exercise discovery and export against the actual checkout, in temporary folders."""
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -8,7 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from skills import ROOT, catalog, export, read_section, resolve, search
+from skills import ROOT, catalog, export, install, outdated, read_section, resolve, search
 
 
 class SkillTests(unittest.TestCase):
@@ -115,6 +116,39 @@ class SkillTests(unittest.TestCase):
             self.assertTrue((solver / "agents/openai.yaml").is_file())
             for name in ("dfo-team", "nlp-team"):
                 self.assertEqual(self.skills[name].read_bytes(), (out / name / "SKILL.md").read_bytes())
+
+    def test_install_keeps_the_evidence_and_the_copies_it_replaces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home, kept = Path(tmp) / "skills", Path(tmp) / "kept"
+            names = ["john-j-h-forrest", "milp-roundtable", "tobias-achterberg"]
+            self.assertEqual(install(ROOT, self.skills, names, home, kept), (names, [], [], []))
+            copy = home / "tobias-achterberg"
+            tracked = {line.split("/", 3)[3] for line in subprocess.check_output(
+                ["git", "ls-files", "--", self.skills["tobias-achterberg"].parent], cwd=ROOT, encoding="utf-8").splitlines()}
+            left_out = tracked - {p.relative_to(copy).as_posix() for p in copy.rglob("*") if p.is_file()}
+            self.assertTrue(any("/cards/" in name for name in tracked - left_out))
+            self.assertTrue(all(name.endswith(("holdout.md", "FIDELITY.md", "10-claim-audit.md", ".gitkeep")) or "/private/" in name for name in left_out), left_out)
+            self.assertIn("](../john-j-h-forrest/SKILL.md)", (home / "milp-roundtable/SKILL.md").read_text(encoding="utf-8"))
+            self.assertEqual(outdated(ROOT, self.skills, home), [])
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["skills"])      # no staging folder stays behind
+            if sys.platform == "win32":     # other programs read the skills folder too: access rights come from it
+                rights = subprocess.run(["icacls", str(copy)], capture_output=True).stdout.decode("mbcs", "replace")
+                self.assertEqual({entry[:3] for entry in re.findall(r":(\(\w+\)\S*)", rights)}, {"(I)"}, rights)
+            # Someone wrote into the installed copy: it is set aside whole, and the new file is named.
+            (copy / "notes-of-mine.md").write_text("mine", encoding="utf-8")
+            (copy / "SKILL.md").write_text("changed", encoding="utf-8")
+            self.assertEqual(outdated(ROOT, self.skills, home), ["tobias-achterberg"])
+            self.assertEqual(install(ROOT, self.skills, names, home, kept), (["tobias-achterberg"], names[:2], ["tobias-achterberg/notes-of-mine.md"], []))
+            self.assertEqual((kept / "tobias-achterberg/notes-of-mine.md").read_text(encoding="utf-8"), "mine")
+            self.assertEqual(outdated(ROOT, self.skills, home), [])
+            # Text that installing would not give, and a file that has left the repository, both make a copy old.
+            (home / "milp-roundtable/SKILL.md").write_bytes(self.skills["milp-roundtable"].read_bytes())
+            (home / "john-j-h-forrest/holdout.md").write_text("sealed", encoding="utf-8")
+            self.assertEqual(outdated(ROOT, self.skills, home), names[:2])
+            # A folder that cannot be set aside stays as it was.
+            (copy / "SKILL.md").write_text("changed", encoding="utf-8")
+            written, current, _, failed = install(ROOT, self.skills, names[2:], home, kept)     # kept already holds that name
+            self.assertEqual((written, len(failed), (copy / "SKILL.md").read_text(encoding="utf-8")), ([], 1, "changed"))
 
 
 if __name__ == "__main__":

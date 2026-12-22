@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Find usable skills or export a flat bundle from the current checkout."""
+"""Find usable skills, export a flat bundle from the current checkout, or install complete copies on this machine."""
 
 import argparse
+from contextlib import contextmanager
+from datetime import datetime
 import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import unicodedata
+import uuid
 
 from check_links import ATX_RE, prose_lines, slugify
 from check_triggers import ROOT, description, norm, trigger_phrases
 from export_milp_skills import TEAMS, codex_metadata, rebase, runtime_path
+
+
+SEALED = {"holdout.md", "FIDELITY.md", "10-claim-audit.md", ".gitkeep"}
 
 
 def catalog(root):
@@ -133,8 +138,12 @@ def resolve(root, skills, names):
     return sorted(selected), sorted(pending)
 
 
-def package_files(root, skills, selected):
-    """Plan the flat tree before rewriting any links. Read only tracked runtime files."""
+def package_files(root, skills, selected, complete=False):
+    """Plan the flat tree before rewriting any links. Read only tracked runtime files.
+
+    A bundle to pass on follows the evidence policy. A complete one, for the machine of whoever works with this repository,
+    keeps every card, note and transcript and leaves out only the test material that nobody using a skill may have at hand.
+    """
     files = subprocess.check_output(
         ["git", "ls-files", "-z", "--", "product", "teams"], cwd=root
     ).decode("utf-8").split("\0")
@@ -151,7 +160,10 @@ def package_files(root, skills, selected):
         if len(parts) != 4 or "/".join(parts[:3]) not in folders:
             continue
         _, team, name, rel = parts
-        if f"product/{team}" in TEAMS or not rel.startswith("references/"):
+        if complete:
+            if parts[3].rsplit("/", 1)[-1] in SEALED or "private" in rel.split("/"):
+                continue
+        elif f"product/{team}" in TEAMS or not rel.startswith("references/"):
             # Same scripts, fixtures and open evidence policy as the MILP ZIP.
             if not runtime_path(rel, name):
                 continue
@@ -174,26 +186,113 @@ def package_files(root, skills, selected):
     return destinations
 
 
-def export(root, skills, selected, out):
+def contents(root, src, dst, destinations):
+    """A file as it stands in the flat tree, with its links pointing there."""
+    source = root / src
+    if source.resolve() != source:
+        raise ValueError(f"Expected a regular checkout file: {source}")
+    if src.startswith("teams/") or source.suffix != ".md":
+        return source.read_bytes()
+    text = source.read_text(encoding="utf-8-sig")
+    if source.name == "SKILL.md":
+        text = codex_metadata(text, source.parent.name)
+    return rebase(text, src, dst, destinations).encode("utf-8")
+
+
+@contextmanager
+def staging(parent):
+    """A new folder with the access rights of its parent. tempfile makes a private one, and on Windows a renamed folder keeps that."""
+    folder = parent / f".skills-{uuid.uuid4().hex}"
+    folder.mkdir()
+    try:
+        yield folder
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def export(root, skills, selected, out, beside=(), complete=False):
+    """Write the selected skills to a new folder. Links to the skills named in beside, which are there already, stay links."""
     if out.exists() or out.is_symlink():
         raise ValueError(f"Choose a new output directory. Already exists: {out}")
-    destinations = package_files(root, skills, selected)
+    destinations = package_files(root, skills, {*selected, *beside}, complete)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
-        bundle = Path(tmp) / "skills"
+    with staging(out.parent) as tmp:
+        bundle = tmp / "skills"
         for src, dst in destinations.items():
-            source, target = root / src, bundle / dst
-            if source.resolve() != source:
-                raise ValueError(f"Expected a regular checkout file: {source}")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if src.startswith("teams/") or source.suffix != ".md":
-                shutil.copyfile(source, target)
-                continue
-            text = source.read_text(encoding="utf-8-sig")
-            if source.name == "SKILL.md":
-                text = codex_metadata(text, source.parent.name)
-            target.write_text(rebase(text, src, dst, destinations), encoding="utf-8")
+            if dst.split("/", 1)[0] in selected:
+                target = bundle / dst
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(contents(root, src, dst, destinations))
         bundle.rename(out)
+
+
+def tree(folder):
+    """The files below a folder, without regard to line endings."""
+    return {p.relative_to(folder).as_posix(): p.read_bytes().replace(b"\r\n", b"\n") for p in folder.rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts}
+
+
+def installed(skills, home):
+    return [name for name in skills if (home / name / "SKILL.md").is_file()]
+
+
+def outdated(root, skills, home):
+    """Installed skills that are not what installing them now would give."""
+    there = installed(skills, home)
+    destinations, behind = package_files(root, skills, there, complete=True), set()
+    for src, dst in destinations.items():
+        name, copy = dst.split("/", 1)[0], home / dst
+        if name in behind:
+            continue
+        if not (root / src).is_file():      # deleted here, not committed yet
+            behind.add(name)
+            continue
+        same = copy.is_file() and copy.read_bytes().replace(b"\r\n", b"\n")
+        source = (root / src).read_bytes().replace(b"\r\n", b"\n")
+        # Only a file with links, or a SKILL.md, is changed by installing: compare the others as they are.
+        changes = b"](" in source or dst.endswith("/SKILL.md")
+        if same != (contents(root, src, dst, destinations).replace(b"\r\n", b"\n") if changes else source):
+            behind.add(name)
+    # A file that has left the repository, or sealed material in an older copy.
+    behind |= {name for name in there if {f"{name}/{rel}" for rel in tree(home / name)} - set(destinations.values())}
+    return sorted(behind)
+
+
+def install(root, skills, selected, home, replaced):
+    """Put complete copies into a skills folder. An older copy is moved to `replaced`, on the same drive, and never deleted.
+    Each folder changes by renaming alone: one that is in use stays as it was. Returns the names written, those already up to
+    date, files that only an older copy had, and what could not be replaced."""
+    home.mkdir(parents=True, exist_ok=True)
+    written, current, only_old, failed = [], [], [], []
+    with staging(home.parent) as tmp:
+        fresh = tmp / "skills"
+        export(root, skills, selected, fresh, installed(skills, home), complete=True)
+        for name in selected:
+            old, new = home / name, fresh / name
+            if old.resolve() != home.resolve() / name:
+                failed.append(f"{name}: a link to {old.resolve()}, install there")
+                continue
+            before = tree(old) if old.exists() else {}
+            if before == tree(new):
+                current.append(name)
+                continue
+            try:
+                if before:
+                    replaced.mkdir(parents=True, exist_ok=True)
+                    old.rename(replaced / name)
+                try:
+                    new.rename(old)
+                except BaseException:
+                    if before:
+                        (replaced / name).rename(old)
+                    raise
+            except OSError as error:
+                failed.append(f"{name}: {error}")
+                continue
+            written.append(name)
+            only_old += [f"{name}/{rel}" for rel in sorted(before.keys() - tree(old).keys())
+                         if rel.rsplit("/", 1)[-1] not in SEALED and "private" not in rel.split("/")]
+    return written, current, only_old, failed
 
 
 def main():
@@ -202,10 +301,12 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--read", nargs="+", metavar="NAME", help="Show a skill outline or read NAME HEADING")
     mode.add_argument("--pack", nargs="+", metavar="NAME", help="Preview one or more skill bundles, or all")
+    mode.add_argument("--install", nargs="+", metavar="NAME", help="Install complete copies of one or more skills, or all, on this machine")
     parser.add_argument("--out", type=Path, help="Export the preview to a new directory")
+    parser.add_argument("--to", type=Path, default=Path.home() / ".claude" / "skills", help="Skills folder for --install (default ~/.claude/skills)")
     args = parser.parse_args()
-    if (args.out and not args.pack) or ((args.pack or args.read) and args.words):
-        parser.error("Choose search words, --read NAME [HEADING], or --pack NAME... [--out NEW_DIRECTORY]")
+    if (args.out and not args.pack) or ((args.pack or args.read or args.install) and args.words):
+        parser.error("Choose search words, --read NAME [HEADING], --pack NAME... [--out NEW_DIRECTORY], or --install NAME... [--to DIRECTORY]")
     try:
         skills = catalog(ROOT)
         if args.read:
@@ -214,6 +315,21 @@ def main():
                 parser.error(f"No skill named {name}. Use the skill name shown by search.")
             print(read_section(skills[name], " ".join(heading)))
             return 0
+        if args.install:
+            selected, pending = resolve(ROOT, skills, args.install)
+            replaced = args.to.absolute().parent / "skills-replaced" / datetime.now().strftime("%Y-%m-%d-%H%M%S")
+            written, current, only_old, failed = install(ROOT, skills, selected, args.to.absolute(), replaced)
+            print(f"{len(written)} installed in {args.to}, {len(current)} already up to date")
+            if replaced.exists() and any(replaced.iterdir()):
+                print(f"The copies they replace are in {replaced}")
+            if only_old:
+                print(f"{len(only_old)} files stood only in an older copy: {', '.join(only_old[:8])}{' …' if len(only_old) > 8 else ''}")
+            dirty = subprocess.check_output(["git", "status", "--porcelain", "-uno", "--", "product", "teams/*/SKILL.md"], cwd=ROOT).splitlines()
+            if dirty:
+                print(f"Note: {len(dirty)} uncommitted changes in the checkout count as its text", file=sys.stderr)
+            for line in failed:
+                print(f"Not replaced: {line}", file=sys.stderr)
+            return int(bool(failed))
         if not args.pack:
             results = list(search(skills, args.words))
             for name, summary in results:
