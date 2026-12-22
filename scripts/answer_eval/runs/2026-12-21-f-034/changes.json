@@ -1,0 +1,226 @@
+[
+ {
+  "id": "cb2ff22e5f",
+  "text": "Caveat: one instance (dcp2) is not public.",
+  "where": "SKILL.md:300",
+  "reason": "wrong",
+  "evidence": "dcp2 can be downloaded: Hall's page https://webhomes.maths.ed.ac.uk/hall/PublicLP/ offers the file with the paper's dimensions, and HuHa13_TestSet.zip holds all 30 problems, dcp2 included (references/research/04-mentorship.md:200, C2; checked 2026-12-21)."
+ },
+ {
+  "id": "1acdbf5aec",
+  "text": "Practice: a serial benchmark precedes every parallel claim (ParISS against Clp [E11]; hsol against Clp and Cplex [E13; Th]; hsol 2.29 times faster than Clp [MPC]); the we …",
+  "where": "SKILL.md:204",
+  "lost": {
+   "qualifier": [
+    "not"
+   ],
+   "words": [
+    "rebuilt from",
+    "tuned"
+   ]
+  },
+  "now": "Practice: a serial benchmark precedes every parallel claim (ParISS against Clp [E11]; hsol against Clp and Cplex [E13; Th]; hsol 2.29 times faster than Clp [MPC]); the serial solver hsol was written from scratch because no public code suited [Th p.16], while PAMI began as the weak 2011 prototype ParISS and came out of it by \"revisions and refinements\" [MPC p.126] (the thesis cites the ParISS paper, without the name, as PAMI's preliminary version [Th p.69]); whether hsol replaced or continued ParISS is not stated (03 C-5); net gains (1.49, 1.51) reported beside self-relative ones (2.23, 2.34) (03 PE-01, PE-02, PE-24).",
+  "reason": "wrong",
+  "evidence": "Th p.16 gives unsuitable public codes as the reason for writing HSOL and says nothing of a discarded prototype. Th p.69 cites the ParISS paper as the preliminary version of PAMI, and MPC p.126 describes \"revisions and refinements\" of ParISS (references/research/03-process-evidence.md:409, C-5)."
+ },
+ {
+  "id": "bc4fe2270e",
+  "text": "Practice flaws not to imitate: the cutoff tuned on the evaluation set; the sweep not re-run for the journal; commercial baselines without presolve or crash; one non-publi …",
+  "where": "SKILL.md:419",
+  "lost": {
+   "number": [
+    "one"
+   ],
+   "name": [
+    "dcp2"
+   ]
+  },
+  "now": "Practice flaws not to imitate: the cutoff tuned on the evaluation set; the sweep not re-run for the journal; commercial baselines without presolve or crash.",
+  "reason": "wrong",
+  "evidence": "dcp2 can be downloaded: Hall's page https://webhomes.maths.ed.ac.uk/hall/PublicLP/ offers the file with the paper's dimensions, and HuHa13_TestSet.zip holds all 30 problems, dcp2 included (references/research/04-mentorship.md:200, C2; checked 2026-12-21)."
+ },
+ {
+  "id": "69fc442d39",
+  "text": "The only dating is his \"since 2019\" in the 2022 talk (S47).",
+  "where": "references/research/01-publications.md:345",
+  "lost": {
+   "qualifier": [
+    "only"
+   ]
+  },
+  "now": "His \"since 2019\" in the 2022 talk (S47) dates the product work, and The Paper already calls him vice president on 8 Oct 2019 (note 04 §1).",
+  "reason": "wrong",
+  "evidence": "The first dated Cardinal evidence is 8 Oct 2019, not Aug 2021: The Paper of that date quotes \"杉数科技副总裁皇甫琦\" (references/research/04-mentorship.md:32; https://www.thepaper.cn/newsDetail_forward_4618351, reopened 2026-12-21)."
+ },
+ {
+  "id": "c461867c40",
+  "text": "Hall's HuHa13 page: \"With the exception of dcp2, the test problems used in this paper are drawn from a variety of public domain test sets.\" The other 29 are distributed a …",
+  "where": "references/research/05-peer-critique.md:178",
+  "lost": {
+   "number": [
+    "29"
+   ],
+   "words": [
+    "other",
+    "distributed"
+   ]
+  },
+  "now": "Hall's HuHa13 page: \"With the exception of dcp2, the test problems used in this paper are drawn from a variety of public domain test sets.\" Correction (pages reopened 2026-12-21): dcp2 can be downloaded. The HuHa13 page links it to Hall's PublicLP page, which offers the file, and HuHa13_TestSet.zip holds all 30 problems, dcp2 included (note 04 C2).",
+  "reason": "wrong",
+  "evidence": "HuHa13_TestSet.zip lists 30 problems, not 29, and dcp2 is one of them (https://webhomes.maths.ed.ac.uk/hall/HuHa13/, archive listing read 2026-12-21; references/research/04-mentorship.md:200, C2)."
+ },
+ {
+  "id": "0784cb49a8",
+  "text": "T6. FICO → Cardinal Operations: from component developer to suite builder (between Jul 2017 and Aug 2021)",
+  "where": "references/research/06-trajectory.md:136",
+  "lost": {
+   "number": [
+    "2021"
+   ]
+  },
+  "now": "T6. FICO → Cardinal Operations: from component developer to suite builder (between Jul 2017 and Oct 2019)",
+  "reason": "wrong",
+  "evidence": "The first dated Cardinal evidence is 8 Oct 2019, not Aug 2021: The Paper of that date quotes \"杉数科技副总裁皇甫琦\" (references/research/04-mentorship.md:32; https://www.thepaper.cn/newsDetail_forward_4618351, reopened 2026-12-21)."
+ },
+ {
+  "id": "a9ed411746",
+  "text": "The last FICO evidence is 13 Jul 2017; the first Cardinal evidence is 14 Aug 2021, as vice president.",
+  "where": "references/research/06-trajectory.md:139",
+  "lost": {
+   "number": [
+    "14",
+    "2021"
+   ]
+  },
+  "now": "The last dated FICO evidence is 13 Jul 2017, and Hall's 2019 slides give \"FICO Xpress (2013–2018)\"; the first Cardinal evidence is 8 Oct 2019, as vice president, in The Paper (both note 04 §1).",
+  "reason": "wrong",
+  "evidence": "The first dated Cardinal evidence is 8 Oct 2019, not Aug 2021: The Paper of that date quotes \"杉数科技副总裁皇甫琦\" (references/research/04-mentorship.md:32; https://www.thepaper.cn/newsDetail_forward_4618351, reopened 2026-12-21)."
+ },
+ {
+  "id": "2ee1195f96",
+  "text": "| Full-suite commercial solver (COPT) | ≤ 2021 (VP), product 2019 | With a national wave: the 2026 survey lists COPT (2019), MindOpt (2020), OptVerse (2021), LeOPT (2022) …",
+  "where": "references/research/06-trajectory.md:171",
+  "lost": {
+   "number": [
+    "2021"
+   ]
+  },
+  "now": "| Full-suite commercial solver (COPT) | ≤ Oct 2019 (VP), product 2019 | With a national wave: the 2026 survey lists COPT (2019), MindOpt (2020), OptVerse (2021), LeOPT (2022), TAYLOR (2024) | Ongoing | Survey [S]; The Paper (note 04 §1); QbitAI; COPT guide |",
+  "reason": "wrong",
+  "evidence": "The first dated Cardinal evidence is 8 Oct 2019, not Aug 2021: The Paper of that date quotes \"杉数科技副总裁皇甫琦\" (references/research/04-mentorship.md:32; https://www.thepaper.cn/newsDetail_forward_4618351, reopened 2026-12-21)."
+ },
+ {
+  "id": "13fbb9b67b",
+  "text": "Joining Cardinal Operations: not dated (between Jul 2017 and Aug 2021).",
+  "where": "references/research/06-trajectory.md:250",
+  "lost": {
+   "number": [
+    "2021"
+   ]
+  },
+  "now": "Joining Cardinal Operations: not dated (between Jul 2017 and Oct 2019).",
+  "reason": "wrong",
+  "evidence": "The first dated Cardinal evidence is 8 Oct 2019, not Aug 2021: The Paper of that date quotes \"杉数科技副总裁皇甫琦\" (references/research/04-mentorship.md:32; https://www.thepaper.cn/newsDetail_forward_4618351, reopened 2026-12-21)."
+ },
+ {
+  "id": "90a9ece06a",
+  "text": "Hall's HuHa13 page treats it as the one non-public problem.",
+  "where": "references/research/04-mentorship.md:200",
+  "lost": {
+   "number": [
+    "one"
+   ],
+   "words": [
+    "treats it as the",
+    "non"
+   ]
+  },
+  "now": "Hall's HuHa13 page links dcp2 to it and says only that the other problems are drawn from public domain test sets.",
+  "reason": "wrong",
+  "evidence": "The page https://webhomes.maths.ed.ac.uk/hall/HuHa13/ does not call dcp2 non-public. It says the other problems are \"drawn from a variety of public domain test sets\" and links dcp2 to the PublicLP page that offers it (references/research/04-mentorship.md:200, C2; checked 2026-12-21)."
+ },
+ {
+  "id": "eef7fd3d59",
+  "text": "| Start not verified (≤ Aug 2021) to 2026: Cardinal Operations, COPT | Company founded 2016 (Jiemian, company sources) | Full-suite product on Windows, Linux and macOS; G …",
+  "where": "references/research/06-trajectory.md:183",
+  "lost": {
+   "number": [
+    "2021"
+   ]
+  },
+  "now": "| Start not verified (≤ Oct 2019) to 2026: Cardinal Operations, COPT | Company founded 2016 (Jiemian, company sources) | Full-suite product on Windows, Linux and macOS; GPU paths from COPT 7.1 (2024); cuPDLP-C used NVIDIA H100; COPT GPU barrier improvements in 8.0.x (2025–26). Company voice (Xinhua, 2026-04-28, co-founder Wang Xi, not Huangfu): GPU heterogeneous computing base and a \"自主可控的加速计算数学库（CAML）\" (translation: a self-controlled accelerated math library, CAML) | Company R&D. NSFC grants to Ge are acknowledged in cuPDLP-C. The cuPDLP-C co-authors are from UChicago, SUFE and Stanford | VP (2019, 2021) |",
+  "reason": "wrong",
+  "evidence": "The first dated Cardinal evidence is 8 Oct 2019, not Aug 2021: The Paper of that date quotes \"杉数科技副总裁皇甫琦\" (references/research/04-mentorship.md:32; https://www.thepaper.cn/newsDetail_forward_4618351, reopened 2026-12-21)."
+ },
+ {
+  "id": "e748a02a89",
+  "text": "| 43 | data | Julian Hall: LP test problems (PublicLP) | J. A. J. Hall | n.d. | webhomes.maths.ed.ac.uk | https://webhomes.maths.ed.ac.uk/hall/PublicLP/ | ✅ | 03,04 | Pag …",
+  "where": "references/sources/RESOURCES.md:55",
+  "lost": {
+   "source key": [
+    "DCP2"
+   ],
+   "words": [
+    "although",
+    "problem"
+   ]
+  },
+  "now": "| 43 | data | Julian Hall: LP test problems (PublicLP) | J. A. J. Hall | n.d. | webhomes.maths.ed.ac.uk | https://webhomes.maths.ed.ac.uk/hall/PublicLP/ | ✅ | 03,04,05, SKILL (H5) | Page fetched: offers DCP2 for download; HuHa13/ links dcp2 to this page (04 C2) |",
+  "reason": "wrong",
+  "evidence": "The page https://webhomes.maths.ed.ac.uk/hall/HuHa13/ does not call dcp2 non-public. It says the other problems are \"drawn from a variety of public domain test sets\" and links dcp2 to the PublicLP page that offers it (references/research/04-mentorship.md:200, C2; checked 2026-12-21)."
+ },
+ {
+  "id": "f342dffb9c",
+  "text": "Practice: the code base grew in stages:",
+  "where": "references/research/03-process-evidence.md:62",
+  "reason": "wrong",
+  "evidence": "No source says that ParISS and HSOL are one code base. Th p.16 says HSOL \"has been implemented from scratch\", MPC p.126 speaks of ParISS only as the first version of pami, and note 03 records the question as open (references/research/03-process-evidence.md:409, C-5). The list of stages under the line is unchanged."
+ },
+ {
+  "id": "26a28ec230",
+  "text": "These may refer to different operations.",
+  "where": "references/research/03-process-evidence.md:407",
+  "reason": "wrong",
+  "evidence": "The operations overlap. Th p.82, the sentence after the 1% threshold: \"The same switching off consideration is applied throughout the design and implementation of PAMI, especially for the closely related update-dual operation.\" MPC p.131 names update-dual and chuzc1 as well. The 2017 code agrees with the thesis: source file HDualMulti in https://github.com/ERGO-Code/HiGHS/tree/67647f40b0, l. 26-27 and 274-277. Both pages and the file were reopened on 2026-12-22 (references/research/03-process-evidence.md:404-407, C-3)."
+ },
+ {
+  "id": "a58fbe19e6",
+  "text": "The test files were published as a 90 MB zip, and dcp2 is the group's own problem (Hall's HuHa13 page, S24).",
+  "where": "references/research/03-process-evidence.md:144",
+  "lost": {
+   "words": [
+    "group own"
+   ]
+  },
+  "now": "The test files were published as a 90 MB zip (Hall's HuHa13 page, S24), and dcp2 is one of the two problems that the 2011 talk lists as \"Two of the authors' problems\" (S15 slide 33; in its tables, slides 34–36, only dcp1 and dcp2 are from outside Netlib and Kennington).",
+  "reason": "wrong",
+  "evidence": "The cited page does not say it. https://webhomes.maths.ed.ac.uk/hall/HuHa13/ says only that, dcp2 excepted, the test problems are drawn from public domain test sets, and links dcp2 to PublicLP. The nearest source is slide 33 of the PPAM 2011 talk (\"Two of the authors' problems\"), which is now cited, and Galabova's thesis p.41 calls dcp2 Format International's (references/research/04-mentorship.md:200, C2; page, slides and thesis reopened on 2026-12-22)."
+ },
+ {
+  "id": "1963ea8034",
+  "text": "His working rule was to build an excellent serial solver first (ParISS, then hsol) and parallelise only on that base (PAMI, SIP).",
+  "where": "references/research/06-trajectory.md:33",
+  "lost": {
+   "words": [
+    "working",
+    "excellent"
+   ]
+  },
+  "now": "His stated rule is to build a good serial solver first and parallelise only on that base (thesis p. 16). In practice the parallel prototype ParISS came before he had such a solver (May 2011: 2.7 times slower than Clp on one core); by 2013 its revised successor PAMI, and SIP, were built on the serial solver hsol (T2; note 03 C-5).",
+  "reason": "wrong",
+  "evidence": "ParISS was not an excellent serial solver built first. ERGO-11-007 calls it \"a prototype parallel implementation\" (p. 4, Figure 3) and puts it 2.7 times slower than Clp on one core (p. 6), and MPC p.126 says the concept of pami was introduced there under the name ParISS (references/research/03-process-evidence.md:409, C-5). The rule itself stays, with its source Th p.16."
+ },
+ {
+  "id": "b6b756e051",
+  "text": "| 2013-07-01 (deposited 2013-10-22) | PhD, The University of Edinburgh: \"High performance simplex solver\" (99 pp.). The code is now named HSOL. ERA lists Hall and Gondzio …",
+  "where": "references/research/06-trajectory.md:50",
+  "lost": {
+   "words": [
+    "code is now"
+   ]
+  },
+  "now": "| 2013-07-01 (deposited 2013-10-22) | PhD, The University of Edinburgh: \"High performance simplex solver\" (99 pp.). The thesis names its solver HSOL. ERA lists Hall and Gondzio as contributors. Funding: \"I am grateful to the Format International Ltd. and NAIS for their financial support.\" | [practice] P; [stated] P | ERA OAI record; thesis p. 7 |",
+  "reason": "wrong",
+  "evidence": "The thesis does not say that the code was renamed. Th p.16 names the solver HSOL and says it was implemented from scratch, and the name ParISS occurs nowhere in the thesis (full-text search of the PDF, 2026-12-22; references/research/03-process-evidence.md:409, C-5)."
+ }
+]

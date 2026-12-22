@@ -1,0 +1,103 @@
+{
+ "id": "2026-12-21-f-034",
+ "issue": "F-034",
+ "issues": [
+  "F-034",
+  "F-035",
+  "F-036",
+  "F-037",
+  "F-038",
+  "F-039"
+ ],
+ "skill": "qi-huangfu",
+ "folder": "product/lp-team/qi-huangfu",
+ "fault": "6 statement(s) that their own sources contradict, listed under evidence in the brief: F-034, F-035, F-036, F-037, F-038, F-039",
+ "kind": "wrong",
+ "evidence": [
+  {
+   "id": "F-034",
+   "title": "SKILL 称 2011 年的弱原型 ParISS 被“从零重写，而不是调优”，但所引论文第 16 页没有提到 ParISS，期刊论文说 PAMI 是在 ParISS 上反复修订改进得来的。",
+   "places": [
+    "product/lp-team/qi-huangfu/SKILL.md:204 (the same case is the basis of the rebuild rule at SKILL.md:274)：the weak 2011 prototype was rebuilt from scratch, not tuned [Th p.16]",
+    "references/research/03-process-evidence.md:409 (C-5) and :314 (F-2, ParISS 2.0); MPC 2018 p.126 decides (read in the preprint arXiv:1503.01889, PDF p. 9); Th p.16 gives unsuitable public-domain codes as the reason for writing HSOL and does not mention ParISS：The 2018 paper describes PAMI as the result of \"revisions and refinements\" of ParISS (S7 p. 126)."
+   ],
+   "fix": "应写成：串行求解器 HSOL 因公开代码不适合作基础而从零编写 [Th p.16]，并行方案 PAMI 则由 ParISS 经多次修订改进而来 [MPC p.126]，HSOL 与 ParISS 是重写还是延续并不清楚，因此不能当作“停止调优、推倒重写”的实证案例。"
+  },
+  {
+   "id": "F-035",
+   "title": "方法 5 第 4 步把 1% 写成所有数据并行的“实测盈亏平衡密度”，但 1% 只是论文中 PRICE 和 CHUZC 所用的开关阈值，期刊论文对向量运算用的是 5–10%。",
+   "places": [
+    "product/lp-team/qi-huangfu/SKILL.md:227：switch data parallelism off below the measured break-even density (1%)",
+    "references/research/03-process-evidence.md:165 and :403-407 (C-3); MPC 2018 p.131 decides for vector operations; Th p.82 gives \"threshold 1%\" for price and chuzc, with no break-even measurement：The performance of pami is not sensitive to the thresholds of 5–10% which are used."
+   ],
+   "fix": "应写成：PRICE/CHUZC 在 e_p 密度低于 1% 时关闭并行 [Th p.82]，向量运算的阈值为 5–10% 且性能对其不敏感 [MPC p.131]，两者都是采用的阈值而非实测盈亏平衡点，读者应在自己的机器上测定。"
+  },
+  {
+   "id": "F-036",
+   "title": "SKILL 两处说测试题 dcp2 不公开并把它列为实践缺陷，但 Hall 的网页提供该题的公开下载。",
+   "places": [
+    "product/lp-team/qi-huangfu/SKILL.md:300 (repeated as a practice flaw at SKILL.md:419)：Caveat: one instance (dcp2) is not public.",
+    "references/research/04-mentorship.md:200 (C2); Hall's PublicLP page decides (it lists DCP2, 32388 × 21087, 559390 nonzeros; dcp2.gz answers HTTP 200 with Last-Modified 22 Apr 2002, checked 2026-12-21); Hall's HuHa13 page links dcp2 to that page：Yet Hall's PublicLP page offers `DCP2` (32388 × 21087, 559390 nonzeros, the same dimensions) for download"
+   ],
+   "fix": "应写成：dcp2 不来自公开测试集，Galabova 称其不公开，但它可从 Hall 的 PublicLP 页面下载，因此应从“实践缺陷”中删去这一条。"
+  },
+  {
+   "id": "F-037",
+   "title": "SKILL 说最近 12 个月没有他名下的新内容、最近一条有日期的记录是 2025 年 6 月 27 日的报告，但他署名第二作者的 COPT 用户指南 v4 发布于 2026 年 1 月 30 日，正好落在这 12 个月内。",
+   "places": [
+    "product/lp-team/qi-huangfu/SKILL.md:368：his latest dated item is the invited HiGHS Workshop talk of 27 Jun 2025",
+    "references/research/06-trajectory.md:209 (and :76); arXiv:2208.14314 submission history, v4 of 30 Jan 2026, decides：arXiv 2208.14314v4, COPT User Guide Ver 8.0.1; Huangfu still 2nd author"
+   ],
+   "fix": "应写成：最近 12 个月没有新的研究论文、报告或公开提交，署他名字的最新记录是 2026 年 1 月 30 日的 COPT 用户指南 v4（团队文档），个人发言的最新记录是 2025 年 6 月 27 日的报告。"
+  },
+  {
+   "id": "F-038",
+   "title": "轨迹笔记说他在杉数科技的最早证据是 2021 年 8 月，但另外两份笔记引用的澎湃新闻报道在 2019 年 10 月 8 日就称他为杉数科技副总裁。",
+   "places": [
+    "product/lp-team/qi-huangfu/references/research/06-trajectory.md:139 (same range at :136 and :250)：The last FICO evidence is 13 Jul 2017; the first Cardinal evidence is 14 Aug 2021, as vice president.",
+    "references/research/04-mentorship.md:32 and references/research/02-methodology.md:66 (The Paper, 2019-10-08); SKILL.md:364 already has the right date：The Paper of 2019-10-08 calls him \"杉数科技副总裁\" (Cardinal Operations vice-president)."
+   ],
+   "fix": "应写成：杉数科技的最早证据是 2019 年 10 月 8 日澎湃新闻报道中的副总裁头衔，入职时间的上限相应改为 2019 年 10 月。"
+  },
+  {
+   "id": "F-039",
+   "title": "轨迹笔记说 2025–2026 年没有找到他名下的任何报告，但他在 2025 年 6 月 27 日的 HiGHS Workshop 上做过特邀报告。",
+   "places": [
+    "product/lp-team/qi-huangfu/references/research/06-trajectory.md:158：No talk, paper or role change under his name was found for 2025–2026.",
+    "references/research/04-mentorship.md:120 and references/research/02-methodology.md:436 (slides and workshop schedule); SKILL.md:368 also cites the talk：\"Early history and recent observations of HiGHS\", HiGHS Workshop 2025, Edinburgh, 27 June 2025."
+   ],
+   "fix": "应写成：2025 年 6 月 27 日他在 HiGHS Workshop 2025 做了特邀报告，此后没有找到新的报告、研究论文或职务变动。"
+  }
+ ],
+ "started": "2026-12-21",
+ "base": "4b7de83462",
+ "candidate": "81615d4ce7",
+ "salt": "6b6d9671ba54247e",
+ "rule": {
+  "screen_replies": 3,
+  "screen_fail": 2,
+  "second_replies": 2,
+  "guard_replies": 2,
+  "recheck_replies": 2,
+  "easy_old": 0.75,
+  "stop_new": 0.25,
+  "adopt_new": 0.8333333333333334,
+  "adopt_lead": 0.3333333333333333,
+  "saturated_old": 0.75,
+  "reject_lead": 0.16666666666666666,
+  "veto_margin": 2,
+  "park_after": 2,
+  "guard_questions": 4
+ },
+ "options": {
+  "effort": "high"
+ },
+ "tools": [
+  [
+   "2026-12-21",
+   "e3ada377d9356692b33cba557f27a0081998a79f84596f6fde1624a169440652"
+  ]
+ ],
+ "attempts": [],
+ "questions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}
