@@ -178,9 +178,9 @@ P = primary (his own text or talk, co-authored included). S = secondary.
   - ≈ The thesis rules (P1 p. 320, 2007):
     - drop instances neither solver solves in 1 h;
     - remove duplicates between sets;
-    - drop instances both solvers solve in under 10 s;
-    - in one set, sort by CPLEX time and drop every second instance;
-    - drop numerically too-hard register widths.
+    - in two of the ten sets only (coral, mik), drop instances both solvers solve in under 10 s;
+    - in one set (coral), sort by CPLEX time and drop every second instance;
+    - in one set (alu), drop trivial instances and numerically too-hard register widths.
   - ≈ Single-class test sets count as three pseudo-instances each, so they do not dominate the total (P1 p. 322).
   - ≈ In 2016: 3,182 public and commercial models solvable within 10,000 s by some Gurobi release (P9 p. 3).
 - **E-5 Machine and timing discipline.**
@@ -352,7 +352,7 @@ P = primary (his own text or talk, co-authored included). S = secondary.
 | B3 | Measure a component by turning it off against the default; report geometric-mean (later shifted) ratios | P1 p. 2 and Part II (2007); P10 abstract (2013); P9 §1.1 (2016); P14 ~1:20:16 (2020) | 4 sources, 2007–2020 |
 | B4 | Fewer nodes, a better bound or a violated cut do not prove a speedup; total time decides | P3 pp. 10–11 (2004); P5 abstract (2005); P1 pp. 69–70, 113 (2007); P14 1:19:14 (2020); P12 41:08 (2023) | 5 sources, 2004–2023 |
 | B5 | MIP progress is many small improvements that add up, a bag of tricks | P1 p. 2 (2007); P13 0:02:35 (2019); P14 1:06:18 (2020); P15 0:04:04 (2021); P16 0:11:12 (2022); P12 52:01 (2023); P17 0:03:06 (2025) | 7 sources, 2007–2025 |
-| B6 | Exclude trivially easy models; report brackets by the slower run's time | P1 p. 320 (2007); P9 p. 3 (2016); webinars 2019, 2020, 2022, 2025; S4 for 2013 | 6+ sources |
+| B6 | Exclude trivially easy models (the thesis only in three of its ten sets: coral, mik and alu); report brackets by the slower run's time | P1 p. 320 (2007); P9 p. 3 (2016); webinars 2019, 2020, 2022, 2025; S4 for 2013 | 6+ sources |
 | B7 | Judge changes across five random seeds; *consistent win* = at least 10% on at least 4 of 5 | P14 (2020); P12 1:05:30 (2023); P17 (2025) | 3 sources [stated, team] |
 | B8 | Conclude from sets, not single instances; tune on sets or you over-tune | P3 p. 9 (2004); P1 pp. 321–322 (2007); P15 0:12:16 (2021); P12 1:07:30 (2023) | 4 sources |
 | B9 | Fair comparisons: equal tolerances, isolated components, expert models on both sides, the right baseline | P3 p. 8 (2004); P5 p. 15 (2005); P1 p. 377 (2007); P13 0:22:59 (2019); P12 51:29, 1:15:16 (2023) | 6 statements, 5 sources |

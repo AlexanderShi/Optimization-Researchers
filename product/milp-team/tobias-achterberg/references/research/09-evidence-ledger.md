@@ -916,6 +916,8 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 3. **Fair yardstick** *(new)*: baseline at its best, equal tolerances, print the loss. Case: the strongest of MiniSat 1.14, Siege v4 and zChaff chosen, Siege's time reported where it wins (THESIS pp. 299, 303); the pump run with its authors' parameters (ZR 05-42 p. 5); SCIP 0.78 about 2× slower than CPLEX 9.03, reasons given (ZR 04-19 pp. 23, 25); CPLEX 10.0.1 run at SCIP's gap tolerances, mipgap 0 and absmipgap 10⁻⁹ (THESIS p. 320) (EP19); ⚠ later all solvers at defaults [R009 p. 9]. ([ledger](#heuristic-3))
 
+*Correction (2026-12-21):* both lines above name the wrong choice. The SAT baseline was MiniSat 2.0, best on most instances; MiniSat 1.14, Siege v4 and zChaff were also tried and not chosen (THESIS p. 299 = [D004 p. 313]; [R008 p. 11]). SKILL.md has the corrected line.
+
 <a id="heuristic-4"></a>
 
 ## Heuristic 4: Debug solution

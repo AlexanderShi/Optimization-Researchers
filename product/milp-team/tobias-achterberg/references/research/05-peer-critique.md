@@ -69,7 +69,7 @@
 | Q4 | Worst cases: strong branching can need exponentially larger trees; branching only on fractional variables is a structural limit | Dey-Dubey-Molinaro-Shah 2023 [S21] (team: Dey) | Indirect: his 2022 deck says worst-case bounds say nothing about practical instances [S12] | Open in theory; within a factor of two of the optimal tree on the tested classes |
 | Q5 | One LP optimum carries too little information under dual degeneracy | Berthold-Salvagnin 2013 [S23]; Berthold-Gamrath-Salvagnin 2019 [S25]; Gamrath-Berthold-Salvagnin 2020 [S24]; Fischetti-Monaci 2012 [S26] (team: Fischetti) | Practice, relayed: PumpReduce (MIP 2010 talk, patent) and a 2018 Aussois talk on degeneracy in Gurobi (neither read) | Absorbed: degeneracy-aware hybrid branching is SCIP default since 7.0 |
 | Q6 | Hand-tuned, input-agnostic rules tuned for average performance on heterogeneous test beds | Khalil et al. 2016 [S27]; Lodi-Zarpellon 2017 [S29]; Gasse et al. 2019 [S28] | Yes, in the 2023 interview (caption): his own 2000 learning experiment collapsed onto one feature, which became reliability branching; he prefers explainable ML that yields rules implemented by hand [S59] | Open; ML wins are on generated families with altered solver settings |
-| Q7 | Graph-based conflict analysis reasons with clauses (resolution), weaker than cut-based reasoning; complemented by dual proofs | Witzig-Berthold-Heinz 2017, 2021 [S31, S32]; Mexi et al. 2023, 2024-25 [S33, S34] (team: Gleixner) | In 2005 he reported that it slowed feasible MIPs by 15% and named better LP-conflict heuristics and clause-database management as future work [S3]. Gurobi's reliance on dual proofs is relayed by [S32] but not found in the 2016 presolve report | Extended; graph analysis is still SCIP default and the fallback of the cut-based method |
+| Q7 | Graph-based conflict analysis reasons with clauses (resolution), weaker than cut-based reasoning; complemented by dual proofs | Witzig-Berthold-Heinz 2017, 2021 [S31, S32]; Mexi et al. 2023, 2024-25 [S33, S34] (team: Gleixner) | In 2005 he reported that it slowed feasible MIPs by 15% and named better LP-conflict heuristics and clause-database management as future work [S3]. Gurobi's reliance on dual proofs is relayed by [S32] and described for Gurobi 6.5 in the co-signed 2016 presolve report ([S9] pp. 61-62) | Extended; graph analysis is still SCIP default and the fallback of the cut-based method |
 | Q8 | Restart only after the root | Anderson-Hendel-Le Bodic-Viernickel 2019 [S36] (successors) | He posed the open question himself: delayed restarts need different criteria (thesis p. 163) | His open question, answered by successors; in-tree restarts in SCIP since 7.0, uncapped in 11.0 |
 | Q9 | Objective-weighted feasibility pump: lower success rate, more iterations; SCIP's version never tests the rounded point and has no cutoff | Berthold-Lodi-Salvagnin 2019 [S37] (co-author); Fischetti 2026, unreviewed [S38] (team) | None. His 2005 report compared only against the pump without an objective cutoff | Open |
 | Q10 | Benchmark method: performance variability, descriptive statistics only, knock-out attributions confounded by interaction, time-limit censoring, heuristics measured by time to optimality | Danna 2008 [S40] (colleague); Lodi-Tramontani 2013 [S41]; Fischetti-Monaci 2014 [S42]; Koch et al. 2022 [S43]; Berthold 2013 [S44] | His 2008 report documented factor-1000 swings from minor formulation changes [S13]. Gurobi tests about 6,000 models with five seeds when the cluster is free (caption, [S59]) | Partly answered in practice; no published reply |
@@ -250,7 +250,7 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
 - PDF p. 9: with conflict analysis (the then SCIP default) as baseline, dual-ray analysis alone is worse. The combination gives 3% (MIPLIB 2010 benchmark) and 18% (a conflict-prone set) less time, and 5% and 25% fewer nodes.
 - PDF p. 10: a conflict pool on top of aging made hardly any difference. [inferred] This is a test of his own 2005 future-work item (clause management), with a null result.
 
-### 3.3 Witzig-Berthold-Heinz 2021 ([S32], P pp. 755, 757, 773, 776, 778, 782)
+### 3.3 Witzig-Berthold-Heinz 2021 ([S32], P pp. 755, 757, 759, 773, 776, 778, 782, 783)
 - p. 755: they follow his concepts and notation.
 - p. 757: his strategy (conflicts for all unique implication points along the path, keeping the promising ones) beat using only the last-level point that SAT practice favours.
 - p. 776, results:
@@ -258,7 +258,7 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
   - dual proofs alone barely change time (6.2% fewer nodes);
   - success rates: combined 83%, dual proof 67%, conflict graph 34% (strict size limit);
   - on 24 infeasible instances conflict-graph analysis beats dual proofs; on feasibility instances the graph gains 10.9% and the combination 24.5%.
-- p. 776, Gurobi: they contrast their dual-proof result with the presolve paper [S9], where dual proofs reportedly cut time by 6% on affected instances. They attribute the gap to test sets and to a Gurobi implementation tuned to rely solely on dual-proof analysis. **A text search of the 2016 ZIB-Report version of [S9] finds no mention of dual proofs or conflict analysis; the journal version was not read. The claim about Gurobi stays unconfirmed.**
+- p. 776, Gurobi: they contrast their dual-proof result with the presolve paper [S9], where dual proofs reportedly cut time by 6% on affected instances. They attribute the gap to test sets and to a Gurobi implementation tuned to rely solely on dual-proof analysis. **The 2016 ZIB-Report version of [S9], which is the one they cite (their reference 4, [S32] p. 783), has this result in section 8.3 (pp. 61-62, Table 37); the journal version was not read.** Gurobi 6.5 stores the whole Farkas proof of an infeasible LP (what they call a dual proof constraint, [S32] p. 759) as a linear row, without SCIP's backward propagation. With the propagation of these rows switched off, affected models are 6% slower in the ≥ 0 s bracket; in the ≥ 10 s bracket the loss is 5% over all models and 10% on the affected ones. That the implementation is tuned to dual proofs is their explanation, not the report's. The claim about Gurobi stays unconfirmed for versions after 6.5. [inferred] His 2026 seminar speaks against "solely": it also describes conflict rows built from propagation conflicts, by aggregating the reason rows and trying MIR ([T001 18:53–24:01], caption, card t3-05; that passage is about MIP in general and does not name Gurobi).
 - p. 778: FICO Xpress uses the combination by default. p. 782: conflict-of-interest note (Berthold FICO; Heinz Gurobi, formerly FICO; Witzig ZIB).
 
 ### 3.4 Mexi et al. 2023 [S33] and 2024-25 [S34] [observed, P; team: Gleixner co-author]
@@ -298,7 +298,7 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
   - the objective feasibility pump found a strictly better solution on 89 of 121 instances and a worse one on 17, tied on 11, and both versions failed on 4;
   - only on acc-6 did it fail where the original succeeded;
   - mean gap fell from 55.0% to 29.5%, with running time only slightly higher.
-- The baseline is the Fischetti-Bertacco-Lodi pump. A text search of the report finds no mention of an objective cutoff, so the cutoff-plus-recovery remedy proposed by Fischetti, Glover and Lodi was not a baseline.
+- The baseline is the Fischetti-Bertacco-Lodi pump. The report names the original authors' own fixes, an objective limit updated after each new solution with a re-run of the pump, or local search (Local Branching, RINS), and says it takes a different approach (p. 3). It runs only the two pumps (pp. 5-6), so the cutoff-plus-recovery remedy proposed by Fischetti, Glover and Lodi was not a baseline.
 
 **Berthold-Lodi-Salvagnin 2019** ([S37], P pp. 5-8; co-author).
 - p. 7: better solution quality on average, at the price of a slightly lower success rate and more iterations and time; cycling is avoided as a side effect.
@@ -331,7 +331,7 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
   - a model counts as "affected" when the simplex iteration count changes;
   - models on which two versions give inconsistent optimal values, due to floating point, are excluded;
   - one 4-core machine, a 3,600 s limit, and 3,182 models drawn from Gurobi's library, chosen as those some Gurobi release solved within 10,000 s;
-  - a text search finds no mention of seeds or variability.
+  - a text search finds no mention of seeds; variability is mentioned once, where further tests showed a speed-up on 40 affected models to be "an artifact of performance variability" (p. 38).
 - **Shifted geometric mean.** It became a community standard: MIPLIB 2017 cites his thesis for its 1 s shift ([S11] p. 444), and Le Bodic-Nemhauser cite the thesis appendix ([S19]).
 - **2013 progress chapter** ([S8], abstract): it presents an unbiased way to analyse benchmark results.
 - **Its finding, as relayed** ([S16] p. 2): branching ranks second of nine components. Replacing it by a textbook rule made solving more than four times slower and solved more than 25% fewer instances.
@@ -424,9 +424,9 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
 ---
 
 ## 9. Presolve (Gurobi era)
-- **The paper** ([S9]): the 2016 ZIB-Report version was read for its method (pp. 1-3) and searched as text; the journal version was not read.
+- **The paper** ([S9]): the 2016 ZIB-Report version was read for its method (pp. 1-3) and its conflict propagation (pp. 61-62) and searched as text; the journal version was not read.
 - **Critique reaching it:**
-  - [S32] p. 776 attributes to it a dual-proof result that the report version does not contain (section 3.3).
+  - [S32] p. 776 attributes to it a dual-proof result, which the report version contains in its section 8.3 (see section 3.3).
   - [S50] states the general gap in certifying presolve (section 7).
   - Koch et al.'s general caveats about studies on vendor-selected sets apply ([S43] pp. 4-5, 12-13).
 - No critique of specific reductions was found.
@@ -480,7 +480,7 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
 - **C5. Restarts.** Only after the root, with delayed restarts inferior on a fixing-count trigger ([S1] pp. 160, 163), versus clairvoyant in-tree restarts outperforming ([S36]), now SCIP defaults ([S14]).
 - **C6. Value of conflict analysis.**
   - Over time in his own texts: 15% slower on feasible MIPs in 2005 ([S3] abstract), more than 10% faster in 2007 ([S1] p. 5).
-  - Graph analysis gains 20.1% on affected instances in SCIP ([S32] p. 776), while Gurobi reportedly relies solely on dual proofs, which in SCIP alone barely change time ([S32] p. 776). The dual-proof claim is not found in the 2016 report version of [S9].
+  - Graph analysis gains 20.1% on affected instances in SCIP ([S32] p. 776), while Gurobi reportedly relies solely on dual proofs, which in SCIP alone barely change time ([S32] p. 776). The 2016 report version of [S9] describes such dual proofs for Gurobi 6.5 and measures 5% in the ≥ 10 s bracket, against the 12% he reported for SCIP (pp. 61-62, Table 37).
 - **C7. Objective feasibility pump.** Better solutions on 89 of 121 instances, mean gap 55.0% to 29.5%, one instance lost ([S4] report p. 6), versus losing to cutoff plus recovery on 116 of 176 instances, median final gap 59% against 30% ([S38] pp. 1-2; unreviewed; comparison added after the pre-declared design).
 - **C8. Heuristics.** Small effect on time to optimality (14%, [S1] p. 4) versus a large effect on the primal bound under the primal integral ([S44], abstract-level only). He concedes the yardstick's limit in the same paragraph.
 - **C9. Practice-first versus theory-first.** Worst-case results say nothing about practical instances ([S12] slides 20-21), versus critiques built on worst-case or proof-complexity results ([S21]; [S34] p. 2; [S55] p. 3).
@@ -499,7 +499,7 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
   - The OR Proceedings full text of Gamrath-Schubert [S17] (its content is covered by [S16]).
 - **His own voice.** Only the 14 caption excerpts of the 2023 interview saved by agent 04 were read; the rest of the interview was not. No published reply, rejoinder or erratum was found.
 - **Coverage.** Semantic Scholar citation contexts were fetched for only 2 of 8 core works (HTTP 429). Critiques citing the 2005 and 2007 papers, MIPLIB 2003, the 2013 chapter or the presolve paper may be missing.
-- **Gurobi era.** No public critique of Gurobi algorithms attributable to him was found, and vendor benchmark disputes were not examined (public benchmark pages are solver context only). Witzig et al.'s statement that Gurobi relies solely on dual proofs is unconfirmed.
+- **Gurobi era.** No public critique of Gurobi algorithms attributable to him was found, and vendor benchmark disputes were not examined (public benchmark pages are solver context only). Witzig et al.'s statement that Gurobi relies solely on dual proofs fits the 2016 report's account of Gurobi 6.5 ([S9] pp. 61-62); for later versions it is unconfirmed, and [inferred] his 2026 seminar speaks against "solely", because it also describes conflict rows built from propagation conflicts ([T001 18:53–24:01], caption; section 3.3).
 - **Not searched within the time budget.** Critiques of the ParaSCIP and supercomputer papers he co-authored; of the MCF separator, node selection or specific presolve reductions; and a CP-side assessment of constraint integer programming as a paradigm (only his own concession about Hooker was found).
 - **Unconfirmed details.** Whether SCIP's default skip of poor strong-branching candidates derives from Hendel 2015; whether the thesis experiments used seeds or permutations.
 
@@ -509,12 +509,12 @@ One line each: title, author(s), date, identifier or URL, primary or secondary, 
 1. [S1] "Constraint Integer Programming", T. Achterberg, PhD thesis, TU Berlin, 2007 (DepositOnce date 2007-07-17), DOI 10.14279/depositonce-1634; DepositOnce copy read as page images (pp. ix, 1-5, 377-378), ZIB copy opus4.kobv.de/opus4-zib/files/1112/Achterberg_Constraint_Integer_Programming.pdf read as text (pp. 64, 69-70, 160, 163, 179) (primary)
 2. [S2] "Branching rules revisited", T. Achterberg, T. Koch, A. Martin, Operations Research Letters 33(1):42-54, 2005, DOI 10.1016/j.orl.2004.04.002; journal not read; ZIB-Report 04-13 (May 2004), opus4.kobv.de/opus4-zib/files/788/ZR-04-13.pdf, read pp. 1-12 (primary)
 3. [S3] "Conflict analysis in mixed integer programming", T. Achterberg, Discrete Optimization 4(1):4-20, 2007, DOI 10.1016/j.disopt.2006.10.006; journal not read; ZIB-Report 05-19 (Aug 2005), opus4.kobv.de/opus4-zib/files/853/ZR-05-19.pdf, read abstract, pp. 1-2, 16, 18 (primary)
-4. [S4] "Improving the feasibility pump", T. Achterberg, T. Berthold, Discrete Optimization 4(1):77-86, 2007, DOI 10.1016/j.disopt.2006.10.004; journal not read; ZIB-Report 05-42 (Sept 2005), opus4.kobv.de/opus4-zib/files/875/ZR-05-42.pdf, read abstract, pp. 1-2, 6 and a text search (primary)
+4. [S4] "Improving the feasibility pump", T. Achterberg, T. Berthold, Discrete Optimization 4(1):77-86, 2007, DOI 10.1016/j.disopt.2006.10.004; journal not read; ZIB-Report 05-42 (Sept 2005), opus4.kobv.de/opus4-zib/files/875/ZR-05-42.pdf, read abstract, pp. 1-2, 3, 5, 6 and a text search (primary)
 5. [S5] "MIPLIB 2003", T. Achterberg, T. Koch, A. Martin, Operations Research Letters 34(4):361-372, 2006, DOI 10.1016/j.orl.2005.07.009; metadata only, not read (primary)
 6. [S6] "SCIP: solving constraint integer programs", T. Achterberg, Mathematical Programming Computation 1(1):1-41, 2009, DOI 10.1007/s12532-008-0001-1; abstract (Springer page) (primary)
 7. [S7] "Hybrid Branching", T. Achterberg, T. Berthold, CPAIOR 2009, LNCS pp. 309-311, DOI 10.1007/978-3-642-01929-6_23; abstract (primary)
 8. [S8] "Mixed Integer Programming: Analyzing 12 Years of Progress", T. Achterberg, R. Wunderling, Facets of Combinatorial Optimization (Springer 2013) 449-481, DOI 10.1007/978-3-642-38189-8_18; abstract (primary)
-9. [S9] "Presolve Reductions in Mixed Integer Programming", T. Achterberg, R. E. Bixby, Z. Gu, E. Rothberg, D. Weninger, INFORMS J. Comput. 32(2):473-506, 2020, DOI 10.1287/ijoc.2018.0857; journal not read; ZIB-Report 16-44 (version of 9 Dec 2016), opus4.kobv.de/opus4-zib/files/6037/Presolve.pdf, read pp. 1-3 and a text search (primary, co-signed)
+9. [S9] "Presolve Reductions in Mixed Integer Programming", T. Achterberg, R. E. Bixby, Z. Gu, E. Rothberg, D. Weninger, INFORMS J. Comput. 32(2):473-506, 2020, DOI 10.1287/ijoc.2018.0857; journal not read; ZIB-Report 16-44 (version of 9 Dec 2016), opus4.kobv.de/opus4-zib/files/6037/Presolve.pdf, read pp. 1-3, 38 and 61-62 and a text search (primary, co-signed)
 10. [S10] "MIPLIB 2010", T. Koch, T. Achterberg, E. Andersen et al., Mathematical Programming Computation 3(2):103-163, 2011, DOI 10.1007/s12532-011-0025-9; metadata only (primary, co-signed)
 11. [S11] "MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library", A. Gleixner, G. Hendel, G. Gamrath, T. Achterberg et al., Mathematical Programming Computation 13:443-490, 2021, DOI 10.1007/s12532-020-00194-3 (open access); read pp. 443-446, 467 (primary, co-signed by 16 authors)
 12. [S12] "Combinatorial Algorithms Used Inside a MIP Solver", T. Achterberg, talk deck, SEA 2022, 26 July 2022, sea2022.ifi.uni-heidelberg.de/talk_achterberg.pdf; read slides 1-29 (cited 5, 20-21, 26, 29) (primary)
@@ -537,7 +537,7 @@ One line each: title, author(s), date, identifier or URL, primary or secondary, 
 29. [S29] "On learning and branching: a survey", A. Lodi, G. Zarpellon, TOP 25:207-236, 2017, DOI 10.1007/s11750-017-0451-6; abstract (secondary)
 30. [S30] "Discounted Pseudocosts in MILP", K. K. Patel, arXiv 2407.06237v1, July 2024; abstract (secondary, preprint)
 31. [S31] "Experiments with Conflict Analysis in Mixed Integer Programming", J. Witzig, T. Berthold, S. Heinz, CPAIOR 2017, LNCS pp. 211-220, DOI 10.1007/978-3-319-59776-8_17; arXiv 1611.07887v1 read in full (secondary)
-32. [S32] "Computational aspects of infeasibility analysis in mixed integer programming", J. Witzig, T. Berthold, S. Heinz, Mathematical Programming Computation 13:753-785, 2021, DOI 10.1007/s12532-021-00202-0 (open access); read pp. 754-758, 773, 776-778, 782 (secondary)
+32. [S32] "Computational aspects of infeasibility analysis in mixed integer programming", J. Witzig, T. Berthold, S. Heinz, Mathematical Programming Computation 13:753-785, 2021, DOI 10.1007/s12532-021-00202-0 (open access); read pp. 754-758, 759, 773, 776-778, 782, 783 (secondary)
 33. [S33] "Improving Conflict Analysis in MIP Solvers by Pseudo-Boolean Reasoning", G. Mexi, T. Berthold, A. Gleixner, J. Nordström, CP 2023, LIPIcs, DOI 10.4230/LIPIcs.CP.2023.27; arXiv 2307.14166v1 read abstract and pp. 1-3 (secondary)
 34. [S34] "Cut-based Conflict Analysis in Mixed Integer Programming", G. Mexi, F. Serrano, T. Berthold, A. Gleixner, J. Nordström, arXiv 2410.15110v2 (October 2025); read pp. 1-2, 18-21 (secondary)
 35. [S35] "Rapid Learning for Binary Programs", T. Berthold, T. Feydy, P. J. Stuckey, CPAIOR 2010, LNCS pp. 51-55, DOI 10.1007/978-3-642-13520-0_8; abstract (secondary)

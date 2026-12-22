@@ -189,7 +189,7 @@ Conclusions, by contrast, are drawn from averages (PE-31).
 
 | Year | Study | Selection rule | Baseline | Source |
 |---|---|---|---|---|
-| 2002 | History branching | MIPLIB 3.0 instances where CPLEX 7.5 needs more than 1,000 nodes **and** that SIP with history branching solves within 3,600 s. The excluded instances are listed in footnotes, with notes on how SIP and CPLEX did on them | SIP hybrid pseudocost; CPLEX 7.5 (abs. gap 1e−10, rel. gap 0) | S3 pp. 9–10 |
+| 2002 | History branching | MIPLIB 3.0 instances where CPLEX 7.5 needs more than 1,000 nodes **and** that SIP with history branching solves within 3,600 s, plus six randomly generated arborescence-flow instances. The excluded instances are listed in footnotes, with notes on how SIP and CPLEX did on them | SIP hybrid pseudocost; CPLEX 7.5 (abs. gap 1e−10, rel. gap 0) | S3 pp. 9–10 |
 | 2004 | Branching rules revisited | MIPLIB 2003 + instances of ref. [14] where CPLEX 9.0 needs ≥ 5,000 nodes and ≤ 1 h | CPLEX 9.0 fed with SIP's preprocessing and cuts | S4 p. 8 |
 | 2004/05 | SCIP report | MIPLIB 2003 + Mittelmann where CPLEX 9.02 needs ≥ 1,000 nodes and ≤ 1 h; compared against 9.03, because the set was assembled before 9.03 appeared | CPLEX 9.03; SIP | S5 p. 23 |
 | 2005 | Conflict analysis | MIPLIB 2003 + Mittelmann where CPLEX 9.03 needs ≥ 1,000 nodes, ≥ 30 s and ≤ 1 h; second set: infeasible ALU chip instances, with feasibility and integrality tolerances set to 1e−9 because of coefficients up to 2^(2n) | CPLEX 9.03; SCIP default | S6 p. 15 |
