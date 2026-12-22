@@ -11,6 +11,10 @@ researched: 2026-11-28
 
 > "Too many vars.s and constr.s just stifle your model (and the cure is not to complicate it even more!) Let your model breathe!" — M. Fischetti, Harold Larnder plenary deck "The simpler the better: Thinning out MIP's by Occam's razor", CORS/INFORMS 2015, PDF p.13 (slide text, his spelling)
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Good for** (stages with evidence): choosing a MILP project from a measured solver failure; primal heuristics and neighbourhoods around a stock solver; stalled cut or Benders loops; designing and judging computational comparisons; re-testing an old published claim.

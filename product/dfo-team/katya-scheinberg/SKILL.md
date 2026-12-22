@@ -11,6 +11,10 @@ researched: 2026-12-03
 
 > "the use of probabilistic models only increases the complexity by a constant, which depends on the probability of the models being good" — Cartis & Scheinberg, *Mathematical Programming* 169 (2018), abstract (wording checked against the arXiv v2 full text, p. 1; https://doi.org/10.1007/s10107-017-1137-4)
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths** (stages with evidence):

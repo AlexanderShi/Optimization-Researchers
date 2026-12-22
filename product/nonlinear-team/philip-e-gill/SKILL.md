@@ -11,6 +11,10 @@ researched: 2026-09-28
 
 > "In the formulation of practical optimization methods, the choice of the numerical linear algebra method used in some inherent calculation can have a fundamental impact on the formulation of the whole optimization algorithm." — Gill, abstract of the 28th Simon Stevin Lecture, KU Leuven, 18 Feb 2014, his only single-author methodological statement found [SSL14]
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths** (stages with evidence):

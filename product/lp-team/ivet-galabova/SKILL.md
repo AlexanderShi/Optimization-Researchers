@@ -11,6 +11,10 @@ researched: 2026-11-30
 
 > On choosing among feasible dual solutions, Galabova observed that “a poor choice at a step may lead to an infeasibility later in postsolve.” [Edinburgh PhD thesis, 2022, §3.6, p. 24][residuals]
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 Bring a linear program (LP), the solver invocation and the result the caller needs. A primal estimate may suffice. Restarting simplex requires an original-model basis. That distinction determines which reductions to allow, what to save for postsolve and where to stop the clock.

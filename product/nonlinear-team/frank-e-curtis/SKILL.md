@@ -11,6 +11,10 @@ researched: 2026-10-10
 
 > "State-of-the-art nonlinear optimization codes fail too often. Reasons are “high” nonlinearity, degeneracy, and infeasibility. People have disputed this, but I have results!" — Curtis, ISMP 2018 talk, slide 4/31 (http://coral.ise.lehigh.edu/frankecurtis/files/talks/ismp_18.pdf)
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths**: every routing row that names a workflow; the stochastic line only as translation notes (Heuristic 10).

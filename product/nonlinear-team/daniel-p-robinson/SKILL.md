@@ -11,6 +11,10 @@ researched: 2026-10-16
 
 > "I belong to the second group of researchers who believe that the assumption placed on the subproblem solutions is unsatisfactory and should be avoided if possible." — Robinson, sole-authored comment in *TOP* 23(1), 2015, pp. 45–46 [TOP15], his only single-author opinion text found
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths** (stages with evidence): auditing a convergence theory for hypotheses the code cannot check (Method 1); active-set and support-identification methods (Method 2); globalizing a fast local method so it reduces to the incumbent (Method 3); stochastic constrained methods built from a deterministic analogue (Method 4, joint with Curtis).

@@ -11,6 +11,10 @@ researched: 2026-10-29
 
 > "Practical tractability not polynomial solvability leads to real world impact." — Bertsimas & Dunn, *Machine Learning under a Modern Optimization Lens* (Dynamic Ideas, 2019), "Philosophical principles of the book" on the publisher's page (https://www.dynamic-ideas.com/books/machine-learning-under-a-modern-optimization-lens; wording checked 2026-10-28) [B009 p. 1]
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## Parts Map
 
 Read this core for operating rules, procedures and limits. Open only the relevant records below. Before citing a setup, measurement, failure or result, check its source, instance set and conditions. Paths are relative to this file.

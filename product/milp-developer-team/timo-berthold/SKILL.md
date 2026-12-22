@@ -9,6 +9,10 @@ researched: 2026-12-12
 
 # Timo Berthold · Research craft for primal heuristics
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 Use this lens when a developer must choose what search to run, when to stop paying for it, or how to tell whether it helped. Begin with **what the solver knows at the call** and **when the user needs a solution**. A search can be good at producing the first point, poor at improving it and still useful beside another plugin [R002 pp. 16–17].

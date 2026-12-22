@@ -11,6 +11,10 @@ researched: 2026-11-05
 
 > "Row count is the best simple predictor of model difficulty that I have found." (Bixby, *Solving Real-World Linear Programs: A Decade and More of Progress*, Operations Research 50(1), 2002, p. 12)
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Who and what.** Robert E. Bixby, a matroid theorist at Rice University in the years this skill covers, wrote a classroom LP code in the early 1980s, hardened it on failing customer LPs and turned it into CPLEX. He co-founded CPLEX Optimization (incorporated 1987, first release 1988) and Gurobi (2008; CEO to 2015), and reported LP and MIP progress across releases until 2022 (the last measurement shown to be his own is the late-2007 MIP run [DOC12 p.116]; the later Gurobi factors are his team's). This skill distils how he chose what to build and how he measured it; matroid and TSP work (Concorde: joint, roles not divided) are context only.

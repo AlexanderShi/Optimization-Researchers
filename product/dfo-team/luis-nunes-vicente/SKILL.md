@@ -15,6 +15,10 @@ Distilled from 45 verified web sources plus his publication list (Google Scholar
 
 Citations like [S019 p. 20] point to paper cards (ids in `references/research/07-paper-cards.md`). Pages are those of the text versions read, mostly preprints.
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Appendix: Sources*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths** (stages with evidence):

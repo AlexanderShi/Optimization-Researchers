@@ -11,6 +11,10 @@ researched: 2026-11-05
 
 > "algorithms with terrible convergence properties may be okay at first" — Forrest, design note at the top of `Idiot.hpp` (COIN-OR Clp, introduced 2002-11-25, commit 3303b302), https://github.com/coin-or/Clp
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Who and what.** John J. H. Forrest (also John J. Forrest, J. J. H. Forrest, John Forrest; not Jeffrey Yi-Lin Forrest or other Forrests) co-authored the Forrest–Tomlin update (1972) and the UMPIRE paper (1974) at Scientific Control Systems (Scicon), and, at IBM Research, papers on implementing OSL with J. A. Tomlin and on steepest edge with D. Goldfarb (1992); OSL itself is credited to him by others; he was the "Founding Benevolent Dictator" of COIN-OR (COIN-OR INFORMS Cup page, 2005). He left IBM between November 2007 (Optima 75 affiliation) and September 2010 (an INFORMS programme lists him as retired) and has maintained Clp and Cbc as a volunteer since. Living is inferred from account activity only (latest comment 2026-11-01, commit 2026-11-03). **Code-first lens**: his papers are few and all co-authored, so the evidence is mainly code, first-person design notes, commit history, 486 GitHub issue and PR comments (2017-11-20 to 2026-11-01; 461 in Cbc, Clp, CoinUtils, Cgl and Osi), 86 Discussions comments, 175 migrated Trac comments (2006–2016) and one chapter read in full (ICM 1998).

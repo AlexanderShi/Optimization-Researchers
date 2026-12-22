@@ -19,6 +19,10 @@ Distilled first from web-search snippets, then from a full-text reading of his G
 
 Citations like [S019 p. 20] point to paper cards (ids in `07-paper-cards.md`); pages are those of the text versions read, often FUNDP/Namur or IBM technical reports and preprints. Paper counts merge same-work pairs (S032 = S123, S093 = S108, S111 = S026, S126 ~ S054, S102 ~ S120). IBM team papers where Conn is a middle author (S032/S123, S057), and papers where his role cannot be identified (S003, S060, and the 16-author grid white paper S136), carry no weight as evidence of his personal practice.
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Appendix: Sources*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths** (stages with evidence behind them):

@@ -11,6 +11,10 @@ researched: 2026-09-28
 
 > "1. Find a class of problems which can be solved very efficiently." "2. Describe the transformation rules for converting the initial problem into desired form. 3. Describe the class of problems for which these transformation rules are applicable." (Nesterov, "How to advance in Structural Convex Optimization", *Optima* 78, 2008, pp. 3–4; the same rules in ICM 2010, pp. 2970–2973)
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths** (stages with evidence): choosing and judging methods (Methods 6, 5), ideas from structure (Methods 1, 2), removing hand-tuned parameters (Method 3), rate tests and the diagnostics his papers print (Method 4, Workflow F). **Weak spots**: the routing table's last two rows and the Honest Boundary.

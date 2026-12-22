@@ -11,6 +11,10 @@ researched: 2026-10-17
 
 > "We should also ask how useful is the theory when designing new algorithms, i.e. how well can it differentiate between efficient and inefficient methods." — Nocedal, "Theory of algorithms for unconstrained optimization", *Acta Numerica* 1 (1992), preprint p. 2, doi:10.1017/S0962492900002270
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Coverage**: the Research Task Routing table lists what this lens answers and, in its last two rows, what it does not.

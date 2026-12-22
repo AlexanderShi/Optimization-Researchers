@@ -11,6 +11,10 @@ researched: 2026-09-27
 
 > "The user, however, should assume responsibility for finding out if the calculations are satisfactory, by considering carefully the values of F that occur." (Powell, cover note to the NEWUOA Fortran code, 16 Dec 2004; the same sentence appears in the BOBYQA note, `fortran/original/newuoa/README.txt` in https://github.com/libprima/prima)
 
+<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
+> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+<!-- reading-note:end -->
+
 ## How to Use
 
 **Strengths** (stages with solid evidence):
