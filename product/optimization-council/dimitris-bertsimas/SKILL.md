@@ -308,7 +308,7 @@ Six methods passed all four checks (recurrence, say–do, executable, exclusive)
 
 **Steps**:
 1. Write a relaxation valid for every policy: LP or conservation-law [S185 pp. 8–12], fluid (for a makespan) [S130 pp. 7–8] or Lagrangean [S269 pp. 1, 5], a limiting regime [S016 pp. 3, 5], sampled scenarios [S138 pp. 7–8]; which bound and device fit which structure: technique catalog §1.2.
-2. Read the policy off its solution: indices from reduced costs [S051 pp. 7–9], rounding [S185 pp. 29–31], tracking the fluid optimum [S205 pp. 10–11].
+2. Read the policy off its solution: indices from reduced costs [S051 pp. 7–9], rounding [S185 pp. 29–31] (there from a bound on static policies only [S185 pp. 27–28]), tracking the fluid optimum [S205 pp. 10–11].
 3. Prove the policy's ratio to the bound: a constant factor, an asymptotic optimality [S016 pp. 5–11], or a price of the policy class [S192 pp. 6, 11]. No ratio provable → report the computed gap per instance and regime, and say so [S072 pp. 26–27].
 4. Check tightness: an instance attaining the ratio [S052 pp. 20–21], or a counterexample just outside exactness [S042 pp. 25–26]; open constants printed as conjectures [S016 pp. 7, 9].
 5. Grade the incumbent by its gap to the same bound, other heuristics tabulated beside it [S072 pp. 26–31]; *skill's rule*: a gap for every heuristic.
