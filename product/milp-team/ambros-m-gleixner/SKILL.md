@@ -218,7 +218,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 
 **Evidence** (full evidence: [ledger](references/research/09-evidence-ledger.md#method-2)):
 - Stated: the 2013 exact-MIP slowdown of two to four was measured against a plain branch and bound [Sim21 01:11].
-- Practice: floating-point SCIP at default settings and "in a reduced setting with all features disabled that are not yet present in the current exact SCIP version" [SU23 p. 809; S022 pp. 8–11, 17–18]; the same pairing in SCIP 10 (group) [S021 pp. 4, 11–12]; for safe cuts and certified propagation the reduced baseline only, no default factor [S036 pp. 20–21; S074 pp. 8–9]; earliest in 2012 [S017 TR pp. 15–17].
+- Practice: floating-point SCIP at default settings and "in a reduced setting with all features disabled that are not yet present in the current exact SCIP version" [SU23 p. 809; S022 pp. 8–11, 17–18]; the same pairing in SCIP 10 (group) [S021 pp. 4, 11–12]; for safe cuts and certified propagation only the component's on/off effect in the exact arm beside that in the reduced floating-point arm, no factor between the arms [S036 pp. 20–21, 24–25; S074 pp. 8–10]; earliest in 2012, one presolve on and off inside default SCIP [S017 TR pp. 15–17], and in 2013, a reduced setting with a default control run [S039 pp. 7–8].
 - Say–do: ✅ stated + practised, 2012–2026, 21 studies; counter-case: arms on different LP-solver versions [S042 p. 10].
 - Variants:
   - ⚠ Release reports compare default against default [S003 pp. 7–8]; the reduced baseline is the research-paper form, and step 10 first appears in SCIP 10 [S021 p. 4].
@@ -230,7 +230,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 3. Report both factors with their subset: 3.9 (reduced) and 8.1 (default) on the 42 MIPLIB 2017 instances all three solve [SU23 pp. 809–810; S022 pp. 17–18]; SCIP 10: 3–4 and about 10 [S10 p. 11; S021 p. 11].
 4. Attribute with the pair: the solvability gap "seems to be mostly due to the currently still missing solving methods" (co-authored) [SU23 p. 809; S022 p. 17].
 5. Keep third-party parts identical (same QSopt_ex version). If you cannot, say so and argue the effect (IPCO: CPLEX 12.3.0 against 12.8.0 [ZR21-04 p. 7; D002 p. 9]); then remove the mismatch in the next version (journal: CPLEX 12.3.0 "for all experiments" [SU23 p. 801; S022 p. 9]).
-6. For a component question, compare inside the reduced baseline (no cuts against safe Gomory cuts) [GMI24 §4; S036 pp. 20–21].
+6. For a component question, switch the component on and off inside each arm and compare the relative effects: no cuts against safe Gomory cuts in exact SCIP, no cuts against Gomory cuts in the reduced floating-point SCIP [GMI24 §4; S036 pp. 20–21, 24–25].
 7. Reuse the predecessor's sets (FPEasy, NumDiff) and add a harder public one (MIPLIB 2017); re-measure a predecessor's factor on the shared set [S022 pp. 17–18].
 8. Drop instances that differ mathematically between arms (tolerance-feasible, exactly infeasible) [S022 p. 17].
 9. Print any gain that comes from a defect of the old baseline [SU23 p. 803 fn. 1].
@@ -403,7 +403,7 @@ Seven methods pass the four Phase 2 checks (recurrence, say–do, executable, ex
 2. Build the like-for-like baseline and keep default (Method 2); one factor per table on top of the last (EP2) [S022 pp. 8–18].
 3. Sets: the predecessor's plus a harder public one; the rule for the affected subset fixed before the runs (EP4): a model structure the component needs, with a control group [H001 p. 5], or, where only the runs can tell, arms that differ in simplex iterations [S021 p. 5]; for a set you build, apply Method 6 steps 3–4; name each exclusion (H8).
 4. Seeds or permutations where variability matters (H8).
-5. A metric per component, with the shift of each shifted geometric mean (H7), e.g. 1 s and 100 nodes (MIP), 0.1 s and 10 iterations (LP), 7200 s, three seeds for MIP (group, 2025) [S050 p. 9]; limits: for on/off tests of a component over the whole tree search and for overall comparisons a wall-clock limit, the only limit these papers name for such runs [S022 p. 9; S073 p. 12; S080 pp. 18, 21–22; S012 p. 11]; deterministic work limits (nodes, calls) beside it where paired runs in one solver only record what a component produces, without letting it act, so that every arm walks the same tree (EP15) [S080 pp. 19–20]; a heuristic's own budget in deterministic units such as diving depth [S012 pp. 4, 6].
+5. A metric per component, with the shift of each shifted geometric mean (H7), e.g. 1 s and 100 nodes (MIP), 0.1 s and 10 iterations (LP), 7200 s, three seeds for MIP (group, 2025) [S050 p. 9]; limits: wall-clock time for on/off tests of a component over the whole tree search and for overall comparisons [S022 p. 9; S073 p. 12; S080 pp. 18, 21–22; S012 p. 11]; deterministic work limits (nodes, calls) beside it where paired runs in one solver only record what a component produces, without letting it act, as in conflict analysis (EP15) [S080 pp. 19–20]; a heuristic's own budget in deterministic units such as diving depth [S012 pp. 4, 6].
 6. Exclusive machines, or do not call it a benchmark [M17 p. 480].
 7. Test the evaluation scripts against reference values (H5).
 
