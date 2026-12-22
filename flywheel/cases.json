@@ -1,0 +1,68 @@
+[
+ {
+  "id": "powell-noisy-setup",
+  "skill": "michael-powell",
+  "role": "dev",
+  "path": "scripts/answer_eval/questions.json",
+  "questions": [
+   "T2"
+  ],
+  "what": "带噪黑盒的初始参数：终止半径是不是暂定值",
+  "results": [
+   {
+    "date": "2026-11-29",
+    "round": "powell-t2-2026-11-29",
+    "verdict": "旧版失误，候选和不带 skill 都对",
+    "score": [
+     0,
+     1,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "powell-radius",
+  "skill": "michael-powell",
+  "role": "target",
+  "path": "scripts/answer_eval/cases/powell-radius/questions.json",
+  "what": "同一机理的四个变体：现有观测能不能定下一次仿真该不该花"
+ },
+ {
+  "id": "powell-furnace",
+  "skill": "michael-powell",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/powell-furnace/questions.json",
+  "what": "预算、配对种子、失败计费和上线判定",
+  "results": [
+   {
+    "date": "2026-11-29",
+    "round": "powell-t2-2026-11-29",
+    "verdict": "三版都满分",
+    "score": [
+     5,
+     5,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lp-roundtable",
+  "skill": "lp-roundtable",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/lp-roundtable/questions.json",
+  "what": "定价规则、近似解与可复用基、精确核对、起始基与内核签核",
+  "results": [
+   {
+    "date": "2026-11-30",
+    "round": "lp-roundtable-r1-2026-11-30",
+    "verdict": "旧版决定都对，H1 第 1 项说理不全",
+    "score": [
+     12,
+     13
+    ]
+   }
+  ]
+ }
+]

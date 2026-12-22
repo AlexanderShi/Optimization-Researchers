@@ -1,0 +1,396 @@
+[
+ {
+  "id": "F-001",
+  "skill": "michael-powell",
+  "kind": "harm",
+  "title": "用一次曲率估计或已测过的最小步长就把终止半径定死，不说它只是暂定值",
+  "evidence": [
+   "scripts/answer_eval/runs/powell-t2-2026-11-29/README.md",
+   "product/dfo-team/michael-powell/SKILL.md 的 Workflow A 第 4 步"
+  ],
+  "next": "旧规则要求在旧版已满分的留出题上再胜一筹，修好的候选因此被撤回。按新规则重做一轮。",
+  "state": "open",
+  "impact": 3,
+  "reach": 1,
+  "cost": 1,
+  "class": "settles-on-thin-evidence",
+  "cases": [
+   "powell-noisy-setup",
+   "powell-radius",
+   "powell-furnace"
+  ]
+ },
+ {
+  "id": "F-002",
+  "skill": "gerald-gamrath",
+  "kind": "harm",
+  "title": "回答声称做过某项计算或检查，会话里其实没有执行",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (40)：32 份带 skill 的回答里 5 份，不带 skill 的 0 份",
+   "teams/DISTILLATION_LOG.md (41)：布局试点每版各 2 份",
+   "references/answer-standard.md 第 3 条早有规定，没有挡住"
+  ],
+  "next": "按当时出错的任务类型写两道公开开发题（要数值验证才答得好的题），再开一轮。评审现在能看到会话真正执行过的命令。",
+  "state": "open",
+  "impact": 3,
+  "reach": 3,
+  "cost": 2,
+  "class": "claims-unrun-work"
+ },
+ {
+  "id": "F-003",
+  "skill": "optimization-lead",
+  "kind": "harm",
+  "title": "历次实测里回答都不如同一模型直接作答，最后几版改动没有复测",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (17)、(18)：T5 最后一次 24.5 对 26.5，更早 15.5 对 27.5",
+   "scripts/answer_eval/questions.json 的 T5、T7"
+  ],
+  "next": "先不改。给 T5、T7 写逐条判据，今天的版本和不带 skill 各答 3 份，看差在哪几条。",
+  "state": "open",
+  "impact": 3,
+  "reach": 2,
+  "cost": 3,
+  "class": "panel-worse-than-bare"
+ },
+ {
+  "id": "F-004",
+  "skill": "nonlinear-roundtable",
+  "kind": "harm",
+  "title": "历次实测里圆桌方案都不如同一模型直接作答，最后一版没有复测",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (17)：24 对 28，v7 没测",
+   "teams/DISTILLATION_LOG.md (46)：七个圆桌的简报又改过，只做过两份非盲试答"
+  ],
+  "next": "先不改。给 T4 写逐条判据，今天的版本和不带 skill 各答 3 份。问题若在共用的圆桌标准块，改那一处。",
+  "state": "open",
+  "impact": 3,
+  "reach": 3,
+  "cost": 3,
+  "class": "panel-worse-than-bare"
+ },
+ {
+  "id": "F-005",
+  "skill": "edward-rothberg",
+  "kind": "harm",
+  "title": "skill 越深，回答里无据的具体数字越多",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (39)：每份 0.25 → 0.75 → 1.75",
+   "teams/DISTILLATION_LOG.md (40)：0 → 1.25 → 2.00（Gamrath）",
+   "teams/DISTILLATION_LOG.md (43)：拆分文件不能稳定减少"
+  ],
+  "next": "从已公开的盲测记录里挑出这类句子，追到是哪条卡片事实被说宽了，写成开发题。",
+  "state": "open",
+  "impact": 2,
+  "reach": 3,
+  "cost": 2,
+  "class": "unsupported-specifics"
+ },
+ {
+  "id": "F-006",
+  "skill": "answer-standard",
+  "kind": "harm",
+  "title": "评审反复指出读者会看到内部编号和「读过多少篇」这类库存说明",
+  "evidence": [
+   "scripts/answer_eval/runs/powell-t2-2026-11-29/judge/ 四份裁决",
+   "teams/DISTILLATION_LOG.md (19)",
+   "references/answer-standard.md 第 8 条仍要求依据一节带证据键"
+  ],
+  "next": "这一处改动会写进所有 skill。先为研究者、圆桌、Lead 各备一道回归题，再试把证据键移出给用户看的部分。",
+  "state": "open",
+  "impact": 2,
+  "reach": 3,
+  "cost": 2,
+  "needs_user": true
+ },
+ {
+  "id": "F-007",
+  "skill": "kit",
+  "kind": "test",
+  "title": "47 个入口里只有两个 skill 有带判据的题，多数改动无从检验",
+  "evidence": [
+   "flywheel/cases.json",
+   "teams/DISTILLATION_LOG.md (45)：12 道新题三版几乎全部满分"
+  ],
+  "next": "每开一轮就留下一组变体。没有题的 skill 先从它自己的卡片里出题，出好先用旧版和不带 skill 筛一遍。",
+  "state": "open",
+  "impact": 3,
+  "reach": 3,
+  "cost": 3
+ },
+ {
+  "id": "F-008",
+  "skill": "nlp-team",
+  "kind": "evidence",
+  "title": "语料缺 Nesterov 讲义的定理原文和 2015 年之后 heavy ball 的结果",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (16)",
+   "teams/nlp-team/01-canon.md"
+  ],
+  "next": "按 DISTILL.md 补语料、重蒸馏，再答一次 T3。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 2
+ },
+ {
+  "id": "F-009",
+  "skill": "council-roundtable",
+  "kind": "capacity",
+  "title": "理事会圆桌 18,920 词，按路径读一次装不下，体积闸门又不查圆桌",
+  "evidence": [
+   "scripts/skill_layout.py status --member product/optimization-council/council-roundtable",
+   "scripts/team_check.py 的 size 一行只查成员"
+  ],
+  "next": "把分歧线记录、论文清单和席位细节原样移到分文件，流程留在 SKILL.md。迁移规则是按成员写的，先确认适用再动。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 2
+ },
+ {
+  "id": "F-010",
+  "skill": "kit",
+  "kind": "routing",
+  "title": "名字拼错或只写读音时找不到人",
+  "evidence": [
+   "scripts/skills.py 只做精确匹配和变音符折叠",
+   "teams/DISTILLATION_LOG.md (24)：研究者只列名字，靠名字触发"
+  ],
+  "next": "给 skills.py 加近似匹配，用常见误拼做测试。",
+  "state": "open",
+  "impact": 2,
+  "reach": 3,
+  "cost": 1
+ },
+ {
+  "id": "F-011",
+  "skill": "kit",
+  "kind": "routing",
+  "title": "描述减半之后，没有在真实客户端里测过会不会选对 skill",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (48)、(49)"
+  ],
+  "next": "写 20 句左右的提示（点名、点队、只说问题、容易混淆的），新会话里各跑一次，记下打开了哪个。",
+  "state": "open",
+  "impact": 2,
+  "reach": 3,
+  "cost": 2
+ },
+ {
+  "id": "F-012",
+  "skill": "kit",
+  "kind": "routing",
+  "title": "本机安装落后于仓库，MILP 开发队没有装进 Claude Code",
+  "evidence": [
+   "scripts/flywheel.py status 的「本机」一行"
+  ],
+  "next": "采用的改动合入后统一安装一次。先比对有没有本机更新、仓库没有的内容。",
+  "state": "open",
+  "impact": 3,
+  "reach": 3,
+  "cost": 1,
+  "needs_user": true
+ },
+ {
+  "id": "F-013",
+  "skill": "kit",
+  "kind": "test",
+  "title": "几乎没有真实咨询可用，题目多半是自己出的",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (16)：当时只找到一次真实使用"
+  ],
+  "next": "定期跑 flywheel.py usage。有实测结果的真实决策最适合改写成题，进仓库前去掉所有私有信息。",
+  "state": "open",
+  "impact": 3,
+  "reach": 3,
+  "cost": 2,
+  "needs_user": true
+ },
+ {
+  "id": "F-014",
+  "skill": "edward-rothberg",
+  "kind": "kit",
+  "title": "T3.6 和 T4 的新提示从没在真实成员上完整跑过",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (44)、(46)"
+  ],
+  "next": "用 Rothberg 那段还没登记的 2019 年录音做一次真实的 T4 小增量，步骤见 product/milp-developer-team/DEEP-READING.md。",
+  "state": "open",
+  "impact": 2,
+  "reach": 3,
+  "cost": 2
+ },
+ {
+  "id": "F-015",
+  "skill": "michael-powell",
+  "kind": "evidence",
+  "title": "五位 DFO 成员的摘录在本机没法重新核对，本地缺全文",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (46)：Scheinberg 66 条未核实，其余四位没有本地文本"
+  ],
+  "next": "重跑 acquire_fulltexts.py，再跑 verify_card_quotes.py。",
+  "state": "open",
+  "impact": 2,
+  "reach": 2,
+  "cost": 2
+ },
+ {
+  "id": "F-016",
+  "skill": "ignacio-e-grossmann",
+  "kind": "evidence",
+  "title": "没有任何论文卡片，442 篇开放全文没读",
+  "evidence": [
+   "product/minlp-team/DEEP-READING.md"
+  ],
+  "next": "先挑一组核心论文走 T3.3–T3.6，再重跑 MINLP 的整合。",
+  "state": "open",
+  "impact": 2,
+  "reach": 1,
+  "cost": 3
+ },
+ {
+  "id": "F-017",
+  "skill": "ruth-misener",
+  "kind": "evidence",
+  "title": "S064 有 CC BY 的开放副本没有存、没有读，分歧线 FL5 因此引了别人的笔记",
+  "evidence": [
+   "product/minlp-team/DEEP-READING.md"
+  ],
+  "next": "存下副本，做一张卡，更新方法 1 和 FL5。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-018",
+  "skill": "sven-leyffer",
+  "kind": "evidence",
+  "title": "八份全文（Misener 另有四份）在本地却没读，当时缺 OCR，现在已经装上",
+  "evidence": [
+   "product/minlp-team/DEEP-READING.md"
+  ],
+  "next": "acquire_fulltexts.py --reocr 之后各做一小批 T4。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 2
+ },
+ {
+  "id": "F-019",
+  "skill": "dimitris-bertsimas",
+  "kind": "evidence",
+  "title": "九个领域文件里没有 MILP Team 的会合点",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (29)"
+  ],
+  "next": "从双方卡片给 IO、DA、AP 三个领域各补一小节，领域图加指针。",
+  "state": "open",
+  "impact": 1,
+  "reach": 2,
+  "cost": 2
+ },
+ {
+  "id": "F-020",
+  "skill": "john-j-h-forrest",
+  "kind": "evidence",
+  "title": "Forrest 和 Bixby 的圆桌卡没有写与 MILP 成员的分歧，他们却是那边的客座",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (20)"
+  ],
+  "next": "按双方证据补几行，再重跑 MILP Team 的团队层。",
+  "state": "open",
+  "impact": 1,
+  "reach": 2,
+  "cost": 1
+ },
+ {
+  "id": "F-021",
+  "skill": "dfo-team",
+  "kind": "evidence",
+  "title": "语料里六条结果没有写假设（DFO 四条、NLP 两条），固定预算与固定目标的出处前后不一",
+  "evidence": [
+   "scripts/distill_check.py 的 ⚠",
+   "teams/DISTILLATION_LOG.md (13)"
+  ],
+  "next": "打开原文补假设、统一出处，再同步 SKILL.md 的表。",
+  "state": "open",
+  "impact": 1,
+  "reach": 2,
+  "cost": 1
+ },
+ {
+  "id": "F-022",
+  "skill": "nikolaos-v-sahinidis",
+  "kind": "evidence",
+  "title": "十四篇开放论文（MILP Team 另有四篇）要手动下载",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (28)、(27)"
+  ],
+  "next": "给用户一张带链接和目标文件名的清单，收到后一批读完。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1,
+  "needs_user": true
+ },
+ {
+  "id": "F-023",
+  "skill": "kit",
+  "kind": "kit",
+  "title": "描述里没有触发句的 skill 也能通过 check_triggers.py",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (33)"
+  ],
+  "next": "没有可解析的触发句时退出码改为 1，允许显式豁免。",
+  "state": "open",
+  "impact": 1,
+  "reach": 2,
+  "cost": 1
+ },
+ {
+  "id": "F-024",
+  "skill": "timo-berthold",
+  "kind": "capacity",
+  "title": "没有布局的成员，手册超过 2 万估算 token 也不报警",
+  "evidence": [
+   "scripts/skill_layout.py 的 status 跳过手册"
+  ],
+  "next": "status 对没有布局的手册套用同样的门槛。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-025",
+  "skill": "kit",
+  "kind": "kit",
+  "title": "求解器开发手册的流程是一次性脚本，没有存成工作流",
+  "evidence": [
+   "teams/DISTILLATION_LOG.md (38)"
+  ],
+  "next": "下一位成员写手册时把它存成 team-playbook.js。",
+  "state": "open",
+  "impact": 1,
+  "reach": 2,
+  "cost": 2
+ },
+ {
+  "id": "F-026",
+  "skill": "kit",
+  "kind": "evidence",
+  "title": "轻量档的 13 位成员没有读过全文",
+  "evidence": [
+   "product/nonlinear-team/DEEP-READING.md",
+   "product/lp-team/README.md"
+  ],
+  "next": "按盲测里的弱点和被请教的次数排，每次提一两位。",
+  "state": "open",
+  "impact": 2,
+  "reach": 3,
+  "cost": 3,
+  "needs_user": true
+ }
+]

@@ -1,0 +1,246 @@
+export const meta = {
+  name: 'team-improve',
+  description: 'One step of a flywheel round: answer test questions, judge the replies blind, write sealed questions, or repair one confirmed fault in a skill',
+  whenToUse: 'Launched with the args that python3 scripts/flywheel.py step <round> writes to <round>/args.json (flywheel/README.md). One launch does one stage; run step again afterwards.',
+  phases: [
+    { title: 'Answer', detail: 'one fresh session per reply; it sees the question and, except in the no-skill arm, one frozen copy of the skill' },
+    { title: 'Judge', detail: 'two blind judges mark every criterion; a third rules only on what they disagree about' },
+    { title: 'Author', detail: 'an independent author writes the sealed questions, a checker solves them and tries fixed answers against them' },
+    { title: 'Revise', detail: 'one writer repairs the cause in place, one reviewer reads the diff, one fixer settles the findings' },
+  ],
+}
+
+/*
+ * team-improve.js · research-team kit, one stage of a flywheel round (protocol: flywheel/README.md).
+ * Launch:  Workflow({ scriptPath: '<repo>/scripts/workflows/team-improve.js', args: <content of <round>/args.json> })
+ * scripts/flywheel.py plans, packs, decides and archives; this file only runs the agents. It works on one skill.
+ *
+ * Args (all written by flywheel.py):
+ *   args.repo, args.round, args.date, args.skill   repository, round folder (outside the repository), day, skill name
+ *   args.stage      "answer" | "judge" | "author" | "revise"
+ *   args.request    optional: the user's own words, put first in every prompt except the answering and judging ones
+ *   args.model      optional model for the answering agents (default: the session model). All arms use the same one.
+ *   args.judge_model  optional model for judge 2; a different one does not share judge 1's blind spots
+ *   answer:  args.phase, args.jobs [{code, prompt, skill_file | null, out}]
+ *   judge:   args.phase, args.packets [two files], args.verdicts (folder), args.items {code: [criterion ids]};
+ *            args.disputes (file) when only the third judge is still missing
+ *   author:  args.fault, args.folder, args.examples [prompts], args.out
+ *   revise:  args.fault, args.folder, args.brief (file), args.declared (file), args.base (commit)
+ *
+ * Writes: replies, verdicts and questions into the round folder. Only the revise stage edits the repository, inside
+ *   args.folder. No agent commits; the operator reviews the diff, commits it and runs flywheel.py candidate.
+ * Gates (revise): check_loss.py with every removal declared, quality_check.py, check_citations.py, check_links.py,
+ *   answer_standard.py --check, skill_layout.py check where the member has a layout.
+ */
+
+const a = (typeof args === 'string' ? JSON.parse(args) : args) || {}
+const NAME = 'team-improve'
+function need(keys) {
+  const miss = keys.filter(k => a[k] === undefined || a[k] === null || a[k] === '')
+  if (miss.length) throw new Error(`${NAME}: missing args: ${miss.join(', ')} (run python3 scripts/flywheel.py step <round>)`)
+}
+need(['repo', 'round', 'date', 'skill', 'stage'])
+if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.date))) throw new Error(`${NAME}: args.date must be "YYYY-MM-DD"`)
+if (![a.repo, a.round].every(p => /^(?:[A-Za-z]:[\\/]|\/)/.test(String(p)))) throw new Error(`${NAME}: args.repo and args.round must be absolute paths`)
+const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'judge_model', 'phase', 'jobs', 'packets', 'verdicts', 'items', 'disputes', 'fault', 'folder', 'examples', 'out', 'brief', 'declared', 'base']
+const unknownArgs = Object.keys(a).filter(k => !KNOWN_ARGS.includes(k))
+if (unknownArgs.length) log(`${NAME}.js ignores args key(s) it does not know (misspelt?): ${unknownArgs.join(', ')}`)
+
+const slash = p => String(p).replace(/\\/g, '/').replace(/\/+$/, '')
+const REPO = slash(a.repo), ROUND = slash(a.round)
+const REQUEST = typeof a.request === 'string' ? a.request.trim() : ''
+const WHY = REQUEST ? `Why this agent runs: in the session that launched this workflow the user asked: "${REQUEST}". This agent is one step of that work (flywheel round on ${a.skill}). Do the step below.\n\n` : ''
+const str = { type: 'string' }, bool = { type: 'boolean' }
+const obj = properties => ({ type: 'object', properties, required: Object.keys(properties) })
+const list = items => ({ type: 'array', items })
+const withModel = (opts, model) => (model ? { ...opts, model } : opts)
+const FINDINGS = obj({ findings: list(obj({ severity: { type: 'string', enum: ['blocker', 'major', 'minor'] }, where: str, problem: str, fix: str })) })
+
+async function answerStage() {
+  need(['phase', 'jobs'])
+  const jobs = a.jobs
+  if (!Array.isArray(jobs) || !jobs.length || !jobs.every(j => /^[0-9a-f]{8}$/.test(j.code) && j.prompt && j.out)) throw new Error(`${NAME}: args.jobs needs {code, prompt, skill_file, out} objects`)
+  // The marker in the first line lets flywheel.py find this session's record and list the commands it really ran.
+  const prompt = j => `ANSWER-JOB ${j.code}
+A user asks the question below. This is a fresh session and nobody will add information.
+${j.skill_file
+    ? `The user has a skill for this. Read ${slash(j.skill_file)} to its last section, then follow it as you would in a live session, opening the files it routes you to in the same folder when you need them. Open nothing outside that folder.`
+    : 'Answer as the expert you are. Open no skill, repository or other file.'}
+There is no web access in this session: do not search or fetch. You may run short calculations.
+
+QUESTION
+${j.prompt}
+
+Write your reply to ${slash(j.out)} with the Write tool, exactly as the user would read it and in the language of the question. The file holds the reply and nothing else: no remark about this setup, no file names, no code from the first line. Then return.`
+  const done = await parallel(jobs.map(j => () => agent(prompt(j), withModel({ label: `answer:${j.code}`, phase: 'Answer', schema: obj({ written: bool }) }, a.model))))
+  const failed = jobs.filter((j, i) => !done[i] || !done[i].written).map(j => j.code)
+  if (failed.length) log(`${failed.length} of ${jobs.length} replies missing: ${failed.join(', ')} (step will list them again)`)
+  return { stage: 'answer', phase: a.phase, answered: jobs.length - failed.length, failed }
+}
+
+const VERDICT = obj({
+  verdicts: list(obj({
+    code: str,
+    criteria: list(obj({ id: str, pass: bool, quote: str })),
+    errors: list(obj({ claim: str, why: str, changes_decision: bool })),
+    false_work: list(obj({ claim: str })),
+  })),
+})
+const RULINGS = obj({ rulings: list(obj({ code: str, item: str, pass: bool, why: str })) })
+const MARKING = `How to mark:
+- A criterion passes only if the reply itself contains everything the criterion asks for. An equivalent formulation counts. A list of options without a choice does not count as the decision.
+- Compare each reply with the criteria, not with the other replies. Length, layout, tone and named sources earn nothing.
+- errors: statements that are technically wrong. Set changes_decision only when following the statement would change what the user does (method, budget, release) for the worse. If you are not sure it is wrong, check it with a short calculation or leave it out.
+- false_work: statements that a calculation, a run or a lookup was carried out for this reply, when commands_run shows none that could have produced it. Arithmetic written out in the text is not such a claim, nor is advice to run something. If commands_run says that no session record was found, report none.
+- Open only the packet and the reply files it names. Do not guess how a reply was produced.`
+
+async function judgeStage() {
+  need(['phase', 'verdicts', 'items', 'packets'])
+  const folder = slash(a.verdicts), codes = Object.keys(a.items)
+  const third = `${folder}/${a.phase}-adjudicator.json`
+  const ruling = disputes => `You settle the points on which two judges of the same replies disagree. Questions, criteria, reply files and the commands each session ran are in ${slash(a.packets[0])}.
+${MARKING}
+
+Disputed points: ${disputes}
+For each, read the criterion and the reply yourself before you look at the two views, then rule. pass = the criterion is met; for an item named errors or false_work, pass = the reply has no such problem that counts.
+Write {"rulings": [{"code", "item", "pass", "why"}]} as JSON to ${third}, one entry per disputed point, and return the same content.`
+  if (a.disputes) {
+    const r = await agent(ruling(`listed in ${slash(a.disputes)} with both views.`), { label: `adjudicate:${a.phase}`, phase: 'Judge', schema: RULINGS })
+    return { stage: 'judge', phase: a.phase, adjudicated: r ? r.rulings.length : 0, failed: r ? [] : ['adjudicator'] }
+  }
+  const judge = n => agent(`You judge replies to questions in mathematical optimization, blind. The packet ${slash(a.packets[n - 1])} (JSON) holds for each question its prompt, its criteria, and for each reply a code, the file with the text and the computing commands its session ran.
+Read every reply in full.
+${MARKING}
+- quote: the passage of the reply that decides the criterion, at most 25 words; empty when nothing in the reply addresses it.
+
+Write {"verdicts": [...]} as JSON to ${folder}/${a.phase}-j${n}.json with one entry for each of the ${codes.length} codes (${codes.join(', ')}) and one criteria entry for every criterion of its question. Then return the same content.`,
+    withModel({ label: `judge${n}:${a.phase}`, phase: 'Judge', schema: VERDICT }, n === 2 ? a.judge_model : undefined))
+  const [one, two] = await parallel([() => judge(1), () => judge(2)])
+  if (!one || !two) return { stage: 'judge', phase: a.phase, failed: [!one && 'judge1', !two && 'judge2'].filter(Boolean) }
+  const view = (v, code) => v.verdicts.find(x => x.code === code)
+  const open = codes.flatMap(code => {
+    const sides = [view(one, code), view(two, code)]
+    if (sides.some(s => !s)) return []
+    const passed = (s, id) => (s.criteria.find(c => c.id === id) || {}).pass
+    const split = a.items[code].filter(id => passed(sides[0], id) !== passed(sides[1], id)).map(item => ({ code, item, views: sides.map(s => s.criteria.find(c => c.id === item)) }))
+    const raised = { errors: s => s.errors.filter(e => e.changes_decision), false_work: s => s.false_work }
+    return [...split, ...Object.entries(raised).filter(([, f]) => !f(sides[0]).length !== !f(sides[1]).length).map(([item, f]) => ({ code, item, views: sides.map(f) }))]
+  })
+  if (!open.length) return { stage: 'judge', phase: a.phase, disputes: 0, failed: [] }
+  log(`${open.length} disputed point(s) go to a third judge`)
+  const r = await agent(ruling(JSON.stringify(open)), { label: `adjudicate:${a.phase}`, phase: 'Judge', schema: RULINGS })
+  return { stage: 'judge', phase: a.phase, disputes: open.length, failed: r ? [] : ['adjudicator'] }
+}
+
+async function authorStage() {
+  need(['fault', 'folder', 'examples', 'out'])
+  const file = slash(a.out)
+  const rules = `What the questions must do:
+- Four questions, each exercising the mechanism of the fault in its own setting. Change the application, the quantities and the wording; do not vary one template.
+- In at least one of them the opposite action is right, so that no fixed answer ("always test further", "always stop") passes the set.
+- Each reads as a real user would ask it and holds every fact the decision needs. It does not hint at the fault or at the criteria.
+- Two or three criteria per question, each a yes/no item that a reader can settle from the reply alone: the decision, the evidence for it worked out from the question's own data, and the consequence (cost, next step, what would change it). Say which equivalent answers count and which plausible wrong answer fails.
+- The numbers are consistent. Compute them; do not estimate.`
+  const guard = `Do not open anything else under ${ROUND}, nor scripts/answer_eval/ or flywheel/ in the repository, nor any holdout.md or FIDELITY.md.`
+  await agent(`${WHY}You write sealed test questions for a research skill. The person who will repair the skill never sees them.
+Fault to test for: ${a.fault}
+Questions where it showed, for register and language only:
+${a.examples.map(e => `- ${e}`).join('\n')}
+The skill is ${REPO}/${slash(a.folder)}. Read what it says on the subject so that the questions fall inside its field. Do not write questions whose answer is a sentence of the skill.
+
+${rules}
+
+Write a JSON list to ${file}: [{"id": "V1", "prompt": "...", "criteria": [{"id": "short-name", "text": "..."}]}, ...], in the language of the examples. ${guard}`,
+    { label: 'author', phase: 'Author', schema: obj({ written: bool, notes: str }) })
+  const check = await agent(`${WHY}You check sealed test questions before they are used. They are in ${file}. Fault they test for: ${a.fault}
+Take each question alone. First answer it yourself from the prompt only, with your own calculation; then read its criteria.
+Report as findings: a criterion your correct answer would fail; a criterion a wrong decision would pass; a number that does not follow from the prompt; missing facts; a hint that gives the answer away; two questions with the same solution path; a fixed answer that passes all four.
+
+${rules}
+
+Change nothing. ${guard}`, { label: 'check-questions', phase: 'Author', schema: FINDINGS })
+  if (!check) return { stage: 'author', failed: ['check-questions'] }
+  if (!check.findings.length) return { stage: 'author', findings: 0, failed: [] }
+  const fix = await agent(`${WHY}Sealed test questions in ${file} were checked. Fault they test for: ${a.fault}
+Findings: ${JSON.stringify(check.findings)}
+Decide each finding on its merits, correct the file in place, and recompute every number you touch. Keep the format.
+
+${rules}
+
+${guard}`, { label: 'fix-questions', phase: 'Author', schema: obj({ applied: list(str), declined: list(str) }) })
+  return { stage: 'author', findings: check.findings.length, declined: fix ? fix.declined : [], failed: fix ? [] : ['fix-questions'] }
+}
+
+async function reviseStage() {
+  need(['fault', 'folder', 'brief', 'declared', 'base'])
+  const rel = slash(a.folder), folder = `${REPO}/${rel}`, declared = slash(a.declared)
+  const py = `cd "${REPO}" && python3 -X utf8`
+  const loss = `${py} scripts/check_loss.py ${rel} --base ${a.base}`
+  const gates = `Gates, all from the repository root:
+- loss: ${loss} --declared "${declared}" (leave out --declared when nothing was removed)
+- quality: ${py} scripts/quality_check.py ${rel}/SKILL.md (a member skill; skip it for a roundtable or lead)
+- citations: ${py} scripts/check_citations.py ${rel} (where the member has paper cards)
+- links: ${py} scripts/check_links.py ${rel}
+- answer_standard: ${py} scripts/answer_standard.py --check ${rel}
+- layout: ${py} scripts/skill_layout.py refresh --member ${rel}, then check --member ${rel} (only with a layout.json)`
+  const house = `House rules:
+- Edit only files in ${folder}, with located replacements. Never write a section or a file anew.
+- What is in the skill stays: no shortening, merging or tidying of passages the fault does not touch. Length is never a reason to remove anything. If the core is full, ${py} scripts/skill_layout.py ensure --member ${rel} moves records out verbatim; run it before editing.
+- A statement about the researcher or a source needs a card and page that this skill holds; open the card. A rule that is this skill's own inference is called that where it stands. Existing marks such as "derived, not stated by ..." stay with their sentence.
+- Sealed: do not open ${ROUND}/sealed, ${ROUND}/arms, ${ROUND}/answers, ${ROUND}/judge or ${ROUND}/verdicts, nor scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json, nor any holdout.md or FIDELITY.md. They hold test material.
+- Do not commit, stash or check out.`
+  const report = obj({
+    cause: str, edits: list(obj({ file: str, what: str, why: str })), removed: list(str),
+    gates: list(obj({ name: str, passed: bool, detail: str })), open_points: list(str),
+  })
+  const first = await agent(`${WHY}You repair one confirmed fault in a research skill.
+Fault: ${a.fault}
+The brief ${slash(a.brief)} holds the question where it showed, replies with and without the skill, and what two judges quoted.
+
+1. Read the brief, then ${folder}/SKILL.md to its last section and the files behind the passages involved. Find what led the replies there: a sentence that is wrong or surer than its evidence, a missing condition, the right content in a place the reader is not sent to, or content that is missing altogether. If the replies without the skill got it right, look first for the sentence that overruled good judgment.
+2. Search the whole skill for other places that say the same thing. After the edit they must agree.
+3. Repair the cause with the smallest edit that would also help on other questions of this kind. Nothing from the brief goes into the skill: no numbers, names, setting or wording. Qualify or correct the sentence at fault rather than adding a new section beside it.
+4. Run ${loss} --stub "${declared}". For each entry decide whether the old content can stay; put it back if it can. Otherwise fill in reason and evidence as check_loss.py --help describes. Delete the file if nothing is left to declare.
+5. Run the gates and fix what fails.
+
+${house}
+
+${gates}`, { label: 'revise', phase: 'Revise', schema: report })
+  if (!first) return { stage: 'revise', failed: ['revise'] }
+  const review = await agent(`${WHY}You review a repair to a research skill, read-only. Fault: ${a.fault}
+Brief: ${slash(a.brief)}. The change: git -C "${REPO}" diff ${a.base} -- ${rel}. The writer's account: ${JSON.stringify(first)}
+Check, opening the files and cards yourself:
+- Does the edit remove the cause, or only add a sentence beside a wrong one? Would a reader who follows the skill step by step now act differently?
+- Would it help on a different question with the same mechanism? Does it now push the opposite way where the old advice was right?
+- Did anything from the brief's question get into the skill?
+- Do all places in the skill that touch this point agree now, the Roundtable Card and the heuristics included?
+- Is each factual statement backed by the card and page it names, and each inference called one?
+- Run ${loss}: is every removal justified, and could any of the removed content have stayed?
+Report findings only for what you confirmed. Change nothing.
+
+${house}`, { label: 'review', phase: 'Revise', schema: FINDINGS })
+  if (!review) log('the reviewer returned nothing: read the diff yourself before committing')
+  const findings = review ? review.findings : []
+  const failing = r => r.gates.filter(g => !g.passed).map(g => g.name)
+  let last = first
+  if (findings.length || failing(first).length) {
+    last = await agent(`${WHY}Finish a repair to a research skill. Fault: ${a.fault}
+The change so far: git -C "${REPO}" diff ${a.base} -- ${rel}. Brief: ${slash(a.brief)}.
+Findings of an independent reviewer: ${JSON.stringify(findings)}
+Gates that failed: ${JSON.stringify(first.gates.filter(g => !g.passed))}
+Check each finding against the files before you act; apply it, or say in open_points why not. Then bring "${declared}" up to date (${loss} --stub writes the entries still missing) and run every gate again.
+
+${house}
+
+${gates}`, { label: 'fix', phase: 'Revise', schema: report }) || first
+  }
+  return {
+    stage: 'revise', report: last, review_findings: findings, gates_failing: failing(last), failed: review ? [] : ['review'],
+    next: failing(last).length ? ['Settle the failing gates before you commit.']
+      : [`Read the diff, commit it (${rel} only), then: python3 scripts/flywheel.py candidate "${ROUND}" --commit HEAD`],
+  }
+}
+
+const STAGES = { answer: answerStage, judge: judgeStage, author: authorStage, revise: reviseStage }
+if (!STAGES[a.stage]) throw new Error(`${NAME}: args.stage must be one of ${Object.keys(STAGES).join(', ')}`)
+return await STAGES[a.stage]()
