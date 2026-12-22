@@ -50,7 +50,7 @@ Not every entry needs a blind test. Missing sources go through `team-increment.j
 ```bash
 python3 scripts/flywheel.py next                       # what to repair next
 python3 scripts/flywheel.py scan                       # nothing left to repair: compare 7 skills with their own sources; scan --collect puts the result in the queue
-python3 scripts/flywheel.py start F-001                # freeze the old version, record question hashes and the rule
+python3 scripts/flywheel.py start <entry id>           # freeze the old version, record question hashes and the rule
 python3 scripts/flywheel.py step <round folder>        # what to do now; repeat until it states a result
 python3 scripts/flywheel.py candidate <round folder>   # freeze the candidate once it is committed
 python3 scripts/flywheel.py close <round folder>       # archive, update the queue and the question sets

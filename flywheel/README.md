@@ -50,7 +50,7 @@ flowchart LR
 ```bash
 python3 scripts/flywheel.py next                       # 下一步修什么
 python3 scripts/flywheel.py scan                       # 没有能修的了：查 7 个 skill 和自己的出处有没有矛盾，跑完用 scan --collect 收进队列
-python3 scripts/flywheel.py start F-001                # 冻结旧版，登记题目哈希和判定规则
+python3 scripts/flywheel.py start <问题编号>            # 冻结旧版，登记题目哈希和判定规则
 python3 scripts/flywheel.py step <轮次目录>             # 现在该做什么。反复跑这一条，直到给出结论
 python3 scripts/flywheel.py candidate <轮次目录>        # 候选提交之后冻结它
 python3 scripts/flywheel.py close <轮次目录>            # 归档，更新队列和题库
