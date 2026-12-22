@@ -25,7 +25,7 @@ flowchart LR
 
 | Step | What happens | Who |
 |---|---|---|
-| Collect | Faults in real consultations, your corrections, errors judges point out, gate warnings and unread sources go into [queue.json](queue.json) | Anyone, one entry per matter |
+| Collect | Faults in real consultations, your corrections, errors judges point out, contradictions the answering sessions met in a skill (`noticed.md` in the archive), gate warnings and unread sources go into [queue.json](queue.json) | Anyone, one entry per matter |
 | Queue | Score = impact × reach ÷ cost, doubled when the skill makes the answer worse (`harm`) | `flywheel.py next` |
 | Reproduce | The old version answers the original question three times afresh, and so does the model without the skill. At least two of the three old replies must fail | Workflow stages `answer`, `judge` |
 | Old version first | Four target questions with the same mechanism; the old version answers each once. If it passes three or more, they are too easy and are replaced once. If the same happens with the new ones, the round stops before the skill is touched | Same. An independent author writes the questions when there are none or they are replaced (`author`) |

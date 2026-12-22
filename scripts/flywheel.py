@@ -360,6 +360,11 @@ class Round:
     def answer(self, job: dict) -> Path:
         return self.dir / "answers" / f"{job['code']}.md"
 
+    def noticed(self, code: str) -> str:
+        """作答会话顺手记下的：skill 里哪几句互相矛盾，或和它自己引的原文不符。"""
+        path = self.dir / "noticed" / f"{code}.md"
+        return path.read_text(encoding="utf-8", errors="replace").strip() if path.exists() else ""
+
     def judge_files(self, phase: str) -> list[dict]:
         """两位评审的原始结论。文件缺、写坏或漏条时说明是哪一位，坏文件改名留着。"""
         wanted = {job["code"]: {c["id"] for c in self.questions[job["question"]]["criteria"]} for job in self.judged(phase)}
@@ -649,7 +654,7 @@ def before(rnd: Round, phase: str) -> int | None:
             "fault": rnd.info["fault"], "skill": folder, "base": rnd.info["base"], "earlier_attempts": rnd.info.get("attempts", []),
             "replies": [{"question": rnd.questions[job["question"]]["prompt"], "version": "with the skill" if job["arm"] == "old" else "no skill",
                          "passed": all(merged[job["code"]]["criteria"].values()), "judges": [side[job["code"]] for side in sides],
-                         "reply": rnd.answer(job).read_text(encoding="utf-8", errors="replace")}
+                         "reply": rnd.answer(job).read_text(encoding="utf-8", errors="replace"), "noticed_in_the_skill": rnd.noticed(job["code"])}
                         for job in rnd.jobs("screen") if rnd.questions[job["question"]]["role"] == "dev"]})
         return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": folder, "base": rnd.info["base"]},
                         "失误已重现，目标题也考住了旧版。修订一处", f"跑完看一遍差异，提交 {folder}，再执行：{call}")
@@ -759,7 +764,7 @@ def close(folder: Path, note: str) -> int:
         raise ValueError(f"已经归档过：{out}")
     phases = [p for p in done if rnd.jobs(p)]
     # 归档会进公开仓库：回答和裁决里不许带本机路径或用户名。
-    texts = [*(rnd.answer(job) for phase in phases for job in rnd.jobs(phase)), *(rnd.dir / "verdicts").glob("*.json")]
+    texts = [*(rnd.answer(job) for phase in phases for job in rnd.jobs(phase)), *(rnd.dir / "verdicts").glob("*.json"), *(rnd.dir / "noticed").glob("*.md")]
     local = [p.name for p in texts if re.search(re.escape(Path.home().name) + r"|[A-Za-z]:[\\/]+Users", p.read_text(encoding="utf-8", errors="replace"))]
     if local:
         raise ValueError(f"这些文件里有本机路径或用户名，先改掉再归档：{'、'.join(local)}")
@@ -776,6 +781,10 @@ def close(folder: Path, note: str) -> int:
         if path.exists() and not path.name.endswith("-disputes.json"):
             (out / "verdicts").mkdir(exist_ok=True)
             (out / ("verdicts" if path.parent.name == "verdicts" else "") / path.name).write_bytes(path.read_bytes())
+    noticed = {code: rnd.noticed(code) for code in key if rnd.noticed(code)}
+    if noticed:
+        (out / "noticed.md").write_text("\n\n".join(f"## {key[c]['arm']} · {key[c]['question']}\n\n{text}" for c, text in noticed.items()) + "\n",
+                                        encoding="utf-8", newline="\n")
     today, cases, queue = dt.date.today().isoformat(), read_json(CASES), read_json(QUEUE)
     scores = defaultdict(lambda: defaultdict(list))         # {题组: {版本: [每份回答对不对]}}
     for phase in phases:
@@ -807,6 +816,8 @@ def close(folder: Path, note: str) -> int:
     write_json(CASES, cases)
     write_json(QUEUE, queue)
     print(f"已归档到 {out.as_posix()}，队列和题库已更新。写一条 teams/DISTILLATION_LOG.md，再提交")
+    if noticed:
+        print(f"{len(noticed)} 个作答会话在 skill 里发现了自相矛盾的地方，见归档里的 noticed.md。核对后写进 queue.json")
     return 0
 
 

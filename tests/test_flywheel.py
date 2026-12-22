@@ -347,6 +347,17 @@ class FlywheelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, path.name):
             fw.close(self.round, "")
 
+    def test_what_answering_sessions_noticed_reaches_the_repair_and_the_archive(self):
+        self.begin()
+        code = next(j["code"] for j in fw.Round(self.round).jobs("screen") if j["arm"] == "old" and j["question"] == "D")
+        (self.round / "noticed").mkdir()
+        (self.round / f"noticed/{code}.md").write_text("Steps says a hundredth, the header it quotes says a tenth.", encoding="utf-8")
+        self.play(self.fault, until="revise")
+        self.assertIn("says a tenth", (self.round / "dev/brief.json").read_text(encoding="utf-8"))
+        self.play(self.fault)
+        self.close(adopted=True)
+        self.assertIn("says a tenth", next(fw.RUNS.iterdir()).joinpath("noticed.md").read_text(encoding="utf-8"))
+
     def test_questions_cannot_change_during_a_round(self):
         self.begin()
         path = self.round / "sealed/questions.json"

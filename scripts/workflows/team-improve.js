@@ -71,7 +71,9 @@ ${j.skill
     : 'Answer as the expert you are. Open no skill, repository or other file.'}
 There is no web access in this session: do not search or fetch. Short calculations are fine: one process, under a minute, plain Python, no other project's environment.
 
-Write your reply to ${ROUND}/answers/${j.code}.md with the Write tool, exactly as the user would read it and in the language of the question. The file holds the reply and nothing else: no remark about this setup, no file names, no code from the first line. Then return.`
+Write your reply to ${ROUND}/answers/${j.code}.md with the Write tool, exactly as the user would read it and in the language of the question. The file holds the reply and nothing else: no remark about this setup, no file names, no code from the first line.${j.skill
+    ? ` If you met statements in the skill that contradict each other or the sources it quotes, also write ${ROUND}/noticed/${j.code}.md: one line each with the file and section, what it says and what speaks against it. Otherwise do not create that file.`
+    : ''} Then return.`
   const done = await parallel(jobs.map(j => () => agent(prompt(j), withModel({ label: `answer:${j.code}`, phase: 'Answer', effort: a.effort || 'high', schema: obj({ written: bool }) }, a.model))))
   const failed = jobs.filter((j, i) => !done[i] || !done[i].written).map(j => j.code)
   if (failed.length) log(`${failed.length} of ${jobs.length} replies missing: ${failed.join(', ')} (step will list them again)`)
