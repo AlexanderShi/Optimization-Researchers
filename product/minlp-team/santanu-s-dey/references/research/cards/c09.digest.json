@@ -90,7 +90,7 @@
     "key_idea": "Represent an instance by its normalized cost-and-demand vector, take the k nearest solved instances, fix each neighbour's topology, solve k DCOPF LPs and return the cheapest; online time is independent of the switching cardinality and nearly of network size (Alg. 1, pp. 3-4, 6, 29).",
     "assumptions": "B-theta DCOTS MIP with big-M Ohm's law, angle limits, cardinality K, and load-shed/over-generation slacks at M = 10^6 so that every topology is feasible (App. A, pp. 27-29); only loads and costs vary (p. 4); returned solutions may be infeasible, defended by DC post-processing (p. 4).",
     "proof_devices": [
-      "Prop. 1: a unique integer optimum stays optimal in a right-hand-side neighbourhood (p. 18)",
+      "Prop. 1: a unique integer optimum stays optimal in a right-hand-side neighbourhood if it stays feasible there (p. 18)",
       "Proof: g(b) is the minimum of finitely many LP value functions, each piecewise linear and convex; dominance is shown competitor by competitor via a closed feasibility polyhedron or continuity, then finitely many neighbourhoods are intersected (App. D, p. 32); as printed, step 2(b) has the non-strict direction (card-writer's note)",
       "Empirical substitute for theory: few lines are ever opened (Table 4), rank of the best vs rank of the closest 1%-optimal training solution (Figs. 10-11), congestion-class aggregation (Figs. 12-13) (pp. 18-25)"
     ],

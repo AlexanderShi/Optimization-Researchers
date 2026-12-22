@@ -577,7 +577,7 @@ He chaired the IPCO 2026 programme committee [practice · P, S37]. The preface s
 | 2023–2026 | Anderson-Interface professor; director of doctoral recruiting and admissions; IPCO 2026 PC chair | Xu, Han, An, Choudhary, Becu, Narula; Grijalva (ECE), Van Hentenryck, Khajavirad | NSF as co-PI (Y. Wang), DOE ENVELOPE, ONR, AFOSR | Georgia Tech PACE Phoenix cluster: "The validated runs use 1-76 GPUs and up to 29 nodes" (S35) |
 
 Reading [inferred]:
-- **Compute.** In the 2014–2017 papers checked by note 01, the computational evidence ran on one personal computer with commercial solvers. The 2026 GPU paper is the first in the record that needs cluster-scale hardware. Hardware for the 2018–2025 papers was not checked.
+- **Compute.** In the 2014–2017 papers checked by note 01, the computational evidence ran on one personal computer at a time (4, 8 or 16 GB, note 03 §3.5) with commercial solvers. The 2026 GPU paper is the first in the record known to need cluster-scale hardware for a single solve; earlier papers ran single-machine jobs on clusters [card S040 p. 16; card S105 p. 10]. Hardware for the 2018–2025 papers was not checked for this note; note 03 §3.5 and the cards give what the papers state.
 - **Administration.** Since 2020 he has held two graduate-programme roles, yet his arXiv output stays at 3–9 submissions a year, the same range as 2014–2019 (2–7) [practice · P; my count].
 - **Transfer.** Before turning his practices into a skill, filter out what needs seniority: the chairs, the admissions role, the funding from several agencies, and the co-advising network.
 
@@ -771,7 +771,7 @@ Topic tags by title and card content, one tag per card [08 §8.1].
 7. **Facets as yardstick → doubt about yardsticks (2010 → 2018–2026).** [S019 pp. 6, 20] → [S011 pp. 18–19; S117 p. 32; S122 p. 22].
 8. **Re-solved operational instances (2020–2026).** A new line not in §3: the same model re-solved with new data, with a proved carry-over license and reuse aimed at the dual side [S044 pp. 1–3, 18; S098 pp. 1–2; S082 pp. 1–2, 6, 16–17; S067 pp. 2, 7, 40]. It became Method 6 of SKILL.md (08 §4).
 9. **Duality and decomposition with a student (2024–2026).** [S097 pp. 2–5; S117 p. 2; S120 pp. 1–4; S125 pp. 1–4; D005 pp. 1–2; S112 pp. 1–5]. Confirms T12.
-10. **Network design with Sahinidis (2024–2026).** Primal-side frameworks with the dual bound from a global solver [S059 pp. 9–15; S075 pp. 1, 11, 23; S109 pp. 2, 17–19].
+10. **Network design with Sahinidis (2024–2026).** Primal-side frameworks with the dual bound from a global solver (BARON; SCIP in the 2025 water paper) or from a relaxation of their own (the smaller gas networks and 11 of the 25 instances of the largest one reported; produced water in the 2026 paper) [S059 pp. 9–15, 18–19, 25–26; S075 pp. 1, 11, 23; S109 pp. 2, 17–19].
 
 ### 10. What stayed constant
 

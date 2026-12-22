@@ -4,7 +4,7 @@
   "year": "2022",
   "title": "On obtaining the convex hull of quadratic inequalities via aggregations",
   "read_level": "full",
-  "contribution": "Under a positive-definite-linear-combination (PDLC) condition, the convex hull of three quadratic inequalities is the intersection of (possibly infinitely many) aggregations with at most one negative eigenvalue, and counterexamples show the result does not extend to four quadratics or to the case without PDLC.",
+  "contribution": "Under a positive-definite linear combination (PDLC), n >= 3 and a hull other than R^n, the convex hull of three strict quadratic inequalities is the intersection of (possibly infinitely many) aggregations with at most one negative eigenvalue; for non-strict inequalities the theorem assumes one more condition, and counterexamples show the result does not extend to four quadratics or to the case without PDLC.",
   "problem_entry": "Aggregation is complete for linear systems (Farkas) and for two quadratics (Yildiran); the paper asks whether it still gives the hull for three or more quadratics (pp. 1-2).",
   "key_idea": "Prove a new symmetric three-quadratic S-lemma by SDP duality plus Pataki/Barvinok rank reduction, then go from a separating hyperplane, through homogenization, to faux-separation of a semi-convex cone (Thm 2 p. 4; Lemma 1 p. 3; pp. 10-15).",
   "assumptions": "n >= 3, strict inequalities, PDLC, conv(S) != R^n; the closed case adds 'no low-dimensional components', which the authors call not easy to verify (pp. 4, 7-9).",

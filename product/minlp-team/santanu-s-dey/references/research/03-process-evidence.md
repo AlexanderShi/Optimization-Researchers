@@ -86,7 +86,7 @@ Each item is also marked primary or secondary. Almost everything is co-authored.
    - The released results file lacks runs that the protocol says were made.
 10. **There is no group platform. Each first author brings a stack** [practice · primary + inferred; §3.5].
     - C# for Kocuk; AMPL, GAMS and NEOS for Gupte; MATLAB with CVX for Santana; Python for Shah; Python and Julia for Gu; Julia for Han, Becu and Xavier.
-    - Compute is modest: laptops, a desktop, the ISyE cluster, co-authors' clusters.
+    - Compute is modest: laptops, a desktop, the ISyE cluster, co-authors' clusters; the 2026 GPU-cluster LP preprint is the exception (§3.5).
     - One student repository shows a reusable branch-and-bound testbed spanning three papers (§6).
 11. **Failures on record** [practice · primary; §7].
     - No errata, corrections or retractions are registered in Crossref for any of 116 DOIs.
@@ -273,7 +273,7 @@ Each item is also marked primary or secondary. Almost everything is co-authored.
 | 2026 | Eigen-CG (S23) | Python 3.11.4, Gurobi 12.0.1, MOSEK 11.0.14 | Xeon Gold 6258R, "up to four threads" | not stated |
 
 Reading [inferred]:
-- Evidence never rests on large compute. The biggest machines named belong to the department cluster or to co-authors.
+- Evidence never rests on large compute in the papers of this table. The biggest machines named belong to the department cluster or to co-authors. The exception lies outside it: a 2026 LP preprint whose solves use up to 76 GPUs across 29 nodes [card S110 pp. 1, 5] (note 06, T14).
 - Commercial solvers are subroutines. When the object of study is the solver's own logic, the solver is replaced by in-house code.
 
 ### 3.6 Code and data release
@@ -563,7 +563,7 @@ Relation to other notes:
 - Students keep their own GitHub repositories.
 - A laptop (MacBook Air M3, 8 GB) suffices for the October 2025 preprint of an Operations Research Letters paper published in 2026 (S20).
 
-**Throughout.** The group never relies on scale. The binding constraints it names are memory for SDPs and the exponential cost of exact optimal trees, not CPU hours (S16, S17, S45).
+**Throughout.** The group never relies on scale, the 2026 GPU-cluster LP preprint apart [card S110 pp. 1, 5]. The binding constraints it names are memory for SDPs and the exponential cost of exact optimal trees, not CPU hours (S16, S17, S45).
 
 ---
 
