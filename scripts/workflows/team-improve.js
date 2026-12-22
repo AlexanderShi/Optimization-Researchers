@@ -228,7 +228,7 @@ async function reviseStage() {
 - Edit only files in ${folder}, with located replacements. Never write a section or a file anew.
 - What is in the skill stays: no shortening, merging or tidying of passages the fault does not touch. Length is never a reason to remove anything. If the core is full, ${py} scripts/skill_layout.py ensure --member ${rel} moves records out verbatim; run it before editing.
 - A statement about the researcher or a source needs a card and page that this skill holds; open the card. A rule that is this skill's own inference is called that where it stands. Existing marks such as "derived, not stated by ..." stay with their sentence.
-- Sealed: in ${ROUND} open only dev/. Do not open scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json, They hold test material. ${SEALED}
+- Sealed: in ${ROUND} open only dev/. Do not open scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json: they hold test material. ${SEALED}
 - Do not commit, stash or check out.`
   const report = obj({
     cause: str, edits: list(obj({ file: str, what: str, why: str })), removed: list(str),
@@ -279,7 +279,8 @@ ${gates}`, { label: 'fix', phase: 'Revise', schema: report }) || first
   return {
     stage: 'revise', report: last, review_findings: findings, gates_failing: failing(last), failed: review ? [] : ['review'],
     next: failing(last).length ? ['Settle the failing gates before you commit.']
-      : [`Read the diff, commit it (${rel} only), then: python3 scripts/flywheel.py candidate "${ROUND}" --commit HEAD`],
+      : [`Read the diff, commit it (${rel} only), then: python3 scripts/flywheel.py candidate "${ROUND}" --commit HEAD`,
+        'The same error in another skill or on a team page (open_points) goes into flywheel/queue.json.'],
   }
 }
 

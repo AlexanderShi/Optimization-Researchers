@@ -944,5 +944,35 @@
   "impact": 1,
   "reach": 1,
   "cost": 1
+ },
+ {
+  "id": "F-052",
+  "skill": "lp-roundtable",
+  "kind": "wrong",
+  "title": "测试题 dcp2 仍写成不公开，Hall 的 PublicLP 页面提供下载",
+  "evidence": [
+   "product/lp-team/lp-roundtable/SKILL.md:209：Huangfu and Hall used 30 varied LPs, 29 public",
+   "product/lp-team/qi-huangfu/references/research/04-mentorship.md C2（2026-12-22 核对，页面能下载）"
+  ],
+  "next": "写成：29 个来自公开测试集，dcp2 不在其中但可以下载。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
+ },
+ {
+  "id": "F-053",
+  "skill": "ivet-galabova",
+  "kind": "wrong",
+  "title": "测试题 dcp2 仍写成不公开，Hall 的 PublicLP 页面提供下载",
+  "evidence": [
+   "product/lp-team/ivet-galabova/references/research/03-process-evidence.md:32：dcp2 is called nonpublic",
+   "product/lp-team/qi-huangfu/references/research/04-mentorship.md C2（2026-12-22 核对，页面能下载）"
+  ],
+  "next": "标明这是 Galabova 论文里的说法，Hall 的网页提供下载。",
+  "state": "open",
+  "impact": 1,
+  "reach": 1,
+  "cost": 1
  }
 ]
