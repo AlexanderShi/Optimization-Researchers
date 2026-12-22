@@ -134,7 +134,7 @@ Conclusion first → at most five numbered actions, each tagged → one testable
 3. **Totals or arithmetic means of ratios; benchmarks in which one code times out everywhere** [OR02 p.11; TOR21, caption; ZR10-31 p.18, co-signed, omits two solvers that solved at most 20% of the instances within the limit and had no multithreaded version].
 4. **A rival run off its defaults, or on hardware that favours one algorithm class, without saying so** [TR93-40 pp.12–13].
 5. **Old code on old machines, or old published timings, offered as algorithmic progress** [OR02 p.11; COW15 part 3].
-6. **NP-hard taken to mean unsolvable** (TOR21, caption; GAP00 p.2, co-signed, comes close in print, 02 §1.6), **or the reverse oversell that any MIP can be solved** [DOC12 p.111; ECCO17 PDF pp.24–25].
+6. **NP-hard taken to mean unsolvable** (TOR21, caption; GAP00 p.2, co-signed, makes nearly the same criticism in print, 02 §1.6), **or the reverse oversell that any MIP can be solved** [DOC12 p.111; ECCO17 PDF pp.24–25].
 
 ### Taste quick-check
 
@@ -161,7 +161,7 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 **Steps**:
 1. Fix one current machine type, or identical machines; rebuild every release for it with recorded compiler flags.
 2. Estimate machine progress separately, per algorithm class.
-3. Take the screened library (M5); set a limit at which the older code finishes most models (2002 LP: 350,000 s [OR02 p.12]; 03 PE-25). Do not copy the 30,000 s of the 2007 MIP test for this (inferred): within it CPLEX 1.2 solved only 15.0% of 1,852 models, as Koch et al. (2022) relay from Lodi (03 C-17).
+3. Take the screened library (M5); set a limit at which the older code finishes most models (2002 LP: 350,000 s [OR02 p.12]; 03 PE-25). Do not copy the 30,000 s of the 2007 MIP test for this (inferred): within that limit CPLEX 1.2 solved only 15.0% of 1,852 models, as Koch et al. (2022) relay from Lodi (03 C-17).
 4. For each consecutive pair, keep the models at least one solves, score timeouts at the limit (an understatement: say so), and take the geometric mean of the ratios.
 5. Multiply the pair factors, call the product a projection, and show the pair bars so a release that did not improve stays visible (CPLEX 6.0 [DOC12 p.117]).
 6. Anchor: run the oldest release to completion on one large real model on today's machine, even for weeks.
@@ -230,7 +230,7 @@ Five methods passed all four checks (recurrence, say–do consistency, executabl
 **Steps**:
 1. Collect real models only; record each one's origin, size and whether its optimum is verified.
 2. Screen: keep the largest two or three of each family; drop models every algorithm of both versions solves trivially, and models that do not fit in memory.
-3. Time on a dedicated machine, or identical machines, with the same build flags; for MIP also vary seeds (his published version tables do not; for summarising them see Limitations).
+3. Time on a dedicated machine, or identical machines, with the same build flags; for MIP also vary seeds (his published version tables do not; for summarising the runs over seeds see Limitations).
 4. Compute each model's old/new time ratio (and iteration ratio); summarise by the geometric mean, never by totals or arithmetic means of ratios.
 5. Segment by row count in cumulative brackets (≥k rows); small models by the baseline's solve time.
 6. Count losses (slower; by >10%; by >30%) and per-algorithm wins beside the means.
