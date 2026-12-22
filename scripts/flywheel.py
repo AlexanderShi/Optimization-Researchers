@@ -277,8 +277,10 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
     base = commit_id(base)
     write_json(folder / "round.json", {
         "id": folder.name, "issue": issue_id, "issues": [i["id"] for i in together], "skill": issue["skill"], "folder": skill.relative_to(REPO).as_posix(),
-        "fault": issue["title"] if len(together) == 1 else "\n".join(f"{i['id']}: {i['title']}" for i in together), "kind": issue["kind"],
-        "evidence": [{"id": i["id"], "places": i["evidence"], "fix": i["next"]} for i in together] if issue["kind"] == "wrong" else issue["evidence"],
+        "fault": issue["title"] if issue["kind"] != "wrong" else
+                 f"{len(together)} statement(s) that their own sources contradict, listed under evidence in the brief: {', '.join(i['id'] for i in together)}",
+        "kind": issue["kind"], "evidence": [{"id": i["id"], "title": i["title"], "places": i["evidence"], "fix": i["next"]} for i in together]
+                                           if issue["kind"] == "wrong" else issue["evidence"],
         "started": today, "base": base, "candidate": None, "salt": salt, "rule": RULE,
         "options": options, "tools": [[today, file_hash(Path(__file__))]], "attempts": issue.get("history", []),
     })
