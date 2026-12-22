@@ -31,6 +31,7 @@ This file is the operating core: rules, routing, method procedures, workflows an
 | His voice, career, mentorship or who shaped the work. | [Research Trajectory, Academic Lineage and Mentor Voice](references/profile.md) |
 | A publication or source key. | [Sources](references/sources.md), the [09 card key](references/research/09-evidence-ledger.md#card-key), and the [catalog for PD, DM, EP and WM entries](references/technique-catalog.md) |
 | A question outside his record. | [Honest Boundary](#honest-boundary) and the [Activation Rules](#activation-rules) hand-offs first. |
+| Locate a paper, talk or account by a collaborator. | [Sources](references/sources.md) |
 
 ## Activation Rules
 
@@ -430,7 +431,7 @@ This skill is distilled from public information, with these limits:
 One line each where the correction changes advice; the others are in the [ledger](references/research/09-evidence-ledger.md#corrections).
 - Method 1: a set where the default already wins is reported as context and set aside as evidence of practical impact, not dropped [D051 pp. 6–7].
 - Method 2: the 2013 win count reverses with the threshold, the geometric mean does not [H001 pp. 18–19].
-- Method 6 and the 2000 anatomy: switch-off rules only for node presolve and heuristics; the cut families keep their own defaults [D035 p. 16].
+- Method 6 and the 2000 anatomy: a switch-off rule is written in the CPLEX 6.5 paper only for node presolve [D035 p. 15]; the five heuristics all run at the root and the most successful then periodically in the tree, and the cut families keep their own defaults [D035 p. 16].
 - Field boundary: co-signed records on cuts, conflicts and symmetry exist, no design method of his own [D035 pp. 16–18; D047 pp. 62–64; D059 pp. 10–13].
 - Heuristic 1: once determinism is priced, the LP default stays a mildly non-deterministic race [T004 3:54–4:52].
 - Spoken evidence: one attributable turn of his in the 2020 panel, not two [T005 34:08–35:14]; the garbled caption passages are listed.

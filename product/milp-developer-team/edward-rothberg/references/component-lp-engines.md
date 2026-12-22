@@ -170,6 +170,8 @@ The three tighter alternatives missed their target on the same model, `ns1688926
 
 **Not in the record** — The cited kernel measurements give throughput on the reported machines; production GPU dispatch thresholds are outside those measurements. [T007 17:07–22:55, 25:52–27:36]
 
+
+
 <a id="anatomy-cc25"></a>
 
 ### Concurrent Crossover for PDHG (arXiv:2510.24429, 2025), sole author

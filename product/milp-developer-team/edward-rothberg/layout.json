@@ -18,12 +18,12 @@
           "",
           "| Open when | Read |",
           "|---|---|",
-          "| Parallel rows and columns, cancellation, bound and coefficient strengthening, dominated columns, probing, clique lifting and component MIPs. The presolve study and its knock-out tests. | [Presolve](references/component-presolve.md) |",
-          "| Concurrent LP, very sparse FTRAN/BTRAN, sparse Cholesky, fill-reducing ordering, crossover and starting bases, concurrent crossover from PDHG iterates, and PDHG as a warm start for interior point. | [LP engines and the root LP](references/component-lp-engines.md) |",
+          "| Parallel rows and columns, cancellation, bound and coefficient strengthening, dominated columns, probing, clique lifting and component MIPs. The presolve study and its knock-out tests. Additional reductions include modular-inverse substitution, dual fixing, implied integers, complementary slackness, SOS, semi-continuous and semi-integer bounds, and penalty-variable fixing. | [Presolve](references/component-presolve.md) |",
+          "| Concurrent LP, very sparse FTRAN/BTRAN, sparse Cholesky, fill-reducing ordering, crossover and starting bases, concurrent crossover from PDHG iterates, and PDHG as a warm start for interior point. PDHG as an LP engine. | [LP engines and the root LP](references/component-lp-engines.md) |",
           "| Cover, implied-bound, Gomory and clique cuts, plus root passes, reoptimization and when to stop cuts and heuristics. | [The root cut loop](references/component-root-cuts.md) |",
           "| Farkas proofs from infeasible node LPs, QuickXplain conflict refinement, and escalation from presolve to an LP IIS to branch-and-cut. | [Conflicts](references/component-conflicts.md) |",
-          "| RINS, solution polishing, and a PDHG-based MIP heuristic that swaps the root LP engine under the solver's existing heuristics. | [Primal heuristics](references/component-primal-heuristics.md) |",
-          "| Node presolve trial windows, root heuristic races and probing gates. The CPLEX rebuild and cooperating defaults in Closing the Gap. | [Search control](references/component-search-control.md) |",
+          "| RINS, solution polishing, and a PDHG-based MIP heuristic that swaps the root LP engine under the solver's existing heuristics. Guided dives. | [Primal heuristics](references/component-primal-heuristics.md) |",
+          "| Node presolve trial windows, root heuristic races and probing gates. The CPLEX rebuild and cooperating defaults in Closing the Gap. Integral-objective stopping at the root, dynamic branching, heuristic and node LP choices, and root LP solves and child-node reoptimization. | [Search control](references/component-search-control.md) |",
           "| Root automorphism detection with Saucy, local symmetry and orbital fixing in the tree. | [Symmetry](references/component-symmetry.md) |",
           "| Parallel tree search, spare-core root helpers, concurrent and distributed MIP, and the cost of determinism. | [Parallelism and determinism](references/component-parallelism.md) |",
           "| Residuals on the user's original model, undoing scaling and presolve, and setting each phase's tolerance by what consumes its output. | [Numerics and accuracy](references/component-numerics.md) |",
@@ -31,7 +31,8 @@
           "| What he stated or measured for a Method, its say–do record and variants. | [Method Records](references/method-records.md) |",
           "| His voice, career, mentorship or who shaped the work. | [Research Trajectory, Academic Lineage and Mentor Voice](references/profile.md) |",
           "| A publication or source key. | [Sources](references/sources.md), the [09 card key](references/research/09-evidence-ledger.md#card-key), and the [catalog for PD, DM, EP and WM entries](references/technique-catalog.md) |",
-          "| A question outside his record. | [Honest Boundary](#honest-boundary) and the [Activation Rules](#activation-rules) hand-offs first. |"
+          "| A question outside his record. | [Honest Boundary](#honest-boundary) and the [Activation Rules](#activation-rules) hand-offs first. |",
+          "| Locate a paper, talk or account by a collaborator. | [Sources](references/sources.md) |"
         ]
       }
     },
@@ -43,12 +44,12 @@
         "## How to use this playbook": [
           "| Component | What it holds |",
           "|---|---|",
-          "| [Presolve](component-presolve.md) | Parallel rows and columns, cancellation, bound and coefficient strengthening, dominated columns, probing, clique lifting and component MIPs. The presolve study and its knock-out tests. |",
-          "| [LP engines and the root LP](component-lp-engines.md) | Concurrent LP, very sparse FTRAN/BTRAN, sparse Cholesky, fill-reducing ordering, crossover and starting bases, concurrent crossover from PDHG iterates, and PDHG as a warm start for interior point. |",
+          "| [Presolve](component-presolve.md) | Parallel rows and columns, cancellation, bound and coefficient strengthening, dominated columns, probing, clique lifting and component MIPs. The presolve study and its knock-out tests. Additional reductions include modular-inverse substitution, dual fixing, implied integers, complementary slackness, SOS, semi-continuous and semi-integer bounds, and penalty-variable fixing. |",
+          "| [LP engines and the root LP](component-lp-engines.md) | Concurrent LP, very sparse FTRAN/BTRAN, sparse Cholesky, fill-reducing ordering, crossover and starting bases, concurrent crossover from PDHG iterates, and PDHG as a warm start for interior point. PDHG as an LP engine. |",
           "| [The root cut loop](component-root-cuts.md) | Cover, implied-bound, Gomory and clique cuts, plus root passes, reoptimization and when to stop cuts and heuristics. |",
           "| [Conflicts](component-conflicts.md) | Farkas proofs from infeasible node LPs, QuickXplain conflict refinement, and escalation from presolve to an LP IIS to branch-and-cut. |",
-          "| [Primal heuristics](component-primal-heuristics.md) | RINS, solution polishing, and a PDHG-based MIP heuristic that swaps the root LP engine under the solver's existing heuristics. |",
-          "| [Search control](component-search-control.md) | Node presolve trial windows, root heuristic races and probing gates. The CPLEX rebuild and cooperating defaults in Closing the Gap. |",
+          "| [Primal heuristics](component-primal-heuristics.md) | RINS, solution polishing, and a PDHG-based MIP heuristic that swaps the root LP engine under the solver's existing heuristics. Guided dives. |",
+          "| [Search control](component-search-control.md) | Node presolve trial windows, root heuristic races and probing gates. The CPLEX rebuild and cooperating defaults in Closing the Gap. Integral-objective stopping at the root, dynamic branching, heuristic and node LP choices, and root LP solves and child-node reoptimization. |",
           "| [Symmetry](component-symmetry.md) | Root automorphism detection with Saucy, local symmetry and orbital fixing in the tree. |",
           "| [Parallelism and determinism](component-parallelism.md) | Parallel tree search, spare-core root helpers, concurrent and distributed MIP, and the cost of determinism. |",
           "| [Numerics and accuracy](component-numerics.md) | Residuals on the user's original model, undoing scaling and presolve, and setting each phase's tolerance by what consumes its output. |"
@@ -327,6 +328,7 @@
         "### 1.1 Reductions that carry their own limits",
         "### 1.2 Probing, cliques and lifting",
         "### 1.3 Components solved inside presolve",
+        "### 1.4 Additional presolve reductions",
         "## 2. LP engines and the root LP",
         "### 2.1 Concurrent LP",
         "### 2.2 Simplex: very sparse FTRAN and BTRAN",
@@ -335,6 +337,7 @@
         "### 2.5 Crossover and its starting basis",
         "### 2.6 Concurrent crossover from PDHG iterates",
         "### 2.7 PDHG as a warm start for interior point",
+        "### 2.8 PDHG as an LP engine",
         "## 3. The root cut loop",
         "### 3.1 Cut families",
         "### 3.2 Budgeting the root",
@@ -345,8 +348,12 @@
         "### 5.1 RINS",
         "### 5.2 Solution polishing",
         "### 5.3 A PDHG root under the existing heuristics",
+        "### 5.4 Guided dives",
         "## 6. Search control",
         "### 6.1 Trial windows and root races",
+        "### 6.2 Integral-objective stopping at the root",
+        "### 6.3 Dynamic choices for branching, heuristics and node LPs",
+        "### 6.4 Root LP solves and child-node reoptimization",
         "## 7. Symmetry",
         "### 7.1 Detect at the root, fix orbits in the tree",
         "## 8. Parallelism and determinism",
@@ -415,6 +422,11 @@
         "anatomy-rins-polishing": [
           [
             0,
+            "references/research/05-peer-critique.md",
+            "research/05-peer-critique.md"
+          ],
+          [
+            1,
             "references/research/09-evidence-ledger.md#anatomy-rins-polishing",
             "research/09-evidence-ledger.md#anatomy-rins-polishing"
           ]

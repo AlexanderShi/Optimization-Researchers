@@ -80,7 +80,7 @@ Infrequent calls give the tree time to perform substantial search between polish
 4. With the reference hidden, compare the original rule, mutation from the same incumbent and a no-call control at matched horizons. Match neighborhood work limits, record realized work, accepted improvements and time lost to failed calls. Keep a separate proof-time column. A trial with no incumbent cannot test either improvement operator.
 
 
-**Not in the record** — The 2007 polishing paper’s computational evaluation [D042] and whether polishing shipped.
+**Not in the record** — The 2007 polishing paper’s computational evaluation [D042], which CPLEX release first shipped polishing, whether it was on by default and whether it kept the patent’s settings. That it shipped is *observed*: later papers use polishing as a CPLEX switch ([05 §1.2](research/05-peer-critique.md)).
 
 ### 5.3 A PDHG root under the existing heuristics
 
@@ -156,7 +156,7 @@ The 2005 journal abstract reports that both guided dives and RINS outperform def
 | Key insight | Fix where incumbent and relaxation agree and solve the rest [D037 pp. 5–6]; mutation and combination as sub-MIPs with an adaptive fixing fraction and a steady-state pool [D058 pp. 10–12] |
 | Minimum evidence | RINS companion: every 100 nodes, node limit 1,000, default CPLEX and a stronger local branching as baselines, losses on easy instances printed [D037 pp. 6–10]; RINS05's own evaluation unread [D040]; the patent reports no runs [D058] |
 | Abandoned paths | Polishing sets itself against others' approaches, domain-dependent fixing and bit-string genetic algorithms [D058 pp. 8–9]; he reports that trying to diversify RINS more aggressively did not work out [X001 p. 3]. He gives no implementation for that attempt |
-| Reception | RINS in CPLEX 9 (co-author's summary); critiques under Method 4. Polishing: INFORMS Test of Time Paper Award (PR26); its shipping in CPLEX unverified |
+| Reception | RINS in CPLEX 9 (co-author's summary); critiques under Method 4. Polishing: INFORMS Test of Time Paper Award (PR26); shipped in CPLEX, where later papers use it as a switch (*observed*, [05 §1.2](research/05-peer-critique.md)), its first release not in the record |
 | Methods | M4, M1, H7 |
 
 ([full evidence](research/09-evidence-ledger.md#anatomy-rins-polishing))

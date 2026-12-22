@@ -84,7 +84,7 @@ Moved verbatim from SKILL.md (TB); later edits are in the git history.
 - Practice: node presolve on the first 100 nodes, kept or dropped by its effect, re-checked every 100 nodes; dives raced at the root, the best kept for the tree [D035 pp. 13–16] (Bixby credits node presolve, probing and bound strengthening to him, OPT101 p. 4); work limits in touched non-zeros scaled by success [D047 pp. 49, 66]; a robust fixed default plus a cheap per-instance rule reaching at least 95% of the best [D009 pp. 112–114]; heuristics chosen per cut pass by traits and past success [D055 pp. 9–10].
 - Say–do: ✅ co-signed, his share from Bixby; one rule in five era forms: structure or model (1990–92), trial windows (2000), adaptation (2006), work budgets (2014–16), races (2013–25); full texts: 19 cards.
 - Variants/corrections:
-  - ⚠ Switch-off rules are written only for node presolve and the heuristics; the six cut families keep their own defaults [D035 p. 16].
+  - ⚠ A switch-off rule is written in the CPLEX 6.5 paper only for node presolve [D035 p. 15]; the five heuristics have the root race instead, and the six cut families keep their own defaults [D035 p. 16].
   - ⚠ A race replaces the trial window where the winner cannot be predicted [D051 pp. 4–5; T004 17:24–17:41].
   - ⚠ Components kept on at no measured gain [D047 p. 14]; RINS at a fixed frequency, its loss on easy instances printed [D037 pp. 7, 9].
   - ⚠ A parameter that adapts with each sub-solve and persists across calls [D058 pp. 10–11].

@@ -83,7 +83,7 @@ Rothberg identifies simplex reoptimization as the expensive step in the root cut
 |---|---|
 | Origin | The CPLEX 6.0 to 6.5 rebuild under his R&D lead; by Bixby, MIP took off when Rothberg and Gu joined (OPT101 p. 4); the paper names no division of labour [D035] |
 | Why then | Integer-programming theory had barely reached commercial codes [D035 p. 2] |
-| Key insight | A barrage of cooperating defaults [D035 p. 3]: node presolve and the heuristics switch themselves off where they do not pay, the six cut families keep their own defaults [D035 pp. 12–16]; for LP, hypersparse solves [D035 p. 5] |
+| Key insight | A barrage of cooperating defaults [D035 p. 3], much of the work going into turning off what does not help [D035 pp. 12–13]: node presolve switches itself off where it does not pay, the only such rule written out [D035 p. 15]; the five heuristics all run at the root and the most successful then periodically in the tree, and the six cut families keep their own defaults [D035 p. 16]; for LP, hypersparse solves [D035 p. 5] |
 | Minimum evidence | LP: best-algorithm speedup from 18.0 on the 10 largest models to 5.2 over all 86 [D035 pp. 9–10]; MIP, observed: Bixby's more-than-tenfold 6.0-to-6.5 speedup (BIX12 pp. 116–117) |
 | Abandoned paths | The authors' 1998 verdict that barrier was clearly best for large LPs [D035 p. 12]; a verdict re-opened: Gomory cuts, long thought ineffective, taken back [D035 pp. 17–18] |
 | Reception | Followed by PROG04 and BR07 [D039; D041] |

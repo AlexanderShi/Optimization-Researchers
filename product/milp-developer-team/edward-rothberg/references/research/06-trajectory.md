@@ -367,7 +367,7 @@ Nothing above is deleted; where an earlier line and the full texts differ, both 
 - **The ATMS turn:** no statement of why he left AI parallelism in 1989–90.
 - **Intel:** Bixby's "parallel MIP code" for Intel is uncorroborated (S49 p. 3).
 - **Unread contents.** The contents of *Gigaflops in linear programming* (1996, S20), the 2004 Sharpest Cut chapter (S29) and the 2007 Annals look-back (S31) were not read: metadata only.
-- **Which CPLEX releases shipped RINS, guided dives and polishing,** and whether polishing became a CPLEX feature: not verified (IBM docs 403).
+- **Which CPLEX releases shipped RINS, guided dives and polishing,** and whether polishing became a CPLEX feature: not verified (IBM docs 403). The second point is settled in 05 §1.2 (later papers use polishing as a CPLEX switch).
 - **2006–08:** the FPO product (name, scope, fate) and his role in it.
 - **Gurobi barrier code:** whether he wrote it. In 2025 he speaks of "our" barrier code, "basically the same barrier code that we've had for know 15 years" (S47 [[t 26:37]]), which does not settle authorship.
 - **NoRel:** the release year and his exact share (credited by Achterberg, S52). Whether the tree-search variant in the current documentation (NoRelTreeHeur, S53) involved him.

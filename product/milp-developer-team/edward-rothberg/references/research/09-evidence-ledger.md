@@ -508,7 +508,7 @@ researched: 2026-12-04
 **Method 6 · Defaults that measure themselves and step aside**
 
 - **Strongest practice.**
-  - 2000 (co-signed): the barrage of cooperating defaults with automatic switch-off [D035 pp. 3, 12–13]; node presolve's 100-node trial window and periodic re-check; five dive heuristics raced at the root, the most successful kept for the tree [D035 pp. 13–16]; the LP changes held to the same rule of not getting in the way where they do not help [D035 pp. 6–7]. Precision: concrete switch-off rules are described only for node presolve and the heuristics; the six cut families have their own defaults [D035 p. 16].
+  - 2000 (co-signed): the barrage of cooperating defaults with automatic switch-off [D035 pp. 3, 12–13]; node presolve's 100-node trial window and periodic re-check; five dive heuristics raced at the root, the most successful kept for the tree [D035 pp. 13–16]; the LP changes held to the same rule of not getting in the way where they do not help [D035 pp. 6–7]. Precision: a concrete switch-off rule is described only for node presolve [D035 p. 15] and the root race only for the heuristics; the six cut families have their own defaults [D035 p. 16].
   - 2014–16 (co-signed): "Thus, we use a work limit to terminate the algorithm prematurely if it turns out to be too expensive for a given problem instance." [D046 p. 7]; full-LP redundancy checks and OBBT only where they seem to pay, reductions that do not pay library-wide left off [D046 pp. 4, 9, 12]; probing work counted in touched non-zeros with a success-scaled limit, local probing gated by its own work share and success rate [D047 pp. 49, 66]; most single techniques worth at most 6% (the card's tally of the single-technique tables) [D047].
   - Talks and 2026: the concurrent LP default notices which algorithm suits a model [T004 17:24–17:41]; Gurobi 12's iterative barrier solver triggered per model, with hidden options to force it [T007 29:12–29:42] (team); Gurobi 13's heuristics chosen per cut pass by problem traits and past success, steps capped by stopping them early [D055 pp. 9–10]; a release holds 20–30 ideas worth 1–2% each [T002 26:51–27:50].
 - **Say–do update.** ✅, the form changing by era:
@@ -526,12 +526,12 @@ researched: 2026-12-04
 
 **Correction (08 §3.2 item 14, copied)**
 
-14. **Method 6, practice.** Add that switch-off rules are written only for node presolve and the heuristics [D035 p. 16].
+14. **Method 6, practice.** Add that a switch-off rule is written in the CPLEX 6.5 paper only for node presolve [D035 p. 15] and a root race only for the heuristics [D035 p. 16].
 
 ### Added in T3.6
 
 - **Evidence condensed**. Stated (co-signed) → the barrage [D035 pp. 3, 12–13] and the tuning caveat [D035 p. 3] (both in the earlier text as GAP00). Practice → the trial window and the root race [D035 pp. 13–16], with Bixby's attribution (OPT101 p. 4) kept; work and success budgets [D047 pp. 49, 66]; the robust default plus a per-instance rule [D009 pp. 112–114]; heuristics chosen per cut pass [D055 pp. 9–10]. Say–do: the five era forms of 08 §2, with the counts.
-- **Variant bullets**: switch-off rules only for node presolve and heuristics [D035 p. 16] (08 §3.2 item 14); races where the winner cannot be predicted [D051 pp. 4–5; T004 17:24–17:41]; components on at no measured gain and RINS at a fixed frequency [D047 p. 14; D037 pp. 7, 9]; the self-adapting parameter [D058 pp. 10–11].
+- **Variant bullets**: in the CPLEX 6.5 paper a switch-off rule only for node presolve [D035 p. 15], the root race for the heuristics [D035 p. 16] (08 §3.2 item 14; corrected 2026-12-21); races where the winner cannot be predicted [D051 pp. 4–5; T004 17:24–17:41]; components on at no measured gain and RINS at a fixed frequency [D047 p. 14; D037 pp. 7, 9]; the self-adapting parameter [D058 pp. 10–11].
 - **Steps**: step 1 + work in touched non-zeros [D047 p. 49] and the robust-default rationale (08 §2 proposed text, §4 row 7) [D005 p. 48; D030 preprint pp. 12–13], DM1, DM2; step 2 DM3; step 4 + the setting-dependent threshold [D009 p. 111] (08 §2 proposed text).
 - **Limitations**: the precision on cuts moved into the variant bullet.
 - **Not carried into SKILL.md** (kept above): [D035 pp. 6–7], [D046 pp. 4, 7, 9, 10, 12], [D047 pp. 53, 62, 64], the single-technique tally [D047], [T004 17:24–17:41, 42:55–43:39] beyond the bullet, [T007 29:12–29:42, 51:59–52:27], [T002 26:51–27:50] (in taste mark 3), the era cards [D003 TR pp. 10–11; D004 p. 6; D009 pp. 98–99], [D030 preprint p. 4], [H001 p. 24], [D057 pp. 25–26], [D059 p. 12], [D050 p. 25], and the D004 quote on fixed block sizes.
@@ -539,7 +539,7 @@ researched: 2026-12-04
 
 ### Fixed after the T3.6 review (2026-12-05)
 
-- **Different from standard practice** corrected: *each component carries its own per-model switch-off instead of a global parameter* → *techniques that can lose carry their own per-model switch-off instead of a global parameter*: in CPLEX 6.5 the switch-off rules are written only for node presolve and the heuristics, while the six cut families keep their own defaults [D035 p. 16] (08 §3.2 item 14). See [Corrections](#corrections).
+- **Different from standard practice** corrected: *each component carries its own per-model switch-off instead of a global parameter* → *techniques that can lose carry their own per-model switch-off instead of a global parameter*: in CPLEX 6.5 much of the work went into turning off what does not help [D035 pp. 12–13], but a switch-off rule is written only for node presolve [D035 p. 15], while the heuristics are raced at the root and the six cut families keep their own defaults [D035 p. 16] (08 §3.2 item 14; corrected 2026-12-21). See [Corrections](#corrections).
 - **Say–do**: the link breakdown stays here (19 cards: 8 evidence, 11 variant).
 
 ### Before T3.6 (moved verbatim)
@@ -957,6 +957,8 @@ Origin, Key insight, Minimum evidence, Reception: page refs from card D055 repla
 
 **2026-12-12 update.** The inference about polishing’s origin below now has a first-person account. On t1717 he reports 31 of 92 reference ones always zero across the first 100,000 LP solutions, with no mask log. He reports limited applicability across models [X001 p. 3]. The retrospective supplies no new protocol for the two journal papers.
 
+**2026-12-21 correction.** Reception, *its shipping in CPLEX unverified* → polishing did ship: papers citing the 2007 paper mostly use it as a CPLEX switch or cite it as a general refinement procedure (05 §1.2, observed). Its first release, its default and whether it kept the patent’s settings are not in the record.
+
 
 ### Full-text evidence (08 §2 Method 4 and §3.2 item 6, copied)
 
@@ -992,7 +994,7 @@ Origin: *whose idea is unknown* → Bixby's attribution [T005 37:11] (observed);
 
 - The paper does not say which author did which part [D035]; Bixby's interview credits node presolve, probing and bound strengthening to him (OPT101 p. 4).
 - Why then: integer-programming theory had barely reached commercial codes [D035 p. 2].
-- Key insight: a barrage of cooperating default techniques, each helping where it can and hurting little elsewhere, much of the work spent on detecting that a technique is not helping and switching it off [D035 pp. 3, 12–13]; node presolve and node heuristics with trial windows and root races [D035 pp. 13–16]; for LP, solves that run in time linear in the nonzeros touched when right-hand side and result are very sparse, after which further changes paid [D035 pp. 5–6].
+- Key insight: a barrage of cooperating default techniques, each helping where it can and hurting little elsewhere, much of the work spent on detecting that a technique is not helping and switching it off [D035 pp. 3, 12–13]; node presolve with a trial window and node heuristics with a root race [D035 pp. 13–16]; for LP, solves that run in time linear in the nonzeros touched when right-hand side and result are very sparse, after which further changes paid [D035 pp. 5–6].
 - Minimum evidence (LP): size brackets from the 10 biggest to all models give 18.0 to 5.2 for the best of the three algorithms [D035 pp. 9–10]; written filters and stated bias directions [D035 pp. 8–9, 12].
 - Abandoned or revised: the 1998 verdict that barrier was best for large LPs [D035 p. 12]; Gomory cuts taken back by listing the conditions of their early tests [D035 pp. 17–18].
 - Examples in which the defaults are not enough [D035 pp. 3, 23–26].
@@ -1001,7 +1003,7 @@ Origin: *whose idea is unknown* → Bixby's attribution [T005 37:11] (observed);
 
 Origin + *the paper names no division of labour [D035]*. Why then and Key insight: GAP00 keys → [D035 p. 2; D035 pp. 3, 12–16] + the LP line [D035 p. 5]. Minimum evidence: + the LP brackets [D035 pp. 9–10]; Bixby's observed MIP speedup (BIX12) kept. Abandoned paths: GAP00 p. 12 → [D035 p. 12]; + the re-opened Gomory verdict [D035 pp. 17–18]. Reception: + the cards [D039; D041] (abstract and metadata).
 
-Fixed after the review: Key insight *A barrage of cooperating defaults, each switching itself off where it does not pay [D035 pp. 3, 12–16]* → *A barrage of cooperating defaults [D035 p. 3]: node presolve and the heuristics switch themselves off where they do not pay, the six cut families keep their own defaults [D035 pp. 12–16]* (08 §3.2 item 14; [D035 p. 16]).
+Fixed after the review: Key insight *A barrage of cooperating defaults, each switching itself off where it does not pay [D035 pp. 3, 12–16]* → *A barrage of cooperating defaults [D035 p. 3]: node presolve and the heuristics switch themselves off where they do not pay, the six cut families keep their own defaults [D035 pp. 12–16]* (08 §3.2 item 14; [D035 p. 16]). Corrected on 2026-12-21: the paper writes out a switch-off rule only for node presolve [D035 p. 15]; the five heuristics all run at the root and the most successful then periodically in the tree [D035 p. 16].
 
 ### Before T3.6 (moved verbatim)
 
@@ -1293,7 +1295,7 @@ Documented features only (talks and papers): asks for the customer share before 
 
 **11. Open gaps**
 
-- **Works without an open text.** RINS05 [D040]: its own protocol and dropped variants (the CPAIOR companion covers one application only [D037]). POL07 [D042]: polishing's computational evaluation; the patent has none, and whether polishing shipped in CPLEX stays unverified. PROG04 and BR07 [D039; D041]: what the CPLEX feature studies measured and how. ORL96 [D026]: the parallel CPLEX barrier's baseline and set. SIMAX98 [D031] and OOC99 [D033]: test sets and protocols. PRE20 [D048]: differences from the read report. TOMS91, SISC94 and PAN96 are covered by their read report versions or not at all (PAN96 by abstract only [D027]).
+- **Works without an open text.** RINS05 [D040]: its own protocol and dropped variants (the CPAIOR companion covers one application only [D037]). POL07 [D042]: polishing's computational evaluation; the patent has none, and which CPLEX release first shipped polishing stays unverified (that it shipped: later papers use it as a CPLEX switch, 05 §1.2). PROG04 and BR07 [D039; D041]: what the CPLEX feature studies measured and how. ORL96 [D026]: the parallel CPLEX barrier's baseline and set. SIMAX98 [D031] and OOC99 [D033]: test sets and protocols. PRE20 [D048]: differences from the read report. TOMS91, SISC94 and PAN96 are covered by their read report versions or not at all (PAN96 by abstract only [D027]).
 - **MIPH26 v1.** Only v2 was read [D055]; the v1-to-v2 reversal in SKILL.md's anatomy is not checked by the cards.
 - **Divisions of labour.** Unstated in every co-signed text except the few shares in the header; the CPLEX 6.5 components credited to him rest on Bixby's interview, not on the paper [D035].
 - **Spoken evidence.** T002–T007 are automatic captions not checked against the audio; the T005 panel has one attributable turn of his.
@@ -1375,7 +1377,7 @@ Every claim of the earlier SKILL.md that the full texts change, as 08 §3.2 list
 | Claim | Correction | Where |
 |---|---|---|
 | Method 1, Different from standard practice: *a set where the default already wins is disqualified, not reported* | Reported as context, set aside as evidence of practical impact: CC25 prints the public-set gains, then discounts the set [D051 pp. 6–7] | Method 1; Corrections list |
-| Method 6, Different from standard practice: *each component carries its own per-model switch-off*; the 2000 anatomy's *each switching itself off where it does not pay* | Switch-off rules only for node presolve and the heuristics; the six cut families keep their own defaults [D035 p. 16] | Method 6; the 2000 anatomy; Workflow D checkpoint (*inferred* for cut families); Corrections list |
+| Method 6, Different from standard practice: *each component carries its own per-model switch-off*; the 2000 anatomy's *each switching itself off where it does not pay* | In the CPLEX 6.5 paper a switch-off rule only for node presolve [D035 p. 15]; the heuristics are raced at the root and the six cut families keep their own defaults [D035 p. 16]. Until 2026-12-21 this row, 08 and its copies here gave the heuristics a switch-off rule too, and the claim audit of 2026-12-05 passed that wording (10, k = 19, and k = 6 in its reason) | Method 6; the 2000 anatomy; Workflow D checkpoint (*inferred* for cut families); Corrections list |
 | Heuristic 1 read as determinism without exception | Once priced, the LP default stays a mildly non-deterministic race; only highly non-deterministic algorithms are kept out [T004 3:54–4:52, 18:57–19:43] | H1; Workflow B step 3; Roundtable Card; Corrections list |
 | Voices, Method 3 and Trajectory: the 1995 DSM study *credits its methodology to him* | Its acknowledgements thank him for help with the methodology; he is fourth of its five authors [D022 pp. 1, 17] | How to Use; Method 3; Trajectory; catalog EP12; 08 and its copies here; 06 |
 | Honest Boundary: two garbled figures for six caption-only talks; earlier *only two passages are his* | Garbled passages in three talks [T007 35:41, 43:43; T002 10:07–12:30; T005 20:58–22:12, 35:33–35:56]; one attributable turn [T005 34:08–35:14] | Honest Boundary; Corrections list |
@@ -1391,7 +1393,7 @@ One line each; detail in the [ledger](#corrections).
 - Methods 1 and 4: the RINS companion strengthened its rival [D037 p. 6]; he states the incumbent precondition himself [D058 p. 7].
 - Method 1: a weak contradiction in a co-invented patent application [D057 pp. 37–38].
 - RINS and polishing anatomy: the protocol from the companion [D037 pp. 6–10]; the abandoned paths are others' [D058 pp. 8–9]; Bixby's attribution [T005 37:11].
-- Methods 5 and 6: accuracy on the original model in print from 2016 [D047 p. 54]; switch-off rules only for node presolve and heuristics [D035 p. 16].
+- Methods 5 and 6: accuracy on the original model in print from 2016 [D047 p. 54]; switch-off rules only for node presolve and heuristics [D035 p. 16] *[corrected 2026-12-21: in the CPLEX 6.5 paper only for node presolve; the heuristics are raced at the root]*.
 - Unread texts: the thesis and the polishing patent are now read [D009; D058]. Mentor Voice: he supplies the customer share [T002 45:26–45:54]. Misreading 3: *none below about 1,000 nodes* comes from the talk [T001 35:05–36:29].
 - Lineage and trajectory: Gupta is the named advisor [D009 p. 6]; the DSM strand, the conflict refiner and other strands were missing [D022 p. 17; D059 p. 13].
 - Inner Tensions: variability is controlled in co-signed work, not in his own papers [D047 p. 40].
@@ -1413,7 +1415,7 @@ One line each; detail in the [ledger](#corrections).
 11. **Academic Lineage.** *Advisor inferred from co-authorship*: the thesis names Anoop Gupta as principal advisor, with John Hennessy and Gene Golub on the reading committee [D009 p. 6].
 12. **Research Trajectory.** Missing: the computer-architecture strand with Stanford's DASH and FLASH group (1993 working sets, 1994 communication modelling, the 1995 DSM report that thanks him for help with its methodology, its 2003 journal version) [D011; D016; D022 p. 17; D038 pp. 1, 19]; the SGI-era collaborations outside linear algebra (the Held–Karp bound with Johnson and McGeoch [D025]; orderings for multistage stochastic programs [D028]); the conflict refiner, which the patent says is embodied in CPLEX 10.0 [D059 p. 13]; the 2014 crossover basis selection shipped in Gurobi 5.5 [D045 p. 31]; the power-grid line 2019–22 [D049; D050; D057].
 13. **Inner Tension (noise).** Precision of §2.7: controlled once in co-signed work and in the team protocol, not in his own papers [D047 p. 40; T005 19:05–20:04].
-14. **Method 6, practice.** Add that switch-off rules are written only for node presolve and the heuristics [D035 p. 16].
+14. **Method 6, practice.** Add that a switch-off rule is written in the CPLEX 6.5 paper only for node presolve [D035 p. 15] and a root race only for the heuristics [D035 p. 16].
 15. **Method 5, evidence.** The earliest written instance of accuracy on the original model is 2016, co-signed [D047 p. 54].
 16. **Who and what (PhD year).** The thesis report is dated November 1992 [D009 p. 5]; the 2003 journal biography gives a 1993 PhD [D038 p. 19]. Not resolved (report date against conferral); keep 1992 and note the second date only if the year matters.
 17. **Closed code, barrier.** *Who wrote Gurobi's barrier* is unknown; the team account is an in-house parallel sparse Cholesky [T001 57:13–57:18] and essentially the same barrier code for about 15 years [T007 26:21–27:21]. Authorship stays unknown.
