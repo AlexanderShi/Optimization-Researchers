@@ -14,7 +14,7 @@ Choose a move that could falsify your current explanation. These are transferabl
 
 ## Design moves
 
-- **Change the information in a subspace.** Compare the best term optimum with all term optima and give each version the same round cap [R001 pp. 14, 17–18].
+- **Change the information in a subspace.** Compare the best term optimum with all term optima, letting each version iterate on one cut generating LP (CGLP) until it finds no further violated cut [R001 pp. 11, 14, 17–18]. For tree runs, give the versions carried forward the same iteration cap. The report carried forward the version with all term optima, beside one in a common minimal space, each capped at five iterations [R001 pp. 18, 21]. Its reference was one iteration in the common space [R001 p. 21].
 - **Screen multiplier columns.** Start with the tableau seed, keep its basis, and compare negative-price additions against a full model with the same variables [D008 TR pp. 23–26, 30–31].
 - **Diversify the objective.** Generate another target one original LP pivot away after checking the cost of walking alternate CGLP optima [D008 TR pp. 26–27].
 - **Price two zero partitions.** Reassign an exact zero separately for the u and v price of a candidate row [D009 pp. 16, 20–21].
