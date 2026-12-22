@@ -1876,6 +1876,36 @@ def split(member, path, count, file_tokens):
         print(f"{page['file']}: {', '.join(titles)}")
 
 
+def ensure(member, reserve, max_words, file_tokens, page_tokens):
+    """Make room before an edit is written, so that nothing has to be shortened to fit it."""
+    def size():
+        return status(member, max_words, file_tokens, page_tokens)
+
+    changed = False
+    if size()[SKILL]['budget_words'] + reserve > max_words and not (member / 'layout.json').exists():
+        migrate(member, None, False)
+        changed = True
+    if (member / 'layout.json').exists():
+        # A page can still be over the limit after one split, so look again until nothing splittable is left.
+        while True:
+            full = [path for path, info in size().items()
+                    if path != SKILL and info['severity'] != 'ok' and 'needs allocation by a person' not in info['verdict']]
+            if not full:
+                break
+            split(member, full[0], None, min(file_tokens, page_tokens))
+            changed = True
+    files = size()
+    room = max_words - files[SKILL]['budget_words']
+    print(f"{member.name}: {'moved verbatim; ' if changed else ''}room for {room} budget words in {SKILL}")
+    left = [f"{path}: {info['verdict']}" for path, info in files.items() if path != SKILL and info['severity'] != 'ok']
+    if room < reserve:
+        left.insert(0, f'{SKILL}: {reserve} words wanted, room for {room}. The layout has moved what it can move by rule. '
+                       'Allocate another section by hand (references/skill-layout.md).')
+    for line in left:
+        print(line)
+    return int(room < reserve or any(info['severity'] == 'error' for info in files.values()))
+
+
 def register_methods(logical, manifest):
     chunks = headings(logical, {})
     groups = section_groups(chunks)
@@ -2029,15 +2059,19 @@ def main():
             sub.add_argument('--out', type=Path, required=command == 'apply')
         if command == 'stats':
             sub.add_argument('--repo', type=Path, required=True)
-    for command in ('status', 'propose', 'migrate', 'split', 'refresh'):
-        sub = commands.add_parser(command)
+    for command in ('status', 'ensure', 'propose', 'migrate', 'split', 'refresh'):
+        sub = commands.add_parser(command, help='Make room for an edit before writing it' if command == 'ensure' else None)
         sub.add_argument('--member', type=Path, required=True)
-        if command in ('status', 'split'):
+        if command in ('status', 'ensure', 'split'):
             sub.add_argument('--file-tokens', type=nonnegative_int, default=FILE_TOKENS)
-        if command == 'status':
+        if command in ('status', 'ensure'):
             sub.add_argument('--max-words', type=nonnegative_int, default=MAX_WORDS)
             sub.add_argument('--page-tokens', type=nonnegative_int, default=PAGE_TOKENS)
+        if command == 'status':
             sub.add_argument('--json', action='store_true')
+        elif command == 'ensure':
+            sub.add_argument('--reserve', type=nonnegative_int, default=400,
+                             help='Budget words the edit may add to SKILL.md (default 400)')
         elif command == 'propose':
             sub.add_argument('--out', type=Path)
         elif command == 'migrate':
@@ -2052,6 +2086,8 @@ def main():
             files = status(args.member.resolve(), args.max_words, args.file_tokens, args.page_tokens)
             print_status(files, args.json)
             return int(any(info['severity'] == 'error' for info in files.values()))
+        if args.command == 'ensure':
+            return ensure(args.member.resolve(), args.reserve, args.max_words, args.file_tokens, args.page_tokens)
         if args.command == 'propose':
             member = args.member.resolve()
             out = args.out or member / 'layout.json.draft'

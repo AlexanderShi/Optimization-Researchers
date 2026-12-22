@@ -1,0 +1,4 @@
+# The Workflow tool rejects CRLF scripts and bash cannot run them. core.autocrlf would check these out as CRLF on Windows.
+*.js text eol=lf
+*.mjs text eol=lf
+*.sh text eol=lf
