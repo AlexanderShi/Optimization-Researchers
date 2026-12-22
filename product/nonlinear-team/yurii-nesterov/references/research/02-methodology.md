@@ -170,7 +170,7 @@ No lab guide, supervision advice or collaboration rules in his own words were fo
 2. Break a lower bound by changing the oracle or the problem class, then say which assumption changed (I3, I4, I8, J3).
 3. Revisit an old, criticized or forgotten method when a new ingredient appears (I9, P6).
 4. Judge a method by upper bound versus lower bound first, practical cost second, and treat experiments as confirmation (T1–T4, J1, J2, E1).
-5. Remove unknowable parameters (universal, line-search, adaptive constants) at a constant-factor cost (T13, E2, E3, J8).
+5. Remove unknowable parameters (universal, line-search, adaptive constants) at a constant-factor cost (T13, E2, E3, J8; the strong-convexity parameter excepted, 05 §1.2).
 6. Match the method to problem size and affordable operations (P5).
 
 ---

@@ -62,8 +62,9 @@ Critic by critic, in date order. Every item is [observed] (S) unless marked othe
   - "Estimating the strong convexity parameter is much more challenging."
   - "slightly over or underestimating the optimal value of q for the function can have a severe detrimental effect on the rate of convergence".
   - On Nesterov's own µ-estimation in the 2007 composite paper (their ref. [16] = CORE DP 2007/76): "His scheme achieves a convergence rate quite a bit slower than Algorithm 1 with a known value of µ."
+  - The DP itself (archived copy, read 2026-12-22), §5.3, pp. 21–22 [practice, P]: run a stage with a guess of µ; if the stage fails its test, halve the guess and run it again from the same point. The stated cost is O(κ^{1/2} ln κ) + O(κ^{1/2} ln κ · ln(κ/ε)) oracle calls with κ = L/µ, and "We are not going to present all details of the complexity analysis of the above strategy." With µ known the cost is O(κ^{1/2} ln(1/ε)) iterations, directly or by a fixed restart (§5.1, p. 19). So an unknown µ costs a multiplicative ln κ, not a constant factor.
 - **Fixed restart criticized** [observed, S]:
-  - The 1983 note already restarts every ⌈4√(L/m)⌉ − 1 iterations. This needs m (see 01 §4A). [practice] P
+  - The 1983 note already restarts every ⌊4√(L/m)⌋ − 1 iterations. This needs m (see 01 §4A). [practice] P
   - O'Donoghue & Candès (§3.1, p. 6): "The drawbacks in using fixed restarts are that firstly it depends on unknown parameters L and, more importantly, µ, and secondly it is a global parameter that may be inappropriate in better conditioned regions."
   - Their remedy is heuristic adaptive restart (function or gradient test). Su–Boyd–Candès then give a restart with a proved linear rate (abstract).
 - **Answer.** [practice, P; inferred]
@@ -139,10 +140,12 @@ Source: Cartis, Gould & Toint (CGT), ARC Part I (*Math. Program.* 127, 2011, DOI
   - "we do not insist that H(x) be globally, or even locally, Lipschitz";
   - a dynamic σ_k replaces "the scaled Lipschitz constant".
 - **Subproblem cost.** Computing the exact global model minimizer "may be in general prohibitively expensive from a computational point of view, and thus, for most (large-scale) practical purposes, (highly) inefficient" (§3.2, p. 13).
+  - The same preprint, p. 4: "Our investigations suggest that the model can be globally minimized surprisingly efficiently, provided the factorization of the matrix Bk is (inexpensively) available." So the objection is to large-scale use, where that factorization may not be available.
+  - The exact solver factorizes B + λI for a sequence of λ (§6.1, pp. 29–30).
 - **Complexity does not explain performance.** This bears on Nesterov's taste. On CUTEr tests (§7, pp. 33–34):
   - "Whether this is a consequence of a provably good complexity bound or for other reasons of robustness is not clear."
   - Of their own variants, the one "which is less concerned with provably superior worst-case complexity, appears to be more promising."
-- **Nesterov's view of the same subproblem**, in CGT's summary (p. 2): Nesterov–Polyak showed "the model's global minimizer could be computed in a manner acceptable from the complexity point of view". So "acceptable in complexity" and "prohibitive in practice" describe the same subproblem. Kept as a contradiction.
+- **Nesterov's view of the same subproblem**, in CGT's summary (p. 2): Nesterov–Polyak showed "the model's global minimizer could be computed in a manner acceptable from the complexity point of view". So "acceptable in complexity" and, at large scale, "prohibitive in practice" describe the same subproblem. Kept as a contradiction.
 - **Answered?** [practice, P; inferred]
   - Nesterov's 2021 tensor paper cites CGT (refs. [11]–[14]) and GALAHAD (ref. [16]). It adopts an adaptive-constant concern as an open problem. §6: "One of the difficult unsolved problems in our approach is related to dynamic adjustment of the Lipschitz constant for the highest derivative … This question is clearly crucial for the practical efficiency of the high-order schemes."
   - That concedes CGT's practical point for p ≥ 3 without saying so.
@@ -248,7 +251,7 @@ Source: Cartis, Gould & Toint (CGT), ARC Part I (*Math. Program.* 127, 2011, DOI
 |---|---|---|---|
 | Stephen J. Wright | *Math. Program.* 151 (2015), p. 17 | Accelerated CD's per-iteration cost "detracts from the appeal"; efficient implementations exist for some structures | [observed] S |
 | Frank E. Curtis, Jorge Nocedal (with Bottou) | *SIAM Review* 60 (2018), p. 70 | No widely accepted intuition for acceleration; in stochastic settings only the constants can improve | [observed] S |
-| Nicholas Gould, Philippe Toint (with Cartis) | ARC Part I (2011) | Priority to Griewank; no numerics; global subproblem impractical; complexity may not explain performance | [observed] S |
+| Nicholas Gould, Philippe Toint (with Cartis) | ARC Part I (2011) | Priority to Griewank; no numerics; global subproblem impractical at large scale; complexity may not explain performance | [observed] S |
 | Frank E. Curtis (with Robinson, Samadi) | *Math. Program.* 162 (2017) | Trust region matches the O(ε^{−3/2}) cubic-regularization bound (title only; not read) | [observed] S |
 | Yinyu Ye | *SIAM Review* 36 (1994) 682–683 | Review of the 1994 IPM book; **not read** | — |
 
@@ -304,7 +307,7 @@ Source: Cartis, Gould & Toint (CGT), ARC Part I (*Math. Program.* 127, 2011, DOI
 
 ## Contradictions (kept, not reconciled)
 
-1. **Global subproblem: "acceptable" vs "prohibitive."** Nesterov–Polyak (as CGT summarize): the cubic model's global minimizer can be computed acceptably from the complexity viewpoint. CGT: exact global minimization is "prohibitively expensive … (highly) inefficient" for large-scale practice.
+1. **Global subproblem: "acceptable" vs "prohibitive."** Nesterov–Polyak (as CGT summarize): the cubic model's global minimizer can be computed acceptably from the complexity viewpoint. CGT: exact global minimization "may be in general prohibitively expensive … (highly) inefficient" for large-scale practice, yet works "surprisingly efficiently" where B_k is cheap to factorize (p. 4).
 2. **Log factors and practical value.** 2019/21: an optimal method with log factors would lose its "tiny superiority". 2022: optimal methods without log factors exist. Yet on logistic regression the optimal method "under-performs Newton's method" (Carmon et al.). The first half of his judgement was overtaken and the second half is supported.
 3. **"Implementable."** His 2021 abstract and his collaborators (Kamzolov et al.) say high-order convex methods are implementable (convex subproblem, polynomial time). Cartis et al. (2024/2026) say they "have remained generally theoretical when p ≥ 3".
 4. **Inexact gradients.** Devolder–Glineur–Nesterov: fast methods "necessarily suffer from accumulation of errors". d'Aspremont (2005/2008): optimal complexity "is preserved" with small uniformly bounded gradient errors. The error models differ, so both stand.
@@ -365,7 +368,7 @@ Critiques, rival methods and assessments (S):
 31. S. Bubeck, R. Eldan, "The entropic barrier: a simple and optimal universal self-concordant barrier", arXiv 1412.1587 (abstract). S
 32. Y. T. Lee, M.-C. Yue, "Universal Barrier Is n-Self-Concordant", *Math. Oper. Res.* 46 (2021) 1129–1148, DOI 10.1287/moor.2020.1113; arXiv 1809.03011 (abstract). S
 33. Y. Ye, review of *Interior-Point Polynomial Algorithms in Convex Programming*, *SIAM Review* 36(4) (1994) 682–683, DOI 10.1137/1036175. **Not read (403).** S
-34. C. Cartis, N. I. M. Gould, Ph. L. Toint, "Adaptive cubic regularisation methods for unconstrained optimization. Part I", *Math. Program.* 127 (2011) 245–295, DOI 10.1007/s10107-009-0286-5; preprint https://pure.unamur.be/ws/files/1332672/cgt31RR_I.pdf (pp. 1–3, 13, 33–34 read). S
+34. C. Cartis, N. I. M. Gould, Ph. L. Toint, "Adaptive cubic regularisation methods for unconstrained optimization. Part I", *Math. Program.* 127 (2011) 245–295, DOI 10.1007/s10107-009-0286-5; preprint https://pure.unamur.be/ws/files/1332672/cgt31RR_I.pdf (pp. 1–3, 13, 33–34 read; pp. 4, 29–31 on 2026-12-22). S
 35. F. E. Curtis, D. P. Robinson, M. Samadi, "A trust region algorithm with a worst-case iteration complexity of O(ε^{−3/2}) for nonconvex optimization", *Math. Program.* 162 (2017) 1–32, DOI 10.1007/s10107-016-1026-2. **Title only.** S
 36. Y. Carmon, J. C. Duchi, "Gradient Descent Finds the Cubic-Regularized Nonconvex Newton Step", *SIAM J. Optim.* 29 (2019) 2146–2178, DOI 10.1137/17M1113898; arXiv 1612.00547 (abstract). S
 37. R. D. C. Monteiro, B. F. Svaiter, "An Accelerated Hybrid Proximal Extragradient Method for Convex Optimization and Its Implications to Second-Order Methods", *SIAM J. Optim.* 23(2) (2013) 1092–1125, DOI 10.1137/110833786 (abstract via Crossref). S
