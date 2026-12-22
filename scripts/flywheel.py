@@ -979,7 +979,10 @@ def main() -> int:
         if args.command == "status":
             return status()
         if args.command == "next":
-            show(ranked(load_queue())[:args.n])
+            queue = ranked(load_queue())
+            show(queue[:args.n])
+            ready = [i["id"] for i in queue if i["kind"] == "wrong" or i["kind"] in ("harm", "gap") and i.get("cases")]
+            print(f"现在就能 start 的：{'、'.join(ready)}" if ready else "没有现在就能 start 的：先 scan，或给最前面的一条备开发题")
             return 0
         if args.command == "start":
             options = {"model": args.model, "effort": args.effort, "judge_model": args.judge_model}

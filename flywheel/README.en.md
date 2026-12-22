@@ -10,10 +10,10 @@ Say "run one flywheel round" to Claude to start. To see where things stand, run 
 
 | What is wrong | How it is verified | Cost |
 |---|---|---|
-| **The text contradicts itself or the source it cites** (`wrong`) | The source decides: one writer repairs one place, another agent checks it against the source, and it is adopted when every gate passes | about 3 sessions |
-| **A weakness of the replies** (worse with the skill, `harm`; the material is there but not used, `gap`) | No single sentence is to blame, so only a blind test tells: the full turn below | about 40 replies |
+| **The text contradicts itself or the source it cites** (`wrong`) | The source decides: one writer repairs one place, another agent checks it against the source, and it is adopted when every gate passes | 3 sessions per skill |
+| **A weakness of the replies** (worse with the skill, `harm`; the material is there but not used, `gap`) | No single sentence is to blame, so only a blind test tells: the full turn below | about 45 replies |
 
-When there are no new faults from real use, `flywheel.py scan` looks for the first kind itself. It takes seven skills that have not been checked, one reader each compares the text with the skill's own cards and ledger, two others try to refute what was found, and what stands goes into the queue. The wheel therefore turns even when the queue is empty.
+When there are no new faults from real use, `flywheel.py scan` looks for the first kind itself. It takes seven skills that have not been checked, one reader each compares the text with the skill's own cards and ledger, two others try to refute what was found, and what stands goes into the queue. The wheel therefore turns even when the queue is empty. The first scan, on 2026-12-21, covered seven skills: 24 of 32 suspected contradictions stood, and all were repaired the same day. The eleven in the Achterberg and Powell skills had one origin: a condition, an exception or a scope that made the sentence true had been dropped when the source was condensed.
 
 ## One turn with a blind test
 
@@ -61,7 +61,7 @@ python3 scripts/flywheel.py usage                      # which skills local sess
 
 Round folders live outside the repository (`~/.optimization-researchers/rounds/`). Whoever repairs the skill may open only `dev/` there; everything else is questions or answers.
 
-A full round takes about 35 replies plus the authoring, repair and judging sessions. Measured on 2026-12-21: about 100,000 tokens per reply, nine in parallel in about six minutes; two judges on a packet of ten replies took about 360,000 tokens and 16 minutes. A round that stops early because the fault does not reproduce or the questions are too easy costs a fraction of that.
+Cost, measured on 2026-12-21: a scan of seven skills takes about 3.1 million tokens and 11 minutes. Repairing one skill against its sources takes about 0.65 to 1.6 million tokens and 18 to 41 minutes; several skills can be repaired at once. In a blind test a reply costs about 100,000 tokens, nine in parallel take one to six minutes, and a full turn needs about 45 of them besides the authoring, repair and judging sessions. A round that stops early because the fault does not reproduce or the questions are too easy costs a fraction of that.
 
 ## Adding a development question
 
@@ -111,7 +111,7 @@ Every turn adds content. Once a file is full, the easiest way out is to shorten 
 | Before writing | A full file was reported and waited for a person to migrate it | When a file is nearly full, `skill_layout.py ensure` moves records verbatim into part files or splits pages, checked byte for byte |
 | After the edit | Gates checked card ids, cited pages and quotations; a deleted ordinary sentence went unnoticed | `check_loss.py` looks every old sentence up in the new text. One that is gone, was cut short, lost or swapped a number, source, comparison sign or qualifier (not, only, inferred), or now stands only in a file nobody is sent to is put back, or declared with a reason and evidence. **Length is not a reason** |
 
-Tried on 2026-12-21 at one place after another in ten real files: all 2,552 small losses (a sentence deleted or cut short, a "not" dropped, a number changed, a cell emptied) were reported, and none of 753 harmless edits (split into a list, joined, moved, extended by a clause) was. Of 453 small losses hidden in four large real updates it missed one, whose content the new text states elsewhere. It compares words, not meaning: "faster" replaced by "slower" is only listed by `--report`, for a reviewer to see.
+Tried on 2026-12-21 at one place after another in ten real files: of 3,066 small losses (a sentence deleted or cut short, a "not" dropped, a number changed, a cell emptied, "or" turned into "and") it missed 2, and it reported none of 754 harmless edits (split into a list, joined, moved, extended by a clause). Of 453 small losses hidden in four large real updates it missed one, whose content the new text states elsewhere. It compares words, not meaning: "faster" replaced by "slower" is only listed by `--report`, and steps in another order are not noticed, so a reviewer has to look. Small losses can add up over many edits; now and then compare with an older version: `check_loss.py product/<team>/<member> --base <old commit>`.
 
 Flywheel candidates, T4 and T3.8 must pass it; in T3.6 the reviewer goes through its list.
 

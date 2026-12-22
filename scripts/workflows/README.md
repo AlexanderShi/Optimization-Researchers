@@ -24,7 +24,7 @@
 | T3.8 | `team-integrate.js` | 用 `team_status.py` 的覆盖表和各人的 08 刷新团队 README、DEEP-READING.md 和圆桌 fault line（两边都要有卡片证据）；解决模板里写给 T3.8 的全部 TODO | 全体 | 团队 `README.md`、`DEEP-READING.md`、圆桌 SKILL.md（可选：根 README 的一行） | DEEP-READING 覆盖表 = `team_status.py --coverage`，README 五列摘要 = `--coverage --short`；`check_links.py` 0；fault line 双方卡片 ID 都存在、页码在范围内（`check_citations.py --roundtable`）；`grep -rn --include='*.md' -e '{{' -e '\[TODO' <team>` 没有输出（还没做完的成员自己文件夹里的除外）；圆桌不跑 `quality_check.py` | 团队一次 6–7 个；DFO 实测 4 个 / 100 万（旧版） |
 | T4 | `team-increment.js` | 有了新材料，可先找并登记，再写卡片，保守更新 07/08/09、SKILL.md 和布局文件。完整写入有据的增量，增长建议只用于 SKILL.md 的内容分配，之后复核和修复 | 一位 | 新的 `works.json` 行与文件、新卡片、08 的「Increment <label>」一节、SKILL.md 和改动的布局文件 | 摘录、质量、引用和链接闸门。每位成员跑 `skill_layout.py status`，有 `layout.json` 的成员再跑 `check`。删改检测用 `check_ledger.py --before … --before-ledger … --allow frontmatter-date,activation-numbers`（激活规则只放行首次激活免责声明引号内已有数值的更新） | DFO 实测每位书作者 4 个 / 100 万（旧版；现在多一个复核，一批时每人 5–6 个） |
 
-另有 `team-improve.js`：[技能飞轮](../../flywheel/README.md)一圈里需要模型的部分（作答、盲评、出题、修订），一次启动只做一个阶段。它不建团队，参数由 `python3 scripts/flywheel.py step <轮次目录>` 打印，不经过 `make_args.mjs`。
+另有 `team-improve.js`：[技能飞轮](../../flywheel/README.md)里需要模型的部分（自查、作答、盲评、出题、修订），一次启动只做一个阶段。它不建团队，参数由 `python3 scripts/flywheel.py` 的 `step` 或 `scan` 打印，不经过 `make_args.mjs`。
 
 T3.6 和 T4 动笔前先跑 `skill_layout.py ensure`：快写满时原样搬动或分页，够用时什么都不做。T4 和 T3.8 改完必须过 `check_loss.py`：消失、被截短、变弱、改了数字或只剩在研究笔记里的句子，每条都要写理由和出处，长度不是理由。T3.6 把同一份清单交给复核员逐条看。
 
