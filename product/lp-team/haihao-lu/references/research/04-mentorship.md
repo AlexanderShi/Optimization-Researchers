@@ -30,7 +30,7 @@
 ## Gaps
 
 - [inferred] **Limits of the primary and secondary accounts.** Yang's full dissertation and acknowledgments were **not read**. The public proposal and defense abstracts describe the research agenda. No student account located here described meeting frequency, an actual exchange over a draft, how Lu and a student chose between a proof and a benchmark, or a routine first replication assignment. The written advising statement specifies intentions. (S1, S3–S5, S11.)
-- [inferred] **Limits of the primary records.** Lu mentioned friction without identifying a project. No public account consulted identified a paper rejection, retraction or research direction abandoned at his request. The two repair records document engineering failures. Neither records instructions from Lu to a maintainer. Individual originators of the Google team's adaptive step-size and restart rules also remain unverified. (S1, S12–S16.)
+- [inferred] **Limits of the primary records.** Lu mentioned friction without identifying a project. No public account consulted identified a paper rejection, retraction or research direction abandoned at his request. The two repair records document engineering failures. Neither records instructions from Lu to a maintainer. The later PDLP paper's contribution statement does name the designers of the Google team's adaptive step-size and restart rules. Hinder devised the practical restart and primal-weight schemes, which some of Schudy's initial heuristics had inspired, and Schudy designed the adaptive step rule. [S16, p. 19](https://arxiv.org/pdf/2501.07018v2#page=19) [D041 p. 19] (S1, S12–S16.)
 
 ## Differences from the prior
 
