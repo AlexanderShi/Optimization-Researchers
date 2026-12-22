@@ -43,7 +43,7 @@ Each item is also marked **P** (primary) or **S** (secondary).
 
 ### 1.1 A three-tier pipeline: `src/` → `forthcoming/` → `oblivion/`
 
-[practice, P, S01] The GALAHAD source tree keeps three tiers. `src/README.packages` labels each package "ok", "beta" or "alpha" (some are "old", "dead" or "stub") and states the rules in one line each:
+[practice, P, S01] The GALAHAD source tree keeps three tiers. `src/README.packages` labels each package "ok", "beta" or "alpha" (some are "old" or "stub"; QPE was "dead" in 2018) and states the rules in one line each:
 - "packages that are far from ready but seem promising are in forthcoming/"
 - "expired/unfinished packages have been cast into oblivion/"
 
@@ -63,7 +63,7 @@ What actually moves between the tiers [practice, P, S01, git history]:
   - to `forthcoming`: PDQP on 2021-05-14 (26950c7d); FiSQP on 2022-03-08 ("fisqp moved back to forthcoming", 6c61889a);
   - to `forthcoming` and back: CLLS, moved out by Montoison (d75da0f2, written 2023-01-12, committed 2023-06-22) and returned by Gould (20429c6a, written 2023-07-01, committed 2023-08-31); BNLS, moved out by Montoison on 2025-08-02 (17be48dd) and returned with GALAHAD 5.5 on 2026-06-12 (b6a26057).
 
-  TRIMSQP and FiSQP are solvers for general nonlinear constraints (§1.2). Both stood in `src` from the first import (2018-02-04, commit 957fe5d5) and in the five releases of 2018, v3.0.0 to v3.1.0. `README.packages` labelled them "old" and "alpha" throughout, never "ok".
+  TRIMSQP and FiSQP are solvers for general nonlinear constraints (§1.2). Both stood in `src` from the first import (2018-02-04, commit 957fe5d5) and in the five releases of 2018, v3.0.0 to v3.1.0. `README.packages` labelled them "old" and "alpha" throughout, never "ok", and `src/makemaster` (v3.1.0) builds neither for "everything for distribution"; FiSQP comes only with "everything including current developments".
 - **Still waiting in `forthcoming`**, with the dates in their own headers:
   - BARC, adaptive cubic regularization with bounds, "originally released GALAHAD Version 2.2. February 7th 2008";
   - PDQP, "development started August 21st 2009" (in `src` until May 2021);
@@ -92,7 +92,9 @@ Caveat [practice, P]: `README.packages` is partly stale. Its `forthcoming` list 
   - 2026-09-03 (issue #550): "this code is only alpha at the moment".
 - BNLS, 2025-08-02 (#471): "it is simply a placeholder, and should be in forthcoming"; "It will be a major task to finish this, and other things have overtaken it in my priorities". Its header now reads "originally released GALAHAD Version 5.5 April 14th 2026".
 
-[inferred] He names four gaps: documentation, interfaces to other languages, unfinished code, and an algorithm that is still changing. A working interface is not enough. On 2025-07-26 he wrote "I now have working C interfaces to expo and ssls, just tidying the docs" (#445); SSLS moved to `src` the next day and EXPO stayed. None of these comments states a rule, gives robustness on CUTEst as the test, or says why a package was promoted.
+[practice, P; read on 2026-12-22] Three more files signed by Gould bear on this. `doc/README.contrib` (15 April 2009) and `doc/README.new_package` list what a new package must bring: the module, LaTeX documentation, examples with output, "a comprehensive test" that tries every error return or every line, a CUTEst driver, and in the later file C, Python and Matlab interfaces. The first calls itself "not intended to be overly prescriptive"; neither names a robustness test or says when a package moves to `src`. `src/README.status`, a list he kept from 2021-05-31 to 2023-06-22 (gone at HEAD; the copy of v5.5.1 was read), marks defects: fisqp "(buggy)", trace "(but buggy)", tral "(broken)", funnel "(cutest doesn't converge)", s2qp "(but fails)", fastr "(cutest doesn't work)", sqp "(broken)"; superb has no mark. FiSQP's mark came with the commit that moved it back (6c61889a). FUNNEL and S2QP were in `oblivion` before the list began, so their marks do not give the reason for the move.
+
+[inferred] He names four gaps: documentation, interfaces to other languages, unfinished code, and an algorithm that is still changing. The status list adds known bugs and CUTEst runs that fail. A working interface is not enough. On 2025-07-26 he wrote "I now have working C interfaces to expo and ssls, just tidying the docs" (#445); SSLS moved to `src` the next day and EXPO stayed. None of these comments states a rule, gives robustness on CUTEst as the test, or says why a package was promoted.
 
 [inferred] "Released" in a package header means "put in the repository with a version number", not "recommended". A package can be "released" and sit in `forthcoming` for 18 years (BARC). The directory tree, not the paper, says what Gould actually trusts. The tree can lag behind him, though: CLLS, CCQP and BNLS stood in `src` while he called them unfinished.
 
@@ -464,7 +466,7 @@ Readings [inferred]:
 This agent's brief is behaviour. The items below are what the code and the papers show about layers 1–3. The stated versions are in note 02.
 
 - **Layer 1, taste: the release bar is robustness on the whole collection, not a publication** [practice, P, S01]. This is read from §1.2 (b); the gaps he names himself are documentation, interfaces, unfinished code and a changing algorithm (§1.1).
-  - Subproblem and QP solvers pass the bar. TRS, RQS, GLTR, GLRT, DPS, CQP, DQP, BQP and TREK are all in `src/`.
+  - Most subproblem and QP solvers pass the bar (PQP, CQPS, LPQPA and LPQPB are in `oblivion`, PDQP in `forthcoming`, §1.1). TRS, RQS, GLTR, GLRT, DPS, CQP, DQP, BQP and TREK are all in `src/`.
   - General-NLP solvers do not pass it (§1.2).
   - Named methods by others are kept in `forthcoming` (TRACE) or `oblivion` (AGD) until they prove themselves in his harness.
 - **Layer 2, problem choice: problems come from the library's own needs** [practice, P].
@@ -494,7 +496,7 @@ This agent's brief is behaviour. The items below are what the code and the paper
 | J5: rerun the critics' variants and concede what they show | Done exactly, in the same code (§4.5) | consistent |
 | R12: report negatives and own failures | Printed in papers (§4.1), logged in code (`oblivion`), corrected in errata (§4.4). But no paper announces the abandonment of SUPERB, FUNNEL or S2QP | consistent, but the abandonments show only in code |
 | O2: build a library of interrelated packages | Every method paper since 1999 ships a package; the pipeline tiers (§1.1) | consistent |
-| F1–F2: LANCELOT B (1997–2002) and SQP (2003) abandoned, both reported in 2003 | Twelve later general-NLP packages; none released (§1.2) | **the "abandonment" was of a route, not of the goal** (C4) |
+| F1–F2: LANCELOT B (1997–2002) and SQP (2003) abandoned, both reported in 2003 | Twelve later general-NLP packages; none released as finished (§1.2) | **the "abandonment" was of a route, not of the goal** (C4) |
 
 ---
 
@@ -512,7 +514,7 @@ This agent's brief is behaviour. The items below are what the code and the paper
 - **C3. Theory without implementation.**
   - The stated taste criticises proofs for algorithms "never … properly implemented" (02 T2).
   - The 2017 interior-point trust funnel (62 pp., no numerics) and the 2010 trust funnel (numerics deferred to a report) are theory-led. Code exists for both lines (FUNNEL, with an inequality version in 2013), but it is cast into `oblivion`. Whether that code implements the 2017 algorithm is **not known**.
-- **C4. "Abandoned" SQP and barrier routes against a 21-year stream of attempts.** 2003: "we have now all but given up our SQP developments" (01 C1). Afterwards came LPSQP (2005), S2QP, TRIMSQP and FiSQP (2014), plus barrier (SUPERB 2005), funnel, AL and penalty variants up to 2025 (§1.2). None was released.
+- **C4. "Abandoned" SQP and barrier routes against a 21-year stream of attempts.** 2003: "we have now all but given up our SQP developments" (01 C1). Afterwards came LPSQP (2005), S2QP, TRIMSQP and FiSQP (2014), plus barrier (SUPERB 2005), funnel, AL and penalty variants up to 2025 (§1.2). None was released as finished: TRIMSQP and FiSQP stood in the source tree for years, outside the distribution build (§1.1).
 - **C5. Evidence against defaults.**
   - Steering was "more efficient and reliable" (S12 PDF p.22) but is off by default (`steering = .FALSE.`).
   - Radius-update factors stay at the values the 2005 study called not the best, although η1 did move to 10⁻⁸ (§1.6).
@@ -524,7 +526,7 @@ This agent's brief is behaviour. The items below are what the code and the paper
 
 - **GitHub issue and review discussions.** WebFetch returns only the opening post of GALAHAD and CUTEst issues. The repository-scoped GitHub API is not enabled for this session. So Gould's replies to bug reports (for example CUTEst #110 on sparsity patterns; GALAHAD #341, a Julia user's QPA questions) and the JOSS review comments by Curtis and Hall were **not read**. This is the largest gap for "how he answers criticism" in software. On 2026-12-22 his GALAHAD comments could be read through the GitHub API; they were searched only for remarks on release status (S53, §1.1), so the gap stays open.
 - **Rejected papers and referee reports**: none public. No OpenReview record exists; he does not publish at ML venues.
-- **Why packages were promoted or abandoned.** The directory moves, and the 2016 and 2021 READMEs, record the decisions. No note explains why SUPERB, FUNNEL or S2QP failed. Nor does any README, commit message or comment that was read say why a package was promoted. For other packages a reason turns up in passing: in commit messages, for example for SCALING, METIS and CPU_TIME (§1.1) and for TR2 and TR2A (§1.3); and in GitHub threads for CLLS, CCQP, EXPO and BNLS (§1.1). `src/changes` turned out to be a code-migration checklist ("Files "really using pointers""), not a decision log. The pre-2018 CCPForge svn history is not public.
+- **Why packages were promoted or abandoned.** The directory moves, and the 2016 and 2021 READMEs, record the decisions. No note found explains why SUPERB, FUNNEL or S2QP was dropped; `src/README.status` marks the last two as failing (§1.1). Nor does any README, commit message or comment that was read say why a package was promoted. For other packages a reason turns up in passing: in commit messages, for example for SCALING, METIS and CPU_TIME (§1.1) and for TR2 and TR2A (§1.3); and in GitHub threads for CLLS, CCQP, EXPO and BNLS (§1.1). `src/changes` turned out to be a code-migration checklist ("Files "really using pointers""), not a decision log. The pre-2018 CCPForge svn history is not public.
 - **Numerical reports not read**: the trust-funnel Namur report 07/2 (the numbers behind the 2010 abstract); the FiSQO technical report tables; the COR@L 14T-006 report appendices for the adaptive AL paper; the LANCELOT-versus-MINOS report RAL-TR-97-054 (unextractable fonts, see 01).
 - **Early versus final versions** were compared only where two public versions exist: TREK (arXiv v1/v2/v3) and adaptive AL (arXiv v1 against journal). Most of his papers have no arXiv version: technical reports first, arXiv only from 2014 (01 §1.4).
 - **GLTR/GLRT updates promised in 2010** were not checked in the code history.
@@ -534,7 +536,7 @@ This agent's brief is behaviour. The items below are what the code and the paper
 ## Sources
 
 Code repositories (primary, practice)
-- S01 · GALAHAD, ralna/GALAHAD, full git history (1,993 commits, 2018-02-03 to HEAD afa13a5e, 2026-09-26): `src/README.packages`, `src/forthcoming/README.forthcoming`, `src/oblivion/README`, headers of all `forthcoming` and `oblivion` packages, `src/trs/trs_paper*.F90`, `src/lancelot/lancelot_types.F90`, `src/tru/tru.F90`, `src/arc/arc.F90`, 120 `*t.F90` test programs, `doc/paper_v4/paper.md` history, `.github/`; on 2026-12-22 also the listings of `src`, `src/forthcoming` and `src/oblivion` at every main-line commit and the history of `README.packages`, https://github.com/ralna/GALAHAD · P
+- S01 · GALAHAD, ralna/GALAHAD, full git history (1,993 commits, 2018-02-03 to HEAD afa13a5e, 2026-09-26): `src/README.packages`, `src/forthcoming/README.forthcoming`, `src/oblivion/README`, `src/README.status` (v5.5.1), `doc/README.contrib`, `doc/README.new_package`, headers of all `forthcoming` and `oblivion` packages, `src/trs/trs_paper*.F90`, `src/lancelot/lancelot_types.F90`, `src/tru/tru.F90`, `src/arc/arc.F90`, 120 `*t.F90` test programs, `doc/paper_v4/paper.md` history, `.github/`; on 2026-12-22 also the listings of `src`, `src/forthcoming` and `src/oblivion` at every main-line commit and the history of `README.packages`, https://github.com/ralna/GALAHAD · P
 - S02 · CUTEst, ralna/CUTEst, full git history (297 commits, HEAD 733acc7, 2026-09-27): `src/` interfaces, `src/trial`, `src/test`, https://github.com/ralna/CUTEst · P
 - S03 · SIF test-problem collection, optrove/sif (120 commits, HEAD 29adac9, 2026-06-01): `sif.updates`, problem headers (1,542 top-level SIF files), https://bitbucket.org/optrove/sif · P
 - S04 · SIFDecode, ralna/SIFDecode (147 commits, HEAD 979967c, 2026-07-06), commit authorship only, https://github.com/ralna/SIFDecode · P

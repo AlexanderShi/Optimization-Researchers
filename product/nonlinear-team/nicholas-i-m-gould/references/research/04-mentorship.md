@@ -190,7 +190,7 @@ All items are [inferred] from [practice] records (commits, PR threads, code head
 
 | # | What | Evidence | Tag |
 |---|---|---|---|
-| X1 | **Joint filter-SQP with Loh and Robinson never released.** Matlab original by Loh and Robinson; Fortran translation 23 Nov 2014; the file header was last touched for GALAHAD 5.3 (2025-06-16), and the package still sits in `src/forthcoming`, where it was moved back from `src` in March 2022 (03 §1.1). Their SIOPT papers were published (2014, 10.1137/130920599; 2015, 10.1137/140996677, see note 01) | [M41][M23] | [practice, primary] |
+| X1 | **Joint filter-SQP with Loh and Robinson never released as finished.** Matlab original by Loh and Robinson; Fortran translation 23 Nov 2014; the file header was last touched for GALAHAD 5.3 (2025-06-16), and the package still sits in `src/forthcoming`, where it was moved back from `src` in March 2022 (03 §1.1). Their SIOPT papers were published (2014, 10.1137/130920599; 2015, 10.1137/140996677, see note 01) | [M41][M23] | [practice, primary] |
 | X2 | **Few formal students.** One D.Phil in a 40-year career. The structural reason is stated (not university-based), plus health-limited travel. Collaborators came through examining, co-advising and software instead | [M01][M02] | [stated + practice, primary] |
 | X3 | **A self-inflicted regression found by collaborators' CI.** "I recently 'improved' trb, so that this is definitely a not improvement!!" (Nov 2025) | [M45] | [stated, primary; WebFetch caveat] |
 | X4 | **A known defect left in place by priority.** SSIDS leaks: "not high priority I fear" (Nov 2022) | [M43] | [stated, primary; WebFetch caveat] |
