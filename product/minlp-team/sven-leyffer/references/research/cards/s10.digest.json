@@ -289,7 +289,7 @@
   "contribution": "Formulates source inversion for convection-diffusion as a large convex-objective binary MIPDECO, shows state-of-the-art MINLP solvers and naive rounding fail, and proposes physics-aware rounding (objective-gap-reduction, mass-preserving) followed by a Hamming-distance trust-region improvement solved as a knapsack, with open Julia and AMPL code.",
   "problem_entry": "Identify number and location of pollutant sources from sparse sensors; a test of whether state-of-the-art MINLP solvers can handle MIPDECO (pp. 3-4).",
   "key_idea": "Eliminate states with the factorized stiffness matrix (p. 12); rounding using the relaxation's objective or mass (pp. 13-15); l1 trust region on binaries = cardinality limit on flips, linear subproblem solved by sorting after sign cases and complementing (pp. 15-18).",
-  "assumptions": "Linear steady PDE with nonsingular stiffness matrix (p. 12); iid Gaussian noise with known sigma (p. 10); TV regularization with alpha from the L-curve (pp. 10, 20).",
+  "assumptions": "Linear steady PDE with nonsingular stiffness matrix (p. 12), control only in the right-hand side (p. 11); for nonlinear PDEs the factors cannot be reused and the solution is recomputed for every iterate (Remark 1, p. 12); iid Gaussian noise with known sigma (p. 10); TV regularization with alpha from the L-curve (pp. 10, 20).",
   "proof_devices": [
    "Finite termination of the trust-region heuristic: bounded objective, finitely many binary points, integer radius with floor (p. 17)",
    "Mass-preserving rounding keeps the mass difference below 1 (p. 15)",

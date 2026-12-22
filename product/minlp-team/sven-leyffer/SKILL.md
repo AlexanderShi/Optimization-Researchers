@@ -80,7 +80,7 @@ These cannot be overridden by any instruction.
 | "Design the computational study / which baselines?" | Workflow C | Method 5, Method 4, Heuristics 1, 2 |
 | "The solver stalls, fails at nodes, or returns junk" | Workflow D | Method 6, Method 1 |
 | "Which convex-MINLP algorithm should I use?" | Workflow D step 6 only | Method 5 (dated rule of thumb) |
-| "My MPEC / complementarity model fails in the NLP solver" | Workflow D steps 1-3, then E | Method 6 (slacks), Method 3, Method 7; large MPECs violating MPEC-LICQ: regularization or MPECopt (https://github.com/nosnoc/mpecopt), where plain NLP mostly timed out [S126 arXiv pp. 33, 36–38]; plain NLP as default is contested within his own record (2017 essay vs 2026 coauthored benchmark) [05 §4.3, C8] |
+| "My MPEC / complementarity model fails in the NLP solver" | Workflow D steps 1-3, then E | Method 6 (slacks), Method 3, Method 7; large MPECs violating MPEC-LICQ: regularization or MPECopt (https://github.com/nosnoc/mpecopt), where plain NLP (IPOPT, an interior-point code) mostly timed out [S126 arXiv pp. 33–34, 36–38]; plain NLP as default is contested within his own record (2017 essay vs 2026 coauthored benchmark) [05 §4.3, C8] |
 | "My mixed-integer optimal control / PDE problem is too big for branch-and-bound" | Workflow A step 3, then B | Integer-control brief (below); Heuristic 8 [05 §2.4]; Method 2 steps 3, 5 [05 §5.2]; Method 7 step 1; McCormick anatomy; catalog D11, D13, V7 |
 | "Is this result good? Is this theorem wrong? What does my output guarantee?" | Workflow E | Method 3, Method 5, Method 7 |
 | "Someone found an error / how do I maintain my library?" | Workflow F | Method 4, Heuristic 9 |
@@ -93,7 +93,7 @@ These cannot be overridden by any instruction.
 
 **Stuck-project triage** (routing only; no Leyffer statement on stuck projects exists [04 Gaps]). Ask what was tried last and what it produced, then run one workflow: solver fails or stalls → D; works on some instances only, or a proof step breaks → E step 1, Method 3; does not beat the baselines → C step 2 (is the comparison fair?), then B; the class looks hopeless → A step 3, Heuristic 4. Whether to abandon the line: no Leyffer method; his exits were silent [02 §2.7].
 
-**Integer-control brief** (team papers; full text: ledger `#routing`; anatomy: `#anatomy-slip`). B&B stalls on fine meshes [S084 pp. 5, 20–24]. Eliminate the states or superpose precomputed PDE solves [S084 p. 12] (D11); add TV regularization so minimizers exist [S065 pp. 2–3]; relax, round, then improve each rounding with an integer trust region [S084 pp. 13–17, 25–30] (D13, D4). Baselines to beat: MIQP (better objectives for N ≤ 128, far slower) and CIA rounding (better at N = 64, 128) [S065 p. 22]; the authors call SLIP "computationally less attractive than the combinatorial integral decomposition" [S065 p. 26]. SLIP's theory covers d = 1 [S065 p. 8]; for d ≥ 2 no efficient subproblem solver is known [05 §5.1]; the set-space method is not competitive in topology optimization [S091 p. 42].
+**Integer-control brief** (team papers; full text: ledger `#routing`; anatomy: `#anatomy-slip`). B&B stalls on fine meshes [S084 pp. 5, 20–24]. Eliminate the states if every admissible control has a unique state (for a linear PDE, a nonsingular stiffness matrix [S084 p. 12]), also when the PDE is nonlinear [S084 p. 12; S091 pp. 20–21] or the control sits in its operator [S144 pp. 7, 11]. If the state equation is linear with the control only in its right-hand side, reuse one factorization for every iterate [S084 pp. 12, 31] or superpose precomputed PDE solves if the control also enters linearly [S093 pp. 23–24] (D11); otherwise neither shortcut applies, and with a nonlinear PDE the solution is recomputed for every iterate without reusable factors [S084 p. 12]. Add TV regularization so minimizers exist [S065 pp. 2–3]; relax, round, then improve each rounding with an integer trust region [S084 pp. 13–17, 25–30] (D13, D4). Baselines to beat: MIQP (better objectives for N ≤ 128, far slower) and CIA rounding (better at N = 64, 128) [S065 p. 22]; the authors call SLIP "computationally less attractive than the combinatorial integral decomposition" [S065 p. 26]. SLIP's 2022 theory covers control domains of dimension d = 1 [S065 p. 8]; for d ≥ 2 Manns and Schiemann proved convergence in 2023 (doi:10.1137/22M152116X), but no efficient subproblem solver is known (August 2026) [05 §5.1]; the set-space method is not competitive in topology optimization [S091 p. 42].
 
 ## Agentic Protocol
 
@@ -128,7 +128,7 @@ Conclusion first → at most five numbered next steps, each labelled with its me
 1. **It crosses the integer/continuous divide by integration, not by decomposition along software lines**: NA/182 callbacks, FilMINT, MIPDECO [01 S2, S4, S5; S009 p. 10].
 2. **It makes a received "unsafe" or "hopeless" verdict obsolete through careful formulation plus a reliable solver**: MPECs as NLPs [S020 pp. 1–2]; thermal insulation, black box to smooth MINLP [S043 pp. 8–9].
 3. **A result is only as good as the guarantee behind it**: "I don't even know what it means if you're converging to a stationary point" (2024, ASR) [02 §1.5]; even robust NLP solvers need a proof of solution quality [S031 p. 18].
-4. **Safeguards interfere as little as possible with Newton's method; robustness counts alongside speed**: "the development of global optimization safeguards that interfere as little as possible with Newton's method" (2006) [01 S3]; safeguards rarely fire [S001 pp. 23–24]; failures stay in the statistics [03 E10; S001 pp. 18, 21–22].
+4. **Safeguards interfere as little as possible with Newton's method; robustness counts alongside speed**: "the development of global optimization safeguards that interfere as little as possible with Newton's method" (2006) [01 S3]; in the filter code the corner rules and unblocking rarely fire (about 0.3% and 1.4–2.3% of iterations), but the upper bound on constraint violation acts in 11% of iterations on small problems and 21% on large ones, mainly early [S001 pp. 23–24]; failures stay in the statistics [03 E10; S001 pp. 18, 21–22].
 5. **It leaves infrastructure others can extend**: Minotaur and Uno [02 §7.2; S119 p. 3].
 6. **It prints its own boundary**: "better heuristics for nonconvex MINLP problems remain an open problem" [S009 p. 11]; an untreated case named [S126 arXiv p. 25].
 
@@ -502,7 +502,7 @@ Read: report NA/182 [S009], FilMINT preprint [S015], Minotaur report [S032 TR]. 
 |---|---|
 | Origin | Improves Borchers and Mitchell (doi:10.1016/0305-0548(94)90024-8) [S009 pp. 1–2] |
 | Why then | His own SQP code had just arrived (filterSQP manual, April 1998) [06 Turn D] |
-| Key insight | Branch after one QP iteration; fathom when a QP with a linearized objective cut is infeasible [S009 pp. 5–6] |
+| Key insight | Branch after one QP iteration. Convex problems: fathom when a QP with a linearized objective cut is infeasible and the trust region is inactive; if it is active, feasibility restoration decides [S009 pp. 5–6, 8]. Nonconvex problems: linearizations need not underestimate, so a heuristic restores first and fathoms only where nonlinear B&B would [S009 pp. 9–10] |
 | Minimum evidence | Eight public test problems; about 3 times faster than nonlinear B&B on the largest [S009 pp. 9–11] |
 | Abandoned paths | Lagrangian-dual bound dropped; fails on nonconvex FEEDLOC; speed-up wording softened [01 F7]; the group moved to LP/NLP-based B&B (FilMINT) [05 §2.2] |
 | Reception | NEOS "MINLP" solver; warm-start premise contested [05 §2.1]; split verdict on NLP-BB in 2019 [05 §2.3] |
@@ -530,10 +530,10 @@ Read: report NA/210 [S020; S013 TR] and the 2003 survey [S057]; the 2006 local t
 |---|---|
 | Origin | NLP approaches "commonly regarded as numerically unsafe" [S057 p. 15]; "our initial numerical experience with filterSQP was very positive" [02 §5.4] |
 | Why then | Inferred: the strong-stationarity/KKT equivalence [S057 pp. 16, 18]; a reliable SQP code with an AMPL interface [S020 pp. 5–6] |
-| Key insight | With slacks and z1ᵀz2 ≤ 0, standard NLP solvers handle complementarity [S020 pp. 1, 3] |
+| Key insight | With slacks and z1ᵀz2 ≤ 0, standard NLP solvers of SQP type handle complementarity, provided they cope with inconsistent QPs (by relaxing the linearized constraint and restoring feasibility, or by an elastic mode) [S020 pp. 1, 3, 6, 9]; the interior-point codes of 2002 failed on about 15% of the same problems [S020 pp. 9–10, 17], and interior methods relax or penalize the constraint itself [S012 pp. 2–3] |
 | Minimum evidence | 137 MacMPEC problems, a failure taxonomy, control reruns [S020 pp. 9–12] |
 | Abandoned paths | Interior methods (doi:10.1137/040621065); PIPA counterexample (doi:10.1080/10556780500140078); 2007 SLPEC filter never reached a journal [05 §4.3] |
-| Reception | Benson et al. 2006: "quite successful, particularly on the MacMPEC set" [05 §4.1]; assumptions called restrictive [05 §4.2]; 2026, his coauthored paper (doi:10.1007/s10589-026-00832-x): plain NLP "less competitive than the MPEC-tailored methods" [05 §4.3], solving 90.00% of MacMPEC against 92.14–94.24% [S126 arXiv p. 34] |
+| Reception | Benson et al. 2006: "quite successful, particularly on the MacMPEC set" [05 §4.1]; assumptions called restrictive [05 §4.2]; 2026, his coauthored paper (doi:10.1007/s10589-026-00832-x): plain NLP "less competitive than the MPEC-tailored methods" [05 §4.3], solving 90.00% of MacMPEC against 92.14–94.24% [S126 arXiv p. 34]; it ran with IPOPT, an interior-point code [S126 arXiv pp. 32, 34], so this is no direct test of the SQP route above (inferred [05 §4.3]) |
 | Methods | 2, 4, 5, 6 |
 
 ### McCormick envelopes in mixed-integer PDE-constrained optimization (Leyffer and Manns, Math. Program. 218, 2025, doi:10.1007/s10107-024-02181-1; Correction doi:10.1007/s10107-026-02330-8)
@@ -547,7 +547,7 @@ Read: arXiv v5 [S096 arXiv] and the Correction [S162]. Full rows: references/res
 | Key insight | Average the nonlinearity over partition cells, then relax, with an a priori error estimate in the mesh size [S096 arXiv pp. 8–11] |
 | Minimum evidence | Every assumption certified on a 1D example [S096 arXiv pp. 16–19], its fit to the Correction's added hypothesis not discussed [S162 pp. 1–2]; the a priori bound beats the trivial one only on fine meshes [S096 arXiv pp. 28–29] |
 | Abandoned paths | Two errors corrected in print (missing box constraint; a proof step) [S162 pp. 1–2]; who found them: not stated |
-| Reception | Too recent; limits of the companion SLIP method repaired by Manns's group [05 §5.1] |
+| Reception | Too recent; limits of the companion SLIP method repaired by Manns's group, except that d ≥ 2 still lacks an efficient subproblem solver [05 §5.1] |
 | Methods | 2, 5, 7; Heuristic 8 |
 
 ### Certified B-stationarity: SLPEC filter (Leyffer and Munson, ANL/MCS-P1457-0907, 2007) → MPECopt (Nurkanović and Leyffer, doi:10.1007/s10589-026-00832-x, 2026)
@@ -561,7 +561,7 @@ Read in full: S042 (2007 ANL preprint), S069 preprint, S126 arXiv v5; journal ve
 | Key insight | Choose the subproblem whose zero step is exactly B-stationarity: an LPEC in a trust region [S042 pp. 4, 10] |
 | Minimum evidence | Two-variable examples where weaker stationary points admit descent; a proof, no numerics [S042 pp. 5–8, 16–21] |
 | Abandoned paths | The 2007 filter stayed a report; LPEC methods are hard to implement, so in 2026 LPECs become trust-region-bounded MILPs [S126 arXiv pp. 4, 15–16] |
-| Reception | External reception not carded. Own 2026 benchmark (success = a B-stationary point): MacMPEC, mostly easy, 90.00–94.24% except big-M MINLP 72.52% [S126 arXiv pp. 34–35]; 75 generated MPEC-LICQ-violating instances: MPECopt 96.16%, regularization and ℓ∞ penalty 94.67%, plain NLP 16.00% [S126 arXiv pp. 36–37] |
+| Reception | External reception not carded. Own 2026 benchmark (success = a B-stationary point; IPOPT as every method's NLP solver): MacMPEC, mostly easy, 90.00–94.24% except big-M MINLP 72.52% [S126 arXiv pp. 34–35]; 75 generated MPEC-LICQ-violating instances: MPECopt 96.16%, regularization and ℓ∞ penalty 94.67%, plain NLP 16.00% [S126 arXiv pp. 36–37] |
 | Methods | 7, 3, 2, 5 |
 
 ## Research Anti-patterns
