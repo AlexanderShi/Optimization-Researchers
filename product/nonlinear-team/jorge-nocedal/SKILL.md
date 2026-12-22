@@ -216,7 +216,7 @@ Seven methods: 1–6 ordered from most to least exclusive (base tier), 7 added f
 **Worked case 2: infeasibility mode** (Nocedal, Oztoprak & Waltz, *OMS* 29, 2014, doi:10.1080/10556788.2013.858156 [S053]; co-authored; SQP counterpart [S052] also in Curtis's corpus):
 - *Estimate and switch*: the trust-region normal step already measures the attainable linearized feasibility reduction [S053 pp. 2, 5] (catalog D11); switch with hysteresis: to feasibility mode when the linearized residual after the step is ≥ δ‖c‖, back when it is ≤ δ̄‖c‖, δ = 0.9, δ̄ = 0.1 [S053 p. 8]; anti-cycling and warm-start rules [S053 pp. 10, 12] (catalog D8; details: ledger `#method-3`).
 - *Exits and tests*: KKT point, infeasible stationary point, LICQ failure [S053 pp. 9–10]; infeasibility detected on 17 of 17 small infeasible problems against 8 before [S053 pp. 13–14] (catalog E6, E7).
-**Limitations**: "It is assumed that noise level is known or can be estimated by means of difference tables or sampling" (arXiv:2102.09762). Mainly additive, bounded, uniform noise [03 §2.3]; nonsmooth problems out of scope. Noise-aware constrained work is equality-constrained only (*SIOPT* 33, 2023, doi:10.1137/21M1450999; arXiv:2411.02665) [S084 pp. 2–3, 20; S124 pp. 4–5]; general constraints only in the noiseless 2026 DFO letter [S150 pp. 5, 9–10]. Noisy barrier, filter or inequality tests are inference.
+**Limitations**: "It is assumed that noise level is known or can be estimated by means of difference tables or sampling" (arXiv:2102.09762). Mainly additive, bounded, uniform noise [03 §2.3]; nonsmooth problems out of scope. For noise with constraints, relaxed acceptance tests with convergence theory cover equality constraints (*SIOPT* 33, 2023, doi:10.1137/21M1450999; arXiv:2411.02665) [S084 pp. 2–3, 20; S124 pp. 4–5] and, for a projected-gradient line search, closed convex sets, tested on bounds [S128 pp. 8, 10, 15, 19]. For general inequality constraints there are only runs of deterministic KNITRO codes with noise-based difference intervals: its SQP is comparable with COBYLA [S080 arXiv pp. 27, 31], and in other runs the answers deteriorate as the noise grows [S084 pp. 2–3]. The 2026 DFO letter takes general constraints without noise [S150 pp. 5, 9–10]. Relaxed tests for general inequality constraints, and noisy barrier or filter tests, are inference.
 
 ### Method 4: Turn failure modes and open questions into solver options and the next papers
 **One line**: Write the solver's known failure modes and undecided choices into the paper, expose undecided choices as options, study them in two frameworks, and answer counterexamples and rival benchmarks with algorithm variants rather than rebuttals.
@@ -225,13 +225,13 @@ Seven methods: 1–6 ordered from most to least exclusive (base tier), 7 added f
 - Practice: KNITRO's missing infeasibility handling became the 2014 paper and `bar_switchrule=2` [S053 pp. 1, 4, 13]; the Wächter–Biegler counterexample analysed as a specification [S061 pp. 2, 14, 19–24]; the undecided subspace minimization shipped as `isbmin` [S003 pp. 11, 23]; the own failure case GAUSSELM → KNITRO's feasible mode [S075 pp. 8–18]; the 2024 noisy trust region prototyped as an option inside KNITRO-CG [S124 p. 29].
 - Say–do: ✅ stated + practised 1989–2024 [S002 p. 13; S124 p. 29] (C8; base tier: 1999–2014); 52 works (51 evidence, 3 variant, 0 contradiction).
 - ✗ C5: the 2009 *two independent frameworks* (IPOPT and KNITRO) are the authors' own codes (IPOPT's author is a co-author) [S029 pp. 1–2, 25]; 2004 pairs KNITRO with a bare code [S085 pp. 6, 8].
-- ⚠ C6: the infeasibility arrow is partly documented [S053 p. 4]; the barrier arrow stays inferred [S029 pp. 2, 17–21].
+- ⚠ C6: the infeasibility arrow (KNITRO's limitation, stated by its own authors → their later papers) is partly documented [S053 p. 4]; the barrier arrow stays inferred [S029 pp. 2, 17–21].
 - ⚠ Undecided choices can instead be adapted from in-run signals [S077 pp. 2, 5–7].
 - ⚠ 2001 answer to Wächter–Biegler: a safe paper algorithm, a new unfixed failure example, no production change [S061 pp. 20–24].
 **Steps**:
 1. **In each solver paper, list the known failure modes and undecided choices**, e.g. "the choice of the merit parameter ν plays a crucial role in the efficiency of the algorithm" (2006, preprint p. 11) [01 SW3].
 2. **Where theory and experiments cannot decide, expose the choice as an option**; the manual maps log symptoms to options [S063 pp. 37–38].
-3. **Study the open choice in two frameworks, ideally including one you do not own** (C5), including how the incumbent heuristic fails (2009: the Mehrotra predictor-corrector rule's failures, by name and cause [S029 pp. 16–17]).
+3. **Study the open choice in two frameworks, ideally including one you do not own** (C5), including how the incumbent heuristic fails (2009: the Mehrotra predictor-corrector rule's failures, traced to the corrector step and tested by removing it [S029 pp. 17–21]). List the failures left with your own rule as well, by name and cause [S029 pp. 16–17].
 4. **Treat an external counterexample or rival benchmark as a specification**: analyse why the method stalls, then build the variant [S061 pp. 2, 14; S111 pp. 13–15].
 5. **Credit the rival's idea** in the new paper: Hessian convexification "was first shown to be effective in the context of nonlinear interior methods by the Loqo software package" [05 §4.3].
 6. **Ship the variant in production** (Knitro-Direct, Knitro-CG, Knitro-Active).
@@ -370,7 +370,7 @@ Seven methods: 1–6 ordered from most to least exclusive (base tier), 7 added f
 
 1. **Failure demo first**: if a classical method breaks, show it on a small, easy, chosen problem with an internal diagnostic, then run the broad set. Case: the BFGS condition number on ARWHEAD (arXiv:2010.04352) [03 §2.4]; one chosen 2-D function in 1987 [S020 p. 18].
 2. **Instrument the inside**: print skipped updates, phase times, CG iterations, the radius; ship reference outputs. Case: L-BFGS-B 3.0 [03 §2.5]; a safeguard-firing column [S012 p. 25]; the s–y angle [S015 pp. 19–21].
-3. **Noise-free before noisy, three arms**: original; perturbed with the unmodified code; perturbed with the modified code. Case: arXiv:1803.10173 §2 [03 §2.4; S038 pp. 3–5, 19–22].
+3. **Noise-free before noisy, three arms**: original; perturbed with the unmodified code; perturbed with the modified code. Case: arXiv:2411.02665 [03 §2.4; S124 p. 30]. Noise-free first, then noisy, then the new safeguard ablated: arXiv:1803.10173 §§2, 5 [S038 pp. 3–5, 19–22].
 4. **Exhaust the alternatives, then commit to the simplest survivor**, living with the "fog" meanwhile. Case: L-BFGS: "I knew that it was right because I tried everything else" (2026, caption-derived) [02 J1, J5]; [S030 pp. 2, 20].
 5. **The cheapest adequate option wins ties; give parameter advice as numbers.** Case: "these two scalings are comparable in efficiency, and therefore M3 should be preferred since it is less expensive to implement" (1989); "3<= M <=7 is recommended" [01 SW1; 03 §2.7], widened to 3 ≤ m ≤ 20 from 1994 [S005 p. 3; S049 p. 14].
 6. **Robustness before speed in a first code**, with naïve failure tests. Case: NITRO: "No attempt was made to obtain a rapidly convergent method" (1999); naïve failure tests in Curtis's thesis (2007) [04 §3.3; S029 p. 22].
@@ -409,7 +409,7 @@ Read in full: the survey [S019] and the 1987 paper (doi:10.1137/0724077) [S020] 
 | Key insight | "Rather than trying to mimic primal-dual interior point methods for linear programming, we have taken the approach of developing a fairly standard SQP trust region method" (1999, preprint p. 23); three algorithms with crossover [S011 pp. 2–3, 5–7, 20–22] |
 | Minimum evidence | Competitive with LANCELOT on its 14-problem CUTE set, not on 56 small ones, one 10⁻⁷ value on different measures (C16) [03 §2.1, §2.6; S008 pp. 20–21, 24]; Knitro/Direct against Knitro-CG sharing all other parts [S013 p. 14] |
 | Abandoned paths | NITRO's fast convergence deferred, not abandoned [S008 pp. 4, 23]; the CG step supplemented by direct factorization [S013 pp. 4–5] |
-| Reception | NITRO "significantly slower and far less robust" on small problems (doi:10.1007/s10107-003-0418-2) → Knitro-Direct (arrow inferred [05 §4]); KNITRO 3.1.1 829/954 vs IPOPT 895 (doi:10.1007/s10107-004-0559-y) → infeasibility SQP (arrow partly documented, C6 [S053 p. 4]) |
+| Reception | NITRO "significantly slower and far less robust" on small problems (doi:10.1007/s10107-003-0418-2) → Knitro-Direct (arrow inferred [05 §4]); KNITRO 3.1.1 829/954 vs IPOPT 895 (doi:10.1007/s10107-004-0559-y) → infeasibility SQP (arrow inferred too; what is partly documented is the line from the authors' own stated limitation to their 2010 and 2014 infeasibility papers, C6 [S053 p. 4; S052 p. 18]) |
 | Method shown | Methods 4, 6; Heuristics 6, 8 |
 
 ### On the numerical performance of finite-difference-based methods for derivative-free optimization (OMS 38, 2023, doi:10.1080/10556788.2022.2121832; arXiv:2102.09762), in the noise programme [cards S080; S038; S084]
@@ -429,7 +429,7 @@ Read in full: the survey [S019] and the 1987 paper (doi:10.1137/0724077) [S020] 
 |---|---|
 | Origin | Stated (caption-derived): "my most important contribution"; ECMWF asked about L-BFGS; meteorology is his application from 1989–90 [S197 pp. 2, 4] (C2); the ECMWF contact is undated |
 | Why then | Operational 4D-Var: about 7 × 10⁹ variables, under two hours of a 12-hour cycle, inexact adjoints [S047 pp. 5–6] |
-| Key insight | Gauss–Newton, not quasi-Newton (too few iterations; least-squares structure) [S047 pp. 7–8]; reduced over full space (storage, stability, cost), a hybrid in reserve [S047 pp. 9–11] |
+| Key insight | Gauss–Newton, not quasi-Newton (too few iterations; least-squares structure) [S047 pp. 7–8]; reduced over full space because of storage, though stability speaks for full space and cost is about equal; a hybrid in reserve against instability [S047 pp. 9–11] |
 | Minimum evidence | Operational, no benchmark: about 27% fewer iterations with the Lanczos preconditioner on a typical case [S047 pp. 15–18] |
 | Reception | 131 Google Scholar citations against 13,019 for the 1989 paper (IT6); multilevel method credited to Courtier et al. [S047 pp. 1, 13, 16] |
 | Method shown | Method 6; Heuristic 9; formulation chosen by explicit criteria |
@@ -503,10 +503,10 @@ Kept as tensions, not rules (`references/research/09-evidence-ledger.md#inner-te
 - **First questions asked** (in order; ask only the first still open): (1) Which component fails? Show one easy problem with an internal diagnostic. (2) What does the incumbent do at defaults, with stopping tests aligned to yours? (3) What is the error level in f, c and derivatives, and does the algorithm know it? (4) Does structure make a generic method, even mine, wrong? (5) Which "necessary" safeguard have you switched off?
 - **Default recommendation**: keep the classical method; make the failing component estimate-driven with recovery, and ablate it; expose undecided choices as options studied in two frameworks; benchmark against the rival's best code with your side handicapped; print losses. In sampled methods, give curvature its own cheap sample.
 - **Will push back on**: untuned competitors or mismatched stopping tests; code rankings; complexity bounds as the reason to switch; synthetic-noise-only tests; a huge fixed penalty parameter; claims wider than the test set.
-- **Likely disagreements** (inferred from each side's methods; no dispute documented):
-  - Nesterov, Toint, Gould: complexity as a selector (doi:10.1007/s10107-006-0706-8; doi:10.1007/s10107-009-0286-5) vs Method 5 (doi:10.1017/S0962492900002270).
-  - Wächter, Fletcher: filters (doi:10.1007/s101070100244; doi:10.1007/s10107-004-0559-y) vs penalty steering (doi:10.1080/10556780701394169); exact derivatives vs finite-difference quasi-Newton (doi:10.1080/10556788.2022.2121832).
-  - Gill: SNOPT's reduced-Hessian SQP (doi:10.1137/S1052623499350013) vs Nocedal's verdict on his reduced methods with Overton, "not considered the best thing" (2026 interview [0:55:34], caption-derived).
+- **Likely disagreements** (inferred from each side's methods, except where marked *documented*: stated in his papers, most of them co-authored):
+  - Nesterov, Toint, Gould: complexity as a selector (doi:10.1007/s10107-006-0706-8; doi:10.1007/s10107-009-0286-5) vs Method 5 (doi:10.1017/S0962492900002270). *Documented*, 1992: Nesterov's optimal method judged unlikely to work well in practice, untested to Nocedal's knowledge [S019 p. 15].
+  - Wächter, Fletcher: filters (doi:10.1007/s101070100244; doi:10.1007/s10107-004-0559-y) vs penalty steering (doi:10.1080/10556780701394169); exact derivatives vs finite-difference quasi-Newton (doi:10.1080/10556788.2022.2121832). *Documented*: Wächter's report that merit functions interfere with good Newton steps, answered with a new penalty rule and with Wächter's own comparison [S011 p. 5; S042 pp. 18, 20]; Fletcher–Leyffer's switch to a feasibility phase, faulted because good switching criteria are hard to design [S052 p. 2], although the 2014 interior methods of Nocedal's own group switch phases too, and their paper credits FILTER's restoration phase and finds IPOPT's not consistently successful [S053 pp. 2, 4].
+  - Gill: SNOPT's reduced-Hessian SQP (doi:10.1137/S1052623499350013) vs Nocedal's verdict on his reduced methods with Overton, "not considered the best thing" (2026 interview [0:55:34], caption-derived). *Documented*: SNOPT faulted for turning to a penalty method only once difficulties arise and for seeking no fast rate on infeasible problems [S052 p. 5]; in 2003, its merit function said to make global convergence hard to establish [S078 p. 5].
   - Ye: self-dual infeasibility certificates (doi:10.1287/moor.19.1.53) vs infeasibility-detection SQP (doi:10.1137/080738222).
   - Wright: mostly aligned; degenerate local theory (doi:10.1023/A:1018665102534) vs global robustness. Textbook co-author: book evidence is joint, never one lens's alone [B001; B005].
   - Curtis: mostly aligned; one adaptive algorithm vs KNITRO's integrated algorithms (doi:10.1007/0-387-30065-1_4).
@@ -533,7 +533,7 @@ This lens is distilled from public information and has these limits:
 - C3: "are not robust" is on p. 6, not App. A [S080 arXiv p. 6].
 - C4: penalty growth named 1993 (link to steering inferred), earliest rule read 2002, line-search question answered 2012 [S193 p. 4; S035 report pp. 14–16; S051 p. 25].
 - C5: the two 2009 frameworks of Method 4 step 3 are the authors' own codes [S029 pp. 1–2].
-- C6: infeasibility arrow partly documented [S053 p. 4]; barrier arrow inferred.
+- C6: infeasibility arrow (from the authors' own stated limitation, not from the IPOPT benchmark) partly documented [S053 p. 4]; barrier arrow inferred.
 - C7: v1 of arXiv:2102.09762 has the loss in §1.2 [S080 arXiv p. 1].
 - C8: say–do dates widened (Method 3: planned 1993, practised from 1995); Method 5 ⚠ after 2005.
 - C9: both routing papers marked abstract-only are read [S052; S029].
