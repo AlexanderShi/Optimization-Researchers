@@ -32,7 +32,6 @@ from pathlib import Path
 import random
 import re
 import secrets
-import shutil
 import subprocess
 import sys
 import tarfile
@@ -696,6 +695,13 @@ def gates(folder: str) -> list[str]:
     return failed
 
 
+def losses(folder: str, base: str, declared: Path) -> tuple[bool, str]:
+    """修订丢了什么，对比旧版提交。工作区就是候选（调用前核对过），申报里的路径按仓库解析。"""
+    run = subprocess.run([sys.executable, "-X", "utf8", str(REPO / "scripts/check_loss.py"), str(REPO / folder), "--base", base,
+                          *(["--declared", str(declared)] if declared.exists() else [])], capture_output=True, encoding="utf-8", errors="replace")
+    return run.returncode != 0, (run.stdout + run.stderr).rstrip()
+
+
 def candidate(folder: Path, commit: str, declared: Path | None) -> int:
     """冻结候选。没有改动、没提交完、闸门没过或有未申报的删减，都不收。"""
     rnd = Round(folder)
@@ -713,17 +719,12 @@ def candidate(folder: Path, commit: str, declared: Path | None) -> int:
     if failed:
         print("候选没有冻结，闸门没过：\n  " + "\n  ".join(failed))
         return 1
-    out = rnd.dir / rnd.arm("new")
-    export(REPO / skill, commit, out)
-    declared = declared or rnd.dir / "dev" / "changes.json"
-    check = [sys.executable, "-X", "utf8", str(REPO / "scripts/check_loss.py"), str(out), "--before", str(rnd.dir / rnd.arm("old"))]
-    run = subprocess.run([*check, *(["--declared", str(declared)] if declared.exists() else [])],
-                         capture_output=True, encoding="utf-8", errors="replace")
-    print((run.stdout + run.stderr).rstrip())
-    if run.returncode:
-        shutil.rmtree(out)
-        print("候选没有冻结：上面的删减没有申报理由")
+    lost, report = losses(skill, base, declared or rnd.dir / "dev" / "changes.json")
+    print(report)
+    if lost:
+        print("候选没有冻结：上面的删减没有申报，或理由站不住")
         return 1
+    export(REPO / skill, commit, rnd.dir / rnd.arm("new"))
     rnd.info["candidate"] = commit
     rnd.save()
     print(f"候选冻结为 {commit}")

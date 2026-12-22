@@ -1465,8 +1465,10 @@ def propose(member):
              [section_title(item) for heading in profile for item in [heading, *groups[heading]]])
     sources = recognized.get('Sources (Appendix)')
     if sources and groups[sources]:
+        block = chunks[sources][1]
+        introduced = block[INTRO_HEADING.match(block).end():].strip() and block.endswith(line_ending(skill, SKILL) * 2)
         add_part('sources', 'Sources', [{'source': SKILL, 'heading': sources, 'anchor': 'sources',
-                                         'keep_intro': True}],
+                                         **({'keep_intro': True} if introduced else {})}],
                  list(map(section_title, [sources, *groups[sources]])))
     elif sources:
         print(f'{sources} -> SKILL.md (no source subsections after the intro)')
@@ -1745,6 +1747,11 @@ def table_targets(line, source):
             yield resolve_path(source, unquote(target))
 
 
+def opening(row, source):
+    """The cell of a routing row that says when to open the file."""
+    return re.split(r'(?<!\\)\|', row)[2 if source == PLAYBOOK else 1].strip()
+
+
 def split_routing(files, manifest, path, pages, saved_rows):
     changed = {}
     for source, config in manifest['sources'].items():
@@ -1761,6 +1768,12 @@ def split_routing(files, manifest, path, pages, saved_rows):
                     for part, titles in pages]
             for index, line in enumerate(before):
                 if set(table_targets(line, source)) == {path}:
+                    # What someone wrote by hand still says when to open the file. The titles say which half.
+                    whole = part_row(pages[0][0], [title for _, titles in pages for title in titles], source)
+                    written = opening(line, source).removesuffix(opening(whole, source)).rstrip('; ')
+                    if written and (source, path) not in saved_rows:
+                        titles = opening(rows[0], source)
+                        rows[0] = rows[0].replace(titles, f'{written}; {titles}', 1)
                     after[index:index + 1] = rows
                     break
             else:

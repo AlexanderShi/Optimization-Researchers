@@ -26,7 +26,7 @@
 
 另有 `team-improve.js`：[技能飞轮](../../flywheel/README.md)一圈里需要模型的部分（作答、盲评、出题、修订），一次启动只做一个阶段。它不建团队，参数由 `python3 scripts/flywheel.py step <轮次目录>` 打印，不经过 `make_args.mjs`。
 
-T3.6 和 T4 动笔前先跑 `skill_layout.py ensure`：快写满时原样搬动或分页，够用时什么都不做。T4 和 T3.8 改完必须过 `check_loss.py`：消失、变弱、只剩在研究笔记里或改了数字的句子，每条都要写理由和出处，长度不是理由。T3.6 把同一份清单交给复核员逐条看。
+T3.6 和 T4 动笔前先跑 `skill_layout.py ensure`：快写满时原样搬动或分页，够用时什么都不做。T4 和 T3.8 改完必须过 `check_loss.py`：消失、被截短、变弱、改了数字或只剩在研究笔记里的句子，每条都要写理由和出处，长度不是理由。T3.6 把同一份清单交给复核员逐条看。
 
 T3.6 和 T4 动笔前先跑 `python3 scripts/skill_layout.py ensure`：SKILL.md 快到上限（默认 13,000 预算词）而成员没有布局时原样搬动，分件过长时分页。它腾不出位置才报 FULL，由操作者处理：先提交已复核的全文，没有布局的跑 `migrate --member <成员目录>`；已有布局时把记录原样移出核心，组件、方法记录或解剖文件过长时用 `split` 分页。分件超过 20,000 估算 token 报 SPLIT 警告，超过 25,000 闸门不过。有据内容全部保留。T2 和 T3.8 的资源树列出布局文件，成员简报保留 Parts Map 指引。T3.8 原位增量更新团队文件，保留仍正确的原文。[布局说明](../../references/skill-layout.md)
 

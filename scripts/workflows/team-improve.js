@@ -206,7 +206,7 @@ The brief ${brief} holds the question where it showed, replies with and without 
 1. Read the brief (earlier_attempts lists repairs that failed and why; git show their commits before you repeat one), then ${folder}/SKILL.md to its last section and the files behind the passages involved. Find what led the replies there: a sentence that is wrong or surer than its evidence, a missing condition, the right content in a place the reader is not sent to, or content that is missing altogether. If the replies without the skill got it right, look first for the sentence that overruled good judgment.
 2. Search the whole skill for other places that say the same thing. After the edit they must agree.
 3. Repair the cause with the smallest edit that would also help on other questions of this kind. Nothing from the brief goes into the skill: no numbers, names, setting or wording. Qualify or correct the sentence at fault rather than adding a new section beside it.
-4. Run ${loss} --stub "${declared}". For each entry decide whether the old content can stay; put it back if it can. Otherwise fill in reason and evidence as check_loss.py --help describes. Delete the file if nothing is left to declare.
+4. Run ${loss} --stub "${declared}". For each entry decide whether the old content can stay; put it back if it can. Otherwise fill in reason and evidence as check_loss.py --help describes; "kept" is for new wording that still says all of it. Delete the file if nothing is left to declare.
 5. Run the gates and fix what fails.
 
 ${house}
@@ -221,7 +221,7 @@ Check, opening the files and cards yourself:
 - Did anything from the brief's question get into the skill?
 - Do all places in the skill that touch this point agree now, the Roundtable Card and the heuristics included?
 - Is each factual statement backed by the card and page it names, and each inference called one?
-- Run ${loss}: is every removal justified, and could any of the removed content have stayed?
+- Run ${loss} --report --show 200 and read each changed sentence beside its new wording; the script compares words, so a changed meaning is yours to see. Does each reason in "${declared}" hold when you open its evidence, and could any of the lost content have stayed?
 Report findings only for what you confirmed. Change nothing.
 
 ${house}`, { label: 'review', phase: 'Revise', schema: FINDINGS })

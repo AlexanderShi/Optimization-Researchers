@@ -99,9 +99,11 @@ Every turn adds content. Once a file is full, the easiest way out is to shorten 
 | | Before | Now |
 |---|---|---|
 | Before writing | A full file was reported and waited for a person to migrate it | When a file is nearly full, `skill_layout.py ensure` moves records verbatim into part files or splits pages, checked byte for byte |
-| After the edit | Gates checked card ids, cited pages and quotations; a deleted ordinary sentence went unnoticed | `check_loss.py` compares the whole folder sentence by sentence. Anything gone, weakened (a number, source, quotation or qualifier missing), left only in research notes or renumbered needs a reason and evidence. **Length is not a reason** |
+| After the edit | Gates checked card ids, cited pages and quotations; a deleted ordinary sentence went unnoticed | `check_loss.py` looks every old sentence up in the new text. One that is gone, was cut short, lost or swapped a number, source, comparison sign or qualifier (not, only, inferred), or now stands only in a file nobody is sent to is put back, or declared with a reason and evidence. **Length is not a reason** |
 
-Of 49 seeded edits `check_loss.py` reports 47; the other two lose nothing. Flywheel candidates, T4 and T3.8 must pass it; in T3.6 the reviewer goes through its list.
+Tried on 2026-12-21 at one place after another in ten real files: all 2,552 small losses (a sentence deleted or cut short, a "not" dropped, a number changed, a cell emptied) were reported, and none of 753 harmless edits (split into a list, joined, moved, extended by a clause) was. Of 453 small losses hidden in four large real updates it missed one, whose content the new text states elsewhere. It compares words, not meaning: "faster" replaced by "slower" is only listed by `--report`, for a reviewer to see.
+
+Flywheel candidates, T4 and T3.8 must pass it; in T3.6 the reviewer goes through its list.
 
 ## Where questions come from
 

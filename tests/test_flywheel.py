@@ -34,6 +34,7 @@ class FlywheelTests(unittest.TestCase):
             "QUEUE": self.tmp / "queue.json", "CASES": self.tmp / "cases.json", "RUNS": self.tmp / "runs",
             "commit_id": lambda name: "base" if name == "HEAD" else name, "tree": lambda commit, folder: self.trees[commit],
             "git": lambda *args: b"", "gates": lambda folder: self.failed_gates, "export": self.export,
+            "losses": self.losses,
             "session_work": lambda codes: {code: {"commands_run": ["python check.py"], "files_looked_at": 2} for code in codes},
         }
         for name, value in stand_ins.items():
@@ -53,6 +54,15 @@ class FlywheelTests(unittest.TestCase):
     def export(self, folder, commit, out):
         out.mkdir(parents=True)
         (out / "SKILL.md").write_text(SAMPLE if commit == "base" else self.new_text, encoding="utf-8")
+
+    def losses(self, folder, base, declared):
+        """The real gate, on the two texts of this test instead of two commits."""
+        for name, text in (("was", SAMPLE), ("is", self.new_text)):
+            (self.tmp / name).mkdir(exist_ok=True)
+            (self.tmp / name / "SKILL.md").write_text(text, encoding="utf-8")
+        run = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "scripts/check_loss.py"), str(self.tmp / "is"), "--before", str(self.tmp / "was")],
+                             capture_output=True, encoding="utf-8")
+        return run.returncode != 0, run.stdout + run.stderr
 
     def quiet(self, call, *args):
         with contextlib.redirect_stdout(io.StringIO()) as out:

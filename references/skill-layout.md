@@ -31,7 +31,7 @@ python3 scripts/check_loss.py <member>                                  # after 
 
 `ensure` runs `migrate` when the core would not hold the edit and the member has no layout, and `split` on every oversized part. It does nothing when there is room and refuses anything but a researcher skill. Commit first, because the move is checked against git HEAD. By hand, commit the move by itself; inside T3.6 and T4 nothing is committed and the snapshot taken after the move is the baseline. It exits 1 when the layout has already moved what it can move by rule; then allocate another section by hand.
 
-`check_loss.py` compares every Markdown file of the member sentence by sentence, so a move is not a loss. A sentence that is gone, lost a number, source key, quotation or qualifier, survives only under `references/research/`, or carries other numbers must be put back or declared with a reason and evidence. Length is not a reason. T4 and T3.8 require it.
+`check_loss.py` looks every old sentence up in the new wording of the whole member, so a move, a split or a merge is not a loss. A sentence that is gone, was cut short, lost or swapped a number, source key, sign or qualifier, or survives only under `references/research/` or in a file no link reaches must be put back or declared with a reason and evidence. Length is not a reason. T4 and T3.8 require it. It compares words, not meaning: `--report` lists the remaining rewordings for a reviewer.
 
 ## When a file is full
 
