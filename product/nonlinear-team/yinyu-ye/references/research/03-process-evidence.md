@@ -203,7 +203,7 @@
 - **Revision timescales are long.** HSODM took 3.5 years from arXiv v1 to its final version, the barrier-bounds paper 6 years (2018 → MOR 2024), and smart crossover 4 years (7 versions, IJOC 2025). [practice] (P)
 - **External contributors are welcomed into the public code.** In cuPDLP-C, Hannes Uppman (27 commits, custom CUDA kernels), Oscar Dowson ("Remove reference to Clp in the README") and Søren Fuglede Jørgensen had their PRs merged. [practice] (P)
 - **Options are abandoned in the open.** The cuPDLP-C README parameter table shows a struck-out option: "Choose line search: 0-fixed, ~~1-Malitsky~~, 2-Adaptive". Presolve moved from CLP to HiGHS ("replace CLP by HiGHS to load mps and presolve", 2024-01-07). [practice] (P)
-- **His 1990s distributions are no longer maintained.** The three COPL download links on book.html point to `http://www.stanford.edu/~yyye/Col`, which returns Stanford's "Page not found" page (checked 2026-09-28). [observed by me] (P)
+- **His 1990s distributions are no longer maintained.** The three COPL download links on book.html point to `http://www.stanford.edu/~yyye/Col`, which returns Stanford's "Page not found" page (checked 2026-09-28). [observed by me] (P) **Correction (re-checked 2026-10-17 and 2026-12-22):** with a browser user agent the link redirects to https://web.stanford.edu/~yyye/Col, and the COPL archives on that page download (RESOURCES row 7; not opened). The page dates their last updates between 1998 and 2004.
 
 ---
 
@@ -221,17 +221,17 @@
 
 ## Gaps (searched for and not found, or not read)
 
-- **OpenReview reviews and rebuttals: not read.** The API (api.openreview.net and api2) and the web forum both returned a bot-challenge page (HTTP 403 "ChallengeRequiredError"), and WebFetch saw only the verification screen. Forums known to exist: Xp-__WzXiBy (DRAG), AM1UcqDDDv ("Solving Linear Programs with Fast Online Learning Algorithms"), a51bLzOy1u ("Online Linear Programming for Multi-Objective Routing in LLM Serving"). The decisions and reviewer criticisms of Ye's ML-venue submissions are therefore unknown. One WebSearch returned a snippet claiming an ICLR 2023 submission date for DRAG. I could not verify it, so it is not used.
+- **OpenReview reviews and rebuttals: not read.** The API (api.openreview.net and api2) and the web forum both returned a bot-challenge page (HTTP 403 "ChallengeRequiredError"), and WebFetch saw only the verification screen. Forums known to exist: Xp-__WzXiBy (DRAG), AM1UcqDDDv ("Solving Linear Programs with Fast Online Learning Algorithms"), a51bLzOy1u ("Online Linear Programming for Multi-Objective Routing in LLM Serving"). The decisions and reviewer criticisms of Ye's ML-venue submissions are therefore unknown. (Correction, 2026-12-22: they are known for four NeurIPS 2018–2020 papers, whose reviews are public on the proceedings site: note 05, §3.) One WebSearch returned a snippet claiming an ICLR 2023 submission date for DRAG. I could not verify it, so it is not used.
 - **DBLP** (Anubis bot wall), **Semantic Scholar** (HTTP 429) and **OpenAlex search** (rate-limited) were unavailable for venue checks. I used Crossref and arXiv instead.
 - **Contents of the two journal corrections** (Burer–Ye 2021; Dang–Ye 2020): not read. Springer's page returned a JavaScript client challenge, and I did not try Elsevier.
 - **Journal (final) versions** of HSODM (MOR), HSODF (MP), UTR (JSC), HDSDP and SOLNP+ (TOMS): not read. I used the latest arXiv versions, which carry the acceptance notes.
 - **Early implementation papers**: Xu–Hung–Ye 1996 (*Ann. Oper. Res.* 62:151–171, 10.1007/BF02206815) and Andersen–Ye 1998 (*COAP* 10:243–269, 10.1023/A:1018369223322) were **not read** (no open copy found; Crossref has no abstracts). The NETLIB-era test protocol of his own group (1993–1998) is therefore undocumented here, beyond the sample files shipped with hsdLPsolver.m.
 - ***Interior Point Algorithms*, Ch. 10**: only the TOC was read.
-- **DSDP5 source code** (Argonne) and the **1997 COPL codes**: not examined. The COPL links are broken.
+- **DSDP5 source code** (Argonne) and the **1997 COPL codes**: not examined. The COPL links looked broken on 2026-09-28, but they work (§7, correction).
 - **COPT internals**: closed source, so the group's production-solver practice is unobservable.
 - **Status of DRSOM (2022) and of the one-phase IPM (2018)**: no journal version was found in Crossref for either. Whether they were rejected, withdrawn or never submitted is unknown.
 - **Ye's own debugging or code-review behaviour after 2000**: no primary evidence. The repositories show only the students'. Agent 04 (mentorship) may find recollections.
-- **Rejected papers**: none documented directly. The only visible reviewer interaction is the arXiv comment on 1807.00404.
+- **Rejected papers**: none documented directly. The only visible reviewer interaction is the arXiv comment on 1807.00404. (Correction, 2026-12-22: the NeurIPS 2018–2020 reviews of four group papers are public too, with the author feedback to three of them: note 05, §3.)
 - **About 5 minutes without results**: a machine-readable arXiv author query (export.arxiv.org returned 301/406). Replaced by the arXiv HTML author search.
 
 ---

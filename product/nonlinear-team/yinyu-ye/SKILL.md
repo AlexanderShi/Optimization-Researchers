@@ -154,7 +154,7 @@ Validated in Phase 2 (recurrence, say–do, executability, exclusivity); most ex
 1. List every extra phase, big-M or penalty bound, or data assumption the solver needs to start or stop. Ye's list of what HSD replaced: "The bigM method", "Phase I-then-Phase II method", "Combined Phase I-Phase II method" (Bootcamp IPM I, 2023-09-01, slide 35).
 2. For convex parts (LP, convex QP, monotone complementarity, conic): embed primal, dual and both infeasibility alternatives in one homogeneous system; τ > 0 means solvable, κ > 0 infeasible; declare infeasibility by a ratio test (his 1993 code: `if (tau*kappa0/(tau0*kappa) < toler) & (mu/mu0 < toler/n)`).
 3. For nonconvex NLP, do not switch to a two-phase or penalty design: "we reduce primal feasibility at the same rate as the barrier parameter" (arXiv 1801.03072), and keep the multipliers from growing without need.
-4. Build a test set that exercises the certificate: shift CUTEst constraints "To generate a test set that was more likely to contain infeasible problems", add the NETLIB infeasible LPs, drop almost-feasible instances [03 §4.2].
+4. Build a test set that exercises the certificate: shift CUTEst constraints "To generate a test set that was more likely to contain infeasible problems", add the NETLIB infeasible LPs [03 §4.2]. The group removed one of those LPs, CPLEX2, "an almost feasible problem that was declared feasible by both solvers" [03 §4.2]. *(Inferred from that case and step 6)*: almost feasible is not by itself a reason to drop an instance. Take one out of the comparison only when every solver under test, the incumbent included, declares it feasible, and still list it by name; weakly infeasible families stay in whatever the solvers return.
 5. Break failures down by category, the incumbent's too (the group left IPOPT's 19 `INIT_ERROR` failures out of 39 unexplained) [03 §4.4].
 6. *(From critics, not Ye.)* State which infeasibility the certificate covers and test weakly infeasible families; facial reduction is the known remedy when the homogeneous model stalls (10.1137/15m1049415) [05 B1].
 **Applies to stage**: problem choice; idea generation; experiment design.
@@ -226,7 +226,7 @@ Validated in Phase 2 (recurrence, say–do, executability, exclusivity); most ex
 6. Keep the old code alive as a baseline (SOLNP → SOLNP+, compared with "the last version by MATLAB"; DSDP5.8 → HDSDP) [03 B3].
 **Applies to stage**: experiment design; organising the work.
 **Different from standard practice**: solver groups usually start from engineering and add theory later; here theory comes first.
-**Limitations**: the full pipeline needs students, partners and (after 2017) a company; alone, keep the order and a short reference code. Referees found weak baselines and unfair work units in his group's ML-venue papers [05 C1–C4].
+**Limitations**: the full pipeline needs students, partners and (after 2017) a company; alone, keep the order and a short reference code. Referees found weak baselines (two papers) and unfair work units (one paper) in his group's ML-venue papers; the reviews of four were read [05 C1–C4].
 
 ## Stage Workflows
 
@@ -257,7 +257,7 @@ Validated in Phase 2 (recurrence, say–do, executability, exclusivity); most ex
 ### Workflow C: Designing and running the benchmark
 **Input**: an implementation, the incumbent solver, a public test collection.
 **Steps**:
-1. Write the selection criteria; add a deliberately infeasible subset; remove almost-feasible instances. (→ Method 1 step 4)
+1. Write the selection criteria; add a deliberately infeasible subset, with weakly infeasible families where the problem class has them; take an almost-feasible instance out of the comparison only when every solver under test declares it feasible, and still list it by name; the weakly infeasible families stay in regardless (inferred). (→ Method 1 steps 4 and 6)
 2. Run the predecessor code, the reigning solver and open same-language baselines, all at defaults. (→ Method 5)
 3. Report shifted geometric means with failures charged at the cap, per-instance tables and failure categories. (→ Method 5 step 4)
 4. Rerun at a loose tolerance (OnePhase at 10⁻²: 10 failures against IPOPT's 41) [03 §4.4].
@@ -287,7 +287,7 @@ Validated in Phase 2 (recurrence, say–do, executability, exclusivity); most ex
 ## Research Heuristics
 
 1. **One merit function instead of neighbourhood tuning**: if a method is steered by tuned neighbourhoods, try one potential whose constant decrease bounds the gap. [stated] "Typically, a single merit-function driven algorithm is preferred since it can adaptively take large step sizes as long as the merit value is sufficiently reduced" (Bootcamp IPM I, slide 28). ⚠️ **Say–do gap**: his own `HSDLPsolver.m`, labelled potential reduction, never evaluates a potential, and production IPMs went path-following (Gondzio, 10.1016/j.ejor.2011.09.017) [03 K2; 05 B4]. Use it for proofs and presolve only.
-2. **Find the bottleneck measure**: name the condition measure behind wild iteration counts, then optimize it (optimal diagonal preconditioning, 10.1287/opre.2022.0592) or seek a bound free of it (Vavasis & Ye, 10.1007/BF02592148). [stated] "It is our goal to study this phenomenon and to improve the condition number and, thereby, the performance of an algorithm." (1997 book, p. 32). His limit: real-time optimal scaling "seems impractical" [02 §1.2]. Read at abstract level only.
+2. **Find the bottleneck measure**: name the condition measure behind wild iteration counts, then optimize it (optimal diagonal preconditioning, 10.1287/opre.2022.0592) or seek a bound free of it (potential reduction to an approximate KKT point of a nonconvex QP, 10.1007/BF01581726, at the price of a 1/ε factor; his 2023 slide on it says "(no condition-numbers!)", Bootcamp IPM I, slide 33) [02 §1.2; 06 §4.8]. Vavasis & Ye (10.1007/BF02592148) is not such a bound: its iteration bound does not depend on the LP's right-hand side and costs, but it grows with the logarithm of χ̄_A, a condition measure of the constraint matrix that the algorithm needs as input and that is "very hard to compute or even estimate" (10.1137/s1052623401388926) [05 A3]. [stated] "It is our goal to study this phenomenon and to improve the condition number and, thereby, the performance of an algorithm." (1997 book, p. 32). His limit: real-time optimal scaling "seems impractical" [02 §1.2, §4]. The papers named here were read at abstract level only.
 3. **Read the duals as prices and watch them**: log multiplier norms; treat unbounded growth as a design defect. [practice] "we show that IPOPT, an algorithm that does not carefully control primal feasibility has practical issues with the dual multipliers values growing to unnecessarily large values." (10.1007/s10107-019-01454-4, abstract).
 4. **New method as an option, off by default**: SOLNP+ ships `drsom = 0`; cuPDLP inside COPT 7.1; HDSDP as one candidate SDP method in COPT [03 §1.2–1.3].
 5. **Standing testbeds**: rerun every new method on the group's own problem classes (sensor localization from 2004 to Riemannian DRSOM, 10.1137/23M1567229) [03 B4].
@@ -296,7 +296,7 @@ Validated in Phase 2 (recurrence, say–do, executability, exclusivity); most ex
 8. **Credit the improver; answer critique with the next variant**: Hansen–Miltersen–Zwick's bound on his own 2023 slide; localization critiques answered by further relaxations (10.1137/060669395) [05 A1, B5].
 9. **Teaching notes as an incubator**: an idea nobody takes up becomes a short sole-author course note ("This was a teaching note for course MS&E310, Linear Optimization", 2015), revisited later [01 M7].
 
-*Critics' corrections* (not Ye's own; each raised at least twice [05 C1–C4]): compare against the strongest baseline; compare per unit of work; take complexity baselines from the fastest current algorithms; heed Gould & Scott on performance profiles with more than two solvers (10.1145/2950048).
+*Critics' corrections* (not Ye's own; the support for each is given with it, counted over the four NeurIPS 2018–2020 papers of his group whose reviews were read [05 §3]): compare against the strongest baseline (referees of two papers) [05 C1]; compare per unit of work (one referee of one paper) [05 C2]; take complexity baselines from the fastest current algorithms (one paper: a referee and the meta-review) [05 A8]; heed Gould & Scott on performance profiles with more than two solvers (10.1145/2950048; a general caution, applied to his group's profiles by inference) [05 C4].
 
 ## Signature Work Anatomy
 
@@ -418,7 +418,7 @@ Dantzig, Luenberger and Todd (the mentors he names; the CV gives Edison Tse as a
   - *Toint*: HSODM (10.1287/moor.2023.0132) vs ARC (10.1007/s10107-009-0286-5).
   - *Gould*: eigen-steps (10.1287/moor.2023.0132) vs KKT factorization; profiles (10.1145/2950048).
   - *Fletcher*: one potential (10.1007/BF01594937) vs filter (10.1007/s101070100244).
-  - *Nesterov*: local efficiency (2511.00680) vs global acceleration (10.1007/s10107-006-0706-8).
+  - *Nesterov*: local efficiency (2511.00680) vs global acceleration (10.1007/s10107-006-0089-x, which builds on the cubic regularization of 10.1007/s10107-006-0706-8).
   - *Robinson*: fixed "1e-02" hand-off (Bootcamp IPM I, slide 32) vs a computable switch (10.1137/16M1062259; 10.1007/s11750-015-0371-2); one-sided, UTR (2311.11489 v4, p. 4, Table 1 footnote): TR-Newton-CG (10.1137/19M130563X) "does not provide local convergence analysis. We believe this should be true following standard analysis" [05 Ye as critic].
 - **Blind spots**: designing SQP, active-set, filter or KKT-factorization components; weak infeasibility; time cost of robustness; second-order steps beyond linear constraints; NLP warm starts.
 
@@ -426,7 +426,7 @@ Dantzig, Luenberger and Todd (the mentors he names; the CV gives Edison Tse as a
 
 - **Research date: 2026-09-28.** Ye is living, with 19–26 DBLP records a year since 2024; later work is not covered. Update this skill periodically (at least yearly, and before relying on the second-order line).
 - **Tacit-knowledge gap**: his own hands are invisible after about 2000 (no commits in DRSOM.jl, OnePhase, cuPDLP-C, HDSDP or SOLNP+; several decks were prepared by team members). How he runs meetings, critiques drafts, orders authors or tells a student to drop a problem is not recoverable. What first convinced him is unknown for every signature work.
-- **Not read**: the 1991 and 1994 full texts; Chapter 10 of the 1997 book (normal equations versus augmented system); the 1996 and 1998 implementation papers; the COPL codes (dead links); his lecture notes (MS&E310, MS&E311, CME307); Wächter & Biegler 2000.
+- **Not read**: the 1991 and 1994 full texts; Chapter 10 of the 1997 book (normal equations versus augmented system); the 1996 and 1998 implementation papers; the COPL codes (not opened; the archives download from https://web.stanford.edu/~yyye/Col.html); his lecture notes (MS&E310, MS&E311, CME307), apart from the pages behind U5; Wächter & Biegler 2000.
 - **Field boundary**: his last-decade nonlinear work is unconstrained or linearly constrained second-order steps, nonconvex-constraint IPMs through Hinder (2017–2019), derivative-free SOLNP+, and GPU first-order conic and QP methods. The components under Weak spots are absent; this skill does not speak for him there.
 - **Era and resources**: 1984–2002 pencil-and-paper complexity with 2–3 authors; 2002–2016 large Stanford cohorts and industry partners; 2017–2026 a solver company, teams of 5–11 authors and GPU clusters. Method 5 at full scale is not reproducible by a lone researcher.
 - **Claimed but unverified** (never used as methods):
@@ -434,7 +434,7 @@ Dantzig, Luenberger and Todd (the mentors he names; the CV gives Edison Tse as a
   - U2: "GHM-Lanczos (eigenvalue) is immune to ill-conditioning" (contradicted by the group's HSODF v5).
   - U3: customized rather than universal algorithms (2017; contradicted by COPT).
   - U4: HSD "implementaed in all Linear Programming Commercial Solvers" (sic): default only in MOSEK; Gurobi's manual calls its homogeneous algorithm "a bit slower than the default algorithm" [05 B3].
-  - U5: fixed-radius trust-region O(ε^−3/2) in "the lecture notes by Ye since 2005": his slides give three dates and the notes were not located. **Do not assert priority.**
+  - U5: fixed-radius trust-region O(ε^−3/2) in "the lecture notes by Ye since 2005": his decks say 2005 (the Lehigh deck of November 2022 has "since 20??" on slide 7 and "Ye 2005" on slide 50), but the archived winter 2005 notes of his MS&E 311 course (lectures 1–13, lecture 4 only in later versions) do not contain it, and the notes of his other courses were not checked; the oldest notes found with this bound are a PDF of January 2018 and one labelled Winter 2015 but compiled in July 2022 [01 C3; 06 C9]. **Do not assert priority.**
   - U6: "we created the name DRO first time": Calafiore & El Ghaoui (10.1007/s10957-006-9084-x) has the term in its title earlier.
   - U7: DRSOM's "Good potential to be a standard optimizer for deep learning!": dropped from the paper; no uptake found.
   - U8: online-to-offline LP warm starts: the deck is image-only and was not read; no NLP warm-start practice.
@@ -442,7 +442,7 @@ Dantzig, Luenberger and Todd (the mentors he names; the CV gives Edison Tse as a
 
 ## Sources (Appendix)
 
-Research notes 01–06 (linked under Evidence notation) carry the full source lists. Identifiers were checked against Crossref or arXiv on 2026-09-28. Other members' papers are cited by DOI in the Roundtable Card.
+Research notes 01–06 (linked under Evidence notation) carry the full source lists. Identifiers were checked against Crossref or arXiv on 2026-09-28, later additions when they were added. Other members' papers are cited by DOI in the Roundtable Card.
 
 ### Papers (primary)
 Identifiers not given inline: Andersen & Ye, COAP 1998, https://doi.org/10.1023/A:1018369223322 ; *Interior Point Algorithms*, Wiley 1997, https://doi.org/10.1002/9781118032701 ; HSODF, Math. Program. 2025, https://doi.org/10.1007/s10107-025-02230-3 ; SOLNP+, ACM TOMS 2024, https://doi.org/10.1145/3699956 ; HDSDP, ACM TOMS 2025, https://doi.org/10.1145/3721123 ; Smart Crossover, IJOC 2025, https://doi.org/10.1287/ijoc.2022.0291
