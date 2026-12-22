@@ -278,7 +278,7 @@
   "proof_devices": [
    "no theorems; formulation validated on an analytic-delay prototype with exact gradients that converged to arbitrarily small tolerances (p. 5)",
    "adjoint sensitivity: one adjoint analysis per measurement for any number of parameters; group adjoints for linear combinations (p. 4)",
-   "KKT-based multiplier initialization at 1/n for the epigraph min-max (p. 4)"
+   "KKT-based multiplier initialization at -1/n for the epigraph min-max (p. 4)"
   ],
   "experiments": "14 combinational circuits (up to 2,796 transistors, 5,643 variables, 5,665 constraints): ISCAS-85-derived benchmarks from heuristic gain-based sizing at equal area, plus real designs at constant area and input loading; delay gains 0.92%-40.1%, constraints within 1.5 ps, at most 160 iterations, up to three days CPU; own TILOS-like tuner on accurate simulation gives 7% vs 11% and 12% vs 16%; profiling 20% simulation, 80% optimizer (pp. 5-7).",
   "positioning": "Between dynamic tuning (DELIGHT.SPICE, the authors' JiffyTune and adjoint-Lagrangian work) and static convex tuning (TILOS, Sapatnekar et al.); credits RITUAL for a similar timing-constraint formulation; criticizes rivals on model accuracy, not speed; claims uniqueness three times (pp. 1-2, 7).",
@@ -336,7 +336,7 @@
   "transferable": [
    "Turn max-plus propagation into a smooth NLP by making intermediate maxima variables bounded below by each argument (p. 2).",
    "Start deliberately infeasible from a cheap lower-bound run when the solver handles infeasible starts well (p. 4).",
-   "Initialize multipliers from structural KKT facts (1/n for an epigraph min-max) (p. 4).",
+   "Initialize multipliers from structural KKT facts (-1/n for an epigraph min-max) (p. 4).",
    "Give the simulator a failure return code and let the optimizer skip the iteration and shrink the trust region (p. 5).",
    "Validate the formulation first with analytic models and exact gradients (p. 5).",
    "Re-implement the heuristic rival on your own accurate simulator before comparing (p. 6).",

@@ -57,7 +57,7 @@
   "transferable": [
    "Choose direct vs adjoint sensitivities by the ratio of parameters to functions with one fixed threshold (5x) and let the tool decide automatically (p. 3).",
    "Recast minimax as a smooth NLP with an extra variable z and constraints z >= f_i(x) (p. 5).",
-   "For noisy simulators, set initial trust-region radius, tolerances and stopping step length in the application's physical units, not machine precision (p. 5).",
+   "For noisy simulators, judge the initial trust-region radius in the application's physical units (never far below the smallest meaningful move), make the tolerances looser than machine precision, and tie the stopping step length to the step size beneath which further progress is unlikely (p. 5).",
    "Report one benchmark as a matrix of runs (manual, warm start, cold start, reweighted, alternative formulation), all re-evaluated by the reference simulator (Table 2, p. 6).",
    "Report adoption as users, sessions, distinct problems and runs (p. 6)."
   ],

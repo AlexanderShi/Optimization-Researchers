@@ -310,7 +310,7 @@
   "transferable": [
    "When importing a device, retune the parameter tied to the parent's evaluations per iteration (p. 13, 20).",
    "Fold the criticality step into the radius update and gate increases on ||grad model|| >= mu*Delta (p. 6-7, 13).",
-   "Keep feasible and infeasible incumbents with a relative trigger favouring feasibility (p. 9, 11).",
+   "For quantifiable, relaxable constraints (p. 2), keep feasible and infeasible incumbents with a relative trigger favouring feasibility (p. 9, 11).",
    "Adapt data profiles to constraints by counting only feasible solutions under a stated tolerance (p. 17).",
    "Disclose excluded benchmark problems and why, and tabulate the feasibility of each starting point (p. 17-18).",
    "Run your own variant grid first, then compare the best variant against one baseline per school (p. 19-22)."
