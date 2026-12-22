@@ -81,7 +81,7 @@
    "Theorem 6: explicit threshold rho-tilde (3.15) below which DUST never triggers, by contradiction (pp. 13-14)",
    "shifted penalty phi = rho(f - f_low) + v monotone as rho decreases (Lemma 11, p. 17)",
    "Theorem 14: if rho -> 0, limit points are all feasible or all infeasible, via monotone shifted penalty (pp. 18-19)",
-   "three-case argument (Lemma 15) and dual form of MFCQ to show feasible limits with rho -> 0 violate MFCQ (Theorem 17, pp. 19-23)",
+   "three-case argument (Lemma 15) and dual form of MFCQ to show feasible limits of the iterates at which rho was reduced, with rho -> 0, violate MFCQ (Theorem 17, pp. 19-23)",
    "O(n + l) dual coordinate descent via maintained running sums (pp. 25-26)"
   ],
   "experiments": "Python prototype; 126 CUTEr HS problems with exact modified Hessian: 115/126 vs SQuID 110/122 with SQuID numbers copied from [3] under a different termination test (Table 1, p. 27); sensitivity omega_0 and beta_phi (113, 111 solved) (p. 27); per-problem Hessian-constant changes (p. 28); hs_inf by adding x1 <= 0 and x1 >= 1: 116/126 vs 111/123 (Table 2, p. 28); 13 large CUTEr problems with L-BFGS, failures 'not shown', attempted set unspecified (pp. 28-29); SQuID none in 10 minutes, max 64 s, Ipopt a couple of seconds on LUKVLE10 (p. 29).",
