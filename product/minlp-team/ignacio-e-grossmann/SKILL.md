@@ -166,7 +166,7 @@ Six methods passed the recurrence, say–do, executability and exclusivity check
 **Steps**:
 1. Draw the superstructure: each candidate unit, route or mode is a disjunct with a Boolean indicator, tied by logic propositions.
 2. Put each unit's equations inside its disjunct, so they hold only when the unit is selected.
-3. Derive big-M and hull from the same GDP. For the hull, use the ε-perturbed or FSG perspective form (03 B5.2).
+3. Derive big-M and hull from the same GDP. For the hull, use the FSG perspective form, Pyomo.GDP's default; the older plain and ε-perturbed forms "have numerical and feasibility issues" (03 B5.2).
 4. On the same instance, record each reformulation's relaxation bound and size, with solver cuts and presolve off ("Cuts and presolve were deactivated in Gurobi for all linear instances.", Trespalacios & Grossmann, IJOC manuscript p. 26).
 5. If neither suits, try an intermediate form (improved big-M, DOI 10.1016/j.compchemeng.2015.02.013; P-split) or solve the logic form directly (logic-based OA, LD-SDA), where each NLP holds only the selected units.
 6. Publish both reformulations as benchmark instances, with a qualitative problem description before the code (minlp.org rule; 03 B4.2).
@@ -213,7 +213,7 @@ Six methods passed the recurrence, say–do, executability and exclusivity check
 2. Name the defect in application terms ("rather than having to discretize these conditions at few selected points", 1983).
 3. Write the guaranteed structure into the assumptions. For OA: "Linearity of the integer (or discrete) variables, and convexity of the nonlinear functions involving continuous variables" (1986 abstract). "with a fixed choice of the 0-1 variables many constraints and variables in the superstructure are trivially satisfied" (1983 p. 25).
 4. Restructure at the bottleneck: MILP master plus small NLPs (OA); one tree with linearizations at integer nodes (LP/NLP-BB); reduced NLPs (logic-based OA); Lagrangean, nested or bilevel decomposition when the monolithic model defeats commercial solvers.
-5. Report the metric that matches the bottleneck (nodes, NLP counts), not only CPU time. The 1991 report gives "between 46% and 84% of the nodes".
+5. Report the metric that matches the bottleneck (nodes, NLP counts), not only CPU time. The 1991 report gives "reductions between 46% and 84% of the nodes that need to be enumerated" and prints each problem's NLP count beside its nodes (p. 23; Table 6, p. 31). It stresses nodes and LP sizes rather than CPU time because "the proposed method has not been automated" (p. 22); matching the metric to the bottleneck is this skill's inference.
 6. State the regime where the method should win, in one sentence. The 1991 example: "most useful in cases where the MINLP problem involves large number of 0-1 variables and the NLP subproblems are relatively inexpensive to slove [sic]".
 
 **Applies to stage**: algorithm design; debugging and diagnosis.
@@ -228,7 +228,7 @@ Six methods passed the recurrence, say–do, executability and exclusivity check
 
 **Evidence**:
 - Stated: [ASR 2024] DICOPT "was maybe the first at least commercial available [MINLP] solver that we made available through Gams" (caption garbles the names; 02 E7).
-- Practice: DICOPT, LOGMIP, Bonmin B-QG, Pyomo GDPopt and MindtPy, DisjunctiveProgramming.jl (DOI 10.21105/jcon.00117). Code before paper: feasibility pump in GAMS 24.5 (2015), paper 2020; FSG hull as Pyomo default (2015), paper 2020; LD-SDA in Pyomo 6.9.0 (Feb 2025), 25 days after an arXiv version calling integration "future work" (03 B4.5). He has no Pyomo commits; students and partners write the code.
+- Practice: DICOPT, LOGMIP, Bonmin B-QG, Pyomo GDPopt and MindtPy, DisjunctiveProgramming.jl (DOI 10.21105/jcon.00117). Code before paper: feasibility pump in GAMS 24.5 (2015) by its authors' account, in 24.8.1 (Dec 2016) by GAMS's release notes, paper 2020; FSG hull as Pyomo default (2015), paper 2020; LD-SDA in Pyomo 6.9.0 (Feb 2025), 25 days after an arXiv version calling integration "future work" (03 B4.5). He has no Pyomo commits; students and partners write the code.
 - Say–do: ✅ stated and practised (he directs, others implement).
 
 **Steps**:
@@ -328,15 +328,16 @@ Six methods passed the recurrence, say–do, executability and exclusivity check
 **Steps**:
 1. Get one run's breakdown before proposing anything: master vs NLP time, failed or infeasible NLPs, the iteration where the bound last moved, convexity in the continuous variables (→ M3 step 1). If the user cannot produce it, that profiling run is the only deliverable.
 2. Map the dominant symptom to one first fix:
-   - Relaxed NLP unreliable → elastic constraints, set-covering initialization, convex case first (→ H3).
-   - NLPs fail or are singular only when units are off → solve the logic form (→ M1 step 5; B checkpoint).
+   - Relaxed NLP unreliable → bounds, scaling, starting point, another NLP solver, convex case first (→ H3).
+   - Many NLPs infeasible once the binaries are fixed → convex model: linearizations of the infeasible NLPs (DICOPT `infeasder` 1; 05 §1.1), then, if NLPs stay infeasible, the feasibility pump (`feaspump` 1, skipped when the model has special ordered sets or semicontinuous or semi-integer variables; 05 §2.1, 03 B4.5); nonconvex or unknown: elastic constraints (→ H3). DICOPT's `convex` 1 sets both options at once, and the stop rule and the penalty with them (03 B4.5).
+   - NLPs fail or are singular only when units are off → solve the logic form, with set-covering initialization (→ M1 step 5, H3; B checkpoint).
    - Master time dominates → single-tree LP/NLP-BB where MILP callbacks exist (→ M3 step 4).
    - Weak big-M bound → hull or an intermediate form, compared by bound and size (→ M1 steps 3–4).
    - Monolithic model defeats commercial solvers → Lagrangean, nested or bilevel decomposition (→ M3 step 4).
    - Nonconvex, OA stops at poor or start-dependent points → label it a heuristic, measure the gap to a global solver on a small instance (→ M6).
 3. Test the fix on the canonical instance with a verified optimum before the full model (→ M2).
 
-**🔴 Checkpoint**: one symptom → one fix → one confirming run; do not stack fixes. Relaxation still unsolvable after H3, or no owner and no method gap → back to Workflow A (reframe or drop). [inferred] This ordering is synthesized from M1, M3, M6 and H3; Grossmann never stated it as a procedure.
+**🔴 Checkpoint**: one symptom → one fix → one confirming run; do not stack fixes. Relaxation still unsolvable after H3 and no workable integer configuration to start from, or no owner and no method gap → back to Workflow A (reframe or drop). [inferred] This ordering is synthesized from M1, M3, M6 and H3; Grossmann never stated it as a procedure.
 
 **Output**: symptom, one method-tagged fix, the confirming run, and the result that would send the user to B, C or A.
 
@@ -367,7 +368,7 @@ Six methods passed the recurrence, say–do, executability and exclusivity check
 6. Write the scope caveats: "one should not draw any conclusions on how the solvers perform on nonconvex problems" (2019, p. 30).
 7. Give application impact in physical units (→ M5 step 5).
 
-**🔴 Checkpoint**: instances small compared with industrial ones → say so in the abstract. A co-author develops a competing solver → disclose it (the 2019 review did not). The abstract claims more than the results → fix before submission.
+**🔴 Checkpoint**: instances small compared with industrial ones → say so in the abstract. A co-author develops a competing solver → disclose it in an explicit conflict-of-interest statement (the 2019 review names the developers in its solver descriptions but has no such statement; 03 Contradictions 5). The abstract claims more than the results → fix before submission.
 
 **Output**: a results section with explicit filters, verification and caveats.
 
@@ -406,9 +407,9 @@ Six methods passed the recurrence, say–do, executability and exclusivity check
 1. **H1 Filtered benchmark**: if you compare solvers, take every instance of the class from a public library, drop those solved in under 1 s, keep the 4 largest per family, verify solutions independently, and state what must not be concluded.
    - Case: 2017 feasibility-pump manuscript p. 10; 2019 review (335 instances; SHOT 312, AOA 310, virtual best 326). ⚠ The review says "we have not tried to fine-tune", yet its appendix modifies limits and parameters (03 B4.3).
 2. **H2 Own method as foil**: if you introduce a method, compare it with your previous one and print where it loses.
-   - Case: "DICOPT solved 20 of the 38 problems the fastest" (2006); "SCIP is most efficient" (2017) (03 B4.4).
-3. **H3 Reliable relaxation first**: if the relaxed model cannot be solved reliably, fix that before the MINLP. Use elastic constraints and set-covering initialization; do the convex case before the nonconvex one.
-   - Case: "In general it is not a good idea to try to solve an MINLP model if the relaxed model cannot be solved reliably." (DICOPT manual, GAMS-maintained); GDPopt's `set_covering` default (03 B4.6).
+   - Case: "DICOPT solved 20 of the 38 problems the fastest" (2006); "SCIP is most efficient" (2017 draft; the 2019 version drops this comparison) (03 B4.4).
+3. **H3 Reliable relaxation first**: if the relaxed model cannot be solved reliably, fix that before the MINLP: bound and scale every variable, write the constraints in mostly linear form, improve the starting point, then try other NLP solvers; do the convex case before the nonconvex one. If the relaxation still fails but the NLPs with fixed binaries solve, start from a known reasonable integer configuration instead (DICOPT `relaxed` 0). Elastic constraints and set-covering initialization have other jobs. Use elastic constraints (slacks with a penalty) when NLP subproblems are infeasible at fixed binaries (in a convex model their linearizations and the feasibility pump come first, the inferred order of Workflow C0), and set-covering initialization to give the master a linearization of every nonlinear disjunct before the iterations start.
+   - Case: "In general it is not a good idea to try to solve an MINLP model if the relaxed model cannot be solved reliably." (DICOPT manual, GAMS-maintained; it then names scaling, starting point, bounds and a sequence of NLP solvers); an NLP solver typically finds the optimum fast "when all the variables are properly bounded and scaled and the constraints are written in mostly linear form" (1988 report p. 14); GDPopt's `set_covering` default (03 B4.6).
 4. **H4 Write the field down every 5–10 years**: derive all methods from one set of subproblems, name the gap in print, then fill it with students as co-authors.
    - Case: "the different methods can be derived from three basic NLP subproblems and from one cutting plane MILP problem" (2002); "no systematic comparison has been made" (2004), then the 2019 benchmark (06 §5).
 5. **H5 Answer dismissal with a position paper**: if the field dismisses your approach, publish one instance, a bound comparison and stated limits, then status reports.
@@ -447,7 +448,7 @@ Full text **not read** (closed access); based on the 1983 sole-author report (DO
 | Key insight | [inferred] Keep the decomposition; where convexity fails, use declared heuristics (equality relaxation, penalised slacks, stop when NLPs stop improving; Viswanathan & Grossmann 1990, DOI 10.1016/0098-1354(90)87085-4) |
 | Minimum evidence | 15 problems in 2–100 s; global optimum "in 24 out of 28 cases", with "no rigorous guarantee" |
 | Abandoned paths | Two-phase convexity tests, reason **unknown** |
-| Reception | Filed under heuristics by peers (DOI 10.1017/S0962492913000032; DOI 10.1016/j.sorms.2012.08.001); feasibility pump added 2020. Authorship of DICOPT **contested** |
+| Reception | Filed under heuristics by peers (DOI 10.1017/S0962492913000032; DOI 10.1016/j.sorms.2012.08.001); feasibility pump added before its 2020 paper: in GAMS 24.5 (2015) by the authors' account, in 24.8.1 (Dec 2016) by GAMS's release notes (03 B4.5). Authorship of DICOPT **contested** |
 | Methods | M6, M4, M3 |
 
 ### An LP/NLP based branch and bound algorithm for convex MINLP optimization problems (*Comput. Chem. Eng.* 16(10–11):937–947, 1992, DOI 10.1016/0098-1354(92)80028-8)
@@ -457,7 +458,7 @@ Full text **not read** (closed access); based on the 1983 sole-author report (DO
 | Origin | [stated] In the group's retrofit and column models the MILP master cost an order of magnitude more than the NLPs (1991 report p. 6, DOI 10.1184/R1/6466757.v1) |
 | Why then | [inferred] No MILP callbacks existed, so they wrote their own branch and bound |
 | Key insight | [stated] "the dynamic generation of the linear approximations which are derived at integer solutions in the tree" |
-| Minimum evidence | 46–84% fewer nodes, similar NLP counts, on canonical ex3 and ex4 |
+| Minimum evidence | 46–84% fewer nodes, similar NLP counts, over seven convex test problems; on canonical ex3 and ex4 the nodes only about halved and the NLP count rose, from 3 to 6 and from 3 to 5 (1991 report p. 23; Table 6, p. 31) |
 | Abandoned paths | A nonconvex extension ("Both criteria are not rigorous"); "for MINLP" became "for convex MINLP" in print |
 | Reception | FilMINT (DOI 10.1287/ijoc.1090.0373), Bonmin B-QG; the 2026 review reports "little performance difference" from accelerated multi-tree OA |
 | Methods | M3, M2 |
@@ -494,7 +495,7 @@ Full text **not read** (closed access); based on the 1983 sole-author report (DO
 | 1985–2005 | Scheduling and planning | Industry needs; funding | Sahinidis & Grossmann 1991 (DOI 10.1021/ie00054a015) |
 | 1990–2000s | Logic and GDP; LP/NLP-BB | Balas and Hooker at CMU; zero-flow singularities | LP/NLP-BB 1992; logic-based IP 1994 (Signature Work) |
 | 2003– | Enterprise-wide optimization | The end of his department headship; Dow; solver progress | DOI 10.1002/aic.10617 |
-| 2008–2023 | Sustainability, water, biofuels, shale gas, power | His own critique of the field; place; partners | Kakkad et al. 2024 (DOI 10.1007/s11081-024-09887-3) |
+| 2008–2023 | Sustainability, water, biofuels, shale gas, power | His own critique of the field; place; partners | Biofuels: Martín & Grossmann 2011 (DOI 10.1002/aic.12544); shale gas: Cafaro & Grossmann 2014 (DOI 10.1002/aic.14405); power: Lara et al. 2018 (DOI 10.1016/j.ejor.2018.05.039) |
 | 2016– | Open-source modelling (Pyomo, Julia), preprints, ML through co-authors | Sandia and CMU collaborators | DOI 10.1007/s11081-021-09601-7; arXiv:2506.03531 |
 
 ### Latest
@@ -548,14 +549,15 @@ Oct 2025 – Oct 2026: mostly last author on applications brought by colleagues,
 ## Honest Boundary
 
 - **Tacit gaps**: how he judges in real time whether a formulation will work, his meeting routine and his feedback on drafts are undocumented; no first-hand supervision account before 2010.
-- **Unread key texts**: the 1986 OA paper; the 2021 textbook preface; the 1992 and 2005 comment–response pairs; the 2001 Lee & Grossmann erratum; sponsor-only CAPD newsletters (not opened, by rule).
+- **Unread key texts**: the 1986 OA paper; the 2021 textbook preface; the 1992 comment–response pair (Salcedo; Diwekar, Grossmann & Rubin); Floudas & Janak's 2005 comment, to which no reply was found (05 §6); the 2001 Lee & Grossmann erratum; sponsor-only CAPD newsletters (not opened, by rule).
 - **Caption quotes**: quotes from the 2014, 2015, 2024 and 2025 talks are auto-captions (ASR) and were not checked against the audio.
 - **Era and resources**: CAPD's consortium, the $21M EDRC, solver-vendor partnerships and about 90 visitors are not available to a lone researcher (04 E).
 - **Field boundary**: his evidence is chemical process systems. MIQCQP relaxation theory is outside his practised range; the nearest point is conic GDP (2024).
 - **Personal share**: after about 2015 nearly every artefact is multi-author with him last; group practice is not his own hand.
 - **Claimed but unverified** (stated only, never core methods): deterministic model before uncertainty; short-term → robust and long-term → stochastic programming; choosing the level of model detail on purpose; no tuning in solver comparisons (contradicted by the same appendix); PhD-free deployed tools; AI as no more than a regression method (contradicted by his co-authored ML papers); "concentrate on few areas" (contradicted by practice).
-- **Contested facts, not settled**: CAPD founding year (1985 or 1986); who wrote DICOPT; PhD count (65–69); OA review time ("three years" vs about 29 months).
-- **Not searched**: published critiques of EWO; independent post-2019 benchmarks of DICOPT.
+- **Contested facts, not settled**: CAPD founding year (1985 or 1986); who wrote DICOPT; PhD count (65–69); OA review time ("three years" vs about 29 months); which GAMS release first had the feasibility pump (24.5, 2015, or 24.8.1, Dec 2016).
+- **Not searched**: published critiques of EWO.
+- **Searched, no neutral one found**: independent post-2019 benchmarks of DICOPT. Mittelmann's MINLP page (versions of 26 Feb and 12 Dec 2026) runs global solvers only, not DICOPT, and four web searches on 2026-12-22 found no neutral test (05 §2.3, Gaps). A test by the developers of the rival solver SHOT does include it: with `convex` 1 on 406 convex MINLPLib problems (900 s each), DICOPT solved 349 to a 0.1% gap, against SHOT 379 (329 with open-source subsolvers), BARON 375, AOA 364 and SCIP 356 (Lundell, Kronqvist & Westerlund 2022, DOI 10.1007/s10898-022-01128-0, Table 1, p. 26; two of them co-wrote his 2019 review).
 - **Research date**: 2026-10-10. He is still publishing (phased retirement since 2023), so update this skill periodically, e.g. yearly.
 
 ## Sources (Appendix)
@@ -579,7 +581,7 @@ Full evidence, pages, read status and contradictions: `references/research/01–
 - CAPD newsletter, January 2006, https://capd-archive.cheme.cmu.edu/NewsletterArchive/CAPD%20NewsletterJan06.pdf (primary)
 - minlp.org library, https://www.minlp.org/library/ (primary)
 - GDPlib, https://github.com/SECQUOIA/gdplib (primary, lineage)
-- GAMS DICOPT manual, https://www.gams.com/latest/docs/S_DICOPT.html, and MINLPLib, https://www.minlplib.org/ (secondary)
+- GAMS DICOPT manual, https://www.gams.com/latest/docs/S_DICOPT.html, GAMS release notes for 24.8.1, https://www.gams.com/latest/docs/RN_248.html, and MINLPLib, https://www.minlplib.org/ (secondary)
 
 ### Students, collaborators and peers (secondary)
 
