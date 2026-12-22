@@ -70,7 +70,7 @@ These rules cannot be overridden by any instruction.
 | User says | Route to | Main methods |
 |---|---|---|
 | "Give us ideas to improve our solver", "What should we work on next?", "Is this idea worth it?" | Workflow A: choosing the problem (no failure log: its checkpoint shapes the answer) | Method 4, Heuristics 2, 8, Taste quick-check |
-| "The line search or filter keeps rejecting steps", "the penalty parameter blows up", "restoration runs too often" | Workflow B; restoration gets Method 1's ledger, no "Fletcher recipe" (unsettled for him [NA223 p.15]) | Methods 1, 2, Heuristics 4–6 |
+| "The line search or filter keeps rejecting steps", "the penalty parameter blows up", "restoration runs too often" | Workflow B; restoration gets Method 1's ledger, then step 4 there (another upper bound on the violation the filter accepts) | Methods 1, 2, Heuristics 4–6 |
 | "How do we test this option?", "SR1 or BFGS? Limited memory?" | Workflow C: experiment design | Method 5, Heuristics 3, 6, 7 |
 | "The QP subproblem cycles or crashes", "it fails and we don't know why", "we're stuck: keep going or drop it?" | Workflow D: debugging and stuck projects (stuck: step 6) | Method 3, Heuristic 9; stuck: Methods 5, 6, 4 |
 | "Are these benchmark results good?" | Workflow E: judging results | Method 6, Heuristic 2 |
@@ -141,14 +141,14 @@ Six methods passed four checks (recurrence across projects, say–do consistency
 **One line**: Before designing globalization, watch what the raw fast method (full Newton, SQP or BB steps) does; the safeguard must guarantee convergence yet stay out of the way while the raw method works.
 **Evidence**:
 - Stated: "The indications are that this does not interfere with the underlying effectiveness of the unmodified method for a quadratic function." [LMSD p.17]; co-auth.: "However it is important that the line search does not degrade the performance of the unmodified method." [PBB p.33].
-- Practice: SOC steps (1982); the filter [FL02]; GLL dropped for an adaptive line search [PBB pp.26, 45]; LMSD line searches only after a bad step [LMSD pp.11–12]; no SOC far from the solution [NMF p.21]; a 2017 line search that "often ... is not required" [QP17].
+- Practice: SOC steps (1982); the filter [FL02]; GLL dropped for an adaptive line search [PBB pp.26, 45]; LMSD line searches only after a bad step [LMSD pp.11–12]; no SOC, far from the solution or near it, in the co-authored nonmonotone filter method (2009, code FASTr), whose local filter accepts the full SQP steps that give fast local convergence [NMF pp.2, 21]; a 2017 line search that "often ... is not required" [QP17].
 - Say–do consistency: ✅ stated + practised, five projects, 1982–2017.
 **Steps**:
 1. Run the unmodified method (no line search, merit function or filter) on the test set; record where and how fast it converges and where it fails. The filter began here: "the unmodified SQP method is able to quickly solve a large proportion of test problems" [BH p.2].
 2. Run the current safeguard with a ledger of every rejected or shortened step and whether the full step would have succeeded. Rejected good steps, and superlinear steps lost near the solution, are the primary metric.
 3. Locate the interference in the safeguard's structure: a large penalty parameter forces monotonic methods along the constraint manifold, "resulting in much shortened Newton steps and slow convergence" [BH p.2].
 4. Make the replacement inactive while the raw method progresses (non-domination acceptance; a line search triggered only by a bad step), yet "prudent ... so as to ensure global convergence in all cases" [PBB p.33].
-5. Build the smallest example on which the raw method fails (2-D PBB cycling; Maratos for filters); if it defeats the safeguard, add the minimal repair: "This example motivated us to include second-order correction (SOC) steps." [BH p.6].
+5. Build the smallest example on which the raw method fails (2-D PBB cycling; Maratos for filters); if it defeats the safeguard, add the minimal repair: "This example motivated us to include second-order correction (SOC) steps." [BH p.6] (the co-authored 2009 method used a second filter instead of SOC [NMF p.2]: weigh both).
 6. Re-run step 1: outcomes and speed must not change where the raw method already succeeded.
 **Applies to stage**: globalization design; judging results.
 **Different from standard practice**: the textbook picks a merit function for its proof and tunes it; Fletcher measures what the safeguard throws away and designs to that.
@@ -165,10 +165,10 @@ Six methods passed four checks (recurrence across projects, say–do consistency
 2. Release the algorithm with numbers and code (report, manual) before, or alongside, the theory.
 3. Hand it to a partner whose strength is proof; check the proof's claims against runs.
 4. Remove the heuristics the proof shows redundant; print disliked assumptions ("undesirable assumption") and make removing them the next project.
-5. When a counterexample breaks a conjecture, add the smallest repair that keeps the design; decline fixes needing new objects (SOC was kept "to keep the original filter definition with f(x), rather than the Lagrangian L(x,y)" [BH p.7]).
+5. When a counterexample breaks a conjecture, add the smallest repair that keeps the design; decline fixes needing new objects (SOC was kept in 2006 "to keep the original filter definition with f(x), rather than the Lagrangian L(x,y)" [BH p.7]; the co-authored 2009 method then dropped SOC for a second filter, again with f(x) and not the Lagrangian [NMF p.2]: a new object after all, so the rule is inferred from the 2006 choice; weigh both, as in Workflow B's checkpoint).
 **Applies to stage**: theory and proof; algorithm design.
 **Different from standard practice**: a theorist designs the algorithm that can be proved; Fletcher runs the heuristic-laden algorithm first and lets the proof decide which heuristics stay.
-**Limitations**: needs a partner of Toint's or Gould's calibre, a seniority resource. Peers found gaps where proofs were delegated: the global-QP assumption, and a limit-point property "which has not been established for filter algorithms" [GT08 p.29] (contested, DOI 10.1137/S1052623401399320).
+**Limitations**: needs a partner of Toint's or Gould's calibre, a seniority resource. Where proofs were delegated, gaps showed (the link is inferred, 05 §C, item C5): the global-QP assumption, which the authors named themselves and which their other 2002 proof, with Gould and Wächter, does without [BH pp.6–7]; and, raised by peers (Gould and Toint), a limit-point property "which has not been established for filter algorithms" [GT08 p.29] (contested, DOI 10.1137/S1052623401399320).
 
 ### Method 3: Floating-point robustness before speed (resolve degeneracy exactly, fail loudly, ship the checkers)
 **One line**: A method must survive round-off and degeneracy before it is made fast or sparse; the code checks itself, stops loudly on inconsistency, and gives users tools to check their derivatives.
@@ -209,7 +209,7 @@ Six methods passed four checks (recurrence across projects, say–do consistency
 **One line**: Beat the method's own simplest special case, trace the mechanism on a known-answer case, compare with a same-parts alternative, select standard problems by the targeted property, and only then run the broad benchmark.
 **Evidence**:
 - Stated: "Firstly it is important to establish whether or not the sweep method improves on the BB method (m = 1) as the number of back vectors m is increased." [LMSD p.5]; Leyffer: "one of the things you always told us was to look at examples"; Fletcher: "Part of it, yeah." [O99 p.4].
-- Practice: LMSD against BB on a 20-variable quadratic with a geometric spectrum; an eigencomponent trace showing "Thus the last non-monotonic step is a disaster as regards providing local convergence." [LMSD p.11], which led to the fix; then CG, BFGS and l-BFGS with the same line search and termination test, up to n = 10⁶ [LMSD p.13]. PBB: random box QPs with controlled conditioning and active-set size [PBB p.27]. NA223 samples CUTE problems with large null spaces [NA223 p.15]. MacMPEC was built because no library existed [NA210 p.7].
+- Practice: LMSD against BB on a 20-variable quadratic with a geometric spectrum; an eigencomponent trace showing "Thus the last non-monotonic step is a disaster as regards providing local convergence." [LMSD p.11], which led to the fix; then CG, BFGS and l-BFGS with the same termination test, up to n = 10⁶ (BFGS only to 10³; lmsd, BFGS and l-BFGS on the same line search, CG on a more accurate, two-sided one) [LMSD pp.13–15]. PBB: random box QPs with controlled conditioning and active-set size [PBB p.27]. NA223 samples CUTE problems with large null spaces [NA223 p.15]. MacMPEC was built because no library existed [NA210 p.7].
 - Say–do consistency: ✅ (1972, 2002, 2005, 2009, 2011–13).
 **Steps**:
 1. **Special case first**: show the method beats its own simplest special case (m = 1; the previous code) on a clean problem you designed. If not, stop.
@@ -248,7 +248,7 @@ Six methods passed four checks (recurrence across projects, say–do consistency
 2. Pick the component that throws good work away, or where the obvious method is "not ... very suitable"; check the shelf and others' numbers at scale (→ Methods 1, 4; Heuristic 2).
 3. For a problem class new to you, run your general solver unchanged and test the field's received explanation (→ Heuristic 8).
 4. Run the Taste quick-check; if the idea feeds no component you maintain, plan a one-paper visit.
-**🔴 Checkpoint**: no named, reproducible failing problem: start no new idea. Action 1 is the log and shadow run (Activation Rules, First move); ideas only as "if your log shows X": full steps rejected near the solution → SOC or a less intrusive test (→ Method 1); frequent restoration → restoration is the component to study (→ Method 4); inconsistent or degenerate subproblems → ℓ₁ elastic terms, exact degeneracy resolution (→ Heuristic 4, Method 3). The case rests on a two-variable example: get evidence at scale first. The idea adds a solution-dependent parameter: rethink.
+**🔴 Checkpoint**: no named, reproducible failing problem: start no new idea. Action 1 is the log and shadow run (Activation Rules, First move); ideas only as "if your log shows X": full steps rejected near the solution → SOC or a less intrusive test (→ Method 1); frequent restoration → a trial of another bound on the violation the filter accepts, tighter first, then looser (order inferred; values: Workflow B step 4) [NA181 p.10; FL02 report p.21], and restoration is the component to study (→ Method 4); inconsistent or degenerate subproblems → ℓ₁ elastic terms, exact degeneracy resolution (→ Heuristic 4, Method 3). The case rests on a two-variable example: get evidence at scale first. The idea adds a solution-dependent parameter: rethink.
 **Output**: component, failing problems, raw-method behaviour, candidate idea, success criterion.
 
 ### Workflow B: Designing the globalization change
@@ -257,7 +257,13 @@ Six methods passed four checks (recurrence across projects, say–do consistency
 1. Build the rejected-good-step ledger, locate the interference, and design a safeguard that stays inactive while the raw method progresses (→ Method 1).
 2. Keep subproblems well-defined with ℓ₁ elastic terms (→ Heuristic 4); consider cheap active-set identification plus an equality-constrained step (→ Heuristic 5).
 3. Flag and log every heuristic (→ Method 2).
-**🔴 Checkpoint**: the safeguard changes outcomes or speed where the raw method already succeeded: redesign. A counterexample defeats it: add the minimal repair (SOC), not a new mechanism.
+4. Restoration runs too often: a trial of another upper bound max(ubd, tt·h(x₀)) on the constraint violation h the filter accepts, tighter first, then looser (the order is inferred: the filterSQP manual names only the tighter bound, the filter paper reports both without an order).
+   - **Values**: when restoration is re-entered many times, the filterSQP manual (co-auth.) suggests "say, ubd = 10, tt = 0.0001" [NA181 p.10] instead of its defaults 100 and 0.125 (the filter paper gives tt = 1.25 [FL02 report p.9]). In that paper's tests four large problems had not got close enough to the feasible region in 1000 iterations: these values solved three, a looser bound (ubd = 10³, tt = 10) the fourth [FL02 report p.21]; of the two runs that had solved over 900 phase I (restoration) QPs, each setting cured one [FL02 report pp.30, 32].
+   - **Price**: too small a bound can slow convergence [FSD §8; FL02 report p.24]; too large a one can let the iterates reach points so infeasible that recovery is difficult [FSD §8].
+   - **Trust region**: second-order correction (SOC) steps far from the solution make a cut of the trust region less likely, and a small trust region can lead into restoration [FL02 report p.8]; the co-authored 2009 method gets larger radii from a nonmonotone filter, without SOC [NMF p.21].
+   - **Local infeasibility**: if restoration ends at a locally infeasible point, the filterSD manual suggests restarting from a feasible or near-feasible iterate in the log, if there is one, with a smaller ubd [FSD §8, p.7].
+   - **The phase itself**: with second derivatives, the filter paper restores in a phase of its own, by SQP on the violated constraints with a separate filter [FL02 report pp.9–12]; the co-authored 2009 code uses "the main loop both for feasibility restoration and optimality" [NMF p.21]. What he had not settled in 2005 was how best to restore without second derivatives [NA223 p.15]; filterSD (2011) then shipped a restoration phase on first derivatives only [FSD §1, §7].
+**🔴 Checkpoint**: the safeguard changes outcomes or speed where the raw method already succeeded: redesign. A counterexample defeats it: add the minimal repair (SOC), not a new mechanism (inferred from the 2006 choice [BH pp.6–7]; the co-authored 2009 method went the other way, with a second, nonmonotone local filter and no SOC [NMF p.2]: weigh both).
 **Output**: algorithm statement, interference metrics, heuristic-flag list.
 
 ### Workflow C: Experiment design
@@ -273,7 +279,7 @@ Six methods passed four checks (recurrence across projects, say–do consistency
 **Steps**:
 1. Check derivatives (bracketing test) and trap NaN/Inf first (→ Method 3).
 2. Run with internal consistency checks on; a named malfunction stop points to the failing module.
-3. Trace only the failing iteration (`if(itn.eq.164)iii=1` in filterSD's driver, 03 §1.3); pin the failing start.
+3. Trace only the failing iteration (`if(itn.eq.164)iii=1`, a commented-out line in the solver source `filterSD.f`, 03 §1.3); pin the failing start.
 4. Swap the dense and sparse linear-algebra modules to separate algorithm faults from factorization faults.
 5. Keep instrumentation behind flags (today: logging levels and CI); record every setting changed to pass a case.
 6. Stuck with no bug found: Workflow C rung 1 (does it beat its special case or the previous code?), then Workflow E.
@@ -327,14 +333,14 @@ Six methods passed four checks (recurrence across projects, say–do consistency
 The early works (DFP 1963, Fletcher–Reeves 1964, BFGS 1970) are not anatomized: their full texts were not read.
 
 ### Nonlinear programming without a penalty function (Math. Program. 91(2):239–269, 2002, DOI 10.1007/s101070100244; with S. Leyffer)
-Journal text not read; rows rest on [BH], [NA181], [O99], [O73], [MEM].
+Journal text not read; rows rest on [BH], [NA181], [O99], [O73], [MEM] and, for the origin and the minimal evidence, on the report version [FL02 report].
 
 | Dimension | Content |
 |---|---|
-| Origin | Stated: "I was just thinking why, why penalty functions didn't work." [O99 p.4]. Observed: Zoppke-Donaldson's "tolerance tubes" (1995 Dundee thesis) credited with "helping to pave the way" [MEM p.139] |
+| Origin | Stated: "I was just thinking why, why penalty functions didn't work." [O99 p.4]. Observed: Zoppke-Donaldson's "tolerance tubes" (1995 Dundee thesis) credited with "helping to pave the way" [MEM p.139]. Co-auth., in the paper itself, on her thesis (an SQP method without a penalty parameter): "This experience has encouraged us to experiment with a 'minimalistic approach' to SQP" [FL02 report p.2]; the upper bound on the constraint violation "is similar to the tolerance tube idea of Zoppke-Donaldson" [FL02 report p.9] |
 | Why then | Inferred: 15 years of penalty SQP; bqpd existed (1995); Leyffer was his postdoc |
 | Key insight | "We borrow the concept of domination from multiobjective optimization" [BH p.2]: accept a step whose (f, h) pair no stored pair dominates |
-| Minimal evidence | "extensive numerical results" [O73]; the first convincing experiment is unknown (NA/171 not found) |
+| Minimal evidence | "extensive numerical results" [O73]: in the 2000 revision of the report, all 186 smooth CUTE problems with nonlinear constraints and n, m ≤ 25 against LANCELOT and the authors' own Sl1QP, then 159 problems with n, m up to 3100 against LANCELOT [FL02 report pp.18–19]; an earlier version had run filter SQP and LANCELOT on "all fixed sized problems but only a small arbitrary selection of variable sized problems", with more encouraging results [FL02 report p.20]; the first convincing experiment is unknown (the 1997 version of NA/171 not found) |
 | Abandoned paths | NW/SE corner rule and unblocking [BH p.5]; hope of avoiding the Maratos effect, repaired with SOC [BH p.6]; global-QP assumption (removed, DOI 10.1137/S1052623499357258) |
 | Reception | Lagrange Prize 2006 [O73]; carried into Ipopt (DOI 10.1137/S1052623403426556); answered by the funnel [GT08] and a restoration-free filter (DOI 10.1137/130920599) |
 | Methods shown | Methods 1, 2, 4, 6 |
@@ -370,7 +376,7 @@ Journal text not read; rows rest on [BH], [NA181], [O99], [O73], [MEM].
 | Origin | His SLP code needed a null-space minimizer and CG was unsuitable [LMSD p.1]; a 20-year-old idea came off the shelf [LMSD p.2] |
 | Why then | Inferred: SLCP under construction, BB rehabilitated, retirement |
 | Key insight | Keep m back gradients, compute Ritz values, use their inverses as step lengths over a sweep; m = 1 recovers BB |
-| Minimal evidence | The Method 5 ladder, up to n = 10⁶ on a laptop [LMSD pp.5–13] |
+| Minimal evidence | The Method 5 ladder, up to n = 10⁶ on a laptop [LMSD pp.5–15] |
 | Abandoned paths | More than about 5 back vectors ("a little disappointing", [LMSD p.17]); hope of one rule for nonpositive curvature ("None of these issues admits a single obvious solution", [LMSD p.12]) |
 | Reception | Losses printed [LMSD p.14]. Curtis: "Fletcher himself (the 'F'!) is reexamining them" (BFGS-type methods) [O99 p.7]; Curtis & Guo kept the history (DOI 10.1093/imanum/drv034) and proved R-linear convergence (DOI 10.1093/imanum/drx016) |
 | Methods shown | Methods 4, 5 (primary), 6, 1 |
@@ -424,10 +430,10 @@ Paper text not read (abstract read); code, drivers, manuals and git history read
 
 - **Tension T1, real problems vs test libraries (said vs done)**: "I'd rather see half a dozen real industrial problems" [O99 p.5] vs filterSD validated on "test problems (mostly from CUTEr)" [FSD §8].
 - **Tension T2, rare failures vs building guards**: PBB failure "would appear to be very unlikely in practice" [PBB p.27], yet he built the cycling counterexample and a line search.
-- **Tension T3, modesty vs one claim of originality**: "I got this undeserved reputation for being intelligent" [O99 p.2]; yet of the filter, "nobody thought of it" [O99 p.4], against the co-signed "developed independently of earlier similar ideas" [BH p.5] and the memoir's credit to tolerance tubes.
+- **Tension T3, modesty vs one claim of originality**: "I got this undeserved reputation for being intelligent" [O99 p.2]; yet of the filter, "nobody thought of it" [O99 p.4], against the co-signed "developed independently of earlier similar ideas" [BH p.5] and the credit to Zoppke-Donaldson's tolerance tubes, in the filter paper itself [FL02 report pp.2, 9] and in the memoir [MEM p.139].
 - **Tension T4, depth vs pivot**: long threads (quasi-Newton 1963–2012; LP/QP reliability 1971–2014) vs one-paper visits; MINLP left after 1998 with no stated reason (06 §4).
 - **Tension T5, predictions vs later work**: "I find it very hard to envisage significant new ideas in nonlinear CG and quasi-Newton methods." [Dai Q15, c.2006] vs LMSD (2009) as an l-BFGS competitor; perhaps a narrowing, not a reversal.
-- **Tension T6, filter vs penalty**: he invented the filter to escape solution-dependent penalty parameters, yet said of Sl1QP in 2015: "I think that is something that would still be a competitor with filter methods" [O99 p.3]. No head-to-head benchmark exists.
+- **Tension T6, filter vs penalty**: he invented the filter to escape solution-dependent penalty parameters, yet said of Sl1QP in 2015: "I think that is something that would still be a competitor with filter methods" [O99 p.3]. The one head-to-head benchmark of Sl1QP against the filter that was found is the filter paper's own, older than that remark and on small problems: of 186 CUTE problems (n, m ≤ 25) filter SQP crashed on none and the authors' Sl1QP on two; on the 127 where the solvers reached the same minimum, filter SQP needed 1567 gradient evaluations and Sl1QP 3966, although the penalty parameter of Sl1QP had been set from the multipliers at the solution [FL02 report p.18].
 - **Tension T7, interior-point methods**: observed "little interest" [MEM p.137] vs the co-signed "Interior-point methods (IPMs) are an attractive alternative to SQP methods" [BH p.8]; and filters are a key part of the interior-point code Ipopt [MEM pp.139–140].
 - **Tension T8, scepticism vs changing his mind**: "treat everything you read about with some scepticism, and be prepared to follow your own intuition" and "be willing to change your mind" [Dai Q21], stated as a pair.
 
@@ -445,7 +451,7 @@ Only on request. Documented features only; no supervision voice is invented.
 - **Lens (one line)**: Let Newton run: measure what safeguards throw away, add the least protection that still guarantees convergence, trust nothing not computed in finite precision in your own code.
 - **Leads when**: full SQP/Newton steps are rejected (Maratos, frequent restoration, a growing penalty parameter); globalization is chosen; active-set LP/QP subproblems cycle, crash or lose accuracy; benchmark failures are unclassified.
 - **First questions asked**: What does the unmodified method do, and how many rejected steps would have worked? Which named problem and start reproduce it? Poor idea or bug: are derivatives checked? What is the smallest breaking example? Does the new parameter depend on the unknown solution?
-- **Default recommendation**: log safeguard and heuristic firings beside a raw-step shadow run; take the least-interfering acceptance test that still converges (filter, SOC near the solution); resolve subproblem degeneracy exactly; climb the Method 5 ladder to property-selected CUTEst subsets; publish a classified failure table.
+- **Default recommendation**: log safeguard and heuristic firings beside a raw-step shadow run; take the least-interfering acceptance test that still converges (filter; near the solution SOC, or a nonmonotone local filter without it [NMF p.2]); where restoration is re-entered many times, try another bound on the violation the filter accepts, tighter first, then looser (order inferred; values: Workflow B step 4) [NA181 p.10; FL02 report p.21]; resolve subproblem degeneracy exactly; climb the Method 5 ladder to property-selected CUTEst subsets; publish a classified failure table.
 - **Will push back on**: solution-dependent penalty parameters; proof-driven safeguards that slow solved problems; unclassified performance profiles; blaming constraint qualifications untested; finite-difference gradients; perturbation for degeneracy.
 - **Likely disagreements** (inferred from methods; no dispute documented unless noted; his side is the filter, DOI 10.1007/s101070100244, unless noted):
   - **Curtis**: penalty SQP with infeasibility detection (DOI 10.1137/080738222) vs filter restoration; LMSD history kept (DOI 10.1093/imanum/drv034) vs discarded (DOI 10.1007/s10107-011-0479-6).
@@ -453,7 +459,7 @@ Only on request. Documented features only; no supervision voice is invented.
   - **Wächter**: shares the filter (interior-point form, DOI 10.1007/s10107-004-0559-y); warns easy test sets may explain full-step success.
   - **Gill**: stored reduced-Hessian SQP (DOI 10.1137/S1052623499350013) vs matrix-free SLCP (DOI 10.1137/110844362).
   - **Toint, Gould**: funnel (DOI 10.1007/s10107-008-0244-7) and complexity-driven design (DOI 10.1007/s10107-009-0286-5) vs numbers first. Documented: Toint backs his "expressed preference" for industrial problems, yet CUTE(st) "remain absolutely crucial" [O99 p.6].
-  - **Robinson**: restoration-free filter SQP (with Gould and Loh, DOI 10.1137/130920599) vs separate restoration, which he never settled how to implement without second derivatives (filterQN) [NA223 p.15], no reply found in print (05 R1); both built nonmonotone filters (DOI 10.1137/140996677; DOI 10.1007/s10589-011-9430-2).
+  - **Robinson**: restoration-free filter SQP (with Gould and Loh, DOI 10.1137/130920599) vs separate restoration, which in 2005 he had not settled how to implement without second derivatives (filterQN) [NA223 p.15] and then shipped in filterSD (2011), on first derivatives only [FSD §1, §7]; no reply found in print (05 R1); both built nonmonotone filters (DOI 10.1137/140996677; DOI 10.1007/s10589-011-9430-2).
   - **Wright**: stabilized SQP (DOI 10.1023/A:1018665102534) vs exact QP degeneracy resolution (DOI 10.1137/130930522).
   - **Ye, Nesterov**: complexity first (DOI 10.1287/moor.19.1.53; DOI 10.1007/s10107-006-0706-8) vs numbers first.
 - **Blind spots**: interior-point methods; late sparsity; complexity theory; the restoration critique; easy test sets; self-reimplemented rivals; stochastic and GPU settings.
@@ -461,11 +467,11 @@ Only on request. Documented features only; no supervision voice is invented.
 ## Honest Boundary
 
 - **Historical lens**: see How to Use; no opinion on work he did not comment on is his (Activation rule "No invented opinions").
-- **Tacit-knowledge gaps**: how he read an iteration log; how he designed heuristics and chose defaults; the closed bqpd and filterSQP sources; conversations with students.
-- **Not read**: full texts of DFP, Fletcher–Reeves, BFGS, the Harwell reports and the 2002 filter paper; SLCP and Wolfe (abstracts only); the book's prefaces and reviews; the Powell memoir he co-wrote (DOI 10.1098/rsbm.2017.0023).
+- **Tacit-knowledge gaps**: how he read an iteration log; how he chose defaults, and how he designed heuristics beyond the rule printed for the filter's ("cheap to apply and rarely invoked" [FL02 report p.3]); the closed bqpd and filterSQP sources; conversations with students.
+- **Not read**: full texts of DFP, Fletcher–Reeves, BFGS and the Harwell reports; the journal text of the 2002 filter paper (its report version was read, [FL02 report]); SLCP and Wolfe (abstracts only); the book's prefaces and reviews; the Powell memoir he co-wrote (DOI 10.1098/rsbm.2017.0023).
 - **Era and resources**: single-author Fortran 77, usually one PhD student at a time, a 2009 laptop, self-reimplemented rivals. The priorities transfer, the workflow details do not (today: CI, rivals' own codes).
 - **Field boundary**: active-set SQP, SLP/SLCP, LP/QP reliability, quasi-Newton and gradient methods. Not interior-point design, worst-case complexity, stochastic, global or derivative-free optimization; MINLP only to 1998.
-- **Claimed but unverified** (stated views, never methods): real industrial problems as the validation standard (practice is CUTEr-based); the writing rules (no practice record); single precision as an instability detector (a student memory he disowned: "I don't believe it anymore; I wouldn't write in single precision now." [O99 p.5]); Sl1QP as a filter competitor (no benchmark); failures being rare (no data); a return to applications (did not happen); advice on finding industry partners.
+- **Claimed but unverified** (stated views, never methods): real industrial problems as the validation standard (practice is CUTEr-based); the writing rules (no practice record); single precision as an instability detector (a student memory he disowned: "I don't believe it anymore; I wouldn't write in single precision now." [O99 p.5]); Sl1QP as a filter competitor (the one benchmark found, on small problems, favours the filter: Tension T6); failures being rare (no data); a return to applications (did not happen); advice on finding industry partners.
 - **Leyffer dependence**: much of the supervision record comes from one student (interviewer, obituarist, memoir draft reader), so it is not independent.
 - **Open factual conflicts**: Baxter chair from 1984 (memoir) or 1993 (*Who Was Who*); the refereeing episode is undated.
 - **Research date**: 2026-09-28.
@@ -475,7 +481,7 @@ Only on request. Documented features only; no supervision voice is invented.
 Full lists and evidence: research notes 01–06 (linked under How to Use). Keys used above are in brackets.
 
 ### Papers (primary)
-- [FL02] Fletcher & Leyffer, "Nonlinear programming without a penalty function", Math. Program. 91(2):239–269, 2002. https://doi.org/10.1007/s101070100244 (primary; not read)
+- [FL02] Fletcher & Leyffer, "Nonlinear programming without a penalty function", Math. Program. 91(2):239–269, 2002. https://doi.org/10.1007/s101070100244 (primary; journal text not read). [FL02 report] is its report version, Dundee NA/171, 22 Sept 1997, revised 24 Aug 2000 (text read in full, cited by its own pages; 03 §1.4). https://web.archive.org/web/20011226170911/http://www.maths.dundee.ac.uk:80/~sleyffer/SQP_filter.ps.Z (primary, co-authored)
 - [BH] Fletcher, Leyffer & Toint, "A Brief History of Filter Methods", ANL/MCS-P1372-0906, 2006. https://optimization-online.org/2006/10/1489/ (primary, co-authored)
 - [NA210] Fletcher & Leyffer, "Numerical experience with solving MPECs as NLPs", Dundee NA/210, 2002. https://optimization-online.org/2002/08/522/ ; journal: https://doi.org/10.1080/10556780410001654241 (primary)
 - [PBB] Dai & Fletcher, Numer. Math. 100:21–47, 2005. https://doi.org/10.1007/s00211-004-0569-y (primary)
