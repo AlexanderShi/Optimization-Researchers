@@ -6,7 +6,7 @@
   "read_level": "full",
   "contribution": "One adaptive framework covering trust region and line search, with high-probability iteration complexity O(eps^-2) when gradients are arbitrarily corrupted with probability above 1/2 and function values carry heavy-tailed or corrupted noise; the tail of the stopping time is exponential or polynomial depending on the zeroth-order oracle.",
   "problem_entry": "Weakens the near-universal assumption that oracles are accurate with probability above 1/2 each iteration (only GRVZ18 relaxed it, and it needs exact function values); the regime is justified by arithmetic: 19% clean minibatches, 64% corrupted FD gradients (pp. 1-2, 5).",
-  "key_idea": "Use function-value estimates to guard against badly corrupted gradients, and make the step-size random walk drift upward via asymmetric factors: p ln g_inc + (1-p) ln g_dec > 0, i.e. p > 1/(m+1) (pp. 2, 15).",
+  "key_idea": "Use function-value estimates to guard against badly corrupted gradients, and make the step-size random walk drift upward via asymmetric factors: p ln g_inc + (1-p) ln g_dec > 0, i.e. p > 1/(m+1) with exact function values; noise adds 4 m eps_f/h(eps) (pp. 2, 15, 22).",
   "assumptions": "L-smooth, bounded below; SZO (bounded mean and q-th centred moment of the error) or CZO (error <= eps_f w.p. 1-delta0, <= eps_f+eps_c always); SFO accurate to r(alpha) w.p. 1-delta1, arbitrary otherwise; algorithm-class Assumptions 2-3 (small+true => successful; large+successful => decrease h(eps)) (pp. 1-4, 12).",
   "proof_devices": [
    "deterministic counting of true/successful/large iterations from step-size dynamics (Lemmas 2-3)",
@@ -29,7 +29,7 @@
    {
     "method": "Method 1",
     "relation": "variant",
-    "note": "The probability threshold is p > 1/(m+1), set by the step-size update factors, not a fixed 1/2",
+    "note": "The probability threshold is p > 1/(m+1) with exact function values, set by the step-size update factors, not a fixed 1/2; noise adds 4 m eps_f/h(eps)",
     "pages": "pp. 15, 22"
    },
    {
@@ -65,7 +65,7 @@
    },
    {
     "pattern": "asymmetric step-size update lowers the reliability threshold",
-    "evidence": "p > 1/(m+1), m = -ln g_inc/ln g_dec, lets p < 1/2",
+    "evidence": "p > 1/(m+1), m = -ln g_inc/ln g_dec, lets p < 1/2 (exact function values; noise adds 4 m eps_f/h(eps))",
     "pages": "pp. 15, 22"
    },
    {
@@ -75,7 +75,7 @@
    }
   ],
   "transferable": [
-   "Pick g_inc > g_dec so that p ln g_inc + (1-p) ln g_dec > 0 for a conservative lower bound on p; this tolerates p < 1/2",
+   "Pick g_inc > 1 and g_dec < 1 so that p ln g_inc + (1-p) ln g_dec > 0 for a conservative lower bound on p; this tolerates p < 1/2 only if g_inc > 1/g_dec, and it covers exact function values only: under noise p must also cover 4 m eps_f/h(eps) (pp. 15-16)",
    "Counting proof: bound small successful steps via the step-size dynamics and large successful ones via the objective decrease, then intersect concentration events on the sum of I_k and on the accumulated noise",
    "Keep the noise-accumulation event separate, so a new noise model changes only one concentration inequality",
    "Block step-size increases when ||g_k|| is below a bias-tied threshold eps_rej",

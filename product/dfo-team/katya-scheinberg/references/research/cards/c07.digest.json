@@ -181,7 +181,7 @@
   "experiments": "none",
   "positioning": "Explicit extension of Schmidt-Le Roux-Bach 2011, Scheinberg-Goldfarb-Bai 2014 and Cartis-Scheinberg 2018 / Berahas-Cao-Scheinberg 2021; contrasted with the stochastic proximal literature, which assumes unbiasedness; evidence-based critique of Vaswani et al. 2019b and Franchini et al. 2023; candid comparison with Berahas et al. 2021 (pp. 2-3, 13-14).",
   "writing": "Framed as an open question resolved positively; contributions phrased as extensions of three named papers; a dedicated paragraph, Discussion of Condition (10), on sample cost and unknown optimality; an appendix defending the result type (pp. 2-3, 13, 21, 25-26).",
-  "limits_future": "Exact function values and prox; variance decay implies O(k^2) samples and O(1/eps^3) total for ISTA, possibly not optimal; optimality unknown for biased gradients; expected complexity only. Future: stochastic function values, high-probability bounds via S057, strongly convex case, inexact prox, shuffling momentum (pp. 2, 13, 22).",
+  "limits_future": "Exact function values and prox; variance decay implies O(k^2) samples and O(1/eps^3) total for ISTA, possibly not optimal; optimality unknown for biased gradients; expected complexity only. Future: stochastic function values, high-probability complexity bounds (only the step-parameter lower bound is called straightforward, via S057), strongly convex case, inexact prox, shuffling momentum (pp. 2, 13, 22).",
   "method_links": [
    {
     "method": "Method 2",
