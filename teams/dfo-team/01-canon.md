@@ -10,7 +10,7 @@
 |----|------|------|---------------|
 | DFO-S1 | Larson, Menickelly, Wild (2019), "Derivative-Free Optimization Methods", Acta Numerica | doi.org/10.1017/S0962492919000060 (sources.json: src-larson-2019-dfo) | 领域权威综述；滚雪球检索的根节点 |
 | DFO-S2 | Moré & Wild (2009), "Benchmarking Derivative-Free Optimization Algorithms", SIAM J. Optim. | doi.org/10.1137/080724083 (src-more-2009-benchmarking) | 基准测试方法论：data profiles；实测了三个求解器：在 2–12 维的测试问题上，模型型的 NEWUOA 总体胜过 NMSMAX（Nelder–Mead）和 APPSPACK（模式搜索），带确定性噪声和分片光滑的问题上也是（预印本 ANL/MCS-P1471-1207 印刷页 3、12，mcs.anl.gov/papers/P1471.pdf 核实 2026-12-22） |
-| DFO-S3 | Shi, Xie, Xuan, Nocedal (2022), "Adaptive Finite-Difference Interval Estimation for Noisy Derivative-Free Optimization", SIAM J. Sci. Comput. | doi.org/10.1137/21M1452470 (src-shi-2022-fd-noise) | 噪声下差分区间选择；平衡的是一次差分估计自身的误差界，设定为每次评估各带有界误差，界里两次评估的误差不相消（预印本 arXiv:2110.06380v2 p. 2 式 (1.1)、p. 4 式 (2.1) 核实 2026-12-22） |
+| DFO-S3 | Shi, Xie, Xuan, Nocedal (2022), "Adaptive Finite-Difference Interval Estimation for Noisy Derivative-Free Optimization", SIAM J. Sci. Comput. | doi.org/10.1137/21M1452470 (src-shi-2022-fd-noise) | 噪声下差分区间选择；平衡的是一次差分估计自身的误差界，假定每次评估各带有界误差、作差时不相消；作者说明方差有限的无界随机噪声也可用，结论改为以高概率成立（预印本 arXiv:2110.06380v2 p. 2 式 (1.1)、p. 4 式 (2.1)、p. 19 核实 2026-12-22） |
 | DFO-S4 | Ghadimi & Lan (2013), "Stochastic First- and Zeroth-Order Methods for Nonconvex Stochastic Programming", SIAM J. Optim. | doi.org/10.1137/120880811 (src-ghadimi-2013-first-zeroth) | 随机 zeroth-order 非凸复杂度 |
 | DFO-S5 | Gorbunov, Bibi, Sener, Bergou, Richtárik (2020), "A Stochastic Derivative Free Optimization Method with Momentum" | arxiv.org/abs/1905.13278 (src-gorbunov-2020-smtp) | zeroth-order + momentum（SMTP） |
 | DFO-S6 | Hansen (2016), "The CMA Evolution Strategy: A Tutorial" | arxiv.org/abs/1604.00772 (src-hansen-2016-cma) | 进化策略派代表 |
@@ -31,7 +31,7 @@
 | DFO-S16 | Conn, Scheinberg, Vicente (2009), *Introduction to Derivative-Free Optimization*, SIAM | 模型型方法理论基础（fully-linear 模型） |
 | DFO-S17 | Audet & Hare (2017), *Derivative-Free and Blackbox Optimization*, Springer | 教材级参考 |
 | DFO-S18 | Kiefer & Wolfowitz (1952), Ann. Math. Statist. | 随机逼近差分路线起点 |
-| DFO-S19 | Spall (1992), "…Simultaneous Perturbation Gradient Approximation" (SPSA), IEEE Trans. Autom. Control | 每步 2 次评估的随机扰动路线；两次测量各带自己的噪声项，不要求用同一个随机样本（p. 333）；保证是渐近的几乎必然收敛（p. 335 Prop. 1），条件含目标三阶连续可导，差分步长趋于零、但相对迭代步长不能减得太快（p. 334 Lemma 1、A1）（jhuapl.edu/SPSA/PDF-SPSA/Spall_TAC92.pdf 核实 2026-12-22） |
+| DFO-S19 | Spall (1992), "…Simultaneous Perturbation Gradient Approximation" (SPSA), IEEE Trans. Autom. Control | 每步 2 次评估的随机扰动路线；两次测量各带自己的噪声项，不要求用同一个随机样本（p. 333）；保证是渐近的几乎必然收敛（p. 335 Prop. 1），条件含目标三阶连续可导（p. 334 Lemma 1）和步长条件 A1（p. 334，列在 03 的 H4）（jhuapl.edu/SPSA/PDF-SPSA/Spall_TAC92.pdf 核实 2026-12-22） |
 | DFO-S20 | Nesterov & Spokoiny (2017), "Random Gradient-Free Minimization of Convex Functions", Found. Comput. Math. | 高斯平滑随机无梯度方法（每步取两次函数值作差），凸情形复杂度 |
 | DFO-S22 | Moré & Wild (2011), "Estimating Computational Noise"（SIAM J. Sci. Comput.，需核对）| ECNoise：计算噪声估计 |
 
@@ -56,3 +56,8 @@
 |----|------|------|
 | DFO-L1 | autoresearch-optimization/docs/reviews/2026-07-25-professional-research-audit.md | 「(d+1) 口径改变排名」「只验证存在≠验证内容」的记录；(d+1) 口径指每取一次解析梯度记作 d+1 次函数评估（定义见 [DFO-L2] deep-momentum-vs-dfo-v2/finding.json） |
 | DFO-L2 | autoresearch-optimization/research_runs/*/（evidence_report、protocol 等） | momentum-vs-DFO 实验的本地数据 |
+
+## 更正记录
+
+- 2026-12-22 对照原文更正：04 的 DFO-R1、R2、R10；03 的 H1、H2、H5；05 的 F3、F5；02 的流派表与共识
+  第 1 条；给 H4 和 DFO-R7 补了适用范围。核对过的页码写在各条目里。
