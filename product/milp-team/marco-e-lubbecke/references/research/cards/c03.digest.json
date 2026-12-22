@@ -162,7 +162,7 @@
    "Farkas pricing: zero costs against the dual ray of an infeasible restricted master (pp. 6-7)",
    "equivalence of Dantzig-Wolfe and Lagrangian bounds, L(pi) = v(RMP) + v(PP) (p. 5)",
    "column generation as a cutting-plane method for the Lagrangian dual (p. 6)",
-   "misprice guarantee of dual smoothing: the gap shrinks by at least a factor (1 - alpha)^-1 (p. 12)",
+   "misprice guarantee of dual smoothing: the gap shrinks by at least a factor (1 - alpha)^-1 (p. 12), as printed; with alpha on the earlier duals, as in the rule on p. 11, the factor is alpha^-1 [derived]",
    "dual-optimal inequalities (18) for cutting stock (p. 12)",
    "early branching on tailing off with the parent's bound; stop at equal rounded-up bounds for integer costs (p. 6)"
   ],
@@ -212,7 +212,7 @@
    "Use the Lagrangian bound v(RMP) + kappa v(PP) to stop early, and with integer costs stop at equal rounded-up bounds (pp. 3, 6).",
    "When a node tails off, branch early and give the children the parent's bound (p. 6).",
    "Make an infeasible restricted master feasible by Farkas pricing: zero costs, the dual ray as pricing objective (pp. 6-7).",
-   "Smooth duals by a convex combination with the duals of the best bound; a misprice still moves the bound by at least alpha times the gap (pp. 11-12).",
+   "Smooth duals by a convex combination with the duals of the best bound; a misprice still moves the bound by at least alpha times the gap (pp. 11-12) when alpha weighs the RMP duals, and by (1 - alpha) times the gap when it weighs the earlier duals, as in the rule on p. 11 [derived].",
    "Add dual-optimal inequalities when the dual order is known (cutting stock: pi_i <= pi_j when w_i < w_j, generalised by (18)) (p. 12).",
    "Name each tolerance (negative reduced cost, bound match, perturbation size) and never test reduced costs against 0.0 (p. 13).",
    "Profile first; then tune the number of columns added per iteration and remove columns that stayed non-basic for too many iterations (p. 14)."

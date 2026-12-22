@@ -196,8 +196,8 @@
 
 **Build it**
 
-1. Screen candidates by reoptimizing the restricted master only [S006 pp. 72–74].
-2. Run column and cut generation with heuristic pricing only on the shortlist [S006 pp. 72–74].
+1. Screen candidates by reoptimizing the restricted master only [S006 pp. 72–74]. In GCG 3.5 this is phase 1, after a phase 0 that filters by a cheap score such as pseudocosts [S006 p. 72].
+2. Spend column generation only on the shortlist. GCG 3.5 scores the remaining candidates by strong branching with column generation (phase 2), and its report leaves partial or heuristic pricing there out of scope [S006 p. 72]. The 2026 book reports another second phase, from Pecin et al. (2017b): column and cut generation with heuristic pricing only [S077 p. 58].
 3. Track the phase 2 score of the phase 0 heuristic's choice. Stop strong branching after that score reaches the required fraction of the selected score for the prescribed number of consecutive nodes [S006 pp. 72–74].
 4. Keep rule variants in one implementation and expose the choices as parameter settings [S006 pp. 73, 113–114].
 
@@ -220,11 +220,11 @@
 1. Check whether the reformulated relaxation contains a point that could violate the proposed inequality [S077 pp. 11–12].
 2. In the cut-packing example, represent the dual contributions of clique cuts by hyperedges [S065 p. 5]. Check any change in resources or dominance for a path pricer [S085 p. 38].
 3. When strengthening would make the cut non-robust, separate the weak robust form first and lift only for a remaining violation [S077 pp. 57–58, 83]. Roll back cuts when pricing exceeds the label-count threshold [S077 pp. 57–58, 83].
-4. For the reverse direction, use a pricing optimum to form a reduced-cost inequality valid for the convexified set [S068 pp. 7–8]. Also consider cuts separated within a branch-and-cut pricer and the original objective cut [S068 pp. 7–8].
+4. For the reverse direction, use a pricing optimum to form a reduced-cost inequality valid for the convexified set [S068 pp. 7–8]. Also consider cuts separated at the root node of a branch-and-cut pricer, valid for the same set, and the original objective cut at the master LP optimum [S068 pp. 7–8]. *Inferred.* A cut from deeper in the pricing tree may hold only in its subtree, so carry it over only with a proof that it is valid for the whole set.
 
 **What it gained, what it cost** · *Practice.* Problem-specific clique inequalities had the largest ablation effect in the 2016 graph cut packing study [S073 p. 13].
 
-**Pitfalls and interactions** · Classical Benders cuts directed at redundant columns gave limited benefit in the 2021 study, including null results on textbook classes [S074 manuscript pp. 2, 23–25].
+**Pitfalls and interactions** · Classical Benders cuts directed at redundant columns gave limited benefit on classical problems in the 2021 study, including null results on textbook classes [S074 manuscript pp. 2, 23–25]. *Practice.* Under temporal decompositions of lot sizing and unit commitment they closed more of the root gap than GCG's default on all four test sets, on average by 3 to 6 percentage points on three but by only 0.07 on the fourth (unit commitment with 12-period horizons), and shortened the mean solution time on the same three; the root LP took longer on all four, and the fourth set became slower [S074 manuscript pp. 28–30]. The means of the two unit-commitment sets rest on few of the 42 instances in each: 10 at the root, and 6 and 8 for the full solve [S074 manuscript pp. 27–28, 30]. The authors find these cuts most useful with many subproblems, where fixing one block makes others infeasible [S074 manuscript p. 29].
 
 **Test it** · In [Adversarial, identical-conditions evaluation](../SKILL.md#method-3-adversarial-identical-conditions-evaluation-with-the-claim-sized-to-the-measurement), vary the number of subproblems on the same instances. Check the proposed mechanism by asking whether fewer subproblems produce fewer cuts and a smaller gain [S074 manuscript pp. 24–26, 29].
 
@@ -287,7 +287,7 @@ The symptoms are paraphrases. Measurements are *inferred* checks on the mechanis
 - **Make the alternative competitive.** *Practice.* In the station-location study the compact arc model in Gurobi received the tailored method's heuristic and cuts [S115 pp. 17, 22]. In the 2026 k-vertex cut preprint the authors reran competitors with one thread and an hour, explained discrepancies with published counts and listed instances lost to other methods [S089 pp. 22–23, 27–29, 42].
 - **Expose interactions.** *Practice.* For a pair of features compare each switched off separately, both off and both on, alongside the best observed setting per instance [S016 p. 4]. Keep a comparison without the acceleration in every table when attributing a gain to a subproblem solver [S076 pp. 28, 30].
 - **Give the comparison its denominator.** *Practice.* The 2015 resource-leveling study used a 5% noise threshold on shared machines and reported means with counts on commonly solved cases [S026 pp. 6, 8–9]. The earlier scheduling study used shifts of 10 for time and 100 for nodes to reduce the weight of very easy cases [S016 p. 4].
-- **Separate selection from evaluation.** *Practice.* The 2026 grid study used 31 instances for tuning and 130 for benchmarking [S075 p. 22]. *Co-signed.* The SCIP suite reports include protocols requiring success across seeds or permutations [S013 pp. 14, 70–71]. *Inferred.* Treat a promising result on a selected class as a reason to run the broader comparison before making the feature a default [S019 pp. 4–7, 13, 19–21].
+- **Separate selection from evaluation.** *Practice.* The 2026 grid study used 31 instances for tuning and 130 for benchmarking [S075 p. 22]. *Co-signed.* The SCIP suite reports include protocols requiring success across seeds or permutations [S013 pp. 14, 70–71]. *Inferred.* Treat a promising result on a selected class as a reason to run the broader comparison before making the feature a default [S019 pp. 4–7, 13, 19–21]. *Co-signed.* The SCIP 6.0 and 8.0 reports count repeated runs in another way: every instance–seed pair is one observation, and success across all seeds is not asked for [S005 p. 13; S006 p. 4]. The 2023 SCIP account counts the same way [S014 arXiv p. 4].
 
 ## 9. What did not work
 

@@ -154,7 +154,7 @@
    "Tune every parameter on an instance set kept separate from the benchmark (31 against 130, p. 22).",
    "After each component, re-measure the master's share of time and aim the next component at the new bottleneck (p. 23).",
    "For a flow model with fixed topology, solve Benders subproblems as linear systems on the contracted graph, and update the LU factorization by rank-1 steps between subproblems instead of re-solving LPs (pp. 15–17).",
-   "Solve only a scored or random subset of subproblems per iteration, with periodic full rounds. Filter cuts by violation under absolute, relative and gap-share caps, always keeping one (pp. 17–19).",
+   "Solve only a scored or random subset of subproblems per iteration, with periodic full rounds; the tuned setting is random order, and the final one has no full rounds (p. 22). Filter cuts by violation under absolute, relative and gap-share caps, always keeping one (pp. 17–19).",
    "Partial decomposition: keep the base-case flow in the master before trying contingency flows (pp. 19, 23).",
    "Reuse one subproblem template per worker and change only the contingency-dependent rows (p. 14).",
    "Argue for integrated optimization with counts of exact optima that break a heuristic's premise (18 of 107; 28 of 107, p. 26).",

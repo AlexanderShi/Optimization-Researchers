@@ -193,7 +193,7 @@ Method 5 is promoted from the full texts (08 §4). Say–do counts are the disti
 **Evidence** ([full evidence](references/research/09-evidence-ledger.md#method-1)):
 - Stated: "Evaluating the success of a reformulation essentially lies in comparing how much it can be solved faster than the compact formulation." [S084 p. 25] (book, joint).
 - Practice: compact baselines kept and re-run, the decomposition's root bound set against the solver's after cuts [S051 pp. 5, 7, 10–11; S026 p. 7; S089 pp. 22, 28; S115 pp. 17, 22]; one practised probe (Variants).
-- Say–do: ✅ stated + practised for steps 1, 3, 5, 6 (full texts: 59 works); step 2 ✅ in the algorithmic papers, ⚠ skipped where the extended formulation is the field's state of the art [S085 p. 10] or branch-and-price only bounds a heuristic [S035 pp. 13–15]; ⚠ step 4 said from 2020 (Increment), not shown before his tailored studies [S089 pp. 30–31].
+- Say–do: ✅ stated + practised for steps 1, 3, 5, 6 (full texts: 59 works); step 2 ✅ in most of the algorithmic papers, ⚠ skipped where the extended formulation is the field's state of the art [S085 p. 10] or branch-and-price only bounds a heuristic [S035 pp. 13–15], and outside these two cases too, e.g. [S029 p. 12; S074 manuscript pp. 23–30; S076 pp. 27–31]; ⚠ step 4 said from 2020 (Increment), not shown before his tailored studies [S089 pp. 30–31].
 - Variants/corrections:
   - ⚠ Go reasons beyond a bound gain: a far smaller master, a symmetry removed, memory [S084 pp. 92–95; S075 p. 2]; a structured MIP pricing problem is decomposed again [S029 pp. 3–6; S115 p. 13].
   - ⚠ Probe the known structure next to detected alternatives: in the one practised probe the canonical planning-stage decomposition was the worst of 75 [S042 pp. 10, 12, 17–18].
@@ -212,7 +212,7 @@ Method 5 is promoted from the full texts (08 §4). Say–do counts are the disti
 
 **Applies to stage**: problem choice, idea generation, the build decision.
 
-**Different from standard practice**: column-generation papers usually write master and pricing directly and compare with other branch-and-price codes; the book and the group's algorithmic papers keep the compact model as yardstick [S084 p. 25; S089 pp. 22, 28], corrected from *he keeps*.
+**Different from standard practice**: column-generation papers usually write master and pricing directly and compare with other branch-and-price codes; the book and most of the group's algorithmic papers keep the compact model as yardstick [S084 p. 25; S089 pp. 22, 28], corrected from *he keeps*.
 
 **Limitations**: supplying the structure beats automatic detection (Yıldız, Boland, Savelsbergh 2022), so probe with the known structure [inferred], ⚠ next to detected alternatives (Variants).
 
@@ -460,7 +460,7 @@ Labels are identifiers, not a ranking; H2, H11 and H13 point to Method 5, Workfl
 
 1. **"He designed and wrote GCG."** The design is Gerald Gamrath's (first commit 2008-11-25); his commits are maintenance. The book: "Marco is the one with the vision who keeps it all together." (book p. 538, joint)
 2. **"The 2015 paper showed GCG beating CPLEX."** It used an own code with CPLEX 12.2 and hMETIS, not GCG; the automatic choice was fastest on about 8% of 39 instances; "our work is not intended to produce a competitive tool" [S015 preprint p. 27].
-3. **"A column-generation partisan."** He calls his view "personally biased" (TOP 2015); a 2021 paper reports limited efficacy of Benders cuts in pricing [S074 manuscript p. 2]; his 2024 slides call problem-specific cuts "indispensable".
+3. **"A column-generation partisan."** He calls his view "personally biased" (TOP 2015); a 2021 paper reports limited efficacy of Benders cuts in pricing on classical problems, against gains under temporal decompositions [S074 manuscript pp. 2, 28–30]; his 2024 slides call problem-specific cuts "indispensable".
 4. **"An ML-for-MIP researcher."** Two papers (CPAIOR 2017; DOI 10.1287/ijoc.2021.1117), no trace in GCG (searched 2026-11-08 [group]), none after 2022 among the cards, public scepticism in 2024 and 2026.
 5. **"An exact-optimization purist."** The self-declared "fan" of exact optimization advises first of all not to solve pricing exactly; the coil-coating project (Höhn, König, Möhring, Lübbecke) deployed a genetic algorithm certified on short-term FIFO instances (02 §4.4; [S035 pp. 16–17]), corrected from *his group deployed a certified genetic algorithm*. Method 5 resolves it.
 
