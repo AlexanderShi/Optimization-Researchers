@@ -11,7 +11,7 @@ type: lead
 > Every question framed by domain, sent to the team that settles it, signed off against the owner's current rule and answered in one voice — with you in the chair.
 
 <!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Honest Boundary*, before the first round. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over, which leaves out the protocol, the briefs and the checkpoints. If you can no longer see that last section, read this file again from its folder before the next step. Then restate in a few lines, from the summary you were given, the problem, who is seated, what the user has decided and what is still open, and let the user correct it before the discussion goes on. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
+> **Reading this skill.** Read to the last section, *Honest Boundary*, before the first round. When a conversation is compacted, only the opening part of a skill is carried over, without the later steps of the protocol, the checkpoints and the plan template. If you can no longer see that last section, read this file again from its folder before the next step. Then restate in a few lines, from the summary you were given, the problem, who is seated, what the user has decided and what is still open, and let the user correct it before the discussion goes on.
 <!-- reading-note:end -->
 
 ## Who leads, who answers

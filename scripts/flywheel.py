@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import hashlib
 import io
@@ -391,7 +392,6 @@ def pack(rnd: Round, phase: str) -> dict:
     """给两位评审各一份打乱顺序的清单。清单里没有版本信息，映射只能由 round.json 里的盐算出。"""
     jobs = rnd.jobs(phase)
     ran = commands_run([job["code"] for job in jobs])
-    packets = []
     for judge in (1, 2):
         groups = []
         for qid in dict.fromkeys(job["question"] for job in jobs):
@@ -404,9 +404,8 @@ def pack(rnd: Round, phase: str) -> dict:
                 for code in codes]})
         path = rnd.dir / "judge" / f"{phase}-j{judge}.json"
         write_json(path, groups)
-        packets.append(path.as_posix())
-    return {"stage": "judge", "phase": phase, "packets": packets, "verdicts": (rnd.dir / "verdicts").as_posix(),
-            "items": {job["code"]: [c["id"] for c in rnd.questions[job["question"]]["criteria"]] for job in jobs}}
+    (rnd.dir / "verdicts").mkdir(exist_ok=True)
+    return {"stage": "judge", "phase": phase, "codes": [job["code"] for job in jobs]}
 
 
 def workflow(rnd: Round, args: dict, why: str) -> int:
@@ -414,7 +413,7 @@ def workflow(rnd: Round, args: dict, why: str) -> int:
     write_json(rnd.dir / "args.json", args)
     print(f"下一步：{why}")
     print(f"  Workflow scriptPath: {(REPO / 'scripts/workflows/team-improve.js').as_posix()}")
-    print(f"  args: {(rnd.dir / 'args.json').as_posix()} 的内容，原样作为 JSON 传入")
+    print(f"  args: {json.dumps(args, ensure_ascii=False)}")
     print("  跑完再执行一次 step。")
     return 0
 
@@ -425,15 +424,18 @@ def due(rnd: Round, phase: str) -> int | None:
     waiting = [job for job in jobs if not rnd.answer(job).exists()]
     if waiting:
         rest = f"，之后还剩 {len(waiting) - BATCH} 份" if len(waiting) > BATCH else ""
+        for job in waiting:      # 题目从文件读，参数里只有路径：启动的人不用转抄题面
+            ask = rnd.dir / "ask" / f"{job['code']}.md"
+            ask.parent.mkdir(exist_ok=True)
+            ask.write_text(rnd.questions[job["question"]]["prompt"] + "\n", encoding="utf-8")
         return workflow(rnd, {"stage": "answer", "phase": phase, "jobs": [
-            {"code": job["code"], "out": rnd.answer(job).as_posix(), "prompt": rnd.questions[job["question"]]["prompt"],
-             "skill_file": None if job["arm"] == "none" else (rnd.dir / "arms" / job["arm"] / "SKILL.md").as_posix()}
+            {"code": job["code"], "skill": None if job["arm"] == "none" else f"arms/{job['arm']}/SKILL.md"}
             for job in waiting[:BATCH]]}, f"{phase} 阶段作答，这次 {len(waiting[:BATCH])} 份{rest}（这一阶段共 {len(jobs)} 份）")
     try:
         if rnd.verdicts(phase) is None:
             return workflow(rnd, pack(rnd, phase), f"{phase} 阶段盲评，两位评审加必要时的裁决人")
     except Disputed as dispute:
-        args = pack(rnd, phase) | {"disputes": (rnd.dir / "verdicts" / f"{phase}-disputes.json").as_posix()}
+        args = pack(rnd, phase) | {"disputed": True}
         return workflow(rnd, args, str(dispute))
     return None
 
@@ -513,9 +515,9 @@ def step(folder: Path) -> int:
         return waiting
     result = decision(rnd)
     if result is None and not rnd.role("target"):
-        return workflow(rnd, {"stage": "author", "fault": rnd.info["fault"], "folder": rnd.info["folder"],
-                              "examples": [rnd.questions[q]["prompt"] for q in rnd.role("dev")],
-                              "out": (rnd.dir / "sealed" / "targets.json").as_posix()},
+        (rnd.dir / "ask").mkdir(exist_ok=True)
+        (rnd.dir / "ask" / "examples.md").write_text("\n\n".join(rnd.questions[q]["prompt"] for q in rnd.role("dev")) + "\n", encoding="utf-8")
+        return workflow(rnd, {"stage": "author", "fault": rnd.info["fault"], "folder": rnd.info["folder"]},
                         "失误已重现。先由独立出题者写同一机理的目标题")
     if result is None:
         waiting = due(rnd, "probe")
@@ -533,8 +535,7 @@ def step(folder: Path) -> int:
                              "passed": all(merged[job["code"]]["criteria"].values()), "judges": [side[job["code"]] for side in sides],
                              "reply": rnd.answer(job).read_text(encoding="utf-8", errors="replace")}
                             for job in rnd.jobs("screen") if rnd.questions[job["question"]]["role"] == "dev"]})
-        return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": rnd.info["folder"], "base": rnd.info["base"],
-                              "brief": (dev / "brief.json").as_posix(), "declared": (dev / "changes.json").as_posix()},
+        return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": rnd.info["folder"], "base": rnd.info["base"]},
                         "失误已重现。修订一处（修订者只看开发题），提交后跑 candidate")
     if result is None:
         waiting = due(rnd, "first")
@@ -633,32 +634,36 @@ def close(folder: Path, note: str) -> int:
 
 def usage(save: bool) -> int:
     """只数次数，不打印会话内容。--save 把每条线索（会话文件和时间，不含原文）存到仓库之外。"""
-    names = {p.parent.name for p in [*REPO.glob("product/*/*/SKILL.md"), *REPO.glob("teams/*/SKILL.md")]}
-    folder = re.compile(r"[\\/]skills[\\/]+(" + "|".join(map(re.escape, sorted(names))) + r")[\\/]+SKILL\.md")
-    solver = re.compile(r"\b(?:LP|MILP|MIP|NLP|MINLP|DFO|simplex|barrier|presolve|branch|KKT|solver)\b|求解器|单纯形|内点|优化模型", re.I)
-    seen, used, missed, records = set(), Counter(), Counter(), []
-    roots = [(Path.home() / ".claude" / "projects", "*/*.jsonl"), (Path.home() / ".codex" / "sessions", "**/*.jsonl")]
-    for root, pattern in roots:
-        for path in root.glob(pattern):
-            if path.name in seen:
-                continue
-            seen.add(path.name)
-            text = path.read_text(encoding="utf-8", errors="replace")
-            cwd = re.search(r'"cwd"\s*:\s*"([^"]+)"', text)
-            cwd = re.sub(r"[\\/]+", "/", cwd[1]) if cwd else ""
-            # 建库、评测和脚本起的会话不算使用。
-            if "Optimization-Researchers" in cwd or "/Temp/" in cwd or '"source":"exec"' in text[:4000]:
-                continue
-            hits = {m[1] for m in folder.finditer(text)} | {
-                m[1] for m in re.finditer(r'"name":"Skill","input":\{"skill":"([\w-]+)"', text) if m[1] in names}
-            if hits:
-                used.update(hits)
-            elif len(solver.findall(text[:400_000])) > 40:
-                missed[Path(cwd).name] += 1
-            else:
-                continue
-            records.append({"file": path.as_posix(), "project": cwd, "skills": sorted(hits),
-                            "kind": "used" if hits else "missed", "modified": dt.datetime.fromtimestamp(path.stat().st_mtime).isoformat(timespec="minutes")})
+    names = sorted({p.parent.name for p in [*REPO.glob("product/*/*/SKILL.md"), *REPO.glob("teams/*/SKILL.md")]})
+    either = "|".join(map(re.escape, names)).encode()
+    touched = re.compile(rb"skills[\\/]+(" + either + rb")[\\/]+SKILL\.md|\"name\":\"Skill\",\"input\":\{\"skill\":\"(" + either + rb")\"")
+    solver = re.compile("simplex|barrier|presolve|branch-and|KKT|solver|MILP|求解器|单纯形|内点法|优化模型".encode(), re.I)
+    folder = re.compile(rb'"cwd"\s*:\s*"([^"]+)"')
+
+    def scan(path: Path):
+        with path.open("rb") as file:
+            head = file.read(100_000)
+            found = folder.search(head)
+            cwd = re.sub(r"[\\/]+", "/", found[1].decode("utf-8", "replace")) if found else ""
+            # 建库、评测和脚本起的会话不算使用，读到文件头就够了。
+            if not cwd or "Optimization-Researchers" in cwd or "/Temp/" in cwd or b'"source":"exec"' in head or b'"subagent"' in head[:4000]:
+                return None
+            text = head + file.read()
+        about = text.count(b"Optimization-Researchers")      # 从上级目录启动的建库会话：全程都在说这个仓库
+        if about > 20 and about * 200_000 > len(text):
+            return None
+        hits = sorted({(m[1] or m[2]).decode() for m in touched.finditer(text)})
+        if hits or len(solver.findall(text[:400_000])) > 40:
+            return {"file": path.as_posix(), "project": cwd, "skills": hits, "kind": "used" if hits else "missed",
+                    "modified": dt.datetime.fromtimestamp(path.stat().st_mtime).isoformat(timespec="minutes")}
+        return None
+
+    # D 盘的项目目录是 C 盘的联接，同一个会话文件会出现两次：按文件名去重。
+    paths = {p.name: p for p in [*(Path.home() / ".claude/projects").glob("*/*.jsonl"), *(Path.home() / ".codex/sessions").rglob("*.jsonl")]}
+    with ThreadPoolExecutor(8) as pool:
+        records = [r for r in pool.map(scan, paths.values()) if r]
+    used = Counter(name for r in records for name in r["skills"])
+    missed = Counter(Path(r["project"]).name for r in records if r["kind"] == "missed")
     print("用过的 skill：" + ("，".join(f"{n} {c}" for n, c in used.most_common()) or "没有找到"))
     print("谈的是求解器或优化模型、但没有用任何 skill 的会话：" + ("，".join(f"{n} {c}" for n, c in missed.most_common(12)) or "没有"))
     if save:

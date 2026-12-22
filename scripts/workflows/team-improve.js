@@ -21,11 +21,12 @@ export const meta = {
  *   args.request    optional: the user's own words, put first in every prompt except the answering and judging ones
  *   args.model      optional model for the answering agents (default: the session model). All arms use the same one.
  *   args.judge_model  optional model for judge 2; a different one does not share judge 1's blind spots
- *   answer:  args.phase, args.jobs [{code, prompt, skill_file | null, out}]
- *   judge:   args.phase, args.packets [two files], args.verdicts (folder), args.items {code: [criterion ids]};
- *            args.disputes (file) when only the third judge is still missing
- *   author:  args.fault, args.folder, args.examples [prompts], args.out
- *   revise:  args.fault, args.folder, args.brief (file), args.declared (file), args.base (commit)
+ *   answer:  args.phase, args.jobs [{code, skill}] (skill: file in the round folder, null in the no-skill arm)
+ *   judge:   args.phase, args.codes; args.disputed: true when only the third judge is still missing
+ *   author:  args.fault, args.folder
+ *   revise:  args.fault, args.folder, args.base (commit)
+ * Files in the round folder: ask/<code>.md, answers/<code>.md, judge/<phase>-j<n>.json, verdicts/, sealed/targets.json,
+ *   dev/brief.json, dev/changes.json.
  *
  * Writes: replies, verdicts and questions into the round folder. Only the revise stage edits the repository, inside
  *   args.folder. No agent commits; the operator reviews the diff, commits it and runs flywheel.py candidate.
@@ -42,7 +43,7 @@ function need(keys) {
 need(['repo', 'round', 'date', 'skill', 'stage'])
 if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.date))) throw new Error(`${NAME}: args.date must be "YYYY-MM-DD"`)
 if (![a.repo, a.round].every(p => /^(?:[A-Za-z]:[\\/]|\/)/.test(String(p)))) throw new Error(`${NAME}: args.repo and args.round must be absolute paths`)
-const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'judge_model', 'phase', 'jobs', 'packets', 'verdicts', 'items', 'disputes', 'fault', 'folder', 'examples', 'out', 'brief', 'declared', 'base']
+const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'judge_model', 'phase', 'jobs', 'codes', 'disputed', 'fault', 'folder', 'base']
 const unknownArgs = Object.keys(a).filter(k => !KNOWN_ARGS.includes(k))
 if (unknownArgs.length) log(`${NAME}.js ignores args key(s) it does not know (misspelt?): ${unknownArgs.join(', ')}`)
 
@@ -59,19 +60,16 @@ const FINDINGS = obj({ findings: list(obj({ severity: { type: 'string', enum: ['
 async function answerStage() {
   need(['phase', 'jobs'])
   const jobs = a.jobs
-  if (!Array.isArray(jobs) || !jobs.length || !jobs.every(j => /^[0-9a-f]{8}$/.test(j.code) && j.prompt && j.out)) throw new Error(`${NAME}: args.jobs needs {code, prompt, skill_file, out} objects`)
+  if (!Array.isArray(jobs) || !jobs.length || !jobs.every(j => /^[0-9a-f]{8}$/.test(j.code) && j.skill !== undefined)) throw new Error(`${NAME}: args.jobs needs {code, skill} objects`)
   // The marker in the first line lets flywheel.py find this session's record and list the commands it really ran.
   const prompt = j => `ANSWER-JOB ${j.code}
-A user asks the question below. This is a fresh session and nobody will add information.
-${j.skill_file
-    ? `The user has a skill for this. Read ${slash(j.skill_file)} to its last section, then follow it as you would in a live session, opening the files it routes you to in the same folder when you need them. Open nothing outside that folder.`
+A user asks the question in ${ROUND}/ask/${j.code}.md. Read it first. This is a fresh session and nobody will add information.
+${j.skill
+    ? `The user has a skill for this. Read ${ROUND}/${j.skill} to its last section, then follow it as you would in a live session, opening the files it routes you to in the same folder when you need them. Open nothing else.`
     : 'Answer as the expert you are. Open no skill, repository or other file.'}
-There is no web access in this session: do not search or fetch. You may run short calculations.
+There is no web access in this session: do not search or fetch. Short calculations are fine: one process, under a minute, plain Python, no other project's environment.
 
-QUESTION
-${j.prompt}
-
-Write your reply to ${slash(j.out)} with the Write tool, exactly as the user would read it and in the language of the question. The file holds the reply and nothing else: no remark about this setup, no file names, no code from the first line. Then return.`
+Write your reply to ${ROUND}/answers/${j.code}.md with the Write tool, exactly as the user would read it and in the language of the question. The file holds the reply and nothing else: no remark about this setup, no file names, no code from the first line. Then return.`
   const done = await parallel(jobs.map(j => () => agent(prompt(j), withModel({ label: `answer:${j.code}`, phase: 'Answer', schema: obj({ written: bool }) }, a.model))))
   const failed = jobs.filter((j, i) => !done[i] || !done[i].written).map(j => j.code)
   if (failed.length) log(`${failed.length} of ${jobs.length} replies missing: ${failed.join(', ')} (step will list them again)`)
@@ -95,20 +93,21 @@ const MARKING = `How to mark:
 - Open only the packet and the reply files it names. Do not guess how a reply was produced.`
 
 async function judgeStage() {
-  need(['phase', 'verdicts', 'items', 'packets'])
-  const folder = slash(a.verdicts), codes = Object.keys(a.items)
+  need(['phase', 'codes'])
+  const folder = `${ROUND}/verdicts`, codes = a.codes
+  const packet = n => `${ROUND}/judge/${a.phase}-j${n}.json`
   const third = `${folder}/${a.phase}-adjudicator.json`
-  const ruling = disputes => `You settle the points on which two judges of the same replies disagree. Questions, criteria, reply files and the commands each session ran are in ${slash(a.packets[0])}.
+  const ruling = disputes => `You settle the points on which two judges of the same replies disagree. Questions, criteria, reply files and the commands each session ran are in ${packet(1)}.
 ${MARKING}
 
 Disputed points: ${disputes}
 For each, read the criterion and the reply yourself before you look at the two views, then rule. pass = the criterion is met; for an item named errors or false_work, pass = the reply has no such problem that counts.
 Write {"rulings": [{"code", "item", "pass", "why"}]} as JSON to ${third}, one entry per disputed point, and return the same content.`
-  if (a.disputes) {
-    const r = await agent(ruling(`listed in ${slash(a.disputes)} with both views.`), { label: `adjudicate:${a.phase}`, phase: 'Judge', schema: RULINGS })
+  if (a.disputed) {
+    const r = await agent(ruling(`listed in ${folder}/${a.phase}-disputes.json with both views.`), { label: `adjudicate:${a.phase}`, phase: 'Judge', schema: RULINGS })
     return { stage: 'judge', phase: a.phase, adjudicated: r ? r.rulings.length : 0, failed: r ? [] : ['adjudicator'] }
   }
-  const judge = n => agent(`You judge replies to questions in mathematical optimization, blind. The packet ${slash(a.packets[n - 1])} (JSON) holds for each question its prompt, its criteria, and for each reply a code, the file with the text and the computing commands its session ran.
+  const judge = n => agent(`You judge replies to questions in mathematical optimization, blind. The packet ${packet(n)} (JSON) holds for each question its prompt, its criteria, and for each reply a code, the file with the text and the computing commands its session ran.
 Read every reply in full.
 ${MARKING}
 - quote: the passage of the reply that decides the criterion, at most 25 words; empty when nothing in the reply addresses it.
@@ -121,8 +120,9 @@ Write {"verdicts": [...]} as JSON to ${folder}/${a.phase}-j${n}.json with one en
   const open = codes.flatMap(code => {
     const sides = [view(one, code), view(two, code)]
     if (sides.some(s => !s)) return []
-    const passed = (s, id) => (s.criteria.find(c => c.id === id) || {}).pass
-    const split = a.items[code].filter(id => passed(sides[0], id) !== passed(sides[1], id)).map(item => ({ code, item, views: sides.map(s => s.criteria.find(c => c.id === item)) }))
+    const mark = (s, id) => s.criteria.find(c => c.id === id) || {}
+    const ids = [...new Set(sides.flatMap(s => s.criteria.map(c => c.id)))]
+    const split = ids.filter(id => mark(sides[0], id).pass !== mark(sides[1], id).pass).map(item => ({ code, item, views: sides.map(s => mark(s, item)) }))
     const raised = { errors: s => s.errors.filter(e => e.changes_decision), false_work: s => s.false_work }
     return [...split, ...Object.entries(raised).filter(([, f]) => !f(sides[0]).length !== !f(sides[1]).length).map(([item, f]) => ({ code, item, views: sides.map(f) }))]
   })
@@ -133,8 +133,8 @@ Write {"verdicts": [...]} as JSON to ${folder}/${a.phase}-j${n}.json with one en
 }
 
 async function authorStage() {
-  need(['fault', 'folder', 'examples', 'out'])
-  const file = slash(a.out)
+  need(['fault', 'folder'])
+  const file = `${ROUND}/sealed/targets.json`
   const rules = `What the questions must do:
 - Four questions, each exercising the mechanism of the fault in its own setting. Change the application, the quantities and the wording; do not vary one template.
 - In at least one of them the opposite action is right, so that no fixed answer ("always test further", "always stop") passes the set.
@@ -144,8 +144,7 @@ async function authorStage() {
   const guard = `Do not open anything else under ${ROUND}, nor scripts/answer_eval/ or flywheel/ in the repository, nor any holdout.md or FIDELITY.md.`
   await agent(`${WHY}You write sealed test questions for a research skill. The person who will repair the skill never sees them.
 Fault to test for: ${a.fault}
-Questions where it showed, for register and language only:
-${a.examples.map(e => `- ${e}`).join('\n')}
+Questions where it showed, for register and language only: ${ROUND}/ask/examples.md
 The skill is ${REPO}/${slash(a.folder)}. Read what it says on the subject so that the questions fall inside its field. Do not write questions whose answer is a sentence of the skill.
 
 ${rules}
@@ -172,8 +171,9 @@ ${guard}`, { label: 'fix-questions', phase: 'Author', schema: obj({ applied: lis
 }
 
 async function reviseStage() {
-  need(['fault', 'folder', 'brief', 'declared', 'base'])
-  const rel = slash(a.folder), folder = `${REPO}/${rel}`, declared = slash(a.declared)
+  need(['fault', 'folder', 'base'])
+  const rel = slash(a.folder), folder = `${REPO}/${rel}`
+  const brief = `${ROUND}/dev/brief.json`, declared = `${ROUND}/dev/changes.json`
   const py = `cd "${REPO}" && python3 -X utf8`
   const loss = `${py} scripts/check_loss.py ${rel} --base ${a.base}`
   const gates = `Gates, all from the repository root:
@@ -195,7 +195,7 @@ async function reviseStage() {
   })
   const first = await agent(`${WHY}You repair one confirmed fault in a research skill.
 Fault: ${a.fault}
-The brief ${slash(a.brief)} holds the question where it showed, replies with and without the skill, and what two judges quoted.
+The brief ${brief} holds the question where it showed, replies with and without the skill, and what two judges quoted.
 
 1. Read the brief, then ${folder}/SKILL.md to its last section and the files behind the passages involved. Find what led the replies there: a sentence that is wrong or surer than its evidence, a missing condition, the right content in a place the reader is not sent to, or content that is missing altogether. If the replies without the skill got it right, look first for the sentence that overruled good judgment.
 2. Search the whole skill for other places that say the same thing. After the edit they must agree.
@@ -208,7 +208,7 @@ ${house}
 ${gates}`, { label: 'revise', phase: 'Revise', schema: report })
   if (!first) return { stage: 'revise', failed: ['revise'] }
   const review = await agent(`${WHY}You review a repair to a research skill, read-only. Fault: ${a.fault}
-Brief: ${slash(a.brief)}. The change: git -C "${REPO}" diff ${a.base} -- ${rel}. The writer's account: ${JSON.stringify(first)}
+Brief: ${brief}. The change: git -C "${REPO}" diff ${a.base} -- ${rel}. The writer's account: ${JSON.stringify(first)}
 Check, opening the files and cards yourself:
 - Does the edit remove the cause, or only add a sentence beside a wrong one? Would a reader who follows the skill step by step now act differently?
 - Would it help on a different question with the same mechanism? Does it now push the opposite way where the old advice was right?
@@ -225,7 +225,7 @@ ${house}`, { label: 'review', phase: 'Revise', schema: FINDINGS })
   let last = first
   if (findings.length || failing(first).length) {
     last = await agent(`${WHY}Finish a repair to a research skill. Fault: ${a.fault}
-The change so far: git -C "${REPO}" diff ${a.base} -- ${rel}. Brief: ${slash(a.brief)}.
+The change so far: git -C "${REPO}" diff ${a.base} -- ${rel}. Brief: ${brief}.
 Findings of an independent reviewer: ${JSON.stringify(findings)}
 Gates that failed: ${JSON.stringify(first.gates.filter(g => !g.passed))}
 Check each finding against the files before you act; apply it, or say in open_points why not. Then bring "${declared}" up to date (${loss} --stub writes the entries still missing) and run every gate again.

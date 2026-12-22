@@ -20,6 +20,7 @@
 
 - **只想问一位专家**，可以直接说「用 Powell 的方法评审我的黑盒实验」。用下方命令查专长和文件位置。
 - **需要语料 ID**，点名 [dfo-team](teams/dfo-team/SKILL.md) 或 [nlp-team](teams/nlp-team/SKILL.md)。只说「DFO Team」或「NLP Team」会先确认主持方式。这里的 NLP 指非线性规划。
+- **要让技能继续变好**，说「转一圈飞轮」，或看[技能飞轮](flywheel/README.md)。
 - **要新增或维护技能**，从 [RUNBOOK.md](RUNBOOK.md) 开始。封闭语料走 [DISTILL.md](DISTILL.md)，研究者和圆桌走 [TEAM-KIT.md](TEAM-KIT.md)。
 
 在仓库根目录运行。先找技能，再按需查看目录、章节或打包范围。只有加了 `--out` 才会写入新目录。
@@ -63,6 +64,7 @@ standards/
   researcher-extraction.md 研究者档案提炼标准（nuwa 三重验证适配版）
   skill-template.md       团队 skill 的输出模板
   distill-gates.md        质量门 G1–G7 的机械部分（distill_check.py）与 G7 声明抽审协议（distill_audit.py）
+flywheel/                 技能飞轮：问题队列 queue.json、题库登记 cases.json、一圈怎么走（README.md）
 teams/
   dfo-team/               DFO Team 语料（00-charter … 05-failure-modes、researchers/）
     SKILL.md              由这份语料蒸馏出的团队级 skill（带语料 ID；复制到 ~/.claude/skills/dfo-team/）
@@ -73,7 +75,7 @@ TEAM-KIT.md               逐人研究者 skill 流水线（team-kit）入口
 references/               team-kit 文档与模板：playbook、研究提炼框架、研究 skill 模板、
                           team-templates/；nuwa-SKILL.md 为冻结的 nuwa 根 skill 副本
 scripts/                  team-kit 脚本：发表全表、全文、读卡、台账、团队状态；workflows/ 为 T1–T4；
-                          本仓库新增 check_citations.py（引用闭包）、audit_claims.py（声明抽审，协议 references/claim-audit.md）；
+                          本仓库新增 flywheel.py（飞轮）、check_loss.py（改动丢了什么）、check_citations.py（引用闭包）、audit_claims.py（声明抽审，协议 references/claim-audit.md）；
                           语料线的 distill_check.py（lint + G1–G6 + 版本戳）、distill_audit.py（G7 抽审，协议 standards/distill-gates.md）
 product/                  team-kit 产物：逐人研究者 skill、各队圆桌和理事会（七个目录，见 product/README.md）
 .agents/skills/

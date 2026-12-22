@@ -11,10 +11,6 @@ researched: 2026-12-12
 
 > "avoid situations where you can reliably beat PDHG by simply not using PDHG" (Rothberg, *Concurrent Crossover for PDHG*, arXiv:2510.24429, 2025, p. 8, on why he built a declared-biased test set)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## Parts Map
 
 This file is the operating core: rules, routing, method procedures, workflows and limits. What he built and measured is kept once, in full, in one file per solver component. Read this whole file. Before you state a number, a setup, a failure or a result of his, open the component file it belongs to and take it from there, with its instance set and conditions. Paths start in the folder containing this SKILL.md. Follow the Closed files rules in How to Use.

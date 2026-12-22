@@ -11,10 +11,6 @@ researched: 2026-09-28
 
 > "You often look at the numbers and think, why can't I take SQP steps? Why am I having to throw this stuff away when it's obviously working well?" (Fletcher, interviewed by S. Leyffer, *Optima* 99, Dec 2015, p. 4)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Historical lens.** Roger Fletcher (1939–2016) went missing on a hill walk on 5 June 2016. This skill reflects his work up to his death (his last paper appeared posthumously in 2017). Others' work (the Gould–Toint funnel, online 2008; Curtis and Guo's LMSD extensions, from 2015; the Uno solver, 2024) drew no comment from him that we found; the skill cannot say what he thought of them.

@@ -3,7 +3,7 @@ name: optimization-researchers
 description: |
   在 Optimization-Researchers 仓库内查找、选用、打包或维护优化研究技能。已点名专家、团队或圆桌时直接交给相应入口。
   触发：「查找优化技能」「打包研究团队」「蒸馏 X 加入 DFO team / NLP team」「加研究者」「加成员」「搭一个新团队」「重跑蒸馏」「更新语料」
-  「重新蒸馏 skill」「强化 / 加强 X 的蒸馏」「加上 X 的演讲 / talks」「强化蒸馏技能」「质量门」「抽审」「研究者 skill」「圆桌」。
+  「转一圈飞轮」「改进这些 skill」「重新蒸馏 skill」「强化 / 加强 X 的蒸馏」「加上 X 的演讲 / talks」「强化蒸馏技能」「质量门」「抽审」「研究者 skill」「圆桌」。
 ---
 
 # Optimization Researchers
@@ -26,4 +26,4 @@ NLP 指非线性规划。MILP 分解、精确求解与基准论文找 `milp-roun
 
 ## 维护技能库
 
-加成员、重跑蒸馏、更新语料、修改回答标准或检查质量门时，先读[维护与蒸馏](references/maintenance.md)，再按产物进入 DISTILL.md 或 TEAM-KIT.md。仅在调整长技能时另读[分文件规则](../../../references/skill-layout.md)。使用已有技能无需启动蒸馏。
+要让已有技能继续变好，走[技能飞轮](../../../flywheel/README.md)。加成员、重跑蒸馏、更新语料、修改回答标准或检查质量门时，先读[维护与蒸馏](references/maintenance.md)，再按产物进入 DISTILL.md 或 TEAM-KIT.md。仅在调整长技能时另读[分文件规则](../../../references/skill-layout.md)。使用已有技能无需启动蒸馏。

@@ -11,10 +11,6 @@ researched: 2026-09-28
 
 > "We discuss the reasons for which implementations of SQP often continue to exhibit good local convergence behavior even when the assumptions commonly made in the analysis are violated." — Wright, "Modifying SQP for Degenerate Problems", *SIAM J. Optim.* 13 (2002), abstract, https://doi.org/10.1137/S1052623498333731
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence):

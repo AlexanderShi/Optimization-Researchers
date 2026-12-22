@@ -10,8 +10,8 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
   主 checkout 可能停在别的长期分支上（例如暂停中的 `minlp-team`），不要在它上面切分支。
   做完 fast-forward 合入 `main`；是否推送 GitHub 由用户决定。
 - 两个任务都改团队层文件（圆桌、README、DEEP-READING）时，后合入的要先 merge main 再重做 T3.8。
-- worktree 里 `core.autocrlf=true` 把脚本检出成 CRLF，Workflow 工具拒绝 CRLF 的 `scripts/workflows/team-*.js`：
-  本地转成 LF，**不要提交**这个改动。
+- Workflow 工具拒绝 CRLF 的 `scripts/workflows/team-*.js`。根目录的 `.gitattributes` 让 `*.js`、`*.mjs`、`*.sh` 始终检出成 LF
+  （2026-12-21）。更早检出的 worktree 合入后删掉这几个文件再 `git checkout -- scripts` 一次。
 - 删除 worktree 前，把 git 忽略的 `product/**/references/sources/papers/*.pdf` 与 `txt/` 复制回主 checkout 的同一路径
   （新容器里 `team_check.py` 的摘录核对要用）。Windows 删 worktree 可能剩一个空的锁定目录，手工删即可。
 - 提交信息**不带任何 Claude 署名 / `Co-Authored-By` 行**（仓库规则；2026-10-23 已为此重写全部历史）。
@@ -76,10 +76,19 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
   Answer Standard 一节，并在研究者 skill 的三处旧条款后补位置说明）；`team_check.py` 的 `answer-std` 一项核对。
   要改回答的写法只改 `references/answer-standard.md` 再 `--apply`，不要逐个改 SKILL.md；改完用同一批题对新旧版本
   各答一遍再盲评（`teams/DISTILLATION_LOG.md` 2026-11-14「回答标准」一条的做法），写法好不好只有读回答才看得出来。
-- SKILL.md 的字数用 `python3 -X utf8 scripts/answer_standard.py --words <SKILL.md 或目录>` 的第一列，扣除 Answer Standard。
+- **给成员加内容之前先腾位置，改完查丢失。** `skill_layout.py ensure --member <成员目录> --reserve <预计增加的词数>` 在快写满时自动原样搬动
+  或分页；它按 git HEAD 逐字节核对，所以先提交再跑，搬动单独成一个提交。改完跑 `check_loss.py <成员目录>`（默认对比 HEAD）：
+  每处消失、变弱、降到研究笔记里或改了数字的内容都要写理由和出处，`--stub` 生成待填的清单。其他闸门查不出普通句子被删
+  （2026-12-21 植入 49 处删改，它报 47 处）。
+- 对话被自动压缩后，每个用过的 skill 只带回开头一段（2026-11 的真实记录里是 20,000 个字符）。圆桌和 lead 的续读提示由
+  `answer_standard.py --apply` 写在第一个二级标题之前；维护注释放文件末尾，不要占用开头。
+- SKILL.md 的字数用 `python3 -X utf8 scripts/answer_standard.py --words <SKILL.md 或目录>` 的第一列，扣除 Answer Standard 和续读提示。
   T3.6 的 11,500 词和 T4 的增长 400 词用于指导核心的内容分配。`skill_layout.py status --member <成员目录>` 默认在核心超过
   13,000 预算词时报 FULL，按[布局说明](references/skill-layout.md)原样搬动或分页，保留全部有据内容。
   默认跳过 T3.7。用户明确要求搬证据入账本时才传 `move_to_ledger: true` 和 `request` 原话，两份快照用 `--verbatim` 核对。
+
+- 改一个已经在用的 skill，从[技能飞轮](flywheel/README.md)的队列开始：先让失误在新回答里重现，再改，再按事先写好的规则盲测。评审预测
+  的问题、读着不顺眼的句子都不算失误（2026-11-30 的 LP 圆桌：预测的错误四道题一次没出现）。
 
 ## 5. 语料流水线（DISTILL.md）
 

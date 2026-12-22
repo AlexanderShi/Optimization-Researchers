@@ -11,10 +11,6 @@ researched: 2026-11-19
 
 > "my first buzzword is uh structure detection. And by that I basically mean insider information." — inaugural lecture "Just relax, Or: How I'm bad at my own algorithmic advice.", Imperial College London, 13 Mar 2023, [09:41] (YouTube auto-captions, ASR) [02 L1.4]
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence): problem choice; relaxation and formulation design for nonconvex MINLP / MIQCQP (structure detection, edge-concave and piecewise relaxations, formulations between big-M and the hull); optimisation over trained models and the global acquisition step of Bayesian optimisation (BO); experiment design; judging results and solver defaults; release and reviews.

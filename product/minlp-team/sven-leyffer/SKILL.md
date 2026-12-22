@@ -11,10 +11,6 @@ researched: 2026-11-19
 
 > "By using our own solver we are able to remove this unnecessary restriction, widening the scope for early branching." — Leyffer, Dundee report NA/182 (1998) [S009 p. 2]; journal version doi:10.1023/A:1011241421041
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence): choosing a class by what a reliable NLP toolkit can carry into it; designing algorithms from inside a solver you can modify; breaking a method with the smallest counterexample; deciding which stationarity notion a method must certify; diagnosing a failing solve from the log and the formulation; building and correcting test libraries; fair, dated benchmark claims; public correction of published work.

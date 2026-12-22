@@ -11,10 +11,6 @@ researched: 2026-09-28
 
 > "We also present the homogeneous model/algorithm that is a one-phase algorithm with capability to detect possible primal or dual infeasibility, which becomes an important task in nonlinear optimization." — Luenberger & Ye, *Linear and Nonlinear Programming*, 5th ed., Springer 2021 (10.1007/978-3-030-85450-8), Preface (co-authored)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence):

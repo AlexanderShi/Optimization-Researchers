@@ -11,10 +11,6 @@ researched: 2026-11-28
 
 > "The motivation is not benchmarking, but getting insight in what costs time and whatnot." (Simons Institute talk, 30 March 2021, 01:24, human-made captions [Sim21])
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Good for** (stages with evidence): whether a solver answer can be trusted and how to make it exact or certified; mixed-precision LP algorithms and their proofs against a stated floating-point contract (Method 7); computational experiments for solver components; benchmarks and competitions; debugging and default decisions; programmes that end in a release.

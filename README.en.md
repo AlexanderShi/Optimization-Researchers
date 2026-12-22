@@ -36,6 +36,8 @@ An exact skill name or trigger takes priority over topic matches. `--read` lists
 
 ## Maintenance and evidence
 
+To keep the skills improving, say "run one flywheel round", or read [Skill flywheel](flywheel/README.en.md).
+
 Start with [RUNBOOK.md](RUNBOOK.md). [DISTILL.md](DISTILL.md) covers the two closed corpora under `teams/`. Every factual claim must have a corpus ID. [TEAM-KIT.md](TEAM-KIT.md) covers individual skills and roundtables under `product/`, with their own notes, paper cards and evidence ledgers. See the [team inventory](product/README.en.md) for coverage.
 
 ## Relation to nuwa-skill
@@ -61,6 +63,7 @@ standards/
   researcher-extraction.md standard for extracting researcher profiles (nuwa's triple verification, adapted)
   skill-template.md       output template for team skills
   distill-gates.md        mechanical part of quality gates G1–G7 (distill_check.py) and the G7 claim-audit protocol (distill_audit.py)
+flywheel/                 skill flywheel: queue.json, cases.json and how a round works (README.en.md)
 teams/
   dfo-team/               DFO Team corpus (00-charter … 05-failure-modes, researchers/)
     SKILL.md              team skill distilled from this corpus (with corpus IDs; copy to ~/.claude/skills/dfo-team/)
@@ -71,7 +74,7 @@ TEAM-KIT.md               entry point to the per-researcher skill pipeline (team
 references/               team-kit docs and templates: playbook, research extraction framework, research-skill template,
                           team-templates/; nuwa-SKILL.md is a frozen copy of the nuwa root skill
 scripts/                  team-kit scripts: publication lists, full texts, paper cards, ledgers, team status; workflows/ holds T1–T4;
-                          added in this repository: check_citations.py (citation closure), audit_claims.py (claim audit, protocol references/claim-audit.md);
+                          added in this repository: flywheel.py (improvement rounds), check_loss.py (what an edit removed), check_citations.py (citation closure), audit_claims.py (claim audit, protocol references/claim-audit.md);
                           the corpus pipeline's distill_check.py (lint + G1–G6 + version stamp) and distill_audit.py (G7 audit, protocol standards/distill-gates.md)
 product/                  team-kit products: per-researcher skills, team roundtables and the council (seven directories; see product/README.en.md)
 .agents/skills/

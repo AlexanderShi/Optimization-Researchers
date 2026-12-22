@@ -11,10 +11,6 @@ researched: 2026-10-10
 
 > "While expressing a problem as a COP or CPP does not resolve the difficulty of the problem, it does allow one to "package" the difficulty completely inside the convex cones of copositive and/or completely positive matrices." (Burer, "On the copositive representation of binary and continuous nonconvex quadratic programs", *Math. Program.* 120:479–495, 2009, DOI 10.1007/s10107-008-0223-z, p. 480)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence): problem choice for nonconvex QP/QCQP/MIQCQP relaxation research (A); relaxation and cut design in the lifted space (x, X = xxᵀ): SDP, DNN, CP, SOC-RLT, Kronecker, slight lifts (B); experiment design for tightness claims (C); judging and certifying results (D); writing, release and correction (E).

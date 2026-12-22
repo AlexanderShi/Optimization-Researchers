@@ -100,7 +100,7 @@ dry() {  # label, workflow, args (file or inline JSON), answers file
   rc=$?
   if [ $rc -eq 0 ]; then ok "$1 ($(grep -m1 '^agents' <<<"$out" | sed 's/  */ /g'))"; else bad "$1 (exit $rc)"; grep -E '^  - |✗' <<<"$out" | head -5; fi
 }
-for w in $WF; do
+for w in $WF improve; do   # improve builds no team: its arguments come from flywheel.py, so part 2 leaves it out
   dry "team-$w" "$w" "scripts/workflows/examples/team-$w.args.json" "scripts/workflows/examples/team-$w.answers.json"
 done
 
@@ -166,6 +166,15 @@ else bad "team-tighten: opt-in, scope or lossless gate regression"; fi
 if python3 -X utf8 -m unittest discover -s tests -p 'test_ledger_move.py'; then
   ok "ledger moves preserve original lines, multiplicity, existing ledger and pointers"
 else bad "ledger move regression"; fi
+if node scripts/workflows/examples/layout-gates.mjs > /dev/null; then ok "T3.6 and T4 deliver a member only with its size, layout and loss gates settled"
+else bad "layout-gates.mjs: T3.6 or T4 gate handling"; fi
+# The two suites are independent: the loss gate on seeded edits, and whole flywheel rounds with invented verdicts.
+python3 -X utf8 -m unittest discover -s tests -p 'test_check_loss.py' > "$TMP/loss.txt" 2>&1 & loss_pid=$!
+python3 -X utf8 -m unittest discover -s tests -p 'test_flywheel.py' > "$TMP/flywheel.txt" 2>&1 & wheel_pid=$!
+if wait $loss_pid; then ok "check_loss.py reports seeded losses, accepts moves and refuses length as a reason; ensure moves a full member"
+else bad "check_loss.py or skill_layout.py ensure"; tail -15 "$TMP/loss.txt"; fi
+if wait $wheel_pid; then ok "flywheel.py: rounds stop, decide and archive as the rule says, and step's arguments launch team-improve.js"
+else bad "flywheel.py"; tail -15 "$TMP/flywheel.txt"; fi
 dry "team-layer deep_tier false" layer "$(python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));d["deep_tier"]=False;print(json.dumps(d))' scripts/workflows/examples/team-layer.args.json)" scripts/workflows/examples/team-layer.answers.json
 for w in synthesize increment; do
   for f in review fix; do

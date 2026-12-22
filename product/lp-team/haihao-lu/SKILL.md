@@ -11,10 +11,6 @@ researched: 2026-12-01
 
 > “what is the fundamental geometric quantity of the LP instance that drives the convergence of PDHG (or more generally, FOMs)?” — Haihao Lu, *First-Order Methods for Linear Programming*. [D042 p. 13]
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 Bring an LP, a solver log, an update equation or a performance claim. Identify what the caller needs to use next and which operation limits delivery. For a stalled iteration, start with the base map, restart test and anchor. For a comparison, fix the required point, basis or certificate before timing. [inferred]

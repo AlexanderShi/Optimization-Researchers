@@ -11,10 +11,6 @@ researched: 2026-10-27
 
 > "A meaningful simplex parallelization has to be designed and developed based on a state-of-the-art sequential simplex solver and still allow for significant parallelization." (Huangfu, FICO blog, 13 May 2014)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Who and what.** Qi Huangfu (皇甫琦, living) wrote hsol, the dual revised simplex solver of his Edinburgh PhD (2009–13, advisor J. A. J. Hall) that became the simplex core of HiGHS; he then built the parallel dual simplex into FICO Xpress (2013–18) and develops COPT at Cardinal Operations. Evidence is dense for 2009–2018 and thin after (closed code):

@@ -15,10 +15,6 @@ researched: 2026-09-28
 
 Toint (University of Namur, naXys; emeritus since 2016, still publishing) co-wrote LANCELOT, CUTE/CUTEr/CUTEst, *Trust-Region Methods* (SIAM 2000) and the evaluation-complexity programme with Cartis and Gould; he writes most of the S2MPJ code himself.
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths and team seat** (stages with evidence): sharp worst-case examples (Method 1) and complexity-based design: three fixed questions for any new result, adaptive weight updates (Method 2); acceptance mechanisms beyond the original filter: non-monotone tests, the funnel, filter theory (Method 3); defaults, one-change ablations, a validated test instrument (Method 4); corrections and objections (H5, H6). The Fletcher skill leads on the filter's origin and finite-precision robustness, the Gould skill on the CUTEst harness and summary statistics.

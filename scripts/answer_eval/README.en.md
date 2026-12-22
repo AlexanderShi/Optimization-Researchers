@@ -2,6 +2,11 @@
 
 English | [中文](README.md)
 
+To improve a skill from a real fault, use the [skill flywheel](../../flywheel/README.en.md): `python3 scripts/flywheel.py
+next`, `start`, `step`. It freezes versions, packs replies for blind judging and decides by a rule fixed beforehand.
+Questions with item-by-item criteria are in `cases/`, finished rounds in `runs/`. The three-way scoring on this page shows
+the overall effect of changes to how skills answer; it does not decide adoption.
+
 After changing `references/answer-standard.md`, or the way a kind of skill answers, test the change with the nine
 questions here: the old skill, the new skill and no skill each answer the same question, and a reviewer agent that sees
 only the three answers judges them blind. Whether the writing is good is something the gate scripts cannot check; only

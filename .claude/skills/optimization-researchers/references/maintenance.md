@@ -5,7 +5,8 @@
 
 | 用户要的 | 流水线 | 入口 | 产物 |
 |---------|--------|------|------|
-| 优化结构、文件过长、上下文装不下 | **team-kit · 布局** | `references/skill-layout.md` → `skill_layout.py status` | 在限内保留原文，按问题读取相关分节。超限时原样分文件并核对重组结果 |
+| 「转一圈飞轮」「继续改进这些 skill」「这个 skill 答错了 / 答得不好」（不指定要加什么材料） | **技能飞轮** | `flywheel/README.md` → `python3 scripts/flywheel.py next` | 反复跑 `step`，照它打印的参数启动工作流，直到给出结论，再 `close`。默认一次一圈，跑完汇报改了什么、没采用什么。安装和推送先问用户 |
+| 优化结构、文件过长、上下文装不下 | **team-kit · 布局** | `references/skill-layout.md` → `skill_layout.py ensure` | 在限内保留原文，按问题读取相关分节。超限时原样分文件并核对重组结果，改完 `check_loss.py` |
 | 团队级 skill（「DFO Team / NLP Team 怎么看…」，每条事实带语料 ID） | **语料蒸馏** | `DISTILL.md` → `standards/distill-gates.md` | `teams/<team>/SKILL.md` + `CLAIM-AUDIT.md` |
 | 往语料里加一位研究者 / 一篇文献 / 一条结果 | **语料维护** | `README.md`「语料维护」+ `standards/researcher-extraction.md` + `standards/grounding.md` | `teams/<team>/01-canon.md`、`04-results.md`、`researchers/<name>.md`，`distill_check.py --lint` 0 ✗，然后重跑 DISTILL.md |
 | 某位研究者本人的研究方法 skill（导师模式）、或把他加进圆桌团队 | **team-kit · 加成员** | `TEAM-KIT.md` → `references/research-team-playbook.md` 第八节 | `product/<team>/<member>/` |

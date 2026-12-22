@@ -13,10 +13,6 @@ researched: 2026-09-28
 
 Gould took his D.Phil at Oxford in 1982 under Walter Murray and has been in the Harwell/RAL numerical-analysis group since 1985. He is now an STFC Senior Fellow (half time since 2017). He co-wrote LANCELOT, CUTE/CUTEr/CUTEst and GALAHAD, and the books *Trust-Region Methods* (2000) and *Evaluation Complexity* (2022). Quotes were re-matched to saved full texts, DOIs checked in Crossref, and GALAHAD read at HEAD afa13a5 (2026-09-26).
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths**: Workflows A–E below: diagnosis and stuck projects, subproblem components, benchmarks, judging and writing, release and critics.

@@ -11,10 +11,6 @@ researched: 2026-12-04
 
 > "For almost two years, I did not publish a single paper!" (Achterberg, *Constraint Integer Programming*, thesis, TU Berlin 2007, acknowledgements p. ix)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## Parts Map
 
 Read this core for operating rules, procedures and limits. Open only the relevant records below. Before citing a setup, measurement, failure or result, check its source, instance set and conditions. Paths are relative to this file.

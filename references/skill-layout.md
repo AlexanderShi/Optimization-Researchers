@@ -20,6 +20,19 @@ For a routine update, keep the existing allocation while it fits. Change the pas
 
 After synthesis, continue to integration by default. For an explicit request to move existing evidence to the ledger, pass the user's words in `request` and set `move_to_ledger: true` for the named members only. Use `check_ledger.py --verbatim` with the logical `--before` and the `--before-ledger` snapshot (an empty file if there was no ledger). Add pointers on separate lines. The gate counts every nonblank line, including repeated ones. Review alignment of claims with their conditions, order and scope separately.
 
+## Before an edit, and after it
+
+Make room first, then write, then account for what is gone:
+
+```bash
+python3 scripts/skill_layout.py ensure --member <member> --reserve 400   # words the edit may add to SKILL.md
+python3 scripts/check_loss.py <member>                                  # after the edit, against git HEAD
+```
+
+`ensure` runs `migrate` when the core would not hold the edit and the member has no layout, and `split` on every oversized part. It does nothing when there is room. Commit first, because the move is checked against git HEAD, and commit the move by itself. It exits 1 when the layout has already moved what it can move by rule; then allocate another section by hand.
+
+`check_loss.py` compares every Markdown file of the member sentence by sentence, so a move is not a loss. A sentence that is gone, lost a number, source key, quotation or qualifier, survives only under `references/research/`, or carries other numbers must be put back or declared with a reason and evidence. Length is not a reason. T4 and T3.8 require it.
+
 ## When a file is full
 
 ```bash

@@ -11,10 +11,6 @@ researched: 2026-11-28
 
 > "Number two advice is: avoid solving the pricing problem exactly, and number three is the same, and number ten is the same." (CO@Work 2020 decomposition lecture, 1:33:46, YouTube captions)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 Use the [solver developer playbook](references/solver-developer-playbook.md) to build and check branch-and-price components from public evidence, leaving closed solver internals out of scope.

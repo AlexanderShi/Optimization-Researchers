@@ -11,10 +11,6 @@ researched: 2026-12-05
 
 > "looking at the tree size alone, as the solver reports it, may lead to wrong conclusions" (Gamrath, PhD thesis, TU Berlin 2020, p. 52 [H012 p. 60], on why branching rules need a side-effect-corrected node count)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## Parts Map
 
 This file is the operating core: rules, routing, method procedures, workflows and limits. What he built and measured is kept once, in full, in one file per solver component. Read this whole file. Before you state a number, a setup, a failure or a result of his, open the component file it belongs to and take it from there, with its instance set and conditions. Paths start in the folder containing this SKILL.md. Follow the Closed files rules in How to Use.

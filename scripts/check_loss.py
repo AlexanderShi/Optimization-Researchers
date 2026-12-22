@@ -24,7 +24,8 @@ Formatting, link targets, list numbers and line wrapping are ignored. Each unit 
     reworded   rewritten, nothing of the above lost                                               counted
     deduped    one copy fewer, another remains in the files a reader is routed to                 counted
 
-A declaration is one object in a JSON list: {"id": "<from the report>", "reason": …, "evidence": …}. Reasons:
+A declaration is one object in a JSON list: {"id": "<from the report>", "reason": …, "evidence": …}. One reason that
+covers several units, such as a refreshed coverage table, can be given once with "ids": [...]. Reasons:
     wrong        the source contradicts it                          evidence: card and page, or file:line
     superseded   newer evidence or a newer count replaces it        evidence: card and page, file:line, or the command
     duplicate    the skill says it elsewhere                        evidence: file whose text still says it (verified)
@@ -348,15 +349,21 @@ def says(path: Path, words: Counter) -> bool:
     return any(share(words, word_bag(comparison_key(content))) >= CONTAINED for _, _, content in blocks(text))
 
 
+def declared_ids(entry) -> list[str]:
+    if not isinstance(entry, dict):
+        return []
+    return [key for key in entry.get("ids", [entry.get("id")]) if isinstance(key, str) and key]
+
+
 def check_declarations(entries: list, needed: dict[str, dict], folders: list[Path]) -> list[str]:
     problems, declared = [], {}
     for entry in entries:
-        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+        if not declared_ids(entry):
             problems.append(f"declaration without an id: {str(entry)[:80]}")
-        elif entry["id"] in declared:
-            problems.append(f"{entry['id']}: declared twice")
-        else:
-            declared[entry["id"]] = entry
+        for key in declared_ids(entry):
+            if key in declared:
+                problems.append(f"{key}: declared twice")
+            declared[key] = entry
     for key, unit in needed.items():
         entry = declared.get(key)
         if entry is None:
@@ -428,7 +435,7 @@ def main() -> int:
     except (OSError, ValueError) as error:
         print(f"check_loss: {error}", file=sys.stderr)
         return 2
-    declared = {e["id"] for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str)}
+    declared = {key for entry in entries for key in declared_ids(entry)}
     undeclared = [unit for key, unit in needed.items() if key not in declared]
     if args.stub:
         stub = [{"id": u["id"], "text": clip(u["text"]), "where": u["where"], **({"lost": u["lost"]} if "lost" in u else {}),

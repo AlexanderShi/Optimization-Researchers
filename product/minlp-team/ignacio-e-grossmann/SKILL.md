@@ -15,10 +15,6 @@ Grossmann (born 1949; PhD Imperial 1977 with R. W. H. Sargent; Carnegie Mellon s
 
 Pointers such as "(02 C3)" refer to the notes: [01](references/research/01-publications.md) · [02](references/research/02-methodology.md) · [03](references/research/03-process-evidence.md) · [04](references/research/04-mentorship.md) · [05](references/research/05-peer-critique.md) · [06](references/research/06-trajectory.md). Tags: **[stated]**, **[stated-joint]** (co-authored), **[practice]**, **[observed]** (others), **[inferred]**. **ASR**: auto-caption text, not checked against the audio.
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence):

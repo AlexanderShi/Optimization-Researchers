@@ -11,10 +11,6 @@ researched: 2026-11-28
 
 > "What distinguishes branch-and-reduce [41, 42] from plain spatial branch-and-bound is the aggressive use of range reduction." — BARON user manual v. 2026.9.10 (sole author line; a document of The Optimization Firm), https://minlp.com/baron-user-manual
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence): problem choice by a measurable capability gap; components inside branch-and-bound (domain reduction, probing, node relaxations, fail-safes); diagnosing stalled global solves (which bound stalls); solver comparisons (certified ground truth, fixed protocol, ablation); simulators turned into small algebraic models; heuristics with proven guarantees for applied combinatorial problems; judging and releasing results.

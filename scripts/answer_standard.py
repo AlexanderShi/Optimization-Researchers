@@ -3,8 +3,8 @@
 
 标准的正文只有一份（references/answer-standard.md）。每个 SKILL.md 里的「Answer Standard / 回答标准」
 一节夹在两行标记之间，由本脚本写入；要改措辞就改那份文件再跑 --apply，不要改标记之间的内容。
-研究者、圆桌和 lead 的 SKILL.md 另有一段续读提示（reading note），写法相同，固定放在第一个二级标题之前：对话被自动压缩后，
-Claude Code 只带回每个 skill 开头约 5,000 token，只有放在最前面的话才一定还在。语料团队的 SKILL.md 本来就短，不加。
+圆桌和 lead 的 SKILL.md 另有一段续读提示（reading note），写法相同，固定放在第一个二级标题之前：对话被自动压缩后，
+Claude Code 只带回每个 skill 的开头，只有放在最前面的话才一定还在。研究者的不加：试过，没有差别。
 
 用法（从仓库根运行；Windows 用 python3 -X utf8）：
     python3 scripts/answer_standard.py --check [路径 …]      # 默认 product/ 与 teams/
@@ -58,7 +58,7 @@ NOTE_BEGIN = ("<!-- reading-note:begin · written by scripts/answer_standard.py 
               "from references/answer-standard.md; edit that file, not this note -->")
 NOTE_END = "<!-- reading-note:end -->"
 NOTE_RE = re.compile(r"^<!-- reading-note:begin\b[^\n]*-->\n(?P<body>.*?)\n<!-- reading-note:end -->\n*", re.M | re.S)
-NOTES = {"research-craft": "note-member", "roundtable": "note-panel", "lead": "note-panel"}
+NOTES = {"roundtable": "note-panel", "lead": "note-panel"}
 BLOCK_RE = re.compile(r"^<!-- block:(?P<kind>[a-z-]+) -->\n(?P<body>.*?)\n<!-- /block:(?P=kind) -->$", re.M | re.S)
 
 ANCHORS = {
@@ -222,7 +222,7 @@ def level_two(text: str) -> list[tuple[int, str]]:
 
 
 def expected_note(text: str, blocks: dict[str, str], kind: str) -> str | None:
-    """这个 skill 该有的续读提示；语料团队没有。{LAST} 换成它最后一个二级标题，读者据此判断文件是否还完整。"""
+    """这个 skill 该有的续读提示；只有圆桌和 lead 有。{LAST} 换成它最后一个二级标题，读者据此判断文件是否还完整。"""
     if kind not in NOTES:
         return None
     heads = level_two(text)
@@ -236,8 +236,10 @@ def apply_note(text: str, body: str) -> str:
     return f"{text[:first]}{NOTE_BEGIN}\n{body}\n{NOTE_END}\n\n{text[first:]}"
 
 
-def note_problem(text: str, body: str) -> str | None:
+def note_problem(text: str, body: str | None) -> str | None:
     found = list(NOTE_RE.finditer(text))
+    if body is None:
+        return "多出续读提示" if found else None
     if len(found) != 1:
         return "缺少续读提示" if not found else "续读提示重复"
     if found[0]["body"] != body:
@@ -369,7 +371,7 @@ def process(path: Path, blocks: dict[str, str], write: bool, kind: str | None = 
             missing = [k for k, v in placement_state(text.split("\n")).items() if v is False]
             if missing:
                 return "✗", f"{kind}：旧条款缺「放在哪」一句（{', '.join(missing)}；跑 --apply）"
-        if note is not None and (problem := note_problem(text, note)):
+        if problem := note_problem(text, note):
             return "✗", f"{kind}：{problem}（跑 --apply）"
         return "✓", f"{kind}：一致"
     new, status = apply_block(text, kind, body)
@@ -380,9 +382,9 @@ def process(path: Path, blocks: dict[str, str], write: bool, kind: str | None = 
         new, done = apply_placements(new)
         if done:
             notes.append("补位置说明 " + "+".join(done))
-    if note and note_problem(new, note):
-        new = apply_note(new, note)
-        notes.append("写入续读提示")
+    if note_problem(new, note):
+        new = apply_note(new, note) if note else NOTE_RE.sub("", new)
+        notes.append("写入续读提示" if note else "去掉续读提示")
     if new != text:
         path.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
     return "✓", f"{kind}：{'；'.join(notes)}"

@@ -11,10 +11,6 @@ researched: 2026-09-28
 
 > "Also, continued usage is expected to reveal bottlenecks, either in the implementation or in the underlying mathematical algorithm, and might raise interesting research questions." — Wächter, PhD thesis (Carnegie Mellon, 2002), p. 161, closing his future-work list (https://users.iems.northwestern.edu/~andreasw/pubs/waechter_thesis.pdf)
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence): IPM globalization, second-order corrections (SOC) and restoration; inertia correction, refinement and scaling as default-versus-option decisions; ablation benchmarking; model-first triage; warm starts handed to active-set or SQP methods.

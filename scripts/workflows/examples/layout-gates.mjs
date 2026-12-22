@@ -42,7 +42,7 @@ for (const workflow of ['synthesize', 'increment']) {
   const argsPath = join(scratch, `${workflow}.args.json`)
   writeFileSync(argsPath, JSON.stringify(args))
   const base = ['quality_check', 'quotes', 'ledger', 'citations', 'links', 'answer_standard',
-    ...(workflow === 'synthesize' ? ['templates', 'index'] : ['growth'])].map(gate)
+    ...(workflow === 'synthesize' ? ['templates', 'index'] : ['growth', 'loss'])].map(gate)
   const answers = Object.fromEntries(cases.map(({ slug, gates }) => [`^fix2?:${slug}$`, { gates: [...base, ...gates] }]))
   const answersPath = join(scratch, `${workflow}.answers.json`)
   writeFileSync(answersPath, JSON.stringify(answers))

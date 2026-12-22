@@ -19,10 +19,6 @@ Distilled first from web-search snippets, the NOMAD documentation and the bbopt 
 
 Citations like [S007 pp. 3–4] point to paper cards; pages are the `[[page N]]` markers of the version read (often a preprint), so they can differ from journal pages. Duplicates are counted once, S213 (Abramson's 2002 thesis, whose committee Audet co-chaired) is evidence of the programme only, and † marks collaborations Audet did not lead (S022, S174, S160), which never carry a claim alone; conventions in `07-paper-cards.md`.
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 **Strengths** (stages with evidence):

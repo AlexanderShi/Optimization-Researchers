@@ -61,6 +61,11 @@ class FlywheelTests(unittest.TestCase):
                                str(self.round / "args.json"), "--quiet", "--strict"], capture_output=True, encoding="utf-8")
         self.assertEqual(done.returncode, 0, done.stdout[-1500:] + done.stderr)
 
+    def reply(self, args):
+        for job in args["jobs"]:
+            self.assertIn("Question", (self.round / f"ask/{job['code']}.md").read_text(encoding="utf-8"))
+            fw.write_json(self.round / f"answers/{job['code']}.md", "a reply")
+
     def play(self, verdict, until=None):
         """Answer and judge every step until a decision, or until a stage that needs an agent's own work."""
         for _ in range(20):
@@ -71,9 +76,7 @@ class FlywheelTests(unittest.TestCase):
                 return args
             if args["stage"] == "answer":
                 self.assertLessEqual(len(args["jobs"]), fw.BATCH)
-                for job in args["jobs"]:
-                    Path(job["out"]).parent.mkdir(parents=True, exist_ok=True)
-                    Path(job["out"]).write_text(f"reply {job['code']}", encoding="utf-8")
+                self.reply(args)
             elif args["stage"] == "judge":
                 rnd = fw.Round(self.round)
                 for judge in ("j1", "j2"):
@@ -139,9 +142,7 @@ class FlywheelTests(unittest.TestCase):
     def test_disagreement_waits_for_a_third_judge(self):
         self.begin()
         while self.args()["stage"] == "answer":
-            for job in self.args()["jobs"]:
-                Path(job["out"]).parent.mkdir(parents=True, exist_ok=True)
-                Path(job["out"]).write_text("x", encoding="utf-8")
+            self.reply(self.args())
             self.quiet(fw.step, self.round)
         rnd = fw.Round(self.round)
         for judge in ("j1", "j2"):
@@ -149,7 +150,7 @@ class FlywheelTests(unittest.TestCase):
                 {"code": j["code"], "criteria": [{"id": "decision", "pass": judge == "j1", "quote": ""}, {"id": "basis", "pass": True, "quote": ""}],
                  "errors": [], "false_work": []} for j in rnd.jobs("screen")]})
         self.quiet(fw.step, self.round)
-        self.assertIn("disputes", self.args())
+        self.assertTrue(self.args()["disputed"])
         self.preview()
         fw.write_json(self.round / "verdicts/screen-adjudicator.json", {"rulings": [
             {"code": j["code"], "item": "decision", "pass": True, "why": ""} for j in rnd.jobs("screen")]})
@@ -159,12 +160,10 @@ class FlywheelTests(unittest.TestCase):
     def test_judges_get_shuffled_codes_without_versions(self):
         self.begin()
         while self.args()["stage"] == "answer":
-            for job in self.args()["jobs"]:
-                Path(job["out"]).parent.mkdir(parents=True, exist_ok=True)
-                Path(job["out"]).write_text("x", encoding="utf-8")
+            self.reply(self.args())
             self.quiet(fw.step, self.round)
         self.preview()
-        texts = [Path(p).read_text(encoding="utf-8") for p in self.args()["packets"]]
+        texts = [(self.round / f"judge/screen-j{n}.json").read_text(encoding="utf-8") for n in (1, 2)]
         for text in texts:
             self.assertNotRegex(text, r'"(?:arm|old|new|none)"|arms/')
         orders = [[r["code"] for g in json.loads(t) for r in g["replies"]] for t in texts]

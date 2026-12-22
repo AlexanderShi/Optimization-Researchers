@@ -30,6 +30,10 @@ Nine saved workflows for building a research team (several researchers × resear
 | T3.8 | `team-integrate.js` | Refresh the team README, DEEP-READING.md and the roundtable's fault lines (card evidence on both sides) from `team_status.py`'s coverage tables and each person's 08; resolve every TODO the templates leave for T3.8 | all | team `README.md`, `DEEP-READING.md`, the roundtable SKILL.md (optional: one line in the root README) | DEEP-READING coverage table = `team_status.py --coverage`, README five-column summary = `--coverage --short`; `check_links.py` 0; the card IDs on both sides of each fault line exist and the pages are in range (`check_citations.py --roundtable`); `grep -rn --include='*.md' -e '{{' -e '\[TODO' <team>` prints nothing (except inside the folders of members not yet finished); the roundtable gets no `quality_check.py` | 6–7 per team run; DFO measured 4 / 1M (older version) |
 | T4 | `team-increment.js` | When new material appears, optionally find and register it, then write cards and update 07/08/09, SKILL.md and the layout files conservatively. Keep the full supported increment, with the growth figure guiding placement in SKILL.md only. Review and fix | one | new `works.json` rows and files, new cards, an "Increment <label>" section in 08, SKILL.md and any changed layout files | Quote, quality, citation and link gates. Run `skill_layout.py status` for every member and `check` for members with `layout.json`. Deletion check with `check_ledger.py --before … --before-ledger … --allow frontmatter-date,activation-numbers` (Activation Rules changes only to existing numbers inside the quoted first-activation disclaimer) | DFO measured 4 per book author / 1M (older version; now with one more review, 5–6 per person for one batch) |
 
+`team-improve.js` is separate: it runs the agents of one [flywheel](../../flywheel/README.en.md) round (answering, blind judging, writing questions, repairing), one stage per launch. It builds no team, and its arguments come from `python3 scripts/flywheel.py step <round folder>`, not from `make_args.mjs`.
+
+Before writing, T3.6 and T4 run `skill_layout.py ensure`, which moves or splits files verbatim when one is nearly full and does nothing otherwise. T4 and T3.8 must then pass `check_loss.py`: every sentence that is gone, weakened, left only in research notes or renumbered needs a reason and evidence, and length is not a reason. In T3.6 the reviewer goes through the same list.
+
 T3.6 and T4 report FULL for SKILL.md above its hard limit (13,000 budget words by default). For a member without a layout, checkpoint the reviewed content and run `python3 scripts/skill_layout.py migrate --member <member>` as a pure move. For an existing layout, move records out of the core verbatim and use `split` for oversized component, method-record or anatomy files. SPLIT warns above 20,000 estimated tokens and fails the gate above 25,000. Preserve supported content in full. T2 and T3.8 list layout files in the Resources tree and keep the Parts Map sentence in the member brief. T3.8 edits team files in place and preserves text that is still true. [Research skill layout](../../references/skill-layout.md)
 
 A member fails the gate if its `status` result is missing or if it has neither a `check` result nor verified layout absence. The fixer preserves supported material and the closing notes give the operator the action for each FULL or SPLIT. SPLIT on `profile.md` or `sources.md` needs a person to allocate the material. In T3.6 and T4, edit the complete member folder and run `python3 scripts/skill_layout.py refresh --member <member>` after adding a heading or part or editing a reference definition. T3.6, T3.7 and T4 compare assembled sources before and after for members with a layout and use physical SKILL.md for budget word counts. `scripts/quality_check.py` requires 3–7 core methods. If the core already has seven, record each qualifying method's procedure and evidence in 08 as a qualified candidate held for the method count and report it.
@@ -311,7 +315,7 @@ node scripts/workflows/examples/layout-gates.mjs
 bash scripts/workflows/selftest.sh product/dfo-team    # the argument is a finished team (here the worked example); without it, part 2 and the finished-team checks in part 3 are skipped and the rest runs (the example previews run without --forbid)
 ```
 
-It has eight parts:
+It has nine parts:
 1. `--strict` previews of the nine examples and some branch variants (base-tier T2, the `from` of T3.6/T4), with a
    `--forbid` built from the finished team's `team.json` (the team, the roundtable slug and the members' surnames must not
    leak into the generic workflows);
@@ -331,7 +335,7 @@ It has eight parts:
 7. claim audits, adjudication and `--since`;
 8. reading status and resume inventory, HTTP 429 handling, page markers and Answer Standard paths.
 
-None of the eight parts spends tokens, and the temporary folders are deleted on exit. The exit code is the number of
+None of the nine parts spends tokens, and the temporary folders are deleted on exit. The exit code is the number of
 failed items.
 
 Rules for writing workflows:

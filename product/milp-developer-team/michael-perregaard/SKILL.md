@@ -9,10 +9,6 @@ researched: 2026-12-12
 
 # Michael Perregaard · Research craft for MILP developers
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Sources (Appendix)*, before you answer. When a conversation is compacted, only about the first 5,000 tokens of a skill are carried over. If you can no longer see that last section, read this file again from its folder, reopen the reference files you are working from, and then continue; do not fill the gap from memory. Read long reference files by entry: for a pointer such as `file.md#entry`, search the file for `id="entry"` or for the heading, and read from that line to the next entry.
-<!-- reading-note:end -->
-
 ## How to Use
 
 Start with the decision the next run must resolve. If a faster separator cuts fewer nodes but the solver loses, keep the original relaxation point, the first cut that differs, and the elapsed time to the user's endpoint. If the answer might be wrong, find a violated invariant before optimizing speed.
