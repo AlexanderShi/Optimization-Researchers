@@ -39,29 +39,6 @@ skill 原来只规定「推荐什么」（方法、工作流、证据），没�
   `check_citations.py` 和 `distill_check.py` 会把示例当成真引用去核对。
 - 块里不放相对链接，`check_links.py` 才不会因为安装位置不同而报断链。
 
-## 圆桌和 Lead 开头的续读提示（reading note）
-
-圆桌和 Lead 的会话最长，中途最可能被自动压缩。压缩后 Claude Code 只带回每个用过的 skill 的开头：[官方文档](https://code.claude.com/docs/en/skills)
-写的是 5,000 token，真实压缩记录里是 20,000 个字符，末尾附一句可以用 Read 重读全文。按这个长度量，七个圆桌和 Lead 的流程都不完整，
-后面的检查点、方案模板和签署规则都不在了。所以它们的 `SKILL.md` 在第一个二级标题之前放一段提示：怎样发现文件不完整，重读之后先把
-压缩摘要里的问题、席位、决定和未决项复述给用户，更正后再继续。`{LAST}` 由脚本换成该文件最后一个二级标题。
-
-2026-12-21 用真实格式做过对照，每组 3 个会话，只看压缩后有没有重读 `SKILL.md`：
-
-| | 有提示 | 只有 Claude Code 自带的那句 |
-|---|---|---|
-| DFO 圆桌，继续下一轮辩论 | 3/3 | 1/3 |
-| LP 圆桌，直接要方案 | @LPWITH@ | @LPWITHOUT@ |
-| 研究者（Powell），接着诊断 | 3/3 | 3/3 |
-
-研究者那一组没有差别，所以不加。同样由 `--apply` 写入、`--check` 核对，不算字数预算。
-
----
-
-<!-- block:note-panel -->
-> **Reading this skill.** Read to the last section, *{LAST}*, before the first round. When a conversation is compacted, only the opening part of a skill is carried over, without the later steps of the protocol, the checkpoints and the plan template. If you can no longer see that last section, read this file again from its folder before the next step. Then restate in a few lines, from the summary you were given, the problem, who is seated, what the user has decided and what is still open, and let the user correct it before the discussion goes on.
-<!-- /block:note-panel -->
-
 ---
 
 <!-- block:research-craft -->

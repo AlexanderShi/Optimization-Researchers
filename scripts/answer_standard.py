@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Answer Standard 与续读提示：把 references/answer-standard.md 里的标准块写进各 SKILL.md，并核对是否一致。
+"""Answer Standard：把 references/answer-standard.md 里的标准块写进各 SKILL.md，并核对是否一致。
 
 标准的正文只有一份（references/answer-standard.md）。每个 SKILL.md 里的「Answer Standard / 回答标准」
 一节夹在两行标记之间，由本脚本写入；要改措辞就改那份文件再跑 --apply，不要改标记之间的内容。
-圆桌和 lead 的 SKILL.md 另有一段续读提示（reading note），写法相同，固定放在第一个二级标题之前：对话被自动压缩后，
-Claude Code 只带回每个 skill 的开头，只有放在最前面的话才一定还在。研究者的不加：试过，没有差别。
 
 用法（从仓库根运行；Windows 用 python3 -X utf8）：
     python3 scripts/answer_standard.py --check [路径 …]      # 默认 product/ 与 teams/
@@ -16,11 +14,11 @@ Claude Code 只带回每个 skill 的开头，只有放在最前面的话才一�
 路径可以是目录（递归找 SKILL.md）或某个 SKILL.md。目录里认不出类型的文件照旧跳过；直接点名的文件认不出类型时算 ✗。
 退出码：给的路径有不存在的为 2（各模式都是）；否则有 ✗ 为 1；都没有为 0。
 
-字数预算不算这一节（2026-11-20 用户决定）：它由本脚本统一生成、各 skill 都一样，不是成员自己的内容。续读提示同理，也不算。
+字数预算不算这一节（2026-11-20 用户决定）：它由本脚本统一生成、各 skill 都一样，不是成员自己的内容。
 T3.6（team-synthesize.js 的 word_budget / max_words）、T3.7（team-tighten.js）和 team_status.py 的 --max-words
-都按 --words 的数比：每行先打印预算词数，再打印路径、总词数和自动生成部分（两段连同各自的标记）的词数。词数按空白切分
+都按 --words 的数比：每行先打印预算词数，再打印路径、总词数和这一节（连同两行标记）的词数。词数按空白切分
 （Python 的 str.split()，与 team_status.py 一直用的数法相同）；C locale 下的 wc -w 不把只由 →、✗、≤ 这类
-非 ASCII 符号组成的词算进去，会少约 1%，所以闸门不用 wc -w。标记缺一行或次序颠倒时那一段记 0，照算进预算。
+非 ASCII 符号组成的词算进去，会少约 1%，所以闸门不用 wc -w。标记缺一行或次序颠倒时这一节记 0，整篇都算。
 
 skill 类型的判定与插入位置：
     type: research-craft          → research-craft 块，插在「## Research Integrity Rules」/「## 研究诚信规则」之前
@@ -54,11 +52,6 @@ BEGIN = ("<!-- answer-standard:begin · written by scripts/answer_standard.py "
 END = "<!-- answer-standard:end -->"
 BEGIN_RE = re.compile(r"^<!-- answer-standard:begin\b.*-->$", re.M)
 END_RE = re.compile(r"^<!-- answer-standard:end -->$", re.M)
-NOTE_BEGIN = ("<!-- reading-note:begin · written by scripts/answer_standard.py "
-              "from references/answer-standard.md; edit that file, not this note -->")
-NOTE_END = "<!-- reading-note:end -->"
-NOTE_RE = re.compile(r"^<!-- reading-note:begin\b[^\n]*-->\n(?P<body>.*?)\n<!-- reading-note:end -->\n*", re.M | re.S)
-NOTES = {"roundtable": "note-panel", "lead": "note-panel"}
 BLOCK_RE = re.compile(r"^<!-- block:(?P<kind>[a-z-]+) -->\n(?P<body>.*?)\n<!-- /block:(?P=kind) -->$", re.M | re.S)
 
 ANCHORS = {
@@ -120,7 +113,7 @@ def load_blocks() -> dict[str, str]:
         sys.exit(f"✗ 找不到 {STANDARD.relative_to(REPO)}")
     text = STANDARD.read_text(encoding="utf-8").replace("\r\n", "\n")
     blocks = {m.group("kind"): m.group("body").strip("\n") for m in BLOCK_RE.finditer(text)}
-    missing = [k for k in (*ANCHORS, *dict.fromkeys(NOTES.values())) if k not in blocks]
+    missing = [k for k in ANCHORS if k not in blocks]
     if missing:
         sys.exit(f"✗ {STANDARD.relative_to(REPO)} 缺少标准块：{', '.join(missing)}")
     return blocks
@@ -137,12 +130,9 @@ def lint_blocks(blocks: dict[str, str]) -> int:
                 if m:
                     problems += 1
                     out(f"  ✗ lint {kind} 第 {n} 行 [{name}] {why}：{m.group(0)!r}")
-        if kind in ANCHORS and not body.startswith("## "):
+        if kind != "placement" and not body.startswith("## "):
             problems += 1
             out(f"  ✗ lint {kind}：块必须以二级标题开头")
-        if kind in NOTES.values() and (body.count("{LAST}") != 1 or not body.startswith("> ")):
-            problems += 1
-            out(f"  ✗ lint {kind}：续读提示写成一段引用（> 开头），并且恰好有一处 {{LAST}}")
     if not problems:
         out(f"  ✓ lint  标准块 {len(blocks)} 个，无引用样记号、无相对链接")
     return problems
@@ -197,56 +187,19 @@ def current_block(text: str) -> str | None:
 
 
 def word_counts(text: str) -> tuple[int, int]:
-    """(总词数, 自动生成部分连同标记的词数)。按空白切分（str.split()，与 team_status.py 相同）；标记不成对的那一段记 0。"""
+    """(总词数, 这一节连同两行标记的词数)。按空白切分（str.split()，与 team_status.py 相同）；标记不成对时这一节记 0。"""
     text = text.replace("\r\n", "\n")
     total = len(text.split())
-    note = NOTE_RE.search(text)
-    generated = len(note[0].split()) if note else 0
     b, e = BEGIN_RE.search(text), END_RE.search(text)
-    if b and e and e.start() >= b.end():
-        generated += len(text[b.start():e.end()].split())
-    return total, generated
+    if not b or not e or e.start() < b.end():
+        return total, 0
+    return total, len(text[b.start():e.end()].split())
 
 
 def budget_words(text: str) -> int:
-    """字数预算算的词数：自动生成部分之外（T3.6、T3.7 与 team_status.py 的 --max-words 都用它）。"""
+    """字数预算算的词数：这一节之外的部分（T3.6、T3.7 与 team_status.py 的 --max-words 都用它）。"""
     total, block = word_counts(text)
     return total - block
-
-
-def level_two(text: str) -> list[tuple[int, str]]:
-    """正文里二级标题的 (偏移, 标题)。代码块和 HTML 注释里的不算；文本已规范成 \\n。"""
-    masked = re.sub(r"<!--.*?-->|^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1[`~]*[ \t]*$",
-                    lambda m: re.sub(r"[^\n]", " ", m[0]), text, flags=re.M | re.S)
-    return [(m.start(), text[m.start(1):m.end(1)].rstrip("# ")) for m in re.finditer(r"^## +(.+)$", masked, re.M)]
-
-
-def expected_note(text: str, blocks: dict[str, str], kind: str) -> str | None:
-    """这个 skill 该有的续读提示；只有圆桌和 lead 有。{LAST} 换成它最后一个二级标题，读者据此判断文件是否还完整。"""
-    if kind not in NOTES:
-        return None
-    heads = level_two(text)
-    return blocks[NOTES[kind]].replace("{LAST}", heads[-1][1]) if heads else ""
-
-
-def apply_note(text: str, body: str) -> str:
-    """把续读提示放到第一个二级标题之前；已有的先拿掉，位置不对也就一并改正。"""
-    text = NOTE_RE.sub("", text)
-    first = level_two(text)[0][0]
-    return f"{text[:first]}{NOTE_BEGIN}\n{body}\n{NOTE_END}\n\n{text[first:]}"
-
-
-def note_problem(text: str, body: str | None) -> str | None:
-    found = list(NOTE_RE.finditer(text))
-    if body is None:
-        return "多出续读提示" if found else None
-    if len(found) != 1:
-        return "缺少续读提示" if not found else "续读提示重复"
-    if found[0]["body"] != body:
-        return "续读提示与 references/answer-standard.md 不一致"
-    if level_two(text)[0][0] != found[0].end():
-        return "续读提示不在第一个二级标题之前"
-    return None
 
 
 def apply_block(text: str, kind: str, body: str) -> tuple[str | None, str]:
@@ -360,7 +313,7 @@ def process(path: Path, blocks: dict[str, str], write: bool, kind: str | None = 
                      + "，也不在 teams/<team>/ 下（直接点名的文件不跳过）")
     if kind is None:
         return "—", "跳过（没有可识别的 type，也不在 teams/ 下）"
-    body, note = blocks[kind], expected_note(text, blocks, kind)
+    body = blocks[kind]
     if not write:
         cur = current_block(text)
         if cur is None:
@@ -371,8 +324,6 @@ def process(path: Path, blocks: dict[str, str], write: bool, kind: str | None = 
             missing = [k for k, v in placement_state(text.split("\n")).items() if v is False]
             if missing:
                 return "✗", f"{kind}：旧条款缺「放在哪」一句（{', '.join(missing)}；跑 --apply）"
-        if problem := note_problem(text, note):
-            return "✗", f"{kind}：{problem}（跑 --apply）"
         return "✓", f"{kind}：一致"
     new, status = apply_block(text, kind, body)
     if new is None:
@@ -382,9 +333,6 @@ def process(path: Path, blocks: dict[str, str], write: bool, kind: str | None = 
         new, done = apply_placements(new)
         if done:
             notes.append("补位置说明 " + "+".join(done))
-    if note_problem(new, note):
-        new = apply_note(new, note) if note else NOTE_RE.sub("", new)
-        notes.append("写入续读提示" if note else "去掉续读提示")
     if new != text:
         path.write_bytes((new.replace("\n", "\r\n") if crlf else new).encode("utf-8"))
     return "✓", f"{kind}：{'；'.join(notes)}"
@@ -424,7 +372,7 @@ def main() -> int:
         found, missing, _ = find_targets(args.paths or DEFAULT_ROOTS)
         for path in found:
             total, block = word_counts(path.read_text(encoding="utf-8"))
-            out(f"{total - block}  {rel(path)}  （总 {total} 词，其中自动生成部分 {block} 词）")
+            out(f"{total - block}  {rel(path)}  （总 {total} 词，其中 Answer Standard 一节 {block} 词）")
         return 2 if missing else 0
 
     blocks = load_blocks()

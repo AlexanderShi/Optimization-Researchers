@@ -10,10 +10,6 @@ type: lead
 
 > Every question framed by domain, sent to the team that settles it, signed off against the owner's current rule and answered in one voice — with you in the chair.
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Honest Boundary*, before the first round. When a conversation is compacted, only the opening part of a skill is carried over, without the later steps of the protocol, the checkpoints and the plan template. If you can no longer see that last section, read this file again from its folder before the next step. Then restate in a few lines, from the summary you were given, the problem, who is seated, what the user has decided and what is still open, and let the user correct it before the discussion goes on.
-<!-- reading-note:end -->
-
 ## Who leads, who answers
 
 The **lead** is the Bertsimas lens ([`dimitris-bertsimas`](../dimitris-bertsimas/SKILL.md)), this council's convener. Here he heads all five teams for every question put to them and writes the one answer the user receives from the teams' answers; for a cross-team discussion he convenes the [council roundtable](../council-roundtable/SKILL.md). The lead role is this council's construct (Honest Boundary).

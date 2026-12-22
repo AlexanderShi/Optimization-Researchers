@@ -250,6 +250,9 @@ class Round:
         if file_hash(self.dir / "sealed" / "questions.json") != self.info["questions_sha256"]:
             raise ValueError("封存题在开始之后被改过。题目要改就重新开一轮")
         self.questions = {q["id"]: q for q in read_json(self.dir / "sealed" / "questions.json")}
+        self.given = self.role("target")             # 开始时就有的目标题
+        if self.info.get("replaced"):                # 旧版全对，换过一次：原来那组这一轮不再用
+            self.questions |= {i: self.questions[i] | {"role": "spent"} for i in self.given}
         self.late = not self.role("target")          # 目标题是这一轮里现出的
         written = self.dir / "sealed" / "targets.json"
         if self.late and written.exists():
@@ -277,9 +280,10 @@ class Round:
         """一个阶段要作答的全部任务。编号由盐和内容算出，重跑不变，也看不出属于哪一版。"""
         targets, both = self.role("target"), ("old", "new")
         probe = [("old", q, 0) for q in targets]
+        given = [("old", q, 0) for q in self.given]
         plan = {
             "screen": [(arm, q, r) for q in self.role("dev") for arm in ("old", "none") for r in range(self.rule["screen_replies"])]
-                      + ([] if self.late else probe),
+                      + given,
             "probe": probe if self.late else [],
             "first": [("new", q, 0) for q in targets],
             "second": [(arm, q, 1 + r) for q in targets for arm in both for r in range(self.rule["second_replies"])]
@@ -421,7 +425,7 @@ def workflow(rnd: Round, args: dict, why: str) -> int:
 def due(rnd: Round, phase: str) -> int | None:
     """这个阶段还差什么；作答和评审都齐了返回 None。"""
     jobs = rnd.jobs(phase)
-    waiting = [job for job in jobs if not rnd.answer(job).exists()]
+    waiting = [job for job in jobs if not rnd.answer(job).exists() or not rnd.answer(job).stat().st_size]
     if waiting:
         rest = f"，之后还剩 {len(waiting) - BATCH} 份" if len(waiting) > BATCH else ""
         for job in waiting:      # 题目从文件读，参数里只有路径：启动的人不用转抄题面
@@ -458,6 +462,8 @@ def decision(rnd: Round) -> dict | None:
         return None
     old = passed(rnd.tally(("screen", "probe"), "target")["old"])[0]
     if old == n:
+        if not rnd.late:
+            return {"verdict": "replace", "why": f"旧版在现有的 {n} 道目标题上全部通过，换一组"}
         return {"verdict": "saturated", "why": f"旧版在 {n} 道目标题上全部通过，这组题分不出高下，没有动手修", "screen": lift, "first": [old, None, n]}
     if not rnd.info["candidate"] or rnd.verdicts("first") is None:
         return None
@@ -514,9 +520,18 @@ def step(folder: Path) -> int:
     if waiting is not None:
         return waiting
     result = decision(rnd)
+    if result and result["verdict"] == "replace":
+        print(result["why"])
+        rnd.info["replaced"] = True
+        write_json(rnd.dir / "round.json", rnd.info)
+        rnd = Round(folder)
+        result = decision(rnd)
     if result is None and not rnd.role("target"):
         (rnd.dir / "ask").mkdir(exist_ok=True)
-        (rnd.dir / "ask" / "examples.md").write_text("\n\n".join(rnd.questions[q]["prompt"] for q in rnd.role("dev")) + "\n", encoding="utf-8")
+        easy = [rnd.questions[q]["prompt"] for q in rnd.role("spent")]
+        (rnd.dir / "ask" / "examples.md").write_text("\n\n".join(
+            ["# Where the fault showed", *(rnd.questions[q]["prompt"] for q in rnd.role("dev")),
+             *(["# Too easy: the current skill already answers these", *easy] if easy else [])]) + "\n", encoding="utf-8")
         return workflow(rnd, {"stage": "author", "fault": rnd.info["fault"], "folder": rnd.info["folder"]},
                         "失误已重现。先由独立出题者写同一机理的目标题")
     if result is None:
@@ -589,6 +604,11 @@ def close(folder: Path, note: str) -> int:
     if out.exists():
         raise ValueError(f"已经归档过：{out}")
     phases = [p for p in ("screen", "probe", "first", "second") if (rnd.dir / "verdicts" / f"{p}-j1.json").exists()]
+    # 归档会进公开仓库：回答和裁决里不许带本机路径或用户名。
+    texts = [*(rnd.answer(job) for phase in phases for job in rnd.jobs(phase)), *(rnd.dir / "verdicts").glob("*.json")]
+    local = [p.name for p in texts if re.search(re.escape(Path.home().name) + r"|[A-Za-z]:[\\/]+Users", p.read_text(encoding="utf-8", errors="replace"))]
+    if local:
+        raise ValueError(f"这些文件里有本机路径或用户名，先改掉再归档：{'、'.join(local)}")
     key = {}
     for phase in phases:
         for job in rnd.jobs(phase):
@@ -611,7 +631,7 @@ def close(folder: Path, note: str) -> int:
     used = {q["set"] for q in rnd.questions.values()}
     for entry in cases:
         if entry["id"] in used and (entry["role"] != "guard" or "second" in phases):
-            entry.setdefault("results", []).append(record)
+            entry.setdefault("results", []).append(record | ({"verdict": "旧版全对"} if entry["role"] == "target" and rnd.info.get("replaced") else {}))
             if entry["role"] == "target":
                 entry["role"] = "guard"      # 用过的目标题已经公开，今后只能查退步，不能再证明进步
     if rnd.late and rnd.role("target"):

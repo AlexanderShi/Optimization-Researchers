@@ -58,7 +58,7 @@ SAME = 0.85          # share of its words other than numbers that must survive f
 
 SKIP_NAMES = {"holdout.md", "fidelity.md", "07-paper-cards.md", "index.md"}
 SKIP_PARTS = {"private", "txt", "talks", "__pycache__", ".claude", ".agents"}
-GENERATED = re.compile(r"^<!-- (answer-standard|reading-note):begin\b.*?^<!-- \1:end -->[ \t]*$", re.M | re.S)
+GENERATED = re.compile(r"^<!-- answer-standard:begin\b.*?^<!-- answer-standard:end -->[ \t]*$", re.M | re.S)
 FRONT = re.compile(r"\A\ufeff?---[ \t]*\n(.*?)\n(?:---|\.\.\.)[ \t]*(?:\n|\Z)", re.S)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")

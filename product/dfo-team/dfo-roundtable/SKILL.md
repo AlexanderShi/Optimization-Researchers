@@ -10,10 +10,6 @@ type: roundtable
 
 > Five research traditions, one problem, one plan — and you in the chair.
 
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Honest Boundary*, before the first round. When a conversation is compacted, only the opening part of a skill is carried over, without the later steps of the protocol, the checkpoints and the plan template. If you can no longer see that last section, read this file again from its folder before the next step. Then restate in a few lines, from the summary you were given, the problem, who is seated, what the user has decided and what is still open, and let the user correct it before the discussion goes on.
-<!-- reading-note:end -->
-
 ## Team
 
 | Member skill | Researcher | Lens (shorthand) |

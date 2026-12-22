@@ -80,9 +80,9 @@ Nocedal、MINLP、语料线闸门）。这些坑每个都至少花过一次重�
   或分页；它按 git HEAD 逐字节核对，所以先提交再跑，搬动单独成一个提交。改完跑 `check_loss.py <成员目录>`（默认对比 HEAD）：
   每处消失、变弱、降到研究笔记里或改了数字的内容都要写理由和出处，`--stub` 生成待填的清单。其他闸门查不出普通句子被删
   （2026-12-21 植入 49 处删改，它报 47 处）。
-- 对话被自动压缩后，每个用过的 skill 只带回开头一段（2026-11 的真实记录里是 20,000 个字符）。圆桌和 lead 的续读提示由
-  `answer_standard.py --apply` 写在第一个二级标题之前；维护注释放文件末尾，不要占用开头。
-- SKILL.md 的字数用 `python3 -X utf8 scripts/answer_standard.py --words <SKILL.md 或目录>` 的第一列，扣除 Answer Standard 和续读提示。
+- 对话被自动压缩后，Claude Code 只带回每个用过的 skill 的开头 20,000 个字符，并附一句可以用 Read 重读。2026-12-21 按这个格式试过
+  两个圆桌和一位研究者共 18 个会话，全部自己重读了剩下的部分，所以不用在 skill 里另加提示。
+- SKILL.md 的字数用 `python3 -X utf8 scripts/answer_standard.py --words <SKILL.md 或目录>` 的第一列，扣除 Answer Standard。
   T3.6 的 11,500 词和 T4 的增长 400 词用于指导核心的内容分配。`skill_layout.py status --member <成员目录>` 默认在核心超过
   13,000 预算词时报 FULL，按[布局说明](references/skill-layout.md)原样搬动或分页，保留全部有据内容。
   默认跳过 T3.7。用户明确要求搬证据入账本时才传 `move_to_ledger: true` 和 `request` 原话，两份快照用 `--verbatim` 核对。

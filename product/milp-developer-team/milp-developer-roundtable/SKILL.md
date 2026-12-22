@@ -6,13 +6,37 @@ description: |
 type: roundtable
 ---
 
+<!-- Team template (roundtable skill) → product/<team>/<roundtable>/SKILL.md.
+     T0: scripts/new_team.py fills the double-brace placeholders; the Team table gets one row per member (slug, name and
+         a TODO lens cell).
+     T2: scripts/workflows/team-layer.js fills the TODO items marked team-layer.js from the members' Roundtable Cards
+         (description, Team table, Problem Card fields, seating table, first fault lines, plan items, Outside the Team,
+         Shared References, Honest Boundary with its pre-T3 wording, research date).
+     T3.8: scripts/workflows/team-integrate.js rewrites the fault lines, "Papers behind the documented disagreements", the
+         Honest Boundary bullets on coverage and on how the fault lines are grounded, and the research date, all from the
+         card evidence. No TODO item may remain after T2 (base tier) or after T3.8 (deep tier).
+     Open work: grep -n "TODO" SKILL.md. See product/dfo-team for a worked example (dfo-roundtable/SKILL.md).
+     Team layer (T2) 2026-12-04: Rothberg (paper cards from T3.5, synthesis pending) and the guest Achterberg seated;
+     Gamrath, Perregaard and Berthold have no skill yet and are not seated.
+     Team integration (T3.8) 2026-12-05: fault lines, their papers, the Honest Boundary and the research date rewritten
+     from Rothberg's synthesis and card key and the guest's cards; Rothberg's interim brief note replaced by a one-line
+     card-key pointer (his SKILL.md now closes the card index that the generic brief names); Guest seat note: the statement
+     that Rothberg's record is silent on conflicts and symmetry corrected to his playbook's co-signed records and
+     co-invented patent; Problem Card test-set cell: one co-signed caution dropped as a sealed-material precaution
+     (Rothberg's 09, Held back). Fixes after two read-only reviews the same day.
+     Team layer (T2) rerun 2026-12-05: Gamrath seated (paper cards from T3.5, synthesis pending, so his card ids are cited
+     without card pages); fault line 6 added and Gamrath added to 1-5; the seating hand-off now follows both playbooks.
+     Perregaard and Berthold still have no skill and are not seated. Fixes after two read-only reviews the same day:
+     Gamrath's FL4 and FL6 figures moved to the pages that hold them, his FL2 credit and FL3 quote narrowed, two
+     Rothberg FL2 citations replaced by open-file ones, the FL6 tag moved to the leads, the test-set field asks for the
+     bias direction, the learned-branching and Koch et al. lines narrowed to their sources, the OPUS check reworded.
+     Team integration (T3.8) 2026-12-06: Gamrath's card key, card pages, catalog and playbook added after his synthesis
+     and claim audits. All six fault lines kept.
+     2026-12-12: Perregaard and Berthold seated, FL2 and FL4 extended with their targeted records. -->
+
 # MILP Developer Team · Roundtable
 
 > Several research traditions, one problem, one plan — and you in the chair.
-
-<!-- reading-note:begin · written by scripts/answer_standard.py from references/answer-standard.md; edit that file, not this note -->
-> **Reading this skill.** Read to the last section, *Honest Boundary*, before the first round. When a conversation is compacted, only the opening part of a skill is carried over, without the later steps of the protocol, the checkpoints and the plan template. If you can no longer see that last section, read this file again from its folder before the next step. Then restate in a few lines, from the summary you were given, the problem, who is seated, what the user has decided and what is still open, and let the user correct it before the discussion goes on.
-<!-- reading-note:end -->
 
 ## Team
 
@@ -387,31 +411,3 @@ Fault line (FL) and the member cards that read each paper or recording. Rothberg
 ---
 
 > Generated with [女娲 · Skill造人术](https://github.com/alchaincyf/nuwa-skill) research-craft mode
-
-<!-- Team template (roundtable skill) → product/<team>/<roundtable>/SKILL.md.
-     T0: scripts/new_team.py fills the double-brace placeholders; the Team table gets one row per member (slug, name and
-         a TODO lens cell).
-     T2: scripts/workflows/team-layer.js fills the TODO items marked team-layer.js from the members' Roundtable Cards
-         (description, Team table, Problem Card fields, seating table, first fault lines, plan items, Outside the Team,
-         Shared References, Honest Boundary with its pre-T3 wording, research date).
-     T3.8: scripts/workflows/team-integrate.js rewrites the fault lines, "Papers behind the documented disagreements", the
-         Honest Boundary bullets on coverage and on how the fault lines are grounded, and the research date, all from the
-         card evidence. No TODO item may remain after T2 (base tier) or after T3.8 (deep tier).
-     Open work: grep -n "TODO" SKILL.md. See product/dfo-team for a worked example (dfo-roundtable/SKILL.md).
-     Team layer (T2) 2026-12-04: Rothberg (paper cards from T3.5, synthesis pending) and the guest Achterberg seated;
-     Gamrath, Perregaard and Berthold have no skill yet and are not seated.
-     Team integration (T3.8) 2026-12-05: fault lines, their papers, the Honest Boundary and the research date rewritten
-     from Rothberg's synthesis and card key and the guest's cards; Rothberg's interim brief note replaced by a one-line
-     card-key pointer (his SKILL.md now closes the card index that the generic brief names); Guest seat note: the statement
-     that Rothberg's record is silent on conflicts and symmetry corrected to his playbook's co-signed records and
-     co-invented patent; Problem Card test-set cell: one co-signed caution dropped as a sealed-material precaution
-     (Rothberg's 09, Held back). Fixes after two read-only reviews the same day.
-     Team layer (T2) rerun 2026-12-05: Gamrath seated (paper cards from T3.5, synthesis pending, so his card ids are cited
-     without card pages); fault line 6 added and Gamrath added to 1-5; the seating hand-off now follows both playbooks.
-     Perregaard and Berthold still have no skill and are not seated. Fixes after two read-only reviews the same day:
-     Gamrath's FL4 and FL6 figures moved to the pages that hold them, his FL2 credit and FL3 quote narrowed, two
-     Rothberg FL2 citations replaced by open-file ones, the FL6 tag moved to the leads, the test-set field asks for the
-     bias direction, the learned-branching and Koch et al. lines narrowed to their sources, the OPUS check reworded.
-     Team integration (T3.8) 2026-12-06: Gamrath's card key, card pages, catalog and playbook added after his synthesis
-     and claim audits. All six fault lines kept.
-     2026-12-12: Perregaard and Berthold seated, FL2 and FL4 extended with their targeted records. -->

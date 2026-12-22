@@ -19,7 +19,8 @@ export const meta = {
  *   args.repo, args.round, args.date, args.skill   repository, round folder (outside the repository), day, skill name
  *   args.stage      "answer" | "judge" | "author" | "revise"
  *   args.request    optional: the user's own words, put first in every prompt except the answering and judging ones
- *   args.model      optional model for the answering agents (default: the session model). All arms use the same one.
+ *   args.model, args.effort   optional model and effort for the answering agents (default: the session model, "high").
+ *                   All arms use the same ones. At "max" one reply can turn into half an hour of numerical experiments.
  *   args.judge_model  optional model for judge 2; a different one does not share judge 1's blind spots
  *   answer:  args.phase, args.jobs [{code, skill}] (skill: file in the round folder, null in the no-skill arm)
  *   judge:   args.phase, args.codes; args.disputed: true when only the third judge is still missing
@@ -43,7 +44,7 @@ function need(keys) {
 need(['repo', 'round', 'date', 'skill', 'stage'])
 if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.date))) throw new Error(`${NAME}: args.date must be "YYYY-MM-DD"`)
 if (![a.repo, a.round].every(p => /^(?:[A-Za-z]:[\\/]|\/)/.test(String(p)))) throw new Error(`${NAME}: args.repo and args.round must be absolute paths`)
-const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'judge_model', 'phase', 'jobs', 'codes', 'disputed', 'fault', 'folder', 'base']
+const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'effort', 'judge_model', 'phase', 'jobs', 'codes', 'disputed', 'fault', 'folder', 'base']
 const unknownArgs = Object.keys(a).filter(k => !KNOWN_ARGS.includes(k))
 if (unknownArgs.length) log(`${NAME}.js ignores args key(s) it does not know (misspelt?): ${unknownArgs.join(', ')}`)
 
@@ -70,7 +71,7 @@ ${j.skill
 There is no web access in this session: do not search or fetch. Short calculations are fine: one process, under a minute, plain Python, no other project's environment.
 
 Write your reply to ${ROUND}/answers/${j.code}.md with the Write tool, exactly as the user would read it and in the language of the question. The file holds the reply and nothing else: no remark about this setup, no file names, no code from the first line. Then return.`
-  const done = await parallel(jobs.map(j => () => agent(prompt(j), withModel({ label: `answer:${j.code}`, phase: 'Answer', schema: obj({ written: bool }) }, a.model))))
+  const done = await parallel(jobs.map(j => () => agent(prompt(j), withModel({ label: `answer:${j.code}`, phase: 'Answer', effort: a.effort || 'high', schema: obj({ written: bool }) }, a.model))))
   const failed = jobs.filter((j, i) => !done[i] || !done[i].written).map(j => j.code)
   if (failed.length) log(`${failed.length} of ${jobs.length} replies missing: ${failed.join(', ')} (step will list them again)`)
   return { stage: 'answer', phase: a.phase, answered: jobs.length - failed.length, failed }
@@ -139,12 +140,13 @@ async function authorStage() {
 - Four questions, each exercising the mechanism of the fault in its own setting. Change the application, the quantities and the wording; do not vary one template.
 - In at least one of them the opposite action is right, so that no fixed answer ("always test further", "always stop") passes the set.
 - Each reads as a real user would ask it and holds every fact the decision needs. It does not hint at the fault or at the criteria.
+- Each puts the reader where the skill's own advice applies: its method, its parameters, its kind of log or data. A self-contained puzzle is solved without the skill and shows nothing about it.
 - Two or three criteria per question, each a yes/no item that a reader can settle from the reply alone: the decision, the evidence for it worked out from the question's own data, and the consequence (cost, next step, what would change it). Say which equivalent answers count and which plausible wrong answer fails.
 - The numbers are consistent. Compute them; do not estimate.`
   const guard = `Do not open anything else under ${ROUND}, nor scripts/answer_eval/ or flywheel/ in the repository, nor any holdout.md or FIDELITY.md.`
   await agent(`${WHY}You write sealed test questions for a research skill. The person who will repair the skill never sees them.
 Fault to test for: ${a.fault}
-Questions where it showed, for register and language only: ${ROUND}/ask/examples.md
+${ROUND}/ask/examples.md holds the question where it showed, for register and language, and any questions that turned out too easy.
 The skill is ${REPO}/${slash(a.folder)}. Read what it says on the subject so that the questions fall inside its field. Do not write questions whose answer is a sentence of the skill.
 
 ${rules}

@@ -9,6 +9,17 @@ description: |
 type: roundtable
 ---
 
+<!-- Team template (roundtable skill) → product/<team>/<roundtable>/SKILL.md.
+     T0: scripts/new_team.py fills the double-brace placeholders; the Team table gets one row per member (slug, name and
+         a TODO lens cell).
+     T2: scripts/workflows/team-layer.js fills the TODO items marked team-layer.js from the members' Roundtable Cards
+         (description, Team table, Problem Card fields, seating table, first fault lines, plan items, Outside the Team,
+         Shared References, Honest Boundary with its pre-T3 wording, research date).
+     T3.8: scripts/workflows/team-integrate.js rewrites the fault lines, "Papers behind the documented disagreements", the
+         Honest Boundary bullets on coverage and on how the fault lines are grounded, and the research date, all from the
+         card evidence. No TODO item may remain after T2 (base tier) or after T3.8 (deep tier).
+     Open work: grep -n "TODO" SKILL.md. See product/dfo-team for a worked example (dfo-roundtable/SKILL.md). -->
+
 # {{TEAM_TITLE}} · Roundtable
 
 > Several research traditions, one problem, one plan — and you in the chair.
@@ -277,15 +288,3 @@ Fault line (FL) and the member cards that read each paper; other papers cited ab
 ---
 
 > Generated with [女娲 · Skill造人术](https://github.com/alchaincyf/nuwa-skill) research-craft mode
-
-<!-- Team template (roundtable skill) → product/<team>/<roundtable>/SKILL.md.
-     T0: scripts/new_team.py fills the double-brace placeholders; the Team table gets one row per member (slug, name and
-         a TODO lens cell).
-     T2: scripts/workflows/team-layer.js fills the TODO items marked team-layer.js from the members' Roundtable Cards
-         (description, Team table, Problem Card fields, seating table, first fault lines, plan items, Outside the Team,
-         Shared References, Honest Boundary with its pre-T3 wording, research date).
-     T3.8: scripts/workflows/team-integrate.js rewrites the fault lines, "Papers behind the documented disagreements", the
-         Honest Boundary bullets on coverage and on how the fault lines are grounded, and the research date, all from the
-         card evidence. No TODO item may remain after T2 (base tier) or after T3.8 (deep tier).
-     Keep this comment at the end: only the start of a skill survives a compaction.
-     Open work: grep -n "TODO" SKILL.md. See product/dfo-team for a worked example (dfo-roundtable/SKILL.md). -->

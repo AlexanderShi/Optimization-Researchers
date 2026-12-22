@@ -28,7 +28,7 @@ flowchart LR
 | Collect | Faults in real consultations, your corrections, errors judges point out, gate warnings and unread sources go into [queue.json](queue.json) | Anyone, one entry per matter |
 | Queue | Score = impact × reach ÷ cost, doubled when the skill makes the answer worse (`harm`) | `flywheel.py next` |
 | Reproduce | The old version answers the original question three times afresh, and so does the model without the skill. At least two of the three old replies must fail | Workflow stages `answer`, `judge` |
-| Old version first | Four target questions with the same mechanism; the old version answers each once. If it passes all four, the questions cannot decide anything and the round stops before the skill is touched | Same. Without target questions an independent author writes them (`author`) |
+| Old version first | Four target questions with the same mechanism; the old version answers each once. If it passes all four, the questions cannot decide anything and are replaced once. If it passes the new ones too, the round stops before the skill is touched | Same. An independent author writes the questions when there are none or they are replaced (`author`) |
 | Repair | One writer sees only the development question, finds the sentence at fault and edits it in place. A second agent reviews read-only, a third settles the findings | Workflow stage `revise` |
 | Blind test | Old and new each reach 12 replies on the target questions and 2 on every guard. Two judges mark item by item; a third settles disagreements | Workflow stages `answer`, `judge` |
 | Decide | A script applies the rule stored in `round.json` before the round began | `flywheel.py step` |
@@ -58,7 +58,7 @@ Round folders live outside the repository (`~/.optimization-researchers/rounds/`
 | The fault is repaired | The candidate passes at least 10 of 12 target replies and at least 4 more than the old version |
 | Nothing else broke | No guard item that the old version met in both replies is missed by the candidate in both. A tie passes |
 | No new errors | Technical errors that would change the user's decision, and claims of work that was never run, are no more frequent than in the old version |
-| Early stop | The old version passes every target question, or the candidate's first replies pass only one |
+| Early stop | The old version passes every target question even after they were replaced once, or the candidate's first replies pass at most one |
 
 A reply passes a question only if it meets every criterion. In simulation a change without effect is adopted about 1%–4% of the time; one that raises the pass rate from 30% to 90% is adopted about 87% of the time, from 50% to 90% about 68%. A result holds only for the model used.
 
@@ -68,14 +68,14 @@ The first rule (2026-11-29) asked the candidate to beat the old version on a hel
 
 ## Content grows, it does not shrink
 
-Every turn adds content. Once a file is full, the easiest way out is to shorten what is there, and that is where distortion comes from. Content can be lost in two places; each has its own mechanism:
+Every turn adds content. Once a file is full, the easiest way out is to shorten what is there, and that is where distortion comes from. One command before each edit and one after it:
 
-| Where it is lost | Before | Now |
+| | Before | Now |
 |---|---|---|
-| While writing | A full file was reported and a person migrated it; no gate noticed when ordinary sentences were deleted | Before the edit `skill_layout.py ensure` moves records verbatim into part files or splits pages. Afterwards `check_loss.py` compares the whole folder sentence by sentence; anything gone, weakened, left only in research notes or renumbered needs a reason and evidence. **Length is not a reason** |
-| After a conversation is compacted | Only the opening part of each used skill comes back. In roundtables and the Lead, the later protocol, the checkpoints and the plan template lie beyond it | Roundtable and Lead files open with a reading note: read the file again, then restate the problem, the seats, the decisions and the open points for you to correct. `answer_standard.py` writes and checks it. The comparison is in [answer-standard.md](../references/answer-standard.md) (in Chinese) |
+| Before writing | A full file was reported and waited for a person to migrate it | When a file is nearly full, `skill_layout.py ensure` moves records verbatim into part files or splits pages, checked byte for byte |
+| After the edit | Gates checked card ids, cited pages and quotations; a deleted ordinary sentence went unnoticed | `check_loss.py` compares the whole folder sentence by sentence. Anything gone, weakened (a number, source, quotation or qualifier missing), left only in research notes or renumbered needs a reason and evidence. **Length is not a reason** |
 
-Of 49 seeded edits `check_loss.py` reports 47; the other two lose nothing. The earlier gates pass most of them. T4 and T3.8 require it; in T3.6 the reviewer goes through its list.
+Of 49 seeded edits `check_loss.py` reports 47; the other two lose nothing. Flywheel candidates, T4 and T3.8 must pass it; in T3.6 the reviewer goes through its list.
 
 ## Where questions come from
 

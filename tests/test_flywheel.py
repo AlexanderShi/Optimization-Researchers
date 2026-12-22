@@ -15,6 +15,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import flywheel as fw
 
 
+SAMPLE = "---\nname: sample\n---\n\n# Sample\n\n## Steps\n1. Do one thing.\n\n## Research Heuristics\n- Stop when three rounds bring nothing.\n\n## Limits\nNone known.\n"
+
+
+def small_export(folder, commit, out):
+    """Stands in for git archive of a whole skill, which one test exercises for real."""
+    fw.write_json(out / "unused.json", {})
+    (out / "SKILL.md").write_text(SAMPLE, encoding="utf-8")
+
+
 def question(name, role_text="decision"):
     return {"id": name, "prompt": f"Question {name}?", "criteria": [{"id": "decision", "text": role_text}, {"id": "basis", "text": "why"}]}
 
@@ -29,9 +38,11 @@ class FlywheelTests(unittest.TestCase):
             patch = mock.patch.object(fw, name, self.tmp / "state" / name.lower())
             patch.start()
             self.addCleanup(patch.stop)
-        patch = mock.patch.object(fw, "commands_run", lambda codes: {codes[0]: ["python check.py"]})
-        patch.start()
-        self.addCleanup(patch.stop)
+        self.real_export = fw.export
+        for name, stand_in in (("commands_run", lambda codes: {codes[0]: ["python check.py"]}), ("export", small_export)):
+            patch = mock.patch.object(fw, name, stand_in)
+            patch.start()
+            self.addCleanup(patch.stop)
         # Question files are resolved against the repository. An absolute path works as well.
         self.sets = {"dev": [question("D")], "target": [question(f"V{i}") for i in range(4)], "guard": [question("G")]}
         cases = []
@@ -111,11 +122,30 @@ class FlywheelTests(unittest.TestCase):
         self.assertEqual(result["verdict"], "not-reproduced")
         self.assertIsNone(fw.Round(self.round).info["candidate"])
 
-    def test_questions_the_old_version_already_passes_stop_before_any_edit(self):
+    def test_targets_the_old_version_passes_are_replaced_once_and_then_stop_the_round(self):
         self.begin()
-        result = self.play(lambda job, _: job["question"] != "D" or job["arm"] == "none")
-        self.assertEqual(result["verdict"], "saturated")
+        easy = lambda job, _: job["question"] != "D" or job["arm"] == "none"
+        self.assertEqual(self.play(easy, until="author")["stage"], "author")
+        self.preview()
+        self.assertIn("Too easy", (self.round / "ask/examples.md").read_text(encoding="utf-8"))
+        fw.write_json(self.round / "sealed/targets.json", [question(f"W{i}") for i in range(4)])
+        self.quiet(fw.step, self.round)
+        self.assertEqual({j["question"] for j in fw.Round(self.round).jobs("probe")}, {"W0", "W1", "W2", "W3"})
+        result = self.play(easy)
+        self.assertEqual((result["verdict"], result["first"]), ("saturated", [4, None, 4]))
         self.assertIsNone(fw.Round(self.round).info["candidate"])
+        self.quiet(fw.close, self.round, "")
+        cases = json.loads(fw.CASES.read_text(encoding="utf-8"))
+        self.assertEqual({c["id"]: c["role"] for c in cases}, {"dev": "dev", "target": "guard", "guard": "guard", "round-targets": "guard"})
+
+    def test_replaced_targets_can_still_lead_to_adoption(self):
+        self.begin()
+        fault = lambda job, _: job["arm"] != "old" or job["question"][0] in "GV"
+        self.play(fault, until="author")
+        fw.write_json(self.round / "sealed/targets.json", [question(f"W{i}") for i in range(4)])
+        self.quiet(fw.step, self.round)
+        result = self.play(fault)
+        self.assertEqual((result["verdict"], result["target"]), ("adopted", [0, 12, 12]))
 
     def test_a_repair_that_breaks_a_guard_is_rejected(self):
         self.begin()
@@ -198,20 +228,24 @@ class FlywheelTests(unittest.TestCase):
     def test_a_candidate_that_lost_text_is_not_accepted(self):
         self.begin()
         self.play(lambda job, _: job["arm"] != "old" or job["question"] == "G", until="revise")
-        real = fw.export
 
         def lossy(folder, commit, out):
-            real(folder, commit, out)
+            small_export(folder, commit, out)
             path = out / "SKILL.md"
-            text = path.read_text(encoding="utf-8")
-            at = text.index("## Research Heuristics")
-            path.write_text(text[:at] + text[text.index("\n## ", at + 5):], encoding="utf-8")
+            path.write_text(SAMPLE.replace("- Stop when three rounds bring nothing.\n", ""), encoding="utf-8")
         with mock.patch.object(fw, "export", lossy):
             code, out = self.quiet(fw.candidate, self.round, "HEAD", None)
         self.assertEqual(code, 1)
         self.assertIn("undeclared", out)
         self.assertIsNone(fw.Round(self.round).info["candidate"])
         self.assertFalse((self.round / "arms/new").exists())
+
+    def test_an_exported_version_holds_no_sealed_or_private_file(self):
+        out = self.tmp / "exported"
+        self.real_export(fw.skill_folder("tobias-achterberg"), "HEAD", out)
+        names = {p.relative_to(out).as_posix().lower() for p in out.rglob("*") if p.is_file()}
+        self.assertIn("skill.md", names)
+        self.assertFalse([n for n in names if n.endswith(("holdout.md", "fidelity.md", "10-claim-audit.md")) or "private/" in n])
 
     def test_the_round_folder_stays_outside_the_repository(self):
         with self.assertRaises(ValueError):
