@@ -263,10 +263,10 @@
 - It awards one point each for "Extensive use of performance profile plots for algorithm comparision" and "Writing stile".
 - In the 2021–22 lecture list (OR2-22), lesson 5 covers the 2-OPT move and algorithm comparison through performance profiles (paraphrase: the title overlaps a URL in the extracted text). The course's performance-profile tool cites Dolan and Moré (2002) and takes a shift and a time limit as parameters (PP17).
 
-**4.7 2026: pre-registration, A/A controls, scripts for every number.** [stated, 2026, AI-assisted]
+**4.7 2026: pre-registration, A/A controls, scripts for every number.** [stated, 2026, AI-assisted; MBP26 carries no AI declaration]
 
 - MBP26 p.2: hypotheses, endpoints and stopping rules were registered before the confirmatory runs, "so that the order in which things happened need not be taken on our word". An A/A arm calibrates the noise floor.
-- MBP26 p.8 records the registration rule "if D > 0.12 the study is reported as inconclusive, not as a negative result".
+- MBP26 p.8 records the registration rule "if σD > 0.12 the study is reported as inconclusive, not as a negative result". It is the plan's power contingency: σD is the standard deviation over seeds of the paired difference (p.15). The rule guards an underpowered study against a false negative (p.15); it is not about an effect that cannot be separated from a nuisance factor.
 - The FPC26 README (GitHub): "Everything the paper reports is produced by a script in this repository from the raw result files shipped here. No number in the paper is typed by hand". FPC26 p.12: "We declared twelve comparisons (the rows of Table 3) before looking at the data", with Holm's correction.
 
 ---
@@ -418,7 +418,7 @@
 - **C2. Quick-and-dirty against pre-registered.**
   - 2012–2016: "We apply a very quick-and-dirty selection criterion for the run to bet on" (EURO12 PDF p.19). "Our very first implementation worked so well that we did not have an incentive to try and improve it #OccamPrinciple" (CORS15 PDF p.26). Results presented as proofs of concept (R11).
   - 2026: a pre-registered design with an A/A noise arm, timestamped amendments and "294 passing tests" (MBP26 pp.2, 8, 10), and twelve pre-declared comparisons under Holm's correction (FPC26 p.12).
-  - The domains differ (MIP heuristics against ML training and a re-study), and the 2026 texts are AI-assisted.
+  - The domains differ (MIP heuristics against ML training and a re-study), and of the two 2026 texts FPC26 is AI-assisted, while MBP26 carries no AI declaration.
 - **C3. "Theorem" against "Conjecture" for cuts in enumeration.**
   - "Theorem. Using cuts within an enumerative scheme is good." (ISMP18 PDF p.6, July 2018; VRL25 PDF p.6, June 2025)
   - "Conjecture: Using cuts within an enumerative scheme is good." (AIY26 PDF p.2, February 2026)

@@ -11,7 +11,7 @@
 - [Anti-patterns](#anti-patterns) · [Trajectory, Latest and Lineage](#trajectory) · [Inner tensions](#inner-tensions) · [Mentor voice](#mentor-voice) · [Roundtable Card](#roundtable-card)
 - [Honest Boundary](#honest-boundary) · [Corrections](#corrections) · [Promotions and the candidate pool](#promotions) · [Rejected updates](#rejected) · [Held back under the holdout rule](#held-back) · [Sources appendix](#sources) · [Card key](#card-key)
 
-> Date: 2026-11-28 (stage T3.6, team-synthesize). The full evidence behind `../../SKILL.md`. SKILL.md keeps, per item, the strongest statement and cards, a one-line say–do count, at most four variant or correction bullets and a pointer to the matching section here. Each section has up to four parts: **Full-text evidence** (copied word for word from [08-deep-reading-synthesis.md](08-deep-reading-synthesis.md), which is traceable to the cards, with its headings set in bold; or, where 08 has nothing, taken from the named cards), **Counts**, **Added in T3.6** (what this pass wrote into SKILL.md, with card ids) and **Before T3.6 (moved verbatim)** (the SKILL.md item as it stood on 2026-11-14, built from web research, 46 talk decks and the notes 01–06 without full-text reading; kept in fenced blocks, word for word, so nothing is lost). Copied 08 text is left as copied; 08 itself is edited only for links and counts.
+> Date: 2026-11-28 (stage T3.6, team-synthesize). The full evidence behind `../../SKILL.md`. SKILL.md keeps, per item, the strongest statement and cards, a one-line say–do count, at most four variant or correction bullets and a pointer to the matching section here. Each section has up to four parts: **Full-text evidence** (copied word for word from [08-deep-reading-synthesis.md](08-deep-reading-synthesis.md), which is traceable to the cards, with its headings set in bold; or, where 08 has nothing, taken from the named cards), **Counts**, **Added in T3.6** (what this pass wrote into SKILL.md, with card ids) and **Before T3.6 (moved verbatim)** (the SKILL.md item as it stood on 2026-11-14, built from web research, 46 talk decks and the notes 01–06 without full-text reading; kept in fenced blocks, word for word, so nothing is lost). Copied 08 text is left as copied; 08 itself is edited only for links and counts. Exception: on 2026-12-22 three statements were corrected against their sources, two of them in 08 and in the copies here (the cut from 63 combinations to 14 [S126 p. 12] and the condition of the cutoff tight at no integer point [D009 pp. 2, 15]), the third in 08 only (the certificate of a rank above 1, which the source gives for lifted cycle inequalities [S102 pp. 35, 40]). Lines that this file does not copy from 08 carry the date of their correction where they stand.
 >
 > **How to read.** `[S011 p. 12]` is paper card S011 at the `[[page N]]` page of the file the card read, the file listed for that ID in [../sources/papers/INDEX.md](../sources/papers/INDEX.md); most files are author preprints, technical reports, manuscripts or arXiv versions, and each card's Read line names the version (column *Version read* of the [card key](#card-key)). Abstract- and metadata-level cards are cited by ID only. Deck keys (EURO12 PDF p.23, CORS15 PDF p.13) are PDF pages of his talk decks, and note pointers (01 SW2, 02 R7, 03 PE-13, 05 Q4, 06 §2.3) are items of the research notes 01–06; both come from the pre-synthesis research. Marks: ✅ evidence · ⚠ variant (kept, nothing deleted) · ✗ contradiction or correction. PD, DM, EP and WM ids are entries of [../technique-catalog.md](../technique-catalog.md). Quotation marks enclose only text copied from a card that copied it verbatim from the text (`verify_card_quotes.py`, 2026-11-28: 358 quotes, 358 exact; every quotation added in T3.6 was re-found in a card and in its text file on 2026-11-28) or, where a deck key follows and in the *Before* blocks, text the pre-synthesis SKILL.md quoted from his decks and the notes. Wording of SKILL.md itself is set in italics.
 >
@@ -148,7 +148,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
   - Steiner trees: edge variables dropped under uniform costs, a filter on cheap instance features picks the model per class, thin and fat measured on the same instances, and the thin model loses on one class and runs out of memory on another [S040 pp. 1–2, 4–5, 13–14, 17].
   - Symmetry by aggregation: clones aggregated into types [S067 pp. 3–5]; one variable per orbit, which alone lifts the solved multiple-knapsack count from 65 to 82 [S097 pp. 4–6, 20, 24]; the conference version [D013 pp. 1, 4–6].
   - Model chosen for the instances: by where the feasibility rules live [S012 pp. 6–9]; by size, with a compact, possibly weaker model beyond about 1,000 sites [S154 pp. 7–9]; the 2026 slim MILP field model and its projected master [S143 pp. 17–18, 24–25; S144 pp. 3–4, 7–8; S162 pp. 2–3, 7, 12, 17].
-  - Subtraction (step 5): "We then followed an inverse path and disabled/simplified the new features until we found which are the ideas that really made a difference." [S059 p. 5]; three pieces built, measured and removed [S079 pp. 9, 12–13]; one device at a time and all at once [S125 pp. 19–21; S057 pp. 25–26]; ablation arm in every table [S032 pp. 16–19]; 63 portfolio combinations cut to 14 [S126 pp. 12, 24–25]; already in 1995, both cut classes removed at once [S060 pp. 8–9, 11].
+  - Subtraction (step 5): "We then followed an inverse path and disabled/simplified the new features until we found which are the ideas that really made a difference." [S059 p. 5]; three pieces built, measured and removed [S079 pp. 9, 12–13]; one device at a time and all at once [S125 pp. 19–21; S057 pp. 25–26]; ablation arm in every table [S032 pp. 16–19]; 63 combinations of variable and value strategies cut to 14 by preliminary tests [S126 p. 12], then a hand-picked portfolio stopped after each stage to see what the stage adds [S126 pp. 24–25]; already in 1995, both cut classes removed at once [S060 pp. 8–9, 11].
 - **Stated (co-signed).** A weaker relaxation is no drawback inside a heuristic: "According to our opinion, this is not a drawback within heuristic algorithms, where the main objective is to determine good SCP solutions without insisting in proving optimality." [S003 p. 5]; "In addition, no strict correlation exists between the lower bound value L(u) and the quality of the SCP solution found." [S004 p. 5]. Weak big-M models become effective inside proximity search [S052 p. 24]. "The lesson learned is that, in some cases, the simpler the formulation, the more likely it will not introduce nasty side effects." [S067 p. 7].
 - **Say–do update.** ✅ stated and practised, with dates widened: projection from 1999 [S069; S073; S028; S013; S006], fat and slim from 2007 [D004; S018; S010], the heuristic-side preference for a weaker relaxation stated in 1999–2000 [S004 p. 5; S003 p. 5].
 - **Variants.** Strengthen first, thin only after the full model fails, then repair with an exact LP [S046 pp. 8–23; S198 pp. 49–63]; the limitation *for exact work he calls the root LP bound critical* has a counter-case, the root bound "is not a discriminating factor" among the QAP forms [S067 p. 7]; subtraction decided per instance class (an ingredient kept because it pays on the hard instances though it slows another class) [S124 pp. 20–22]; cumulative ablation instead of subtraction [S038 pp. 16–18]; a subtraction finding (switching cuts off is faster) reported while the cut version stays in the table [S137 p. 9; D019 pp. 7–8]; the tighter surrogate was the easier model, and modelling the actual weekly rule saved another 2% of duties [S015 p. 11]; dominance thinning stopped where it would cost the solver its generic branching [S092 pp. 3–4, 7–8]; thinning degrees of freedom to cure overfitting [S109 pp. 7–9, 16]; subtraction applied to someone else's pipeline [S161 pp. 1–3].
@@ -533,6 +533,8 @@ Cards: 11 evidence, 8 variant, 0 contradiction; works 11 / 8 / 0; read in full o
 **Different from standard practice**: old claims are usually defended or left alone; here one's own literature is a source of problems.
 **Limitations**: a **senior strategy** (early-career version: re-test a claim of your thesis or group, or a prescription implementations dropped). The strongest cases are 2026, unreviewed and AI-assisted; FP 2.0 itself used the static cutoff the 2026 study measures as lossy; no published reply to an outside critic was found (05 §13.7).
 ```
+
+*Correction (2026-12-22):* two lines above say more than their sources. Step 6 cites MBP26 p.8 for an effect that cannot be separated from a nuisance factor; the rule registered there guards an underpowered study against a false negative [S163 pp. 8, 15], and the case of the nuisance factor is the outcome, at B = 512, of a later registered control [S163 pp. 21–22]. In Limitations, *AI-assisted* holds for the pump study [S164 p. 25]; the minibatch re-test carries no statement on AI assistance [S163]. SKILL.md has the corrected lines.
 
 ### Before T3.7 (moved verbatim)
 
@@ -954,11 +956,11 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 **D. Numerically safe by construction (extends H10)**
 
-H10 checks a posteriori; the record also designs validity in: a cutoff 2cᵀx ≤ 2U − 1 that is tight at no integer point and a lexicographic simplex by reoptimizations instead of a perturbed objective [D009 pp. 4–5, 15, 19]; cut validity tied to the LP solver's reduced-cost test with a conservative ε and integer arithmetic [S074 pp. 10–11]; separation at y* + 2ε, which keeps cuts valid and helps plain Kelley, and a strengthening skipped near 0 and 1 [S011 p. 12; S195 pp. 13–14]; intersection-cut coefficients computed from the original data, so that numerical error only weakens the cut [S016 pp. 18–21; S079 pp. 7–8], with his decks naming tableau accuracy as the risk [S194 pp. 19–20; S190 pp. 9–10]; floating-point facets checked in exact arithmetic and an oracle recomputed by an independent LP [S143 pp. 16, 24].
+H10 checks a posteriori; the record also designs validity in: a cutoff 2cᵀx ≤ 2U − 1 that is tight at no integer point (costs and variables integer [D009 p. 2]) and a lexicographic simplex by reoptimizations instead of a perturbed objective [D009 pp. 4–5, 15, 19]; cut validity tied to the LP solver's reduced-cost test with a conservative ε and integer arithmetic [S074 pp. 10–11]; separation at y* + 2ε, which keeps cuts valid and helps plain Kelley, and a strengthening skipped near 0 and 1 [S011 p. 12; S195 pp. 13–14]; intersection-cut coefficients computed from the original data, so that numerical error only weakens the cut [S016 pp. 18–21; S079 pp. 7–8], with his decks naming tableau accuracy as the risk [S194 pp. 19–20; S190 pp. 9–10]; floating-point facets checked in exact arithmetic and an oracle recomputed by an independent LP [S143 pp. 16, 24].
 
 ### Added in T3.6
 
-- The stress test [S011 p. 16]; every solution re-read [S164 pp. 11, 17]; the extension *design validity in* (catalog DM26, DM27) with the cutoff tight at no integer point [D009 p. 15]. Filed as an extension of this item, not a new heuristic (08 §5 D and §10 item 11).
+- The stress test [S011 p. 16]; every solution re-read [S164 pp. 11, 17]; the extension *design validity in* (catalog DM26, DM27) with the cutoff tight at no integer point, for an objective that is integral at every feasible solution [D009 pp. 2, 15] (condition added on 2026-12-22). Filed as an extension of this item, not a new heuristic (08 §5 D and §10 item 11).
 - **Review fix**: the pointer *03 PE-29*, into a note the user may not open, is replaced by its catalog entry, EP28 (the cut-validity stress test) [S011 p. 16].
 
 ### Before T3.6 (moved verbatim)
@@ -1073,6 +1075,8 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 4. **"The in-out cut loop is his invention."** The 2009 *yoyo search* manuscript presented it as new; the 2010 paper credits Ben-Ameur and Neto (DOI 10.1002/net.20137) (01 C3).
 5. **"Local branching is a primal heuristic."** The 2003 paper presents an exact *strategic* branching scheme around a *tactical* black-box solver (01 SW1). Likewise the 2005 pump did not ignore the objective: it had a cutoff with a recovery LP (01 SW2).
 ```
+
+*Correction (2026-12-22):* Misreading 2 above gives SCIP's pump FP 2.0's propagation rounding. SCIP has it only as an option (usefp20), off by default like the local-branching stage (stage3) [S164 p. 9] (05 §2.3). SKILL.md has the corrected line.
 
 ### Before T3.7 (moved verbatim)
 
@@ -1215,7 +1219,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 ### Added in T3.6
 
 - Card pages on Origin and Key insight; Minimum evidence now names its source (01 SW2) and gives the paper's own figures [S007 pp. 1, 5–7]; Abandoned paths dated to the 2004 preprint [S085 pp. 1, 4]; the 2026 row [S164 pp. 1, 13–14].
-- **Review fix**: Origin tagged [joint] (the card cited is co-signed with Glover and Lodi); the 2026 row gives the outcome: added to SCIP's weighted pump, cutoff plus recovery is better on 116 and worse on 9 of the 176 instances (of 424) where it finds a solution, and the median final gap falls from 59% to 30%, in a comparison marked as added after the declared design [S164 p. 1].
+- **Review fix**: Origin tagged [joint] (the card cited is co-signed with Glover and Lodi); the 2026 row gives the outcome: added to SCIP's weighted pump, cutoff plus recovery is better on 116 and worse on 9 of the 176 instances (of 424) where one pilot run of that pump alone had found a solution [S164 p. 11] (corrected on 2026-12-22; the row said *where it finds a solution*), and the median final gap falls from 59% to 30%, in a comparison marked as added after the declared design [S164 p. 1].
 
 ### Before T3.6 (moved verbatim)
 
@@ -1242,6 +1246,8 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 ```markdown
 | 2026 return | Unreviewed, AI-assisted: cutoff-plus-recovery measured inside SCIP on MIPLIB 2017. Added to SCIP's weighted pump it is better on 116 and worse on 9 of the 176 instances (of 424) where it finds a solution, median final gap 59% → 30%; that comparison was added after the declared design and says so; twelve declared comparisons under Holm's correction [S164 pp. 1, 13–14] |
 ```
+
+*Correction (2026-12-22):* *where it finds a solution* in the row above reads as if the pump with the added parts set the 176 instances. They are the ones where one pilot run of SCIP's weighted pump alone, at half the budget and on one seed, had found a solution [S164 p. 11]. SKILL.md has the corrected row.
 
 <a id="anatomy-erraticism"></a>
 
@@ -1271,7 +1277,7 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 - Entry: pure cutting-plane methods are typically not used in practice [D009 p. 1; S074 p. 1]; "Our reason for studying them is our belief that these negative properties can be understood and thus remedied only based on a thorough investigation of such procedures in their pure form." [D009 p. 1]; branching as a symptomatic cure, "From the cutting plane point of view, however, the cure is even worse than the disease, in that it hides the real source of the problems." [S074 p. 1].
 - Diagnosis on stein15: bound and average cut coefficient, trajectories by multidimensional scaling and basis-determinant growth, cut depth, distance between consecutive separated points, right against wrong rounding [D009 pp. 7–11]; "This behavior is in a sense a consequence of the efficiency of the underlying LP solver, that has no reason to change the LP solution once it becomes optimal with respect to the original objective function" [D009 p. 8]; "As new degenerate vertices are created by the cuts themselves, the textbook method enters a feedback loop that is responsible for the exponential growth of the determinant of the current basis, as reported in Figure 4(d)." [S074 p. 14].
 - Remedy: choose the lexicographically minimal optimal vertex, the Gomory cut unchanged [S074 pp. 5–6]; the lexicographic simplex by fixings and reoptimizations of the black-box LP solver [S074 pp. 6–7; D009 pp. 4–5]; the idea credited to the youngest coauthor [S074 p. 2]; ε-validity tied to the LP solver's optimality tolerance [S074 pp. 10–11]; a deliberately wrong rounding as contrast arm [S074 p. 8].
-- Evidence and follow-up: stein15, stein27 and bm23 solved by pure cutting planes where the textbook method closes a tiny fraction of the gap [D009 p. 3; S074 p. 14]; the lexicographic method as an implicit enumeration [D009 p. 11]; cures borrowed from branch-and-bound, the cutoff 2cᵀx ≤ 2U − 1 tight at no integer point and a dynamic lexicographic order [D009 pp. 15, 19–21].
+- Evidence and follow-up: stein15, stein27 and bm23 solved by pure cutting planes where the textbook method closes a tiny fraction of the gap [D009 p. 3; S074 p. 14]; the lexicographic method as an implicit enumeration [D009 p. 11]; cures borrowed from branch-and-bound, the cutoff 2cᵀx ≤ 2U − 1 tight at no integer point (costs and variables integer [D009 p. 2]; condition added on 2026-12-22) and a dynamic lexicographic order [D009 pp. 15, 19–21].
 - Limits conceded: not competitive with branch-and-bound on most problems [S074 p. 2]; GMI cuts "intrinsically more difficult to handle than GFCs" [S074 p. 25]; results called preliminary [D009 pp. 1, 25]; one run per instance [D009 pp. 21–24].
 
 ### Added in T3.6
@@ -1448,6 +1454,8 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 - **Tension 6: "Theorem. Using cuts within an enumerative scheme is good."** (ISMP18 PDF p.6) becomes "Conjecture: ..." on the same slide in 2026 (AIY26 PDF p.2).
 ```
 
+*Correction (2026-12-22):* *pre-registered* in Tension 1 above holds for the minibatch re-test [S163 p. 8], not for the factorial campaign under Holm's correction. That is the pump study, which names no registration: it fixed its design before looking at any result of the variants and calls it pre-declared [S164 pp. 1, 11–12]. SKILL.md has the corrected line.
+
 ### Before T3.7 (moved verbatim)
 
 The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as they stood before it, word for word in fenced blocks (links as written in SKILL.md, relative to the skill folder). The shortened lines are in SKILL.md.
@@ -1498,6 +1506,8 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 ```markdown
 - **Blind spots**: one commercial solver, single-threaded, features off; no convergence theory; binary-only neighbourhoods; numerics and exactness; no statistical tests before 2026; 2026 evidence unreviewed and AI-assisted.
 ```
+
+*Correction (2026-12-22):* *AI-assisted* in the Blind spots line above holds for most of the 2026 preprints, not for all: one re-test carries no statement on AI assistance [S163]. SKILL.md has the corrected line.
 
 <a id="honest-boundary"></a>
 
@@ -1559,6 +1569,8 @@ This skill is distilled from public material and has these limits:
 - **Research date**: 2026-11-14 (notes gathered 2026-11-08). He is living and was publishing at the research date; refresh this skill periodically (at least yearly, and after his 2026 manuscripts are refereed).
 - **Validation 2026-11-14**: sealed-item test 9 with the skill / 3 without (5 items; 2 points or less is a tie); task test 8 supported and 0 fabricated grounds with the skill (on the version before the after-validation fixes of 2026-11-14; retention re-test after them: 6 of 6 pass); see [FIDELITY.md](FIDELITY.md).
 ```
+
+*Correction (2026-12-22):* *declared AI assistants* under *Era and resources* above holds for most of the 2026 texts, not for all ([S163] carries no statement on it). SKILL.md has the corrected line.
 
 <a id="corrections"></a>
 

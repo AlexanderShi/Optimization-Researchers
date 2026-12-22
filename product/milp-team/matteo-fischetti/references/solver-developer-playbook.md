@@ -157,7 +157,7 @@
 **Build it**
 
 1. Take an incumbent x̄ and split the binary indices into B₁ where x̄ is one and B₀ where it is zero [S001 pp. 3–5]. Use the linear Hamming distance Δ(x,x̄) = Σ_{j∈B₁}(1 − xⱼ) + Σ_{j∈B₀} xⱼ [S001 pp. 3–5].
-2. Add the row Δ(x,x̄) ≤ k and let the tactical MIP solver choose which binaries change [S001 pp. 3–5]. For supports of constant cardinality the repair work also uses an asymmetric neighbourhood [S085 pp. 4–5].
+2. Add the row Δ(x,x̄) ≤ k and let the tactical MIP solver choose which binaries change [S001 pp. 3–5]. For supports of constant cardinality an equivalent asymmetric row counts only the 1→0 flips, Σ_{j∈B₁}(1 − xⱼ) ≤ k/2 [S001 p. 4]; the repair work also uses an asymmetric neighbourhood: to its authors the form seems particularly suited to set-covering problems, where solutions of small binary support are sought, and they call that precisely the case of interest in their repair setting [S085 pp. 4–5].
 3. Impose the complementary row Δ(x,x̄) ≥ k + 1 only after closing the left node [S001 p. 7]. *Inferred.* A time limit with that neighbourhood still open gives no basis for deleting it from an exact search [S001 p. 7].
 4. Exclude the reference fixing only with a certificate that the reference is optimal for that fixing [S001 p. 10]. The paper's exactness argument uses a finite limit on diversification, dv_max [S001 p. 11].
 
@@ -222,7 +222,7 @@
 3. Use the test and completion LP for the rounded candidate and base acceptance on the original model [S164 pp. 7–8]. Re-read each reported solution against the original, unpresolved model in a separate solver process and count a failed check as a failure [S164 pp. 11, 17].
 4. Keep the weighted pump as a comparison arm and evaluate what adding cutoff plus recovery contributes [S164 pp. 13–14]. Use a baseline pilot to define analysis subsets in advance, then check the sign of the declared comparisons on the full test bed [S164 pp. 11, 13].
 
-**What it gained, what it cost** · On MIPLIB 2017 the manuscript reports an added comparison on 176 instances with solutions out of 424, with 116 better and nine worse outcomes and a median final gap falling from 59% to 30% [S164 p. 1]. This comparison came after the design was fixed, separate from the twelve declared comparisons with Holm correction [S164 pp. 13–14].
+**What it gained, what it cost** · On MIPLIB 2017 the manuscript reports an added comparison on the 176 instances out of 424 where one pilot run of the plain weighted pump, at half the budget and on one seed, had found a solution [S164 p. 11]. There the pump with cutoff and recovery added has 116 better and nine worse outcomes and a median final gap falling from 59% to 30% [S164 p. 1]. This comparison came after the design was fixed, separate from the twelve declared comparisons with Holm correction [S164 pp. 13–14].
 
 **Pitfalls and interactions** · *Co-signed, 2007.* The general-integer study reported the cutoff variants inferior to a pump followed by local branching or RINS [S026 p. 18]. *Stated, 2026.* The manuscript reports a harmful fallback as well as a null finding and the size of effects still compatible with it [S164 pp. 16–19].
 
@@ -258,11 +258,11 @@
 2. Treat the point at which repair runs as a choice in the search loop [S126 pp. 13–14]. Limit the engine by deterministic work [S126 pp. 14, 19].
 3. Include a purely random alternative so the effect of a selection policy can be judged against noise [S126 p. 20]. Compare paired successes and failures by examining the discordant cells of a two-by-two table with McNemar's test [S126 p. 25].
 
-**What it gained, what it cost** · The portfolio exercise reduced 63 combinations to 14 [S126 pp. 12, 24–25]. The purely random alternative ranked among the worst methods [S126 p. 20].
+**What it gained, what it cost** · Preliminary tests reduced the 63 combinations of a variable and a value strategy to 14 [S126 p. 12]. The portfolio's members were then picked by hand from the detailed preliminary results, and stopping the portfolio after each stage showed what that stage adds [S126 pp. 24–25]. The purely random alternative ranked among the worst methods [S126 p. 20].
 
 **Pitfalls and interactions** · The study used the same 240 instances to choose and evaluate portfolio members [S126 pp. 19, 24–25].
 
-**Test it** · Use Method 1, *Thin the model out before strengthening it*, for the removal experiment [S126 pp. 24–25]. *Inferred.* Check the retained portfolio on a separate evaluation set before treating the reduction as a default [S126 pp. 19, 24–25].
+**Test it** · Use Method 1, *Thin the model out before strengthening it*, for the removal experiment [S126 pp. 24–25]. *Inferred.* Check the retained portfolio on a separate evaluation set before treating the selection as a default [S126 pp. 19, 24–25].
 
 **Not in the record** · The current commercial implementation and its work accounting are not in his public record.
 
