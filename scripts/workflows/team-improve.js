@@ -62,7 +62,7 @@ const str = { type: 'string' }, bool = { type: 'boolean' }
 const obj = properties => ({ type: 'object', properties, required: Object.keys(properties) })
 const list = items => ({ type: 'array', items })
 const withModel = (opts, model) => (model ? { ...opts, model } : opts)
-const SEALED = 'Never open holdout.md, FIDELITY.md, 10-claim-audit.md or anything under private/, and keep them out of searches: grep -r --exclude=holdout.md --exclude=FIDELITY.md --exclude=10-claim-audit.md --exclude-dir=private.'
+const SEALED = 'Never open holdout.md, FIDELITY.md, 10-claim-audit.md or anything under private/, and keep them out of searches: grep -r --exclude=holdout.md --exclude=FIDELITY.md --exclude=10-claim-audit.md --exclude-dir=private. An --include option goes before these, or it wins over them.'
 const FINDINGS = obj({ findings: list(obj({ severity: { type: 'string', enum: ['blocker', 'major', 'minor'] }, where: str, problem: str, fix: str })) })
 
 async function scanStage() {
@@ -243,7 +243,8 @@ async function reviseStage() {
 - Full texts of the papers on this computer, read-only and not part of the repository: ${a.texts.map(slash).join(', ')}. Settle doubtful points there, by page. Never write such a path into the skill.` : ''
   const house = `House rules:
 - Edit only files in ${folder}, with located replacements. Never write a section or a file anew.
-- What is in the skill stays: no shortening, merging or tidying of passages the fault does not touch. Length is never a reason to remove anything. If the core is full, ${py} scripts/skill_layout.py ensure --member ${rel} moves records out verbatim; run it before editing.
+- Write little. In the files a reader acts on (SKILL.md, catalog, playbook, domain and component files) a correction is the missing condition, scope or number in one clause or one short sentence, with its source; the Roundtable Card stays quotable. Derivations, side results, version histories and this skill's own algebra go into the ledger or the note behind the sentence. Every added sentence is one more claim that has to hold.
+- What was in the skill stays: no shortening, merging or tidying of passages the fault does not touch. Length is never a reason to remove anything. If the core is full, ${py} scripts/skill_layout.py ensure --member ${rel} moves records out verbatim; run it before editing.
 - A statement about the researcher or a source needs a card and page that this skill holds; open the card. A rule that is this skill's own inference is called that where it stands. Existing marks such as "derived, not stated by ..." stay with their sentence.
 - Sealed: in ${ROUND} open only dev/. Do not open scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json: they hold test material. ${SEALED}
 - Temporary files go into ${ROUND}/dev/tmp, not into a shared scratch folder. Do not commit, stash or check out.${corpus}${texts}`
@@ -263,22 +264,24 @@ The brief ${brief} holds the question where it showed, replies with and without 
 
 ${house}
 
-${gates}`, { label: 'revise', phase: 'Revise', schema: report })
+${gates}`, { label: 'revise', phase: 'Revise', effort: 'high', schema: report })
   if (!first) return { stage: 'revise', failed: ['revise'] }
   // Whoever edits last is read by someone else: a fresh reader after every pass, until one has nothing to say. In December 2026
-  // six repairs ended with an edit nobody had read, and a later reader found ten points in them.
+  // six repairs ended with an edit nobody had read, and a later reader found ten points in them. From the second reading on only
+  // what changed since the last one is read: with full readings 28 of 34 repairs still had findings after the third, mostly about
+  // sentences that settling the earlier findings had added, and a repair took about 3M tokens.
   const review = pass => agent(`${WHY}You review a repair to a research skill, read-only. Fault: ${a.fault}
-Brief: ${brief}. The change: git -C "${REPO}" diff ${a.base} -- ${rel}. The last editor's account: ${JSON.stringify(last)}
-Take every sentence the diff adds or changes:
+Brief: ${brief}. The change: git -C "${REPO}" diff ${a.base} -- ${rel}. Save it to ${ROUND}/dev/read-${pass}.diff before you read. The last editor's account: ${JSON.stringify(last)}
+${pass > 1 ? `An earlier reader has read the repair as it stands in ${ROUND}/dev/read-${pass - 1}.diff, and its findings were settled. Compare the two files. Yours are the sentences that changed since, and the places that have to agree with them; the rest has been read.\n` : ''}Take every sentence the diff adds or changes:
 - Open the card and page it names, and the original where it is public (papers, pinned source files; download to ${ROUND}/dev/tmp) or present locally. Does the source say this, with these numbers, names, versions, pages and lines? Is an inference called one? These are statements about real people's work.
 - Do all places in the skill that touch this point agree now, the unchanged sentences around it, the Roundtable Card and the heuristics included? Does it still read well for someone who has not followed the repair?
 Then the repair as a whole:
 - Does it remove the cause, or only add a sentence beside a wrong one? Would a reader who follows the skill step by step now act differently, also on a different question with the same mechanism? Does it now push the opposite way where the old advice was right?
 - Did anything from the brief's question get into the skill?
 - Run ${loss} --report --show 200 and read each changed sentence beside its new wording; the script compares words, so a changed meaning is yours to see. Does each reason in "${declared}" hold when you open its evidence, and could any of the lost content have stayed?
-Report findings only for what you confirmed; an empty list ends the repair. Change nothing.
+Report findings only for what you confirmed; an empty list ends the repair. Something the repair added and the correction does not need is a finding too, with "take it out" as the fix. Change nothing.
 
-${house}`, { label: `review:${pass}`, phase: 'Revise', schema: FINDINGS })
+${house}`, { label: `review:${pass}`, phase: 'Revise', effort: 'high', schema: FINDINGS })
   // A gate that was not reported counts as failing. flywheel.py candidate runs them again before it freezes anything.
   const failing = r => [...['loss', 'links', 'answer_standard'].filter(n => !r.gates.some(g => g.name === n)), ...r.gates.filter(g => !g.passed).map(g => g.name)]
   const passes = [first]
@@ -292,11 +295,11 @@ ${house}`, { label: `review:${pass}`, phase: 'Revise', schema: FINDINGS })
 The change so far: git -C "${REPO}" diff ${a.base} -- ${rel}. Brief: ${brief}.
 Findings of an independent reviewer: ${JSON.stringify(findings)}
 Gates that failed or were not reported: ${failing(last).join(', ') || 'none'}. ${JSON.stringify(last.gates.filter(g => !g.passed))}
-Check each finding against the files before you act; apply it, or say in open_points why not. Then bring "${declared}" up to date (${loss} --stub writes the entries still missing) and run every gate again.
+Check each finding against the files before you act; apply it with the smallest change, or say in open_points why not. A finding about something the repair added is settled by narrowing it or taking it out, not by adding more. Then bring "${declared}" up to date (${loss} --stub writes the entries still missing) and run every gate again.
 
 ${house}
 
-${gates}`, { label: `fix:${pass}`, phase: 'Revise', schema: report })
+${gates}`, { label: `fix:${pass}`, phase: 'Revise', effort: 'high', schema: report })
     if (!fixed) break
     passes.push(fixed)
     last = fixed
