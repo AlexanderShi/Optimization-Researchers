@@ -167,19 +167,22 @@ class FlywheelTests(unittest.TestCase):
         self.assertEqual(self.play(easy, until="author")["stage"], "author")
         self.preview()
         self.assertIn("Too easy", (self.round / "ask/examples.md").read_text(encoding="utf-8"))
-        fw.write_json(self.round / "sealed/targets.json", [question(f"V{i}") for i in range(4)])     # same ids as the first set
+        fw.write_json(self.round / "sealed/targets.json",
+                      [question(f"V{i}") | {"prompt": f"Question V{i} again?"} for i in range(4)])     # same ids as the first set
         self.quiet(fw.step, self.round)
         self.assertEqual({j["question"] for j in fw.Round(self.round).jobs("probe")}, {f"round.V{i}" for i in range(4)})
         result = self.play(easy)
         self.assertEqual(result["verdict"], "saturated")
         item, cases = self.close(adopted=False)
-        self.assertEqual(item["state"], "open")
+        self.assertEqual(item["state"], "parked")       # two sets were too easy: the fault does not go beyond its question
         self.assertEqual((cases["round-targets"]["role"], cases["target"]["role"]), ("guard", "guard"))
-        # Every question used so far guards the next round on this skill, without being named in the queue.
+        # Questions used so far guard the next round on this skill without being named in the queue: a few, from every set.
         self.round = self.tmp / "next"
         fw.write_json(fw.QUEUE, [self.issue | {"cases": ["dev"]}])
         self.begin()
-        self.assertEqual(len(fw.Round(self.round).role("guard")), 9)
+        rnd = fw.Round(self.round)
+        self.assertEqual(len(rnd.role("guard")), fw.RULE["guard_questions"])
+        self.assertEqual({rnd.questions[q]["set"] for q in rnd.role("guard")}, {"target", "guard", "round-targets"})
 
     def test_replaced_targets_can_still_lead_to_adoption(self):
         self.begin()

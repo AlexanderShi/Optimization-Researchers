@@ -146,7 +146,8 @@ async function authorStage() {
 - Each reads as a real user would ask it and holds every fact the decision needs. It does not hint at the fault or at the criteria.
 - Each puts the reader where the skill's own advice applies: its method, its parameters, its kind of log or data. A self-contained puzzle is solved without the skill and shows nothing about it.
 - Two or three criteria per question, each a yes/no item that a reader can settle from the reply alone: the decision, the evidence for it worked out from the question's own data, and the consequence (cost, next step, what would change it). Say which equivalent answers count and which plausible wrong answer fails.
-- The numbers are consistent. Compute them; do not estimate.`
+- The numbers are consistent. Compute them; do not estimate.
+- The answer can be checked by hand or with a script that runs in seconds. A question that takes a simulation of a solver to settle is the wrong question; do not run one.`
   const guard = `Do not open anything else under ${ROUND}, nor scripts/answer_eval/ or flywheel/ in the repository, nor any holdout.md or FIDELITY.md.`
   await agent(`${WHY}You write sealed test questions for a research skill. The person who will repair the skill never sees them.
 Fault to test for: ${a.fault}
@@ -173,7 +174,8 @@ Decide each finding on its merits and recompute every number you touch. Write th
 ${rules}
 
 ${guard}`, { label: 'fix-questions', phase: 'Author', schema: obj({ applied: list(str), declined: list(str) }) })
-  return { stage: 'author', findings: check.findings.length, declined: fix ? fix.declined : [], failed: fix ? [] : ['fix-questions'] }
+  // Counts only: the session that launched this goes on to handle the repair and must not learn what the questions ask.
+  return { stage: 'author', findings: check.findings.length, declined: fix ? fix.declined.length : 0, failed: fix ? [] : ['fix-questions'] }
 }
 
 async function reviseStage() {

@@ -30,7 +30,7 @@ flowchart LR
 | Reproduce | The old version answers the original question three times afresh, and so does the model without the skill. At least two of the three old replies must fail | Workflow stages `answer`, `judge` |
 | Old version first | Four target questions with the same mechanism; the old version answers each once. If it passes three or more, they are too easy and are replaced once. If the same happens with the new ones, the round stops before the skill is touched | Same. An independent author writes the questions when there are none or they are replaced (`author`) |
 | Repair | One writer sees only the development question, finds the sentence at fault and edits it in place. A second agent reviews read-only, a third settles the findings. Once it is committed, `candidate` runs the gates itself before it freezes the version | Workflow stage `revise`, `flywheel.py candidate` |
-| Blind test | Old and new each reach 12 replies on the target questions and 2 on every guard this skill has collected; the candidate also answers the original question three times. Two judges mark item by item; a third settles disagreements and every reported error | Workflow stages `answer`, `judge` |
+| Blind test | Old and new each reach 12 replies on the target questions and 2 on each of four guards drawn from those this skill has collected; the candidate also answers the original question three times. Two judges mark item by item; a third settles disagreements and every reported error | Workflow stages `answer`, `judge` |
 | Decide | A script applies the rule stored in `round.json` before the round began | `flywheel.py step` |
 | Keep | Replies, verdicts and the key are archived and target questions become guards. What was not adopted returns to the queue with what was tried and why it failed; after two failures it is parked | `flywheel.py close` |
 
@@ -120,7 +120,7 @@ In order of value:
 
 ## When to stop
 
-- One entry has failed twice (the candidate did not pass, or the fault was not reproduced): `close` sets it to `parked`. Set it back to `open` by hand when there is new evidence.
+- One entry has failed twice (the candidate did not pass, or the fault was not reproduced), or the old version did well on two sets of questions with the same mechanism: `close` sets it to `parked`. Set it back to `open` by hand when there is new evidence.
 - Three new realistic questions in a row expose no fault in a skill: move on to another skill.
 - The same kind of fault appears in two or more skills: change the shared source (answer standard, template, workflow prompt) instead of each skill. `status` lists such cases.
 

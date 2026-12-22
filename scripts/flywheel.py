@@ -26,6 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import hashlib
 import io
+import itertools
 import json
 import math
 from pathlib import Path
@@ -67,6 +68,7 @@ RULE = {
     "adopt_new": 10 / 12, "adopt_lead": 4 / 12, "saturated_old": 9 / 12, "reject_lead": 2 / 12,
     "veto_margin": 2,                               # 经确认的新错误比旧版多到这么多份才否决：各十几份回答，差一份是偶然
     "park_after": 2,                                # 同一条问题失败这么多次就搁置
+    "guard_questions": 4,                           # 回归题每圈抽这么多道：题库越来越大，每圈的花费不能跟着涨
 }
 
 
@@ -243,10 +245,20 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
         raise ValueError("轮次目录要放在仓库之外：里面有封存题和匿名映射")
     if folder.exists() and any(folder.iterdir()):
         raise ValueError(f"目录不是空的：{folder}（要接着跑就用 step）")
-    cases = load_cases()
-    # 这个 skill 用过的题全部当回归题带上，不用在队列里逐个登记。
+    cases, salt = load_cases(), secrets.token_hex(8)
+    # 这个 skill 用过的题都是回归题的来源，不用在队列里逐个登记。轮流从每一组里抽，抽够为止。
     names = dict.fromkeys([*issue.get("cases", []), *(n for n, c in cases.items() if c["role"] == "guard" and c["skill"] == issue["skill"])])
     chosen = [q | {"role": cases[n]["role"], "set": n} for n in names for q in set_questions(cases[n])]
+    asked = {q["prompt"] for q in chosen if q["role"] != "guard"}
+    pool = defaultdict(list)
+    for q in chosen:
+        if q["role"] == "guard" and q["prompt"] not in asked:
+            asked.add(q["prompt"])
+            pool[q["set"]].append(q)
+    for group in pool.values():
+        random.Random(f"{salt}-guards").shuffle(group)
+    guards = [q for turn in itertools.zip_longest(*pool.values()) for q in turn if q]
+    chosen = [q for q in chosen if q["role"] != "guard"] + guards[:RULE["guard_questions"]]
     if not any(q["role"] == "dev" for q in chosen):
         raise ValueError(f"{issue_id} 还没有开发题。先按 flywheel/README.md「加一道开发题」把暴露失误的原题写进题库，并列进这条问题的 cases")
     repeated = {i for i, n in Counter(q["id"] for q in chosen).items() if n > 1}
@@ -254,7 +266,7 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
     base = commit_id(base)
     write_json(folder / "round.json", {
         "id": folder.name, "issue": issue_id, "skill": issue["skill"], "folder": skill.relative_to(REPO).as_posix(),
-        "fault": issue["title"], "started": today, "base": base, "candidate": None, "salt": secrets.token_hex(8), "rule": RULE,
+        "fault": issue["title"], "started": today, "base": base, "candidate": None, "salt": salt, "rule": RULE,
         "options": options, "tools": [[today, file_hash(Path(__file__))]], "attempts": issue.get("history", []),
     })
     write_json(folder / "sealed" / "questions.json", questions)
@@ -264,7 +276,7 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
     export(skill, base, rnd.dir / rnd.arm("old"))
     print(f"已开始 {folder.name}：旧版 {base}，{len(questions)} 题，判定数值和题目哈希已写进 round.json"
           + ("" if rnd.given else "。还没有目标题，失误重现之后由独立出题者来写")
-          + ("" if rnd.role("guard") else "。这个 skill 还没有回归题，这一轮查不出别处退步"))
+          + (f"。回归题抽 {len(rnd.role('guard'))} 道，共有 {len(guards)} 道" if guards else "。这个 skill 还没有回归题，这一轮查不出别处退步"))
     return step(folder)
 
 
@@ -790,7 +802,8 @@ def close(folder: Path, note: str) -> int:
             item.setdefault("history", []).append({"date": today, "round": f"scripts/answer_eval/runs/{rnd.info['id']}", "candidate": new,
                                                    "verdict": result["verdict"], "why": result["why"], **({"note": note} if note else {})})
             tries = sum(h["verdict"] in ("rejected", "not-reproduced") for h in item["history"])
-            item["state"] = "adopted" if result["verdict"] == "adopted" else "parked" if tries >= rnd.rule["park_after"] else "open"
+            narrow = result["verdict"] == "saturated" and rnd.info.get("replaced")      # 两组同机理的题都太容易：失误只在原题上出现
+            item["state"] = "adopted" if result["verdict"] == "adopted" else "parked" if narrow or tries >= rnd.rule["park_after"] else "open"
     write_json(CASES, cases)
     write_json(QUEUE, queue)
     print(f"已归档到 {out.as_posix()}，队列和题库已更新。写一条 teams/DISTILLATION_LOG.md，再提交")
