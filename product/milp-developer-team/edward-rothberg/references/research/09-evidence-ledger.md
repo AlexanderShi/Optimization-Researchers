@@ -957,7 +957,7 @@ Origin, Key insight, Minimum evidence, Reception: page refs from card D055 repla
 
 **2026-12-12 update.** The inference about polishing’s origin below now has a first-person account. On t1717 he reports 31 of 92 reference ones always zero across the first 100,000 LP solutions, with no mask log. He reports limited applicability across models [X001 p. 3]. The retrospective supplies no new protocol for the two journal papers.
 
-**2026-12-21 correction.** Reception, *its shipping in CPLEX unverified* → polishing did ship: papers citing the 2007 paper mostly use it as a CPLEX switch or cite it as a general refinement procedure (05 §1.2, observed). Its first release, its default and whether it kept the patent’s settings are not in the record.
+**2026-12-21 correction.** Reception, *its shipping in CPLEX unverified* → polishing did ship: papers citing the 2007 paper mostly use it as a CPLEX switch or cite it as a general refinement procedure (05 §1.2, observed). Its first release and whether it kept the patent’s settings are not in the record. It was off by default (IBM's CPLEX 22.1.1 parameter reference; 03, Gaps 5).
 
 
 ### Full-text evidence (08 §2 Method 4 and §3.2 item 6, copied)

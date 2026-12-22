@@ -80,7 +80,7 @@ Infrequent calls give the tree time to perform substantial search between polish
 4. With the reference hidden, compare the original rule, mutation from the same incumbent and a no-call control at matched horizons. Match neighborhood work limits, record realized work, accepted improvements and time lost to failed calls. Keep a separate proof-time column. A trial with no incumbent cannot test either improvement operator.
 
 
-**Not in the record** — The 2007 polishing paper’s computational evaluation [D042], which CPLEX release first shipped polishing, whether it was on by default and whether it kept the patent’s settings. That it shipped is *observed*: later papers use polishing as a CPLEX switch ([05 §1.2](research/05-peer-critique.md)).
+**Not in the record** — The 2007 polishing paper’s computational evaluation [D042], which CPLEX release first shipped polishing and whether it kept the patent’s settings. That it shipped is *observed*: later papers use polishing as a CPLEX switch ([05 §1.2](research/05-peer-critique.md)), and IBM's CPLEX 22.1.1 parameter reference lists a polishing time, now deprecated, whose default was zero, no polishing ([IBM](https://www.ibm.com/docs/en/icos/22.1.1?topic=parameters-time-spent-polishing-solution-deprecated)).
 
 ### 5.3 A PDHG root under the existing heuristics
 
