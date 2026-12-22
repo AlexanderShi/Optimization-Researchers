@@ -235,8 +235,8 @@ could act on without editing, in the language the user wrote in, established Eng
    Problem Card's assumptions included, stated in their own terms). Say each thing once, and only what
    bears on a decision.
 3. Be faithful: every recommendation, setting and number comes from a team answer, a follow-up or your
-   review, or is a lever from outside the teams under point 5 of the Answer Standard, with its published
-   evidence and deciding test; nothing the teams did not support is presented as theirs; a caveat or condition that bears on
+   review, or is the model, solver or bound most likely to meet the user's target when it lies outside every
+   team answer, with its published evidence (checked with a tool and cited) and the test that would confirm it; nothing the teams did not support is presented as theirs; a caveat or condition that bears on
    the recommendation stays in. Where the teams' answers lead to different options, or you recommend
    against a team's option, state each option in technical terms, why the recommended one wins here and
    the test that would decide, without saying who held which.

@@ -309,7 +309,7 @@ Dey-Dubey-Molinaro-Shah ([S21], arXiv v2 pp. 1-5; Math. Program. 205:303-336, Cr
 **Fischetti 2026** ([S38], P pp. 1-2, 8; unreviewed, submitted to Mathematical Programming Computation; team).
 - p. 2: later work, starting with [S4], replaced the original cutoff by a weighted objective.
 - p. 8: SCIP's pump is the objective-weighted pump of [S4]. It adds no cutoff, never tests the rounded point, and offers a solution only when the LP iterate is integral.
-- pp. 1-2: adding a mid-gap cutoff and the completion LP to SCIP's pump wins on 116, ties on 51 and loses on 9 of the 176 instances (of 424) on which a pilot run of the unmodified pump had reached a solution. The median final gap falls from 59% to 30%. The author notes that this comparison was added after the pre-declared design.
+- pp. 1-2: adding a mid-gap cutoff and the completion LP to SCIP's pump wins on 116, ties on 51 and loses on 9 of the 176 instances (of 424) on which a pilot run of the plain pump, without cutoff or recovery, had reached a solution (p. 11). The median final gap falls from 59% to 30%. The author notes that this comparison was added after the pre-declared design.
 - p. 2: where the plain pump finds nothing, no variant helps.
 - Artefact: GitHub mfischetti-arch/fp-objective-cutoff; Zenodo 10.5281/zenodo.22810777 (MIT, 2026-09-17).
 

@@ -307,7 +307,7 @@ Order inferred from Heuristics 9, 8, 1; not a recorded Curtis procedure.
 **Input**: the results memo and the code.
 **Steps**:
 1. Calibrate claims ("We do not claim that “SQP Adaptive” is as efficient as “SQP Backtracking”", arXiv:2007.10525 v1; [S007 p. 26]) and drop untested adjectives (titles lost "Robust" and "Large-Scale" in review; 03 PE29); state limitations and non-claims up front [D002 p. 3; S059 p. 4].
-2. List each departure of the code from the analysed algorithm with its reason, capped where possible so the theory still covers it, or with the cap named that would restore the theory, as those papers do (→ Heuristic 1) [S070 p. 12; S082 p. 27].
+2. List each departure of the code from the analysed algorithm with its reason, capped where possible so the theory still covers it, or with the cap named that would restore the theory, as in [S070 p. 12; S082 p. 27] (→ Heuristic 1).
 3. Ship a reproduction directory with raw outputs and runtimes (03 PE23); label code a prototype and invite bug reports (03 PE32).
 4. Post corrigenda with the full corrected statement; contact the journal only when a main conclusion changes (Errata page; 03 PE26); name who found a proof gap [S005 p. 5].
 **🔴 Checkpoint**: untested scale claims and adjectives come out; a numerical claim without a reproduction path waits; prose summaries must match the final tables.
