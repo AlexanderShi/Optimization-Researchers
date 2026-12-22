@@ -381,6 +381,45 @@ class FlywheelTests(unittest.TestCase):
         self.quiet(fw.close, self.round, "", ["F-902"])
         self.assertEqual([i["state"] for i in json.loads(fw.QUEUE.read_text(encoding="utf-8"))], ["open", "adopted", "parked"])
 
+    def scanned(self, reports, tree_now="old"):
+        """Collect a made-up scan: {skill: content of its report}."""
+        with mock.patch.object(fw, "PRIVATE", self.tmp / "private"), mock.patch.object(fw, "SCANNED", self.tmp / "scanned.json"):
+            self.quiet(fw.scan, list(reports), 7)
+            folder = max((self.tmp / "private/scans").iterdir())
+            for name, content in reports.items():
+                (folder / f"{name}.json").write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
+            self.trees["HEAD"] = tree_now
+            _, out = self.quiet(fw.collect, folder)
+            return out, json.loads(fw.QUEUE.read_text(encoding="utf-8")), json.loads(fw.SCANNED.read_text(encoding="utf-8"))
+
+    FOUND = {"title": "radius", "where": "SKILL.md:9", "says": "a hundredth", "against": "SKILL.md:20", "source_says": "a tenth", "fix": "a tenth",
+             "changes_advice": True, "confirmed": True}
+
+    def test_a_bad_report_does_not_cost_the_rest_of_a_scan(self):
+        out, queue, scanned = self.scanned({"haihao-lu": {"findings": [self.FOUND]}, "qi-huangfu": "{ broken", "andrew-conn": [], "ruth-misener": {"findings": [{"confirmed": True}]},
+                                            "yinyu-ye": {"findings": [self.FOUND | {"against": "C:/Users/someone/x.md:3"}]}}, tree_now="edited since")
+        self.assertEqual([i["skill"] for i in queue if i["kind"] == "wrong"], ["haihao-lu"])
+        for name in ("qi-huangfu", "andrew-conn", "ruth-misener", "yinyu-ye"):
+            self.assertIn(f"{name}.json 不能用", out)
+        self.assertEqual({n: d["tree"] for n, d in scanned.items()}, {"haihao-lu": "old"})       # the version the readers saw
+
+    def test_a_round_in_which_nothing_holds_can_be_closed(self):
+        self.scanned({"michael-powell": {"findings": [self.FOUND]}})
+        self.quiet(fw.start, "F-901", self.round, "HEAD", {})
+        with self.assertRaisesRegex(ValueError, "F-91"):
+            fw.close(self.round, "", ["F-91"])
+        self.quiet(fw.close, self.round, "", ["F-901"])
+        item = json.loads(fw.QUEUE.read_text(encoding="utf-8"))[1]
+        self.assertEqual((item["state"], item["history"][-1]["verdict"]), ("parked", "refuted"))
+        with self.assertRaisesRegex(ValueError, "parked"):
+            fw.start("F-901", self.tmp / "again", "HEAD", {})
+
+    def test_an_uncommitted_repair_is_pointed_out_instead_of_started_again(self):
+        self.scanned({"michael-powell": {"findings": [self.FOUND]}})
+        with mock.patch.object(fw, "git", lambda *args: b" M SKILL.md" if args[0] == "status" else b""):
+            _, out = self.quiet(fw.start, "F-901", self.round, "HEAD", {})
+        self.assertIn("没提交的改动", out)
+
     def test_questions_cannot_change_during_a_round(self):
         self.begin()
         path = self.round / "sealed/questions.json"

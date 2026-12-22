@@ -46,6 +46,7 @@ CASES = REPO / "flywheel" / "cases.json"
 SCANNED = REPO / "flywheel" / "scanned.json"
 RUNS = REPO / "scripts" / "answer_eval" / "runs"
 PRIVATE = Path.home() / ".optimization-researchers"
+LOCAL_USER = re.compile(r"[\\/]" + re.escape(Path.home().name) + r"(?![\w-])|[A-Za-z]:[\\/]+Users")     # 本机路径，不许进公开仓库
 SEALED = {"holdout.md", "fidelity.md", "10-claim-audit.md"}
 
 KINDS = {   # 问题类型: (说明, 走哪条流水线)
@@ -155,31 +156,11 @@ def show(items: list[dict]) -> None:
         print(f"      流水线：{item.get('route', route)}")
 
 
-def shipped(path: str) -> bool:
-    parts = path.lower().split("/")
-    return parts[-1] not in SEALED and "private" not in parts and parts[-1].endswith((".md", ".json"))
-
-
-def installed_drift() -> tuple[list[str], list[str]]:
-    """(没装的, 装了但和仓库不同的)。比较每个 skill 文件夹里跟踪、会随 skill 分发的 Markdown 和 JSON。"""
-    home = Path.home() / ".claude" / "skills"
-    tracked = defaultdict(list)
-    for name in git("ls-files", "-z", "--", "product", "teams").decode("utf-8").split("\0"):
-        folder = "/".join(name.split("/")[:3 if name.startswith("product/") else 2])
-        if name and shipped(name) and (name.startswith("product/") or name.endswith("/SKILL.md")):
-            tracked[folder].append(name)
-    absent, behind = [], []
-    for folder, names in sorted(tracked.items()):
-        if f"{folder}/SKILL.md" not in names:
-            continue
-        copy = home / folder.rsplit("/", 1)[-1]
-        same = lambda n: (copy / n[len(folder) + 1:]).is_file() and (
-            (copy / n[len(folder) + 1:]).read_bytes().replace(b"\r\n", b"\n") == (REPO / n).read_bytes().replace(b"\r\n", b"\n"))
-        if not (copy / "SKILL.md").exists():
-            absent.append(copy.name)
-        elif not all(same(n) for n in names if (REPO / n).is_file()):
-            behind.append(copy.name)
-    return absent, behind
+def installed_drift(home: Path | None = None) -> tuple[list[str], list[str]]:
+    """(没装的, 装了但不是现在这一版的)。安装会改写跨队链接，所以和 skills.py 装出来的样子比，不和仓库原文比。"""
+    import skills
+    home, everyone = home or Path.home() / ".claude" / "skills", skills.catalog(REPO)
+    return sorted(everyone.keys() - set(skills.installed(everyone, home))), skills.outdated(REPO, everyone, home)
 
 
 def status() -> int:
@@ -212,7 +193,8 @@ def status() -> int:
     near = [f"{name}（剩 {room}）" for room, name in sorted(tight) if room < 800]
     print(f"容量 · 核心剩余不足 800 词的成员：{'、'.join(near) or '无'}。改之前先跑 skill_layout.py ensure")
     absent, behind = installed_drift()
-    print(f"本机 · ~/.claude/skills 没装 {len(absent)} 个，内容和仓库不同 {len(behind)} 个；采用的改动要重新安装才起作用")
+    print(f"本机 · ~/.claude/skills 没装 {len(absent)} 个，不是最新 {len(behind)} 个"
+          + ("；采用的改动装了才起作用：python3 scripts/skills.py --install all" if absent or behind else ""))
     return 0
 
 
@@ -243,6 +225,8 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
     issue = next((i for i in queue if i["id"] == issue_id), None)
     if issue is None or issue["kind"] not in ("harm", "gap", "wrong"):
         raise ValueError(f"{issue_id} 不在队列里，或这一类不走 start（harm、gap、wrong 才走）")
+    if issue["state"] != "open":
+        raise ValueError(f"{issue_id} 的状态是 {issue['state']}。要重做，先在 queue.json 里改回 open")
     skill = skill_folder(issue["skill"])
     if skill is None:
         raise ValueError(f"{issue['skill']} 不是单个 skill。改共用来源时，把 skill 换成一个有代表性的，见 flywheel/README.md「局限」")
@@ -290,7 +274,7 @@ def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
     rnd = Round(folder)
     export(skill, base, rnd.dir / rnd.arm("old"))
     if issue["kind"] == "wrong":
-        print(f"已开始 {folder.name}：旧版 {base}，对着出处修 {len(together)} 处，不出题")
+        print(f"已开始 {folder.name}：旧版 {base}，对着出处修 {len(together)} 处（{'、'.join(i['id'] for i in together)}），不出题")
         return step(folder)
     print(f"已开始 {folder.name}：旧版 {base}，{len(questions)} 题，判定数值和题目哈希已写进 round.json"
           + ("" if rnd.given else "。还没有目标题，失误重现之后由独立出题者来写")
@@ -667,6 +651,8 @@ def before(rnd: Round, phase: str) -> int | None:
         if tree("HEAD", folder) != tree(rnd.info["base"], folder):
             print(f"{folder} 在旧版之后有新提交。那就是候选的话，执行：{call}")
             return 0
+        if git("status", "--porcelain", "--", folder).strip():
+            print(f"注意：{folder} 有没提交的改动。修订已经跑完的话，不用再起工作流：看差异，提交，再执行 {call}")
         (rnd.dir / "ask" / "examples.md").unlink(missing_ok=True)
         merged = rnd.verdicts("screen")
         sides = rnd.judge_files("screen") if merged else []
@@ -710,7 +696,8 @@ def step(folder: Path) -> int:
     print(f"结论：{label}。{result['why']}")
     if result["verdict"] != "adopted" and rnd.info["candidate"]:
         print(f"  先撤回候选：git revert {rnd.info['candidate']}")
-    print(f"  归档：python3 scripts/flywheel.py close {rnd.dir.as_posix()}")
+    print(f"  归档：python3 scripts/flywheel.py close {rnd.dir.as_posix()}"
+          + ("。修订者在 open_points 里说不成立的条目，加 --refuted <编号>" if rnd.info.get("kind") == "wrong" else ""))
     return 0 if result["verdict"] == "adopted" else 1
 
 
@@ -770,10 +757,15 @@ def candidate(folder: Path, commit: str, declared: Path | None) -> int:
 
 def close(folder: Path, note: str, refuted: list[str] = ()) -> int:
     rnd = Round(folder)
+    issues, cases, queue = rnd.info.get("issues", [rnd.info["issue"]]), read_json(CASES), read_json(QUEUE)
+    if set(refuted) - set(issues):
+        raise ValueError(f"--refuted 里有这一轮没有的编号：{'、'.join(sorted(set(refuted) - set(issues)))}。这一轮是 {'、'.join(issues)}")
+    if rnd.info.get("kind") == "wrong" and not rnd.info["candidate"] and set(refuted) == set(issues):
+        write_json(rnd.dir / "decision.json", {"verdict": "refuted", "why": "核对出处后没有一条成立，skill 没有改"})
     done = [p for p in PHASES if not rnd.jobs(p) or (rnd.dir / "verdicts" / f"{p}-j1.json").exists()]
     done = done[:next((i for i, p in enumerate(PHASES) if i >= len(done) or done[i] != p), len(PHASES))]
     result = read_json(rnd.dir / "decision.json")
-    if result != decision(rnd, done):
+    if result["verdict"] != "refuted" and result != decision(rnd, done):
         raise ValueError("decision.json 与现在算出的结论不同：先重跑 step")
     skill, new = rnd.info["folder"], rnd.info["candidate"]
     if new and tree("HEAD", skill) != tree(new if result["verdict"] == "adopted" else rnd.info["base"], skill):
@@ -784,8 +776,9 @@ def close(folder: Path, note: str, refuted: list[str] = ()) -> int:
         raise ValueError(f"已经归档过：{out}")
     phases = [p for p in done if rnd.jobs(p)]
     # 归档会进公开仓库：回答和裁决里不许带本机路径或用户名。
-    texts = [*(rnd.answer(job) for phase in phases for job in rnd.jobs(phase)), *(rnd.dir / "verdicts").glob("*.json"), *(rnd.dir / "noticed").glob("*.md")]
-    local = [p.name for p in texts if re.search(re.escape(Path.home().name) + r"|[A-Za-z]:[\\/]+Users", p.read_text(encoding="utf-8", errors="replace"))]
+    texts = [*(rnd.answer(job) for phase in phases for job in rnd.jobs(phase)), *(rnd.dir / "verdicts").glob("*.json"), *(rnd.dir / "noticed").glob("*.md"),
+             *(rnd.dir / "dev").glob("changes.json")]
+    local = [p.name for p in texts if LOCAL_USER.search(p.read_text(encoding="utf-8", errors="replace"))]
     if local:
         raise ValueError(f"这些文件里有本机路径或用户名，先改掉再归档：{'、'.join(local)}")
     key = {}
@@ -805,7 +798,7 @@ def close(folder: Path, note: str, refuted: list[str] = ()) -> int:
     if noticed:
         (out / "noticed.md").write_text("\n\n".join(f"## {key[c]['arm']} · {key[c]['question']}\n\n{text}" for c, text in noticed.items()) + "\n",
                                         encoding="utf-8", newline="\n")
-    today, cases, queue = dt.date.today().isoformat(), read_json(CASES), read_json(QUEUE)
+    today = dt.date.today().isoformat()
     scores = defaultdict(lambda: defaultdict(list))         # {题组: {版本: [每份回答对不对]}}
     for phase in phases:
         merged = rnd.verdicts(phase)
@@ -851,19 +844,27 @@ def scan(names: list[str], most: int) -> int:
     """挑还没查过、或查过之后又改了的 skill，打印要启动的工作流。"""
     done = read_json(SCANNED) if SCANNED.exists() else {}
     folders = {p.parent.name: p.parent.relative_to(REPO).as_posix() for p in [*REPO.glob("product/*/*/SKILL.md"), *REPO.glob("teams/*/SKILL.md")]}
+    trees = {}
+    for n, f in folders.items():
+        try:
+            trees[n] = tree("HEAD", f)
+        except ValueError:
+            print(f"{n}：还没提交，先不查")
+    folders = {n: folders[n] for n in trees}
     unknown = [n for n in names if n not in folders]
     if unknown:
         raise ValueError(f"没有这些 skill：{'、'.join(unknown)}")
     size = lambda n: sum(p.stat().st_size for p in (REPO / folders[n]).rglob("*.md"))
-    due = names or sorted((n for n in folders if done.get(n, {}).get("tree") != tree("HEAD", folders[n])), key=lambda n: (n in done, -size(n)))   # 没查过的先查，字多的在前
+    due = names or sorted((n for n in folders if done.get(n, {}).get("tree") != trees[n]), key=lambda n: (n in done, -size(n)))   # 没查过的先查，字多的在前
     if not due:
         print("所有 skill 在现在的版本上都查过了")
         return 0
-    out = PRIVATE / "scans" / dt.datetime.now().strftime("%Y-%m-%d-%H%M")
+    out = PRIVATE / "scans" / dt.datetime.now().strftime("%Y-%m-%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
     args = {"repo": REPO.as_posix(), "round": out.as_posix(), "date": dt.date.today().isoformat(), "skill": "scan", "stage": "scan",
             "folders": [folders[n] for n in due[:most]]}
     write_json(out / "args.json", args)
+    write_json(out / "trees.json", {folders[n]: trees[n] for n in due[:most]})
     print(f"下一步：查 {len(args['folders'])} 个 skill，之后还剩 {max(0, len(due) - most)} 个")
     print(f"  Workflow scriptPath: {(REPO / 'scripts/workflows/team-improve.js').as_posix()}")
     print(f"  args: {json.dumps(args, ensure_ascii=False)}")
@@ -876,14 +877,26 @@ def collect(folder: Path) -> int:
     queue, done, today = load_queue(), read_json(SCANNED) if SCANNED.exists() else {}, dt.date.today().isoformat()
     number, added = max(int(i["id"][2:]) for i in queue), []
     known = {e for i in queue for e in i["evidence"]}
+    trees = read_json(folder / "trees.json")
     for path in read_json(folder / "args.json")["folders"]:
         name = path.rsplit("/", 1)[-1]
         report = folder / f"{name}.json"
         if not report.exists():
             print(f"{name}：没有结果，下次再查")
             continue
-        confirmed = [f for f in read_json(report)["findings"] if f.get("confirmed")]
-        done[name] = {"date": today, "tree": tree("HEAD", path), "found": len(confirmed)}
+        if skill_folder(name) != REPO / path:
+            print(f"{name}：扫描之后移走或删掉了，跳过")
+            continue
+        try:
+            confirmed = [f for f in read_json(report)["findings"] if f.get("confirmed")]
+            if any(not f.keys() >= {"title", "where", "says", "against", "source_says", "fix", "changes_advice"} for f in confirmed):
+                raise ValueError("条目缺字段")
+            if LOCAL_USER.search(json.dumps(confirmed, ensure_ascii=False).replace("\\\\", "/")):
+                raise ValueError("里面有本机路径")
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            print(f"{report.name} 不能用（{error}），没有收。改好后再收一次，或下次再查")
+            continue
+        done[name] = {"date": today, "tree": trees[path], "found": len(confirmed)}
         for f in confirmed:
             evidence = [f"{path}/{f['where']}：{f['says']}", f"{f['against']}：{f['source_says']}"]
             if evidence[0] in known:
@@ -981,7 +994,12 @@ def main() -> int:
         if args.command == "next":
             queue = ranked(load_queue())
             show(queue[:args.n])
-            ready = [i["id"] for i in queue if i["kind"] == "wrong" or i["kind"] in ("harm", "gap") and i.get("cases")]
+            wrong = defaultdict(list)
+            for item in queue:
+                if item["kind"] == "wrong":
+                    wrong[item["skill"]].append(item["id"])
+            ready = [i["id"] for i in queue if i["kind"] in ("harm", "gap") and i.get("cases")] + [
+                ids[0] + (f"（连同 {'、'.join(ids[1:])}，一轮修完）" if ids[1:] else "") for ids in wrong.values()]
             print(f"现在就能 start 的：{'、'.join(ready)}" if ready else "没有现在就能 start 的：先 scan，或给最前面的一条备开发题")
             return 0
         if args.command == "start":

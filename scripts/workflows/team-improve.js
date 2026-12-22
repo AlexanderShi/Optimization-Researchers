@@ -7,7 +7,7 @@ export const meta = {
     { title: 'Answer', detail: 'one fresh session per reply; it sees the question and, except in the no-skill arm, one frozen copy of the skill' },
     { title: 'Judge', detail: 'two blind judges mark every criterion; a third rules only on what they disagree about' },
     { title: 'Author', detail: 'an independent author writes the sealed questions, a checker solves them and tries fixed answers against them' },
-    { title: 'Revise', detail: 'one writer repairs the cause in place, one reviewer reads the diff, one fixer settles the findings' },
+    { title: 'Revise', detail: 'one writer repairs the cause in place; a fresh reviewer reads every pass and a fixer settles the findings, until a reviewer has none (at most three readings)' },
   ],
 }
 
@@ -248,37 +248,44 @@ ${house}
 
 ${gates}`, { label: 'revise', phase: 'Revise', schema: report })
   if (!first) return { stage: 'revise', failed: ['revise'] }
-  const review = await agent(`${WHY}You review a repair to a research skill, read-only. Fault: ${a.fault}
-Brief: ${brief}. The change: git -C "${REPO}" diff ${a.base} -- ${rel}. The writer's account: ${JSON.stringify(first)}
-Check, opening the files and cards yourself:
-- Does the edit remove the cause, or only add a sentence beside a wrong one? Would a reader who follows the skill step by step now act differently?
-- Would it help on a different question with the same mechanism? Does it now push the opposite way where the old advice was right?
+  // Whoever edits last is read by someone else: a fresh reader after every pass, until one has nothing to say. In December 2026
+  // six repairs ended with an edit nobody had read, and a later reader found ten points in them.
+  const review = pass => agent(`${WHY}You review a repair to a research skill, read-only. Fault: ${a.fault}
+Brief: ${brief}. The change: git -C "${REPO}" diff ${a.base} -- ${rel}. The last editor's account: ${JSON.stringify(last)}
+Take every sentence the diff adds or changes:
+- Open the card and page it names, and the original where it is public (papers, pinned source files; download to ${ROUND}/dev/tmp) or present locally. Does the source say this, with these numbers, names, versions, pages and lines? Is an inference called one? These are statements about real people's work.
+- Do all places in the skill that touch this point agree now, the unchanged sentences around it, the Roundtable Card and the heuristics included? Does it still read well for someone who has not followed the repair?
+Then the repair as a whole:
+- Does it remove the cause, or only add a sentence beside a wrong one? Would a reader who follows the skill step by step now act differently, also on a different question with the same mechanism? Does it now push the opposite way where the old advice was right?
 - Did anything from the brief's question get into the skill?
-- Do all places in the skill that touch this point agree now, the Roundtable Card and the heuristics included?
-- Is each factual statement backed by the card and page it names, and each inference called one?
 - Run ${loss} --report --show 200 and read each changed sentence beside its new wording; the script compares words, so a changed meaning is yours to see. Does each reason in "${declared}" hold when you open its evidence, and could any of the lost content have stayed?
-Report findings only for what you confirmed. Change nothing.
+Report findings only for what you confirmed; an empty list ends the repair. Change nothing.
 
-${house}`, { label: 'review', phase: 'Revise', schema: FINDINGS })
-  if (!review) log('the reviewer returned nothing: read the diff yourself before committing')
-  const findings = review ? review.findings : []
+${house}`, { label: `review:${pass}`, phase: 'Revise', schema: FINDINGS })
   // A gate that was not reported counts as failing. flywheel.py candidate runs them again before it freezes anything.
   const failing = r => [...['loss', 'links', 'answer_standard'].filter(n => !r.gates.some(g => g.name === n)), ...r.gates.filter(g => !g.passed).map(g => g.name)]
-  let last = first
-  if (findings.length || failing(first).length) {
-    last = await agent(`${WHY}Finish a repair to a research skill. Fault: ${a.fault}
+  let last = first, findings = [], read = false
+  for (let pass = 1; pass <= 3; pass++) {
+    const seen = await review(pass)
+    read = Boolean(seen)
+    findings = seen ? seen.findings : []
+    if (pass === 3 || (!findings.length && !failing(last).length)) break
+    const fixed = await agent(`${WHY}Finish a repair to a research skill. Fault: ${a.fault}
 The change so far: git -C "${REPO}" diff ${a.base} -- ${rel}. Brief: ${brief}.
 Findings of an independent reviewer: ${JSON.stringify(findings)}
-Gates that failed or were not reported: ${failing(first).join(', ') || 'none'}. ${JSON.stringify(first.gates.filter(g => !g.passed))}
+Gates that failed or were not reported: ${failing(last).join(', ') || 'none'}. ${JSON.stringify(last.gates.filter(g => !g.passed))}
 Check each finding against the files before you act; apply it, or say in open_points why not. Then bring "${declared}" up to date (${loss} --stub writes the entries still missing) and run every gate again.
 
 ${house}
 
-${gates}`, { label: 'fix', phase: 'Revise', schema: report }) || first
+${gates}`, { label: `fix:${pass}`, phase: 'Revise', schema: report })
+    if (!fixed) break
+    last = fixed
   }
+  if (!read) log('the last reviewer returned nothing: read the diff yourself before committing')
   return {
-    stage: 'revise', report: last, review_findings: findings, gates_failing: failing(last), failed: review ? [] : ['review'],
-    next: failing(last).length ? ['Settle the failing gates before you commit.']
+    stage: 'revise', report: last, review_findings: findings, gates_failing: failing(last), failed: read ? [] : ['review'],
+    next: failing(last).length || findings.length ? ['Settle the failing gates and the findings that are left before you commit.']
       : [`Read the diff, commit it (${rel} only), then: python3 scripts/flywheel.py candidate "${ROUND}" --commit HEAD`,
         'The same error in another skill or on a team page (open_points) goes into flywheel/queue.json.'],
   }

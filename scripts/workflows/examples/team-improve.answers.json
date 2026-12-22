@@ -28,7 +28,7 @@
     ],
     "open_points": []
   },
-  "^review$": {
+  "^review:": {
     "findings": [
       {
         "severity": "major",
@@ -38,7 +38,7 @@
       }
     ]
   },
-  "^fix$": {
+  "^fix:": {
     "cause": "Step 4 fixes a value that the evidence only makes provisional.",
     "edits": [
       {

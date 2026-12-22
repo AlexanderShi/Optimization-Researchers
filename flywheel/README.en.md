@@ -10,10 +10,10 @@ Say "run one flywheel round" to Claude to start. To see where things stand, run 
 
 | What is wrong | How it is verified | Cost |
 |---|---|---|
-| **The text contradicts itself or the source it cites** (`wrong`) | The source decides: one writer repairs one place, another agent checks it against the source, and it is adopted when every gate passes | 3 sessions per skill |
+| **The text contradicts itself or the source it cites** (`wrong`) | The source decides: one writer repairs one place, others read it against the source until one has nothing to say, and it is adopted when every gate passes | 2 to 6 sessions per skill |
 | **A weakness of the replies** (worse with the skill, `harm`; the material is there but not used, `gap`) | No single sentence is to blame, so only a blind test tells: the full turn below | about 45 replies |
 
-When there are no new faults from real use, `flywheel.py scan` looks for the first kind itself. It takes seven skills that have not been checked, one reader each compares the text with the skill's own cards and ledger, two others try to refute what was found, and what stands goes into the queue. The wheel therefore turns even when the queue is empty. The first scan, on 2026-12-21, covered seven skills: 24 of 32 suspected contradictions stood, and all were repaired the same day. The eleven in the Achterberg and Powell skills had one origin: a condition, an exception or a scope that made the sentence true had been dropped when the source was condensed.
+When there are no new faults from real use, `flywheel.py scan` looks for the first kind itself. It takes seven skills that have not been checked, one reader each compares the text with the skill's own cards and ledger, two others try to refute what was found, and what stands goes into the queue. The wheel therefore turns even when the queue is empty. The first scan, on 2026-12-21, covered seven skills: 24 of 32 suspected contradictions stood, and all were repaired by the next morning. Most of the eleven in the Achterberg and Powell skills had one origin: a condition, an exception or a scope that made the sentence true had been dropped when the source was condensed.
 
 ## One turn with a blind test
 
@@ -38,7 +38,7 @@ flowchart LR
 | Queue | Score = impact × reach ÷ cost, doubled when the skill makes the answer worse (`harm`) | `flywheel.py next` |
 | Reproduce | The old version answers the original question three times afresh, and so does the model without the skill. At least two of the three old replies must fail | Workflow stages `answer`, `judge` |
 | Old version first | Four target questions with the same mechanism; the old version answers each once. If it passes three or more, they are too easy and are replaced once. If the same happens with the new ones, the round stops before the skill is touched | Same. An independent author writes the questions when there are none or they are replaced (`author`) |
-| Repair | One writer sees only the development question, finds the sentence at fault and edits it in place. A second agent reviews read-only, a third settles the findings. Once it is committed, `candidate` runs the gates itself before it freezes the version | Workflow stage `revise`, `flywheel.py candidate` |
+| Repair | One writer sees only the development question, finds the sentence at fault and edits it in place. After every pass someone who did not write it reads it against the sources, until a reader has nothing to say, at most three times. Once it is committed, `candidate` runs the gates itself before it freezes the version | Workflow stage `revise`, `flywheel.py candidate` |
 | Blind test | Old and new each reach 12 replies on the target questions and 2 on each of four guards drawn from those this skill has collected; the candidate also answers the original question three times. Two judges mark item by item; a third settles disagreements and every reported error | Workflow stages `answer`, `judge` |
 | Decide | A script applies the rule stored in `round.json` before the round began | `flywheel.py step` |
 | Keep | Replies, verdicts and the key are archived and target questions become guards. What was not adopted returns to the queue with what was tried and why it failed; after two failures it is parked | `flywheel.py close` |
@@ -53,7 +53,7 @@ python3 scripts/flywheel.py scan                       # nothing left to repair:
 python3 scripts/flywheel.py start <entry id>           # freeze the old version, record question hashes and the rule
 python3 scripts/flywheel.py step <round folder>        # what to do now; repeat until it states a result
 python3 scripts/flywheel.py candidate <round folder>   # freeze the candidate once it is committed
-python3 scripts/flywheel.py close <round folder>       # archive, update the queue and the question sets
+python3 scripts/flywheel.py close <round folder>       # archive, update the queue and the question sets; --refuted <id> for an entry that turned out wrong
 python3 scripts/flywheel.py usage                      # which skills local sessions used, and how many solver sessions used none
 ```
 
@@ -61,7 +61,7 @@ python3 scripts/flywheel.py usage                      # which skills local sess
 
 Round folders live outside the repository (`~/.optimization-researchers/rounds/`). Whoever repairs the skill may open only `dev/` there; everything else is questions or answers.
 
-Cost, measured on 2026-12-21: a scan of seven skills takes about 3.1 million tokens and 11 minutes. Repairing one skill against its sources takes about 0.65 to 1.6 million tokens and 18 to 41 minutes; several skills can be repaired at once. In a blind test a reply costs about 100,000 tokens, nine in parallel take one to six minutes, and a full turn needs about 45 of them besides the authoring, repair and judging sessions. A round that stops early because the fault does not reproduce or the questions are too easy costs a fraction of that.
+Cost, measured on 2026-12-21: a scan of seven skills takes about 3.1 million tokens and 11 minutes. Repairing one skill against its sources took about 0.65 to 1.6 million tokens and 18 to 41 minutes with a single review; now that every pass is read it takes somewhat more; several skills can be repaired at once. In a blind test a reply costs about 100,000 tokens, nine in parallel take one to six minutes, and a full turn needs about 45 of them besides the authoring, repair and judging sessions. A round that stops early because the fault does not reproduce or the questions are too easy costs a fraction of that.
 
 ## Adding a development question
 
@@ -96,11 +96,11 @@ A reply passes a question only if it meets every criterion. The first replies of
 | 50% → 90% | about 68% | 30 |
 | 30% → 90%, with false claims of work in 15% of the replies of both versions | about 65% | 31 |
 
-A result holds only for the model used.
+A result holds only for the model used. Rule and thresholds are written to `round.json` when a round starts and do not change during it. The first round (`2026-12-21-f-001`) did not keep to that: its early-stop threshold was changed from "the old version passes all four" to "three of four" while it was running.
 
 Every criterion is a yes/no matter of whether the reply contains something. Judges see neither the version nor each other's views, but they do see the commands each answering session ran (paths masked) and how many files it opened. Totals and rankings are only commentary: scoring the same replies twice changes them.
 
-The first rule (2026-11-29) asked the candidate to beat the old version on a held-out question that the old version had already answered perfectly. A repair that both judges had confirmed was withdrawn, and the fault stayed in the skill for three weeks. Target questions now have to test the same mechanism, and guards only look for regressions.
+The first rule (2026-11-29) asked the candidate to beat the old version on a held-out question that the old version had already answered perfectly. A repair that both judges had confirmed was withdrawn, and the fault is still in the skill (F-001, parked after the retest of 2026-12-21). Target questions now have to test the same mechanism, and guards only look for regressions.
 
 ## Content grows, it does not shrink
 
@@ -140,4 +140,4 @@ In order of value:
 - For a skill without guards the first round cannot show regressions elsewhere; the result says so.
 - Roundtables and the Lead run as a single-model simulation in an answering session, without separate member agents. Results do not carry over directly to real multi-agent sessions.
 - Judges and answerers from one model family share blind spots. `args.judge_model` gives the second judge another model.
-- An adopted change has no effect until it is installed in `~/.claude/skills`. `status` reports the lag; installing is your decision.
+- An adopted change has no effect until it is installed on your machine: `python3 scripts/skills.py --install <skill name or all>`. `status` reports the lag; installing is your decision.
