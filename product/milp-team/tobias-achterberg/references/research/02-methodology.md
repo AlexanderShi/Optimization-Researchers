@@ -116,11 +116,11 @@ P = primary (his own text or talk, co-authored included). S = secondary.
   - ≈ MIPLIB's purpose is a concise set of challenging problems. Instances that became too easy are purged. Real-world instances are solicited. Over-represented problem types are a concern. Yearly updates were planned.
   - Source: P6 pp. 1–2, 2005. [stated, co-authored] P.
   - [observed/inferred] The yearly updates did not happen: the next MIPLIB was MIPLIB 2010, published 2011 (DOI 10.1007/s12532-011-0025-9; metadata only).
-- **C-7 What he decided *not* to pursue, or has not pursued, and why.** All from P12, 2023. [stated] P.
+- **C-7 What he decided *not* to pursue, or has not pursued, and why.** All from P12, 2023, unless another source is named. [stated] P.
   - A general commercial branch-cut-and-price solver: the audience is too small (1:02:34–1:04:57). Application-specific solvers such as vehicle routing could work.
   - GPUs for the simplex core: the arithmetic is sparse, sequential and dependent, and Gurobi has not found a good way to use GPUs for it (1:10:58–1:12:43).
   - CP-style scheduling inside Gurobi: a possible benefit, but not yet tried (1:13:45–1:14:16).
-  - Automatic Dantzig–Wolfe decomposition in default settings: GCG gives mixed results, excellent on some classes and useless on others. He does not yet know how to put it into defaults, so users supply the partition instead (1:00:45–1:02:20).
+  - Automatic Dantzig–Wolfe decomposition in default settings: GCG gives mixed results, excellent on some classes and useless on others. He does not yet know how to put it into defaults. Gurobi's approach instead is to let users supply the partition, which a heuristic exploits (1:00:45–1:02:20; [T002 1:01:25–1:02:18]); only heuristics use it (Gurobi 9.1 webinar, 2020; [T005 25:39–27:43]), so it is not the input to this decomposition.
 
 ## 3 Idea generation (where ideas come from)
 

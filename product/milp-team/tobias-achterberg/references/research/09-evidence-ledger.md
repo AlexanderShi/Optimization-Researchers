@@ -175,6 +175,8 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
 
 3. **A habit nobody measured**: most-infeasible branching is about as good as random (ZR 04-13 p. 4; THESIS pp. 3, 69): 938.0 s against 923.6 s [R002 p. 17]; he labelled Martin's root-LP child selection, adopted from SIP, as unmeasured (p. 74), and the same chapter measured it and printed that the default hybrid came out slightly inferior to three alternatives (p. 82) [D004 pp. 88, 95–96].
 
+*Correction (2026-12-22):* Warning 2, in both copies above, draws a conclusion he did not. He did not yet know how to get such a decomposition into a solver's defaults, and the partition that users supply to Gurobi serves only heuristics, not this decomposition [T002 1:01:25–1:02:18; T005 25:39–27:43; T009 6:19–8:43]. The Lübbecke line of the Roundtable Card in SKILL.md has the corrected wording.
+
 <a id="method-1"></a>
 
 ## Method 1: The do-no-harm default gate
@@ -1560,6 +1562,8 @@ The SKILL.md lines that the T3.7 tightening (2026-11-28) shortened or moved, as 
   - *Fischetti*: objective-weighted pump (DOI 10.1016/j.disopt.2006.10.004) against cutoff plus recovery (2026, 10.5281/zenodo.22810777; unreviewed); variability averaged over seeds against exploited (10.1287/opre.2013.1231).
   - *Bixby, Forrest* (guests): none documented; his cut knock-outs follow Bixby et al. 2000 (DOI 10.1007/978-0-387-35514-6_2).
 - **Blind spots**: literature (self-declared); no seeds in written studies; no certificates; worst-case and proof strength; side-effect node savings unmeasured; knock-outs only rank; class structure averaged away; closed Gurobi code and sets.
+
+*Correction (2026-12-22):* the Lübbecke line above has the fault of Warning 2 ([taste warnings](#taste-warnings)). How to get automatic decomposition into a solver's defaults was open for Achterberg, and the partition that users supply to Gurobi serves only heuristics, not this decomposition [T002 1:01:25–1:02:18; T005 25:39–27:43; T009 6:19–8:43]. SKILL.md has the corrected line.
 
 <a id="honest-boundary"></a>
 
