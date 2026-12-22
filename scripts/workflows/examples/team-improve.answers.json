@@ -1,17 +1,70 @@
 {
   "^revise$": {
     "cause": "Step 4 fixes a value that the evidence only makes provisional.",
-    "edits": [{ "file": "SKILL.md", "what": "step 4 qualified", "why": "the bound rests on one estimate" }],
+    "edits": [
+      {
+        "file": "SKILL.md",
+        "what": "step 4 qualified",
+        "why": "the bound rests on one estimate"
+      }
+    ],
     "removed": [],
-    "gates": [{ "name": "loss", "passed": false, "detail": "1 undeclared" }, { "name": "links", "passed": true, "detail": "0 broken" }],
+    "gates": [
+      {
+        "name": "loss",
+        "passed": false,
+        "detail": "1 undeclared"
+      },
+      {
+        "name": "links",
+        "passed": true,
+        "detail": "0 broken"
+      },
+      {
+        "name": "answer_standard",
+        "passed": true,
+        "detail": "1 ok"
+      }
+    ],
     "open_points": []
   },
-  "^review$": { "findings": [{ "severity": "major", "where": "Roundtable Card", "problem": "still gives the old value", "fix": "point to step 4" }] },
+  "^review$": {
+    "findings": [
+      {
+        "severity": "major",
+        "where": "Roundtable Card",
+        "problem": "still gives the old value",
+        "fix": "point to step 4"
+      }
+    ]
+  },
   "^fix$": {
     "cause": "Step 4 fixes a value that the evidence only makes provisional.",
-    "edits": [{ "file": "SKILL.md", "what": "step 4 and the card agree", "why": "review" }],
+    "edits": [
+      {
+        "file": "SKILL.md",
+        "what": "step 4 and the card agree",
+        "why": "review"
+      }
+    ],
     "removed": [],
-    "gates": [{ "name": "loss", "passed": true, "detail": "0 undeclared" }, { "name": "links", "passed": true, "detail": "0 broken" }],
+    "gates": [
+      {
+        "name": "loss",
+        "passed": true,
+        "detail": "0 undeclared"
+      },
+      {
+        "name": "links",
+        "passed": true,
+        "detail": "0 broken"
+      },
+      {
+        "name": "answer_standard",
+        "passed": true,
+        "detail": "1 ok"
+      }
+    ],
     "open_points": []
   }
 }

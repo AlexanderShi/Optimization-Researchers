@@ -249,7 +249,7 @@ Agent 3（过程证据）的prompt要额外强调：**找行为而不是找言�
 8. **汇总**：按卡片模板第三节的保守更新规则，先写 `08-deep-reading-synthesis.md`，再改 SKILL.md。
    - DFO 团队的流程是：汇总提案 → 保守修改 → 三个只读质疑者复核 → 修正。
    - 改完重跑 `quality_check.py`。
-   - 汇总时用约 11,500 预算词规划操作核心。SKILL.md 保留完整步骤、条件和限制，新增证据按[分文件布局](skill-layout.md)写入对应记录。还没有布局时，把新增的详细证据写入 09。已有依据的内容原样保留。用 `python3 scripts/skill_layout.py status --member <skill目录>` 检查容量，报 FULL 或 SPLIT 时按布局原样搬动或分页。
+   - 汇总时用约 11,500 预算词规划操作核心。SKILL.md 保留完整步骤、条件和限制，新增证据按[分文件布局](skill-layout.md)写入对应记录。还没有布局时，把新增的详细证据写入 09。已有依据的内容原样保留。动笔前用 `python3 scripts/skill_layout.py ensure --member <skill目录> --reserve <预计增加的词数>` 腾位置，它会原样搬动或分页；改完用 `python3 scripts/check_loss.py <skill目录>` 查有没有丢内容。
    - 只有用户明确要求把已有证据搬入 `09-evidence-ledger.md` 时才跑 `team-tighten.js`。传 `move_to_ledger: true` 和用户原话 `request`，按[团队手册](research-team-playbook.md)的 T3.7 步骤用两份快照和 `--verbatim` 核对原文。
 
 需要网络可达 arxiv.org、api.unpaywall.org、api.crossref.org，以及各作者主页和机构仓库。没有开放全文的论文只写摘要级卡片，用户可以按上面的文件名补 PDF。PDF 与抽取文本不提交（版权）。以后的新论文、书的开放部分（目录、勘误、增补、前言、已发表书评）按增量处理（团队模式：`team-increment.js`，见手册第八节）。完整实例见 `product/dfo-team/DEEP-READING.md`。

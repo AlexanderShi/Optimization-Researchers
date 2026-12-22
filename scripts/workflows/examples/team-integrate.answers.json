@@ -47,6 +47,24 @@
         "command": "python3 scripts/check_links.py product/example-team",
         "passed": false,
         "detail": "fictional: 1 broken"
+      },
+      {
+        "name": "fault-lines",
+        "command": "example fault-lines",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "loss",
+        "command": "example loss",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "templates",
+        "command": "example templates",
+        "passed": true,
+        "detail": "example: passed"
       }
     ]
   },
@@ -58,6 +76,30 @@
         "command": "python3 scripts/check_links.py product/example-team",
         "passed": true,
         "detail": "0 broken"
+      },
+      {
+        "name": "coverage",
+        "command": "example coverage",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "fault-lines",
+        "command": "example fault-lines",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "loss",
+        "command": "example loss",
+        "passed": true,
+        "detail": "example: passed"
+      },
+      {
+        "name": "templates",
+        "command": "example templates",
+        "passed": true,
+        "detail": "example: passed"
       }
     ]
   }

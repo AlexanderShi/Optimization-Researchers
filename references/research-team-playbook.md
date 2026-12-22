@@ -149,10 +149,10 @@ apt-get update && apt-get install -y tesseract-ocr ghostscript     # OCR；ps2pd
 | T3.3 补搜、合并 | `team-chase.js`（最后自动跑 `merge_chase.py`） | 仍为 no-oa 的作品（每块 20 篇）→ PDF、`abstracts-chase-<date>-r<run>-<块>.json` → 并入 `abstracts.json`、`abstract-sources.json`，重跑获取 | 只用合法开放来源；在首页核对作者；报告新增全文数 | 5 / 90 万 | 每人一个 |
 | T3.4 切批 | `plan_reading_batches.py <team> --out-dir <scratch>`，分轮跑 | INDEX → 角色（写回 INDEX）、`<scratch>/batches-<slug>-r<N>.json`（team-read 默认读的文件名；轮次自动取下一轮，scratch 里其他轮的计划自动排除） | 批次不超上限；打印的轮次 N 就是 team-read 的 `round` | 0 | 一条命令规划全体 |
 | T3.5 读卡 | `team-read.js`（`round: N`），每轮一次 | 批次计划与全文 → `cards/<bid>.md` + `.digest.json` | 每轮：本轮每个批次都有卡片，`verify_card_quotes.py` 的 NOT FOUND = 0。最后一轮（不带 `--no-abstract`）之后，`mark_read_from_cards.py` 跑完没有未读行。中间轮次留下的 no-oa 行本来就是未读，要等最后一轮 | 22 / 580 万 | 每人一个；各轮之间串行 |
-| T3.6 汇总 | `team-synthesize.js` | 卡片 → 07、08、09、`technique-catalog.md`；有布局的成员把完整证据写入组件与记录文件，SKILL.md 只更新操作、路由和边界；超上限报 FULL | 三位质疑者复核（修复员重跑同一删改检测：`check_ledger.py <M> --before <汇总前备份> --before-ledger <同次09备份> --allow frontmatter,activation-disclaimer`，没有 ✗）；12/12；`check_ledger.py <M>`（账本锚点）；`skill_layout.py status`，有布局时加 `check` | 6 / 240 万 | 每人一个 |
+| T3.6 汇总 | `team-synthesize.js` | 卡片 → 07、08、09、`technique-catalog.md`；有布局的成员把完整证据写入组件与记录文件，SKILL.md 只更新操作、路由和边界；动笔前先 `skill_layout.py ensure`，它腾不出位置时才报 FULL | 三位质疑者复核（修复员重跑同一删改检测：`check_ledger.py <M> --before <汇总前备份> --before-ledger <同次09备份> --allow frontmatter,activation-disclaimer`，没有 ✗）；12/12；`check_ledger.py <M>`（账本锚点）；`skill_layout.py status`，有布局时加 `check` | 6 / 240 万 | 每人一个 |
 | T3.7 证据搬入账本 | `team-tighten.js`（仅限用户明确要求搬动，传 `move_to_ledger: true` 和用户原话 `request`） | 将指定证据原样移入 `09-evidence-ledger.md`；SKILL.md 写满时先迁布局，文件超长再分页 | `check_ledger.py <M> --verbatim --before <搬动前的备份> --before-ledger <同次09备份>`（不加 `--allow`）通过；12/12 | 3 / 70 万 | 每人一个 |
 | T3.8 团队整合 | `team-integrate.js` | 各人的 08 → README 诚实边界、DEEP-READING.md、圆桌 fault lines | `team_check.py <team>` 退出码 0：DEEP-READING 的覆盖表原样是 `team_status.py --coverage`，README 的 5 列摘要原样是 `team_status.py --coverage --short`；`check_links.py` 0；fault line 双方都有卡片证据且卡片 ID 存在；模板闸门没有输出；每人 12/12、摘录、账本、发表全表 | 团队一次，6–7 agent（DFO 用旧版时 4 / 100 万） | 团队一次 |
-| T4 增量 | `team-increment.js`（`find: ["book-parts"]`、`["new-papers"]` 或 `["talks"]`） | 书的开放部分、新论文、演讲录像 → 新批次卡片（如 `c5-01`、`t5-01`）→ 保守更新。布局文件写足证据，增长建议只用于 SKILL.md 的内容分配；写满报 FULL 或 SPLIT，并给出迁移或分页办法 | 摘录、质量、引用和链接闸门；`skill_layout.py status`，有布局时加 `check`；删改检测 `check_ledger.py <M> --before <增量前备份> --before-ledger <同次09备份> --allow frontmatter-date,activation-numbers` | 每位书作者 4 / 100 万（旧版实测；现版多一位复核员，一批时每人 5–6 个） | 每人一个 |
+| T4 增量 | `team-increment.js`（`find: ["book-parts"]`、`["new-papers"]` 或 `["talks"]`） | 书的开放部分、新论文、演讲录像 → 新批次卡片（如 `c5-01`、`t5-01`）→ 保守更新。动笔前先 `skill_layout.py ensure`。布局文件写足证据，增长建议只用于 SKILL.md 的内容分配；`ensure` 腾不出位置时才报 FULL 或 SPLIT，交人分配 | 摘录、质量、引用和链接闸门；`skill_layout.py status`，有布局时加 `check`；`check_loss.py`（每处删减都有理由）；删改检测 `check_ledger.py <M> --before <增量前备份> --before-ledger <同次09备份> --allow frontmatter-date,activation-numbers` | 每位书作者 4 / 100 万（旧版实测；现版多一位复核员，一批时每人 5–6 个） | 每人一个 |
 
 成本列里 T3.1–T3.7 和 T4 是 DFO 的实测（第六节）；T1、T2、T3.8 的 agent 数，以及现版 T4 的数字，按现在的工作流结构估算，DFO 没有单独计量这几步。
 
@@ -274,7 +274,9 @@ python3 scripts/check_ledger.py "$T/$M" --before "$S/$M.before-synth-$DATE/logic
 bash scripts/team_commit.sh $T/$M "synth($M): deep-reading synthesis"
 # 闸门两轮修复后仍不过：人工改好 SKILL.md，再用 team-synthesize.js 的 from: "verify"（只重跑复核和修复）或 "fix"（只跑闸门）
 
-# 文件写满时按 status 处理，有据内容原样保留。
+# 加内容之前先腾位置：快写满就原样搬动或分页，够用时什么都不做。先提交再跑（它按 HEAD 逐字节核对）
+python3 scripts/skill_layout.py ensure --member "$T/$M" --reserve 400
+# ensure 退出 1 时按 status 处理，有据内容原样保留。
 # 没有 layout.json 且 SKILL.md 报 FULL：先提交已复核的全文供迁移逐字节核对
 python3 scripts/skill_layout.py migrate --member "$T/$M"
 # 有布局的 SKILL.md 报 FULL：按布局把记录原样移出核心。组件、方法记录或解剖文件报 SPLIT 时：

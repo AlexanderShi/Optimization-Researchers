@@ -11,10 +11,10 @@ scripts/workflows/team-improve.js 完成。一轮的状态全部来自磁盘上�
     python3 scripts/flywheel.py step <轮次目录>            # 现在该做什么；需要跑工作流时把参数写进 args.json
     python3 scripts/flywheel.py candidate <轮次目录> --commit <提交> [--declared <申报.json>]
     python3 scripts/flywheel.py close <轮次目录> [--note <一句话>]   # 归档到 scripts/answer_eval/runs/，更新队列和题库
-    python3 scripts/flywheel.py usage [--save]            # 扫本机会话：哪些 skill 被用过，哪些求解器任务没用
+    python3 scripts/flywheel.py usage [--projects] [--save]   # 扫本机会话：哪些 skill 被用过，多少求解器会话没用
 
-轮次目录放在仓库之外（默认 ~/.optimization-researchers/rounds/ 下），封存题和作答时的映射表都在里面，修订者不许打开。
-判定规则（RULE）在开始之前写进 round.json；改规则只影响之后新开的轮次。
+轮次目录放在仓库之外（默认 ~/.optimization-researchers/rounds/ 下），封存题和作答时的映射表都在里面，修订者只能打开其中的 dev/。
+判定用的数值（RULE）在开始之前写进 round.json。本脚本在一轮中途改过时，step 会说明并记进 round.json。
 
 退出码：0 正常；1 判定为不能采用或检查没过；2 用法或文件有问题。
 """
@@ -48,24 +48,26 @@ SEALED = {"holdout.md", "fidelity.md", "10-claim-audit.md"}
 KINDS = {   # 问题类型: (说明, 走哪条流水线)
     "harm": ("带 skill 反而答错，或不如不带", "start → step（盲测一轮）"),
     "gap": ("资料里有，回答里没用上", "start → step（盲测一轮）"),
-    "evidence": ("缺出处，要先读文献", "scripts/workflows/team-increment.js（语料线走 DISTILL.md），过出处闸门即可保留"),
-    "routing": ("该用的 skill 没被选中", "改 description 后跑 check_triggers.py，再用新会话试"),
-    "capacity": ("写满了，或读不全", "scripts/skill_layout.py ensure"),
+    "evidence": ("缺出处，要先读文献", "成员有论文卡片：scripts/workflows/team-increment.js；没有：手册的 T3；语料：DISTILL.md。过出处闸门即可保留"),
+    "routing": ("该用的 skill 没被选中，或装的版本旧", "改完跑 check_triggers.py，再用新会话试"),
+    "capacity": ("写满了，或读不全", "成员跑 scripts/skill_layout.py ensure；圆桌要人来分配"),
     "test": ("题目或评测本身有问题", "改题后先用旧版筛一遍"),
     "kit": ("流程或脚本", "改完跑 scripts/workflows/selftest.sh"),
 }
-STATES = ("open", "reproduced", "adopted", "rejected", "inconclusive", "not-reproduced", "saturated", "parked", "done")
-LIVE = ("open", "reproduced", "inconclusive", "saturated")
+STATES = ("open", "adopted", "parked", "done")
 
-# 每道目标题先答 1 份：旧版那份在修订之前就答，全对就说明题目分不出高下，不必动手修。过关后每版每题再各答 2 份。
-# 阈值按 12 份写，题数不同时按比例折算。
-# 模拟（4 个变体）：没有用的改动被采用约 1%–4%；通过率从 30% 提到 90% 的改动约 87% 会被采用，从 50% 提到 90% 约 68%。
+# 每道目标题先答 1 份：旧版那份在修订之前就答，对了四分之三以上就说明题太容易，换一次题，还是这样就不动手修。之后每版每题各再答 2 份。
+# 阈值按 4 题 12 份写，题数不同时按比例折算。
 BATCH = 9       # 每次最多起这么多个作答会话：中断时损失小，下一次 step 接着列剩下的
+PHASES = ("screen", "probe", "first", "second", "recheck")
 RULE = {
-    "screen_replies": 3, "screen_fail": 2,          # 失误要在 3 份新回答里至少重现 2 次
-    "second_replies": 2, "guard_replies": 2,
-    "stop_new": 1 / 4,                              # 第一阶段候选通过不到这么多就停
+    "screen_replies": 3, "screen_fail": 2,          # 失误要在 3 份新回答里至少重现 2 次；修好的版本在原题上不能还是这样
+    "second_replies": 2, "guard_replies": 2, "recheck_replies": 2,
+    "easy_old": 3 / 4,                              # 旧版首份回答对了这么多，这组题就太容易
+    "stop_new": 1 / 4,                              # 候选首份回答最多只对这么多就停
     "adopt_new": 10 / 12, "adopt_lead": 4 / 12, "saturated_old": 9 / 12, "reject_lead": 2 / 12,
+    "veto_margin": 2,                               # 经确认的新错误比旧版多到这么多份才否决：各十几份回答，差一份是偶然
+    "park_after": 2,                                # 同一条问题失败这么多次就搁置
 }
 
 
@@ -128,7 +130,7 @@ def priority(item: dict) -> float:
 
 
 def ranked(queue: list[dict]) -> list[dict]:
-    live = [item for item in queue if item["state"] in LIVE]
+    live = [item for item in queue if item["state"] == "open"]
     return sorted(live, key=lambda i: (bool(i.get("needs_user")), -priority(i), i["id"]))
 
 
@@ -139,22 +141,39 @@ def skill_folder(name: str) -> Path | None:
 
 def show(items: list[dict]) -> None:
     for item in items:
+        tried = f"，试过 {len(item['history'])} 次" if item.get("history") else ""
         user = " · 等你定" if item.get("needs_user") else ""
-        print(f"{item['id']}  [{item['kind']}] {item['skill']}：{item['title']}（{item['state']}，分数 {priority(item):.1f}{user}）")
+        print(f"{item['id']}  [{item['kind']}] {item['skill']}：{item['title']}（分数 {priority(item):.1f}{tried}{user}）")
         print(f"      下一步：{item['next']}")
-        print(f"      流水线：{KINDS[item['kind']][1]}")
+        blind = item["kind"] in ("harm", "gap")
+        route = "先备开发题，见 flywheel/README.md「加一道开发题」" if blind and not item.get("cases") else KINDS[item["kind"]][1]
+        print(f"      流水线：{item.get('route', route)}")
+
+
+def shipped(path: str) -> bool:
+    parts = path.lower().split("/")
+    return parts[-1] not in SEALED and "private" not in parts and parts[-1].endswith((".md", ".json"))
 
 
 def installed_drift() -> tuple[list[str], list[str]]:
-    """(没装的, 装了但和仓库不同的)。只比较仓库里跟踪、会随 skill 分发的 Markdown 和 JSON。"""
+    """(没装的, 装了但和仓库不同的)。比较每个 skill 文件夹里跟踪、会随 skill 分发的 Markdown 和 JSON。"""
     home = Path.home() / ".claude" / "skills"
+    tracked = defaultdict(list)
+    for name in git("ls-files", "-z", "--", "product", "teams").decode("utf-8").split("\0"):
+        folder = "/".join(name.split("/")[:3 if name.startswith("product/") else 2])
+        if name and shipped(name) and (name.startswith("product/") or name.endswith("/SKILL.md")):
+            tracked[folder].append(name)
     absent, behind = [], []
-    for skill in sorted([*REPO.glob("product/*/*/SKILL.md"), *REPO.glob("teams/*/SKILL.md")]):
-        copy = home / skill.parent.name / "SKILL.md"
-        if not copy.exists():
-            absent.append(skill.parent.name)
-        elif copy.read_bytes().replace(b"\r\n", b"\n") != skill.read_bytes().replace(b"\r\n", b"\n"):
-            behind.append(skill.parent.name)
+    for folder, names in sorted(tracked.items()):
+        if f"{folder}/SKILL.md" not in names:
+            continue
+        copy = home / folder.rsplit("/", 1)[-1]
+        same = lambda n: (copy / n[len(folder) + 1:]).is_file() and (
+            (copy / n[len(folder) + 1:]).read_bytes().replace(b"\r\n", b"\n") == (REPO / n).read_bytes().replace(b"\r\n", b"\n"))
+        if not (copy / "SKILL.md").exists():
+            absent.append(copy.name)
+        elif not all(same(n) for n in names if (REPO / n).is_file()):
+            behind.append(copy.name)
     return absent, behind
 
 
@@ -162,11 +181,12 @@ def status() -> int:
     from skill_layout import MAX_WORDS
     from answer_standard import budget_words
     queue, cases = load_queue(), load_cases()
-    print("队列 · " + "，".join(f"{state} {n}" for state, n in Counter(i["state"] for i in queue).items()))
+    names = {"open": "待办", "adopted": "已采用", "parked": "搁置", "done": "已完成"}
+    print("队列 · " + "，".join(f"{names[state]} {n}" for state, n in Counter(i["state"] for i in queue).items()))
     show(ranked(queue)[:5])
     skills_by_class = defaultdict(set)
     for item in queue:
-        if item.get("class") and item["state"] not in ("rejected", "not-reproduced"):
+        if item.get("class"):
             skills_by_class[item["class"]].add(item["skill"])
     shared = {c: s for c, s in skills_by_class.items() if len(s) > 1}
     if shared:
@@ -203,43 +223,62 @@ def export(folder: Path, commit: str, out: Path) -> None:
             target.write_bytes(archive.extractfile(member).read())
 
 
+def tree(commit: str, folder: str) -> str:
+    return git("rev-parse", f"{commit}:{folder}").decode().strip()
+
+
 def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def start(issue_id: str, folder: Path | None, base: str) -> int:
+def start(issue_id: str, folder: Path | None, base: str, options: dict) -> int:
     issue = next((i for i in load_queue() if i["id"] == issue_id), None)
     if issue is None or issue["kind"] not in ("harm", "gap"):
         raise ValueError(f"{issue_id} 不在队列里，或不是能盲测的类型（harm、gap）")
     skill = skill_folder(issue["skill"])
     if skill is None:
-        raise ValueError(f"找不到唯一的 skill 文件夹：{issue['skill']}")
+        raise ValueError(f"{issue['skill']} 不是单个 skill。改共用来源时，把 skill 换成一个有代表性的，见 flywheel/README.md「局限」")
     today = dt.date.today().isoformat()
     folder = (folder or PRIVATE / "rounds" / f"{today}-{issue_id.lower()}").resolve()
     if folder.is_relative_to(REPO):
         raise ValueError("轮次目录要放在仓库之外：里面有封存题和匿名映射")
     if folder.exists() and any(folder.iterdir()):
         raise ValueError(f"目录不是空的：{folder}（要接着跑就用 step）")
-    cases, questions = load_cases(), []
-    for name in issue.get("cases", []):
-        questions += [q | {"role": cases[name]["role"], "set": name} for q in set_questions(cases[name])]
-    if not any(q["role"] == "dev" for q in questions):
-        raise ValueError(f"{issue_id} 没有开发题：先把暴露失误的原题写进题库（role: dev）")
-    ids = [q["id"] for q in questions]
-    if len(ids) != len(set(ids)):
-        raise ValueError("题目编号重复")
+    cases = load_cases()
+    # 这个 skill 用过的题全部当回归题带上，不用在队列里逐个登记。
+    names = dict.fromkeys([*issue.get("cases", []), *(n for n, c in cases.items() if c["role"] == "guard" and c["skill"] == issue["skill"])])
+    chosen = [q | {"role": cases[n]["role"], "set": n} for n in names for q in set_questions(cases[n])]
+    if not any(q["role"] == "dev" for q in chosen):
+        raise ValueError(f"{issue_id} 还没有开发题。先按 flywheel/README.md「加一道开发题」把暴露失误的原题写进题库，并列进这条问题的 cases")
+    repeated = {i for i, n in Counter(q["id"] for q in chosen).items() if n > 1}
+    questions = [q | {"id": f"{q['set']}.{q['id']}" if q["id"] in repeated else q["id"]} for q in chosen]
     base = commit_id(base)
-    export(skill, base, folder / "arms" / "old")
-    write_json(folder / "sealed" / "questions.json", questions)
-    late = not any(q["role"] == "target" for q in questions)
     write_json(folder / "round.json", {
         "id": folder.name, "issue": issue_id, "skill": issue["skill"], "folder": skill.relative_to(REPO).as_posix(),
         "fault": issue["title"], "started": today, "base": base, "candidate": None, "salt": secrets.token_hex(8), "rule": RULE,
-        "questions_sha256": file_hash(folder / "sealed" / "questions.json"),
+        "options": options, "tools": [[today, file_hash(Path(__file__))]], "attempts": issue.get("history", []),
     })
-    print(f"已开始 {folder.name}：旧版 {base}，{len(questions)} 题，判定规则和题目哈希已写进 round.json"
-          + ("。还没有目标题，失误重现之后由独立出题者来写" if late else ""))
+    write_json(folder / "sealed" / "questions.json", questions)
+    info = read_json(folder / "round.json") | {"questions_sha256": file_hash(folder / "sealed" / "questions.json")}
+    write_json(folder / "round.json", info)
+    rnd = Round(folder)
+    export(skill, base, rnd.dir / rnd.arm("old"))
+    print(f"已开始 {folder.name}：旧版 {base}，{len(questions)} 题，判定数值和题目哈希已写进 round.json"
+          + ("" if rnd.given else "。还没有目标题，失误重现之后由独立出题者来写")
+          + ("" if rnd.role("guard") else "。这个 skill 还没有回归题，这一轮查不出别处退步"))
     return step(folder)
+
+
+class Disputed(Exception):
+    """两位评审不一致，或者有一位指出了错误：都要第三位来定。"""
+
+
+class Unusable(Exception):
+    """评审文件缺了或写坏了。judges 是要重评的编号。"""
+
+    def __init__(self, judges: list[int], why: str):
+        super().__init__(why)
+        self.judges = judges
 
 
 class Round:
@@ -258,87 +297,116 @@ class Round:
         if self.late and written.exists():
             self.adopt_targets(written)
 
+    def save(self) -> None:
+        write_json(self.dir / "round.json", self.info)
+
     def adopt_targets(self, path: Path) -> None:
-        """独立出题者写好的目标题：第一次看到时登记哈希，之后不许再变。"""
+        """独立出题者写好的目标题：第一次看到时登记哈希，之后不许再变。编号加上轮次名，不会和别的题撞。"""
         new = read_json(path)
         if self.info.get("targets_sha256") is None:
             if self.info["candidate"]:
                 raise ValueError("目标题必须在冻结候选之前写好")
-            bad = [q.get("id") for q in new if not q.get("prompt") or not q.get("criteria") or q.get("id") in self.questions]
-            if bad or len(new) < 3 or len({q["id"] for q in new}) != len(new):
-                raise ValueError(f"targets.json 要有至少 3 题，每题有唯一编号、prompt 和 criteria（有问题的：{bad}）")
+            bad = [q.get("id") for q in new if not q.get("id") or not q.get("prompt") or not q.get("criteria")]
+            if bad or len(new) < 4 or len({q["id"] for q in new}) != len(new):
+                raise ValueError(f"targets.json 要有至少 4 题，每题有唯一编号、prompt 和 criteria（有问题的：{bad}）")
             self.info["targets_sha256"] = file_hash(path)
-            write_json(self.dir / "round.json", self.info)
+            self.save()
         elif self.info["targets_sha256"] != file_hash(path):
             raise ValueError("目标题在登记之后被改过。题目要改就重新开一轮")
-        self.questions |= {q["id"]: q | {"role": "target", "set": None} for q in new}
+        for q in new:
+            name = f"{self.info['id']}.{q['id']}"
+            self.questions[name] = q | {"id": name, "role": "target", "set": None}
 
     def role(self, role: str) -> list[str]:
         return [i for i, q in self.questions.items() if q["role"] == role]
 
+    def arm(self, arm: str) -> str:
+        """版本所在的目录。名字里看不出是哪一版：作答的会话会看到这个路径。"""
+        return "skills/" + hashlib.sha256(f"{self.info['salt']}|{arm}".encode()).hexdigest()[:6]
+
     def jobs(self, phase: str) -> list[dict]:
         """一个阶段要作答的全部任务。编号由盐和内容算出，重跑不变，也看不出属于哪一版。"""
-        targets, both = self.role("target"), ("old", "new")
-        probe = [("old", q, 0) for q in targets]
-        given = [("old", q, 0) for q in self.given]
+        targets, guards, both = self.role("target"), self.role("guard"), ("old", "new")
         plan = {
             "screen": [(arm, q, r) for q in self.role("dev") for arm in ("old", "none") for r in range(self.rule["screen_replies"])]
-                      + given,
-            "probe": probe if self.late else [],
+                      + [("old", q, 0) for q in self.given],
+            "probe": [("old", q, 0) for q in targets] if self.late else [],
             "first": [("new", q, 0) for q in targets],
             "second": [(arm, q, 1 + r) for q in targets for arm in both for r in range(self.rule["second_replies"])]
-                      + [(arm, q, r) for q in self.role("guard") for arm in both for r in range(self.rule["guard_replies"])],
+                      + [(arm, q, r) for q in guards for arm in both for r in range(self.rule["guard_replies"])]
+                      + [("new", q, r) for q in self.role("dev") for r in range(self.rule["screen_replies"])],
+            "recheck": [(arm, q, self.rule["guard_replies"] + r) for q in self.info.get("recheck", []) for arm in both
+                        for r in range(self.rule["recheck_replies"])],
         }[phase]
         return [{"code": hashlib.sha256(f"{self.info['salt']}|{arm}|{q}|{r}".encode()).hexdigest()[:8], "arm": arm, "question": q, "reply": r}
                 for arm, q, r in plan]
 
+    def judged(self, phase: str) -> list[dict]:
+        """一包里要评的回答。旧版的首份目标题回答在修订之前就评过一次，这里和候选的首份放在一起重评，两版才由同一双眼睛看。"""
+        first = [job for p in ("screen", "probe") for job in self.jobs(p) if self.questions[job["question"]]["role"] == "target"]
+        return [*(first if phase == "first" else []), *self.jobs(phase)]
+
     def answer(self, job: dict) -> Path:
         return self.dir / "answers" / f"{job['code']}.md"
 
-    def verdicts(self, phase: str) -> dict[str, dict] | None:
-        """两位评审的结论，按条合并；意见不同的条目以裁决为准。还没评完返回 None。"""
-        if not self.jobs(phase):
+    def judge_files(self, phase: str) -> list[dict]:
+        """两位评审的原始结论。文件缺、写坏或漏条时说明是哪一位，坏文件改名留着。"""
+        wanted = {job["code"]: {c["id"] for c in self.questions[job["question"]]["criteria"]} for job in self.judged(phase)}
+        sides, again, why = [], [], []
+        for judge in (1, 2):
+            path = self.dir / "verdicts" / f"{phase}-j{judge}.json"
+            if not path.exists():
+                again.append(judge)
+                continue
+            try:
+                side = {v["code"]: v for v in read_json(path)["verdicts"]}
+                for code, items in wanted.items():
+                    marks = {c["id"]: c["pass"] for c in side[code]["criteria"]}
+                    if not items <= marks.keys() or not all(isinstance(marks[i], bool) for i in items):
+                        raise ValueError(f"{code} 的判据不全，或 pass 不是 true / false")
+                    if not all(isinstance(side[code][k], list) for k in ("errors", "false_work")):
+                        raise ValueError(f"{code} 缺 errors 或 false_work")
+                sides.append(side)
+            except (ValueError, KeyError, TypeError) as error:
+                n = len(list(path.parent.glob(f"{path.stem}.bad-*"))) + 1
+                path.rename(path.with_name(f"{path.stem}.bad-{n}"))
+                again.append(judge)
+                why.append(f"评审 {judge} 的文件不能用（{error}），已改名留底")
+        if again:
+            raise Unusable(again, "；".join(why))
+        return sides
+
+    def verdicts(self, phase: str) -> dict[str, dict]:
+        """两位评审按条合并。意见不同的判据、任何一位指出的错误，都以第三位的裁决为准。"""
+        if not self.judged(phase):
             return {}
-        files = [self.dir / "verdicts" / f"{phase}-{name}.json" for name in ("j1", "j2")]
-        if not all(f.exists() for f in files):
-            return None
-        judged = [{v["code"]: v for v in read_json(f)["verdicts"]} for f in files]
-        third = self.dir / "verdicts" / f"{phase}-adjudicator.json"
-        rulings = {(r["code"], r["item"]): r for r in read_json(third)["rulings"]} if third.exists() else {}
+        sides = self.judge_files(phase)
+        rulings = {}
+        for path in sorted((self.dir / "verdicts").glob(f"{phase}-adjudicator*.json")):
+            rulings |= {(r["code"], r["item"]): bool(r["pass"]) for r in read_json(path)["rulings"]}
         merged, open_items = {}, []
-        for job in self.jobs(phase):
-            code, wanted = job["code"], [c["id"] for c in self.questions[job["question"]]["criteria"]]
-            if any(code not in side for side in judged):
-                raise ValueError(f"{phase}：有评审漏了 {code}")
-            sides = [{c["id"]: bool(c["pass"]) for c in side[code]["criteria"]} for side in judged]
-            result = {}
-            for item in wanted:
-                if any(item not in side for side in sides):
-                    raise ValueError(f"{phase}：{code} 缺判据 {item} 的结论")
-                if sides[0][item] == sides[1][item]:
-                    result[item] = sides[0][item]
+        for job in self.judged(phase):
+            code = job["code"]
+            views = [side[code] for side in sides]
+            marks = [{c["id"]: c["pass"] for c in view["criteria"]} for view in views]
+            result, flags = {}, {}
+            for item in (c["id"] for c in self.questions[job["question"]]["criteria"]):
+                if marks[0][item] == marks[1][item]:
+                    result[item] = marks[0][item]
                 elif (code, item) in rulings:
-                    result[item] = bool(rulings[code, item]["pass"])
+                    result[item] = rulings[code, item]
                 else:
-                    open_items.append((code, item))
-            # 决定性错误和「声称做过、其实没跑」：两位都指出，或者裁决人确认，才算数。
-            flags = {}
-            for kind in ("errors", "false_work"):
-                raised = [bool([e for e in side[code].get(kind, []) if kind == "false_work" or e.get("changes_decision")]) for side in judged]
-                if all(raised):
-                    flags[kind] = True
-                elif any(raised):
-                    if (code, kind) in rulings:
-                        flags[kind] = not rulings[code, kind]["pass"]
-                    else:
-                        open_items.append((code, kind))
-                else:
-                    flags[kind] = False
+                    open_items.append((code, item, [next(c for c in view["criteria"] if c["id"] == item) for view in views]))
+            for kind, claims in (("errors", [[e for e in view["errors"] if e.get("changes_decision")] for view in views]),
+                                 ("false_work", [view["false_work"] for view in views])):
+                flags[kind] = any(claims) and not rulings.get((code, kind), False)
+                if any(claims) and (code, kind) not in rulings:
+                    open_items.append((code, kind, claims))
             merged[code] = {"criteria": result, "flags": flags}
         if open_items:
             write_json(self.dir / "verdicts" / f"{phase}-disputes.json",
-                       [{"code": c, "item": i, "views": [side[c] for side in judged]} for c, i in open_items])
-            raise Disputed(phase, open_items)
+                       [{"code": code, "item": item, "views": views} for code, item, views in sorted(open_items, key=lambda x: x[:2])])
+            raise Disputed(f"{len(open_items)} 处要第三位来定")
         return merged
 
     def tally(self, phases: tuple[str, ...], role: str) -> dict[str, dict[str, list[bool]]]:
@@ -346,24 +414,28 @@ class Round:
         out = defaultdict(lambda: defaultdict(list))
         for phase in phases:
             merged = self.verdicts(phase)
-            for job in self.jobs(phase):
+            for job in self.judged(phase):
                 if self.questions[job["question"]]["role"] == role:
                     out[job["arm"]][job["question"]].append(all(merged[job["code"]]["criteria"].values()))
         return out
 
 
-class Disputed(Exception):
-    def __init__(self, phase: str, items: list[tuple[str, str]]):
-        super().__init__(f"{phase}：两位评审有 {len(items)} 处不一致，交第三位裁决")
-        self.phase = phase
+LOCAL = re.compile(r"(?:[A-Za-z]:[\\/]|/[a-z]/|~/)[^\s\"';|&)]*|\bskills[\\/][^\s\"';|&)]*")
+VIEW = {"cd", "cat", "head", "tail", "sed", "grep", "rg", "ls", "find", "wc", "nl", "awk", "sort", "uniq", "cut", "echo", "tr", "xargs", "pwd",
+        "get-content", "get-childitem", "select-string"}
 
 
-LOOKING = re.compile(r"^\s*(?:cd [^;&|]+(?:;|&&)\s*)?(?:cat|head|tail|sed -n|grep|rg|ls|find|wc|nl|awk|Get-Content|Get-ChildItem|Select-String)\b")
+def only_looks(command: str) -> bool:
+    """整条命令是不是只在看文件。写文件、here-doc 或任何一段不在 VIEW 里，都算可能在计算。"""
+    if re.search(r"<<|>(?!&|\s*/dev/null)|\bBEGIN\b|\bpython|\bnode\b", command):
+        return False
+    words = [part.split() for part in re.split(r"[;|\n]+|&&", command)]
+    return all(w[0].lower() in VIEW for w in words if w)
 
 
-def commands_run(codes: list[str], days: int = 5) -> dict[str, list[str]]:
-    """作答会话真正执行过的计算类命令，从本机会话记录里按任务编号找。用来核对「我算过 / 跑过」。
-    只看文件的命令不列；路径里的版本名遮掉，免得评审从中看出是哪一版。"""
+def session_work(codes: list[str], days: int = 5) -> dict[str, dict]:
+    """作答会话真正做过的事，从本机会话记录里按任务编号找，用来核对「我算过」「我跑过」。
+    路径全部遮掉，免得评审从中看出用没用 skill、是哪一版。"""
     newest = (dt.datetime.now() - dt.timedelta(days=days)).timestamp()
     found = {}
     for path in (Path.home() / ".claude" / "projects").glob("*/*/subagents/**/agent-*.jsonl"):
@@ -375,9 +447,8 @@ def commands_run(codes: list[str], days: int = 5) -> dict[str, list[str]]:
         code = head[1].decode() if head else ""
         if code not in codes:
             continue
-        text = path.read_text(encoding="utf-8", errors="replace")
-        ran = found.setdefault(code, [])
-        for line in text.splitlines():
+        work = found.setdefault(code, {"commands_run": [], "files_looked_at": 0})
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             if '"tool_use"' not in line:
                 continue
             try:
@@ -385,17 +456,20 @@ def commands_run(codes: list[str], days: int = 5) -> dict[str, list[str]]:
             except ValueError:
                 continue
             for part in content if isinstance(content, list) else []:
-                if isinstance(part, dict) and part.get("type") == "tool_use" and part.get("name") in ("Bash", "PowerShell"):
-                    command = str((part.get("input") or {}).get("command", ""))
-                    if not LOOKING.match(command):
-                        ran.append(re.sub(r"arms([\\/]+)(?:old|new)", r"arms\1x", command)[:400])
+                if not isinstance(part, dict) or part.get("type") != "tool_use":
+                    continue
+                command = str((part.get("input") or {}).get("command", ""))
+                if part.get("name") in ("Read", "Grep", "Glob") or (command and only_looks(command)):
+                    work["files_looked_at"] += 1
+                elif command:
+                    work["commands_run"].append(LOCAL.sub("<path>", command)[:600])
     return found
 
 
-def pack(rnd: Round, phase: str) -> dict:
-    """给两位评审各一份打乱顺序的清单。清单里没有版本信息，映射只能由 round.json 里的盐算出。"""
-    jobs = rnd.jobs(phase)
-    ran = commands_run([job["code"] for job in jobs])
+def pack(rnd: Round, phase: str) -> list[str]:
+    """给两位评审各一份打乱顺序的清单，返回排过序的编号。编号是哈希，排序后看不出原来的顺序。"""
+    jobs = rnd.judged(phase)
+    work = session_work([job["code"] for job in jobs])
     for judge in (1, 2):
         groups = []
         for qid in dict.fromkeys(job["question"] for job in jobs):
@@ -404,43 +478,55 @@ def pack(rnd: Round, phase: str) -> dict:
             question = rnd.questions[qid]
             groups.append({"question": question["prompt"], "criteria": question["criteria"], "replies": [
                 {"code": code, "file": (rnd.dir / "answers" / f"{code}.md").as_posix(),
-                 "commands_run": ran.get(code, ["(no session record found: do not judge claims of work for this reply)"])}
-                for code in codes]})
-        path = rnd.dir / "judge" / f"{phase}-j{judge}.json"
-        write_json(path, groups)
+                 **work.get(code, {"commands_run": "no session record found: report no false_work for this reply"})} for code in codes]})
+        write_json(rnd.dir / "judge" / f"{phase}-j{judge}.json", groups)
     (rnd.dir / "verdicts").mkdir(exist_ok=True)
-    return {"stage": "judge", "phase": phase, "codes": [job["code"] for job in jobs]}
+    rnd.info.setdefault("no_record", {})[phase] = sum(job["code"] not in work for job in jobs)
+    rnd.save()
+    return sorted(job["code"] for job in jobs)
 
 
-def workflow(rnd: Round, args: dict, why: str) -> int:
-    args = {"repo": REPO.as_posix(), "round": rnd.dir.as_posix(), "date": dt.date.today().isoformat(), "skill": rnd.info["skill"]} | args
+def workflow(rnd: Round, args: dict, why: str, after: str = "跑完再执行一次 step。") -> int:
+    options = {k: v for k, v in rnd.info.get("options", {}).items() if args["stage"] == ("judge" if k == "judge_model" else "answer")}
+    args = {"repo": REPO.as_posix(), "round": rnd.dir.as_posix(), "date": dt.date.today().isoformat(), "skill": rnd.info["skill"]} | options | args
     write_json(rnd.dir / "args.json", args)
     print(f"下一步：{why}")
     print(f"  Workflow scriptPath: {(REPO / 'scripts/workflows/team-improve.js').as_posix()}")
     print(f"  args: {json.dumps(args, ensure_ascii=False)}")
-    print("  跑完再执行一次 step。")
+    print(f"  {after}")
     return 0
 
 
 def due(rnd: Round, phase: str) -> int | None:
     """这个阶段还差什么；作答和评审都齐了返回 None。"""
     jobs = rnd.jobs(phase)
-    waiting = [job for job in jobs if not rnd.answer(job).exists() or not rnd.answer(job).stat().st_size]
+    if not jobs:
+        return None
+    asks = rnd.dir / "ask"
+    waiting = []
+    for job in jobs:
+        # 题目从文件读，参数里只有路径：启动的人不用转抄题面。答完就删，修订开始时目录里没有任何封存题。
+        ask = asks / f"{job['code']}.md"
+        if rnd.answer(job).exists() and rnd.answer(job).stat().st_size:
+            ask.unlink(missing_ok=True)
+        else:
+            waiting.append(job)
+            asks.mkdir(exist_ok=True)
+            ask.write_text(rnd.questions[job["question"]]["prompt"] + "\n", encoding="utf-8")
     if waiting:
         rest = f"，之后还剩 {len(waiting) - BATCH} 份" if len(waiting) > BATCH else ""
-        for job in waiting:      # 题目从文件读，参数里只有路径：启动的人不用转抄题面
-            ask = rnd.dir / "ask" / f"{job['code']}.md"
-            ask.parent.mkdir(exist_ok=True)
-            ask.write_text(rnd.questions[job["question"]]["prompt"] + "\n", encoding="utf-8")
         return workflow(rnd, {"stage": "answer", "phase": phase, "jobs": [
-            {"code": job["code"], "skill": None if job["arm"] == "none" else f"arms/{job['arm']}/SKILL.md"}
-            for job in waiting[:BATCH]]}, f"{phase} 阶段作答，这次 {len(waiting[:BATCH])} 份{rest}（这一阶段共 {len(jobs)} 份）")
+            {"code": job["code"], "skill": None if job["arm"] == "none" else f"{rnd.arm(job['arm'])}/SKILL.md"}
+            for job in sorted(waiting, key=lambda j: j["code"])[:BATCH]]}, f"{phase} 阶段作答，这次 {len(waiting[:BATCH])} 份{rest}（这一阶段共 {len(jobs)} 份）")
     try:
-        if rnd.verdicts(phase) is None:
-            return workflow(rnd, pack(rnd, phase), f"{phase} 阶段盲评，两位评审加必要时的裁决人")
+        rnd.verdicts(phase)
+    except Unusable as missing:
+        note = f"。{missing}" if str(missing) else ""
+        return workflow(rnd, {"stage": "judge", "phase": phase, "codes": pack(rnd, phase), "judges": missing.judges}, f"{phase} 阶段盲评{note}")
     except Disputed as dispute:
-        args = pack(rnd, phase) | {"disputed": True}
-        return workflow(rnd, args, str(dispute))
+        done = len(list((rnd.dir / "verdicts").glob(f"{phase}-adjudicator*.json")))
+        return workflow(rnd, {"stage": "judge", "phase": phase, "codes": pack(rnd, phase), "judges": [], "ruling": done + 1},
+                        f"{phase} 阶段裁决，{dispute}")
     return None
 
 
@@ -448,162 +534,217 @@ def passed(table: dict[str, list[bool]]) -> tuple[int, int]:
     return sum(sum(v) for v in table.values()), sum(len(v) for v in table.values())
 
 
-def decision(rnd: Round) -> dict | None:
-    """按 round.json 里的规则给结论；还需要更多回答时返回 None。"""
-    rule = rnd.rule
-    screen = rnd.tally(("screen",), "dev")
-    fails = {arm: sum(not ok for replies in screen[arm].values() for ok in replies) for arm in ("old", "none")}
-    total = sum(len(v) for v in screen["old"].values())
-    lift = {"old_fails": fails["old"], "none_fails": fails["none"], "of": total}
-    if fails["old"] < math.ceil(total * rule["screen_fail"] / rule["screen_replies"]):
-        return {"verdict": "not-reproduced", "why": f"旧版 {total} 份新回答里只失误 {fails['old']} 次", "screen": lift}
-    n = len(rnd.role("target"))
-    if not n or rnd.verdicts("probe") is None:
-        return None
-    old = passed(rnd.tally(("screen", "probe"), "target")["old"])[0]
-    if old == n:
-        if not rnd.late:
-            return {"verdict": "replace", "why": f"旧版在现有的 {n} 道目标题上全部通过，换一组"}
-        return {"verdict": "saturated", "why": f"旧版在 {n} 道目标题上全部通过，这组题分不出高下，没有动手修", "screen": lift, "first": [old, None, n]}
-    if not rnd.info["candidate"] or rnd.verdicts("first") is None:
-        return None
-    new = passed(rnd.tally(("first",), "target")["new"])[0]
-    if new <= n * rule["stop_new"]:
-        return {"verdict": "rejected", "why": f"候选第一阶段只通过 {new}/{n}", "screen": lift, "first": [old, new, n]}
-    if rnd.verdicts("second") is None:
-        return None
-    both = rnd.tally(("screen", "probe", "first", "second"), "target")
-    (old, total), (new, _) = passed(both["old"]), passed(both["new"])
-    out = {"screen": lift, "target": [old, new, total]}
-    lead = new - old
-    # 回归：旧版每份都做到的判据，候选每份都没做到，才算退步。
-    regress = []
-    merged = {job["code"]: job for job in rnd.jobs("second")}
+def guard_items(rnd: Round, phases: tuple[str, ...]) -> dict[tuple[str, str], dict[str, list[bool]]]:
     notes = defaultdict(lambda: defaultdict(list))
-    for code, view in rnd.verdicts("second").items():
-        job = merged[code]
-        if rnd.questions[job["question"]]["role"] == "guard":
-            for item, ok in view["criteria"].items():
-                notes[job["question"], item][job["arm"]].append(ok)
-    for (qid, item), sides in notes.items():
-        if all(sides["old"]) and not any(sides["new"]):
-            regress.append(f"{qid}/{item}")
-    out["regressed"] = regress
-    # 新错误：第二阶段两版份数相同，直接比次数。旧版同样会犯的错不算在候选头上，另开一条问题。
+    for phase in phases:
+        merged = rnd.verdicts(phase)
+        for job in rnd.jobs(phase):
+            if rnd.questions[job["question"]]["role"] == "guard":
+                for item, ok in merged[job["code"]]["criteria"].items():
+                    notes[job["question"], item][job["arm"]].append(ok)
+    return notes
+
+
+def decision(rnd: Round, done: list[str]) -> dict | None:
+    """按 round.json 里的规则给结论，只看已经评完的阶段。还需要更多回答时返回 None。"""
+    rule = rnd.rule
+    dev = rnd.tally(("screen",), "dev")
+    fails = {arm: sum(not ok for replies in dev[arm].values() for ok in replies) for arm in ("old", "none")}
+    asked = sum(len(v) for v in dev["old"].values())
+    often = math.ceil(asked * rule["screen_fail"] / rule["screen_replies"])
+    out = {"screen": {"old_fails": fails["old"], "none_fails": fails["none"], "of": asked}}
+
+    def end(verdict: str, why: str) -> dict:
+        return out | {"verdict": verdict, "why": why}
+
+    if fails["old"] < often:
+        return end("not-reproduced", f"旧版 {asked} 份新回答里只失误 {fails['old']} 次")
+    n = len(rnd.role("target"))
+    if not n or (rnd.late and "probe" not in done):
+        return None
+    old = passed(rnd.tally(("probe" if rnd.late else "screen",), "target")["old"])[0]
+    if old >= n * rule["easy_old"]:
+        if not rnd.late:
+            return {"verdict": "replace", "why": f"旧版在现有的目标题上已经通过 {old}/{n}，太容易，换一组"}
+        return end("saturated", f"旧版在新出的目标题上通过 {old}/{n}，分不出高下，没有动手修")
+    if "first" not in done:
+        return None
+    first = rnd.tally(("first",), "target")
+    old, new = passed(first["old"])[0], passed(first["new"])[0]
+    out["target"] = [old, new, n]
+    if new <= n * rule["stop_new"]:
+        return end("rejected", f"候选第一阶段只通过 {new}/{n}")
+    if "second" not in done:
+        return None
+    both = rnd.tally(("first", "second"), "target")
+    (old, total), (new, _) = passed(both["old"]), passed(both["new"])
+    out["target"], lead = [old, new, total], new - old
+    # 回归：旧版每份都做到、候选每份都没做到的判据，先各补两份再定。判据多了，偶然凑成这样的不少。
+    suspect = [key for key, sides in guard_items(rnd, ("second",)).items() if all(sides["old"]) and not any(sides["new"])]
+    if suspect and "recheck" not in done:
+        return {"verdict": "recheck", "questions": sorted({q for q, _ in suspect})}
+    phases = tuple(p for p in ("second", "recheck") if p in done)
+    regressed = [f"{q}/{i}" for (q, i), sides in guard_items(rnd, phases).items()
+                 if (q, i) in suspect and sum(sides["old"]) >= len(sides["old"]) - 1 and sum(sides["new"]) <= 1]
+    # 新错误：两版在目标题和回归题上的份数相同，直接比次数。旧版同样会犯的错不算在候选头上，另开一条问题。
     flags = {arm: Counter() for arm in ("old", "new")}
-    view = rnd.verdicts("second")
-    for job in rnd.jobs("second"):
-        for kind, hit in view[job["code"]]["flags"].items():
-            flags[job["arm"]][kind] += hit
-    out["flags"] = {arm: dict(c) for arm, c in flags.items()}
-    enough = new >= math.ceil(total * rule["adopt_new"]) and lead >= math.ceil(total * rule["adopt_lead"])
-    if regress:
-        verdict, why = "rejected", f"回归题退步：{'、'.join(regress)}"
-    elif flags["new"]["false_work"] > flags["old"]["false_work"]:
-        verdict, why = "rejected", f"候选有 {flags['new']['false_work']} 份回答声称做过没有执行的计算或检查，旧版 {flags['old']['false_work']} 份"
-    elif flags["new"]["errors"] > flags["old"]["errors"]:
-        verdict, why = "rejected", f"候选的决定性错误 {flags['new']['errors']} 处，多于旧版的 {flags['old']['errors']} 处"
-    elif enough:
-        verdict, why = "adopted", f"目标题 {new}/{total} 对旧版 {old}/{total}，回归题没有退步，没有新错误"
-    elif old >= math.ceil(total * rule["saturated_old"]):
-        verdict, why = "saturated", f"旧版已通过 {old}/{total}，这组题分不出高下"
-    elif lead < math.ceil(total * rule["reject_lead"]) or new < math.ceil(total * rule["adopt_new"]) - 1:
-        verdict, why = "rejected", f"目标题 {new}/{total} 对旧版 {old}/{total}，没有修好"
-    else:
-        verdict, why = "inconclusive", f"目标题 {new}/{total} 对旧版 {old}/{total}，证据不够"
-    return out | {"verdict": verdict, "why": why}
+    for phase in ("first", *phases):
+        merged = rnd.verdicts(phase)
+        for job in rnd.judged(phase):
+            if rnd.questions[job["question"]]["role"] in ("target", "guard"):
+                flags[job["arm"]].update({kind: int(hit) for kind, hit in merged[job["code"]]["flags"].items()})
+    again = sum(not ok for replies in rnd.tally(("second",), "dev")["new"].values() for ok in replies)
+    out |= {"regressed": regressed, "flags": {arm: dict(c) for arm, c in flags.items()}, "dev_fails": again, "no_record": rnd.info.get("no_record", {})}
+    worse = {kind: flags["new"][kind] - flags["old"][kind] for kind in ("errors", "false_work")}
+    if regressed:
+        return end("rejected", f"回归题退步：{'、'.join(regressed)}")
+    if worse["false_work"] >= rule["veto_margin"]:
+        return end("rejected", f"候选有 {flags['new']['false_work']} 份回答声称做过没有执行的计算，旧版 {flags['old']['false_work']} 份")
+    if worse["errors"] >= rule["veto_margin"]:
+        return end("rejected", f"候选有 {flags['new']['errors']} 份回答含会改变决定的错误，旧版 {flags['old']['errors']} 份")
+    if again >= often:
+        return end("rejected", f"候选在暴露失误的原题上仍然 {again}/{asked} 份出错")
+    if new >= math.ceil(total * rule["adopt_new"]) and lead >= math.ceil(total * rule["adopt_lead"]):
+        guards = "回归题没有退步" if rnd.role("guard") else "没有回归题可查"
+        return end("adopted", f"目标题 {new}/{total} 对旧版 {old}/{total}，{guards}，新错误不比旧版多")
+    if lead < math.ceil(total * rule["reject_lead"]) and old < math.ceil(total * rule["saturated_old"]) or lead < 0:
+        return end("rejected", f"目标题 {new}/{total} 对旧版 {old}/{total}，没有修好")
+    if old >= math.ceil(total * rule["saturated_old"]):
+        return end("saturated", f"旧版已通过 {old}/{total}，这组题分不出高下")
+    if new < math.ceil(total * rule["adopt_new"]) - 1:
+        return end("rejected", f"目标题 {new}/{total} 对旧版 {old}/{total}，没有修好")
+    return end("inconclusive", f"目标题 {new}/{total} 对旧版 {old}/{total}，证据不够")
 
 
-def step(folder: Path) -> int:
-    rnd = Round(folder)
-    waiting = due(rnd, "screen")
-    if waiting is not None:
-        return waiting
-    result = decision(rnd)
-    if result and result["verdict"] == "replace":
-        print(result["why"])
-        rnd.info["replaced"] = True
-        write_json(rnd.dir / "round.json", rnd.info)
-        rnd = Round(folder)
-        result = decision(rnd)
-    if result is None and not rnd.role("target"):
-        (rnd.dir / "ask").mkdir(exist_ok=True)
+def before(rnd: Round, phase: str) -> int | None:
+    """进入一个阶段之前必须先有的东西：目标题、候选版本。"""
+    if phase == "probe" and not rnd.role("target"):
         easy = [rnd.questions[q]["prompt"] for q in rnd.role("spent")]
+        (rnd.dir / "ask").mkdir(exist_ok=True)
         (rnd.dir / "ask" / "examples.md").write_text("\n\n".join(
             ["# Where the fault showed", *(rnd.questions[q]["prompt"] for q in rnd.role("dev")),
              *(["# Too easy: the current skill already answers these", *easy] if easy else [])]) + "\n", encoding="utf-8")
         return workflow(rnd, {"stage": "author", "fault": rnd.info["fault"], "folder": rnd.info["folder"]},
-                        "失误已重现。先由独立出题者写同一机理的目标题")
-    if result is None:
-        waiting = due(rnd, "probe")
+                        "失误已重现。由独立出题者写同一机理的目标题")
+    if phase == "first" and not rnd.info["candidate"]:
+        folder, call = rnd.info["folder"], f"python3 scripts/flywheel.py candidate {rnd.dir.as_posix()}"
+        if tree("HEAD", folder) != tree(rnd.info["base"], folder):
+            print(f"{folder} 在旧版之后有新提交。那就是候选的话，执行：{call}")
+            return 0
+        (rnd.dir / "ask" / "examples.md").unlink(missing_ok=True)
+        merged = rnd.verdicts("screen")
+        sides = rnd.judge_files("screen")
+        write_json(rnd.dir / "dev" / "brief.json", {
+            "fault": rnd.info["fault"], "skill": folder, "base": rnd.info["base"], "earlier_attempts": rnd.info.get("attempts", []),
+            "replies": [{"question": rnd.questions[job["question"]]["prompt"], "version": "with the skill" if job["arm"] == "old" else "no skill",
+                         "passed": all(merged[job["code"]]["criteria"].values()), "judges": [side[job["code"]] for side in sides],
+                         "reply": rnd.answer(job).read_text(encoding="utf-8", errors="replace")}
+                        for job in rnd.jobs("screen") if rnd.questions[job["question"]]["role"] == "dev"]})
+        return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": folder, "base": rnd.info["base"]},
+                        "失误已重现，目标题也考住了旧版。修订一处", f"跑完看一遍差异，提交 {folder}，再执行：{call}")
+    return None
+
+
+def step(folder: Path) -> int:
+    rnd = Round(folder)
+    now = file_hash(Path(__file__))
+    if rnd.info.setdefault("tools", [])[-1:] and rnd.info["tools"][-1][1] != now:
+        print("注意：flywheel.py 在这一轮开始之后改过，已记进 round.json")
+        rnd.info["tools"].append([dt.date.today().isoformat(), now])
+        rnd.save()
+    done, result = [], None
+    for phase in PHASES:
+        waiting = before(rnd, phase)
+        if waiting is None:
+            waiting = due(rnd, phase)
         if waiting is not None:
             return waiting
-        result = decision(rnd)
-    if result is None and not rnd.info["candidate"]:
-        dev = rnd.dir / "dev"
-        if not (dev / "brief.json").exists():
-            merged = rnd.verdicts("screen")
-            sides = [{v["code"]: v for v in read_json(rnd.dir / "verdicts" / f"screen-{j}.json")["verdicts"]} for j in ("j1", "j2")]
-            write_json(dev / "brief.json", {
-                "fault": rnd.info["fault"], "skill": rnd.info["folder"], "base": rnd.info["base"],
-                "replies": [{"question": rnd.questions[job["question"]]["prompt"], "version": "with the skill" if job["arm"] == "old" else "no skill",
-                             "passed": all(merged[job["code"]]["criteria"].values()), "judges": [side[job["code"]] for side in sides],
-                             "reply": rnd.answer(job).read_text(encoding="utf-8", errors="replace")}
-                            for job in rnd.jobs("screen") if rnd.questions[job["question"]]["role"] == "dev"]})
-        return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": rnd.info["folder"], "base": rnd.info["base"]},
-                        "失误已重现。修订一处（修订者只看开发题），提交后跑 candidate")
-    if result is None:
-        waiting = due(rnd, "first")
-        if waiting is not None:
-            return waiting
-        result = decision(rnd)
-        if result is None:
-            waiting = due(rnd, "second")
-            if waiting is not None:
-                return waiting
-            result = decision(rnd)
+        done.append(phase)
+        result = decision(rnd, done)
+        if result and result["verdict"] in ("replace", "recheck"):
+            print(result.get("why") or f"疑似退步，补答后再定：{'、'.join(result['questions'])}")
+            rnd.info |= {"replaced": True} if result["verdict"] == "replace" else {"recheck": result["questions"]}
+            rnd.save()
+            rnd, result = Round(folder), None
+        if result:
+            break
     write_json(rnd.dir / "decision.json", result)
     label = {"adopted": "采用", "rejected": "撤回候选", "saturated": "题目分不出高下", "inconclusive": "证据不够，保留旧版",
              "not-reproduced": "失误没有重现，不改"}[result["verdict"]]
     print(f"结论：{label}。{result['why']}")
+    if result["verdict"] != "adopted" and rnd.info["candidate"]:
+        print(f"  先撤回候选：git revert {rnd.info['candidate']}")
     print(f"  归档：python3 scripts/flywheel.py close {rnd.dir.as_posix()}")
-    if result["verdict"] not in ("adopted", "not-reproduced") and rnd.info["candidate"]:
-        print(f"  候选提交 {rnd.info['candidate']} 要用 git revert 撤回")
     return 0 if result["verdict"] == "adopted" else 1
 
 
+def gates(folder: str) -> list[str]:
+    """候选必须过的确定性闸门，由脚本跑，不听写手的报告。返回没过的。"""
+    path, text = REPO / folder, (REPO / folder / "SKILL.md").read_text(encoding="utf-8")
+    wanted = [["check_links.py", folder], ["answer_standard.py", "--check", folder]]
+    if re.search(r"^type: research-craft", text, re.M):
+        wanted.append(["quality_check.py", f"{folder}/SKILL.md"])
+    if (path / "references/research/cards").is_dir():
+        wanted.append(["check_citations.py", folder])
+    if (path / "layout.json").exists():
+        wanted.append(["skill_layout.py", "check", "--member", folder])
+    failed = []
+    for name, *rest in wanted:
+        run = subprocess.run([sys.executable, "-X", "utf8", str(REPO / "scripts" / name), *rest], cwd=REPO, capture_output=True, encoding="utf-8", errors="replace")
+        if run.returncode:
+            failed.append(f"{name}：{(run.stdout + run.stderr).strip().splitlines()[-1][:200]}")
+    return failed
+
+
 def candidate(folder: Path, commit: str, declared: Path | None) -> int:
-    """冻结候选。有未申报的删减就不收：先补申报，或者把内容放回去。"""
+    """冻结候选。没有改动、没提交完、闸门没过或有未申报的删减，都不收。"""
     rnd = Round(folder)
     if rnd.info["candidate"]:
         raise ValueError(f"候选已冻结为 {rnd.info['candidate']}。换候选要重新开一轮，封存题也要换新的")
-    commit = commit_id(commit)
-    out = rnd.dir / "arms" / "new"
-    export(REPO / rnd.info["folder"], commit, out)
+    skill, base, commit = rnd.info["folder"], rnd.info["base"], commit_id(commit)
+    if tree(commit, skill) == tree(base, skill):
+        raise ValueError(f"{commit} 里的 {skill} 和旧版一样。先提交修订")
+    if git("status", "--porcelain", "--", skill).strip() or tree("HEAD", skill) != tree(commit, skill):
+        raise ValueError(f"{skill} 有没提交的改动，或 HEAD 上的内容不是 {commit}。提交后再冻结")
+    changes = git("log", "--format=%h %s", f"{base}..{commit}", "--", skill).decode("utf-8", "replace").strip().splitlines()
+    if len(changes) > 1:
+        print(f"注意：旧版之后有 {len(changes)} 个提交改过这个 skill，会一起测、一起采用：\n  " + "\n  ".join(changes))
+    failed = gates(skill)
+    if failed:
+        print("候选没有冻结，闸门没过：\n  " + "\n  ".join(failed))
+        return 1
+    out = rnd.dir / rnd.arm("new")
+    export(REPO / skill, commit, out)
     declared = declared or rnd.dir / "dev" / "changes.json"
-    check = [sys.executable, "-X", "utf8", str(REPO / "scripts/check_loss.py"), str(out), "--before", str(rnd.dir / "arms" / "old")]
-    done = subprocess.run([*check, *(["--declared", str(declared)] if declared.exists() else [])],
-                          capture_output=True, encoding="utf-8", errors="replace")
-    print((done.stdout + done.stderr).rstrip())
-    if done.returncode:
+    check = [sys.executable, "-X", "utf8", str(REPO / "scripts/check_loss.py"), str(out), "--before", str(rnd.dir / rnd.arm("old"))]
+    run = subprocess.run([*check, *(["--declared", str(declared)] if declared.exists() else [])],
+                         capture_output=True, encoding="utf-8", errors="replace")
+    print((run.stdout + run.stderr).rstrip())
+    if run.returncode:
         shutil.rmtree(out)
         print("候选没有冻结：上面的删减没有申报理由")
         return 1
     rnd.info["candidate"] = commit
-    write_json(rnd.dir / "round.json", rnd.info)
+    rnd.save()
     print(f"候选冻结为 {commit}")
     return step(folder)
 
 
 def close(folder: Path, note: str) -> int:
     rnd = Round(folder)
+    done = [p for p in PHASES if not rnd.jobs(p) or (rnd.dir / "verdicts" / f"{p}-j1.json").exists()]
+    done = done[:next((i for i, p in enumerate(PHASES) if i >= len(done) or done[i] != p), len(PHASES))]
     result = read_json(rnd.dir / "decision.json")
-    if result != (decision(rnd) or {}):
+    if result != decision(rnd, done):
         raise ValueError("decision.json 与现在算出的结论不同：先重跑 step")
+    skill, new = rnd.info["folder"], rnd.info["candidate"]
+    if new and tree("HEAD", skill) != tree(new if result["verdict"] == "adopted" else rnd.info["base"], skill):
+        raise ValueError(f"HEAD 上的 {skill} 不是{'候选' if result['verdict'] == 'adopted' else '旧版'}："
+                         + ("把候选提交放回分支再归档" if result["verdict"] == "adopted" else f"先 git revert {new}"))
     out = RUNS / rnd.info["id"]
     if out.exists():
         raise ValueError(f"已经归档过：{out}")
-    phases = [p for p in ("screen", "probe", "first", "second") if (rnd.dir / "verdicts" / f"{p}-j1.json").exists()]
+    phases = [p for p in done if rnd.jobs(p)]
     # 归档会进公开仓库：回答和裁决里不许带本机路径或用户名。
     texts = [*(rnd.answer(job) for phase in phases for job in rnd.jobs(phase)), *(rnd.dir / "verdicts").glob("*.json")]
     local = [p.name for p in texts if re.search(re.escape(Path.home().name) + r"|[A-Za-z]:[\\/]+Users", p.read_text(encoding="utf-8", errors="replace"))]
@@ -616,34 +757,39 @@ def close(folder: Path, note: str) -> int:
             target = out / job["arm"] / f"{job['question']}-{job['reply'] + 1}.md"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(rnd.answer(job).read_bytes())
-    write_json(out / "key.json", key)
-    write_json(out / "round.json", rnd.info)
-    write_json(out / "decision.json", result)
-    write_json(out / "questions.json", list(rnd.questions.values()))
-    for path in sorted((rnd.dir / "verdicts").glob("*.json")):
-        if not path.name.endswith("-disputes.json"):
+    for name, value in (("key", key), ("round", rnd.info), ("decision", result), ("questions", list(rnd.questions.values()))):
+        write_json(out / f"{name}.json", value)
+    for path in [*sorted((rnd.dir / "verdicts").glob("*.json")), rnd.dir / "dev" / "changes.json"]:
+        if path.exists() and not path.name.endswith("-disputes.json"):
             (out / "verdicts").mkdir(exist_ok=True)
-            (out / "verdicts" / path.name).write_bytes(path.read_bytes())
-    today = dt.date.today().isoformat()
-    cases, queue = read_json(CASES), read_json(QUEUE)
-    record = {"date": today, "round": rnd.info["id"], "verdict": result["verdict"],
-              "score": result.get("target") or result.get("first") or result["screen"]}
-    used = {q["set"] for q in rnd.questions.values()}
+            (out / ("verdicts" if path.parent.name == "verdicts" else "") / path.name).write_bytes(path.read_bytes())
+    today, cases, queue = dt.date.today().isoformat(), read_json(CASES), read_json(QUEUE)
+    scores = defaultdict(lambda: defaultdict(list))         # {题组: {版本: [每份回答对不对]}}
+    for phase in phases:
+        merged = rnd.verdicts(phase)
+        for job in rnd.jobs(phase):
+            scores[rnd.questions[job["question"]]["set"]][job["arm"]].append(all(merged[job["code"]]["criteria"].values()))
+
+    def record(name) -> dict:
+        return {"date": today, "round": rnd.info["id"], "verdict": result["verdict"],
+                "passed": {arm: f"{sum(v)}/{len(v)}" for arm, v in scores[name].items()}}
+
     for entry in cases:
-        if entry["id"] in used and (entry["role"] != "guard" or "second" in phases):
-            entry.setdefault("results", []).append(record | ({"verdict": "旧版全对"} if entry["role"] == "target" and rnd.info.get("replaced") else {}))
+        if entry["id"] in scores:
+            entry.setdefault("results", []).append(record(entry["id"]))
             if entry["role"] == "target":
                 entry["role"] = "guard"      # 用过的目标题已经公开，今后只能查退步，不能再证明进步
     if rnd.late and rnd.role("target"):
+        path = out / "questions.json"
         cases.append({"id": f"{rnd.info['id']}-targets", "skill": rnd.info["skill"], "role": "guard",
-                      "path": f"scripts/answer_eval/runs/{rnd.info['id']}/questions.json", "questions": rnd.role("target"),
-                      "what": rnd.info["fault"], "results": [record]})
+                      "path": (path.relative_to(REPO) if path.is_relative_to(REPO) else path).as_posix(), "questions": rnd.role("target"),
+                      "what": rnd.info["fault"], "results": [record(None)]})
     for item in queue:
         if item["id"] == rnd.info["issue"]:
-            item["state"] = result["verdict"]
-            item.setdefault("history", []).append({"date": today, "round": f"scripts/answer_eval/runs/{rnd.info['id']}",
-                                                   "candidate": rnd.info["candidate"], "verdict": result["verdict"], "why": result["why"],
-                                                   **({"note": note} if note else {})})
+            item.setdefault("history", []).append({"date": today, "round": f"scripts/answer_eval/runs/{rnd.info['id']}", "candidate": new,
+                                                   "verdict": result["verdict"], "why": result["why"], **({"note": note} if note else {})})
+            tries = sum(h["verdict"] in ("rejected", "not-reproduced") for h in item["history"])
+            item["state"] = "adopted" if result["verdict"] == "adopted" else "parked" if tries >= rnd.rule["park_after"] else "open"
     write_json(CASES, cases)
     write_json(QUEUE, queue)
     print(f"已归档到 {out.as_posix()}，队列和题库已更新。写一条 teams/DISTILLATION_LOG.md，再提交")
@@ -652,8 +798,8 @@ def close(folder: Path, note: str) -> int:
 
 # ---------------------------------------------------------------- 使用信号
 
-def usage(save: bool) -> int:
-    """只数次数，不打印会话内容。--save 把每条线索（会话文件和时间，不含原文）存到仓库之外。"""
+def usage(projects: bool, save: bool) -> int:
+    """只数次数，不打印会话内容，默认也不打印项目名。--save 把每条线索（会话文件、项目、用过的 skill 和时间）存到仓库之外。"""
     names = sorted({p.parent.name for p in [*REPO.glob("product/*/*/SKILL.md"), *REPO.glob("teams/*/SKILL.md")]})
     either = "|".join(map(re.escape, names)).encode()
     touched = re.compile(rb"skills[\\/]+(" + either + rb")[\\/]+SKILL\.md|\"name\":\"Skill\",\"input\":\{\"skill\":\"(" + either + rb")\"")
@@ -678,14 +824,16 @@ def usage(save: bool) -> int:
                     "modified": dt.datetime.fromtimestamp(path.stat().st_mtime).isoformat(timespec="minutes")}
         return None
 
-    # D 盘的项目目录是 C 盘的联接，同一个会话文件会出现两次：按文件名去重。
+    # 同一个会话文件可能从两个项目目录看到（目录联接）：按文件名去重。
     paths = {p.name: p for p in [*(Path.home() / ".claude/projects").glob("*/*.jsonl"), *(Path.home() / ".codex/sessions").rglob("*.jsonl")]}
     with ThreadPoolExecutor(8) as pool:
         records = [r for r in pool.map(scan, paths.values()) if r]
     used = Counter(name for r in records for name in r["skills"])
     missed = Counter(Path(r["project"]).name for r in records if r["kind"] == "missed")
     print("用过的 skill：" + ("，".join(f"{n} {c}" for n, c in used.most_common()) or "没有找到"))
-    print("谈的是求解器或优化模型、但没有用任何 skill 的会话：" + ("，".join(f"{n} {c}" for n, c in missed.most_common(12)) or "没有"))
+    print(f"谈的是求解器或优化模型、但没有用任何 skill 的会话：{sum(missed.values())} 个")
+    if projects:
+        print("  " + "，".join(f"{n} {c}" for n, c in missed.most_common()))
     if save:
         path = PRIVATE / "usage" / "signals.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -707,6 +855,9 @@ def main() -> int:
     sub.add_argument("issue")
     sub.add_argument("--dir", type=Path)
     sub.add_argument("--base", default="HEAD")
+    sub.add_argument("--model", help="作答用的模型（默认：会话的模型）。各版都用同一个")
+    sub.add_argument("--effort", default="high", help="作答的推理强度（默认 high）")
+    sub.add_argument("--judge-model", help="第二位评审换一个模型，减少共同盲点")
     for name, text in (("step", "这一轮现在该做什么"), ("candidate", "冻结候选版本"), ("close", "归档并更新队列")):
         sub = commands.add_parser(name, help=text)
         sub.add_argument("dir", type=Path)
@@ -716,7 +867,8 @@ def main() -> int:
         if name == "close":
             sub.add_argument("--note", default="")
     sub = commands.add_parser("usage", help="本机会话里的使用情况")
-    sub.add_argument("--save", action="store_true")
+    sub.add_argument("--projects", action="store_true", help="列出项目名（不要抄进公开文件）")
+    sub.add_argument("--save", action="store_true", help="把线索存到 ~/.optimization-researchers/usage/")
     args = parser.parse_args()
     try:
         if args.command == "status":
@@ -725,14 +877,15 @@ def main() -> int:
             show(ranked(load_queue())[:args.n])
             return 0
         if args.command == "start":
-            return start(args.issue, args.dir, args.base)
+            options = {"model": args.model, "effort": args.effort, "judge_model": args.judge_model}
+            return start(args.issue, args.dir, args.base, {k: v for k, v in options.items() if v})
         if args.command == "step":
             return step(args.dir)
         if args.command == "candidate":
             return candidate(args.dir, args.commit, args.declared)
         if args.command == "close":
             return close(args.dir, args.note)
-        return usage(args.save)
+        return usage(args.projects, args.save)
     except (OSError, ValueError, KeyError) as error:
         print(f"flywheel: {error}", file=sys.stderr)
         return 2

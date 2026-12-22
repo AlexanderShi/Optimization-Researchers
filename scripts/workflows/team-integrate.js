@@ -146,14 +146,15 @@ function A(prompt, opts) {
   return agent(`${WHY}${prompt}`, opts)
 }
 function bk(name) { return `${SCR}/${TEAM_NAME}-${name}.before-integrate-${DATE}.md` }
-const CHANGES = `${SCR}/${TEAM_NAME}.changes-integrate-${DATE}.json`
-// The operator commits after every stage, so HEAD holds the team pages as they were before this step.
-const LOSS = files => `cd "${REPO}" && python3 scripts/check_loss.py ${files.map(f => `"${TEAM_REL}/${f}"`).join(' ')} --base HEAD`
+// Each page is compared with the copy saved before this step, not with HEAD: the operator may have uncommitted edits.
+const PAGES = [['README.md', 'README'], ['DEEP-READING.md', 'DEEP-READING'], ['<roundtable folder>/SKILL.md', 'roundtable-SKILL']]
+const changes = name => `${SCR}/${TEAM_NAME}-${name}.changes-integrate-${DATE}.json`
+const LOSS = ([file, name]) => `python3 ${REPO}/scripts/check_loss.py ${TEAM}/${file} --before ${bk(name)}`
 const memberLine = MEMBERS.map(m => `${m.name} (${m.slug}${m.student_mode ? ', student_mode' : ''})`).join('; ')
 const guestLine = GUESTS.map(g => `${g.name} (${g.slug}, guest from ${g.home}, folder ${GDIR(g)}${g.student_mode ? ', student_mode' : ''})`).join('; ')
 
 const RULES = `House rules (non-negotiable):
-- Edit the team files in place as a delta to the previous version. Preserve text that is still true verbatim, including citations, numbers, commit references, boundaries and reading instructions. Never condense it. After editing, ${LOSS(['<each file you changed>'])} lists every sentence, number and qualifier that is gone or changed: put back what is still true.
+- Edit the team files in place as a delta to the previous version. Preserve text that is still true verbatim, including citations, numbers, commit references, boundaries and reading instructions. Never condense it. After editing a page, python3 ${REPO}/scripts/check_loss.py <page> --before <its pre-edit copy> lists every sentence, number and qualifier that is gone or changed: put back what is still true.
 - Evidence: every number comes from a script run (team_status.py), every claim about a member's research points to that member's card ids with pages (e.g. [<slug> card S072 p. 5]); quotes stay verbatim; never guess — write "not recorded" or "in progress" instead.${G ? ' A guest\'s card ids live in its own folder (its home team\'s); a guest without cards is cited through its own research notes or SKILL.md (e.g. [<slug> note 05 §3], [<slug> SKILL.md, "Method N · …"]).' : ''}
 - Attribution: nothing written by a coauthor, a reviewer, an interviewer or a newsletter/column author is attributed to a member; reviews are the reviewer's voice.
 - Privacy: never open, read or quote anything under a references/sources/private/ folder; only say that such folders are git-ignored and never read.
@@ -240,7 +241,7 @@ Then run every gate and report each in gates (name, command, passed, detail):
 - coverage: the Coverage table in ${TEAM}/DEEP-READING.md equals python3 ${REPO}/scripts/team_status.py ${TEAM} --coverage, and the README's five-column summary equals its --coverage --short output
 - links: python3 ${REPO}/scripts/check_links.py ${TEAM}${ROOT_README ? ` ${REPO}/README.md` : ''} → 0 broken${G && status.guests_no_skill.length ? '. A broken README link to the SKILL.md of a guest without one yet (named above) is expected until its home team\'s T1 is merged here: list it in detail and count the gate as passed; any other broken link fails it' : ''}
 - fault-lines: every documented disagreement in the roundtable cites existing card ids on both sides (python: extract the ids, look them up in the members' 07-paper-cards.md); a side of a member not ready (no 08 yet) may cite its research notes or SKILL.md instead, and the count of 3-6 documented fault lines that team_check.py asks for still holds${G ? '; a guest\'s ids in its own folder\'s references/research/cards/*.digest.json (its 07-paper-cards.md indexes them once its home team\'s T3.6 has run), and a guest side without cards may cite its notes or SKILL.md, with no "(card evidence pending…)" mark on it' : ''}
-- loss: ${LOSS(['README.md', 'DEEP-READING.md', '<roundtable folder>/SKILL.md'])} --stub "${CHANGES}" writes the entries that need a reason. Restore what is still true; fill in reason and evidence for the rest (one entry with "ids" can cover a refreshed table: "superseded", with the command that printed it); then the same command with --declared "${CHANGES}" instead of --stub → exit 0. Length is never a reason
+- loss, for each page this step changed: ${PAGES.map(p => `${LOSS(p)} --stub ${changes(p[1])}`).join('; ')}. --stub writes the entries that need a reason and keeps those already filled in. Restore what is still true; give reason and evidence for the rest (one entry with "ids" can cover a refreshed table: "superseded", with the command that printed it); then the same commands with --declared instead of --stub → exit 0 each. Length is never a reason. Report one row for all pages
 - templates: grep -rn --include='*.md' -e '{{' -e '\\[TODO' ${TEAM} → no output. A member not ready may still have TODO items inside its own folder (${TEAM}/<slug>/…): list them in detail and count the gate as passed; any other hit fails it.${G && status.guests_no_skill.length ? ' The "lens: [TODO]" in the README row of a guest without a SKILL.md yet (named above) passes too: list it.' : ''}
 The roundtable is never gated on quality_check.py (not a research-craft skill).
 Edit only ${TEAM}/README.md, ${TEAM}/DEEP-READING.md, the roundtable SKILL.md${ROOT_README ? ` and the one ${TEAM_REL} row of ${REPO}/README.md` : ''}. Report what you changed and declined.${G ? ` Never edit anything in a guest's folder (${GUEST_DIRS}): decline a finding about a guest's own files as home-team work (to be fixed in its home team folder).` : ''}${G && status.guests_no_skill.length ? ' Decline every finding that asks to seat a guest without a SKILL.md yet (named above), to fill its README lens or to repair its README link (only merging its home team\'s branch after T1 does that), and keep its README row.' : ''}`
@@ -347,13 +348,19 @@ log(`${findings.length} findings (${findings.filter(f => f.severity === 'blocker
 
 phase('Fix')
 let fix = await A(fixPrompt(status, findings, 1), { label: 'fix:integration', phase: 'Fix', schema: FIX })
-let failing = fix ? fix.gates.filter(g => !g.passed) : [{ name: 'fix agent', command: '-', passed: false, detail: 'fix agent returned nothing' }]
+// A gate the fixer left out counts as failing.
+const REQUIRED = ['coverage', 'links', 'fault-lines', 'loss', 'templates']
+const unsettled = f => [
+  ...REQUIRED.filter(name => !f.gates.some(g => g.name === name)).map(name => ({ name, command: name, passed: false, detail: 'no result reported' })),
+  ...f.gates.filter(g => !g.passed),
+]
+let failing = fix ? unsettled(fix) : [{ name: 'fix agent', command: '-', passed: false, detail: 'fix agent returned nothing' }]
 let rounds = 1
 if (failing.length) {
   log(`gate(s) still failing: ${failing.map(g => g.name).join(', ')}; one more fix round`)
   const fix2 = await A(fixPrompt(status, failing.map(g => ({ severity: 'blocker', file: 'gate', problem: `${g.name} failed: ${g.detail}`, fix: `make "${g.command}" pass` })), 2), { label: 'fix2:integration', phase: 'Fix', schema: FIX })
   rounds = 2
-  if (fix2) { fix = fix2; failing = fix2.gates.filter(g => !g.passed) }
+  if (fix2) { fix = fix2; failing = unsettled(fix2) }
   if (failing.length) log(`STILL failing after two fix rounds: ${failing.map(g => `${g.name} (${g.detail})`).join('; ')}; needs a human look`)
 }
 
@@ -371,6 +378,7 @@ return {
   gates_failing: failing.map(g => g.name),
   next: [
     `Delivery gate (every check of playbook §四 at once): python3 scripts/team_check.py ${TEAM_REL} → exit 0${noSkillNext.length ? ', apart from the rows that stay red on the guests without a SKILL.md yet (below)' : ''}.`,
+    `Read the reasons given for removed text before you commit: ${PAGES.map(([, name]) => changes(name)).join(', ')} (a file is there only if something was removed).`,
     `Commit the team docs: bash scripts/team_commit.sh ${TEAM_REL} "docs(${TEAM_NAME}): integrate the deep reading"${ROOT_README ? ' (and README.md)' : ''}.`,
     status.not_ready.length ? `Rerun team-integrate.js after ${status.not_ready.map(r => r.slug).join(', ')} finish(es) the synthesis.` : 'All members are integrated.',
     ...(G ? [

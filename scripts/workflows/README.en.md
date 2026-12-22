@@ -316,7 +316,7 @@ bash scripts/workflows/selftest.sh product/dfo-team    # the argument is a finis
 ```
 
 It has nine parts:
-1. `--strict` previews of the nine examples and some branch variants (base-tier T2, the `from` of T3.6/T4), with a
+1. `--strict` previews of the nine examples, `team-improve.js` and some branch variants (base-tier T2, the `from` of T3.6/T4), with a
    `--forbid` built from the finished team's `team.json` (the team, the roundtable slug and the members' surnames must not
    leak into the generic workflows);
 2. `make_args.mjs` and `dry_run.mjs --team` for every workflow on the finished team;
@@ -331,9 +331,10 @@ It has nine parts:
    first only when every guest error is waiting on the home team. This part needs no finished team.
 
 5. fixed fixtures for the disclaimer allowances, quote recognition for the Chinese template and all members, and previews of T2 manual tasks and the T3.6 fixer's gate;
-6. preservation of old ledger evidence and quote boundaries between files;
+6. preservation of old ledger evidence and quote boundaries between files; the size, layout and loss gates of T3.6 and T4; the seeded edits `check_loss.py` has to report; whole flywheel rounds with invented verdicts;
 7. claim audits, adjudication and `--since`;
-8. reading status and resume inventory, HTTP 429 handling, page markers and Answer Standard paths.
+8. reading status and resume inventory, HTTP 429 handling, page markers and Answer Standard paths;
+9. talk recordings, offline with a fake yt-dlp: subtitles, transcripts, time citations and the prompts that use them.
 
 None of the nine parts spends tokens, and the temporary folders are deleted on exit. The exit code is the number of
 failed items.

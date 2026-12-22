@@ -125,13 +125,14 @@ python3 -X utf8 scripts/quality_check.py <member>/SKILL.md --mode research   # 1
 python3 -X utf8 scripts/check_ledger.py <member> --before <logical SKILL backup> --before-ledger <09 backup> --allow frontmatter
 python3 -X utf8 scripts/answer_standard.py --check <member>         # Answer Standard section intact
 python3 -X utf8 scripts/answer_standard.py --words <member>/SKILL.md   # first column measures the physical core
+python3 -X utf8 scripts/check_loss.py <member> --before <snapshot of the member folder>   # every removal has a declared reason
 python3 -X utf8 scripts/skill_layout.py status --member <member>     # every member
 python3 -X utf8 scripts/check_triggers.py                           # no trigger collision
 python3 -X utf8 scripts/audit_claims.py <member> --files references/solver-developer-playbook.md --sample --n 20 …
                                                                     # two auditors, disputes adjudicated, unsupported = 0
 ```
 
-For a member with `layout.json`, also run `python3 scripts/skill_layout.py check --member <member>`. Include the index and component Markdown paths in the citation and claim review, using the comma-separated `--files` list for `audit_claims.py`. Report FULL and SPLIT to the operator and preserve supported text in full. See the [Research skill layout](skill-layout.md) for the next allocation action.
+For a member with `layout.json`, also run `python3 scripts/skill_layout.py check --member <member>`. Include the index and component Markdown paths in the citation and claim review, using the comma-separated `--files` list for `audit_claims.py`. Run `skill_layout.py ensure --member <member> --reserve <words to add>` before editing; it moves or splits supported text verbatim when room is short. Report FULL and SPLIT to the operator only when `ensure` cannot make room, and preserve supported text in full. See the [Research skill layout](skill-layout.md) for the next allocation action.
 
 Then a blind test against a no-skill answer on solver-developer tasks written beforehand from the primary sources by an
 agent that never saw the skill or the playbook (record in the member's `FIDELITY.md`, which stays closed to the skill's

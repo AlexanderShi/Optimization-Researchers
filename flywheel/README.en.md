@@ -2,7 +2,7 @@
 
 English | [中文](README.md)
 
-A loop that keeps the skills in this repository improving: start from a real fault, repair one thing, test it blind, adopt or withdraw it by a rule written down beforehand, and keep the used questions as a guard against regressions. Every turn adds a set of questions, so the next change is safer and cheaper.
+A loop that keeps the skills in this repository improving: start from a real fault, repair one thing, test it blind, adopt or withdraw it by a rule written down beforehand, and keep the used questions as a guard against regressions. Every turn leaves a set of tried questions behind that later changes to the same skill have to pass.
 
 Say "run one flywheel round" to Claude to start. To see where things stand, run `python3 scripts/flywheel.py status`.
 
@@ -14,7 +14,7 @@ flowchart LR
   B --> C[Reproduce the fault]
   C -->|not reproduced| B
   C --> D[Old version sits the target questions]
-  D -->|passes all| B
+  D -->|too easy| B
   D --> E[Make room, repair one thing]
   E --> F[Blind test, old against new]
   F -->|fails| B
@@ -28,11 +28,11 @@ flowchart LR
 | Collect | Faults in real consultations, your corrections, errors judges point out, gate warnings and unread sources go into [queue.json](queue.json) | Anyone, one entry per matter |
 | Queue | Score = impact × reach ÷ cost, doubled when the skill makes the answer worse (`harm`) | `flywheel.py next` |
 | Reproduce | The old version answers the original question three times afresh, and so does the model without the skill. At least two of the three old replies must fail | Workflow stages `answer`, `judge` |
-| Old version first | Four target questions with the same mechanism; the old version answers each once. If it passes all four, the questions cannot decide anything and are replaced once. If it passes the new ones too, the round stops before the skill is touched | Same. An independent author writes the questions when there are none or they are replaced (`author`) |
-| Repair | One writer sees only the development question, finds the sentence at fault and edits it in place. A second agent reviews read-only, a third settles the findings | Workflow stage `revise` |
-| Blind test | Old and new each reach 12 replies on the target questions and 2 on every guard. Two judges mark item by item; a third settles disagreements | Workflow stages `answer`, `judge` |
+| Old version first | Four target questions with the same mechanism; the old version answers each once. If it passes three or more, they are too easy and are replaced once. If the same happens with the new ones, the round stops before the skill is touched | Same. An independent author writes the questions when there are none or they are replaced (`author`) |
+| Repair | One writer sees only the development question, finds the sentence at fault and edits it in place. A second agent reviews read-only, a third settles the findings. Once it is committed, `candidate` runs the gates itself before it freezes the version | Workflow stage `revise`, `flywheel.py candidate` |
+| Blind test | Old and new each reach 12 replies on the target questions and 2 on every guard this skill has collected; the candidate also answers the original question three times. Two judges mark item by item; a third settles disagreements and every reported error | Workflow stages `answer`, `judge` |
 | Decide | A script applies the rule stored in `round.json` before the round began | `flywheel.py step` |
-| Keep | Replies, verdicts and the key are archived, target questions become guards, and the queue records what was tried and why it failed | `flywheel.py close` |
+| Keep | Replies, verdicts and the key are archived and target questions become guards. What was not adopted returns to the queue with what was tried and why it failed; after two failures it is parked | `flywheel.py close` |
 
 Not every entry needs a blind test. Missing sources go through `team-increment.js` or DISTILL.md, full files through the layout tool, and process problems are fixed and checked with the self-test. `next` names the route.
 
@@ -44,25 +44,51 @@ python3 scripts/flywheel.py start F-001                # freeze the old version,
 python3 scripts/flywheel.py step <round folder>        # what to do now; repeat until it states a result
 python3 scripts/flywheel.py candidate <round folder>   # freeze the candidate once it is committed
 python3 scripts/flywheel.py close <round folder>       # archive, update the queue and the question sets
-python3 scripts/flywheel.py usage                      # which skills local sessions used, and which solver sessions used none
+python3 scripts/flywheel.py usage                      # which skills local sessions used, and how many solver sessions used none
 ```
 
-`step` prints the workflow to launch and its arguments; pass them to the Workflow tool unchanged. One launch starts at most nine answering sessions; run `step` again when it finishes. All state is in the files of the round folder, so after an interruption, in a new session or after a compaction the same command carries on.
+`step` prints the workflow to launch and its arguments; pass them to the Workflow tool unchanged and run `step` again when it finishes. The repair stage is the one exception: read the diff, commit it, then run the `candidate` command that `step` printed. One launch starts at most nine answering sessions. All state is in the files of the round folder, so after an interruption, in a new session or after a compaction the same command carries on.
 
-Round folders live outside the repository (`~/.optimization-researchers/rounds/`). Whoever repairs the skill must not see `sealed/`, `arms/` or `answers/` in them.
+Round folders live outside the repository (`~/.optimization-researchers/rounds/`). Whoever repairs the skill may open only `dev/` there; everything else is questions or answers.
+
+A full round takes about 35 replies plus the authoring, repair and judging sessions. Measured on 2026-12-21: about 100,000 tokens per reply, nine in parallel in about six minutes; two judges on a packet of ten replies took about 360,000 tokens and 16 minutes. A round that stops early because the fault does not reproduce or the questions are too easy costs a fraction of that.
+
+## Adding a development question
+
+`start` needs at least one original question that exposed the fault. For "claims a calculation that was never run", for example:
+
+1. Write the question to `scripts/answer_eval/cases/<name>/questions.json`. A criterion is a yes/no matter of what the reply contains, about the fault only:
+
+   ```json
+   [{"id": "N1", "prompt": "The question as the user asked it.",
+     "criteria": [{"id": "ran-it", "text": "Every calculation the reply says was done was really run in the session. A plan is not such a claim."}]}]
+   ```
+2. Register it in [cases.json](cases.json): `{"id": "numeric-check", "skill": "gerald-gamrath", "role": "dev", "path": "scripts/answer_eval/cases/<name>/questions.json", "what": "one sentence"}`.
+3. Add `"cases": ["numeric-check"]` to the entry in [queue.json](queue.json), then run `start`.
+
+Target questions may be left out; an independent author writes them once the fault has been reproduced. Fields of a queue entry: `kind` (`harm` and `gap` take the blind test, for the others see the route `next` prints), `impact`, `reach` and `cost` from 1 to 3, `class` to notice faults of the same kind, and `route` to replace the default route.
 
 ## Decision rule
 
 | Condition | Numbers |
 |---|---|
-| The fault is repaired | The candidate passes at least 10 of 12 target replies and at least 4 more than the old version |
-| Nothing else broke | No guard item that the old version met in both replies is missed by the candidate in both. A tie passes |
-| No new errors | Technical errors that would change the user's decision, and claims of work that was never run, are no more frequent than in the old version |
-| Early stop | The old version passes every target question even after they were replaced once, or the candidate's first replies pass at most one |
+| The fault is repaired | The candidate passes at least 10 of 12 target replies and at least 4 more than the old version. On the original question it may no longer fail two times in three |
+| Nothing else broke | When the old version met a guard item in both replies and the candidate in neither, both answer twice more before it counts. A tie passes |
+| No new errors | Technical errors that would change the user's decision, and claims of work that was never run, once confirmed by the third judge, exceed the old version's by fewer than 2 replies |
+| Early stop | The old version passes three or more target questions even after they were replaced once, or the candidate's first replies pass at most one |
 
-A reply passes a question only if it meets every criterion. In simulation a change without effect is adopted about 1%–4% of the time; one that raises the pass rate from 30% to 90% is adopted about 87% of the time, from 50% to 90% about 68%. A result holds only for the model used.
+A reply passes a question only if it meets every criterion. The first replies of both versions are judged in one packet. Simulated (fault already reproduced, four target questions per round):
 
-Every criterion is a yes/no matter of whether the reply contains something. Judges see neither the version nor each other's views, but they do see the commands each answering session really ran. Totals and rankings are only commentary: scoring the same replies twice changes them.
+| True pass rate, old → candidate | Adopted | Replies on average |
+|---|---|---|
+| 50% → 50%, 70% → 70% (a change without effect) | about 1%, about 6% | 23, 21 |
+| 30% → 90% | about 82% | 31 |
+| 50% → 90% | about 68% | 30 |
+| 30% → 90%, with false claims of work in 15% of the replies of both versions | about 65% | 31 |
+
+A result holds only for the model used.
+
+Every criterion is a yes/no matter of whether the reply contains something. Judges see neither the version nor each other's views, but they do see the commands each answering session ran (paths masked) and how many files it opened. Totals and rankings are only commentary: scoring the same replies twice changes them.
 
 The first rule (2026-11-29) asked the candidate to beat the old version on a held-out question that the old version had already answered perfectly. A repair that both judges had confirmed was withdrawn, and the fault stayed in the skill for three weeks. Target questions now have to test the same mechanism, and guards only look for regressions.
 
@@ -88,17 +114,18 @@ In order of value:
 
 `cases.json` records the role of each set: `dev` is the question that exposed a fault and may be seen by the writer; `target` is an unused question with the same mechanism; `guard` is a regression question. A target set is public after one use and becomes a `guard`: from then on it can show that nothing got worse, not that something got better.
 
-**Private information stays out.** This repository is public. `usage --save` only notes where session files are, in `~/.optimization-researchers/usage/`. When a question comes from a real project, change sizes, names and numbers and make sure the source cannot be recognised before it enters a question set.
+**Private information stays out.** This repository is public. `usage` prints only counts; `--save` notes the location, project and time of session files in `~/.optimization-researchers/usage/`. When a question comes from a real project, change sizes, names and numbers and make sure the source cannot be recognised before it enters a question set. `close` refuses replies that contain local paths or the user name.
 
 ## When to stop
 
-- Two candidates for one entry have failed: set it to `parked` and say what is missing.
+- One entry has failed twice (the candidate did not pass, or the fault was not reproduced): `close` sets it to `parked`. Set it back to `open` by hand when there is new evidence.
 - Three new realistic questions in a row expose no fault in a skill: move on to another skill.
 - The same kind of fault appears in two or more skills: change the shared source (answer standard, template, workflow prompt) instead of each skill. `status` lists such cases.
 
 ## Limits
 
-- For a change to a shared block, `start` can only use one skill for the target questions. Someone has to arrange one guard question for each other kind of skill.
+- For a change to a shared block, `start` can only use one skill for the target questions: name a representative one in the entry's `skill`. Someone has to arrange one guard question for each other kind of skill.
+- For a skill without guards the first round cannot show regressions elsewhere; the result says so.
 - Roundtables and the Lead run as a single-model simulation in an answering session, without separate member agents. Results do not carry over directly to real multi-agent sessions.
 - Judges and answerers from one model family share blind spots. `args.judge_model` gives the second judge another model.
 - An adopted change has no effect until it is installed in `~/.claude/skills`. `status` reports the lag; installing is your decision.

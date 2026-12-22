@@ -29,7 +29,7 @@ python3 scripts/skill_layout.py ensure --member <member> --reserve 400   # words
 python3 scripts/check_loss.py <member>                                  # after the edit, against git HEAD
 ```
 
-`ensure` runs `migrate` when the core would not hold the edit and the member has no layout, and `split` on every oversized part. It does nothing when there is room. Commit first, because the move is checked against git HEAD, and commit the move by itself. It exits 1 when the layout has already moved what it can move by rule; then allocate another section by hand.
+`ensure` runs `migrate` when the core would not hold the edit and the member has no layout, and `split` on every oversized part. It does nothing when there is room and refuses anything but a researcher skill. Commit first, because the move is checked against git HEAD. By hand, commit the move by itself; inside T3.6 and T4 nothing is committed and the snapshot taken after the move is the baseline. It exits 1 when the layout has already moved what it can move by rule; then allocate another section by hand.
 
 `check_loss.py` compares every Markdown file of the member sentence by sentence, so a move is not a loss. A sentence that is gone, lost a number, source key, quotation or qualifier, survives only under `references/research/`, or carries other numbers must be put back or declared with a reason and evidence. Length is not a reason. T4 and T3.8 require it.
 
@@ -45,7 +45,7 @@ python3 scripts/skill_layout.py split --member <member> --file references/<file>
 - For a full core without `layout.json`, commit the reviewed text, then run `migrate` as a pure move. It verifies against git HEAD and checks the layout. For a full core that already has a layout, move records out verbatim using the allocation above.
 - Run `split` on an oversized component, method-record or anatomy file. It keeps entries verbatim, splits at `###` headings and updates the manifest, Parts Map and component table. The default is two files. Use `--parts N` when needed. If `status` flags a profile or sources file, report it for an allocation review. Those two files require a manual layout edit.
 
-T3.6 (synthesis) and T4 (increment) require a structured `status` result for every member plus a `check` result for each member with `layout.json`. The fixer verifies absence of the manifest for members without one. The closing notes give the operator each FULL or SPLIT and its layout action. Rerun the gates after allocation. T3.7 runs only for a user-requested move of evidence into the ledger.
+T3.6 (synthesis) and T4 (increment) run `ensure` before the first edit and require a structured `status` result for every member plus a `check` result for each member with `layout.json`. The fixer verifies absence of the manifest for members without one. The closing notes give the operator each FULL or SPLIT that `ensure` could not resolve, with its layout action. Rerun the gates after allocation. T3.7 runs only for a user-requested move of evidence into the ledger.
 
 ## Migration and checks
 

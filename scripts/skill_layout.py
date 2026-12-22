@@ -1072,7 +1072,7 @@ def missing_definitions(layout, documents, definitions):
         relative = path.relative_to(layout).as_posix()
         if not link_excluded(relative):
             for label in sorted(set(reference_uses(text, labels, explicit=True)) - definitions[path].keys()):
-                yield relative, label
+                yield relative, label, label in labels
 
 
 def link_excluded(relative):
@@ -1093,7 +1093,7 @@ def link_baseline(layout, relocated):
                 path, anchor = moved
                 destination = layout / path
         resolved.add((destination, anchor))
-    return resolved, {label for _, label in missing_definitions(layout, documents, definitions)}
+    return resolved, {label for _, label, _ in missing_definitions(layout, documents, definitions)}
 
 
 def physical_link_problems(layout, links_before):
@@ -1120,10 +1120,13 @@ def physical_link_problems(layout, links_before):
             print(f'· {message}')
         else:
             problems.append(message)
-    for relative, label in missing_definitions(layout, documents, definitions):
+    for relative, label, defined in missing_definitions(layout, documents, definitions):
         message = f'{relative}: missing reference definition [{label}]'
         if links_before is not None and label in links_before[1]:
             print(f'· {message}; unresolved before the move')
+        elif not defined:
+            # No file of this member defines the label: two numbered citations in a row, such as [54][99], not a lost link.
+            print(f'· {message}; not defined anywhere in this member')
         else:
             problems.append(message)
     return problems
@@ -1878,6 +1881,10 @@ def split(member, path, count, file_tokens):
 
 def ensure(member, reserve, max_words, file_tokens, page_tokens):
     """Make room before an edit is written, so that nothing has to be shortened to fit it."""
+    if not re.search(r'^type: research-craft\s*$', text_at(member / SKILL), re.M):
+        raise ValueError(f'{member.name} is not a researcher skill. The allocation rules do not fit it; '
+                         'a person has to decide what moves out (references/skill-layout.md)')
+
     def size():
         return status(member, max_words, file_tokens, page_tokens)
 
@@ -2043,6 +2050,9 @@ def nonnegative_int(value):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):      # headings hold characters that a Windows console code page lacks
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     for command in ('plan', 'apply', 'verify', 'stats', 'check', 'assemble'):

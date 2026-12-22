@@ -1,6 +1,7 @@
 """Seed edits into a small skill and check what the loss gate reports."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -85,59 +86,108 @@ class LossTests(unittest.TestCase):
         after = {"SKILL.md": "Use 2n+1 points (derived, not stated).\n\nUse 2n+1 points.\n"}
         self.assertEqual(len(cl.compare(before, after)["weakened"]), 1)
 
-    def run_gate(self, after, *options):
-        with tempfile.TemporaryDirectory() as folder:
-            before, now = Path(folder) / "before", Path(folder) / "now"
-            for root, files in ((before, FILES), (now, FILES | {"SKILL.md": after})):
-                for name, text in files.items():
-                    (root / name).parent.mkdir(parents=True, exist_ok=True)
-                    (root / name).write_text(text, encoding="utf-8")
-            command = [sys.executable, "-X", "utf8", str(ROOT / "scripts/check_loss.py"), str(now), "--before", str(before)]
-            stub = Path(folder) / "changes.json"
-            first = subprocess.run([*command, "--stub", str(stub)], capture_output=True, encoding="utf-8")
-            entries = json.loads(stub.read_text(encoding="utf-8"))
-            for entry in entries:
-                entry |= dict(options)
-            stub.write_text(json.dumps(entries), encoding="utf-8")
-            second = subprocess.run([*command, "--declared", str(stub)], capture_output=True, encoding="utf-8")
-            return first, second
+    def folders(self, after):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        for name, files in (("before", FILES), ("now", FILES | {"SKILL.md": after})):
+            for path, text in files.items():
+                (root / name / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / name / path).write_text(text, encoding="utf-8")
+        return root
+
+    def gate(self, root, *options):
+        return subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "scripts/check_loss.py"), str(root / "now"), "--before", str(root / "before"),
+                               *map(str, options)], capture_output=True, encoding="utf-8")
 
     def test_declarations(self):
         cut = SKILL.replace(" Compare both on the same runs.", "")
-        for options, code, words in (
-            ((("reason", "wrong"), ("evidence", "[card S014 p. 28]")), 0, "1 declared"),
-            ((("reason", "wrong"), ("evidence", "")), 1, "needs evidence"),
-            ((("reason", "to save words"), ("evidence", "x")), 1, "skill_layout.py ensure"),
-            ((("reason", "duplicate"), ("evidence", "SKILL.md")), 1, "does not say this"),
-            ((("reason", "duplicate"), ("evidence", "references/research/09-evidence-ledger.md")), 1, "storage"),
+        for reason, evidence, code, words in (
+            ("wrong", "[card S014 p. 28]", 0, "1 declared"),
+            ("wrong", "", 1, "needs evidence"),
+            ("to save words", "x", 1, "skill_layout.py ensure"),
+            ("duplicate", "SKILL.md", 1, "does not say this"),
+            ("duplicate", "references/research/09-evidence-ledger.md", 1, "storage"),
         ):
-            first, second = self.run_gate(cut, *options)
-            self.assertEqual((first.returncode, second.returncode), (1, code), second.stdout)
-            self.assertIn(words, second.stdout)
+            root = self.folders(cut)
+            stub = root / "changes.json"
+            self.assertEqual(self.gate(root, "--stub", stub).returncode, 1)
+            entries = json.loads(stub.read_text(encoding="utf-8"))
+            stub.write_text(json.dumps([entries[0] | {"reason": reason, "evidence": evidence}]), encoding="utf-8")
+            done = self.gate(root, "--declared", stub)
+            self.assertEqual(done.returncode, code, done.stdout)
+            self.assertIn(words, done.stdout)
+
+    def test_reasons_survive_a_second_stub_and_text_may_be_put_back(self):
+        cut = SKILL.replace(" Compare both on the same runs.", "").replace("threshold 0.7", "threshold 0.9")
+        root = self.folders(cut)
+        stub = root / "changes.json"
+        self.gate(root, "--stub", stub)
+        entries = json.loads(stub.read_text(encoding="utf-8"))
+        self.assertEqual(len(entries), 2)
+        for entry in entries:
+            entry |= {"reason": "wrong", "evidence": "[card S014 p. 28]"}
+        stub.write_text(json.dumps(entries), encoding="utf-8")
+        (root / "now/SKILL.md").write_text(cut.replace("threshold 0.9", "threshold 0.7"), encoding="utf-8")
+        done = self.gate(root, "--declared", stub)
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertIn("still there", done.stdout)
+        self.gate(root, "--stub", stub)
+        self.assertEqual([e["reason"] for e in json.loads(stub.read_text(encoding="utf-8"))], ["wrong"])
+
+    def test_no_earlier_version_is_not_a_pass(self):
+        root = self.folders(SKILL)
+        done = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "scripts/check_loss.py"), str(root / "now"), "--before", str(root / "nowhere")],
+                              capture_output=True, encoding="utf-8")
+        self.assertEqual(done.returncode, 2)
+        (root / "empty").mkdir()
+        self.assertEqual(self.gate(root, "--before", root / "empty").returncode, 2)
+
+    def test_a_card_index_kept_by_hand_is_compared(self):
+        row = "| S001 | A paper | full |\n"
+        for head, kinds in (("Rows are kept by hand.\n", ["removed"]), (cl.MADE_BY_SCRIPT + " from the cards.\n", [])):
+            before = {"references/research/07-paper-cards.md": head + "\n| Id | Title | Read |\n|---|---|---|\n" + row}
+            after = {name: text.replace(row, "") for name, text in before.items()}
+            self.assertEqual([k for k, v in cl.compare(before, after).items() if v], kinds)
 
 
 class EnsureTests(unittest.TestCase):
-    def test_a_full_member_is_moved_before_the_edit_and_nothing_is_lost(self):
-        """In a clone, because migrate compares with git HEAD."""
-        with tempfile.TemporaryDirectory() as folder:
-            clone = Path(folder) / "repo"
-            subprocess.run(["git", "clone", "--quiet", "--shared", str(ROOT), str(clone)], check=True)
-            for name in ("skill_layout.py", "check_loss.py", "answer_standard.py"):
-                (clone / "scripts" / name).write_bytes((ROOT / "scripts" / name).read_bytes())
-            member = "product/dfo-team/charles-audet"
+    """In a clone, because migrate compares with git HEAD. Without -X utf8, as the workflow prompts run it."""
 
-            def tool(name, *args):
-                return subprocess.run([sys.executable, "-X", "utf8", f"scripts/{name}.py", *args], cwd=clone, capture_output=True, encoding="utf-8")
-            roomy = tool("skill_layout", "ensure", "--member", member, "--reserve", "10")
+    @classmethod
+    def setUpClass(cls):
+        folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(folder.cleanup)
+        cls.clone = Path(folder.name) / "repo"
+        subprocess.run(["git", "clone", "--quiet", "--shared", str(ROOT), str(cls.clone)], check=True)
+        for name in ("skill_layout.py", "check_loss.py", "answer_standard.py", "check_links.py"):
+            (cls.clone / "scripts" / name).write_bytes((ROOT / "scripts" / name).read_bytes())
+
+    def tool(self, name, *args):
+        environment = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
+        return subprocess.run([sys.executable, f"scripts/{name}.py", *args], cwd=self.clone, env=environment, capture_output=True, encoding="utf-8")
+
+    def test_full_members_are_moved_before_the_edit_and_nothing_is_lost(self):
+        # The first has characters outside a Windows code page, the second bracketed citations that look like links.
+        for member, reserve in (("product/nonlinear-team/frank-e-curtis", "1400"), ("product/milp-team/ambros-m-gleixner", "1300")):
+            roomy = self.tool("skill_layout", "ensure", "--member", member, "--reserve", "10")
             self.assertEqual(roomy.returncode, 0, roomy.stderr)
             self.assertNotIn("moved", roomy.stdout)
-            full = tool("skill_layout", "ensure", "--member", member, "--reserve", "2000")
+            full = self.tool("skill_layout", "ensure", "--member", member, "--reserve", reserve)
             self.assertEqual(full.returncode, 0, full.stdout[-800:] + full.stderr)
             self.assertIn("moved verbatim", full.stdout)
-            self.assertTrue((clone / member / "layout.json").is_file())
-            loss = tool("check_loss", member)
+            loss = self.tool("check_loss", member)
             self.assertEqual(loss.returncode, 0, loss.stdout)
             self.assertIn("0 removed, 0 weakened, 0 demoted, 0 renumbered", loss.stdout)
+            check = self.tool("skill_layout", "check", "--member", member)
+            self.assertEqual(check.returncode, 0, check.stdout[-800:] + check.stderr)
+
+    def test_a_roundtable_is_left_alone(self):
+        member = "product/optimization-council/council-roundtable"
+        done = self.tool("skill_layout", "ensure", "--member", member)
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("not a researcher skill", done.stderr)
+        self.assertFalse(subprocess.run(["git", "status", "--porcelain", "--", member], cwd=self.clone, capture_output=True).stdout)
 
 
 if __name__ == "__main__":

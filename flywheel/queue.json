@@ -2,10 +2,11 @@
  {
   "id": "F-001",
   "skill": "michael-powell",
-  "kind": "harm",
+  "kind": "gap",
   "title": "用一次曲率估计或已测过的最小步长就把终止半径定死，不说它只是暂定值",
   "evidence": [
    "scripts/answer_eval/runs/powell-t2-2026-11-29/README.md",
+   "2026-12-21 重测同一道题：带 skill 三份错两份，不带 skill 三份全错",
    "product/dfo-team/michael-powell/SKILL.md 的 Workflow A 第 4 步"
   ],
   "next": "旧规则要求在旧版已满分的留出题上再胜一筹，修好的候选因此被撤回。按新规则重做一轮。",
@@ -73,7 +74,7 @@
   "id": "F-005",
   "skill": "edward-rothberg",
   "kind": "harm",
-  "title": "skill 越深，回答里无据的具体数字越多",
+  "title": "skill 越深，回答里没有依据的细节越多",
   "evidence": [
    "teams/DISTILLATION_LOG.md (39)：每份 0.25 → 0.75 → 1.75",
    "teams/DISTILLATION_LOG.md (40)：0 → 1.25 → 2.00（Gamrath）",
@@ -146,7 +147,8 @@
   "state": "open",
   "impact": 2,
   "reach": 1,
-  "cost": 2
+  "cost": 2,
+  "route": "人工分配。ensure 只管研究者"
  },
  {
   "id": "F-010",
@@ -161,7 +163,8 @@
   "state": "open",
   "impact": 2,
   "reach": 3,
-  "cost": 1
+  "cost": 1,
+  "route": "改 scripts/skills.py，补 tests/test_skills.py"
  },
  {
   "id": "F-011",
@@ -190,7 +193,8 @@
   "impact": 3,
   "reach": 3,
   "cost": 1,
-  "needs_user": true
+  "needs_user": true,
+  "route": "安装（先问用户）"
  },
  {
   "id": "F-013",
@@ -267,7 +271,7 @@
   "id": "F-018",
   "skill": "sven-leyffer",
   "kind": "evidence",
-  "title": "八份全文（Misener 另有四份）在本地却没读，当时缺 OCR，现在已经装上",
+  "title": "八份全文（Misener 另有四份）在本地却没读，其中七份的文字层要先 OCR，工具现在已经装上",
   "evidence": [
    "product/minlp-team/DEEP-READING.md"
   ],
@@ -361,7 +365,8 @@
   "state": "open",
   "impact": 1,
   "reach": 1,
-  "cost": 1
+  "cost": 1,
+  "route": "改 scripts/skill_layout.py，跑自检"
  },
  {
   "id": "F-025",

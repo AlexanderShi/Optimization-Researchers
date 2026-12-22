@@ -149,7 +149,8 @@ function ledgerGate(m) {
   return `python3 "${REPO}/scripts/check_ledger.py" "${skillDir(m)}" --before "${baseline(m)}/logical/SKILL.md" --before-ledger "${baseline(m)}/09.md" --allow ${ALLOW}`
 }
 function changes(m) { return `${SCR}/${m.slug}.changes-${LABEL}.json` }
-function lossGate(m) { return `python3 "${REPO}/scripts/check_loss.py" "${skillDir(m)}" --before "${baseline(m)}/folder"` }
+// A snapshot taken before 2026-12-21 has no folder/. The operator commits after every stage, so HEAD is the next best baseline.
+function lossGate(m) { return `python3 "${REPO}/scripts/check_loss.py" "${skillDir(m)}" $([ -d "${baseline(m)}/folder" ] && echo --before "${baseline(m)}/folder" || echo --base HEAD)` }
 function saveBaseline(m) {
   const sk = skillDir(m), dir = baseline(m)
   const assemble = `python3 "${REPO}/scripts/skill_layout.py" assemble --member "${sk}" --out "$tmp/logical"`

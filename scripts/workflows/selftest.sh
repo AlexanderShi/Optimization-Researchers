@@ -56,7 +56,8 @@
 #    line says so.
 # 5. Fixed first-activation allowance fixtures, the Chinese template and every product research-craft disclaimer.
 #    Mocked T2 reader/verifier decisions and the T3.6 fixer's ledger command on fresh and resumed runs.
-# 6. Old-ledger evidence and the file boundary between SKILL.md and the ledger.
+# 6. Old-ledger evidence and the file boundary between SKILL.md and the ledger; the size, layout and loss gates of T3.6
+#    and T4; check_loss.py on seeded edits; whole flywheel rounds with invented verdicts.
 # 7. Claim audit, disputes, adjudication and --since.
 # 8. Reading status and resume inventory, HTTP 429 handling, page markers and Answer Standard paths.
 # 9. Talks (T### recordings), offline with a fake yt-dlp: download_subtitles.sh's fallback order and new-file detection

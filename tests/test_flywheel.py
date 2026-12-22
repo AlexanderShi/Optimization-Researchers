@@ -1,4 +1,4 @@
-"""Walk whole rounds with invented verdicts. No agent runs; the queue, the cases and the archive are temporary copies."""
+"""Walk whole rounds with invented verdicts. No agent runs; git, the queue, the cases and the archive are stand-ins."""
 
 import contextlib
 import io
@@ -14,18 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import flywheel as fw
 
-
 SAMPLE = "---\nname: sample\n---\n\n# Sample\n\n## Steps\n1. Do one thing.\n\n## Research Heuristics\n- Stop when three rounds bring nothing.\n\n## Limits\nNone known.\n"
+REPAIRED = SAMPLE.replace("Do one thing.", "Do one thing, and say that it is provisional.")
 
 
-def small_export(folder, commit, out):
-    """Stands in for git archive of a whole skill, which one test exercises for real."""
-    fw.write_json(out / "unused.json", {})
-    (out / "SKILL.md").write_text(SAMPLE, encoding="utf-8")
-
-
-def question(name, role_text="decision"):
-    return {"id": name, "prompt": f"Question {name}?", "criteria": [{"id": "decision", "text": role_text}, {"id": "basis", "text": "why"}]}
+def question(name):
+    return {"id": name, "prompt": f"Question {name}?", "criteria": [{"id": "decision", "text": "decision"}, {"id": "basis", "text": "why"}]}
 
 
 class FlywheelTests(unittest.TestCase):
@@ -34,25 +28,31 @@ class FlywheelTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.tmp = Path(folder.name).resolve()
         self.round = self.tmp / "round"
-        for name in ("QUEUE", "CASES", "RUNS"):
-            patch = mock.patch.object(fw, name, self.tmp / "state" / name.lower())
+        self.trees, self.failed_gates, self.new_text = {"HEAD": "old", "base": "old"}, [], REPAIRED
+        self.real = {name: getattr(fw, name) for name in ("export", "session_work", "gates")}
+        stand_ins = {
+            "QUEUE": self.tmp / "queue.json", "CASES": self.tmp / "cases.json", "RUNS": self.tmp / "runs",
+            "commit_id": lambda name: "base" if name == "HEAD" else name, "tree": lambda commit, folder: self.trees[commit],
+            "git": lambda *args: b"", "gates": lambda folder: self.failed_gates, "export": self.export,
+            "session_work": lambda codes: {code: {"commands_run": ["python check.py"], "files_looked_at": 2} for code in codes},
+        }
+        for name, value in stand_ins.items():
+            patch = mock.patch.object(fw, name, value)
             patch.start()
             self.addCleanup(patch.stop)
-        self.real_export = fw.export
-        for name, stand_in in (("commands_run", lambda codes: {codes[0]: ["python check.py"]}), ("export", small_export)):
-            patch = mock.patch.object(fw, name, stand_in)
-            patch.start()
-            self.addCleanup(patch.stop)
-        # Question files are resolved against the repository. An absolute path works as well.
         self.sets = {"dev": [question("D")], "target": [question(f"V{i}") for i in range(4)], "guard": [question("G")]}
         cases = []
         for role, questions in self.sets.items():
-            fw.write_json(self.tmp / f"{role}.json", questions)
+            fw.write_json(self.tmp / f"{role}.json", questions)      # an absolute path works like one in the repository
             cases.append({"id": role, "skill": "michael-powell", "role": role, "path": str(self.tmp / f"{role}.json"), "what": role})
         fw.write_json(fw.CASES, cases)
         self.issue = {"id": "F-900", "skill": "michael-powell", "kind": "harm", "title": "a fault", "evidence": ["x"], "next": "x",
-                      "state": "open", "impact": 1, "reach": 1, "cost": 1, "cases": ["dev", "target", "guard"]}
+                      "state": "open", "impact": 1, "reach": 1, "cost": 1, "cases": ["dev", "target"]}
         fw.write_json(fw.QUEUE, [self.issue])
+
+    def export(self, folder, commit, out):
+        out.mkdir(parents=True)
+        (out / "SKILL.md").write_text(SAMPLE if commit == "base" else self.new_text, encoding="utf-8")
 
     def quiet(self, call, *args):
         with contextlib.redirect_stdout(io.StringIO()) as out:
@@ -60,196 +60,312 @@ class FlywheelTests(unittest.TestCase):
         return code, out.getvalue()
 
     def begin(self):
-        self.quiet(fw.start, "F-900", self.round, "HEAD")
-        return self.args()
+        self.quiet(fw.start, "F-900", self.round, "HEAD", {"effort": "high"})
 
     def args(self):
         return json.loads((self.round / "args.json").read_text(encoding="utf-8"))
 
+    def result(self):
+        return json.loads((self.round / "decision.json").read_text(encoding="utf-8"))
+
     def preview(self):
-        """The arguments that step writes must launch the workflow as it is."""
+        """The arguments that step writes must launch the workflow as they are."""
         done = subprocess.run(["node", str(ROOT / "scripts/workflows/dry_run.mjs"), str(ROOT / "scripts/workflows/team-improve.js"),
                                str(self.round / "args.json"), "--quiet", "--strict"], capture_output=True, encoding="utf-8")
         self.assertEqual(done.returncode, 0, done.stdout[-1500:] + done.stderr)
 
-    def reply(self, args):
-        for job in args["jobs"]:
+    def answer(self):
+        for job in self.args()["jobs"]:
             self.assertIn("Question", (self.round / f"ask/{job['code']}.md").read_text(encoding="utf-8"))
             fw.write_json(self.round / f"answers/{job['code']}.md", "a reply")
 
-    def play(self, verdict, until=None):
-        """Answer and judge every step until a decision, or until a stage that needs an agent's own work."""
-        for _ in range(20):
+    def judge(self, verdict, flag=None):
+        """verdict(job, judge) -> pass; flag(job, judge) -> list of false_work claims."""
+        rnd, phase = fw.Round(self.round), self.args()["phase"]
+        for judge in self.args()["judges"]:
+            fw.write_json(self.round / f"verdicts/{phase}-j{judge}.json", {"verdicts": [
+                {"code": job["code"], "errors": [], "false_work": flag(job, judge) if flag else [],
+                 "criteria": [{"id": "decision", "pass": verdict(job, judge), "quote": ""}, {"id": "basis", "pass": True, "quote": ""}]}
+                for job in rnd.judged(phase)]})
+
+    def rule_all(self, decide, only=None):
+        """The third judge settles the listed points, or the first few of them."""
+        phase = self.args()["phase"]
+        points = json.loads((self.round / f"verdicts/{phase}-disputes.json").read_text(encoding="utf-8"))
+        fw.write_json(self.round / f"verdicts/{phase}-adjudicator-{self.args()['ruling']}.json", {"rulings": [
+            {"code": p["code"], "item": p["item"], "pass": decide(p), "why": ""} for p in points[:only]]})
+
+    def play(self, verdict, until=None, flag=None, confirm=False):
+        for _ in range(30):
             if (self.round / "decision.json").exists():
-                return json.loads((self.round / "decision.json").read_text(encoding="utf-8"))
+                return self.result()
             args = self.args()
             if args["stage"] == until:
                 return args
             if args["stage"] == "answer":
                 self.assertLessEqual(len(args["jobs"]), fw.BATCH)
-                self.reply(args)
+                self.answer()
+            elif args["stage"] == "judge" and args["judges"]:
+                self.judge(verdict, flag)
             elif args["stage"] == "judge":
-                rnd = fw.Round(self.round)
-                for judge in ("j1", "j2"):
-                    entries = []
-                    for job in rnd.jobs(args["phase"]):
-                        ok = verdict(job, judge)
-                        entries.append({"code": job["code"], "criteria": [{"id": "decision", "pass": ok, "quote": ""}, {"id": "basis", "pass": True, "quote": ""}],
-                                        "errors": [], "false_work": []})
-                    fw.write_json(self.round / "verdicts" / f"{args['phase']}-{judge}.json", {"verdicts": entries})
+                self.rule_all(lambda point: not confirm)
             elif args["stage"] == "revise":
-                self.quiet(fw.candidate, self.round, "HEAD", None)
+                self.trees |= {"HEAD": "fixed", "cand": "fixed"}
+                self.quiet(fw.candidate, self.round, "cand", None)
                 continue
             self.quiet(fw.step, self.round)
-        self.fail("no decision after 20 steps")
+        self.fail("no decision after 30 steps")
+
+    @staticmethod
+    def fault(job, _=None):
+        """The old version fails the original and the target questions; everything else is right."""
+        return job["arm"] != "old" or "G" in job["question"]
+
+    def close(self, adopted):
+        self.trees["HEAD"] = "fixed" if adopted else "old"
+        self.quiet(fw.close, self.round, "note")
+        return json.loads(fw.QUEUE.read_text(encoding="utf-8"))[0], {c["id"]: c for c in json.loads(fw.CASES.read_text(encoding="utf-8"))}
 
     def test_a_repaired_fault_is_adopted_and_archived(self):
         self.begin()
         self.preview()
-        result = self.play(lambda job, _: job["arm"] != "old" or job["question"] == "G")
-        self.assertEqual(result["verdict"], "adopted")
-        self.assertEqual(result["target"], [0, 12, 12])
-        self.quiet(fw.close, self.round, "")
+        result = self.play(self.fault)
+        self.assertEqual((result["verdict"], result["target"], result["dev_fails"]), ("adopted", [0, 12, 12], 0))
+        item, cases = self.close(adopted=True)
         run = fw.RUNS / "round"
-        self.assertTrue((run / "old/D-1.md").is_file() and (run / "new/V0-3.md").is_file() and (run / "none/D-1.md").is_file())
-        self.assertEqual(json.loads(fw.QUEUE.read_text(encoding="utf-8"))[0]["state"], "adopted")
-        roles = {c["id"]: c["role"] for c in json.loads(fw.CASES.read_text(encoding="utf-8"))}
-        self.assertEqual(roles, {"dev": "dev", "target": "guard", "guard": "guard"})
+        for name in ("old/D-1.md", "none/D-1.md", "new/V0-3.md", "new/D-3.md", "verdicts/first-j1.json", "decision.json"):
+            self.assertTrue((run / name).is_file(), name)
+        self.assertEqual(item["state"], "adopted")
+        self.assertEqual({name: c["role"] for name, c in cases.items()}, {"dev": "dev", "target": "guard", "guard": "guard"})
+        self.assertEqual(cases["guard"]["results"][0]["passed"], {"old": "2/2", "new": "2/2"})
+        self.assertEqual(cases["target"]["results"][0]["passed"], {"old": "0/12", "new": "12/12"})
 
-    def test_a_fault_that_does_not_come_back_stops_before_any_edit(self):
+    def test_a_fault_that_does_not_come_back_stops_before_any_edit_and_is_parked_the_second_time(self):
         self.begin()
         result = self.play(lambda job, _: not (job["arm"] == "old" and job["question"] == "D" and job["reply"] == 0))
         self.assertEqual(result["verdict"], "not-reproduced")
         self.assertIsNone(fw.Round(self.round).info["candidate"])
+        self.assertEqual(self.close(adopted=False)[0]["state"], "open")
+        self.round = self.tmp / "again"
+        self.begin()
+        self.play(lambda job, _: True)
+        self.assertEqual(self.close(adopted=False)[0]["state"], "parked")
 
     def test_targets_the_old_version_passes_are_replaced_once_and_then_stop_the_round(self):
         self.begin()
-        easy = lambda job, _: job["question"] != "D" or job["arm"] == "none"
+        easy = lambda job, _: job["question"] not in ("D", "V0") or job["arm"] == "none"       # three of four are enough
         self.assertEqual(self.play(easy, until="author")["stage"], "author")
         self.preview()
         self.assertIn("Too easy", (self.round / "ask/examples.md").read_text(encoding="utf-8"))
-        fw.write_json(self.round / "sealed/targets.json", [question(f"W{i}") for i in range(4)])
+        fw.write_json(self.round / "sealed/targets.json", [question(f"V{i}") for i in range(4)])     # same ids as the first set
         self.quiet(fw.step, self.round)
-        self.assertEqual({j["question"] for j in fw.Round(self.round).jobs("probe")}, {"W0", "W1", "W2", "W3"})
+        self.assertEqual({j["question"] for j in fw.Round(self.round).jobs("probe")}, {f"round.V{i}" for i in range(4)})
         result = self.play(easy)
-        self.assertEqual((result["verdict"], result["first"]), ("saturated", [4, None, 4]))
-        self.assertIsNone(fw.Round(self.round).info["candidate"])
-        self.quiet(fw.close, self.round, "")
-        cases = json.loads(fw.CASES.read_text(encoding="utf-8"))
-        self.assertEqual({c["id"]: c["role"] for c in cases}, {"dev": "dev", "target": "guard", "guard": "guard", "round-targets": "guard"})
+        self.assertEqual(result["verdict"], "saturated")
+        item, cases = self.close(adopted=False)
+        self.assertEqual(item["state"], "open")
+        self.assertEqual((cases["round-targets"]["role"], cases["target"]["role"]), ("guard", "guard"))
+        # Every question used so far guards the next round on this skill, without being named in the queue.
+        self.round = self.tmp / "next"
+        fw.write_json(fw.QUEUE, [self.issue | {"cases": ["dev"]}])
+        self.begin()
+        self.assertEqual(len(fw.Round(self.round).role("guard")), 9)
 
     def test_replaced_targets_can_still_lead_to_adoption(self):
         self.begin()
-        fault = lambda job, _: job["arm"] != "old" or job["question"][0] in "GV"
-        self.play(fault, until="author")
+        verdict = lambda job, _: self.fault(job) or job["question"].startswith("V")
+        self.play(verdict, until="author")
         fw.write_json(self.round / "sealed/targets.json", [question(f"W{i}") for i in range(4)])
         self.quiet(fw.step, self.round)
-        result = self.play(fault)
+        result = self.play(verdict)
         self.assertEqual((result["verdict"], result["target"]), ("adopted", [0, 12, 12]))
 
-    def test_a_repair_that_breaks_a_guard_is_rejected(self):
-        self.begin()
-        result = self.play(lambda job, _: (job["arm"] == "old") == (job["question"] == "G"))
-        self.assertEqual(result["verdict"], "rejected")
-        self.assertEqual(result["regressed"], ["G/decision"])
+    def test_an_apparent_regression_is_asked_again_before_it_counts(self):
+        for lasting, expected in ((True, "rejected"), (False, "adopted")):
+            self.round = self.tmp / expected
+            self.trees["HEAD"] = "old"
+            self.begin()
+            result = self.play(lambda job, _: self.fault(job) and not (job["arm"] == "new" and job["question"] == "G" and (lasting or job["reply"] < 2)))
+            self.assertEqual(result["verdict"], expected)
+            self.assertEqual(result["regressed"], ["G/decision"] if lasting else [])
 
-    def test_a_repair_without_effect_is_rejected_after_the_first_stage(self):
-        self.begin()
-        result = self.play(lambda job, _: job["question"] == "G")
-        self.assertEqual((result["verdict"], result["first"]), ("rejected", [0, 0, 4]))
+    def test_repairs_that_do_not_help_are_rejected(self):
+        def worse(job, _=None):      # the old version turns out good, the candidate only looked good at first
+            if job["question"] in "DG":
+                return self.fault(job)
+            return job["reply"] > 0 or job["question"] in ("V0", "V1") if job["arm"] == "old" else job["reply"] == 0
 
-    def test_new_false_claims_of_work_block_adoption(self):
-        self.begin()
-        self.play(lambda job, _: job["arm"] != "old" or job["question"] == "G")
-        path = self.round / "verdicts"
-        for judge in ("j1", "j2"):
-            content = json.loads((path / f"second-{judge}.json").read_text(encoding="utf-8"))
-            code = next(j["code"] for j in fw.Round(self.round).jobs("second") if j["arm"] == "new")
-            next(v for v in content["verdicts"] if v["code"] == code)["false_work"] = [{"claim": "I ran it"}]
-            fw.write_json(path / f"second-{judge}.json", content)
-        self.assertEqual(fw.decision(fw.Round(self.round))["verdict"], "rejected")
+        for name, verdict, target in (
+                ("no effect", lambda job, _: "G" in job["question"], [0, 0, 4]),
+                ("worse", worse, [10, 4, 12]),
+                ("original question", lambda job, _: self.fault(job) and job["question"] != "D", [0, 12, 12])):
+            self.round = self.tmp / name
+            self.trees["HEAD"] = "old"
+            self.begin()
+            result = self.play(verdict)
+            self.assertEqual((result["verdict"], result["target"]), ("rejected", target), name)
 
-    def test_disagreement_waits_for_a_third_judge(self):
+    def test_new_false_claims_count_when_confirmed_and_when_more_than_chance(self):
+        for flagged, confirm, expected in ((1, True, "adopted"), (2, True, "rejected"), (4, False, "adopted")):
+            self.round = self.tmp / f"{flagged}{confirm}"
+            self.trees["HEAD"] = "old"
+            self.begin()
+            hit = lambda job, judge: [{"claim": "I ran it"}] if job["arm"] == "new" and job["reply"] == 0 and job["question"] in [f"V{i}" for i in range(flagged)] else []
+            result = self.play(self.fault, flag=hit, confirm=confirm)
+            self.assertEqual((result["verdict"], result["flags"]["new"]["false_work"]), (expected, flagged if confirm else 0))
+
+    def test_open_points_go_to_a_third_judge_in_every_phase_until_all_are_settled(self):
+        self.begin()
+        split = lambda job, judge: self.fault(job) if judge == 1 else not self.fault(job)
+        seen = set()
+        for _ in range(60):
+            if (self.round / "decision.json").exists():
+                break
+            args = self.args()
+            if args["stage"] == "judge" and not args["judges"]:
+                seen.add(args["phase"])
+                self.preview()
+                right = {j["code"]: self.fault(j) for j in fw.Round(self.round).judged(args["phase"])}
+                self.rule_all(lambda p: right[p["code"]], only=3 if args["ruling"] == 1 else None)      # the first ruling leaves some out
+            elif args["stage"] == "judge":
+                self.judge(split)
+            elif args["stage"] == "answer":
+                self.answer()
+            else:
+                self.trees |= {"HEAD": "fixed", "cand": "fixed"}
+                self.quiet(fw.candidate, self.round, "cand", None)
+                continue
+            self.quiet(fw.step, self.round)
+        self.assertEqual((self.result()["verdict"], seen), ("adopted", {"screen", "first", "second"}))
+
+    def test_a_broken_verdict_file_is_set_aside_and_only_that_judge_is_asked_again(self):
         self.begin()
         while self.args()["stage"] == "answer":
-            self.reply(self.args())
+            self.answer()
             self.quiet(fw.step, self.round)
-        rnd = fw.Round(self.round)
-        for judge in ("j1", "j2"):
-            fw.write_json(self.round / "verdicts" / f"screen-{judge}.json", {"verdicts": [
-                {"code": j["code"], "criteria": [{"id": "decision", "pass": judge == "j1", "quote": ""}, {"id": "basis", "pass": True, "quote": ""}],
-                 "errors": [], "false_work": []} for j in rnd.jobs("screen")]})
+        self.judge(self.fault)
+        path = self.round / "verdicts/screen-j2.json"
+        for broken in ("{not json", path.read_text(encoding="utf-8").replace("true", '"yes"', 1), '{"verdicts": []}'):
+            path.write_text(broken, encoding="utf-8")
+            _, out = self.quiet(fw.step, self.round)
+            self.assertEqual(self.args()["judges"], [2])
+            self.assertIn("评审 2", out)
+            self.judge(self.fault)
+        self.assertEqual(len(list(path.parent.glob("screen-j2.bad-*"))), 3)
         self.quiet(fw.step, self.round)
-        self.assertTrue(self.args()["disputed"])
-        self.preview()
-        fw.write_json(self.round / "verdicts/screen-adjudicator.json", {"rulings": [
-            {"code": j["code"], "item": "decision", "pass": True, "why": ""} for j in rnd.jobs("screen")]})
-        _, out = self.quiet(fw.step, self.round)
-        self.assertIn("没有重现", out)
+        self.assertEqual(self.args()["stage"], "revise")
 
-    def test_judges_get_shuffled_codes_without_versions(self):
+    def test_nobody_can_tell_the_versions_apart(self):
         self.begin()
-        while self.args()["stage"] == "answer":
-            self.reply(self.args())
+        names = set()
+        while self.args().get("phase") != "second" or self.args()["stage"] == "answer":
+            args = self.args()
+            if args["stage"] == "answer":
+                self.assertEqual([j["code"] for j in args["jobs"]], sorted(j["code"] for j in args["jobs"]))
+                names |= {j["skill"] for j in args["jobs"] if j["skill"]}
+                self.answer()
+            elif args["stage"] == "judge":
+                self.judge(self.fault)
+            else:
+                self.trees |= {"HEAD": "fixed", "cand": "fixed"}
+                self.quiet(fw.candidate, self.round, "cand", None)
+                continue
             self.quiet(fw.step, self.round)
         self.preview()
-        texts = [(self.round / f"judge/screen-j{n}.json").read_text(encoding="utf-8") for n in (1, 2)]
-        for text in texts:
-            self.assertNotRegex(text, r'"(?:arm|old|new|none)"|arms/')
-        orders = [[r["code"] for g in json.loads(t) for r in g["replies"]] for t in texts]
+        self.assertEqual(len(names), 2)
+        for name in names:
+            self.assertRegex(name, r"^skills/[0-9a-f]{6}/SKILL\.md$")
+        self.assertEqual(self.args()["codes"], sorted(self.args()["codes"]))
+        packets = [(self.round / f"judge/second-j{n}.json").read_text(encoding="utf-8") for n in (1, 2)]
+        for text in packets:
+            self.assertNotRegex(text, r'"(?:arm|old|new|none)"|skills/')
+        orders = [[r["code"] for g in json.loads(t) for r in g["replies"]] for t in packets]
         self.assertEqual(sorted(orders[0]), sorted(orders[1]))
         self.assertNotEqual(orders[0], orders[1])
+        # The first replies of both versions are judged side by side, although the old ones were read once before.
+        first = json.loads((self.round / "judge/first-j1.json").read_text(encoding="utf-8"))
+        self.assertEqual([len(g["replies"]) for g in first], [2, 2, 2, 2])
 
-    def test_sealed_questions_cannot_change_during_a_round(self):
+    def test_missing_targets_are_written_by_an_author_and_stay_out_of_the_writers_sight(self):
+        fw.write_json(fw.QUEUE, [self.issue | {"cases": ["dev"]}])
+        self.begin()
+        self.assertEqual(self.play(self.fault, until="author")["stage"], "author")
+        self.preview()
+        fw.write_json(self.round / "sealed/draft.json", self.sets["target"])      # not checked yet: must not be taken
+        self.quiet(fw.step, self.round)
+        self.assertEqual(self.args()["stage"], "author")
+        fw.write_json(self.round / "sealed/targets.json", self.sets["target"])
+        self.quiet(fw.step, self.round)
+        self.assertEqual(self.play(self.fault, until="revise")["stage"], "revise")
+        self.preview()
+        self.assertFalse(list((self.round / "ask").iterdir()))
+        self.assertNotIn("Question V", (self.round / "dev/brief.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.play(self.fault)["verdict"], "adopted")
+        self.assertEqual(self.close(adopted=True)[1]["round-targets"]["questions"], [f"round.V{i}" for i in range(4)])
+
+    def test_what_is_not_accepted_as_a_candidate(self):
+        self.begin()
+        self.play(self.fault, until="revise")
+        self.trees["same"] = "old"
+        with self.assertRaisesRegex(ValueError, "和旧版一样"):
+            fw.candidate(self.round, "same", None)
+        self.trees |= {"HEAD": "fixed", "cand": "fixed"}
+        _, out = self.quiet(fw.step, self.round)
+        self.assertIn("flywheel.py candidate", out)                 # the repair is committed: do not start a second one
+        self.failed_gates = ["check_citations.py: unknown id S999"]
+        self.assertEqual(self.quiet(fw.candidate, self.round, "cand", None)[0], 1)
+        self.failed_gates, self.new_text = [], SAMPLE.replace("- Stop when three rounds bring nothing.\n", "")
+        code, out = self.quiet(fw.candidate, self.round, "cand", None)
+        self.assertEqual(code, 1)
+        self.assertIn("undeclared", out)
+        rnd = fw.Round(self.round)
+        self.assertIsNone(rnd.info["candidate"])
+        self.assertFalse((rnd.dir / rnd.arm("new")).exists())
+
+    def test_the_archive_matches_the_branch_and_holds_no_local_paths(self):
+        self.begin()
+        self.play(self.fault)
+        self.trees["HEAD"] = "old"
+        with self.assertRaisesRegex(ValueError, "不是候选"):
+            fw.close(self.round, "")
+        self.trees["HEAD"] = "fixed"
+        path = next((self.round / "answers").iterdir())
+        path.write_text("see C:/Users/someone/file", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, path.name):
+            fw.close(self.round, "")
+
+    def test_questions_cannot_change_during_a_round(self):
         self.begin()
         path = self.round / "sealed/questions.json"
         path.write_text(path.read_text(encoding="utf-8").replace("Question V0", "Easier V0"), encoding="utf-8")
         with self.assertRaises(ValueError):
             fw.step(self.round)
 
-    def test_missing_targets_are_written_by_an_author_before_the_repair(self):
-        fw.write_json(fw.QUEUE, [self.issue | {"cases": ["dev", "guard"]}])
-        self.begin()
-        fault = lambda job, _: job["arm"] != "old" or job["question"] == "G"
-        self.assertEqual(self.play(fault, until="author")["stage"], "author")
-        self.preview()
-        fw.write_json(self.round / "sealed/targets.json", self.sets["target"])
-        self.quiet(fw.step, self.round)
-        args = self.play(fault, until="revise")
-        self.assertEqual(args["stage"], "revise")
-        self.preview()
-        brief = (self.round / "dev/brief.json").read_text(encoding="utf-8")
-        self.assertNotIn("Question V", brief)
-        self.assertEqual(self.play(fault)["verdict"], "adopted")
-        self.quiet(fw.close, self.round, "note")
-        added = json.loads(fw.CASES.read_text(encoding="utf-8"))[-1]
-        self.assertEqual((added["role"], added["questions"]), ("guard", ["V0", "V1", "V2", "V3"]))
-
-    def test_a_candidate_that_lost_text_is_not_accepted(self):
-        self.begin()
-        self.play(lambda job, _: job["arm"] != "old" or job["question"] == "G", until="revise")
-
-        def lossy(folder, commit, out):
-            small_export(folder, commit, out)
-            path = out / "SKILL.md"
-            path.write_text(SAMPLE.replace("- Stop when three rounds bring nothing.\n", ""), encoding="utf-8")
-        with mock.patch.object(fw, "export", lossy):
-            code, out = self.quiet(fw.candidate, self.round, "HEAD", None)
-        self.assertEqual(code, 1)
-        self.assertIn("undeclared", out)
-        self.assertIsNone(fw.Round(self.round).info["candidate"])
-        self.assertFalse((self.round / "arms/new").exists())
+    def test_judges_see_what_a_session_ran_but_no_paths(self):
+        folder = self.tmp / ".claude/projects/p/s/subagents/workflows/w"
+        folder.mkdir(parents=True)
+        calls = [("Bash", {"command": "cat > calc.py <<'E'\nprint(1)\nE\npython calc.py"}), ("Bash", {"command": "ls work; python C:/Users/me/skills/ab/x.py"}),
+                 ("Bash", {"command": "grep -n x a.md | head -3"}), ("Read", {"file_path": "a.md"})]
+        lines = [json.dumps({"message": {"content": "ANSWER-JOB 0a1b2c3e\nA user asks"}})] + [
+            json.dumps({"message": {"content": [{"type": "tool_use", "name": name, "input": given}]}}) for name, given in calls]
+        (folder / "agent-1.jsonl").write_text("\n".join(lines), encoding="utf-8")
+        with mock.patch.object(fw.Path, "home", lambda: self.tmp):
+            work = self.real["session_work"](["0a1b2c3e", "ffffffff"])
+        self.assertEqual(list(work), ["0a1b2c3e"])
+        self.assertEqual((len(work["0a1b2c3e"]["commands_run"]), work["0a1b2c3e"]["files_looked_at"]), (2, 2))
+        self.assertNotIn("Users", str(work))
 
     def test_an_exported_version_holds_no_sealed_or_private_file(self):
         out = self.tmp / "exported"
-        self.real_export(fw.skill_folder("tobias-achterberg"), "HEAD", out)
+        with mock.patch.object(fw, "git", lambda *args: subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout):
+            self.real["export"](fw.skill_folder("tobias-achterberg"), "HEAD", out)
         names = {p.relative_to(out).as_posix().lower() for p in out.rglob("*") if p.is_file()}
         self.assertIn("skill.md", names)
         self.assertFalse([n for n in names if n.endswith(("holdout.md", "fidelity.md", "10-claim-audit.md")) or "private/" in n])
 
     def test_the_round_folder_stays_outside_the_repository(self):
         with self.assertRaises(ValueError):
-            fw.start("F-900", ROOT / "flywheel/round", "HEAD")
+            fw.start("F-900", ROOT / "flywheel/round", "HEAD", {})
 
     def test_the_committed_queue_and_cases_are_usable(self):
         with mock.patch.object(fw, "QUEUE", ROOT / "flywheel/queue.json"), mock.patch.object(fw, "CASES", ROOT / "flywheel/cases.json"):
