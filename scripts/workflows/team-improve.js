@@ -24,12 +24,13 @@ export const meta = {
  *                   All arms use the same ones. At "max" one reply can turn into half an hour of numerical experiments.
  *   args.judge_model  optional model for judge 2; a different one does not share judge 1's blind spots
  *   scan:    args.folders: skill folders, from the repository root (args.round is a folder for the results);
- *            args.shares {folder: [[file, ...], ...]} for a skill that several readers divide
+ *            args.shares {folder: [[file, ...], ...]} for a skill that several readers divide;
+ *            args.unread {folder: [line, ...]}: what the last scan of that skill did not get to
  *   answer:  args.phase, args.jobs [{code, skill}] (skill: file in the round folder, null in the no-skill arm)
  *   judge:   args.phase, args.codes; args.judges: the judges still missing ([1, 2], one of them, or [] when only the
  *            third is); args.ruling: number of the next adjudicator file
  *   author:  args.fault, args.folder
- *   revise:  args.fault, args.folder, args.base (commit)
+ *   revise:  args.fault, args.folder, args.base (commit); args.texts: folders on this computer with the papers' full texts
  * Files in the round folder: ask/<code>.md, skills/<tag>/, answers/<code>.md, noticed/<code>.md, judge/<phase>-j<n>.json,
  *   verdicts/, sealed/targets.json, dev/brief.json, dev/changes.json. Whoever repairs the skill may open dev/ only.
  *   A scan writes <skill>.json, one per skill.
@@ -49,7 +50,7 @@ function need(keys) {
 need(['repo', 'round', 'date', 'skill', 'stage'])
 if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.date))) throw new Error(`${NAME}: args.date must be "YYYY-MM-DD"`)
 if (![a.repo, a.round].every(p => /^(?:[A-Za-z]:[\\/]|\/)/.test(String(p)))) throw new Error(`${NAME}: args.repo and args.round must be absolute paths`)
-const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'effort', 'judge_model', 'phase', 'jobs', 'codes', 'judges', 'ruling', 'fault', 'folder', 'base', 'folders', 'shares']
+const KNOWN_ARGS = ['repo', 'round', 'date', 'skill', 'stage', 'request', 'model', 'effort', 'judge_model', 'phase', 'jobs', 'codes', 'judges', 'ruling', 'fault', 'folder', 'base', 'folders', 'shares', 'unread', 'texts']
 const unknownArgs = Object.keys(a).filter(k => !KNOWN_ARGS.includes(k))
 if (unknownArgs.length) log(`${NAME}.js ignores args key(s) it does not know (misspelt?): ${unknownArgs.join(', ')}`)
 
@@ -74,9 +75,10 @@ async function scanStage() {
   const fields = `Fields: title and fix in Chinese, one plain sentence each (what is wrong; what the text should say); where and against as path:line from the skill folder, against also with card and page when a card decides; says and source_says are verbatim quotes, at most 200 characters; changes_advice when a reader who follows the wrong statement would decide differently.`
   const closed = `${SEALED} Change nothing in the repository.`
   const found = await parallel(jobs.map(j => () => agent(`${WHY}You look for statements in a research skill that its own evidence contradicts. The skill: ${REPO}/${j.folder}
-${j.files ? `Several readers divide this skill. Yours are ${j.files.join(', ')}: read them to the end, and SKILL.md as far as you need it to understand them.` : 'Read SKILL.md to its last section and the files it routes to.'} Take every rule, number, condition and attribution that decides something and compare the places that state it: SKILL.md, the part files, the Roundtable Card, and under references/research/ the ledger (09), the synthesis (08), the notes and the paper cards it cites. A roundtable or corpus skill: compare it with the member files, reports and source lists it names.
+${a.unread && a.unread[j.folder] ? `An earlier reader did not get to the following. Start there, then go on: ${a.unread[j.folder].join(' | ')}
+` : ''}${j.files ? `Several readers divide this skill. Yours are ${j.files.join(', ')}: read them to the end, and SKILL.md as far as you need it to understand them.` : 'Read SKILL.md to its last section and the files it routes to.'} Take every rule, number, condition and attribution that decides something and compare the places that state it: SKILL.md, the part files, the Roundtable Card, and under references/research/ the ledger (09), the synthesis (08), the notes and the paper cards it cites. A roundtable or corpus skill: compare it with the member files, reports and source lists it names.
 Report a finding only when two places cannot both be right, or when the cited card says something else. Open both places and quote them, and settle from the card or the quoted source which one is right. The usual cause is a sentence that lost its condition, exception or scope when the source was condensed, so open the card behind each rule instead of trusting that it was copied well. Leave out style, layout, missing content, coverage counts, and differences that are only a matter of wording. At most 12, those that would mislead a reader first. An empty list is a good result.
-unread: what you did not get to, one short line each: files or sections you did not compare, or that there were more than 12. Empty when you are through.
+unread: the rules in your files whose card or note you did not open, one short line for each group: file and section, and the card ids. Say there too if you had more than 12 findings. Leave out papers that are not in the repository and evidence that no rule cites. Empty when you are through.
 ${fields}
 ${closed}`, { label: j.label, phase: 'Scan', effort: 'high', schema: FOUND })))
   const read = folders.map(f => {
@@ -233,13 +235,18 @@ async function reviseStage() {
 - citations: ${py} scripts/check_citations.py ${rel} (where the member has paper cards)
 - links: ${py} scripts/check_links.py ${rel}
 - answer_standard: ${py} scripts/answer_standard.py --check ${rel}
-- layout: ${py} scripts/skill_layout.py refresh --member ${rel}, then check --member ${rel} (only with a layout.json)`
+- layout: ${py} scripts/skill_layout.py refresh --member ${rel}, then check --member ${rel} (only with a layout.json)${rel.startsWith('teams/') ? `
+- distill: ${py} scripts/distill_check.py ${rel}` : ''}`
+  const corpus = rel.startsWith('teams/') ? `
+- This is a corpus skill: its facts live in the corpus files and SKILL.md repeats them with their ids. Correct the corpus entry first (standards/grounding.md says how one is sourced), then every place that repeats it, and keep the ids. Leave the corpus version stamp in SKILL.md alone; the operator sets it after the commit.` : ''
+  const texts = Array.isArray(a.texts) && a.texts.length ? `
+- Full texts of the papers on this computer, read-only and not part of the repository: ${a.texts.map(slash).join(', ')}. Settle doubtful points there, by page. Never write such a path into the skill.` : ''
   const house = `House rules:
 - Edit only files in ${folder}, with located replacements. Never write a section or a file anew.
 - What is in the skill stays: no shortening, merging or tidying of passages the fault does not touch. Length is never a reason to remove anything. If the core is full, ${py} scripts/skill_layout.py ensure --member ${rel} moves records out verbatim; run it before editing.
 - A statement about the researcher or a source needs a card and page that this skill holds; open the card. A rule that is this skill's own inference is called that where it stands. Existing marks such as "derived, not stated by ..." stay with their sentence.
 - Sealed: in ${ROUND} open only dev/. Do not open scripts/answer_eval/cases, scripts/answer_eval/runs or flywheel/cases.json: they hold test material. ${SEALED}
-- Temporary files go into ${ROUND}/dev/tmp, not into a shared scratch folder. Do not commit, stash or check out.`
+- Temporary files go into ${ROUND}/dev/tmp, not into a shared scratch folder. Do not commit, stash or check out.${corpus}${texts}`
   const report = obj({
     cause: str, edits: list(obj({ file: str, what: str, why: str })), removed: list(str),
     gates: list(obj({ name: str, passed: bool, detail: str })), open_points: list(str),

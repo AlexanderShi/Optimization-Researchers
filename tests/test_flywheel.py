@@ -419,11 +419,15 @@ class FlywheelTests(unittest.TestCase):
 
     def test_what_a_reader_left_out_is_recorded_and_comes_up_again(self):
         out, _, scanned = self.scanned({"haihao-lu": {"findings": [], "unread": ["references/x.md"]}, "yinyu-ye": {"findings": [], "unread": []}})
-        self.assertIn("haihao-lu：没有读完", out)
+        self.assertIn("haihao-lu：还有 1 项没对到", out)
         self.assertEqual((scanned["haihao-lu"]["unread"], "unread" in scanned["yinyu-ye"]), (["references/x.md"], False))
         with mock.patch.object(fw, "PRIVATE", self.tmp / "again"), mock.patch.object(fw, "SCANNED", self.tmp / "scanned.json"):
             self.quiet(fw.scan, [], 100)
-            due = json.loads((next((self.tmp / "again/scans").iterdir()) / "args.json").read_text(encoding="utf-8"))["folders"]
+            path = next((self.tmp / "again/scans").iterdir()) / "args.json"
+            self.preview(path)
+            again = json.loads(path.read_text(encoding="utf-8"))
+        due = again["folders"]
+        self.assertEqual(again["unread"], {"product/lp-team/haihao-lu": ["references/x.md"]})
         self.assertTrue(due[-1].endswith("/haihao-lu"))          # skills nobody has read come first
         self.assertFalse(any(f.endswith("/yinyu-ye") for f in due))
 
@@ -437,6 +441,14 @@ class FlywheelTests(unittest.TestCase):
         self.assertEqual((item["state"], item["history"][-1]["verdict"]), ("parked", "refuted"))
         with self.assertRaisesRegex(ValueError, "parked"):
             fw.start("F-901", self.tmp / "again", "HEAD", {})
+
+    def test_the_repair_is_told_where_the_full_texts_are_and_the_archive_is_not(self):
+        self.scanned({"michael-powell": {"findings": [self.FOUND]}})
+        with mock.patch.object(fw, "full_texts", lambda folder: ["C:/elsewhere/txt"]):
+            self.quiet(fw.start, "F-901", self.round, "HEAD", {})
+        self.preview()
+        self.assertEqual(self.args()["texts"], ["C:/elsewhere/txt"])
+        self.assertNotIn("elsewhere", (self.round / "round.json").read_text(encoding="utf-8"))
 
     def test_an_uncommitted_repair_is_pointed_out_instead_of_started_again(self):
         self.scanned({"michael-powell": {"findings": [self.FOUND]}})

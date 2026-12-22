@@ -185,8 +185,8 @@ def status() -> int:
     print(f"\n题库 · {len(cases)} 组 {sum(len(set_questions(e)) for e in cases.values())} 题，"
           f"覆盖 {len(covered & everyone)}/{len(everyone)} 个 skill")
     done = read_json(SCANNED) if SCANNED.exists() else {}
-    partly = sorted(n for n in everyone & done.keys() if done[n].get("unread"))
-    print(f"自查 · {len(everyone & done.keys())}/{len(everyone)} 个 skill 和自己的出处对过" + (f"，其中没读完的：{'、'.join(partly)}" if partly else ""))
+    partly = sum(bool(done[n].get("unread")) for n in everyone & done.keys())
+    print(f"自查 · {len(everyone & done.keys())}/{len(everyone)} 个 skill 和自己的出处对过" + (f"，其中 {partly} 个还有没对到的条目" if partly else ""))
     tight = []
     for path in REPO.glob("product/*/*/SKILL.md"):
         text = path.read_text(encoding="utf-8")
@@ -664,7 +664,8 @@ def before(rnd: Round, phase: str) -> int | None:
                          "passed": all(merged[job["code"]]["criteria"].values()), "judges": [side[job["code"]] for side in sides],
                          "reply": rnd.answer(job).read_text(encoding="utf-8", errors="replace"), "noticed_in_the_skill": rnd.noticed(job["code"])}
                         for job in rnd.jobs("screen") if rnd.questions[job["question"]]["role"] == "dev"]})
-        return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": folder, "base": rnd.info["base"]},
+        texts = full_texts(folder)
+        return workflow(rnd, {"stage": "revise", "fault": rnd.info["fault"], "folder": folder, "base": rnd.info["base"], **({"texts": texts} if texts else {})},
                         "失误已重现，目标题也考住了旧版。修订一处" if merged else "对着出处修订一处", f"跑完看一遍差异，提交 {folder}，再执行：{call}")
     return None
 
@@ -703,6 +704,14 @@ def step(folder: Path) -> int:
     return 0 if result["verdict"] == "adopted" else 1
 
 
+def full_texts(folder: str) -> list[str]:
+    """本机哪几个 worktree 里有这位成员的论文全文（git 忽略，别的地方看不到）。只写进 args.json，不进归档。"""
+    trees = [Path(line[9:]) for line in git("worktree", "list", "--porcelain").decode("utf-8", "replace").splitlines() if line.startswith("worktree ")]
+    found = [t / folder / "references/sources/papers/txt" for t in trees]
+    best = max(found, key=lambda p: len(list(p.glob("*.txt"))), default=None)       # 同一批全文常有几份副本，取最全的
+    return [best.as_posix()] if best and any(best.glob("*.txt")) else []
+
+
 def gates(folder: str) -> list[str]:
     """候选必须过的确定性闸门，由脚本跑，不听写手的报告。返回没过的。"""
     path, text = REPO / folder, (REPO / folder / "SKILL.md").read_text(encoding="utf-8")
@@ -713,6 +722,8 @@ def gates(folder: str) -> list[str]:
         wanted.append(["check_citations.py", folder])
     if (path / "layout.json").exists():
         wanted.append(["skill_layout.py", "check", "--member", folder])
+    if folder.startswith("teams/"):
+        wanted.append(["distill_check.py", folder, "--strict-stale"])
     failed = []
     for name, *rest in wanted:
         run = subprocess.run([sys.executable, "-X", "utf8", str(REPO / "scripts" / name), *rest], cwd=REPO, capture_output=True, encoding="utf-8", errors="replace")
@@ -881,6 +892,9 @@ def scan(names: list[str], most: int) -> int:
     split = {folders[n]: parts for n in due[:most] if len(parts := shares(REPO / folders[n])) > 1}
     if split:
         args["shares"] = split
+    left = {folders[n]: done[n]["unread"] for n in due[:most] if done.get(n, {}).get("unread")}
+    if left:
+        args["unread"] = left
     write_json(out / "args.json", args)
     write_json(out / "trees.json", {folders[n]: trees[n] for n in due[:most]})
     print(f"下一步：查 {len(args['folders'])} 个 skill，之后还剩 {max(0, len(due) - most)} 个")
@@ -917,7 +931,7 @@ def collect(folder: Path) -> int:
             continue
         done[name] = {"date": today, "tree": trees[path], "found": len(confirmed)} | ({"unread": unread} if unread else {})
         if unread:
-            print(f"{name}：没有读完，下次还会排进来：{'；'.join(unread)}")
+            print(f"{name}：还有 {len(unread)} 项没对到，记在 scanned.json，下次从这些开始")
         for f in confirmed:
             evidence = [f"{path}/{f['where']}：{f['says']}", f"{f['against']}：{f['source_says']}"]
             if evidence[0] in known:
