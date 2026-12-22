@@ -111,10 +111,10 @@ The counts are approximate. Where a count says "comments", it is a regex count o
   - "I do not think it worth pursuing - others may."
   - "What are the statistics for the problems you are interested in solving?"
 - Defaults follow what real models have: "Very few real world problems have all lower bounds infinite, but many do have zero lower bound and infinite upper bound - so it makes sense as a default if no array was given." (Clp Discussion #202, 2021-08-31)
-- He discounts contrived reports:
-  - "and the problem does seem to be a trifle artificial." (Clp#188, 2021-04-23)
-  - "but it almost looks as if you are trying to break the code." (Clp#245, 2022-11-01)
-  - "No sensible user would use that combination." (Cbc#704, 2025-04-17)
+- He discounts contrived bug reports (none of the three is about a speed claim):
+  - "and the problem does seem to be a trifle artificial." (Clp#188, 2021-04-23, on an LP that Clp called infeasible although the reporter had a solution; he doubted that a code change was worth the effort, see Layer 2, P2, and gave a setting, `setInfeasibilityCost(1.0e25)`, that changes Clp's answer)
+  - "but it almost looks as if you are trying to break the code." (Clp#245, 2022-11-01, on a small QP that barrier got wrong; the comment opens "This should be fixed" and ends with an offer to look for a simple fix)
+  - "No sensible user would use that combination." (Cbc#704, 2025-04-17, on two options that together gave a wrong optimum; he changed the code all the same)
 - He ranks bugs by real impact:
   - "It is a minor bug and won't affect any real application." (CoinUtils#206, 2023-04-02)
   - "My first fix tidied lower bounds to -1.0e14 - which is good enough for most real world problems!" (Cbc#463, 2021-12-20)
@@ -317,7 +317,7 @@ The counts are approximate. Where a count says "comments", it is a regex count o
   - "If pre-processing reduced the size of the problem or strengthened many coefficients then it is probably wise to leave it on. Switch off heuristics which did not provide solutions. The other major area to look at is the search. Hopefully good solutions were obtained fairly early in the search so the important point is to select the best variable to branch on. See whether strong branching did a good job - or did it just take a lot of iterations. Adjust the strongBranching and trustPseudoCosts parameters."
 - *Same advice, slide form* [stated] P (T1, slide 21, 2006): cuts "Try off or just at root (more nodes but may be faster)"; strong branching is a "Weak point of Cbc", sometimes essential, sometimes too much effort, "try priorities"; "Reformulate – e.g. More integers".
 - *Cuts at the root* [stated] P (P2, JF 06/15/06): cut generators can be run "only at root node (which is probably best default)".
-- *Do not be clever early* [stated] P: "but I would not try to be too clever at first. It is probably better to use mipstart than use the solution field." (Cbc Discussion #350, 2020-12-06)
+- *Do not be clever early* [stated] P, on the file that `priorityIn` reads. After an example that sets priorities only: "You can go further and give up and down pseudo-costs or direction to branch on first - but I would not try to be too clever at first. It is probably better to use mipstart than use the solution field." (Cbc Discussion #350, 2020-12-06). The warning is about pseudo-costs and branching directions; the mipstart sentence is separate advice on giving Cbc a starting solution.
 - *Early good solutions* (R12):
   - [stated-joint] UMPIRE 1974 abstract (P5): “priorities,” the “best projection criterion” and “pseudo-costs” are named as the most important devices, and for the second problem class "it is important to reach a good solution quickly to limit the search."
   - [stated-joint] P2 (2005): "In practice, it is very useful to get a good solution reasonably fast. Any MIP-feasible solution produces an upper bound, and a good bound will greatly reduce the run time."
