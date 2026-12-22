@@ -199,12 +199,18 @@
    "scripts/flywheel.py status 的「本机」一行"
   ],
   "next": "采用的改动合入后统一安装一次。先比对有没有本机更新、仓库没有的内容。",
-  "state": "open",
+  "state": "done",
   "impact": 3,
   "reach": 3,
   "cost": 1,
-  "needs_user": true,
-  "route": "安装（先问用户）"
+  "route": "安装（先问用户）",
+  "history": [
+   {
+    "date": "2026-12-22",
+    "verdict": "done",
+    "why": "skills.py --install all 装好全部 47 个，MILP 开发队在内；flywheel.py status 会报告以后落后多少"
+   }
+  ]
  },
  {
   "id": "F-013",
