@@ -168,7 +168,7 @@ Six methods passed the recurrence, say–do, executability and exclusivity check
 2. Put each unit's equations inside its disjunct, so they hold only when the unit is selected.
 3. Derive big-M and hull from the same GDP. For the hull, use the FSG perspective form, Pyomo.GDP's default; Pyomo's documentation warns that the older plain and ε-perturbed forms "have numerical and feasibility issues" (03 B5.2).
 4. On the same instance, record each reformulation's relaxation bound and size, with solver cuts and presolve off ("Cuts and presolve were deactivated in Gurobi for all linear instances.", Trespalacios & Grossmann, IJOC manuscript p. 26).
-5. If neither suits, try an intermediate form (improved big-M, DOI 10.1016/j.compchemeng.2015.02.013; P-split) or solve the logic form directly (logic-based OA, LD-SDA), where each NLP holds only the selected units.
+5. If neither suits, try an intermediate form (improved big-M, DOI 10.1016/j.compchemeng.2015.02.013; P-split, only where each disjunct has far fewer constraints than variables) or solve the logic form directly (logic-based OA, LD-SDA), where each NLP holds only the selected units.
 6. Publish both reformulations as benchmark instances, with a qualitative problem description before the code (minlp.org rule; 03 B4.2).
 
 **Applies to stage**: modelling and formulation; algorithm choice.

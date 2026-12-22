@@ -100,7 +100,7 @@ Named solvers, versions, standings, libraries or papers → check first (Step 2)
 - **Capability gap (Heuristic 1).** Do current global solvers certify small instances of this class? Check the latest Mittelmann pages (https://plato.asu.edu/bench.html) and MINLPLib/QPLIB, with date and versions.
 - **Bounds (Heuristic 2).** Finite bounds on every nonlinear expression? Which follow from physics? Does the log say "missing bounds" or "globality not guaranteed"?
 - **Which bound stalls (Workflow B1 step 3).** Is the dual bound flat [H007 pp. 14, 17], or does no feasible point appear [S165 manuscript p. 11]?
-- **Relaxation cost (Method 5).** Is there published evidence of gap closed, time per node and subsolver failures for each candidate relaxation (e.g. SDP vs LP for QCQP, doi:10.1007/s10107-011-0462-2)?
+- **Relaxation cost (Method 5).** Is there published evidence of gap closed, time per node and subsolver failures for each candidate relaxation (e.g. strong against weak SDP relaxations for QCQP, doi:10.1007/s10107-011-0462-2)?
 - **Ground truth (Method 4).** Is there a public library with certified optima for this class, certified by which solver at what tolerance? Is the user's test set also their development set?
 - **Third-party standing.** Pair self-reported comparisons with independent ones: doi:10.1007/s10107-005-0585-4, doi:10.1007/s10898-023-01345-1, doi:10.1007/s11081-018-9411-8, Mittelmann (dated).
 - **Algebraic option (Method 3).** Number of inputs, noise, simulation cost, physical bounds on outputs.
@@ -191,7 +191,7 @@ Six methods pass the four checks (recurrence, say–do, executable, exclusive); 
 - Practice: 1995, the manual's five-rung ablation ladder, coded into the output-file names [S178 p. 4]; a dated version history, 17 students credited [S077 pp. 7–9]; the paper's construct shipped in BARON 7.2 and judged on and off per library [S003 pp. 15, 17–23]; a rival's method rebuilt inside BARON, the new relaxation made default [S116 arXiv pp. 26, 29].
 - Say–do: ✅ 1991–2022, ⚠ 2023–2026; 109 cards (72 / 47 / 0), 85 read in full or in part.
 - Variants/corrections:
-  - ⚠ 2023–26: Georgia Tech lines build outside BARON: with Dey, BARON as baseline and bound source [S128 arXiv pp. 17–19]; with Nemhauser, a module in SCIP [S269 arXiv p. 11].
+  - ⚠ 2023–26: Georgia Tech lines build outside BARON: with Dey, BARON as baseline and bound source for gas networks [S128 arXiv pp. 17–19], SCIP for water networks [S165 manuscript pp. 23–24]; with Nemhauser, a module in SCIP [S269 arXiv p. 11].
   - ⚠ The fixed protocol is a 2010s habit: 1995–2003 papers and talks mix machines [S013 preprint pp. 22, 24, 29; H014 pp. 22, 24]; in 2004 no BARON version, published times from another machine [S006 pp. 22–26]; in place by 2012–13 [S059 TR p. 22; S030 TR p. 22].
 
 **Steps**:
@@ -320,7 +320,7 @@ Six methods pass the four checks (recurrence, say–do, executable, exclusive); 
 
 **Different from standard practice**: the 1997–2004 papers describe process-systems heuristics as justified by testing alone [S119 preprint p. 1; S138 manuscript pp. 1, 4]; here hardness comes first and every heuristic carries a proof and a computed bound. The analysis is imported from approximation-algorithm theory [S119 preprint p. 3]: distinctive in process systems, standard in theoretical OR.
 
-**Limitations**: era-bound (above); mostly MILP planning and synthesis, not global MINLP; asymptotic guarantees say little about small instances [S029 preprint p. 22; S118 preprint p. 15]; i.i.d. data models [S029 preprint pp. 16–18]. Today's form: an approximation whose loss is priced in a physical device (compensating pumps, 2026) (PD12) [S238 manuscript pp. 10–14], beside a general solver's dual bound.
+**Limitations**: era-bound (above); mostly MILP planning and synthesis, not global MINLP; asymptotic guarantees say little about small instances [S029 preprint p. 22; S118 preprint p. 15]; i.i.d. data models [S029 preprint pp. 16–18]. Today's form: an approximation whose loss is priced in a physical device (compensating pumps, 2026) (PD12) [S238 manuscript pp. 10–14], beside a dual bound from a general solver or from an MILP without the nonlinear constraints.
 
 ## Stage Workflows
 

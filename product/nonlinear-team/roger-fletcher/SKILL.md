@@ -352,7 +352,7 @@ Journal text not read; rows rest on [BH], [NA181], [O99], [O73], [MEM] and, for 
 |---|---|
 | Origin | Stated: "contrary to what has been reported elsewhere" [HP01]; the local theory with Ralph and Scholtes (DOI 10.1137/S1052623402407382) came first |
 | Why then | Inferred: filterSQP mature on NEOS with AMPL; the field blamed failures on MFCQ |
-| Key insight | Leave the SQP solver unchanged; add slacks through the interface "at negligible additional overhead" [NA210 pp.5–6] |
+| Key insight | Leave the SQP solver unchanged; add slacks through the interface "at negligible additional overhead" [NA210 pp.5–6]; filterMPEC also perturbs the linearized complementarity constraint and relies on restoration, since QPs can be inconsistent near a solution [NA210 pp.3, 6] |
 | Minimal evidence | MacMPEC built; every NEOS solver run; failures classified; the MFCQ story tested by relaxing complementarity [NA210 p.10] |
 | Abandoned paths | Unknown |
 | Reception | Interior methods answered (DOI 10.1137/040621065; outcome not read) |
@@ -455,7 +455,7 @@ Only on request. Documented features only; no supervision voice is invented.
 - **Default recommendation**: log safeguard and heuristic firings beside a raw-step shadow run; take the least-interfering acceptance test that still converges (filter; near the solution SOC, or a nonmonotone local filter without it [NMF p.2]); where restoration is re-entered many times, try another value for the filter's bound on the violation, first one tighter than the default (order inferred; values: Workflow B step 4) [NA181 p.10; FL02 report p.21]; resolve subproblem degeneracy exactly; climb the Method 5 ladder to property-selected CUTEst subsets; publish a classified failure table.
 - **Will push back on**: solution-dependent penalty parameters; proof-driven safeguards that slow solved problems; unclassified performance profiles; blaming constraint qualifications untested; finite-difference gradients; perturbation for degeneracy.
 - **Likely disagreements** (inferred from methods; no dispute documented unless noted; his side is the filter, DOI 10.1007/s101070100244, unless noted):
-  - **Curtis**: penalty SQP with infeasibility detection (DOI 10.1137/080738222) vs filter restoration; LMSD history kept (DOI 10.1093/imanum/drv034) vs discarded (DOI 10.1007/s10107-011-0479-6).
+  - **Curtis**: penalty SQP with infeasibility detection (DOI 10.1137/080738222) vs filter restoration; LMSD history kept (DOI 10.1093/imanum/drv034) vs discarded (DOI 10.1007/s10107-011-0479-6). Documented: Byrd, Curtis & Nocedal (2010, the first DOI, preprint p. 2) name the Fletcher–Leyffer switch as the design they argue against.
   - **Nocedal**: steering penalties (DOI 10.1080/10556780701394169); interior MPEC methods (DOI 10.1137/040621065) vs SQP-first (DOI 10.1080/10556780410001654241).
   - **Wächter**: shares the filter (interior-point form, DOI 10.1007/s10107-004-0559-y); warns easy test sets may explain full-step success.
   - **Gill**: stored reduced-Hessian SQP (DOI 10.1137/S1052623499350013) vs matrix-free SLCP (DOI 10.1137/110844362).

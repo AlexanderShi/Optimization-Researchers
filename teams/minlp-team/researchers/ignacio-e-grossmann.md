@@ -257,7 +257,7 @@
 2. **与 Leyffer：单树化的两个方向（推断，非交锋记录）。**
    - Grossmann 的单树从 LP 侧出发：只在整数可行节点解 NLP（[MINLP-S19]）。
    - Leyffer 的单树从 NLP 侧出发：把 SQP 迭代与分支交织，用 QP 不可行做隐式剪枝
-     （[MINLP-S20] §3.1）。
+     （[MINLP-S20] §3.1；要求问题为凸且信赖域不起作用）。
    - 有记录的经验分歧：凸 MIQP 上，Fletcher & Leyffer 实测 B&B 比 QG 型 LP/QP B&B、OA、GBD
      快一个数量级，但作者自己限定该结论依赖子 QP 极便宜（[MINLP-S21]）。
    - Grossmann 合著的 2019 年基准显示，两类方法孰优随松弛间隙、非线性程度与离散密度而变

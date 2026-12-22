@@ -514,7 +514,7 @@ Thin by necessity: no record of how he criticizes drafts or runs meetings.
   - **S. J. Wright**: globalized (10.1137/120882913) vs local stabilized SQP (10.1023/A:1018665102534). Documented: Wright (arXiv:math/0103102 p. 2) says Forsgren, Gill & Shinnerl (10.1137/S0895479894270658) make "assumptions on the pivot sequence that do not always hold in practice"; no reply found.
   - **Wächter**: GSW15 (10.1007/978-3-319-23699-5_5): SNOPT vs IPOPT (10.1007/s10107-004-0559-y) "more nuanced" than the conventional wisdom; ally: GKR20 (10.1137/19M1247425) borrows IPOPT's inertia correction.
   - **Fletcher**: augmented-Lagrangian merit (10.1137/S1052623499350013) vs filter without a penalty function (10.1007/s101070100244).
-  - **Curtis**: elastic mode (10.1137/S1052623499350013) vs penalty steering (10.1137/080738222); factorization (10.1137/120882913) vs inexact matrix-free steps (10.1137/08072471X).
+  - **Curtis**: elastic mode (10.1137/S1052623499350013) vs penalty steering (10.1137/080738222); factorization (10.1137/120882913) vs inexact matrix-free steps (10.1137/08072471X). Documented: 10.1137/080738222 (preprint p. 5) faults SNOPT for turning to a penalty method only once difficulties arise.
   - **Ye**: elastic mode (10.1137/S1052623499350013) vs self-dual embedding (10.1287/moor.19.1.53).
   - **Nesterov, Toint**: complexity-first design (10.1007/s10107-006-0706-8; 10.1007/s10107-009-0286-5) vs whole-collection testing (GR22) and per-iteration operation counts (10.1137/23M1623380).
   - **Gould**: open GALAHAD (10.1145/962437.962438), iterative KKT solves (10.1137/S0895479899351805) vs licensed code, direct factorization (10.1007/s12532-014-0075-x); co-authors (10.1007/BF02591884).

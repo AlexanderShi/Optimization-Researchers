@@ -264,7 +264,7 @@ lift-and-project/析取割、split 割），再找出类比在哪一步失效。
      承认多面体松弛 gap 更大 [MINLP-S38]（abstract；§1）；后来在 BARON 中把凸非线性松弛与
      多面体松弛结合并学习切换 [MINLP-S40]（abstract），但这里的非线性松弛不是 SDP。
      Bao–Sahinidis–Tawarmalani 的摘要显示：最强的两种 SDP 松弛（DNN 与「Shor + 部分 RLT」，
-     二者等价）计算时间比弱松弛高约三个数量级，平均 gap 约 3%，弱松弛最高约 19%
+     二者等价）计算时间比弱松弛（同样是 SDP 松弛）高约三个数量级，平均 gap 约 3%，弱松弛最高约 19%
      [MINLP-S64]（摘要级）。
    - Burer 一方：在 KKT 分支框架里，LP 松弛无界、根本不能用，必须用有界的 SDP 松弛
      [MINLP-S58]（Cor 2.3；Prop 3.1）；MIQCP 中去掉 PSD 会显著削弱析取割

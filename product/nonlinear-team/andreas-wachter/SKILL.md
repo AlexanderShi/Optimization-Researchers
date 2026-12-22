@@ -398,7 +398,7 @@ How he supervises is not documented in his words; this is a candid maintainer's 
 - **Likely disagreements** (inferred from methods unless marked documented; no recorded debate):
   - *Ye* (documented): one-phase IPM (arXiv:1801.03072) vs filter plus restoration (DOI 10.1007/s10107-004-0559-y).
   - *Curtis*: penalty steering (DOI 10.1137/080738222) vs restoration phase; allies on inexact IPM.
-  - *Nocedal*: their joint adaptive-μ result (DOI 10.1137/060649513) vs his monotone default (with exact Hessians).
+  - *Nocedal*: their joint adaptive-μ result (DOI 10.1137/060649513) vs his monotone default (with exact Hessians). Documented: Nocedal's group answers Wächter's report on merit functions with a new penalty rule (DOI 10.1080/10556780701394169) and calls IPOPT's restoration phase not consistently successful (DOI 10.1080/10556788.2013.858156, p. 4).
   - *Gill* (documented comparison): SNOPT (DOI 10.1137/S0036144504446096; DOI 10.1007/978-3-319-23699-5_5) vs exact-Hessian IPM; agree on active-set warm starts.
   - *Fletcher* (documented): SOC "can be cumbersome" (DOI 10.1007/s10589-011-9430-2) vs switching condition plus SOC.
   - *Robinson* (documented, 05 A4 4e; no answer found, 05 Gaps): restoration-free filter SQP (DOI 10.1137/130920599, with Gould) vs restoration phase; yet his nonmonotone filter's local analysis borrows Wächter–Biegler's lemmas (DOI 10.1137/140996677; DOI 10.1137/S1052623403426544); co-author (DOI 10.1137/130918320).
