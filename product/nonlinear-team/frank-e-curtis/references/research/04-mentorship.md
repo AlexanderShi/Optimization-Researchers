@@ -54,7 +54,7 @@
 | Zheng Han (PhD) | 2010-15 | Curtis (chair); J. Nocedal (Northwestern); D. P. Robinson (then JHU); Terlaky; Zuluaga | American Express, then Morgan Stanley |
 | Wei Guo (PhD) | 2011-17 | Curtis (chair); Yu-Hong Dai; Robinson; Scheinberg; Takáč | J.P. Morgan, then Meta |
 | Mohammadreza Samadi (PhD) | 2013-18 | not read | SAS, then J.P. Morgan Chase |
-| Rui Shi (PhD) | 2015-20 | not read | SAS |
+| Rui Shi (PhD) | 2015-20 | not read | industry |
 | Baoyu Zhou (MS 2016-18, then PhD 2018-22) | 2016-22 | Berahas; Nocedal; Robinson; Vicente (Zhou CV) | Chicago Booth, then Michigan postdoc, then ASU assistant professor from July 2024 (Zhou CV) |
 | Minhan Li (PhD) | 2019-21 | not read | Amazon, then Meta |
 | Qi Wang (PhD) | 2020-25 | not read | Michigan postdoc with U. V. Shanbhag (Qi Wang site) |
@@ -109,7 +109,7 @@
 - Postdoc origins: Berahas (Nocedal, Northwestern); O'Neill (S. J. Wright, UW-Madison, "recipient of a prestigious NSF-funded Computing Innovation (CI) Fellowship", OptML news, Sept 2020); Xin Jiang (Vandenberghe, UCLA).
 - All four postdocs now hold faculty posts (Collaborators page; Xin Jiang site).
 - Of nine PhD graduates, the Collaborators and OptML People pages give first destinations of:
-  - industry for six (IBM, American Express, J.P. Morgan, SAS twice, Amazon);
+  - industry for six, among them IBM, American Express, J.P. Morgan, SAS and Amazon;
   - academia for two (Hao Wang at ShanghaiTech; Baoyu Zhou at Chicago Booth, then ASU);
   - a postdoc for one (Qi Wang, Michigan).
 - Industry internships during the PhD are common and credited:
