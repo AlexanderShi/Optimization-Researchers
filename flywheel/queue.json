@@ -68,10 +68,11 @@
   "id": "F-004",
   "skill": "nonlinear-roundtable",
   "kind": "harm",
-  "title": "历次实测里圆桌方案都不如同一模型直接作答，最后一版没有复测",
+  "title": "圆桌方案在历次实测里没有稳定胜过同一模型直接作答，完整流程的最后一版没有复测",
   "evidence": [
    "teams/DISTILLATION_LOG.md (17)：24 对 28，v7 没测",
-   "teams/DISTILLATION_LOG.md (46)：七个圆桌的简报又改过，只做过两份非盲试答"
+   "teams/DISTILLATION_LOG.md (46)：七个圆桌的简报又改过，只做过两份非盲试答",
+   "2026-12-22：换一批新题（题目不在库里），圆桌在单个会话里模拟，和同一模型直接作答多半没有可测的差别：NLP、LP、MILP 三类的小题得分、决策要点得分和预测误差里，只有 MILP 的预测误差差距超出误差范围，圆桌大约低四分之一。每臂答两遍，两位评审"
   ],
   "next": "先不改。给 T4 写逐条判据，今天的版本和不带 skill 各答 3 份。问题若在共用的圆桌标准块，改那一处。",
   "state": "open",
@@ -105,7 +106,8 @@
   "evidence": [
    "scripts/answer_eval/runs/powell-t2-2026-11-29/judge/ 四份裁决",
    "teams/DISTILLATION_LOG.md (19)",
-   "references/answer-standard.md 第 8 条仍要求依据一节带证据键"
+   "references/answer-standard.md 第 8 条仍要求依据一节带证据键",
+   "2026-12-22：cases/decisions-* 的 13 道决策题，13 份带 skill 的回答全都带内部编号，如 [03 §1.6]、[H011]、（02 T6），多数在文末的依据里，读者无从查起；不带 skill 的 13 份没有"
   ],
   "next": "这一处改动会写进所有 skill。先为研究者、圆桌、Lead 各备一道回归题，再试把证据键移出给用户看的部分。",
   "state": "open",
@@ -118,10 +120,11 @@
   "id": "F-007",
   "skill": "kit",
   "kind": "test",
-  "title": "47 个入口里只有两个 skill 有带判据的题，多数改动无从检验",
+  "title": "47 个入口里只有 14 个 skill 有带判据的题，多数改动仍无从检验",
   "evidence": [
    "flywheel/cases.json",
-   "teams/DISTILLATION_LOG.md (45)：12 道新题三版几乎全部满分"
+   "teams/DISTILLATION_LOG.md (45)：12 道新题三版几乎全部满分",
+   "2026-12-22：补进 13 道求解器开发决策题，覆盖 12 个研究者（cases.json 的 decisions-*），有题的 skill 从 2 个增加到 14 个；带 skill 通过 46/47 条判据，不带 45/47，题目偏容易，仍然拉不开差距"
   ],
   "next": "每开一轮就留下一组变体。没有题的 skill 先从它自己的卡片里出题，出好先用旧版和不带 skill 筛一遍。",
   "state": "open",
@@ -218,9 +221,10 @@
   "kind": "test",
   "title": "几乎没有真实咨询可用，题目多半是自己出的",
   "evidence": [
-   "teams/DISTILLATION_LOG.md (16)：当时只找到一次真实使用"
+   "teams/DISTILLATION_LOG.md (16)：当时只找到一次真实使用",
+   "2026-12-22：补进 13 道取材于求解器开发决策的题，情节和数字都重新设定过"
   ],
-  "next": "定期跑 flywheel.py usage。有实测结果的真实决策最适合改写成题，进仓库前去掉所有私有信息。",
+  "next": "定期跑 flywheel.py usage。真实咨询里遇到的问题适合改写成题，数字和细节一律重新设定。",
   "state": "open",
   "impact": 3,
   "reach": 3,

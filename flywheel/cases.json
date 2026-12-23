@@ -106,5 +106,246 @@
     }
    }
   ]
+ },
+ {
+  "id": "decisions-lp-john-j-h-forrest",
+  "skill": "john-j-h-forrest",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-lp/questions.json",
+  "questions": [
+   "LP1",
+   "LP4"
+  ],
+  "what": "crossover 收尾用原始单纯形第一阶段还是对偶单纯形第二阶段；主元过小时节点 LP 误报不可行",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "7/7",
+     "none": "7/7"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-lp-robert-e-bixby",
+  "skill": "robert-e-bixby",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-lp/questions.json",
+  "questions": [
+   "LP2"
+  ],
+  "what": "复现论文时比到基可行解还是比到最优基",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "3/3",
+     "none": "3/3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-lp-qi-huangfu",
+  "skill": "qi-huangfu",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-lp/questions.json",
+  "questions": [
+   "LP3"
+  ],
+  "what": "从一批小改动里挑出最好的一组之后怎样定默认",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "4/4",
+     "none": "4/4"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-nlp-andreas-wachter",
+  "skill": "andreas-wachter",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-nlp/questions.json",
+  "questions": [
+   "NLP1"
+  ],
+  "what": "删多余不等式改变障碍函数和落点",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "4/4",
+     "none": "4/4"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-nlp-nicholas-i-m-gould",
+  "skill": "nicholas-i-m-gould",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-nlp/questions.json",
+  "questions": [
+   "NLP2"
+  ],
+  "what": "省分解的办法按回代折算是否划算",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "3/3",
+     "none": "3/3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-nlp-philippe-l-toint",
+  "skill": "philippe-l-toint",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-nlp/questions.json",
+  "questions": [
+   "NLP3"
+  ],
+  "what": "预测准确率 99% 时，错判的后果和发布规则怎么权衡",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "4/4",
+     "none": "4/4"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-nlp-jorge-nocedal",
+  "skill": "jorge-nocedal",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-nlp/questions.json",
+  "questions": [
+   "NLP4"
+  ],
+  "what": "确定性求解器的小幅提升是不是收益",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "4/4",
+     "none": "4/4"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-milp-tobias-achterberg",
+  "skill": "tobias-achterberg",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-milp/questions.json",
+  "questions": [
+   "MILP1"
+  ],
+  "what": "共用行集里不起作用的割能不能按一个节点删",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "3/3",
+     "none": "3/3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-milp-gerald-gamrath",
+  "skill": "gerald-gamrath",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-milp/questions.json",
+  "questions": [
+   "MILP2"
+  ],
+  "what": "只完成一部分的对比能不能下结论",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定。带 skill 漏的一条是题面没有问到的，定稿时已换掉；不带 skill 漏的是「不以它作为下一个实验的基线」。留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "2/3",
+     "none": "2/3"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-milp-edward-rothberg",
+  "skill": "edward-rothberg",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-milp/questions.json",
+  "questions": [
+   "MILP3"
+  ],
+  "what": "帮手线程省了节点却没省时间，瓶颈在哪",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "4/4",
+     "none": "4/4"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-milp-timo-berthold",
+  "skill": "timo-berthold",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-milp/questions.json",
+  "questions": [
+   "MILP4"
+  ],
+  "what": "改正笔误之后变慢，要不要保留",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "4/4",
+     "none": "3/4"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decisions-milp-michael-perregaard",
+  "skill": "michael-perregaard",
+  "role": "guard",
+  "path": "scripts/answer_eval/cases/decisions-milp/questions.json",
+  "questions": [
+   "MILP5"
+  ],
+  "what": "换线程多出的 LP 迭代是不是热启动失效",
+  "results": [
+   {
+    "date": "2026-12-22",
+    "verdict": "求解器开发决策题，带 skill 和不带各答一份，两位评审逐条判定；没有暴露失误，留作回归题。作答和评审用的是定稿前的题面和判据，定稿时两者都改过，这个分数不能直接当作现在这版题的成绩",
+    "criteria": {
+     "skill": "4/4",
+     "none": "4/4"
+    }
+   }
+  ]
  }
 ]
